@@ -172,7 +172,13 @@ void func_800D3BB8(void) {
  *
  * @return Pointer to entity field (as integer).
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D3C14);
+BattleCommand *func_800D3C14(void) {
+    u8 *base = D_80103308;
+    s32 idx = *(s8 *)(base + 0x14);
+    u8 sub = base[0x13];
+
+    return &g_battleChars.chars[idx].abilityCommands[sub];
+}
 
 /**
  * @brief Return the address of D_80102E40.
