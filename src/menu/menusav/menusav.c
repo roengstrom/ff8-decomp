@@ -2513,7 +2513,42 @@ s32 func_801EB0B8(void) {
  * @param a1 Output character buffer.
  * @param a2 Character offset added to each digit.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB0F4); /* 0x5C */
+extern u32 D_801EBCF8[];
+extern u32 D_801EBD14[];
+
+void func_801EB0F4(u32 value, s8 *out, s32 offset) {
+    u32 *table = D_801EBCF8;
+    while (*table != 0) {
+        u32 div;
+        s32 digit = 0;
+        __asm__ __volatile__("" : "+r"(digit));
+        div = *table++;
+        while (value >= div) {
+            value -= div;
+            digit++;
+        }
+        digit += offset;
+        *out++ = (s8)digit;
+    }
+    *out = 0;
+}
+
+void func_801EB150(u32 value, s8 *out, s32 offset) {
+    u32 *table = D_801EBD14;
+    while (*table != 0) {
+        u32 div;
+        s32 digit = 0;
+        __asm__ __volatile__("" : "+r"(digit));
+        div = *table++;
+        while (value >= div) {
+            value -= div;
+            digit++;
+        }
+        digit += offset;
+        *out++ = (s8)digit;
+    }
+    *out = 0;
+}
 
 /**
  * @brief Convert a value to variable-radix digit string using D_801EBD14 table.
@@ -2524,7 +2559,7 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB0F4); /* 0x5C */
  * @param a1 Output character buffer.
  * @param a2 Character offset added to each digit.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB150); /* 0x5C */
+
 
 /**
  * @brief Convert a 32-bit value to 8 hex digit characters.

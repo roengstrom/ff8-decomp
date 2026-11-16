@@ -103,3 +103,5 @@ func_801EB850 = 0x801EB850; // type:func
 func_801EB890 = 0x801EB890; // type:func
 func_801EB928 = 0x801EB928; // type:func
 highestSaveSequence = 0x801EC298; // size:0x4
+D_801EBCF8 = 0x801EBCF8; // type:data
+D_801EBD14 = 0x801EBD14; // type:data
