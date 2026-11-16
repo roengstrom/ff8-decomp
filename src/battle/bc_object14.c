@@ -168,7 +168,23 @@ void func_800C5848(u16 *a0, s32 a1, s32 a2) {
     func_800BB140(temp, (s16)entry[0], (s16)(entry[1] + 0x100));
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C58D8);
+void func_800C58D8(u16 *a0, s32 a1, s32 a2) {
+    u16 temp[4];
+    u16 *entry;
+
+    if (a0[a1] == 0) {
+        return;
+    }
+    entry = (u16 *)((u8 *)a0 + a0[a1] * 2);
+    temp[0] = entry[0];
+    temp[1] = entry[1] + 0x100;
+    temp[2] = entry[2];
+    temp[3] = entry[3];
+    func_800BB140(temp, (s16)entry[0], (s16)(temp[1] - a2));
+    temp[1] -= a2;
+    temp[3] = a2;
+    func_800BB140(temp, (s16)entry[0], (s16)(entry[1] + 0x100 + entry[3] - a2));
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C599C);
 
