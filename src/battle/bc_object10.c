@@ -17,6 +17,10 @@ extern u8 D_800F1668[];
 extern u8 D_800E3DA8[];
 extern u8 D_800F05F0[];
 extern u8 D_800F0854[];
+extern u8 D_800F0856[];
+extern u8 D_800F0858[];
+extern u8 D_800F0860[];
+extern u8 D_801E8000[];
 extern u8 D_80170000[];
 extern s16 D_800E3D70[];
 extern s16 D_800E3D78[];
@@ -907,7 +911,23 @@ void func_800BAE28(s32 a0) {
     } while (i < 11);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800BAE6C);
+void func_800BAE6C(void) {
+    s32 i = 10;
+    u8 *base = D_800F05F0;
+    u8 *entry = base + 0x208;
+
+    *(void **)D_800F082C = func_8013E000;
+    *(void **)D_800F085C = D_80170000;
+    do {
+        entry[1] = 0;
+        i--;
+        entry -= 0x34;
+    } while (i >= 0);
+    *(s16 *)D_800F0854 = 0;
+    *(s16 *)D_800F0856 = 0x3F;
+    *(u8 *)D_800F0858 = 0;
+    *(void **)D_800F0860 = D_801E8000;
+}
 
 /**
  * @brief Clear the global D_800F1668 to zero.
