@@ -21,6 +21,9 @@ extern u8 D_801A9E1C[];
 extern u8 D_801A9950[];
 extern u8 D_801A9AFC[];
 extern u8 D_801AA234[];
+extern u8 D_801AA0D4[];
+
+void func_801A568C(EffectEntity *arg0, s16 x);
 
 static void func_801A74CC(EffectEntity *arg0);
 static void func_801A764C(EffectEntity *arg0);
@@ -104,14 +107,51 @@ void func_801A6AB8(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6AC0);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6BC0);
+/**
+ * @brief Seed three position words from a random fraction of the model rate.
+ */
+void func_801A6BC0(EffectEntity *arg0) {
+    EffectModel *model;
+    s32 value;
+
+    model = arg0->unk014;
+    value = model->unk086 * ((rand() & 7) + 1) / 8;
+    ((s32 *)&arg0->unk030)[2] = value;
+    ((s32 *)&arg0->unk030)[1] = value;
+    ((s32 *)&arg0->unk030)[0] = value;
+    arg0->unk04C = (BattleSpriteAnim *)D_801AA0D4;
+    arg0->unk052 = 0xC;
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6C48);
 
 void func_801A6CFC(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6D04);
+/**
+ * @brief Run one of three position handlers, release on completion, and return
+ * the effect slot's disposition.
+ */
+s32 func_801A6D04(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A6BC0,
+        func_801A6C48,
+        (EffectHandler)func_801A6CFC,
+    };
+
+    handlers[arg0->pc](arg0);
+    if (arg0->pos.vy > 0) {
+        arg0->flags |= 0x5;
+    }
+    func_801A568C(arg0, arg0->unk030.vx);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Select a sprite table, seed its timing fields, and advance pc.
@@ -129,7 +169,21 @@ void func_801A6DD0(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6E50);
+/**
+ * @brief Orbit the position by the sine/cosine of the accumulated angle.
+ */
+void func_801A6E50(EffectEntity *arg0) {
+    arg0->unk06A = (arg0->unk06A + arg0->unk06C) & 0xFFF;
+    arg0->unk058 = rsin(arg0->unk06A) / 128;
+    arg0->unk05C = rcos(arg0->unk06A) / 128;
+    arg0->pos.vx += arg0->unk058;
+    arg0->pos.vy += arg0->unk05A;
+    arg0->pos.vz += arg0->unk05C;
+    if (effectStepCounter(arg0) != 0) {
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 void func_801A6F18(void) {
 }

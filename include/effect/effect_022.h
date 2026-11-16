@@ -34,6 +34,9 @@ extern s32 D_801F3108;
 extern EffectRender D_801F3118;
 
 s32 func_801A6AC0(EffectEntity *arg0);
+s32 func_801A6D04(EffectEntity *arg0);
+void func_801A6C48(EffectEntity *arg0);
+void func_801A6CFC(void);
 s32 func_801A722C(EffectEntity *arg0);
 s32 func_801A7580(EffectEntity *arg0);
 void func_801A76FC(EffectEntity *arg0);
@@ -46,6 +49,8 @@ void func_801A89F0(EffectEntity *arg0);
 void func_801A776C(EffectEntity *arg0);
 void func_801A6DD0(EffectEntity *arg0);
 void func_801A7148(EffectEntity *arg0);
+void func_801A6BC0(EffectEntity *arg0);
+void func_801A6E50(EffectEntity *arg0);
 void func_801A86BC(EffectEntity *arg0);
 void func_801A88F0(EffectEntity *arg0);
 void func_801A84B4(EffectEntity *arg0);
