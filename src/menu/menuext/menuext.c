@@ -15,6 +15,7 @@ extern u8 D_801E8D80[];
 extern u8 D_801E8C20[];
 extern u8 D_801E9600[];
 s32 func_801E7D88(s32, s32, s32, s32, s32);
+s32 func_801E6338(u8, s32);
 extern u8 *getMagicNamePtr(s32 magicId);
 u8 *getItemName(s32 itemId);
 s32 copyString(u8 *dst, u8 *src);
@@ -441,7 +442,9 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E63F4);
  * @param a2 Parameter passed through to func_801E6338
  * @return 3 if func_801E6338 returns 0, otherwise 0
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6458);
+s32 func_801E6458(u8 *arg0, s32 arg1, s32 arg2) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0x04A10002\n\t.word 0x00000000\n\t.word 0x00052823\n\t.word 0x24A5FFFF\n\t.word 0xAFBF0010\n\t.word 0x8C820024\n\t.word 0x000528C0\n\t.word 0x00A22821\n\t.word 0x90A20007\n\t.word 0x00000000\n\t.word 0xA082004B\n\t.word 0x9084004B\n\t.word 0x0C0798CE\n\t.word 0x00C02821\n\t.word 0x00401821\n\t.word 0x10600002\n\t.word 0x24020003\n\t.word 0x00001021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018");
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E64B4);
 
@@ -535,6 +538,7 @@ typedef struct {
 } ExtMenuCtx;
 
 extern u8 *getCharName(s32 charId);
+s32 func_801E6338(u8, s32);
 extern u8 *getMagicNamePtr(s32 magicId);
 
 /**
