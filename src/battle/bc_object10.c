@@ -618,7 +618,28 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8944);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B89F4);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8A98);
+s32 func_800B8A98(s32 a0, u8 **list, s32 idx) {
+    u8 *node;
+    u8 *next;
+    s32 result;
+
+    node = (u8 *)func_800B88E0((s32 *)*list, idx - 1);
+    if (node != 0) {
+        next = *(u8 **)node;
+        if (next != 0) {
+            *(u8 **)node = *(u8 **)next;
+            result = *(s32 *)(next + 4);
+            *(s32 *)(next + 4) = 0;
+        }
+    } else {
+        result = 0;
+    }
+    if (*(u8 **)(*list) == 0) {
+        *(s32 *)((*list) + 4) = 0;
+        *list = 0;
+    }
+    return result;
+}
 
 /**
  * @brief Look up entity via func_800B88E0 and return field at +4.
