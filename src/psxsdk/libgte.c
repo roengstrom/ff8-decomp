@@ -109,7 +109,16 @@ void SetVertex2(void *a0) {
     __asm__ volatile("lwc2 $4, 0(%0)\n\tlwc2 $5, 4(%0)" : : "r"(a0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetVertexTri);
+void SetVertexTri(void *a0, void *a1, void *a2) {
+    __asm__ volatile(
+        "lwc2 $0, 0(%0)\n\t"
+        "lwc2 $1, 4(%0)\n\t"
+        "lwc2 $2, 0(%1)\n\t"
+        "lwc2 $3, 4(%1)\n\t"
+        "lwc2 $4, 0(%2)\n\t"
+        "lwc2 $5, 4(%2)"
+        : : "r"(a0), "r"(a1), "r"(a2) : "memory");
+}
 
 void SetRGBfifo(void *a0, void *a1, void *a2) {
     __asm__ volatile(
@@ -171,7 +180,24 @@ void NormalColor(void *a0, void *a1) {
         : : "r"(a0), "r"(a1) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColor3);
+void NormalColor3(void *a0, void *a1, void *a2, void *a3,
+                  void *o0, void *o1) {
+    __asm__ volatile(
+        "lwc2 $0, 0(%0)\n\t"
+        "lwc2 $1, 4(%0)\n\t"
+        "lwc2 $2, 0(%1)\n\t"
+        "lwc2 $3, 4(%1)\n\t"
+        "lwc2 $4, 0(%2)\n\t"
+        "lwc2 $5, 4(%2)\n\t"
+        "nop\n\t"
+        ".word 0x4AD80420\n\t"
+        "lw $8, 0x10($sp)\n\t"
+        "lw $9, 0x14($sp)\n\t"
+        "swc2 $20, 0(%3)\n\t"
+        "swc2 $21, 0($8)\n\t"
+        "swc2 $22, 0($9)"
+        : : "r"(a0), "r"(a1), "r"(a2), "r"(a3) : "$8", "$9", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColorDpq);
 
