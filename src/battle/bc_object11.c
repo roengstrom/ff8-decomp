@@ -152,7 +152,17 @@ void func_800BD230(void) {
  * calls func_800BFE1C with the old pointer, then copies the first
  * byte at the new pointer to D_800F16BC.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD260);
+void func_800BD260(void) {
+    u8 *new_var;
+    u8 *entry;
+
+    new_var = *(u8 **)D_800F16A8;
+    entry = new_var;
+    new_var = entry + 0x18;
+    *(u8 **)D_800F16A8 = new_var;
+    func_800BFE1C(entry);
+    *D_800F16BC = **(u8 **)D_800F16A8;
+}
 
 /** @brief Call @c func_800BFE1C with the pointer stored in @c D_800F16A8. */
 void func_800BD2AC(void) {
