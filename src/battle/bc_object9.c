@@ -1580,7 +1580,28 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3534);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3574);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3650);
+void func_800B3650(MATRIX *m) {
+    __asm__ volatile(
+        "lw     $8, 0(%0);"
+        "lw     $9, 4(%0);"
+        "lw     $10, 8(%0);"
+        "lw     $11, 12(%0);"
+        "lw     $12, 16(%0);"
+        "lw     $13, 20(%0);"
+        "lw     $14, 24(%0);"
+        "lw     $15, 28(%0);"
+        "ctc2   $8, $0;"
+        "ctc2   $9, $1;"
+        "ctc2   $10, $2;"
+        "ctc2   $11, $3;"
+        "ctc2   $12, $4;"
+        "ctc2   $13, $5;"
+        "ctc2   $14, $6;"
+        "ctc2   $15, $7"
+        :
+        : "r"(m)
+        : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15");
+}
 
 /**
  * @brief Allocate aligned memory from the scratchpad buffer.
