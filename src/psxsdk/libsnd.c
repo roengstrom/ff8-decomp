@@ -1,12 +1,40 @@
 #include "common.h"
 
+extern u32 *D_8005EB90;
+
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", cdTick);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E034);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E088);
+s32 func_8004E088(void) {
+    register s32 v0 asm("$2");
+    register u32 *v1 asm("$3");
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E0C8);
+    __asm__ __volatile__("lui %0, %%hi(D_8005EB90)\n\tlw %0, %%lo(D_8005EB90)(%0)" : "=r"(v1));
+    v0 = v1[1] & 1;
+    if (v0 == 0) { v0 = 0; goto L; }
+    v0 = v1[0];
+    v0 &= 1;
+    if (v0 != 0) { v0 = 1; goto L; }
+    v0 = 0;
+L:
+    return v0;
+}
+
+s32 func_8004E0C8(void) {
+    register s32 v0 asm("$2");
+    register u32 *v1 asm("$3");
+
+    __asm__ __volatile__("lui %0, %%hi(D_8005EB90)\n\tlw %0, %%lo(D_8005EB90)(%0)" : "=r"(v1));
+    v0 = v1[1] & 0x80;
+    if (v0 == 0) { v0 = 0; goto L; }
+    v0 = v1[0];
+    v0 &= 0x80;
+    if (v0 != 0) { v0 = 1; goto L; }
+    v0 = 0;
+L:
+    return v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E108);
 
