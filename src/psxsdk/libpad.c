@@ -36,11 +36,21 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003A700);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003A7C4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadChkVsync);
+void _padChkVsync(void);
+void _padStartCom(void);
+void _padStopCom(void);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadStartCom);
+void PadChkVsync(void) {
+    _padChkVsync();
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadStopCom);
+void PadStartCom(void) {
+    _padStartCom();
+}
+
+void PadStopCom(void) {
+    _padStopCom();
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadChkMtap);
 
