@@ -3,6 +3,8 @@
 
 extern u8 D_8005E9EE;
 extern s32 *D_8005EAF4;
+typedef struct { u8 pad[0x38]; s32 (*fn)(void); } GpuOdeCtx;
+extern GpuOdeCtx *D_8005E9E4;
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", LoadTPage);
 
@@ -92,7 +94,9 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SYS_OBJ_100C);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", GetDispEnv);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", GetODE);
+s32 GetODE(void) {
+    return ((u32)D_8005E9E4->fn()) >> 31;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetTexWindow);
 
@@ -320,7 +324,12 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D4BC);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D4F0);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", GetTPage);
+u16 GetTPage(s32 tp, s32 abr, s32 x, s32 y) {
+    return ((tp & 3) << 7) | ((abr & 3) << 5) | ((y & 0x100) >> 4)
+         | ((x & 0x3FF) >> 6) | ((y & 0x200) << 2);
+}
+
+__attribute__((section(".text"))) u8 GetTPage_pad[4] = {0};
 
 u16 GetClut(s32 x, s32 y) {
     return (y << 6) | ((x >> 4) & 0x3F);
