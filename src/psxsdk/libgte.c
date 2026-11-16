@@ -147,7 +147,17 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetGeomOffset);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetGeomScreen);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LocalLight);
+void LocalLight(void *a0, void *a1) {
+    __asm__ volatile(
+        "lwc2 $0, 0(%0)\n\t"
+        "lwc2 $1, 4(%0)\n\t"
+        "nop\n\t"
+        ".word 0x4A4A6412\n\t"
+        "swc2 $9, 0(%1)\n\t"
+        "swc2 $10, 4(%1)\n\t"
+        "swc2 $11, 8(%1)"
+        : : "r"(a0), "r"(a1) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor);
 
@@ -165,13 +175,34 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColorCol3);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ColorDpq);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ColorCol);
+void ColorCol(void *a0, void *a1, void *a2) {
+    __asm__ volatile(
+        "lwc2 $9, 0(%0)\n\t"
+        "lwc2 $10, 4(%0)\n\t"
+        "lwc2 $11, 8(%0)\n\t"
+        "lwc2 $6, 0(%1)\n\t"
+        "nop\n\t"
+        ".word 0x4B38041C\n\t"
+        "swc2 $22, 0(%2)"
+        : : "r"(a0), "r"(a1), "r"(a2) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", AverageSZ3);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", AverageSZ4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LightColor);
+void LightColor(void *a0, void *a1) {
+    __asm__ volatile(
+        "lwc2 $9, 0(%0)\n\t"
+        "lwc2 $10, 4(%0)\n\t"
+        "lwc2 $11, 8(%0)\n\t"
+        "nop\n\t"
+        ".word 0x4A4DA412\n\t"
+        "swc2 $9, 0(%1)\n\t"
+        "swc2 $10, 4(%1)\n\t"
+        "swc2 $11, 8(%1)"
+        : : "r"(a0), "r"(a1) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColorLight);
 
