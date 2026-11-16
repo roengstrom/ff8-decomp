@@ -443,7 +443,33 @@ void func_800C58D8(u16 *a0, s32 a1, s32 a2) {
     func_800BB140(temp, (s16)entry[0], (s16)(entry[1] + 0x100 + entry[3] - a2));
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C599C);
+void func_800C599C(u16 *a0, s32 a1) {
+    register u32 off asm("$2");
+    register u16 *addr asm("$3");
+    u16 index;
+    u8 *entry;
+    s32 old;
+    s32 next;
+    u16 rem;
+    u16 value;
+
+    off = a1 * 2;
+    addr = (u16 *)(off + (u32)a0);
+    __asm__ __volatile__("" : "+r"(addr));
+    index = *addr;
+    if (index == 0) return;
+    entry = (u8 *)a0 + index * 2;
+    if (entry[8] != 0) {
+        value = *(u16 *)(entry + 0xA);
+        rem = (value + entry[9]) % ((entry[8] + 1) * 8);
+        old = *(volatile u16 *)(entry + 0xA) >> 3;
+        *(u16 *)(entry + 0xA) = rem;
+        next = rem >> 3;
+        if (next != old) func_800C5848(a0, a1, next);
+    } else {
+        func_800C58D8(a0, a1, entry[9]);
+    }
+}
 
 /**
  * @brief Check if an entity passes multiple flag checks.
