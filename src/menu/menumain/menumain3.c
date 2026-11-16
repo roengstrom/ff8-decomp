@@ -111,7 +111,7 @@ void func_801F7A08(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain3", func_801F7A54);
+__asm__(".globl func_801F7A54\nfunc_801F7A54:\n\t.word 0x3C028008\n\t.word 0x3C038008\n\t.word 0x90633756\n\t.word 0x00000000\n\t.word 0x10600018\n\t.word 0x244480D8\n\t.word 0x9082FFC2\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400014\n\t.word 0x2402FFFF\n\t.word 0x84840010\n\t.word 0x00000000\n\t.word 0x28820064\n\t.word 0x14400005\n\t.word 0x24030064\n\t.word 0x28820C1D\n\t.word 0x10400002\n\t.word 0x24030C1C\n\t.word 0x00801821\n\t.word 0x00602021\n\t.word 0x3C0251EB\n\t.word 0x3442851F\n\t.word 0x00820018\n\t.word 0x000417C3\n\t.word 0x00002810\n\t.word 0x00051943\n\t.word 0x0807DEB3\n\t.word 0x00621023\n\t.word 0x2402FFFF\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Scale a value by 100 and store it clamped to [100, 3100] in g_gameState.fieldVars.seedExp.
