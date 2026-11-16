@@ -1,4 +1,5 @@
 #include "common.h"
+#include "kernel.h"
 #include "input/gamepad.h"
 #include "menu.h"
 #include "psxsdk/libetc.h"
@@ -37,6 +38,7 @@ extern u8 D_80098020[];
 extern u8 D_8009B5B4[];
 extern u8 D_800A37D4[];
 extern u8 D_800ABA0C;
+extern u8 D_800ABA10[];
 extern u8 D_800D3C30[];
 extern u8 D_800D3C35;
 extern u8 D_800D3C36;
@@ -177,7 +179,11 @@ s32 func_80098798(s32 a0) {
  * @param idx Entry index in the name table (stride 10).
  * @param src Pointer to the source string.
  */
-INCLUDE_ASM("asm/ovl/battle_render/nonmatchings/battle_render", func_800988EC);
+void func_800988EC(s32 idx, u8 *src) {
+    u8 *dst = D_800ABA10 + idx * 10;
+    while ((*dst++ = *src++) != 0) {
+    }
+}
 
 /**
  * @brief Set a name table entry from one of two default strings.
@@ -352,7 +358,17 @@ void func_8009A60C(void) {
  *
  * @return Byte sum of the buffer.
  */
-INCLUDE_ASM("asm/ovl/battle_render/nonmatchings/battle_render", func_8009A630);
+s32 func_8009A630(void) {
+    s32 sum = 0;
+    u8 *p = (u8 *)&g_kernel;
+    u32 i = 0;
+
+    while (i <= 0x9E07) {
+        sum += *p++;
+        i++;
+    }
+    return sum;
+}
 
 void func_8009A664(void) {
 }

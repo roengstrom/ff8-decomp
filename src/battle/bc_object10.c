@@ -406,7 +406,15 @@ void func_800B86C0(u8 *a0, u8 *a1, u8 *a2, s32 a3) {
 void func_800B8BEC(void);
 void func_800B9078(void);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B872C);
+/**
+ * @brief Call func_800B8B60 with the first word and the following pointer.
+ *
+ * @param a0 Pointer to a word followed by a pointer argument.
+ * @return func_800B8B60's node count.
+ */
+s32 func_800B872C(s32 *a0) {
+    return func_800B8B60(a0[0], a0 + 1);
+}
 
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8754);

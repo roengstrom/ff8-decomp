@@ -18,4 +18,10 @@ void func_800B8870(u8 *a0, s32 count);
 /** @brief Allocate a handler for @c func_800B8BEC and store its parameters. */
 void func_800B8F4C(s32 a0);
 
+/** @brief Call @c func_800B8B60 with the first word and following pointer. */
+s32 func_800B872C(s32 *a0);
+
+/** @brief Count nodes after the first two in a doubly-indirect list. */
+s32 func_800B8B60(s32 a0, s32 *a1);
+
 #endif /* BATTLE_BC_OBJECT10_H */
