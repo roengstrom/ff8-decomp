@@ -136,7 +136,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", S_SIA_OBJ_30);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetIRQCallback);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", func_8003E314);
+void InterruptCallback(s32, s32);
+
+void func_8003E314(s32 a0) {
+    InterruptCallback(9, a0);
+}
+
+__attribute__((section(".text"))) u8 func_8003E314_pad[0xC] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuRead);
 
