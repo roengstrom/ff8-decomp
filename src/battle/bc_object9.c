@@ -1673,7 +1673,27 @@ void func_800B36D8(void) {
     D_800EEED8 = (u8 *)getScratchAddr(0);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B36E8);
+u8 *func_800B36E8(u8 *a0) {
+    u8 *next = *(u8 **)(a0 + 0x8C);
+    u8 *start;
+    u8 *min;
+
+    if (next == 0) {
+        return a0;
+    }
+    min = a0;
+    start = a0;
+    do {
+        a0 = *(u8 **)(a0 + 0x8C);
+        if (a0 == 0) {
+            return start;
+        }
+        if (a0 < min) {
+            min = a0;
+        }
+    } while (a0 != start);
+    return min;
+}
 
 void func_800B3738(void) {
     s32 i;
