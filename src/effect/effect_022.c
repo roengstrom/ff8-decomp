@@ -132,7 +132,23 @@ void func_801A6FCC(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A700C);
+/**
+ * @brief Spawn and initialize a child effect task, then advance pc.
+ */
+void func_801A700C(EffectEntity *arg0) {
+    typedef struct { s32 w[4]; } PosCopy;
+    EffectEntity *child;
+    PosCopy *dst;
+
+    if (effectStepCounter(arg0) != 0) {
+        child = effectSpawnTask(&D_801EC688, func_801A6F20, 0x70, arg0);
+        child->unk068 = arg0->unk068;
+        dst = (PosCopy *)&child->unk030;
+        *dst = *(PosCopy *)&arg0->unk030;
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 void func_801A7098(void) {
 }
@@ -186,7 +202,20 @@ static void func_801A764C(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A76FC);
+/**
+ * @brief Ramp two render fields and advance pc when the second clamps.
+ */
+void func_801A76FC(EffectEntity *arg0) {
+    D_801F3118.unk0F2 += 0x40;
+    if (D_801F3118.unk0F2 > 0x300) {
+        D_801F3118.unk0F2 = 0x300;
+    }
+    D_801F3118.unk0CE += 0x200;
+    if (D_801F3118.unk0CE >= 0x1000) {
+        D_801F3118.unk0CE = 0x1000;
+        arg0->pc++;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A776C);
 
@@ -483,7 +512,15 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A88F0);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A896C);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A89F0);
+/**
+ * @brief Spawn the 0x38-stride task once unk024 reaches 0x22, then advance pc.
+ */
+void func_801A89F0(EffectEntity *arg0) {
+    if (arg0->unk024 >= 0x22) {
+        effectSpawnTask(&D_801E4338, func_801A7878, 0x38, arg0);
+        arg0->pc++;
+    }
+}
 
 static void func_801A8A50(EffectEntity *arg0) {
     if (arg0->unk080 == 1) {
