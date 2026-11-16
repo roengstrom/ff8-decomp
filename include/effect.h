@@ -58,9 +58,11 @@ typedef struct EffectModel {
     /** 0x64 */ u8 pad064[0x78 - 0x64];
     /** 0x78 */ SVECTOR unk078;
     /** 0x80 */ s16 unk080;
-    /** 0x82 */ u8 pad082[0x86 - 0x82];
+    /** 0x82 */ u16 unk082;
+    /** 0x84 */ u8 pad084[0x86 - 0x84];
     /** 0x86 */ s16 unk086;
-    /** 0x88 */ u8 pad088[0x100 - 0x88];
+    /** 0x88 */ s16 unk088;
+    /** 0x8A */ u8 pad08A[0x100 - 0x8A];
 } EffectModel; /* >= 0x100 */
 
 /** @brief One member of an animated part list; stride 24. */
@@ -279,7 +281,8 @@ typedef struct EffectEntity {
     /* 0x6C */ s16 unk06C;
     /* 0x6E */ u8 pad06E[0x70 - 0x6E];
     /* 0x70 */ BattleSpriteAnim *unk070;
-    /* 0x74 */ u8 pad074[0x78 - 0x74];
+    /* 0x74 */ s16 unk074;
+    /* 0x76 */ s16 unk076;
     /* 0x78 */ s16 unk078;
     /* 0x7A */ s16 unk07A;
     /* 0x7C */ s16 unk07C;
