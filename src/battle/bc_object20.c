@@ -112,7 +112,18 @@ s32 func_800DA61C(void) {
     return *(s32 *)D_8010305C;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA62C);
+/**
+ * @brief Return one of two halfwords based on a0.
+ *
+ * @param a0 Zero selects D_80103160; nonzero selects D_80103162.
+ * @return The selected halfword.
+ */
+u16 func_800DA62C(s32 a0) {
+    if (a0 == 0) {
+        return *(u16 *)D_80103160;
+    }
+    return *(u16 *)D_80103162;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA650);
 
