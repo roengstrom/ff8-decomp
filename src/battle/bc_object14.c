@@ -19,6 +19,9 @@ extern u8 D_800EEED4;
 s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
+void func_800AD50C(s32);
+s32 func_800C42FC(void);
+void func_800BAD28(void *);
 void func_800B7D20(s32);
 void func_800BB140(u16 *, s32, s32);
 void sndEnableReverb(s32);
@@ -277,7 +280,20 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5F98);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C60A0);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6198);
+void func_800C6198(BattleEffectSlot *a0) {
+    if (((u8 *)a0)[6] == 0) {
+        func_800AD50C(a0 - D_800EF2D0);
+        if (((u8 *)a0)[4] == 0x8F) {
+            *(u16 *)a0 = 0;
+            ((u8 *)a0)[5] = 0;
+        }
+        ((u8 *)a0)[6]++;
+    } else if (func_800C42FC() == 0 && D_800F02F4[0] == 0) {
+        func_800BAD28(*(void **)((u8 *)a0 + 0x64));
+        *(u16 *)a0 = 0;
+        ((u8 *)a0)[5] = 0;
+    }
+}
 
 /**
  * @brief Update animation frame counter with optional palette reset.
