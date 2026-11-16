@@ -353,7 +353,29 @@ void func_800C5E68(u8 *a0) {
 }
 
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5F98);
+void func_800C5F98(u8 *a0) {
+    s32 count = a0[6];
+    s32 level;
+
+    if (count < 15) {
+        level = (count << 12) / 15;
+        SetFarColor(0, 0, 0);
+        DpqColor(&D_800E3D10, level, (CVECTOR *)(a0 + 0x28));
+        a0[0x2B] = 2;
+        SetFarColor(0, 0, 0);
+        DpqColor(&D_800E3E80, level, (CVECTOR *)(a0 + 0x2C));
+        a0[0x2F] = 0x32;
+        a0[7] = 0;
+    } else {
+        *(s32 *)(a0 + 0x28) = 0;
+        a0[5] = 0;
+        *(u16 *)a0 |= 4;
+        *(u16 *)(a0 + 2) |= 0x80;
+    }
+    if (!(D_800EEC5C & 1)) {
+        a0[6]++;
+    }
+}
 
 void func_800C60A0(BattleEffectSlot *a0) {
     if (((u8 *)a0)[6] < 15) {
