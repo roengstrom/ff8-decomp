@@ -226,7 +226,7 @@ void NormalColor3(void *a0, void *a1, void *a2, void *a3,
         : : "r"(a0), "r"(a1), "r"(a2), "r"(a3) : "$8", "$9", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColorDpq);
+void NormalColorDpq(void *v, void *n, s32 c, void *out) { __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tlwc2 $6, 0($5)\n\tmtc2 $6, $8\n\tnop\n\t.word 0x4AE80413\n\tswc2 $22, 0($7)"); }
 
 void NormalColorDpq3(void *a0, void *a1, void *a2, void *a3,
                       u32 p, void *o0, void *o1, void *o2) {
@@ -323,7 +323,7 @@ void LightColor(void *a0, void *a1) {
         : : "r"(a0), "r"(a1) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColorLight);
+void DpqColorLight(void *v, void *n, s32 c, void *out) { __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tlwc2 $6, 0($5)\n\tmtc2 $6, $8\n\tnop\n\t.word 0x4A680029\n\tswc2 $22, 0($7)"); }
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor3);
 
@@ -411,7 +411,13 @@ __attribute__((section(".text"))) u8 NormalClip_pad[12] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotColorDpq);
+s32 RotColorDpq(void *v, void *n, void *c, void *sxy, void *p, s32 *flag) {
+    register s32 r asm("$2");
+    __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tnop\n\t.word 0x4A180001\n\tlw $8, 0x14($29)\n\tcfc2 $2, $31\n\tswc2 $14, 0($7)\n\tsw $2, 0($8)\n\tlwc2 $0, 0($5)\n\tlwc2 $1, 4($5)\n\tlwc2 $6, 0($6)\n\tnop\n\t.word 0x4AE80413\n\tlw $8, 0x10($29)\n\tnop\n\tmfc2 $2, $19\n\tswc2 $22, 0($8)");
+    return r >> 2;
+}
+
+__attribute__((section(".text"))) u8 RotColorDpq_pad[4] = {0};
 
 typedef struct { s16 m[3][3]; s32 t[3]; } TransposeMatrix_t;
 
