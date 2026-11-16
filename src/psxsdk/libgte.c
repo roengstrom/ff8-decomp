@@ -282,7 +282,7 @@ void NormalColorCol3(void *a0, void *a1, void *a2, void *a3,
         : : "r"(a0), "r"(a1), "r"(a2), "r"(a3) : "$8", "$9", "$10", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ColorDpq);
+void ColorDpq(void *v, void *p, s32 q, void *out) { __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tlwc2 $6, 0($5)\n\tmtc2 $6, $8\n\tnop\n\t.word 0x4B280414\n\tswc2 $22, 0($7)"); }
 
 void ColorCol(void *a0, void *a1, void *a2) {
     __asm__ volatile(
@@ -327,7 +327,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColorLight);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor3);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Intpl);
+void Intpl(void *v, s32 p, void *out) { __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tmtc2 $5, $8\n\tnop\n\t.word 0x4A980011\n\tswc2 $22, 0($6)"); }
 
 void *Square12(void *src, void *dst) {
     __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tnop\n\t.word 0x4AA80428\n\tswc2 $25, 0($5)\n\tswc2 $26, 4($5)\n\tswc2 $27, 8($5)");
@@ -351,11 +351,13 @@ s32 AverageZ4(s32 a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", OuterProduct12);
+void OuterProduct12(void *a, void *b, void *c) { __asm__ __volatile__("cfc2 $13, $0\n\tcfc2 $14, $2\n\tcfc2 $15, $4\n\tlw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tctc2 $8, $0\n\tctc2 $9, $2\n\tctc2 $10, $4\n\tlwc2 $11, 8($5)\n\tlwc2 $9, 0($5)\n\tlwc2 $10, 4($5)\n\tnop\n\t.word 0x4B78000C\n\tswc2 $25, 0($6)\n\tswc2 $26, 4($6)\n\tswc2 $27, 8($6)\n\tctc2 $13, $0\n\tctc2 $14, $2\n\tctc2 $15, $4"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", OuterProduct0);
+void OuterProduct0(void *a, void *b, void *c) { __asm__ __volatile__("cfc2 $13, $0\n\tcfc2 $14, $2\n\tcfc2 $15, $4\n\tlw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tctc2 $8, $0\n\tctc2 $9, $2\n\tctc2 $10, $4\n\tlwc2 $11, 8($5)\n\tlwc2 $9, 0($5)\n\tlwc2 $10, 4($5)\n\tnop\n\t.word 0x4B70000C\n\tswc2 $25, 0($6)\n\tswc2 $26, 4($6)\n\tswc2 $27, 8($6)\n\tctc2 $13, $0\n\tctc2 $14, $2\n\tctc2 $15, $4"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Lzc);
+s32 Lzc(s32 v) { register s32 r asm("$2"); __asm__ __volatile__("mtc2 $4, $30\n\tnop\n\tnop\n\tmfc2 $2, $31"); return r; }
+
+__attribute__((section(".text"))) u8 Lzc_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransSV);
 
@@ -385,7 +387,9 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers3);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTrans);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalClip);
+s32 NormalClip(s32 a, s32 b, s32 c) { register s32 r asm("$2"); __asm__ __volatile__("mtc2 $4, $12\n\tmtc2 $6, $14\n\tmtc2 $5, $13\n\tnop\n\tnop\n\t.word 0x4B400006\n\tmfc2 $2, $24"); return r; }
+
+__attribute__((section(".text"))) u8 NormalClip_pad[12] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers4);
 
