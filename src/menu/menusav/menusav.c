@@ -2638,7 +2638,19 @@ s32 func_801EB270(s32 a0, s32 a1) {
  * @param a0 BCD-encoded value.
  * @return Decimal value, or 100 if input is zero.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB2B8); /* 0x2C */
+s32 func_801EB2B8(s32 a0)
+{
+  int nonzero;
+  int shift;
+  nonzero = a0 != 0;
+  if (nonzero)
+  {
+    shift = 4;
+    nonzero = (2 * (a0 >> shift)) * 5;
+    return nonzero + (a0 & 0xF);
+  }
+  return 0x64;
+}
 /**
  * @brief Convert save checksum to packed color value.
  *
