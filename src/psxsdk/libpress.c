@@ -1,12 +1,39 @@
 #include "common.h"
 
 extern s32 *D_8005DB10;
+extern u32 D_8005D9D0[], D_8005DA10[], D_8005DA54[];
 s32 ResetCallback(void);
 void LIBPRESS_OBJ_2C0(s32);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTReset);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTGetEnv);
+u8 *DecDCTGetEnv(u8 *env) {
+    register u32 *src asm("$5");
+    register u32 *dst asm("$6");
+    register u32 val asm("$2");
+    register s32 n asm("$3");
+    register s32 end asm("$7");
+
+    dst = (u32 *)env;
+    src = D_8005D9D0;
+    n = 15;
+    end = -1;
+    do { val = *src++; n--; *dst++ = val; } while (n != end);
+
+    dst = (u32 *)(env + 0x40);
+    src = D_8005DA10;
+    n = 15;
+    end = -1;
+    do { val = *src++; n--; *dst++ = val; } while (n != end);
+
+    dst = (u32 *)(env + 0x80);
+    src = D_8005DA54;
+    n = 31;
+    end = -1;
+    do { val = *src++; n--; *dst++ = val; } while (n != end);
+
+    return env;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTPutEnv);
 
