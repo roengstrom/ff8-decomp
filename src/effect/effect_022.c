@@ -323,7 +323,23 @@ void func_801A8094(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A809C);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A813C);
+/**
+ * @brief Clear pos.vx and the level/color fields of four battle tints.
+ */
+void func_801A813C(EffectEntity *arg0) {
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    arg0->pos.vx = 0;
+    for (i = 0; i < 4; i++) {
+        tint->level = 0;
+        tint->b = 0;
+        tint->g = 0;
+        tint->r = 0;
+        tint++;
+    }
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8184);
 
@@ -456,7 +472,14 @@ void func_801A8C00(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8C14);
+/**
+ * @brief Spawn the effect's 0x8C-stride task and advance pc.
+ */
+void func_801A8C14(EffectEntity *arg0) {
+    arg0->unk063 = 1;
+    effectSpawnTask(&D_801E40F8, func_801A8ACC, 0x8C, arg0);
+    arg0->pc++;
+}
 
 /**
  * @brief Step unk02A while below unk058, otherwise advance pc.
