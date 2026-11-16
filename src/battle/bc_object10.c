@@ -663,7 +663,26 @@ s32 func_800B8B60(s32 a0, s32 *a1) {
     return count;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8B98);
+void func_800B8B98(s32 a0, u8 **list) {
+    u8 *head = *list;
+    u8 *node;
+    u8 **cur;
+
+    if (head == 0) {
+        return;
+    }
+    node = *(u8 **)head;
+    if (node == 0) {
+        return;
+    }
+    *(u8 **)head = *(u8 **)node;
+    *(u8 **)node = 0;
+    cur = list;
+    do {
+        cur = (u8 **)*cur;
+    } while (*cur != 0);
+    *cur = node;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8BEC);
 
