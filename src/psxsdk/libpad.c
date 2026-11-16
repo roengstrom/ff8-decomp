@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern u8 *D_800565B8;
+extern u8 D_8008A4C0[];
+
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadEnableCom);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003987C);
@@ -24,7 +27,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003A1F8);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003A470);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003A500);
+void func_8003A500(void) {
+    register u8 *p asm("$3");
+
+    __asm__ __volatile__(
+        "lui %0, %%hi(D_800565B8)\n\t"
+        "lw %0, %%lo(D_800565B8)(%0)"
+        : "=r"(p));
+    __asm__ __volatile__("nop");
+    while ((*(volatile u16 *)(p + 4) & 2) == 0) {
+    }
+}
+
+__attribute__((section(".text"))) u8 func_8003A500_pad[0xC] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003A534);
 
@@ -287,7 +302,15 @@ s32 func_8003C228(u8 *ptr) {
     return 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C260);
+u8 *func_8003C260(s32 a0) {
+    u8 *p = D_8008A4C0;
+
+    __asm__ __volatile__("" : "+r"(p));
+    if (a0 & 0xF0) p += 0xF0;
+    return p;
+}
+
+__attribute__((section(".text"))) u8 func_8003C260_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C284);
 
@@ -297,7 +320,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C3C8);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C62C);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C70C);
+s32 func_8003C70C(u8 *a0) {
+    register s32 v0 asm("$2");
+    register s32 v1 asm("$3");
+
+    v0 = *(u16 *)(a0 + 0xE6);
+    if (v0 == 0) return 1;
+    v1 = a0[0x46];
+    v0 = 0xFF;
+    if (v1 == v0) return 0;
+    return 1;
+}
+
+__attribute__((section(".text"))) u8 func_8003C70C_pad[0xC] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C744);
 
