@@ -391,7 +391,26 @@ void func_801E60E4(s32 a0) {
  * @param a2 Amount to subtract from value
  */
 void func_801E6114(u8 *arg0, s32 arg1, s32 arg2) {
-    __asm__ __volatile__(".word 0x00004021\n\t.word 0x24870001\n\t.word 0x90820000\n\t.word 0x90E30000\n\t.word 0x14A20009\n\t.word 0x00661823\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x00001821\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0xA0800000\n\t.word 0x08079858\n\t.word 0xA0E30000\n\t.word 0x25080001\n\t.word 0x24E70002\n\t.word 0x290200C6\n\t.word 0x1440FFF0\n\t.word 0x24840002");
+    register s32 i asm("$8") = 0;
+    register u8 *a asm("$4") = arg0;
+    register u8 *b asm("$7") = arg0 + 1;
+
+    do {
+        register s32 ca asm("$2");
+        register s32 cb asm("$3");
+        s32 v;
+        __asm__ __volatile__("lbu %0, 0($4)\n\tlbu %1, 0($7)" : "=r"(ca), "=r"(cb));
+        v = cb - arg2;
+        if (arg1 == ca) {
+            if (v < 0) v = 0;
+            if (v == 0) *a = 0;
+            *b = (u8)v;
+            return;
+        }
+        i++;
+        b += 2;
+        a += 2;
+    } while (i < 0xC6);
 }
 
 /**
