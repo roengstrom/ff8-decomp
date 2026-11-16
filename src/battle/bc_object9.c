@@ -1379,7 +1379,22 @@ void func_800B2A00(void *header, void *data, s32 stride, s32 count) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B2A38);
+u8 *func_800B2A38(u8 *a0) {
+    s16 count = *(s16 *)(a0 + 0xE);
+    u8 *p = *(u8 **)(a0 + 0x8);
+    s32 i = 0;
+
+    if (count > 0) {
+        do {
+            if ((*(u16 *)p & 1) == 0) {
+                return p;
+            }
+            i++;
+            p += *(s16 *)(a0 + 0xC);
+        } while (i < count);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B2A84);
 

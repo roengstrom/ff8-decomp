@@ -417,7 +417,23 @@ s32 func_800B872C(s32 *a0) {
 }
 
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8754);
+u8 *func_800B8754(u8 *a0) {
+    s16 count = *(s16 *)(a0 + 0xC);
+    s32 i = 0;
+
+    if (count > 0) {
+        u8 *p = *(u8 **)(a0 + 0x8);
+
+        do {
+            if (p[1] == 0) {
+                return p;
+            }
+            i++;
+            p += 0xC;
+        } while (i < count);
+    }
+    return 0;
+}
 
 /**
  * @brief Check availability and register entity with tag byte.
@@ -430,7 +446,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8754);
  * @param a1 Tag byte to store at result offset 1.
  */
 void func_800B8798(s32 *a0, s32 a1) {
-    s32 val = func_800B8754();
+    s32 val = (s32)func_800B8754((u8 *)a0);
     if (val != 0) {
         u8 *result = (u8 *)func_800B8944(*a0, (s32)a0 + 4, val);
         result[1] = a1;
