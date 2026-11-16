@@ -74,13 +74,23 @@ void LoadAverage0(void *v0, void *v1, s32 p0, s32 p1, void *out) {
     __asm__ __volatile__("mtc2 $6, $8\n\tlwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tnop\n\t.word 0x4B90003D\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tlwc2 $9, 0($5)\n\tlwc2 $10, 4($5)\n\tlwc2 $11, 8($5)\n\tnop\n\t.word 0x4BA0003E\n\tlw $8, 0x10($29)\n\tnop\n\tswc2 $9, 0($8)\n\tswc2 $10, 4($8)\n\tswc2 $11, 8($8)");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverageShort12);
+void LoadAverageShort12(void *v0, void *v1, s32 p0, s32 p1, void *out) {
+    __asm__ __volatile__("lw $8, 0($4)\n\tlw $10, 4($4)\n\tsra $9, $8, 16\n\tandi $8, $8, 0xFFFF\n\tandi $10, $10, 0xFFFF\n\tmtc2 $6, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tmtc2 $10, $11\n\tnop\n\t.word 0x4B98003D\n\tlw $8, 0($5)\n\tlw $10, 4($5)\n\tsra $9, $8, 16\n\tandi $8, $8, 0xFFFF\n\tandi $10, $10, 0xFFFF\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tmtc2 $10, $11\n\tnop\n\t.word 0x4BA8003E\n\tmfc2 $8, $9\n\tmfc2 $9, $10\n\tandi $8, $8, 0xFFFF\n\tsll $9, $9, 16\n\tor $8, $8, $9\n\tlw $13, 0x10($29)\n\tmfc2 $10, $11\n\tsw $8, 0($13)\n\tsw $10, 4($13)");
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverageShort0);
+void LoadAverageShort0(void *v0, void *v1, s32 p0, s32 p1, void *out) {
+    __asm__ __volatile__("lw $8, 0($4)\n\tlw $10, 4($4)\n\tsra $9, $8, 16\n\tandi $8, $8, 0xFFFF\n\tandi $10, $10, 0xFFFF\n\tmtc2 $6, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tmtc2 $10, $11\n\tnop\n\t.word 0x4B90003D\n\tlw $8, 0($5)\n\tlw $10, 4($5)\n\tsra $9, $8, 16\n\tandi $8, $8, 0xFFFF\n\tandi $10, $10, 0xFFFF\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tmtc2 $10, $11\n\tnop\n\t.word 0x4BA0003E\n\tmfc2 $8, $9\n\tmfc2 $9, $10\n\tandi $8, $8, 0xFFFF\n\tsll $9, $9, 16\n\tor $8, $8, $9\n\tlw $13, 0x10($29)\n\tmfc2 $10, $11\n\tsw $8, 0($13)\n\tsw $10, 4($13)");
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverageByte);
+void LoadAverageByte(void *v0, void *v1, s32 p0, s32 p1, void *out) {
+    __asm__ __volatile__("lbu $8, 0($4)\n\tlbu $9, 1($4)\n\tmtc2 $6, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tnop\n\t.word 0x4B90003D\n\tlbu $8, 0($5)\n\tlbu $9, 1($5)\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\taddiu $11, $0, 0xC\n\t.word 0x4BA0003E\n\tlw $13, 0x10($29)\n\tmfc2 $8, $25\n\tmfc2 $9, $26\n\tsrav $8, $8, $11\n\tsrav $9, $9, $11\n\tsb $8, 0($13)\n\tsb $9, 1($13)");
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverageCol);
+void LoadAverageCol(void *v0, void *v1, s32 p0, s32 p1, void *out) {
+    __asm__ __volatile__("lbu $8, 0($4)\n\tlbu $9, 1($4)\n\tlbu $10, 2($4)\n\tmtc2 $6, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tmtc2 $10, $11\n\tnop\n\t.word 0x4B90003D\n\tlbu $8, 0($5)\n\tlbu $9, 1($5)\n\tlbu $10, 2($5)\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tmtc2 $8, $9\n\tmtc2 $9, $10\n\tmtc2 $10, $11\n\taddiu $11, $0, 0xC\n\t.word 0x4BA0003E\n\tlw $13, 0x10($29)\n\tmfc2 $8, $25\n\tmfc2 $9, $26\n\tmfc2 $10, $27\n\tsrav $8, $8, $11\n\tsrav $9, $9, $11\n\tsrav $10, $10, $11\n\tsb $8, 0($13)\n\tsb $9, 1($13)\n\tsb $10, 2($13)");
+}
+
+__attribute__((section(".text"))) u8 LoadAverageCol_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SquareRoot12);
 
