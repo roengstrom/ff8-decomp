@@ -128,8 +128,23 @@ s32 func_801E5A88(void) {
  * @param a1 Pointer to u16 offset into the string table
  * @param a2 Output buffer pointer
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5A94);
+void func_801E5A94(s32 a0, u16 *a1, u8 *a2) {
+    unsigned int new_var;
+    u8 *src;
+    u8 *dst;
 
+    dst = a2;
+    src = (u8 *)(func_801E5A88() + *a1);
+    while (1) {
+        new_var = *src++;
+        a0 = new_var;
+        if (a0 == 2) {
+            break;
+        }
+        *dst++ = a0;
+    }
+    copyString(dst, src);
+}
 /**
  * @brief Filter string data from extension table, removing sentinel bytes.
  *
