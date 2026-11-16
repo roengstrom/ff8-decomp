@@ -2,6 +2,10 @@
 
 extern u16 *D_8005D554;
 extern s32 D_8005D56C[];
+extern s32 *D_8005D59C;
+extern s32 D_8005D5A0[];
+void INTR_DMA_OBJ_4C(void);
+void INTR_DMA_OBJ_1CC(void);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", VSync);
 
@@ -176,7 +180,21 @@ void INTR_VB_OBJ_F0(s32 *a0, s32 a1) {
 
 __attribute__((section(".text"))) u8 INTR_VB_OBJ_F0_pad[0xC] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", startIntrDMA);
+void (*startIntrDMA(void))(s32, s32) {
+    register void (*ret)(s32, s32) asm("$2");
+    register s32 *p asm("$2");
+    register s32 a0v asm("$4");
+
+    INTR_DMA_OBJ_278(D_8005D5A0, 8);
+    a0v = 3;
+    p = D_8005D59C;
+    __asm__ __volatile__("" : "+r"(p));
+    *p = 0;
+    InterruptCallback(a0v, INTR_DMA_OBJ_4C);
+    ret = (void (*)(s32, s32))INTR_DMA_OBJ_1CC;
+    __asm__ __volatile__("" : "+r"(ret));
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_DMA_OBJ_4C);
 
