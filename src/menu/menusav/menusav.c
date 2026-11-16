@@ -2406,7 +2406,9 @@ void func_801E98C8(void *arg0, s32 arg1) {
     __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0x24040020\n\t.word 0xAFBF0024\n\t.word 0x0C078B24\n\t.word 0xAFB1001C\n\t.word 0x00408821\n\t.word 0x0C00B9E9\n\t.word 0x02202021\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x24060082\n\t.word 0x00C23023\n\t.word 0x000617C2\n\t.word 0x00C23021\n\t.word 0x00063043\n\t.word 0x24C6008A\n\t.word 0x2407000D\n\t.word 0x24020007\n\t.word 0xAFB10010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x3C090006\n\t.word 0x3529008A\n\t.word 0x3C080016\n\t.word 0x35080082\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x3C038020\n\t.word 0x8C473848\n\t.word 0x2462AB00\n\t.word 0xA0400010\n\t.word 0xA0400011\n\t.word 0xAC69AB00\n\t.word 0x0C07BE6B\n\t.word 0xAC480004\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028");
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E9988); /* 0xA8 */
+void func_801E9988(void *arg0, s32 arg1) {
+    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0x00C01021\n\t.word 0xAFB20020\n\t.word 0x3C128020\n\t.word 0xAFBF0024\n\t.word 0xAFB00018\n\t.word 0x8C830020\n\t.word 0x00000000\n\t.word 0x10600009\n\t.word 0x2650AB00\n\t.word 0x02202021\n\t.word 0x00402821\n\t.word 0x24060028\n\t.word 0x24070026\n\t.word 0x24020007\n\t.word 0xAFA30010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x3C08001D\n\t.word 0x3508001E\n\t.word 0x3C03001A\n\t.word 0x34630144\n\t.word 0x02202021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24020055\n\t.word 0xA2020010\n\t.word 0xA2000011\n\t.word 0xAE48AB00\n\t.word 0x0C07BE6B\n\t.word 0xAE030004\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028");
+}
 
 /**
  * @brief Render a centered text string in the save menu.
