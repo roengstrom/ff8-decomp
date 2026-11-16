@@ -15,6 +15,8 @@ extern u8 D_801E8D80[];
 extern u8 D_801E8C20[];
 extern u8 D_801E9600[];
 s32 func_801E7D88(s32, s32, s32, s32, s32);
+extern u8 *getMagicNamePtr(s32 magicId);
+u8 *getItemName(s32 itemId);
 s32 copyString(u8 *dst, u8 *src);
 
 /**
@@ -70,10 +72,26 @@ u8 *func_801E595C(u8 *a0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E59A0);
+u8 *func_801E59A0(s32 a0, u8 *a1) {
+    s32 type;
+    u8 value;
+
+    type = a0;
+    value = a1[5];
+    switch (type) {
+    case 2:
+        return getMagicNamePtr(value);
+    case 0:
+    case 1:
+    case 3:
+        return getItemName(value);
+    case 4:
+        return func_80023A54(value);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5A1C);
-
 /**
  * @brief Return pointer to extended menu data area.
  *
