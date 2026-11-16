@@ -325,7 +325,9 @@ void LightColor(void *a0, void *a1) {
 
 void DpqColorLight(void *v, void *n, s32 c, void *out) { __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tlwc2 $6, 0($5)\n\tmtc2 $6, $8\n\tnop\n\t.word 0x4A680029\n\tswc2 $22, 0($7)"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor3);
+void DpqColor3(void *a, void *b, void *c, s32 col, void *o0, void *o1, void *o2) {
+    __asm__ __volatile__("lwc2 $20, 0($4)\n\tlwc2 $21, 0($5)\n\tlwc2 $22, 0($6)\n\tlwc2 $6, 0($6)\n\tmtc2 $7, $8\n\tnop\n\t.word 0x4AF8002A\n\tlw $8, 0x10($29)\n\tlw $9, 0x14($29)\n\tlw $10, 0x18($29)\n\tswc2 $20, 0($8)\n\tswc2 $21, 0($9)\n\tswc2 $22, 0($10)");
+}
 
 void Intpl(void *v, s32 p, void *out) { __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tmtc2 $5, $8\n\tnop\n\t.word 0x4A980011\n\tswc2 $22, 0($6)"); }
 
