@@ -2067,7 +2067,11 @@ void func_801E68BC(s32 a0, s32 a1) {
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6918); /* 0x168 */
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6A80); /* 0x9C */
+void func_801F4168(s32, s32, s32, s32, s32, s32, s32);
+
+void func_801E6A80(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0xAFB3002C\n\t.word 0x00809821\n\t.word 0xAFB20028\n\t.word 0x00A09021\n\t.word 0xAFB00020\n\t.word 0x00E08021\n\t.word 0x00101040\n\t.word 0x00501021\n\t.word 0x00021080\n\t.word 0x00501021\n\t.word 0x00021080\n\t.word 0x02028021\n\t.word 0xAFB10024\n\t.word 0x24111000\n\t.word 0x28C20008\n\t.word 0x10400002\n\t.word 0xAFBF0030\n\t.word 0x00068A40\n\t.word 0x0C078B24\n\t.word 0x2404001A\n\t.word 0x02602021\n\t.word 0x26030044\n\t.word 0xAFA30010\n\t.word 0x24030057\n\t.word 0x02402821\n\t.word 0x00403021\n\t.word 0x240700C0\n\t.word 0xAFB10014\n\t.word 0x0C07D05A\n\t.word 0xAFA30018\n\t.word 0x8FBF0030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0038");
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6B1C); /* 0xC4 */
 
