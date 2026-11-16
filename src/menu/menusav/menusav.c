@@ -2815,7 +2815,20 @@ s32 func_801EB5F0(s32 key1, s32 key2, s32 count, u8 *table) {
     return 1;
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB630); /* 0x84 */
+void func_801EB630(u8 *arg0, s32 arg1) {
+    u8 *out = arg0 + (arg1 * 2);
+    register u32 s0 asm("$16");
+    register u32 s1 asm("$17");
+
+    do {
+        s0 = (u32)func_801EB578(*(u16 *)(arg0 + 0x10), *(u16 *)(arg0 + 0x12));
+        s1 = s0 >> 8;
+        s0 &= 0xFF;
+    } while (func_801EB5F0(s0, s1, 8, arg0 + 0x18) == 0);
+
+    out[0x18] = (u8)s0;
+    out[0x19] = (u8)s1;
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB6B4); /* 0xB4 */
 
