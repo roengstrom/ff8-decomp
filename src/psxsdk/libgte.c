@@ -145,7 +145,7 @@ void SetRGBfifo(void *a0, void *a1, void *a2) {
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetIR123);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetIR0);
+void SetIR0(s32 val) { __asm__ __volatile__("mtc2 $4, $8"); }
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetSZfifo3);
 
@@ -157,11 +157,11 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetRii);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetMAC123);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetData32);
+void SetData32(s32 val) { __asm__ __volatile__("mtc2 $4, $30"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetDQA);
+void SetDQA(s32 val) { __asm__ __volatile__("ctc2 $4, $27"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetDQB);
+void SetDQB(s32 val) { __asm__ __volatile__("ctc2 $4, $28"); }
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ReadGeomOffset);
 
@@ -171,7 +171,9 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetFarColor);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetGeomOffset);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetGeomScreen);
+void SetGeomScreen(s32 val) { __asm__ __volatile__("ctc2 $4, $26"); }
+
+__attribute__((section(".text"))) u8 SetGeomScreen_pad[4] = {0};
 
 void LocalLight(void *a0, void *a1) {
     __asm__ volatile(
