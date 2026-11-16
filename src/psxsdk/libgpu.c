@@ -271,7 +271,10 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SYS_OBJ_2FE4);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", GPU_cw);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", OpenTIM);
+s32 OpenTIM(u32 *addr) {
+    *(u32 **)0x8008E4D0 = addr;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", ReadTIM);
 
