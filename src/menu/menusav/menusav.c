@@ -1959,11 +1959,33 @@ void func_801E5B70(s32 a0, s32 a1, s32 a2) {
  * @param a3 Fourth render parameter (0x14 added).
  * @param stack_arg Save slot index for func_801E2800.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5BCC); /* 0x6C */
+void func_801F3824(void *, void *, s32, s32, u32);
+
+void func_801E5BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    register s32 s3 asm("$19") = arg0;
+    register s32 s2 asm("$18") = arg1;
+    register s32 s0 asm("$16") = arg2 + 0x100;
+    register s32 s1 asm("$17") = arg3 + 0x14;
+    u8 *p = (u8 *)func_801E2800(arg4);
+    func_801F3824((void *)s3, (void *)s2, s0, s1, *(u32 *)(p + 0xC));
+}
+
+
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5C38); /* 0xCC */
 
+
+
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5D04); /* 0xC0 */
+
+void func_801E5DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    register s32 s3 asm("$19") = arg0;
+    register s32 s2 asm("$18") = arg1;
+    register s32 s0 asm("$16") = arg2 + 0x100;
+    register s32 s1 asm("$17") = arg3 + 8;
+    u8 *p = (u8 *)func_801E2800(arg4);
+    func_801F3270((void *)s3, (void *)s2, s0, s1, *(u32 *)(p + 0x10));
+}
 
 /**
  * @brief Look up save slot data and render with func_801F3270.
@@ -1978,7 +2000,7 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5D04); /* 0xC0 */
  * @param a3 Fourth render parameter (0x8 added).
  * @param stack_arg Save slot index for func_801E2800.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5DC4); /* 0x6C */
+
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5E30); /* 0xB0 */
 
