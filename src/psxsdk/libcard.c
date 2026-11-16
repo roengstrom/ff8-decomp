@@ -20,6 +20,7 @@ void ChangeClearPAD(s32);
 void StartCARD2(void);
 void StopCARD2(void);
 void func_8004DB94(void);
+void PATCH_OBJ_70(void);
 
 void func_8004D930(void) {
     EnterCriticalSection();
@@ -51,7 +52,24 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", _patch_card);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", _patch_card2);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", _copy_memcard_patch);
+void _copy_memcard_patch(void) {
+    register u32 *dst asm("$2");
+    register u32 *end asm("$9");
+    register u32 *src asm("$10");
+
+    dst = (u32 *)0xDF80;
+    src = (u32 *)((u8 *)StopCARD2 + 0x10);
+    end = (u32 *)PATCH_OBJ_70;
+    do {
+        u32 v = *src;
+
+        __asm__ __volatile__("nop");
+        *dst = v;
+        __asm__ __volatile__("" : "+r"(src));
+        src++;
+        dst++;
+    } while (src != end);
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", func_8004DB94);
 
