@@ -118,7 +118,13 @@ void func_800D0714(s32 a0, s32 a1, s32 a2) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0760);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0814);
+void func_800D0814(s32 a0, u8 a1) {
+    if ((a0 & 3) >= 2) {
+        *(u8 *)0x1F8003EB = a1;
+    } else {
+        *(u8 *)0x1F8003FF = a1;
+    }
+}
 
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0844);
