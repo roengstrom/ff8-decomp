@@ -1503,7 +1503,7 @@ void func_801E48C0(TutoState *self) {
  * }
  * @endverbatim
  */
-INCLUDE_ASM("asm/ovl/menututo/nonmatchings/menututo", func_801E4BD0); /* 0xE0 */
+__asm__(".globl func_801E4BD0\nfunc_801E4BD0:\n\t.word 0x04C10002\n\t.word 0x00000000\n\t.word 0x24C6001F\n\t.word 0x00063143\n\t.word 0x24080340\n\t.word 0x00005821\n\t.word 0x0160C021\n\t.word 0x01605021\n\t.word 0x240F0005\n\t.word 0x01407021\n\t.word 0x01406821\n\t.word 0x24A70012\n\t.word 0x3C03E100\n\t.word 0x34630400\n\t.word 0x01004821\n\t.word 0x310203FF\n\t.word 0x00021183\n\t.word 0x34420080\n\t.word 0x01C21025\n\t.word 0x00431025\n\t.word 0xACE2FFF2\n\t.word 0x24020064\n\t.word 0xA0E2FFF9\n\t.word 0x24020040\n\t.word 0xA4E20002\n\t.word 0x240200D8\n\t.word 0xA0EFFFF1\n\t.word 0xA0E6FFF6\n\t.word 0xA0E6FFF7\n\t.word 0xA0E6FFF8\n\t.word 0xA4EBFFFA\n\t.word 0xA4F8FFFC\n\t.word 0x05010002\n\t.word 0xA4E20004\n\t.word 0x2509003F\n\t.word 0x00091183\n\t.word 0x00021180\n\t.word 0x01021023\n\t.word 0x00021040\n\t.word 0xA0E2FFFE\n\t.word 0x240236A0\n\t.word 0xA0E0FFFF\n\t.word 0xA4E20000\n\t.word 0x00050A00\n\t.word 0x888C0002\n\t.word 0xA8810002\n\t.word 0xA8AC0002\n\t.word 0x24E70018\n\t.word 0x24A50018\n\t.word 0x254A0040\n\t.word 0x256B0040\n\t.word 0x29420140\n\t.word 0x1440FFD7\n\t.word 0x25080020\n\t.word 0x03E00008\n\t.word 0x00A01021\n");
 
 /**
  * @brief Tutorial render callback: forward to fade renderer if fade is active.
