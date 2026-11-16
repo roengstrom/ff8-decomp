@@ -2008,7 +2008,11 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5EE0); /* 0x180 */
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6060); /* 0xDC */
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E613C); /* 0x84 */
+void func_801F0884(s32, s32, s32, void *, u32);
+
+void func_801E613C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB1002C\n\t.word 0x00A08821\n\t.word 0x27A50018\n\t.word 0xAFB20030\n\t.word 0x24D20003\n\t.word 0x8FA40050\n\t.word 0x24060038\n\t.word 0xAFB00028\n\t.word 0x00E08021\n\t.word 0xAFBF0038\n\t.word 0x0C00BCA5\n\t.word 0x24840001\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x00108400\n\t.word 0x3252FFFF\n\t.word 0x3C028008\n\t.word 0x02123025\n\t.word 0x8C423848\n\t.word 0x27A7001B\n\t.word 0x0C07C221\n\t.word 0xAFA20010\n\t.word 0x8FBF0038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040");
+}
 
 /**
  * @brief Build a parameter struct on the stack and call func_8002B898.
