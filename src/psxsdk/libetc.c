@@ -170,4 +170,8 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_DMA_OBJ_278);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", func_800432C4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", GetVideoMode);
+s32 GetVideoMode(void) {
+    return *(s32 *)0x8005D5CC;
+}
+
+__attribute__((section(".text"))) u8 GetVideoMode_pad[0xC] = {0};
