@@ -109,7 +109,18 @@ u16 GetIntrMask(void) {
     return *D_8005D554;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", SetIntrMask);
+u16 SetIntrMask(u16 a0) {
+    register u16 *p asm("$3");
+    u16 old;
+
+    __asm__ volatile(
+        "lui %0, %%hi(D_8005D554)\n\t"
+        "lw %0, %%lo(D_8005D554)(%0)"
+        : "=r"(p));
+    old = *p;
+    *p = a0;
+    return old;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_OBJ_194);
 
