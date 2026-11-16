@@ -149,11 +149,11 @@ void SetIR0(s32 val) { __asm__ __volatile__("mtc2 $4, $8"); }
 
 void SetSZfifo3(s32 a, s32 b, s32 c) { __asm__ __volatile__("mtc2 $4, $17\n\tmtc2 $5, $18\n\tmtc2 $6, $19"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetSZfifo4);
+void SetSZfifo4(s32 a, s32 b, s32 c, s32 d) { __asm__ __volatile__("mtc2 $4, $16\n\tmtc2 $5, $17\n\tmtc2 $6, $18\n\tmtc2 $7, $19"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetSXSYfifo);
+void SetSXSYfifo(s32 a, s32 b, s32 c) { __asm__ __volatile__("mtc2 $4, $12\n\tmtc2 $5, $13\n\tmtc2 $6, $14"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetRii);
+void SetRii(s32 a, s32 b, s32 c) { __asm__ __volatile__("ctc2 $4, $0\n\tctc2 $5, $2\n\tctc2 $6, $4"); }
 
 void SetMAC123(s32 a, s32 b, s32 c) { __asm__ __volatile__("mtc2 $4, $25\n\tmtc2 $5, $26\n\tmtc2 $6, $27"); }
 
@@ -167,9 +167,9 @@ void ReadGeomOffset(s32 *x, s32 *y) {
     __asm__ __volatile__("cfc2 $8, $24\n\tcfc2 $9, $25\n\tsra $8, $8, 16\n\tsra $9, $9, 16\n\tsw $8, 0($4)\n\tsw $9, 0($5)");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetBackColor);
+void SetBackColor(s32 r, s32 g, s32 b) { __asm__ __volatile__("sll $4, $4, 4\n\tsll $5, $5, 4\n\tsll $6, $6, 4\n\tctc2 $4, $13\n\tctc2 $5, $14\n\tctc2 $6, $15"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetFarColor);
+void SetFarColor(s32 r, s32 g, s32 b) { __asm__ __volatile__("sll $4, $4, 4\n\tsll $5, $5, 4\n\tsll $6, $6, 4\n\tctc2 $4, $21\n\tctc2 $5, $22\n\tctc2 $6, $23"); }
 
 void SetGeomOffset(s32 x, s32 y) {
     __asm__ __volatile__("sll $4, $4, 16\n\tsll $5, $5, 16\n\tctc2 $4, $24\n\tctc2 $5, $25");
