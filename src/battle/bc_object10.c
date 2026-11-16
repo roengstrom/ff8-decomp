@@ -33,6 +33,7 @@ void func_800C2B88(u8 *);
 void *func_800B853C(void *);
 void func_800B6584(void);
 void func_800B66E0(void);
+void func_800B8E2C(void);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B49D8);
 
@@ -704,7 +705,22 @@ void func_800B8F98(s32 a0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8FE4);
+void func_800B8FE4(s16 a0) {
+    u8 *ptr;
+
+    if (*(u8 **)D_800E3DA8 == 0) {
+        ptr = func_800B2C58(func_800B8E2C);
+        *(u8 **)D_800E3DA8 = ptr;
+        *(s16 *)(ptr + 0xC) = 1;
+        ptr[0x10] = 0;
+        {
+            u8 *entry = *(volatile u8 **)D_800E3DA8;
+
+            *(s16 *)(ptr + 0xE) = a0;
+            entry[0x11] = 0xFF;
+        }
+    }
+}
 
 
 /**
