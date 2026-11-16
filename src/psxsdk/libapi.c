@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern s32 *D_8005E95C;
+extern u32 D_8005E964[];
+
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", InitHeap);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", FlushCache);
@@ -94,7 +97,22 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", GetRCnt);
 void COUNTER_OBJ_CC(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", StartRCnt);
+s32 StartRCnt(s32 arg) {
+    register s32 idx asm("$2");
+    register u32 mask asm("$4");
+    register s32 *p asm("$5");
+    register u32 bits asm("$3");
+
+    idx = arg & 0xFFFF;
+    mask = idx << 2;
+    __asm__ __volatile__("lui %0, %%hi(D_8005E95C)\n\tlw %0, %%lo(D_8005E95C)(%0)" : "=r"(p));
+    __asm__ __volatile__("lui $1, %%hi(D_8005E964)\n\taddu $1, $1, %1\n\tlw %0, %%lo(D_8005E964)($1)" : "=r"(mask) : "r"(mask) : "$1");
+    bits = p[1];
+    idx = idx < 3;
+    bits |= mask;
+    p[1] = bits;
+    return idx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", StopRCnt);
 
