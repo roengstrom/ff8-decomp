@@ -73,7 +73,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003B040);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003B0C4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003B334);
+s32 func_8003B334(u8 *a0) {
+    s32 x = a0[0xE3];
+    s32 y = a0[0xE9];
+    s32 z = *(u16 *)(a0 + 0xEC);
+    s32 result;
+    s32 ypart;
+
+    result = ((x + 1) / 2) * 4;
+    ypart = (((y * 5) + 3) & 0xFFC) + 4;
+    result += ypart;
+    result += z;
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003B36C);
 
