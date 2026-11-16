@@ -296,9 +296,19 @@ void ColorCol(void *a0, void *a1, void *a2) {
         : : "r"(a0), "r"(a1), "r"(a2) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", AverageSZ3);
+s32 AverageSZ3(void) {
+    register s32 r asm("$2");
+    __asm__ __volatile__(".word 0x4B58002D\n\tmfc2 $2, $7");
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", AverageSZ4);
+s32 AverageSZ4(void) {
+    register s32 r asm("$2");
+    __asm__ __volatile__(".word 0x4B68002E\n\tmfc2 $2, $7");
+    return r;
+}
+
+__attribute__((section(".text"))) u8 AverageSZ4_pad[8] = {0};
 
 void LightColor(void *a0, void *a1) {
     __asm__ volatile(
@@ -323,9 +333,17 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Square12);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Square0);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", AverageZ3);
+s32 AverageZ3(s32 a, s32 b, s32 c) {
+    register s32 r asm("$2");
+    __asm__ __volatile__("mtc2 $4, $17\n\tmtc2 $5, $18\n\tmtc2 $6, $19\n\tnop\n\t.word 0x4B58002D\n\tmfc2 $2, $7");
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", AverageZ4);
+s32 AverageZ4(s32 a, s32 b, s32 c, s32 d) {
+    register s32 r asm("$2");
+    __asm__ __volatile__("mtc2 $4, $16\n\tmtc2 $5, $17\n\tmtc2 $6, $18\n\tmtc2 $7, $19\n\tnop\n\t.word 0x4B68002E\n\tmfc2 $2, $7");
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", OuterProduct12);
 
