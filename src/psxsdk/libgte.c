@@ -120,13 +120,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", func_80040534);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ScaleMatrix);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetRotMatrix);
+void SetRotMatrix(void *m) { __asm__ __volatile__("lw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tlw $11, 0xC($4)\n\tlw $12, 0x10($4)\n\tctc2 $8, $0\n\tctc2 $9, $1\n\tctc2 $10, $2\n\tctc2 $11, $3\n\tctc2 $12, $4"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetLightMatrix);
+void SetLightMatrix(void *m) { __asm__ __volatile__("lw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tlw $11, 0xC($4)\n\tlw $12, 0x10($4)\n\tctc2 $8, $8\n\tctc2 $9, $9\n\tctc2 $10, $10\n\tctc2 $11, $11\n\tctc2 $12, $12"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetColorMatrix);
+void SetColorMatrix(void *m) { __asm__ __volatile__("lw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tlw $11, 0xC($4)\n\tlw $12, 0x10($4)\n\tctc2 $8, $16\n\tctc2 $9, $17\n\tctc2 $10, $18\n\tctc2 $11, $19\n\tctc2 $12, $20"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetTransMatrix);
+void SetTransMatrix(void *m) { __asm__ __volatile__("lw $8, 0x14($4)\n\tlw $9, 0x18($4)\n\tlw $10, 0x1C($4)\n\tctc2 $8, $5\n\tctc2 $9, $6\n\tctc2 $10, $7"); }
 
 void SetVertex0(void *a0) {
     __asm__ volatile("lwc2 $0, 0(%0)\n\tlwc2 $1, 4(%0)" : : "r"(a0));
