@@ -2738,7 +2738,9 @@ s32 func_801EB2E4(void) {
     return (buf[7] << 8) + (buf[8] << 4) + buf[9];
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB334); /* 0xD4 */
+s32 func_801EB334(s32 value) {
+    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x27B00010\n\t.word 0x02002821\n\t.word 0xAFBF0024\n\t.word 0x0C07AC6B\n\t.word 0x00003021\n\t.word 0x92060006\n\t.word 0x92050007\n\t.word 0x92070005\n\t.word 0x00061880\n\t.word 0x00661821\n\t.word 0x00031840\n\t.word 0x00A31821\n\t.word 0x00071040\n\t.word 0x00471021\n\t.word 0x000210C0\n\t.word 0x00471021\n\t.word 0x00021080\n\t.word 0x00621821\n\t.word 0x24020007\n\t.word 0x14A20004\n\t.word 0x24040006\n\t.word 0x14C50002\n\t.word 0x24040005\n\t.word 0x24040004\n\t.word 0x00A61021\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24040003\n\t.word 0x14A60004\n\t.word 0x00000000\n\t.word 0x14E60002\n\t.word 0x00000000\n\t.word 0x24040002\n\t.word 0x14600002\n\t.word 0x24020309\n\t.word 0x24040001\n\t.word 0x14620002\n\t.word 0x24020008\n\t.word 0x24040001\n\t.word 0x14620002\n\t.word 0x240200D3\n\t.word 0x24040001\n\t.word 0x14620003\n\t.word 0x00801021\n\t.word 0x00002021\n\t.word 0x00801021\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028");
+}
 
 /**
  * @brief Look up save icon display value from table.
