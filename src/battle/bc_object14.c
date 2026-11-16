@@ -501,7 +501,53 @@ s32 func_800C63D4(u8 *a0, s32 a1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6480);
+s32 func_800C6480(u8 *a0) {
+    switch (a0[5]) {
+    case 1:
+    case 2:
+        func_800C5BC8(a0);
+        break;
+    case 3:
+        func_800C5E68(a0);
+        break;
+    case 4:
+        func_800C60A0((BattleEffectSlot *)a0);
+        break;
+    case 5:
+        func_800C6198((BattleEffectSlot *)a0);
+        if (a0[5] == 0) {
+            return 2;
+        }
+        /* fallthrough */
+    case 6:
+        func_800C5E68(a0);
+        goto common;
+    case 7:
+        func_800C60A0((BattleEffectSlot *)a0);
+        goto common;
+    case 8:
+        func_800C624C(a0);
+        break;
+    case 9:
+        func_800C62EC(a0);
+        break;
+    case 10:
+    case 12:
+        func_800C5D28(a0);
+        break;
+    case 11:
+        func_800C5F98(a0);
+        break;
+    case 13:
+        func_800C5F98(a0);
+common:
+        if (a0[5] == 0) {
+            func_800C63D4(a0, 5);
+        }
+        break;
+    }
+    return 0;
+}
 
 void func_800C65A8(void) {
     u32 pad[2];
