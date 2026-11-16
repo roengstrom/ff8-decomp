@@ -18,8 +18,8 @@ extern u8 D_800E3DA8[];
 extern u8 D_800F05F0[];
 extern u8 D_800F0854[];
 extern u8 D_80170000[];
-extern u8 D_800E3D70[];
-extern u8 D_800E3D78[];
+extern s16 D_800E3D70[];
+extern s16 D_800E3D78[];
 extern u8 D_800E3D80[];
 extern u8 D_800E3D88[];
 extern s16 D_800FA500;
@@ -297,7 +297,18 @@ void func_800B67D4(void) {
     D_800F02B8 = D_800F02A0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6858);
+void func_800B6858(s32 a0) {
+    s32 *vec = func_800B3698(0x10);
+
+    vec[0] = D_800E3D70[0] - D_800E3D78[0];
+    vec[1] = D_800E3D70[1] - D_800E3D78[1];
+    vec[2] = D_800E3D70[2] - D_800E3D78[2];
+    VectorNormal((VECTOR *)vec, (VECTOR *)vec);
+    D_800E3D70[0] += (vec[0] * a0) >> 12;
+    D_800E3D70[1] += (vec[1] * a0) >> 12;
+    D_800E3D70[2] += (vec[2] * a0) >> 12;
+    func_800B36B8(0x10);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6954);
 
