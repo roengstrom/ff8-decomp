@@ -845,6 +845,26 @@ s32 func_800C6EAC(VECTOR *a0, VECTOR *a1, VECTOR *a2) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6F88);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C7134);
+void func_800C7134(s32 n, s16 *in, s32 *out) {
+    s32 i = 0;
+    s32 scale;
+
+    n--;
+    if (n < 0) {
+        return;
+    }
+    for (; i <= n; i++) {
+        if (i == 0) {
+            scale = 1;
+        } else if (i == 1) {
+            scale = n;
+        } else {
+            scale = scale * (n - i + 1) / i;
+        }
+        out[i * 4 + 0] = in[i * 4 + 0] * scale;
+        out[i * 4 + 1] = in[i * 4 + 1] * scale;
+        out[i * 4 + 2] = in[i * 4 + 2] * scale;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C71D8);
