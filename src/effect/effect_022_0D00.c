@@ -31,9 +31,13 @@ void func_801A0FEC(EffectRender *r, void *src) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022_0D00", func_801A1130);
+void func_801A1130(void *r, void *slot) {
+    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB50024\n\t.word 0x00A0A821\n\t.word 0x3C02801F\n\t.word 0xAFBF0028\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C830004\n\t.word 0x24533238\n\t.word 0x8C740000\n\t.word 0x00008821\n\t.word 0x92820000\n\t.word 0x00000000\n\t.word 0x10400010\n\t.word 0x26920010\n\t.word 0x26A40074\n\t.word 0x26500010\n\t.word 0x02002821\n\t.word 0x0C00FF09\n\t.word 0x02603021\n\t.word 0x26A40034\n\t.word 0x02002821\n\t.word 0x0C00FF09\n\t.word 0x00A03021\n\t.word 0x26520030\n\t.word 0x92820000\n\t.word 0x26310001\n\t.word 0x0222102A\n\t.word 0x1440FFF2\n\t.word 0x26730020\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030");
+}
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022_0D00", func_801A11DC);
+void func_801A11DC(s32 *p) {
+    __asm__ __volatile__(".word 0x00001821\n\t.word 0x8C850000\n\t.word 0x00000000\n\t.word 0x18A0000A\n\t.word 0x00803021\n\t.word 0x24840004\n\t.word 0x8C820000\n\t.word 0x24630001\n\t.word 0x00461023\n\t.word 0xAC820000\n\t.word 0x0065102A\n\t.word 0x1440FFFA\n\t.word 0x24840004\n\t.word 0x2484FFFC");
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022_0D00", func_801A121C);
 
