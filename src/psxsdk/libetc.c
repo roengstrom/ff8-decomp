@@ -180,7 +180,15 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_DMA_OBJ_1CC);
 void INTR_DMA_OBJ_270(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_DMA_OBJ_278);
+void INTR_DMA_OBJ_278(s32 *a0, s32 a1) {
+    s32 n;
+
+    for (n = a1 - 1; n != -1; n--) {
+        *a0++ = 0;
+    }
+}
+
+__attribute__((section(".text"))) u8 INTR_DMA_OBJ_278_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", func_800432C4);
 
