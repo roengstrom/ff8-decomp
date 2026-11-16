@@ -13,6 +13,7 @@
 #include "effect/lib/entity.h"
 #include "effect/lib/scatter.h"
 #include "effect/lib/step.h"
+#include "effect/lib/tint.h"
 #include "effect/effect_022_0D00.h"
 #include "effect/effect_022.h"
 
@@ -28,6 +29,7 @@ extern u8 D_801AE264[];
 extern u8 D_801B328C[];
 extern u8 D_801B412C[];
 extern s32 D_801BA9DC[];
+extern u8 D_801E3D38[];
 extern u8 D_801A9950[];
 extern u8 D_801A9AFC[];
 extern u8 D_801AA234[];
@@ -112,7 +114,44 @@ void func_801A5B2C(EffectEntity *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A5C14);
+/**
+ * @brief Cycle the stripe frame, then spawn the tint task after five cycles.
+ */
+void func_801A5C14(EffectEntity *arg0) {
+    EffectModel *model;
+    EffectEntity *child;
+    u16 next;
+    s32 r;
+
+    model = arg0->unk014;
+    arg0->unk084 += 0x400;
+    if (arg0->unk084 >= 0x1000) {
+        arg0->unk074 = arg0->unk076;
+        r = rand();
+        next = arg0->unk076 + 1;
+        arg0->unk076 = next + r % 3;
+        while (arg0->unk076 >= 4) {
+            arg0->unk076 -= 4;
+        }
+        *(s32 *)&arg0->unk06C = D_801BA9DC[arg0->unk074];
+        arg0->unk070 = (BattleSpriteAnim *)D_801BA9DC[arg0->unk076];
+        arg0->unk084 = 0;
+        arg0->unk08A++;
+    }
+    func_801A5528(*(s32 *)&arg0->unk06C, arg0->unk070, arg0->unk04C, arg0->unk084);
+    if (model->unk088 == 1) {
+        func_801A4F6C(arg0);
+    } else {
+        func_801A4C7C(arg0);
+    }
+    if (arg0->unk08A >= 5) {
+        func_801A5820(arg0, 0);
+        model->unk080 = 1;
+        child = effectSpawnTask(&D_801ED308, (void *)effectTintPlay, 0x3C, arg0);
+        *(s32 *)&child->unk030 = (s32)D_801E3D38;
+        arg0->pc++;
+    }
+}
 
 /**
  * @brief Call func_801A5820 with mode 1, then advance the script pc.
