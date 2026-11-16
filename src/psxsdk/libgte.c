@@ -1,5 +1,8 @@
 #include "common.h"
 
+void SetDQA(s32);
+void SetDQB(s32);
+
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", rsin);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", GEO_00_OBJ_2C);
@@ -25,9 +28,23 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MatrixNormal_1);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MatrixNormal_2);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetFogFar);
+void SetFogFar(s32 a, s32 b) {
+    s32 v = ((-a) << 6) / b;
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetFogNear);
+    SetDQA(v);
+    SetDQB(0x1400000);
+}
+
+__attribute__((section(".text"))) u8 SetFogFar_pad[4] = {0};
+
+void SetFogNear(s32 a, s32 b) {
+    s32 v = (-(a * 5 * 64)) / b;
+
+    SetDQA(v);
+    SetDQB(0x1400000);
+}
+
+__attribute__((section(".text"))) u8 SetFogNear_pad[0xC] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetFogNearFar);
 
