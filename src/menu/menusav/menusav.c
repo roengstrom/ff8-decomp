@@ -442,7 +442,6 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2DDC); /* 0xC0 */
  * @return 1 if available, 0 otherwise.
  */
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2E9C); /* 0x30 */
-
 /**
  * @brief Select and decode a string ID based on save slot status.
  *
@@ -2576,7 +2575,16 @@ s32 func_801EB1DC(s32 a0) {
  * @param a1 Offset to add
  * @return Encoded result masked to byte
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB224); /* 0x4C */
+s32 func_801EB224(s32 a0, s32 a1) {
+    s32 value;
+
+    value = (((u32)a0 & 0xFF) >> 4) * 10 + (a0 & 0xF);
+    value += a1;
+    if (value >= 100) {
+        value = 99;
+    }
+    return func_801EB1DC(value) & 0xFF;
+}
 
 /**
  * @brief Convert BCD value, subtract offset, clamp to 0, and encode.
@@ -2588,7 +2596,16 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB224); /* 0x4C */
  * @param a1 Offset to subtract
  * @return Encoded result masked to byte
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB270); /* 0x48 */
+s32 func_801EB270(s32 a0, s32 a1) {
+    s32 value;
+
+    value = (((u32)a0 & 0xFF) >> 4) * 10 + (a0 & 0xF);
+    value -= a1;
+    if (value < 0) {
+        value = 0;
+    }
+    return func_801EB1DC(value) & 0xFF;
+}
 
 /**
  * @brief Convert BCD-encoded byte to decimal, or return 100 if zero.
@@ -2609,7 +2626,6 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB270); /* 0x48 */
  * @return Decimal value, or 100 if input is zero.
  */
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB2B8); /* 0x2C */
-
 /**
  * @brief Convert save checksum to packed color value.
  *
