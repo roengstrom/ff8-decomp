@@ -100,7 +100,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetDrawArea);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetDrawOffset);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetPriority);
+void SetPriority(DR_PRIO *p, s32 pbc, s32 pbw) {
+    u8 *q = (u8 *)p;
+
+    q[3] = 2;
+    *(u32 *)(q + 4) = 0xE6000000 | (pbc ? 2 : 0) | (pbw != 0);
+    *(u32 *)(q + 8) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetDrawStp);
 
@@ -322,9 +328,29 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", AddPrim);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", AddPrims);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetSemiTrans);
+void SetSemiTrans(void *p, s32 abe) {
+    u8 *q = p;
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetShadeTex);
+    if (abe) {
+        q[7] |= 2;
+    } else {
+        q[7] &= 0xFD;
+    }
+}
+
+__attribute__((section(".text"))) u8 SetSemiTrans_pad[8] = {0};
+
+void SetShadeTex(void *p, s32 tge) {
+    u8 *q = p;
+
+    if (tge) {
+        q[7] |= 1;
+    } else {
+        q[7] &= 0xFE;
+    }
+}
+
+__attribute__((section(".text"))) u8 SetShadeTex_pad[8] = {0};
 
 void func_8004D664(void *p) {
     setlen(p, 7);
@@ -368,7 +394,19 @@ void SetTile(void *p) {
 
 __attribute__((section(".text"))) u8 SetTile_pad[0xC] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetDrawTPage);
+void SetDrawTPage(void *p, s32 dfe, s32 dtd, u16 tpage) {
+    register u32 code asm("$3");
+    register u32 tp asm("$2");
+
+    ((u8 *)p)[3] = 1;
+    code = 0xE1000000;
+    if (dtd) code |= 0x200;
+    tp = tpage & 0x9FF;
+    if (dfe) tp |= 0x400;
+    *(u32 *)((u8 *)p + 4) = code | tp;
+}
+
+__attribute__((section(".text"))) u8 SetDrawTPage_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetDrawMove);
 
