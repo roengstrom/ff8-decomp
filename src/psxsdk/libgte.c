@@ -328,7 +328,36 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers4);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotColorDpq);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", TransposeMatrix);
+typedef struct { s16 m[3][3]; s32 t[3]; } TransposeMatrix_t;
+
+/* Returns the destination matrix in $v0 via the ABI. */
+void TransposeMatrix(TransposeMatrix_t *in, TransposeMatrix_t *out) {
+    register u32 t1 asm("$9"), t2 asm("$10"), t3 asm("$11");
+    register TransposeMatrix_t *dst asm("$5");
+    u32 *i = (u32 *)in;
+    s16 *ih = (s16 *)in;
+    u32 *o;
+    u16 *oh;
+
+    dst = out;
+    o = (u32 *)dst;
+    oh = (u16 *)dst;
+    __asm__ __volatile__("addu $2, $5, $0" : : : "$2");
+    t1 = i[0];
+    t2 = i[1];
+    o[1] = t1;
+    o[0] = t2;
+    oh[0] = (u16)t1;
+    t3 = i[2];
+    t1 = i[3];
+    o[3] = t3;
+    o[2] = t1;
+    oh[6] = (u16)t2;
+    oh[4] = (u16)t3;
+    t2 = ih[8];
+    oh[2] = (u16)t1;
+    oh[8] = (u16)t2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotMatrix);
 
