@@ -36,7 +36,18 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EC64);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004ED38);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EDEC);
+s32 func_8004EDEC(u32 a0) {
+    register s32 v0 asm("$2");
+    register s32 v1 asm("$3");
+
+    v1 = *(s32 *)0x8005EBF4;
+    v0 = 3;
+    if (v1 == v0) {
+        v0 = a0 & 0xFF;
+        *(u32 *)0x8008E80C = v0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EE14);
 
