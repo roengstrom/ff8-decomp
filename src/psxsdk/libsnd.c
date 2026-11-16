@@ -1,8 +1,25 @@
 #include "common.h"
 
 extern u32 *D_8005EB90;
+extern u8 D_8005EB98[];
+extern u8 D_8008E7E8[];
+extern u8 D_8008E7EC[];
+s32 EnterCriticalSection(void);
+void ExitCriticalSection(void);
+void SysDeqIntRP(s32, void *);
+void func_80051448(void);
+void func_80050874(s32, void *, void *);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", cdTick);
+void cdTick(void) {
+    register u8 *a1 asm("$5");
+
+    EnterCriticalSection();
+    func_80051448();
+    a1 = D_8005EB98;
+    __asm__ __volatile__("" : "+r"(a1));
+    SysDeqIntRP(2, a1);
+    ExitCriticalSection();
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E034);
 
@@ -146,7 +163,12 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050774);
 /**
  * @brief Call func_80050874 with a0, D_8008E7E8, and D_8008E7EC.
  */
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050848);
+void func_80050848(s32 a0) {
+    register u8 *a1 asm("$5") = D_8008E7E8;
+
+    __asm__ __volatile__("" : "+r"(a1));
+    func_80050874(a0, a1, D_8008E7EC);
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050874);
 
