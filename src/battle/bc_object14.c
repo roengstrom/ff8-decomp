@@ -334,7 +334,16 @@ s32 func_800C6A8C(void) {
     return *(s32 *)D_800FA4FC - D_800FA5F0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6AA4);
+u8 *func_800C6AA4(u8 *ot, RECT *rect, DR_AREA *area) {
+    DR_OFFSET *offset;
+
+    SetDrawArea(area, rect);
+    AddPrim(ot, area);
+    offset = (DR_OFFSET *)((u8 *)area + 0xC);
+    SetDrawOffset(offset, (u16 *)rect);
+    AddPrim(ot, offset);
+    return (u8 *)area + 0x18;
+}
 
 /**
  * @brief Look up a word from the D_800E662C array.
