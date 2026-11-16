@@ -36,7 +36,7 @@ s32 func_8013E000(s32);
 void func_800C2B88(u8 *);
 void *func_800B853C(void *);
 void func_800B6584(void);
-void func_800B66E0(void);
+s32 func_800B66E0(u8 *);
 void func_800B8E2C(void);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B49D8);
@@ -276,7 +276,20 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6584);
  * @param a0 State control structure (state at +0xD, pointer at +0x10).
  * @return 2 when initialization complete, 0 otherwise.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B66E0);
+s32 func_800B66E0(u8 *a0) {
+    u8 *ptr = *(u8 **)(a0 + 0x10);
+
+    switch (a0[0xD]) {
+    case 0:
+        *(s32 *)D_800EF72C = func_8013E000(2);
+        a0[0xD]++;
+    case 1:
+        ptr[1] = 0xFF;
+        func_800B8F4C(0xF);
+        return 2;
+    }
+    return 0;
+}
 
 s32 func_800B6764(u8 *a0) {
     u8 *handler;
