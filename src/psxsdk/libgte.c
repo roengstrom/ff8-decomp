@@ -106,7 +106,70 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", PopMatrix);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ScaleMatrixL);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetMulRotMatrix);
+void *SetMulRotMatrix(void *m) {
+    register void *ret asm("$2");
+    __asm__ __volatile__(
+        "lw $8, 0($4)\n\t"
+        "lw $9, 4($4)\n\t"
+        "lw $10, 0xC($4)\n\t"
+        "andi $8, $8, 0xFFFF\n\t"
+        "lui $1, 0xFFFF\n\t"
+        "and $9, $9, $1\n\t"
+        "or $8, $8, $9\n\t"
+        "mtc2 $8, $0\n\t"
+        "mtc2 $10, $1\n\t"
+        "nop\n\t"
+        ".word 0x4A486012\n\t"
+        "lhu $8, 2($4)\n\t"
+        "lw $9, 8($4)\n\t"
+        "lh $10, 0xE($4)\n\t"
+        "sll $9, $9, 16\n\t"
+        "or $8, $8, $9\n\t"
+        "mfc2 $11, $9\n\t"
+        "mfc2 $12, $10\n\t"
+        "mfc2 $13, $11\n\t"
+        "mtc2 $8, $0\n\t"
+        "mtc2 $10, $1\n\t"
+        "nop\n\t"
+        ".word 0x4A486012\n\t"
+        "lhu $8, 4($4)\n\t"
+        "lw $9, 8($4)\n\t"
+        "lw $10, 0x10($4)\n\t"
+        "lui $1, 0xFFFF\n\t"
+        "and $9, $9, $1\n\t"
+        "or $8, $8, $9\n\t"
+        "mfc2 $14, $9\n\t"
+        "mfc2 $15, $10\n\t"
+        "mfc2 $24, $11\n\t"
+        "mtc2 $8, $0\n\t"
+        "mtc2 $10, $1\n\t"
+        "nop\n\t"
+        ".word 0x4A486012\n\t"
+        "andi $11, $11, 0xFFFF\n\t"
+        "sll $14, $14, 16\n\t"
+        "or $14, $14, $11\n\t"
+        "andi $13, $13, 0xFFFF\n\t"
+        "sll $24, $24, 16\n\t"
+        "or $24, $24, $13\n\t"
+        "mfc2 $8, $9\n\t"
+        "mfc2 $9, $10\n\t"
+        "mfc2 $10, $11\n\t"
+        "ctc2 $14, $0\n\t"
+        "ctc2 $24, $3\n\t"
+        "andi $8, $8, 0xFFFF\n\t"
+        "sll $12, $12, 16\n\t"
+        "or $8, $8, $12\n\t"
+        "ctc2 $8, $1\n\t"
+        "andi $15, $15, 0xFFFF\n\t"
+        "sll $9, $9, 16\n\t"
+        "or $9, $9, $15\n\t"
+        "ctc2 $9, $2\n\t"
+        "ctc2 $10, $4\n\t"
+        "addu $2, $4, $0");
+    return ret;
+}
+
+__attribute__((section(".text"))) u8 SetMulRotMatrix_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MulMatrix);
 
