@@ -341,7 +341,23 @@ void func_801A813C(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8184);
+/**
+ * @brief Raise pos.vx by 0x80, clamp at 0x400, and copy it to four tints.
+ */
+void func_801A8184(EffectEntity *arg0) {
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    arg0->pos.vx += 0x80;
+    if (arg0->pos.vx >= 0x400) {
+        arg0->pos.vx = 0x400;
+        arg0->pc++;
+    }
+    for (i = 3; i >= 0; i--) {
+        tint->level = arg0->pos.vx;
+        tint++;
+    }
+}
 
 /**
  * @brief If the model's unk080 is non-zero, clear pos.vy and advance pc.
@@ -363,7 +379,24 @@ void func_801A8210(EffectEntity *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A824C);
+/**
+ * @brief Lower pos.vx by 0x80, stop at zero, and copy it to four tints.
+ */
+void func_801A824C(EffectEntity *arg0) {
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    arg0->pos.vx -= 0x80;
+    if (arg0->pos.vx <= 0) {
+        arg0->pos.vx = 0;
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+    for (i = 3; i >= 0; i--) {
+        tint->level = arg0->pos.vx;
+        tint++;
+    }
+}
 
 static void func_801A82A8(EffectEntity *arg0) {
 }
