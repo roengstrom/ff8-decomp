@@ -161,13 +161,41 @@ void LocalLight(void *a0, void *a1) {
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColor);
+void NormalColor(void *a0, void *a1) {
+    __asm__ volatile(
+        "lwc2 $0, 0(%0)\n\t"
+        "lwc2 $1, 4(%0)\n\t"
+        "nop\n\t"
+        ".word 0x4AC8041E\n\t"
+        "swc2 $22, 0(%1)"
+        : : "r"(a0), "r"(a1) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColor3);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColorDpq);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", NormalColorDpq3);
+void NormalColorDpq3(void *a0, void *a1, void *a2, void *a3,
+                      u32 p, void *o0, void *o1, void *o2) {
+    __asm__ volatile(
+        "lwc2 $0, 0(%0)\n\t"
+        "lwc2 $1, 4(%0)\n\t"
+        "lwc2 $2, 0(%1)\n\t"
+        "lwc2 $3, 4(%1)\n\t"
+        "lwc2 $4, 0(%2)\n\t"
+        "lwc2 $5, 4(%2)\n\t"
+        "lwc2 $6, 0(%3)\n\t"
+        "lwc2 $8, 0x10($sp)\n\t"
+        "nop\n\t"
+        ".word 0x4AF80416\n\t"
+        "lw $8, 0x14($sp)\n\t"
+        "lw $9, 0x18($sp)\n\t"
+        "lw $10, 0x1C($sp)\n\t"
+        "swc2 $20, 0($8)\n\t"
+        "swc2 $21, 0($9)\n\t"
+        "swc2 $22, 0($10)"
+        : : "r"(a0), "r"(a1), "r"(a2), "r"(a3) : "$8", "$9", "$10", "memory");
+}
 
 void NormalColorCol(void *a0, void *a1, void *a2) {
     __asm__ volatile(
