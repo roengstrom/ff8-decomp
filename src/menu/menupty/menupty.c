@@ -47,7 +47,12 @@ s32 func_801E5980(s32 a0) {
  * @param a0 Party context pointer.
  * @return Attribute byte value.
  */
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E59AC);
+u8 func_801E59AC(u8 *a0) {
+    if (a0[0x41] != 0) {
+        return *(u8 *)(a0 + a0[0x43] + 0x47);
+    }
+    return *(u8 *)(a0 + a0[0x42] + 0x44);
+}
 
 /**
  * @brief Compute party display offset based on mode flag.
@@ -353,6 +358,17 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E90D0);
  *
  * @return Bitmask where bit N is set if character N is party-eligible.
  */
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E92B8);
+u16 func_801E92B8(void) {
+    u16 mask;
+    s32 i;
+
+    mask = 0;
+    for (i = 0; i < 8; i++) {
+        if (g_gameState.chars[i].exists & 8) {
+            mask |= 1 << i;
+        }
+    }
+    return mask;
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E92FC);

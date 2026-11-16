@@ -397,7 +397,13 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
  * @param a1 X position parameter.
  * @param a2 Row index (multiplied by 13 and offset by 0x78 for Y position).
  */
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6810);
+void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row) {
+    s32 width;
+
+    width = 0xCA;
+    width -= ctx->promptWidth >> 1;
+    func_801F0A34(a1, 8, width, row * 13 + 0x78);
+}
 
 /**
  * @brief Render magic entry with adjusted width based on character attribute.
@@ -409,7 +415,13 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6810);
  * @param a1 X position parameter.
  * @param a2 Row index (multiplied by 13 and offset by 0x71 for Y position).
  */
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6858);
+void func_801E6858(MagicMenuCtx *ctx, s32 a1, s32 row) {
+    s32 width;
+
+    width = 0xCA;
+    width -= ctx->promptWidth >> 1;
+    func_801F0A34(a1, 8, width, row * 13 + 0x71);
+}
 
 /**
  * @brief Render magic entry at Y position computed from row modulo 4.
