@@ -132,7 +132,20 @@ void func_8003BAC4(u8 *a0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BB18);
+__asm__(".set g_padComHook, 0x80056558");
+extern void (*g_padComHook)(void);
+
+s32 func_8003BB18(u8 *a0) {
+    if (a0[0x53] != 0) {
+        if (a0[0x46] == 2) {
+            return 1;
+        }
+        a0[0x46] = 0xFE;
+        return 0;
+    }
+    g_padComHook();
+    return 0;
+}
 
 void func_8003BB78(u8 *a0, s32 a1) {
     a0[0x37] = 0x43;
