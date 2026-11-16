@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern s32 *D_8005DB10;
+s32 ResetCallback(void);
+void LIBPRESS_OBJ_2C0(s32);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTReset);
 
@@ -8,7 +10,9 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTGetEnv);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTPutEnv);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTBufSize);
+u16 DecDCTBufSize(u16 *p) {
+    return *p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpress", DecDCTin);
 
