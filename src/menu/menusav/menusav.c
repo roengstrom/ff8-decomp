@@ -2037,7 +2037,9 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6204); /* 0x338 */
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E653C); /* 0x218 */
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6754); /* 0xB0 */
+void func_801E6754(void *arg0, void *arg1, s32 arg2) {
+    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0xAFB1001C\n\t.word 0x00C08821\n\t.word 0xAFB20020\n\t.word 0x24120007\n\t.word 0xAFBF002C\n\t.word 0xAFB30024\n\t.word 0x9613005C\n\t.word 0x0C078B24\n\t.word 0x24040014\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x240700A3\n\t.word 0xAFA20010\n\t.word 0xAFB20014\n\t.word 0x0C07C3FB\n\t.word 0x02603021\n\t.word 0x00408821\n\t.word 0x0C078B24\n\t.word 0x24040015\n\t.word 0x9203004B\n\t.word 0x00000000\n\t.word 0x14600002\n\t.word 0x02802021\n\t.word 0x24120001\n\t.word 0x02202821\n\t.word 0x02603021\n\t.word 0x240700BB\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB20014\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+}
 
 /**
  * @brief Render save menu entry with string ID 0x0D.
