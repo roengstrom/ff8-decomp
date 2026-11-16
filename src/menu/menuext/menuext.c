@@ -11,9 +11,11 @@
 #include "psxsdk/libgte.h"
 
 extern u8 D_801E8C10[];
+extern u8 D_801E8D80[];
 extern u8 D_801E8C20[];
 extern u8 D_801E9600[];
 s32 func_801E7D88(s32, s32, s32, s32, s32);
+s32 copyString(u8 *dst, u8 *src);
 
 /**
  * @brief Clear 8 bytes of extension state at D_801E8C10.
@@ -60,7 +62,13 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5880);
  * @param a0 Enable flag (non-zero to load D_801E8D80)
  * @return Address of D_801E8D80 after calling copyString, or 0
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E595C);
+u8 *func_801E595C(u8 *a0) {
+    if (a0 != 0) {
+        copyString(D_801E8D80, a0);
+        return D_801E8D80;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E59A0);
 
