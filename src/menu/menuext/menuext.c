@@ -205,7 +205,19 @@ void func_801E5DD0(s32 a0, s32 a1) {
     func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5E20);
+void func_801E5E20(u8 *a0) {
+    switch (a0[0x45]) {
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+        func_801E5CF8(0, a0[0x49]);
+        break;
+    case 2:
+        func_801E5D60(0, a0[0x49]);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5E88);
 
