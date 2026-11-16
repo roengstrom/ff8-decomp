@@ -2537,7 +2537,9 @@ static void func_801EAE74(void) {
     D_801EC301 = 0;
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EAE98); /* 0x174 */
+void func_801EAE98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB20020\n\t.word 0x3C12801F\n\t.word 0xAFB00018\n\t.word 0x9250C301\n\t.word 0xAFB40028\n\t.word 0x0080A021\n\t.word 0xAFB30024\n\t.word 0x00009821\n\t.word 0xAFB1001C\n\t.word 0x2411FFFF\n\t.word 0x12000006\n\t.word 0xAFBF002C\n\t.word 0x24020001\n\t.word 0x1202000B\n\t.word 0x02331025\n\t.word 0x0807ABFA\n\t.word 0x00000000\n\t.word 0x0C014212\n\t.word 0x02802021\n\t.word 0x1040003E\n\t.word 0x24020001\n\t.word 0xA242C301\n\t.word 0x3C02801F\n\t.word 0x0807ABF9\n\t.word 0xA054C300\n\t.word 0x24040001\n\t.word 0x00002821\n\t.word 0x0C0139C8\n\t.word 0x27A60010\n\t.word 0x10400034\n\t.word 0x00000000\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x10510007\n\t.word 0x02331025\n\t.word 0x0807ABFA\n\t.word 0x00000000\n\t.word 0x10500005\n\t.word 0x00000000\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x0807ABF9\n\t.word 0xA240C301\n\t.word 0x8FA30010\n\t.word 0x00000000\n\t.word 0x10620011\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600009\n\t.word 0x2411FFFF\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x1062000F\n\t.word 0x24020003\n\t.word 0x10620013\n\t.word 0x2411FFFF\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0807ABEE\n\t.word 0x24130010\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0C00A2D6\n\t.word 0x24110003\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0C00A2DE\n\t.word 0x00000000\n\t.word 0x0807ABF9\n\t.word 0x0002882B\n\t.word 0x24110001\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0C00A2D6\n\t.word 0x24130010\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x02331025\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+}
 
 /**
  * @brief Conditionally read card data and extract value.
