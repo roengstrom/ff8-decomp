@@ -2854,7 +2854,9 @@ void func_801EB850(void) {
  * and stores at offsets 0x03, 0x10, 0x12, 0x32 in the save data.
  * Finally calls func_801EB850 to update checksum.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB890); /* 0x98 */
+void func_801EB890(void) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0x0C00DCB4\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x92040001\n\t.word 0x92050006\n\t.word 0x0C07AD02\n\t.word 0x00000000\n\t.word 0x0C07AC2E\n\t.word 0xA2020003\n\t.word 0x304200FF\n\t.word 0x000218C0\n\t.word 0x00621821\n\t.word 0x000319C2\n\t.word 0x0C07AC2E\n\t.word 0xA6030010\n\t.word 0x304200FF\n\t.word 0x000218C0\n\t.word 0x00621821\n\t.word 0x96020010\n\t.word 0x000319C2\n\t.word 0xA6030012\n\t.word 0x00031A80\n\t.word 0xA6030012\n\t.word 0x24630200\n\t.word 0xA6000032\n\t.word 0xA6030012\n\t.word 0x00021280\n\t.word 0xA6020010\n\t.word 0x24420200\n\t.word 0x0C07AE14\n\t.word 0xA6020010\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018");
+}
 
 /**
  * @brief Initialize save data structure with default values.
