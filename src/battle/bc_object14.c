@@ -24,11 +24,19 @@ extern u8 D_800FA500[];
 extern u8 D_800EEC54[];
 extern u8 D_800F02F4[];
 extern u8 D_800EEED4;
+extern u8 D_800F02EC[];
+typedef struct {
+    u16 offset;
+    u16 mod;
+} BattlePaletteEntry;
+extern BattlePaletteEntry D_800E3F54[];
+extern u8 D_800F1B88;
 s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
 void func_800C6B38(u8, u8, u8);
 void func_800BAEDC(void);
+s32 func_80023D04(void);
 void func_800AD50C(s32);
 s32 func_800C42FC(void);
 void func_800BAD28(void *);
@@ -40,7 +48,28 @@ void sndDisableReverb(s32);
 void func_8009B6B0(void);
 static void func_800C6DB4(s32 level, s32 colour);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C4A64);
+s32 func_800C4A64(u8 *a0, s32 a1) {
+    u16 scene = g_battleConfig.battleSceneId;
+    u8 state;
+    s32 value;
+
+    if ((scene == 0x3EB || scene == 0x3F) && (a1 & ~7) != 0) {
+        return 0;
+    }
+    state = *(u8 *)D_800EF738;
+    if (state == 0xB || (u8)(state + 0x68) < 5) {
+        return 0;
+    }
+    if (D_800F02EC[0] == 2) {
+        return 1;
+    }
+    value = a0[0x83] + D_800E3F54[D_800F1B88].offset;
+    if (D_800E3F54[D_800F1B88].mod != 0) {
+        value += (u32)func_80023D04() % D_800E3F54[D_800F1B88].mod;
+    }
+    a0[0x83] = value;
+    return !(value < 0x100);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C4B78);
 
