@@ -1,5 +1,8 @@
 #include "common.h"
 
+void StopPAD(void);
+
+
 extern u32 D_8008A6D0;
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc/pad_init", PadInit);
@@ -19,4 +22,6 @@ u32 PadRead(void) {
     return ~D_8008A6D0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc/pad_init", PadStop);
+void PadStop(void) { StopPAD(); }
+
+__attribute__((section(".text"))) u8 PadStop_pad[12] = {0};
