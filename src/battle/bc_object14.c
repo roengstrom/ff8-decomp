@@ -445,7 +445,16 @@ static void func_800C6DB4(s32 level, s32 colour) {
     } while (i < 4);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6DEC);
+void func_800C6DEC(u8 *a0, s16 *a1) {
+    SVECTOR temp;
+
+    func_800B3960(a0, 0xF0, 0, &temp);
+    func_800B3960(a0, 0xF1, 0, (SVECTOR *)a1);
+    a1[0] = (a1[0] + temp.vx) / 2;
+    a1[1] = (a1[1] + temp.vy) / 2;
+    a1[2] = (a1[2] + temp.vz) / 2;
+    a1[3] = *(u16 *)(a0 + 0x24);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6EAC);
 
