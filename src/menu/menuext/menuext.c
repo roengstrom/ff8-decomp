@@ -428,7 +428,19 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6338);
  * @param a2 Parameter passed to func_801E5FA8
  * @return 2 if no entry or negative index with low compat, 1 if high compat, 0 otherwise
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E63F4);
+s32 func_801E63F4(s32 arg0, u8 *table, s32 arg2) {
+    s32 v;
+
+    if (arg0 == 0) return 2;
+    v = arg0;
+    if (v < 0) {
+        __asm__ __volatile__("negu %0, %0" : "+r"(v));
+    }
+    if (func_801E5FA8(table[(v * 8) - 1], arg2) < 100) {
+        return (arg0 < 1) * 2;
+    }
+    return 1;
+}
 
 /**
  * @brief Look up entry by absolute index, store type byte, and dispatch.
