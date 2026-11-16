@@ -1,6 +1,9 @@
 #include "common.h"
 #include "psxsdk/libspu.h"
 
+extern u8 *D_8005669C;
+extern s16 D_80056644[2];
+
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", _SpuInit);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuStart);
@@ -186,7 +189,22 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", S_CRWA_OBJ_9C);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", S_CRWA_OBJ_170);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetReverbModeDepth);
+void SpuSetReverbModeDepth(s16 depth_left, s16 depth_right) {
+    register u8 *base asm("$2");
+    register u8 *p asm("$2");
+
+    base = D_8005669C;
+    __asm__ __volatile__("nop");
+    *(s16 *)(base + 0x184) = depth_left;
+    __asm__ __volatile__("" ::: "memory");
+    *(s16 *)(base + 0x186) = depth_right;
+    p = (u8 *)D_80056644;
+    __asm__ __volatile__("" : "+r"(p));
+    *(s16 *)p = depth_left;
+    *(s16 *)(p + 2) = depth_right;
+}
+
+__attribute__((section(".text"))) u8 SpuSetReverbModeDepth_pad[8] = {0};
 
 extern s32 D_80056640;
 
