@@ -31,11 +31,14 @@ typedef struct {
 } BattlePaletteEntry;
 extern BattlePaletteEntry D_800E3F54[];
 extern u8 D_800F1B88;
+extern u8 D_800F16BB[];
 s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
 void func_800C6B38(u8, u8, u8);
 void func_800BAEDC(void);
+void func_800C02D4(s32, s32);
+void func_800B789C(void *, s32);
 s32 func_80023D04(void);
 void func_800AD50C(s32);
 s32 func_800C42FC(void);
@@ -75,7 +78,36 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C4B78);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C4D70);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5188);
+void func_800C5188(u8 *a0) {
+    u8 state;
+
+    if (D_800F02EC[0] == 0 || D_800F02EC[0] == 3) {
+        return;
+    }
+    state = *(u8 *)D_800EF738;
+    if (state == 0xB || (u8)(state + 0x68) < 5) {
+        return;
+    }
+    if (D_800F16BB[0] < 3) {
+        BattleEffectSlot *slots = D_800EF2D0;
+        BattleEffectSlot *slot = &slots[D_800F16BB[0]];
+
+        if ((slot->flags & 2) && !(slot->unk8 & 0x1A)) {
+            if ((u32)func_80023D04() < 0x2000) {
+                s32 roll;
+                u32 *mesh;
+                u32 mask = (1 << D_800F16BB[0]) & 0xFFFF;
+
+                func_800C02D4(D_800F16BB[0], mask);
+                roll = func_80023D04();
+                mesh = *(u32 **)((u8 *)&slots[D_800F16BB[0]] + 0x84);
+                func_800B789C(*(u32 *)((u8 *)mesh + 0x2C), (roll & 1) | 0x16);
+                return;
+            }
+        }
+    }
+    func_800C3BE0(a0);
+}
 
 /**
  * @brief Store a word value to D_800F1B90.
