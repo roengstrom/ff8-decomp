@@ -1,4 +1,5 @@
 #include "common.h"
+#include "psxsdk/libgpu.h"
 
 extern u8 D_8005E9EE;
 extern s32 *D_8005EAF4;
@@ -330,9 +331,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D6A4);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D6C4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetSprt);
+void SetSprt(SPRT *p) {
+    setlen(p, 4);
+    setcode(p, 0x64);
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetTile);
+__attribute__((section(".text"))) u8 SetSprt_pad[0xC] = {0};
+
+void SetTile(void *p) {
+    setlen(p, 3);
+    setcode(p, 0x60);
+}
+
+__attribute__((section(".text"))) u8 SetTile_pad[0xC] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetDrawTPage);
 

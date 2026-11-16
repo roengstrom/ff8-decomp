@@ -97,15 +97,25 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetColorMatrix);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetTransMatrix);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetVertex0);
+void SetVertex0(void *a0) {
+    __asm__ volatile("lwc2 $0, 0(%0)\n\tlwc2 $1, 4(%0)" : : "r"(a0));
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetVertex1);
+void SetVertex1(void *a0) {
+    __asm__ volatile("lwc2 $2, 0(%0)\n\tlwc2 $3, 4(%0)" : : "r"(a0));
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetVertex2);
+void SetVertex2(void *a0) {
+    __asm__ volatile("lwc2 $4, 0(%0)\n\tlwc2 $5, 4(%0)" : : "r"(a0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetVertexTri);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetRGBfifo);
+void SetRGBfifo(void *a0, void *a1, void *a2) {
+    __asm__ volatile(
+        "lwc2 $20, 0(%0)\n\tlwc2 $21, 0(%1)\n\tlwc2 $22, 0(%2)"
+        : : "r"(a0), "r"(a1), "r"(a2));
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetIR123);
 
