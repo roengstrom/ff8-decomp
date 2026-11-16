@@ -715,7 +715,18 @@ s32 func_800B91CC(void) {
  *
  * @return Pointer to free slot, or 0 if none found.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B91E4);
+u8 *func_800B91E4(void) {
+    s32 i = 0;
+    u8 *p = D_800F05F0;
+
+    for (; i < 11; i++) {
+        if (p[1] == 0) {
+            return p;
+        }
+        p += 0x34;
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B921C);
 
