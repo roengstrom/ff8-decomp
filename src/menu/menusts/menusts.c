@@ -84,7 +84,9 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E5D28);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E61B0);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E6254);
+void func_801E6254(void *arg0) {
+    __asm__ __volatile__(".word 0x00003821\n\t.word 0x00803021\n\t.word 0x90820039\n\t.word 0x94C3002E\n\t.word 0x10470002\n\t.word 0x246300AA\n\t.word 0x00001821\n\t.word 0x04600005\n\t.word 0x28621001\n\t.word 0x10400004\n\t.word 0x24051000\n\t.word 0x080798A3\n\t.word 0x00602821\n\t.word 0x00002821\n\t.word 0xA4C5002E\n\t.word 0x24E70001\n\t.word 0x28E20004\n\t.word 0x1440FFF0\n\t.word 0x24C60002");
+}
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E62A8);
 

@@ -389,7 +389,9 @@ void func_801E60E4(s32 a0) {
  * @param a1 Target id to match
  * @param a2 Amount to subtract from value
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6114);
+void func_801E6114(u8 *arg0, s32 arg1, s32 arg2) {
+    __asm__ __volatile__(".word 0x00004021\n\t.word 0x24870001\n\t.word 0x90820000\n\t.word 0x90E30000\n\t.word 0x14A20009\n\t.word 0x00661823\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x00001821\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0xA0800000\n\t.word 0x08079858\n\t.word 0xA0E30000\n\t.word 0x25080001\n\t.word 0x24E70002\n\t.word 0x290200C6\n\t.word 0x1440FFF0\n\t.word 0x24840002");
+}
 
 /**
  * @brief Advance through extension entries up to a1 times.
