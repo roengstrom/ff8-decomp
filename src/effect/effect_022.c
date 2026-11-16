@@ -18,6 +18,7 @@
 
 extern u8 D_801A9CA8[];
 extern u8 D_801A9E1C[];
+extern u8 D_801A8F80[];
 extern u8 D_801A9950[];
 extern u8 D_801A9AFC[];
 extern u8 D_801AA234[];
@@ -105,7 +106,34 @@ void func_801A6A7C(EffectEntity *arg0) {
 void func_801A6AB8(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6AC0);
+/**
+ * @brief Dispatch the multi-step handler, update its model, and report disposition.
+ */
+s32 func_801A6AC0(EffectEntity *arg0) {
+    EffectHandler handlers[6] = {
+        func_801A6234,
+        func_801A66D4,
+        func_801A67E8,
+        func_801A6934,
+        func_801A6A7C,
+        (EffectHandler)func_801A6AB8,
+    };
+
+    handlers[arg0->pc](arg0);
+    func_801A60B8(arg0);
+    func_801A5528(*(s32 *)&arg0->unk06C, arg0->unk070, arg0->unk04C, arg0->unk084);
+    if (arg0->unk094 == 0) {
+        func_801A4C7C(arg0);
+    } else {
+        func_801A4F6C(arg0);
+    }
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Seed three position words from a random fraction of the model rate.
@@ -572,7 +600,24 @@ static void func_801A7F90(EffectEntity *arg0) {
 void func_801A8094(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A809C);
+/**
+ * @brief Dispatch the shell handler and report the effect slot's disposition.
+ */
+s32 func_801A809C(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A7F54,
+        func_801A7F90,
+        (EffectHandler)func_801A8094,
+    };
+
+    handlers[arg0->pc](arg0);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Clear pos.vx and the level/color fields of four battle tints.
@@ -804,7 +849,40 @@ static void func_801A8A50(EffectEntity *arg0) {
 void func_801A8AC4(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8ACC);
+/**
+ * @brief Dispatch the composite handler after refreshing anchors and bounds.
+ */
+s32 func_801A8ACC(EffectEntity *arg0) {
+    EffectHandler handlers[11] = {
+        func_801A8554,
+        func_801A86BC,
+        func_801A8750,
+        func_801A87B8,
+        func_801A8820,
+        func_801A8888,
+        func_801A88F0,
+        func_801A896C,
+        func_801A89F0,
+        func_801A8A50,
+        (EffectHandler)func_801A8AC4,
+    };
+
+    effectCacheSlotAnchors(arg0);
+    effectUpdateModelBounds(arg0);
+    handlers[arg0->pc](arg0);
+    arg0->unk082 = (arg0->unk082 - 0x40) & 0xFFF;
+    effectMatrixIdentity((MATRIX *)((u8 *)arg0 + 0x58));
+    effectMatrixRotY((MATRIX *)((u8 *)arg0 + 0x58), arg0->unk082);
+    if (arg0->unk024 == 0) {
+        func_800C4764(D_801A8F80, 0, 0x80);
+    }
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Advance the effect script program counter.

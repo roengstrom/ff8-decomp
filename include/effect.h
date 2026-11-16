@@ -285,9 +285,17 @@ typedef struct EffectEntity {
     /* 0x7C */ s16 unk07C;
     /* 0x7E */ s16 unk07E;
     /** 0x80 */ s16 unk080;
-    /** 0x82 */ u8 pad082[0x8C - 0x82];
+    /** 0x82 */ s16 unk082;
+    /** 0x84 */ s16 unk084;
+    /** 0x86 */ s16 unk086;
+    /** 0x88 */ s16 unk088;
+    /** 0x8A */ u8 pad08A[0x8C - 0x8A];
     /** 0x8C */ s16 unk08C;
-    /** 0x8E */ u8 pad08E[0xC4 - 0x8E];
+    /** 0x8E */ s16 unk08E;
+    /** 0x90 */ s16 unk090;
+    /** 0x92 */ s16 unk092;
+    /** 0x94 */ s16 unk094;
+    /** 0x96 */ u8 pad096[0xC4 - 0x96];
     /* 0xC4 */ s16 unk0C4;
     /* 0xC6 */ u8 pad0C6[0x100 - 0xC6];
 } EffectEntity; /* >= 0x100 */
