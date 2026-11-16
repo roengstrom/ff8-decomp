@@ -421,7 +421,9 @@ void func_801E2D78(s32 a0) {
  *
  * @param a0 Save context pointer.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2DDC); /* 0xC0 */
+void func_801E2DDC(SaveMenuCtx *arg0) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92040057\n\t.word 0x0C07ABA6\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x2402FFFF\n\t.word 0x10620021\n\t.word 0x00000000\n\t.word 0x92020057\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x2402FFEF\n\t.word 0x00621024\n\t.word 0xA202002E\n\t.word 0x304200EF\n\t.word 0x10400002\n\t.word 0x3C028008\n\t.word 0xA0405148\n\t.word 0x30620010\n\t.word 0x10400003\n\t.word 0x24020001\n\t.word 0x08078B92\n\t.word 0xA202002C\n\t.word 0xA200002C\n\t.word 0x24020010\n\t.word 0x08078BA2\n\t.word 0xA2020057\n\t.word 0x00621024\n\t.word 0xA202002F\n\t.word 0x304200EF\n\t.word 0x10400002\n\t.word 0x3C028008\n\t.word 0xA0405149\n\t.word 0x30620010\n\t.word 0x10400003\n\t.word 0x24020001\n\t.word 0x08078BA1\n\t.word 0xA202002D\n\t.word 0xA200002D\n\t.word 0xA2000057\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018");
+}
 
 /**
  * @brief Check save slot validity flags and store result.
