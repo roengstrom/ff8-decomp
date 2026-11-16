@@ -40,7 +40,15 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EDEC);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EE14);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EEB4);
+s32 func_8004EEB4(void) {
+    register s32 v0 asm("$2");
+    register s32 v1 asm("$3");
+
+    v1 = *(s32 *)0x8005EBE0;
+    v0 = 2;
+    if (v1 != v0) v0 = 0; else v0 = 0x5B;
+    return v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EED4);
 
@@ -103,13 +111,35 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050848);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050874);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8005091C);
+s32 func_8005091C(void) {
+    register s32 v0 asm("$2");
+    register s32 v1 asm("$3");
+    register s32 a0 asm("$4");
+
+    v0 = 0x58;
+    __asm__ __volatile__("" : "+r"(v0));
+    a0 = *(s32 *)0x8005EBE0;
+    v1 = 2;
+    if (a0 != v1) v0 = 0;
+    return v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050940);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_800509C0);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050A60);
+s32 func_80050A60(void) {
+    register s32 v0 asm("$2");
+    register s32 v1 asm("$3");
+    register s32 a0 asm("$4");
+
+    v0 = 0x5A;
+    __asm__ __volatile__("" : "+r"(v0));
+    a0 = *(s32 *)0x8005EBE0;
+    v1 = 2;
+    if (a0 != v1) v0 = 0;
+    return v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050A84);
 
@@ -121,7 +151,18 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050E34);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80051168);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80051210);
+s32 func_80051210(void) {
+    register s32 v0 asm("$2");
+    register s32 v1 asm("$3");
+    register s32 a0 asm("$4");
+
+    v0 = 0x53;
+    __asm__ __volatile__("" : "+r"(v0));
+    a0 = *(s32 *)0x8005EBE0;
+    v1 = 2;
+    if (a0 != v1) v0 = 0;
+    return v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80051234);
 
