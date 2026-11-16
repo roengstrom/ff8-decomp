@@ -43,11 +43,29 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A5B2C);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A5C14);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A5DB8);
+/**
+ * @brief Call func_801A5820 with mode 1, then advance the script pc.
+ */
+void func_801A5DB8(EffectEntity *arg0) {
+    func_801A5820(arg0, 1);
+    arg0->pc++;
+}
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A5DF4);
+/**
+ * @brief Call func_801A5820 with mode 2, then advance the script pc.
+ */
+void func_801A5DF4(EffectEntity *arg0) {
+    func_801A5820(arg0, 2);
+    arg0->pc++;
+}
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A5E30);
+/**
+ * @brief Set effect flag bit 0 and advance the script program counter.
+ */
+void func_801A5E30(EffectEntity *arg0) {
+    arg0->flags |= 1;
+    arg0->pc++;
+}
 
 void func_801A5E4C(void) {
 }
@@ -260,7 +278,15 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A813C);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8184);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A81E0);
+/**
+ * @brief If the model's unk080 is non-zero, clear pos.vy and advance pc.
+ */
+void func_801A81E0(EffectEntity *arg0) {
+    if (arg0->unk014->unk080 != 0) {
+        arg0->pos.vy = 0;
+        arg0->pc++;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8210);
 
@@ -287,7 +313,14 @@ static s32 func_801A82B0(EffectEntity *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8368);
+/**
+ * @brief Clear unk030.vy, set unk030.vz to 1, and advance pc.
+ */
+void func_801A8368(EffectEntity *arg0) {
+    arg0->unk030.vy = 0;
+    arg0->unk030.vz = 1;
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8384);
 
@@ -359,13 +392,26 @@ void func_801A8AC4(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8ACC);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8C00);
+/**
+ * @brief Advance the effect script program counter.
+ */
+void func_801A8C00(EffectEntity *arg0) {
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8C14);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8C6C);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8CBC);
+/**
+ * @brief If unk05E is zero, set flag bit 0 and advance the script pc.
+ */
+void func_801A8CBC(EffectEntity *arg0) {
+    if (arg0->unk05E == 0) {
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 static void func_801A8CEC(EffectEntity *arg0) {
 }
