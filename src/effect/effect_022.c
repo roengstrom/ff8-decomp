@@ -181,7 +181,6 @@ void func_801A66D4(EffectEntity *arg0) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A67E8);
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6934);
-
 /**
  * @brief If the model's unk024 is at least 0x1E, set flag bit 0 and advance pc.
  */
@@ -859,7 +858,34 @@ s32 func_801A84B4(EffectEntity *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8554);
+/**
+ * @brief Derive the shell scale from the model height, then spawn its children.
+ */
+void func_801A8554(EffectEntity *arg0) {
+    EffectEntity *child;
+
+    effectSlotAnchor1(arg0, &arg0->unk078);
+    arg0->unk07A = effectModelCentreY(arg0);
+    arg0->unk084 = effectModelHalfHeight(arg0);
+    if (arg0->unk084 >= 0xA01) {
+        arg0->unk084 = 0xA00;
+    }
+    arg0->unk086 = arg0->unk084 * 0x1000 / 0x1B0;
+    if (arg0->unk086 < 0x1000) {
+        arg0->unk086 = 0x1000;
+    } else if (arg0->unk086 >= 0x4001) {
+        arg0->unk086 = 0x4000;
+    }
+    arg0->unk086 = arg0->unk086 * 11 * 256 / 4096;
+    if (arg0->unk084 + arg0->unk07A >= -0x1FF) {
+        arg0->unk088 = 1;
+        arg0->unk07A = arg0->unk07A * 3 * 1024 / 4096;
+    }
+    effectSpawnTask(&D_801E4338, func_801A82B0, 0x38, arg0);
+    child = effectSpawnTask(&D_801ED278, func_801A6AC0, 0x98, arg0);
+    child->unk08C = 0;
+    arg0->pc++;
+}
 
 /**
  * @brief Spawn a 0x38 task, then a 0x98 child once unk024 reaches 2.
