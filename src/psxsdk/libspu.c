@@ -80,7 +80,11 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", func_8003DDA0);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SPU_OBJ_B18);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", _SpuDataCallback);
+void _SpuDataCallback(s32 a0) {
+    DMACallback(4, a0);
+}
+
+__attribute__((section(".text"))) u8 _SpuDataCallback_pad[0xC] = {0};
 
 /**
  * @brief Initializes the SPU (Sound Processing Unit) with default settings.
