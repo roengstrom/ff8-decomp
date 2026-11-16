@@ -351,7 +351,9 @@ s32 func_801E292C(s32 a0) {
     return *(u16 *)(result + 2) == 0x8FF;
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2958); /* 0x158 */
+s32 func_801E2958(s32 arg0, s32 arg1) {
+    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x24930001\n\t.word 0x3C038005\n\t.word 0x2463620C\n\t.word 0x00131080\n\t.word 0x00431021\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C510000\n\t.word 0x0C078A00\n\t.word 0x2664FFFF\n\t.word 0x02402821\n\t.word 0x24060180\n\t.word 0x00408021\n\t.word 0x240208FF\n\t.word 0xA6020002\n\t.word 0x0C00A8C6\n\t.word 0x02202021\n\t.word 0x02002021\n\t.word 0x26450180\n\t.word 0x0C00A8C6\n\t.word 0x24060080\n\t.word 0x8E100010\n\t.word 0x0C010CB6\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x3C0251EB\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02020019\n\t.word 0x00003810\n\t.word 0x08078A7F\n\t.word 0x00078142\n\t.word 0x3442851F\n\t.word 0x02020019\n\t.word 0x00003810\n\t.word 0x00078102\n\t.word 0x26510004\n\t.word 0x0C00A8BD\n\t.word 0x02202021\n\t.word 0x02228821\n\t.word 0x2E021770\n\t.word 0x10400002\n\t.word 0x2403176F\n\t.word 0x02001821\n\t.word 0x00608021\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02020019\n\t.word 0x02202021\n\t.word 0x00003810\n\t.word 0x00079142\n\t.word 0x02402821\n\t.word 0x00051100\n\t.word 0x00451023\n\t.word 0x00021080\n\t.word 0x0C078A32\n\t.word 0x02029023\n\t.word 0x00408821\n\t.word 0x02202021\n\t.word 0x3C05801F\n\t.word 0x0C00A8B1\n\t.word 0x24A5BD34\n\t.word 0x0C00A8BD\n\t.word 0x02202021\n\t.word 0x02222021\n\t.word 0x0C078A32\n\t.word 0x02402821\n\t.word 0x3C02801F\n\t.word 0x2442C29F\n\t.word 0x02621021\n\t.word 0x24030001\n\t.word 0xA0430000\n\t.word 0x24020200\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028");
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2AB0); /* 0x1E0 */
 
