@@ -143,11 +143,11 @@ void SetRGBfifo(void *a0, void *a1, void *a2) {
         : : "r"(a0), "r"(a1), "r"(a2));
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetIR123);
+void SetIR123(s32 a, s32 b, s32 c) { __asm__ __volatile__("mtc2 $4, $9\n\tmtc2 $5, $10\n\tmtc2 $6, $11"); }
 
 void SetIR0(s32 val) { __asm__ __volatile__("mtc2 $4, $8"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetSZfifo3);
+void SetSZfifo3(s32 a, s32 b, s32 c) { __asm__ __volatile__("mtc2 $4, $17\n\tmtc2 $5, $18\n\tmtc2 $6, $19"); }
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetSZfifo4);
 
@@ -155,7 +155,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetSXSYfifo);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetRii);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetMAC123);
+void SetMAC123(s32 a, s32 b, s32 c) { __asm__ __volatile__("mtc2 $4, $25\n\tmtc2 $5, $26\n\tmtc2 $6, $27"); }
 
 void SetData32(s32 val) { __asm__ __volatile__("mtc2 $4, $30"); }
 
@@ -163,13 +163,19 @@ void SetDQA(s32 val) { __asm__ __volatile__("ctc2 $4, $27"); }
 
 void SetDQB(s32 val) { __asm__ __volatile__("ctc2 $4, $28"); }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ReadGeomOffset);
+void ReadGeomOffset(s32 *x, s32 *y) {
+    __asm__ __volatile__("cfc2 $8, $24\n\tcfc2 $9, $25\n\tsra $8, $8, 16\n\tsra $9, $9, 16\n\tsw $8, 0($4)\n\tsw $9, 0($5)");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetBackColor);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetFarColor);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SetGeomOffset);
+void SetGeomOffset(s32 x, s32 y) {
+    __asm__ __volatile__("sll $4, $4, 16\n\tsll $5, $5, 16\n\tctc2 $4, $24\n\tctc2 $5, $25");
+}
+
+__attribute__((section(".text"))) u8 SetGeomOffset_pad[8] = {0};
 
 void SetGeomScreen(s32 val) { __asm__ __volatile__("ctc2 $4, $26"); }
 
@@ -187,7 +193,9 @@ void LocalLight(void *a0, void *a1) {
         : : "r"(a0), "r"(a1) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor);
+void DpqColor(void *v, s32 p, void *out) {
+    __asm__ __volatile__("lwc2 $6, 0($4)\n\tmtc2 $5, $8\n\tnop\n\t.word 0x4A780010\n\tswc2 $22, 0($6)");
+}
 
 void NormalColor(void *a0, void *a1) {
     __asm__ volatile(
