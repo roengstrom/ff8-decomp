@@ -322,11 +322,31 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D4F0);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", GetTPage);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", GetClut);
+u16 GetClut(s32 x, s32 y) {
+    return (y << 6) | ((x >> 4) & 0x3F);
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", AddPrim);
+__attribute__((section(".text"))) u8 GetClut_pad[8] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", AddPrims);
+void AddPrim(void *ot, void *p) {
+    register u32 lo asm("$6") = 0xFFFFFF;
+    register u32 hi asm("$7") = 0xFF000000;
+
+    *(u32 *)p = (*(u32 *)p & hi) | (*(u32 *)ot & lo);
+    *(u32 *)ot = (*(u32 *)ot & hi) | ((u32)p & lo);
+}
+
+__attribute__((section(".text"))) u8 AddPrim_pad[4] = {0};
+
+void AddPrims(s32 *ot, void *p0, void *p1) {
+    register u32 lo asm("$7") = 0xFFFFFF;
+    register u32 hi asm("$8") = 0xFF000000;
+
+    *(u32 *)p1 = (*(u32 *)p1 & hi) | (*(u32 *)ot & lo);
+    *(u32 *)ot = (*(u32 *)ot & hi) | ((u32)p0 & lo);
+}
+
+__attribute__((section(".text"))) u8 AddPrims_pad[4] = {0};
 
 void SetSemiTrans(void *p, s32 abe) {
     u8 *q = p;
