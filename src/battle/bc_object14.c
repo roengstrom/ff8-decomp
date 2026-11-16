@@ -31,6 +31,7 @@ typedef struct {
 } BattlePaletteEntry;
 extern BattlePaletteEntry D_800E3F54[];
 extern u8 D_800F1B88;
+extern u16 D_800E3F68[];
 extern u8 D_800F16BB[];
 s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
@@ -74,7 +75,73 @@ s32 func_800C4A64(u8 *a0, s32 a1) {
     return !(value < 0x100);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C4B78);
+s32 func_800C4B78(u8 *a0, s32 a1) {
+    BattleEffectSlot *slot = &D_800EF2D0[a0[0]];
+    u8 *data = *(u8 **)((u8 *)slot + 0x84);
+    u8 state = a0[1];
+    u32 value;
+    u8 code;
+
+    switch (state) {
+    case 6:
+        if (*(u16 *)(a0 + 6) == 15) {
+            D_800EEC5C |= 0x20000000;
+        }
+common:
+        if (D_800F02EC[0] == 0) {
+            return 0;
+        }
+        if (*(u32 *)(data + 0x2C) == 0) {
+            return 0;
+        }
+        return func_800C4A64((u8 *)slot, a1) & 0xFF;
+    case 2:
+    case 0x18:
+    case 0x19:
+    case 0x1A:
+    case 0x1B:
+    case 0x1D:
+    case 0x1E:
+    case 0x1F:
+    case 0x20:
+    case 0x21:
+    case 0x22:
+        goto common;
+    case 8:
+        code = a0[3];
+        if (code == 0xFF) {
+            return 0;
+        }
+        if (D_800F02EC[0] == 0) {
+            return 0;
+        }
+        if (*(u32 *)(data + 0x2C) == 0) {
+            return 0;
+        }
+        if (code & 0x80) {
+            return 1;
+        }
+        value = D_800E3F68[D_800F1B88] + (u32)func_80023D04() % 193;
+        return !(value < 0x100);
+    case 5:
+    case 0xB:
+    case 0xE:
+    case 0xF:
+    case 0x10:
+    case 0x11:
+    case 0x12:
+    case 0x13:
+    case 0x14:
+    case 0x15:
+    case 0x16:
+    case 0xEF:
+    case 0xF4:
+    case 0xFE:
+        return 1;
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C4D70);
 
