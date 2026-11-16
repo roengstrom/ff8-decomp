@@ -23,6 +23,9 @@ void func_800B5B48(void);
 void func_800B8314(void);
 s32 func_8013E000(s32);
 void func_800C2B88(u8 *);
+void *func_800B853C(void *);
+void func_800B6584(void);
+void func_800B66E0(void);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B49D8);
 
@@ -263,7 +266,22 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6584);
  */
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B66E0);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6764);
+s32 func_800B6764(u8 *a0) {
+    u8 *handler;
+    s16 id = *(s16 *)(a0 + 2);
+
+    switch (id) {
+    case 0x3EA:
+        handler = func_800B853C(func_800B6584);
+        break;
+    case 0x3EB:
+        handler = func_800B853C(func_800B66E0);
+        break;
+    }
+    handler[0xD] = 0;
+    *(u8 **)(handler + 0x10) = a0;
+    return 8;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B67D4);
 
