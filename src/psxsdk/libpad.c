@@ -79,7 +79,23 @@ void func_8003B030(u8 *a0, s32 a1, s32 a2, s32 a3) {
     a0[0x36] = a3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003B040);
+void func_8003BB98(u8 *);
+void func_8003BBAC(u8 *, s32);
+void func_8003BBEC(u8 *, s32);
+
+void func_8003B040(u8 *a0) {
+    switch (a0[0x46]) {
+    case 2:
+        func_8003BB98(a0);
+        break;
+    case 3:
+        func_8003BBAC(a0, a0[0xE4]);
+        break;
+    case 4:
+        func_8003BBEC(a0, a0[0x47]);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003B0C4);
 
