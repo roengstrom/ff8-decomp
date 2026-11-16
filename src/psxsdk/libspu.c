@@ -105,7 +105,29 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuInitMalloc);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", S_M_INIT_OBJ_4C);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetNoiseClock);
+s32 SpuSetNoiseClock(s32 a) {
+    register s32 v0 asm("$2");
+    register s32 a1 asm("$5");
+    register u8 *base asm("$4");
+    register u32 res asm("$3");
+
+    v0 = a;
+    a1 = 0;
+    if (v0 < 0) goto L;
+    a1 = v0;
+    if (a1 < 0x40) goto L;
+    a1 = 0x3F;
+L:
+    __asm__ __volatile__("lui %0, %%hi(D_8005669C)\n\tlw %0, %%lo(D_8005669C)(%0)" : "=r"(base));
+    v0 = (a1 & 0x3F) << 8;
+    res = *(u16 *)(base + 0x1AA);
+    res &= 0xC0FF;
+    __asm__ __volatile__("or %0, %0, %1" : "+r"(res) : "r"(v0));
+    *(u16 *)(base + 0x1AA) = res;
+    return a1;
+}
+
+__attribute__((section(".text"))) u8 SpuSetNoiseClock_pad[8] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetReverb);
 
