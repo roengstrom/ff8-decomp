@@ -341,7 +341,36 @@ void func_800C624C(u8 *a0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C62EC);
+void func_800C62EC(u8 *a0) {
+    s32 count = a0[6];
+    s32 n;
+    s32 angle;
+    s32 half;
+
+    if (count < 15) {
+        if (count == 0) {
+            *(u16 *)(a0 + 0x20) = *(u16 *)(a0 + 0x18) + 0x320;
+        }
+    } else {
+        if (a0 != 0) {
+            n = count - 15;
+        } else {
+            n = count - 15;
+        }
+        if (n < 2) {
+            n++;
+            angle = n << 12;
+            half = angle / 2;
+            *(u16 *)(a0 + 0x20) = (*(u16 *)(a0 + 0x18) + 0x320)
+                + ((-(half * 800)) >> 12);
+            *(s16 *)(a0 + 0x1E) = (-(rsin(half / 2) * 100)) >> 12;
+        } else {
+            *(u16 *)(a0 + 0x20) = *(u16 *)(a0 + 0x18);
+            a0[5] = 0;
+        }
+    }
+    a0[6]++;
+}
 
 s32 func_800C63D4(u8 *a0, s32 a1) {
     a0[5] = a1;
