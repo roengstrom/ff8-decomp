@@ -207,7 +207,35 @@ __attribute__((section(".text"))) u8 func_8003BC0C_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadInitDirect);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BD84);
+void func_8003BD84(u8 *a0) {
+    s32 i;
+    u8 *p;
+
+    if (a0[0x49] != 0) {
+        register s32 fill asm("$5");
+        register s32 count asm("$2");
+
+        p = a0 + 0x5D;
+        fill = 0xFF;
+        count = 5;
+        a0[0x49] = 0;
+        a0[0x46] = 0;
+        *(u16 *)(a0 + 0xE6) = 0;
+        *(u32 *)(a0 + 0x14) = 0;
+        *(u32 *)(a0 + 0x18) = 0;
+        a0[0xE3] = 0;
+        a0[0xE4] = 0;
+        *(u16 *)(a0 + 0xE6) = 0;
+        a0[0xE9] = 0;
+        a0[0xEA] = 0;
+        *(u32 *)a0 = 0;
+        *(u32 *)(a0 + 4) = 0;
+        *(u32 *)(a0 + 8) = 0;
+        for (; count >= 0; count--) {
+            *p++ = fill;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BDEC);
 
