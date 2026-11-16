@@ -52,7 +52,19 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800D9AD4);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800D9E84);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA3C0);
+typedef struct {
+    u32 x;
+    u32 y;
+} __attribute__((packed)) Unaligned8;
+
+typedef struct {
+    u8 pad[0xC];
+    Unaligned8 value;
+} __attribute__((packed)) UnalignedDest;
+
+void func_800DA3C0(u8 *a0) {
+    ((UnalignedDest *)D_801032A0)->value = *(Unaligned8 *)a0;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA3F0);
 
