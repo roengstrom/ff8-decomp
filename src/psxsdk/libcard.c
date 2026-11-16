@@ -14,7 +14,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", _card_clear);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", _new_card);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", func_8004D930);
+s32 EnterCriticalSection(void);
+void ExitCriticalSection(void);
+void ChangeClearPAD(s32);
+void StartCARD2(void);
+void StopCARD2(void);
+void func_8004DB94(void);
+
+void func_8004D930(void) {
+    EnterCriticalSection();
+    StartCARD2();
+    ChangeClearPAD(0);
+    ExitCriticalSection();
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", func_8004D968);
 
