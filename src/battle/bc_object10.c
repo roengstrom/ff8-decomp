@@ -39,7 +39,19 @@ void func_800B6584(void);
 s32 func_800B66E0(u8 *);
 void func_800B8E2C(void);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B49D8);
+s32 func_800B49D8(u8 *a0) {
+    u8 *state = *(u8 **)(a0 + 0x10);
+    BattleEffectSlot *slot = &D_800EF2D0[*(s16 *)(state + 8)];
+
+    if ((slot->flags & 2) && func_800C5A34((u8 *)slot, 0x1A, 0x40)) {
+        return 0;
+    }
+    if (*(s32 *)(state + 4) != 0) {
+        ((void (*)(s16)) * (s32 *)(state + 4))(*(s16 *)(state + 8));
+    }
+    state[1] = 0xFF;
+    return 2;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B4A74);
 
