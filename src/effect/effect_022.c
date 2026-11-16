@@ -11,6 +11,7 @@
 #include "battle/bc_object13.h"
 #include "effect/lib/common.h"
 #include "effect/lib/entity.h"
+#include "effect/lib/scatter.h"
 #include "effect/lib/step.h"
 #include "effect/effect_022_0D00.h"
 #include "effect/effect_022.h"
@@ -19,6 +20,7 @@ extern u8 D_801A9CA8[];
 extern u8 D_801A9E1C[];
 extern u8 D_801A9950[];
 extern u8 D_801A9AFC[];
+extern u8 D_801AA234[];
 
 static void func_801A74CC(EffectEntity *arg0);
 static void func_801A764C(EffectEntity *arg0);
@@ -171,7 +173,19 @@ void func_801A7098(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A70A0);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7148);
+/**
+ * @brief Copy the model position, scatter by its animation rate, and advance pc.
+ */
+void func_801A7148(EffectEntity *arg0) {
+    EffectModel *model;
+
+    model = arg0->unk014;
+    arg0->pos = model->unk078;
+    effectScatter(arg0, model->unk086 * 3 * 256 / 4096);
+    arg0->unk04C = (BattleSpriteAnim *)D_801AA234;
+    arg0->unk052 = 0xF;
+    arg0->pc++;
+}
 
 /**
  * @brief Set flag bit 0 and advance pc when effectStepCounter succeeds.
@@ -493,7 +507,21 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A84B4);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8554);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A86BC);
+/**
+ * @brief Spawn a 0x38 task, then a 0x98 child once unk024 reaches 2.
+ */
+void func_801A86BC(EffectEntity *arg0) {
+    EffectEntity *child;
+
+    if (arg0->unk024 >= 2) {
+        effectSpawnTask(&D_801E4338, func_801A7CCC, 0x38, arg0);
+        if (arg0->unk024 >= 2) {
+            child = effectSpawnTask(&D_801ED278, func_801A6AC0, 0x98, arg0);
+            child->unk08C = 1;
+            arg0->pc++;
+        }
+    }
+}
 
 static void func_801A8750(EffectEntity *arg0) {
     EffectEntity *child;
@@ -535,7 +563,16 @@ static void func_801A8888(EffectEntity *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A88F0);
+/**
+ * @brief Spawn two tasks once unk024 reaches 0x1E, then advance pc.
+ */
+void func_801A88F0(EffectEntity *arg0) {
+    if (arg0->unk024 >= 0x1E) {
+        effectSpawnTask(&D_801E4338, func_801A84B4, 0x38, arg0);
+        effectSpawnTask(&D_801ED278, func_801A5E54, 0x98, arg0);
+        arg0->pc++;
+    }
+}
 
 /**
  * @brief Spawn two 0x38-stride tasks once unk024 reaches 0x20, then advance pc.
