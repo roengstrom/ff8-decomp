@@ -397,7 +397,14 @@ s32 RotTransPers(void *v, void *sxy, void *p, s32 *flag) {
 
 __attribute__((section(".text"))) u8 RotTransPers_pad[4] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers3);
+s32 RotTransPers3(void *v0, void *v1, void *v2, void *sxy0, void *sxy1, void *sxy2, void *p, s32 *flag) {
+    register s32 r asm("$2");
+    register s32 f asm("$3");
+    __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tlwc2 $2, 0($5)\n\tlwc2 $3, 4($5)\n\tlwc2 $4, 0($6)\n\tlwc2 $5, 4($6)\n\tnop\n\t.word 0x4A280030\n\tlw $8, 0x10($29)\n\tlw $9, 0x14($29)\n\tlw $10, 0x18($29)\n\tlw $11, 0x1C($29)\n\tswc2 $12, 0($7)\n\tswc2 $13, 0($8)\n\tswc2 $14, 0($9)\n\tswc2 $8, 0($10)\n\tcfc2 $3, $31\n\tmfc2 $2, $19\n\tsw $3, 0($11)");
+    return r >> 2;
+}
+
+__attribute__((section(".text"))) u8 RotTransPers3_pad[12] = {0};
 
 void RotTrans(void *v, void *out, s32 *flag) {
     register s32 f asm("$2");
@@ -411,7 +418,15 @@ s32 NormalClip(s32 a, s32 b, s32 c) { register s32 r asm("$2"); __asm__ __volati
 
 __attribute__((section(".text"))) u8 NormalClip_pad[12] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers4);
+s32 RotTransPers4(void *v0, void *v1, void *v2, void *v3, void *sxy0, void *sxy1, void *sxy2, void *sxy3, void *p, s32 *flag) {
+    register s32 r asm("$2");
+    register s32 f asm("$3");
+    register s32 g asm("$8");
+    __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tlwc2 $2, 0($5)\n\tlwc2 $3, 4($5)\n\tlwc2 $4, 0($6)\n\tlwc2 $5, 4($6)\n\tnop\n\t.word 0x4A280030\n\tlw $8, 0x10($29)\n\tlw $9, 0x14($29)\n\tlw $10, 0x18($29)\n\tswc2 $12, 0($8)\n\tswc2 $13, 0($9)\n\tswc2 $14, 0($10)\n\tcfc2 $3, $31\n\tlwc2 $0, 0($7)\n\tlwc2 $1, 4($7)\n\tnop\n\t.word 0x4A180001\n\tlw $8, 0x1C($29)\n\tlw $9, 0x20($29)\n\tlw $10, 0x24($29)\n\tswc2 $14, 0($8)\n\tswc2 $8, 0($9)\n\tcfc2 $8, $31\n\tmfc2 $2, $19\n\tor $8, $8, $3\n\tsw $8, 0($10)");
+    return r >> 2;
+}
+
+__attribute__((section(".text"))) u8 RotTransPers4_pad[8] = {0};
 
 s32 RotColorDpq(void *v, void *n, void *c, void *sxy, void *p, s32 *flag) {
     register s32 r asm("$2");
