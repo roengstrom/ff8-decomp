@@ -2280,7 +2280,9 @@ void func_801E7598(void) {
  * @param a0 Save menu context pointer.
  * @return Processed input result.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E760C); /* 0xB8 */
+void func_801E760C(void *arg0, s32 arg1, s32 arg2) {
+    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0x0C00DCB4\n\t.word 0xAFB10014\n\t.word 0x9204003C\n\t.word 0x00408821\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x10600008\n\t.word 0x00000000\n\t.word 0x1C600016\n\t.word 0x24020008\n\t.word 0x2402FFFF\n\t.word 0x10620014\n\t.word 0x24020008\n\t.word 0x08079DAA\n\t.word 0xA2020045\n\t.word 0x92240000\n\t.word 0x00000000\n\t.word 0x30820001\n\t.word 0x1040000D\n\t.word 0x30820002\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x92020045\n\t.word 0x00000000\n\t.word 0x34420006\n\t.word 0x08079DA9\n\t.word 0x304200FE\n\t.word 0x92020045\n\t.word 0x00000000\n\t.word 0x34420005\n\t.word 0x304200FD\n\t.word 0xA2020045\n\t.word 0x00601021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E76C4); /* 0x16C */
 
