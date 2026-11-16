@@ -15,6 +15,12 @@ SoundCmd* func_800B8564(s16, u8);
 /** @brief Initialize a linked-list array of @p count entries at @p a0. */
 void func_800B8870(u8 *a0, s32 count);
 
+/** @brief Find the first free 8-byte entry in a linked-list array. */
+s32 *func_800B88A0(s32 *a0);
+
+/** @brief Allocate a linked-list node and initialize it. */
+s32 *func_800B890C(s32 *a0);
+
 /** @brief Allocate a handler for @c func_800B8BEC and store its parameters. */
 void func_800B8F4C(s32 a0);
 

@@ -489,7 +489,32 @@ void func_800B8870(u8 *a0, s32 count) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B88A0);
+/**
+ * @brief Find the first free 8-byte entry in a linked-list array.
+ *
+ * Reads the count at a0+4 and scans entries starting at a0+8. Returns the
+ * first entry whose second word is zero, or NULL.
+ *
+ * @param a0 List header.
+ * @return Pointer to a free entry, or 0 if none.
+ */
+s32 *func_800B88A0(s32 *a0) {
+    s32 count = a0[1];
+    s32 i = 1;
+    s32 *p;
+
+    if (count > 0) {
+        p = a0 + 2;
+        do {
+            if (p[1] == 0) {
+                return p;
+            }
+            i++;
+            p += 2;
+        } while (i <= count);
+    }
+    return NULL;
+}
 
 /**
  * @brief Walk a linked list, following count links.
@@ -518,8 +543,8 @@ end:
  *
  * @return Pointer to the allocated node, or NULL if allocation failed.
  */
-s32 *func_800B890C(void) {
-    s32 *node = func_800B88A0();
+s32 *func_800B890C(s32 *a0) {
+    s32 *node = func_800B88A0(a0);
     if (node != 0) {
         node[0] = 0;
         node[1] = 1;
