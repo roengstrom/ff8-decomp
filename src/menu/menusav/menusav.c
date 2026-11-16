@@ -2830,7 +2830,33 @@ void func_801EB630(u8 *arg0, s32 arg1) {
     out[0x19] = (u8)s1;
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB6B4); /* 0xB4 */
+void func_801EB6B4(void) {
+    register u8 *s4 asm("$20");
+    register u8 *s3 asm("$19");
+    register u16 s6 asm("$22");
+    register u16 s5 asm("$21");
+    register s32 s2 asm("$18");
+    register u32 s0 asm("$16");
+    register u32 s1 asm("$17");
+
+    s4 = getChocoboWorldPtr();
+    s2 = 0;
+    s3 = s4;
+    s6 = *(u16 *)(s4 + 0x10);
+    s5 = *(u16 *)(s4 + 0x12);
+    do {
+        do {
+            s0 = (u32)func_801EB578(s6, s5);
+            s1 = s0 >> 8;
+            s0 &= 0xFF;
+        } while (func_801EB5F0(s0, s1, s2, s4 + 0x18) == 0);
+        s3[0x18] = (u8)s0;
+        s3[0x19] = (u8)s1;
+        __asm__ __volatile__("" : : : "memory");
+        s2++;
+        s3 += 2;
+    } while (s2 < 8);
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB768); /* 0xE8 */
 
