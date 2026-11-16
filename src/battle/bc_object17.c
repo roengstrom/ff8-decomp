@@ -300,7 +300,22 @@ s32 func_800D135C(s32 a0) {
     return val != 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D1388);
+/**
+ * @brief Count set bits in D_80102E10 and store the count in D_80102E14.
+ */
+void func_800D1388(void) {
+    s32 count = 0;
+    s32 i = 0;
+    s32 mask = 1;
+    s32 value = *(s32 *)D_80102E10;
+
+    for (; i < 32; i++) {
+        if (value & (mask << i)) {
+            count++;
+        }
+    }
+    *(u8 *)D_80102E14 = count;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D13CC);
 
