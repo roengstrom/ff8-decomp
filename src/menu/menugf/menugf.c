@@ -10,7 +10,9 @@
 
 s32 func_801E6A8C(s32, s32, s32, s32, s32);
 
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
+void func_801E5800(void *arg0, s32 arg1) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8484002C\n\t.word 0x00000000\n\t.word 0x1080000E\n\t.word 0x00A03821\n\t.word 0x24021000\n\t.word 0x00442023\n\t.word 0x04810002\n\t.word 0x00801821\n\t.word 0x2483003F\n\t.word 0x00031983\n\t.word 0x3C028020\n\t.word 0x2442A3C8\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94640000\n\t.word 0x08079615\n\t.word 0x00041100\n\t.word 0x24041000\n\t.word 0x00041100\n\t.word 0x00441023\n\t.word 0x00022900\n\t.word 0x04A10002\n\t.word 0x3C022E8B\n\t.word 0x24A50FFF\n\t.word 0x3442A2E9\n\t.word 0x00E20018\n\t.word 0x000717C3\n\t.word 0x00052B03\n\t.word 0x00002021\n\t.word 0x24A5009F\n\t.word 0x00004010\n\t.word 0x00081843\n\t.word 0x00621823\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x00E23823\n\t.word 0x00073040\n\t.word 0x00C73021\n\t.word 0x00063080\n\t.word 0x00C73021\n\t.word 0x0C07C265\n\t.word 0x24C60042\n\t.word 0x8FBF0010\n\t.word 0x27BD0018");
+}
 
 /**
  * @brief Display a GF stat value from a lookup table.
