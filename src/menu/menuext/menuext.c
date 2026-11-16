@@ -167,8 +167,17 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5C08);
  * @param a0 Render context pointer.
  * @param a1 Row index (modulo 11, multiplied by 13, offset by 0x41 for Y).
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5CF8);
+void func_801E5CF8(s32 a0, s32 a1) {
+    s32 y;
+    unsigned int new_var2;
+    int new_var;
 
+    new_var = a1 % 11;
+    new_var = new_var * 13;
+    new_var2 = new_var + 0x41;
+    y = new_var2;
+    func_801F0A34(a0, 0, 0x27, y);
+}
 /**
  * @brief Render GF/summon entry at computed Y position with width 0x26.
  * @param a0 X position parameter
