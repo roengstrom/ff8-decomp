@@ -96,7 +96,11 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SquareRoot12);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MulMatrix0);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", CompMatrix);
+void *CompMatrix(void *m0, void *m1, void *out) {
+    register void *ret asm("$2");
+    __asm__ __volatile__("lw $t0, 0x0($a0)\n\tlw $t1, 0x4($a0)\n\tlw $t2, 0x8($a0)\n\tlw $t3, 0xC($a0)\n\tlw $t4, 0x10($a0)\n\tctc2 $t0, $0\n\tctc2 $t1, $1\n\tctc2 $t2, $2\n\tctc2 $t3, $3\n\tctc2 $t4, $4\n\tlhu $t0, 0x0($a1)\n\tlw $t1, 0x4($a1)\n\tlw $t2, 0xC($a1)\n\tlui $1, 0xFFFF\n\tand $t1, $t1, $at\n\tor $t0, $t0, $t1\n\tmtc2 $t0, $0\n\tmtc2 $t2, $1\n\tnop\n\t.word 0x4A486012\n\tlhu $t0, 0x2($a1)\n\tlw $t1, 0x8($a1)\n\tlh $t2, 0xE($a1)\n\tsll $t1, $t1, 16\n\tor $t0, $t0, $t1\n\tmfc2 $t3, $9\n\tmfc2 $t4, $10\n\tmfc2 $t5, $11\n\tmtc2 $t0, $0\n\tmtc2 $t2, $1\n\tnop\n\t.word 0x4A486012\n\tlhu $t0, 0x4($a1)\n\tlw $t1, 0x8($a1)\n\tlw $t2, 0x10($a1)\n\tlui $1, 0xFFFF\n\tand $t1, $t1, $at\n\tor $t0, $t0, $t1\n\tmfc2 $t6, $9\n\tmfc2 $t7, $10\n\tmfc2 $t8, $11\n\tmtc2 $t0, $0\n\tmtc2 $t2, $1\n\tnop\n\t.word 0x4A486012\n\tandi $t3, $t3, 0xFFFF\n\tsll $t6, $t6, 16\n\tor $t6, $t6, $t3\n\tsw $t6, 0x0($a2)\n\tandi $t5, $t5, 0xFFFF\n\tsll $t8, $t8, 16\n\tor $t8, $t8, $t5\n\tsw $t8, 0xC($a2)\n\tmfc2 $t0, $9\n\tmfc2 $t1, $10\n\tswc2 $11, 0x10($a2)\n\tlhu $t5, 0x14($a1)\n\tlw $t6, 0x18($a1)\n\tlw $t2, 0x1C($a1)\n\tsll $t6, $t6, 16\n\tor $t5, $t5, $t6\n\tmtc2 $t5, $0\n\tmtc2 $t2, $1\n\tnop\n\t.word 0x4A486012\n\tsll $t4, $t4, 16\n\tandi $t0, $t0, 0xFFFF\n\tor $t0, $t0, $t4\n\tsw $t0, 0x4($a2)\n\tandi $t7, $t7, 0xFFFF\n\tsll $t1, $t1, 16\n\tor $t1, $t1, $t7\n\tsw $t1, 0x8($a2)\n\tmfc2 $t0, $25\n\tmfc2 $t1, $26\n\tmfc2 $t2, $27\n\tlw $t3, 0x14($a0)\n\tlw $t4, 0x18($a0)\n\tlw $t5, 0x1C($a0)\n\tadd $t0, $t0, $t3\n\tadd $t1, $t1, $t4\n\tadd $t2, $t2, $t5\n\tsw $t0, 0x14($a2)\n\tsw $t1, 0x18($a2)\n\tsw $t2, 0x1C($a2)\n\taddu $2, $6, $0");
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ApplyMatrixLV);
 
