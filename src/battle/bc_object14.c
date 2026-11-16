@@ -22,6 +22,7 @@ void func_800C5338(s32);
 void func_800AD50C(s32);
 s32 func_800C42FC(void);
 void func_800BAD28(void *);
+void OuterProduct12(VECTOR *, VECTOR *, VECTOR *);
 void func_800B7D20(s32);
 void func_800BB140(u16 *, s32, s32);
 void sndEnableReverb(s32);
@@ -472,7 +473,16 @@ void func_800C6DEC(u8 *a0, s16 *a1) {
     a1[3] = *(u16 *)(a0 + 0x24);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6EAC);
+s32 func_800C6EAC(VECTOR *a0, VECTOR *a1, VECTOR *a2) {
+    VECTOR temp;
+    s32 dot = (a0->vx * a1->vx + a0->vy * a1->vy + a0->vz * a1->vz) >> 12;
+    s32 angle;
+
+    OuterProduct12(a0, a1, a2);
+    angle = ratan2(SquareRoot12((a2->vx * a2->vx + a2->vy * a2->vy + a2->vz * a2->vz) >> 12), dot);
+    VectorNormal(a2, a2);
+    return angle;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6F88);
 
