@@ -305,7 +305,33 @@ void func_800C624C(u8 *a0) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C62EC);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C63D4);
+s32 func_800C63D4(u8 *a0, s32 a1) {
+    a0[5] = a1;
+    a0[6] = 0;
+    switch (a1) {
+    case 2:
+    case 12:
+        *(u16 *)a0 &= ~4;
+        *(u16 *)(a0 + 2) &= ~0x80;
+        break;
+    case 6:
+        if (*(u16 *)(a0 + 2) & 0x10) {
+            a0[5] = 0xD;
+        }
+        break;
+    case 3:
+        if (*(u32 *)(a0 + 8) & 0x100000) {
+            a0[5] = 0xB;
+        }
+        break;
+    case 1:
+        if (*(u32 *)(a0 + 8) & 0x100000) {
+            a0[5] = 0xA;
+        }
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6480);
 
