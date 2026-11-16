@@ -180,7 +180,26 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BEF0);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BFAC);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C228);
+__asm__(".set g_padBuffer, 0x8008A4C0");
+extern u8 g_padBuffer[];
+
+s32 func_8003C228(u8 *ptr) {
+    register s32 i asm("$5");
+    s32 result;
+    register u8 *p asm("$3");
+
+    i = 0;
+    result = 0x10;
+    p = g_padBuffer;
+    for (; i < 2; i++) {
+        if (ptr == p) {
+            return result;
+        }
+        result += 0x10;
+        p += 0xF0;
+    }
+    return 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003C260);
 
