@@ -359,7 +359,11 @@ s32 Lzc(s32 v) { register s32 r asm("$2"); __asm__ __volatile__("mtc2 $4, $30\n\
 
 __attribute__((section(".text"))) u8 Lzc_pad[4] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransSV);
+void RotTransSV(void *v, void *out, s32 *flag) {
+    register s32 f asm("$2");
+    __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tnop\n\t.word 0x4A480012\n\tmfc2 $2, $9\n\tmfc2 $3, $10\n\tswc2 $11, 4($5)\n\tsh $2, 0($5)\n\tsh $3, 2($5)\n\tcfc2 $2, $31");
+    *flag = f;
+}
 
 void *SquareSS12(void *src, void *dst) {
     __asm__ __volatile__("lh $2, 0($4)\n\tlh $3, 2($4)\n\tmtc2 $2, $9\n\tmtc2 $3, $10\n\tlwc2 $11, 4($4)\n\tnop\n\t.word 0x4AA80428\n\tmfc2 $2, $9\n\tmfc2 $3, $10\n\tswc2 $11, 4($5)\n\tsh $2, 0($5)\n\tsh $3, 2($5)");
@@ -381,11 +385,25 @@ void *SquareSL0(void *src, void *dst) {
     return dst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers);
+s32 RotTransPers(void *v, void *sxy, void *p, s32 *flag) {
+    register s32 r asm("$2");
+    register s32 f asm("$3");
+    __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tnop\n\t.word 0x4A180001\n\tswc2 $14, 0($5)\n\tswc2 $8, 0($6)\n\tcfc2 $3, $31\n\tmfc2 $2, $19");
+    *flag = f;
+    return r >> 2;
+}
+
+__attribute__((section(".text"))) u8 RotTransPers_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers3);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTrans);
+void RotTrans(void *v, void *out, s32 *flag) {
+    register s32 f asm("$2");
+    __asm__ __volatile__("lwc2 $0, 0($4)\n\tlwc2 $1, 4($4)\n\tnop\n\t.word 0x4A480012\n\tswc2 $25, 0($5)\n\tswc2 $26, 4($5)\n\tswc2 $27, 8($5)\n\tcfc2 $2, $31");
+    *flag = f;
+}
+
+__attribute__((section(".text"))) u8 RotTrans_pad[8] = {0};
 
 s32 NormalClip(s32 a, s32 b, s32 c) { register s32 r asm("$2"); __asm__ __volatile__("mtc2 $4, $12\n\tmtc2 $6, $14\n\tmtc2 $5, $13\n\tnop\n\tnop\n\t.word 0x4B400006\n\tmfc2 $2, $24"); return r; }
 
