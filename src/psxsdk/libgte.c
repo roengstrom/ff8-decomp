@@ -66,9 +66,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MSC02_OBJ_100);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MatrixNormal);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverage12);
+void LoadAverage12(void *v0, void *v1, s32 p0, s32 p1, void *out) {
+    __asm__ __volatile__("mtc2 $6, $8\n\tlwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tnop\n\t.word 0x4B98003D\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tlwc2 $9, 0($5)\n\tlwc2 $10, 4($5)\n\tlwc2 $11, 8($5)\n\tnop\n\t.word 0x4BA8003E\n\tlw $8, 0x10($29)\n\tnop\n\tswc2 $9, 0($8)\n\tswc2 $10, 4($8)\n\tswc2 $11, 8($8)");
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverage0);
+void LoadAverage0(void *v0, void *v1, s32 p0, s32 p1, void *out) {
+    __asm__ __volatile__("mtc2 $6, $8\n\tlwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tnop\n\t.word 0x4B90003D\n\tmfc2 $2, $31\n\tmtc2 $7, $8\n\tlwc2 $9, 0($5)\n\tlwc2 $10, 4($5)\n\tlwc2 $11, 8($5)\n\tnop\n\t.word 0x4BA0003E\n\tlw $8, 0x10($29)\n\tnop\n\tswc2 $9, 0($8)\n\tswc2 $10, 4($8)\n\tswc2 $11, 8($8)");
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", LoadAverageShort12);
 
