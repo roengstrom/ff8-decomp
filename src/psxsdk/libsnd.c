@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern u32 *D_8005EB90;
+extern s32 D_8008E800;
 extern u8 D_8005EB98[];
 extern u8 D_8008E7E8[];
 extern u8 D_8008E7EC[];
@@ -154,7 +155,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050558);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_800505D8);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8005067C);
+s32 func_8005067C(void) {
+    register s32 v1 asm("$3");
+
+    __asm__ __volatile__("lui %0, %%hi(D_8005EBE0)\n\tlw %0, %%lo(D_8005EBE0)(%0)" : "=r"(v1));
+    switch (v1) {
+    case 2:
+        return 0x5F;
+    case 4:
+        return D_8008E800;
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_800506B8);
 
