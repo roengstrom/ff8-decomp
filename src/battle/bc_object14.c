@@ -20,6 +20,7 @@ s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
 void func_800B7D20(s32);
+void func_800BB140(u16 *, s32, s32);
 void sndEnableReverb(s32);
 void sndDisableReverb(s32);
 void func_8009B6B0(void);
@@ -150,7 +151,22 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C561C);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5758);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5848);
+void func_800C5848(u16 *a0, s32 a1, s32 a2) {
+    u16 temp[4];
+    u16 *entry;
+    u16 *src;
+
+    if (a0[a1] == 0) {
+        return;
+    }
+    entry = (u16 *)((u8 *)a0 + a0[a1] * 2);
+    src = (u16 *)((u8 *)entry + (a2 * 4 + 0xC));
+    temp[0] = src[0];
+    temp[1] = src[1] + 0x100;
+    temp[2] = entry[2];
+    temp[3] = entry[3];
+    func_800BB140(temp, (s16)entry[0], (s16)(entry[1] + 0x100));
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C58D8);
 
