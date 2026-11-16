@@ -308,7 +308,7 @@ s32 AverageSZ4(void) {
     return r;
 }
 
-__attribute__((section(".text"))) u8 AverageSZ4_pad[8] = {0};
+__attribute__((section(".text"))) u8 AverageSZ4_pad[12] = {0};
 
 void LightColor(void *a0, void *a1) {
     __asm__ volatile(
@@ -329,9 +329,15 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", DpqColor3);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Intpl);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Square12);
+void *Square12(void *src, void *dst) {
+    __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tnop\n\t.word 0x4AA80428\n\tswc2 $25, 0($5)\n\tswc2 $26, 4($5)\n\tswc2 $27, 8($5)");
+    return dst;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Square0);
+void *Square0(void *src, void *dst) {
+    __asm__ __volatile__("lwc2 $9, 0($4)\n\tlwc2 $10, 4($4)\n\tlwc2 $11, 8($4)\n\tnop\n\t.word 0x4AA00428\n\tswc2 $25, 0($5)\n\tswc2 $26, 4($5)\n\tswc2 $27, 8($5)");
+    return dst;
+}
 
 s32 AverageZ3(s32 a, s32 b, s32 c) {
     register s32 r asm("$2");
@@ -353,13 +359,25 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", Lzc);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransSV);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SquareSS12);
+void *SquareSS12(void *src, void *dst) {
+    __asm__ __volatile__("lh $2, 0($4)\n\tlh $3, 2($4)\n\tmtc2 $2, $9\n\tmtc2 $3, $10\n\tlwc2 $11, 4($4)\n\tnop\n\t.word 0x4AA80428\n\tmfc2 $2, $9\n\tmfc2 $3, $10\n\tswc2 $11, 4($5)\n\tsh $2, 0($5)\n\tsh $3, 2($5)");
+    return dst;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SquareSS0);
+void *SquareSS0(void *src, void *dst) {
+    __asm__ __volatile__("lh $2, 0($4)\n\tlh $3, 2($4)\n\tmtc2 $2, $9\n\tmtc2 $3, $10\n\tlwc2 $11, 4($4)\n\tnop\n\t.word 0x4AA00428\n\tmfc2 $2, $9\n\tmfc2 $3, $10\n\tswc2 $11, 4($5)\n\tsh $2, 0($5)\n\tsh $3, 2($5)");
+    return dst;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SquareSL12);
+void *SquareSL12(void *src, void *dst) {
+    __asm__ __volatile__("lh $2, 0($4)\n\tlh $3, 2($4)\n\tmtc2 $2, $9\n\tmtc2 $3, $10\n\tlwc2 $11, 4($4)\n\tnop\n\t.word 0x4AA80428\n\tswc2 $9, 0($5)\n\tswc2 $10, 4($5)\n\tswc2 $11, 8($5)");
+    return dst;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", SquareSL0);
+void *SquareSL0(void *src, void *dst) {
+    __asm__ __volatile__("lh $2, 0($4)\n\tlh $3, 2($4)\n\tmtc2 $2, $9\n\tmtc2 $3, $10\n\tlwc2 $11, 4($4)\n\tnop\n\t.word 0x4AA00428\n\tswc2 $9, 0($5)\n\tswc2 $10, 4($5)\n\tswc2 $11, 8($5)");
+    return dst;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", RotTransPers);
 
