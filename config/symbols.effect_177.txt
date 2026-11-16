@@ -1,0 +1,6 @@
+func_801A0000 = 0x801A0000; // type:func
+func_801A0114 = 0x801A0114; // type:func
+func_801A0318 = 0x801A0318; // type:func
+func_801A03D4 = 0x801A03D4; // type:func
+func_801A0E70 = 0x801A0E70; // type:func
+func_801A0FA8 = 0x801A0FA8; // type:func

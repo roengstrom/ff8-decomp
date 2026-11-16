@@ -1,0 +1,11 @@
+func_801A0000 = 0x801A0000; // type:func
+func_801A00CC = 0x801A00CC; // type:func
+func_801A05D8 = 0x801A05D8; // type:func
+func_801A0BDC = 0x801A0BDC; // type:func
+func_801A126C = 0x801A126C; // type:func
+func_801A1A8C = 0x801A1A8C; // type:func
+func_801A1D24 = 0x801A1D24; // type:func
+func_801A1F00 = 0x801A1F00; // type:func
+func_801A2138 = 0x801A2138; // type:func
+func_801A222C = 0x801A222C; // type:func
+func_801A245C = 0x801A245C; // type:func
