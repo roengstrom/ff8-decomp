@@ -114,7 +114,22 @@ s32 StartRCnt(s32 arg) {
     return idx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", StopRCnt);
+s32 StopRCnt(s32 arg) {
+    register s32 idx asm("$4");
+    register s32 *p asm("$5");
+    register u32 mask asm("$2");
+    register u32 bits asm("$3");
+
+    idx = arg & 0xFFFF;
+    idx <<= 2;
+    __asm__ __volatile__("lui %0, %%hi(D_8005E95C)\n\tlw %0, %%lo(D_8005E95C)(%0)" : "=r"(p));
+    __asm__ __volatile__("lui %0, %%hi(D_8005E964)\n\taddu %0, %0, %1\n\tlw %0, %%lo(D_8005E964)(%0)" : "=r"(mask) : "r"(idx) : "memory");
+    bits = p[1];
+    mask = ~mask;
+    bits &= mask;
+    p[1] = bits;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libapi", ResetRCnt);
 
