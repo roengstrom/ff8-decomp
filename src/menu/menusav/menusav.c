@@ -2109,7 +2109,9 @@ void func_801E68BC(s32 a0, s32 a1) {
     func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6918); /* 0x168 */
+void func_801E6918(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x00807821\n\t.word 0x00061080\n\t.word 0x00461021\n\t.word 0x00021140\n\t.word 0x04410002\n\t.word 0x00A06021\n\t.word 0x24420FFF\n\t.word 0x00021B03\n\t.word 0x3063FFFE\n\t.word 0x240D0070\n\t.word 0x240E006D\n\t.word 0x3C0A8008\n\t.word 0x8D483848\n\t.word 0x24020002\n\t.word 0xA1820003\n\t.word 0x3C02E200\n\t.word 0x3C098020\n\t.word 0x2524AB00\n\t.word 0x240B0068\n\t.word 0x24050064\n\t.word 0xAD820004\n\t.word 0xAD800008\n\t.word 0x000C0A00\n\t.word 0x89E70002\n\t.word 0xA9E10002\n\t.word 0xA9870002\n\t.word 0x258C000C\n\t.word 0x3C07E100\n\t.word 0x34E7041E\n\t.word 0x3C02E201\n\t.word 0x344203FF\n\t.word 0x24060007\n\t.word 0xAD820008\n\t.word 0x24020008\n\t.word 0xA582001E\n\t.word 0x3C023950\n\t.word 0xA1860003\n\t.word 0xAD870004\n\t.word 0xAD80000C\n\t.word 0xA58D0014\n\t.word 0xA58E0016\n\t.word 0xA583001C\n\t.word 0xAD820018\n\t.word 0xAD880010\n\t.word 0xA1850013\n\t.word 0x000C0A00\n\t.word 0x89F80002\n\t.word 0xA9E10002\n\t.word 0xA9980002\n\t.word 0x258C0020\n\t.word 0x240D006F\n\t.word 0x240E006C\n\t.word 0x3C02E201\n\t.word 0x34428BFF\n\t.word 0x3C030008\n\t.word 0x346300A2\n\t.word 0xAD820008\n\t.word 0x3C023890\n\t.word 0xAD880010\n\t.word 0xA1860003\n\t.word 0xAD870004\n\t.word 0xAD80000C\n\t.word 0xA1850013\n\t.word 0xA58D0014\n\t.word 0xA58E0016\n\t.word 0xAD83001C\n\t.word 0xAD820018\n\t.word 0x000C0A00\n\t.word 0x89F90002\n\t.word 0xA9E10002\n\t.word 0xA9990002\n\t.word 0x3C030018\n\t.word 0x346300B0\n\t.word 0x24020057\n\t.word 0xA0820010\n\t.word 0xA0800011\n\t.word 0xA52BAB00\n\t.word 0xA4850002\n\t.word 0xAC830004\n\t.word 0x01E02021\n\t.word 0x25850020\n\t.word 0x8D473848\n\t.word 0x0C07BE6B\n\t.word 0x24061000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018");
+}
 
 void func_801F4168(s32, s32, s32, s32, s32, s32, s32);
 
