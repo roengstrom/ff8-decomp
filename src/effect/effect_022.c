@@ -17,6 +17,8 @@
 
 extern u8 D_801A9CA8[];
 extern u8 D_801A9E1C[];
+extern u8 D_801A9950[];
+extern u8 D_801A9AFC[];
 
 static void func_801A74CC(EffectEntity *arg0);
 static void func_801A764C(EffectEntity *arg0);
@@ -109,7 +111,21 @@ void func_801A6CFC(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6D04);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6DD0);
+/**
+ * @brief Select a sprite table, seed its timing fields, and advance pc.
+ */
+void func_801A6DD0(EffectEntity *arg0) {
+    if (arg0->unk068 == 0) {
+        arg0->unk04C = (BattleSpriteAnim *)D_801A9950;
+    } else {
+        arg0->unk04C = (BattleSpriteAnim *)D_801A9AFC;
+    }
+    arg0->unk052 = 0xF;
+    arg0->unk05A = -0x40;
+    arg0->unk06A = rand() & 0xFFF;
+    arg0->unk06C = (rand() & 0x80) + 0x1C0;
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6E50);
 
@@ -217,7 +233,18 @@ void func_801A76FC(EffectEntity *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A776C);
+/**
+ * @brief Ramp unk0F2 and advance pc once unk024 reaches 0x1A.
+ */
+void func_801A776C(EffectEntity *arg0) {
+    D_801F3118.unk0F2 += 0x40;
+    if (D_801F3118.unk0F2 > 0x300) {
+        D_801F3118.unk0F2 = 0x300;
+    }
+    if (arg0->unk024 >= 0x1A) {
+        arg0->pc++;
+    }
+}
 
 static void func_801A77C8(EffectEntity *arg0) {
     BattleEffectSlot *slot;
@@ -510,7 +537,16 @@ static void func_801A8888(EffectEntity *arg0) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A88F0);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A896C);
+/**
+ * @brief Spawn two 0x38-stride tasks once unk024 reaches 0x20, then advance pc.
+ */
+void func_801A896C(EffectEntity *arg0) {
+    if (arg0->unk024 >= 0x20) {
+        effectSpawnTask(&D_801E4338, func_801A7EB4, 0x38, arg0);
+        effectSpawnTask(&D_801E4338, func_801A809C, 0x38, arg0);
+        arg0->pc++;
+    }
+}
 
 /**
  * @brief Spawn the 0x38-stride task once unk024 reaches 0x22, then advance pc.

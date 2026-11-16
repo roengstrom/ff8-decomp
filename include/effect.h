@@ -275,7 +275,7 @@ typedef struct EffectEntity {
     /* 0x63 */ u8 unk063;
     /* 0x64 */ u8 pad064[0x68 - 0x64];
     /* 0x68 */ s16 unk068;
-    /* 0x6A */ u8 pad06A[0x6C - 0x6A];
+    /* 0x6A */ s16 unk06A;
     /* 0x6C */ s16 unk06C;
     /* 0x6E */ u8 pad06E[0x70 - 0x6E];
     /* 0x70 */ BattleSpriteAnim *unk070;
