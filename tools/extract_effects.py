@@ -114,6 +114,11 @@ def _temp_config(binary):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("effects", nargs="*", help="only these effect names")
+    parser.add_argument(
+        "--include-aliases",
+        action="store_true",
+        help="extract SHA-identical aliases instead of skipping them",
+    )
     args = parser.parse_args()
 
     config = yaml.safe_load(CONFIG.read_text())
@@ -134,22 +139,34 @@ def main() -> int:
             if name != canonical:
                 aliases[name] = canonical
 
+    no_code_path = REPO / "config/effect_no_code.txt"
+    no_code = {
+        line.strip()
+        for line in no_code_path.read_text().splitlines()
+        if line.strip() and not line.startswith("#")
+    } if no_code_path.exists() else set()
+
     only = set(args.effects)
     work = []
     skipped_aliases = []
+    skipped_no_code = []
     for binary in effect_bins:
         name = binary["name"]
         if only and name not in only:
             continue
-        if name in aliases:
+        if name in aliases and not args.include_aliases:
             skipped_aliases.append((name, aliases[name]))
+            continue
+        if name in no_code:
+            skipped_no_code.append(name)
             continue
         if glob.glob(str(REPO / f"asm/ovl/{name}/**/*.s"), recursive=True):
             continue
         work.append(binary)
 
     print(
-        f"candidates={len(work)} aliases_skipped={len(skipped_aliases)}",
+        f"candidates={len(work)} aliases_skipped={len(skipped_aliases)} "
+        f"no_code_skipped={len(skipped_no_code)}",
         flush=True,
     )
     for name, canonical in skipped_aliases:

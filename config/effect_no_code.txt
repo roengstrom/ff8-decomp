@@ -1,0 +1,28 @@
+# Effect overlays that contain no code segment (data-only). splat reports a
+# successful split but emits no assembly, and there are no INCLUDE_ASM stubs.
+effect_141
+effect_142
+effect_143
+effect_147
+effect_150
+effect_157
+effect_158
+effect_159
+effect_160
+effect_161
+effect_182
+effect_259
+effect_305
+effect_321
+effect_332
+effect_333
+effect_334
+effect_335
+effect_336
+effect_337
+effect_339
+effect_340
+effect_341
+effect_342
+effect_343
+effect_344
