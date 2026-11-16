@@ -3,6 +3,7 @@
 
 extern u8 *D_8005669C;
 extern s16 D_80056644[2];
+extern SpuTransferCallbackProc D_800566D4;
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", _SpuInit);
 
@@ -163,7 +164,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetTransferMode);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", S_STM_OBJ_1C);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetTransferCallback);
+SpuTransferCallbackProc SpuSetTransferCallback(SpuTransferCallbackProc func) {
+    SpuTransferCallbackProc old = D_800566D4;
+
+    if (func != old) {
+        __asm__ __volatile__(
+            "lui $1, %%hi(D_800566D4)\n\t"
+            "sw %0, %%lo(D_800566D4)($1)"
+            : : "r"(func) : "$1", "memory");
+    }
+    return old;
+}
+
+__attribute__((section(".text"))) u8 SpuSetTransferCallback_pad[0xC] = {0};
 
 void SpuGetVoiceEnvelope(s32 vNum, s16 *envx) {
     u8 *base = *(u8 **)0x8005669C;
