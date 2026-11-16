@@ -57,7 +57,22 @@ void func_801E5988(u8 *a0, u8 *a1) {
     btlStrcat2(a1, val);
 }
 
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E59E0);
+void func_801E59E0(s32 a0, s32 a1, u8 *a2) {
+    u8 learning = g_gameState.gfs[a0].learning;
+    s32 found = 0;
+    s32 i;
+
+    if (learning != 0) {
+        for (i = 0; i < a1; i++, a2 += 8) {
+            if (a2[0] == learning) {
+                found = 1;
+            }
+        }
+        if (!found) {
+            g_gameState.gfs[a0].learning = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5A60);
 
