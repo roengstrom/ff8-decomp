@@ -20,6 +20,8 @@ extern u8 D_801A9CA8[];
 extern u8 D_801A9E1C[];
 extern u8 D_801A8F80[];
 extern u8 D_801AD3C4[];
+extern u8 D_801AC818[];
+extern u8 D_801AD3A8[];
 extern u8 D_801AE264[];
 extern u8 D_801B328C[];
 extern u8 D_801B412C[];
@@ -143,10 +145,39 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A60B8);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6234);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A66D4);
+/**
+ * @brief Advance the stripe frame and retarget its two table entries.
+ */
+void func_801A66D4(EffectEntity *arg0) {
+    EffectModel *model;
+    u16 old;
+
+    old = arg0->unk084;
+    arg0->unk084 += 0x800;
+    if (arg0->unk084 >= 0x1001) {
+        arg0->unk084 = old - 0x800;
+        arg0->unk074++;
+        arg0->unk076++;
+        if (arg0->unk074 >= 4) {
+            model = arg0->unk014;
+            arg0->unk04C = (BattleSpriteAnim *)D_801AC818;
+            arg0->unk074 = 5;
+            arg0->unk076 = 6;
+            arg0->unk090 = 0x1E - model->unk024;
+            arg0->unk082 = (arg0->unk078 - model->unk082) & 0xFFF;
+            arg0->unk096 = arg0->unk030.vx - model->unk086;
+            if (arg0->unk082 >= 0x800) {
+                arg0->unk082 -= 0x1000;
+            }
+            arg0->unk094 = 1;
+            arg0->pc++;
+        }
+        *(s32 *)&arg0->unk06C = ((s32 *)D_801AD3A8)[arg0->unk074];
+        arg0->unk070 = (BattleSpriteAnim *)((s32 *)D_801AD3A8)[arg0->unk076];
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A67E8);
-
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6934);
 
 /**
