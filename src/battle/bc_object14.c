@@ -300,7 +300,32 @@ void func_800C5BC8(u8 *a0) {
     func_800B36B8(8);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5D28);
+void func_800C5D28(u8 *a0) {
+    u8 *prim = (u8 *)func_800B3698(8);
+    s32 count = ++a0[6];
+    s32 level;
+
+    if (count < 15) {
+        level = (count << 12) / 15;
+        *(s32 *)prim = 0;
+        SetFarColor(a0[0x28], a0[0x29], a0[0x2A]);
+        DpqColor((CVECTOR *)prim, level, (CVECTOR *)(a0 + 0x28));
+        a0[0x2B] = 2;
+        SetFarColor(D_800E3E80.r, D_800E3E80.g, D_800E3E80.b);
+        DpqColor((CVECTOR *)prim, level, (CVECTOR *)(a0 + 0x2C));
+        a0[0x2F] = 0x32;
+        a0[7] = 0;
+    } else {
+        *(CVECTOR *)(a0 + 0x2C) = D_800E3E80;
+        a0[0x2F] = 0x32;
+        a0[7] = 0;
+        a0[5] = 0;
+    }
+    if (!(D_800EEC5C & 1)) {
+        a0[6]++;
+    }
+    func_800B36B8(8);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5E68);
 
