@@ -10,6 +10,7 @@
 extern u8 D_800FA4FC[];
 extern u8 D_800E662C[];
 extern CVECTOR D_800E3F74;
+extern CVECTOR D_800E3D10;
 extern CVECTOR D_800E3E80;
 extern u8 D_800F1B90[];
 extern u8 D_800FA4F8[];
@@ -327,7 +328,29 @@ void func_800C5D28(u8 *a0) {
     func_800B36B8(8);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5E68);
+void func_800C5E68(u8 *a0) {
+    s32 count = a0[6];
+    s32 level;
+
+    if (count < 15) {
+        level = (count << 12) / 15;
+        SetFarColor(0, 0, 0);
+        DpqColor(&D_800E3D10, 0x1000 - rcos(level / 4), (CVECTOR *)(a0 + 0x28));
+        a0[0x2B] = 2;
+        SetFarColor(0, 0, 0);
+        DpqColor(&D_800E3E80, level, (CVECTOR *)(a0 + 0x2C));
+        a0[0x2F] = 0x32;
+        a0[7] = ((level - (level << 8)) >> 12) - 1;
+    } else {
+        *(s32 *)(a0 + 0x28) = 0;
+        a0[5] = 0;
+        *(u16 *)a0 |= 4;
+        *(u16 *)(a0 + 2) |= 0x80;
+    }
+    if (!(D_800EEC5C & 1)) {
+        a0[6]++;
+    }
+}
 
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5F98);
