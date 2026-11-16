@@ -93,7 +93,12 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BAC4);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BB18);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BB78);
+void func_8003BB78(u8 *a0, s32 a1) {
+    a0[0x37] = 0x43;
+    *(u32 *)(a0 + 0x2C) = (u32)(a0 + 0x24);
+    a0[0x24] = a1;
+    a0[0x36] = 1;
+}
 
 void func_8003BB98(u8 *a0) {
     a0[0x37] = 0x45;
@@ -101,13 +106,34 @@ void func_8003BB98(u8 *a0) {
     a0[0x36] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BBAC);
+void func_8003BBAC(u8 *a0, s32 a1) {
+    a0[0x37] = 0x4C;
+    *(u32 *)(a0 + 0x2C) = (u32)(a0 + 0x24);
+    a0[0x24] = a1;
+    a0[0x36] = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BBCC);
+void func_8003BBCC(u8 *a0, s32 a1) {
+    a0[0x37] = 0x46;
+    *(u32 *)(a0 + 0x2C) = (u32)(a0 + 0x24);
+    a0[0x24] = a1;
+    a0[0x36] = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BBEC);
+void func_8003BBEC(u8 *a0, s32 a1) {
+    a0[0x37] = 0x47;
+    *(u32 *)(a0 + 0x2C) = (u32)(a0 + 0x24);
+    a0[0x24] = a1;
+    a0[0x36] = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003BC0C);
+void func_8003BC0C(u8 *a0) {
+    a0[0x37] = 0x4B;
+    *(u32 *)(a0 + 0x2C) = 0;
+    a0[0x36] = 0;
+}
+
+__attribute__((section(".text"))) u8 func_8003BC0C_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadInitDirect);
 
