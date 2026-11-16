@@ -21,6 +21,7 @@ extern u8 D_800EEED4;
 s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
+void func_800C6B38(u8, u8, u8);
 void func_800AD50C(s32);
 s32 func_800C42FC(void);
 void func_800BAD28(void *);
@@ -436,10 +437,43 @@ s32 func_800C6B1C(s32 a0) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6B38);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6C44);
+s32 func_800C6C44(u8 *a3) {
+    s32 packed = *(u16 *)(a3 + 0xE);
+    s32 counter = *(s16 *)(a3 + 0xC);
+    s32 total = *(s16 *)(a3 + 0x1C);
+    s32 first = packed & 0xF;
+    s32 value;
+    s32 one;
+
+    packed <<= 16;
+    one = 1;
+    if (counter < first) {
+        value = (total / first) * counter;
+    } else {
+        counter -= first;
+        if (counter < ((packed >> 20) & 0xF)) {
+            value = total;
+        } else {
+            counter -= (packed >> 20) & 0xF;
+            if (counter < ((packed >> 24) & 0xF)) {
+                value = total - ((total / ((packed >> 24) & 0xF)) * counter);
+            } else {
+                value = -1;
+            }
+        }
+    }
+    if (!(D_800EEC5C & one)) {
+        *(u16 *)(a3 + 0xC) = *(u16 *)(a3 + 0xC) + 1;
+        if (value < 0) {
+            return 2;
+        }
+        func_800C6B38(value, value, value);
+    }
+    return 0;
+}
 
 extern u8 D_800FB408[];
-void func_800C6C44(void);
+s32 func_800C6C44(u8 *);
 
 /**
  * @brief Allocate a particle entry and store packed type + parameter.
@@ -454,7 +488,7 @@ void func_800C6C44(void);
  * @param a3 Parameter stored at offset 0x1C.
  */
 void func_800C6D3C(s32 a0, s32 a1, s32 a2, s32 a3) {
-    u8 *entry = (u8 *)func_800B2A84(D_800FB408, func_800C6C44);
+    u8 *entry = (u8 *)func_800B2A84(D_800FB408, (s32)func_800C6C44);
     s32 packed = a0 | (a1 << 4) | (a2 << 8);
     *(u16 *)(entry + 0xC) = 0;
     *(u16 *)(entry + 0xE) = packed;
