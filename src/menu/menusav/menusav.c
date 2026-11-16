@@ -498,7 +498,9 @@ static s32 func_801E2ECC(SaveMenuCtx *a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2F6C); /* 0x12C */
+void func_801E2F6C(void) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0x2404002B\n\t.word 0xAFBF0014\n\t.word 0x0C078B24\n\t.word 0xAFB00010\n\t.word 0x3C108007\n\t.word 0x26107390\n\t.word 0x02002021\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002C\n\t.word 0x2604000C\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002D\n\t.word 0x26040018\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002E\n\t.word 0x26040024\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002F\n\t.word 0x26040AE4\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x240500FF\n\t.word 0x2606FFE8\n\t.word 0x00C02021\n\t.word 0x2610FFEB\n\t.word 0x90830AF4\n\t.word 0x00000000\n\t.word 0x1065000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x000210C0\n\t.word 0x00461021\n\t.word 0x94420524\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA0850AF4\n\t.word 0x90830D38\n\t.word 0x00000000\n\t.word 0x1065000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x000210C0\n\t.word 0x00461021\n\t.word 0x94420524\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA0850D38\n\t.word 0x24840001\n\t.word 0x0090102A\n\t.word 0x1440FFDF\n\t.word 0x3C038007\n\t.word 0x240208FF\n\t.word 0xA462737A\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018");
+}
 
 static s32 func_801E3098(SaveMenuCtx *ctx) {
     struct DIRENTRY dirEntry;
