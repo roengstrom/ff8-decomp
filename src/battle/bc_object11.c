@@ -23,7 +23,29 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BAEE8);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BB024);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BB084);
+u8 *func_800BB084(u8 *a0) {
+    s32 idx = *(s32 *)D_800F1668;
+    s32 offset;
+    u8 *entry;
+    u8 *slot;
+    u8 *ptr;
+    s32 eight;
+
+    do {
+    } while (0);
+    entry = D_800F1468 + (idx * 0x10);
+    *(s32 *)D_800F1668 = idx + 1;
+    if ((idx + 1) < 0x20) {
+        slot = entry + 0xC;
+        entry[0] = 1;
+        *(u8 **)slot = a0;
+        offset = *(s32 *)(a0 + 8);
+        eight = 8;
+        ptr = (a0 + eight) + offset;
+        offset = *(s32 *)ptr;
+        return ptr + offset;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BB0DC);
 
