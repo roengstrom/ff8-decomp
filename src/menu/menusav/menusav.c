@@ -2912,7 +2912,9 @@ void func_801EB6B4(void) {
     } while (s2 < 8);
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB768); /* 0xE8 */
+void func_801EB768(void *arg0) {
+    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0xAFBF0034\n\t.word 0xAFBE0030\n\t.word 0xAFB7002C\n\t.word 0xAFB60028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C00DCB4\n\t.word 0xAFB00010\n\t.word 0x00009821\n\t.word 0x0040A021\n\t.word 0x02809021\n\t.word 0x96960010\n\t.word 0x96950012\n\t.word 0x0016F283\n\t.word 0x0015BA83\n\t.word 0x92420018\n\t.word 0x00000000\n\t.word 0x17C20013\n\t.word 0x00000000\n\t.word 0x92420019\n\t.word 0x00000000\n\t.word 0x16E2000F\n\t.word 0x02C02021\n\t.word 0x0C07AD5E\n\t.word 0x02A02821\n\t.word 0x00408021\n\t.word 0x00108A02\n\t.word 0x321000FF\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x02603021\n\t.word 0x0C07AD7C\n\t.word 0x26870018\n\t.word 0x1040FFF5\n\t.word 0x02C02021\n\t.word 0xA2500018\n\t.word 0xA2510019\n\t.word 0x26730001\n\t.word 0x2A620008\n\t.word 0x1440FFE7\n\t.word 0x26520002\n\t.word 0x8FBF0034\n\t.word 0x8FBE0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038");
+}
 
 /**
  * @brief Update save data byte at offset 3 based on bytes at offsets 1 and 6.
