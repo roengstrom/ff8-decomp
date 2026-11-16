@@ -22,6 +22,8 @@ extern u8 D_801A8F80[];
 extern u8 D_801AD3C4[];
 extern u8 D_801AC818[];
 extern u8 D_801AD3A8[];
+extern u8 *D_801A9944[];
+extern u8 D_801A90C4[];
 extern u8 D_801AE264[];
 extern u8 D_801B328C[];
 extern u8 D_801B412C[];
@@ -811,7 +813,29 @@ void func_801A8368(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8384);
+/**
+ * @brief Advance the three-frame animation and draw it.
+ */
+void func_801A8384(EffectEntity *arg0) {
+    EffectModel *model;
+
+    model = arg0->unk014;
+    ((s16 *)&arg0->unk030)[3] += 0x800;
+    if (((s16 *)&arg0->unk030)[3] >= 0x1000) {
+        ((s16 *)&arg0->unk030)[1] = ((s16 *)&arg0->unk030)[2];
+        ((s16 *)&arg0->unk030)[3] = 0;
+        ((s16 *)&arg0->unk030)[2] += 1 + (rand() & 1);
+        while (((s16 *)&arg0->unk030)[2] >= 3) {
+            ((s16 *)&arg0->unk030)[2] -= 3;
+        }
+    }
+    func_801A0DD0(D_801A9944[((s16 *)&arg0->unk030)[1]], D_801A9944[((s16 *)&arg0->unk030)[2]], D_801A90C4, ((s16 *)&arg0->unk030)[3], 0x80);
+    func_800BB084(D_801A90C4);
+    if (model->unk080 != 0) {
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 void func_801A84AC(void) {
 }
