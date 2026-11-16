@@ -208,7 +208,39 @@ void CdDataSync(void) { CD_datasync(); }
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcd", CdIntToPos);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libcd", CdPosToInt);
+s32 CdPosToInt(u8 *pos) {
+    register u32 v0 asm("$2");
+    register u32 v1 asm("$3");
+    register u32 a0r asm("$4");
+    register u32 a1 asm("$5");
+    register u32 a2 asm("$6");
+
+    v1 = pos[0];
+    a2 = pos[1];
+    a1 = v1 >> 4;
+    v0 = (a1 << 2) + a1;
+    v0 <<= 1;
+    v1 &= 0xF;
+    v0 += v1;
+    a1 = (v0 << 4) - v0;
+    a1 <<= 2;
+    v1 = a2 >> 4;
+    v0 = (v1 << 2) + v1;
+    v0 <<= 1;
+    a2 &= 0xF;
+    v0 += a2;
+    a1 += v0;
+    v1 = (a1 << 2) + a1;
+    v0 = (v1 << 4) - v1;
+    a1 = ((volatile u8 *)pos)[2];
+    a0r = a1 >> 4;
+    v1 = (a0r << 2) + a0r;
+    v1 <<= 1;
+    a1 &= 0xF;
+    v1 += a1;
+    v0 += v1;
+    return v0 - 150;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcd", BIOS_OBJ_0);
 
