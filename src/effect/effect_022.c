@@ -188,7 +188,25 @@ void func_801A6E50(EffectEntity *arg0) {
 void func_801A6F18(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6F20);
+/**
+ * @brief Dispatch the sprite handler, update position, and report disposition.
+ */
+s32 func_801A6F20(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A6DD0,
+        func_801A6E50,
+        (EffectHandler)func_801A6F18,
+    };
+
+    handlers[arg0->pc](arg0);
+    func_801A568C(arg0, arg0->unk030.vx);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Select a battle sprite table based on unk068 and initialize fields.
@@ -225,7 +243,25 @@ void func_801A700C(EffectEntity *arg0) {
 void func_801A7098(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A70A0);
+/**
+ * @brief Dispatch the scatter handler, update the entity, and report disposition.
+ */
+s32 func_801A70A0(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A6FCC,
+        func_801A700C,
+        (EffectHandler)func_801A7098,
+    };
+
+    handlers[arg0->pc](arg0);
+    func_801A5724(arg0);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Copy the model position, scatter by its animation rate, and advance pc.
@@ -254,7 +290,28 @@ void func_801A71DC(EffectEntity *arg0) {
 void func_801A7224(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A722C);
+/**
+ * @brief Dispatch the trail handler, update position, and report disposition.
+ */
+s32 func_801A722C(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A7148,
+        func_801A71DC,
+        (EffectHandler)func_801A7224,
+    };
+
+    handlers[arg0->pc](arg0);
+    if (arg0->pos.vy > 0) {
+        arg0->flags |= 0x5;
+    }
+    func_801A568C(arg0, arg0->unk030.vx);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A72F8);
 
@@ -275,7 +332,28 @@ static void func_801A74CC(EffectEntity *arg0) {
 void func_801A7578(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7580);
+/**
+ * @brief Dispatch the burst handler, update position, and report disposition.
+ */
+s32 func_801A7580(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A72F8,
+        func_801A74CC,
+        (EffectHandler)func_801A7578,
+    };
+
+    handlers[arg0->pc](arg0);
+    if (arg0->pos.vy > 0) {
+        arg0->flags |= 0x5;
+    }
+    func_801A568C(arg0, arg0->unk030.vx);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 static void func_801A764C(EffectEntity *arg0) {
     BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02D];
@@ -373,7 +451,24 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A79A0);
 void func_801A7CC4(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7CCC);
+/**
+ * @brief Dispatch the trail handler and report the effect slot's disposition.
+ */
+s32 func_801A7CCC(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A7964,
+        func_801A79A0,
+        (EffectHandler)func_801A7CC4,
+    };
+
+    handlers[arg0->pc](arg0);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Copy the model's unk078 vector into pos and advance pc.
@@ -409,7 +504,24 @@ static void func_801A7DA8(EffectEntity *arg0) {
 void func_801A7EAC(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7EB4);
+/**
+ * @brief Dispatch the spark handler and report the effect slot's disposition.
+ */
+s32 func_801A7EB4(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A7D6C,
+        func_801A7DA8,
+        (EffectHandler)func_801A7EAC,
+    };
+
+    handlers[arg0->pc](arg0);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Copy the model's unk078 vector into pos and advance pc.
