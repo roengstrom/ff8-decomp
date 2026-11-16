@@ -6,10 +6,11 @@
 #include "battle.h"
 #include "psxsdk/libgte.h"
 
-void func_801A07E0(void);
+u8 *func_801A07E0(u8 *arg0);
+void func_801A05D0(void);
 
-void func_801A0000(void) {
-    func_801A07E0();
+void func_801A0000(u8 *arg0) {
+    func_801A07E0(arg0);
 }
 
 void func_801A0020(s32 *p, s32 value, s32 count) {
@@ -40,4 +41,29 @@ INCLUDE_ASM("asm/ovl/effect_003/nonmatchings/effect_003", func_801A0140);
 
 INCLUDE_ASM("asm/ovl/effect_003/nonmatchings/effect_003", func_801A05D0);
 
-INCLUDE_ASM("asm/ovl/effect_003/nonmatchings/effect_003", func_801A07E0);
+void func_800B2A00(void *a, void *b, s32 c, s32 d);
+u8 *func_800B2A84(void *a, void *b);
+void func_800C3BE0(void *a);
+void func_800BB084(void *a);
+
+extern u8 D_801CA754[];
+extern u8 D_801CA064[];
+extern u8 D_801CA788[];
+extern u8 D_801CA764[];
+extern u8 D_801CA7A8[];
+extern u8 D_801A08B4[];
+extern void *D_801CA778;
+extern void *D_801CA800;
+
+u8 *func_801A07E0(u8 *arg0) {
+    D_801CA800 = D_801A08B4;
+    D_801CA778 = arg0;
+    func_800B2A00(D_801CA754, D_801CA788, 0x14, 1);
+    func_801A0020((s32 *)(func_800B2A84(D_801CA754, func_801A05D0) + 0xC), 0, 2);
+    func_800B2A00(D_801CA764, D_801CA7A8, 0x1C, 3);
+    if (!(arg0[1] & 1)) {
+        func_800C3BE0(D_801CA064);
+        func_800BB084(D_801A08B4);
+    }
+    return D_801CA754;
+}
