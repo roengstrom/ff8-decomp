@@ -52,7 +52,14 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/softfloat", __subsf3);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/softfloat", SUBSF3_OBJ_50);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/softfloat", func_8003D0C4);
+s32 func_8003D0C4(s32 a0) {
+    if (a0 == 0) {
+        return 0;
+    }
+    return a0 ^ 0x80000000;
+}
+
+__attribute__((section(".text"))) u8 func_8003D0C4_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/softfloat", _err_math);
 
