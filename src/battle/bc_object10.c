@@ -18,6 +18,13 @@ extern u8 D_800E3DA8[];
 extern u8 D_800F05F0[];
 extern u8 D_800F0854[];
 extern u8 D_80170000[];
+extern u8 D_800E3D70[];
+extern u8 D_800E3D78[];
+extern u8 D_800E3D80[];
+extern u8 D_800E3D88[];
+extern s16 D_800FA500;
+extern s16 D_800F02EA;
+extern s16 D_800F02B8;
 
 void func_800B5B48(void);
 void func_800B8314(void);
@@ -283,7 +290,12 @@ s32 func_800B6764(u8 *a0) {
     return 8;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B67D4);
+void func_800B67D4(void) {
+    memcpy(D_800E3D80, D_800E3D70, 8);
+    memcpy(D_800E3D88, D_800E3D78, 8);
+    D_800F02EA = D_800FA500;
+    D_800F02B8 = D_800F02A0;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6858);
 
