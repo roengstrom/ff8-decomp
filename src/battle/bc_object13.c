@@ -527,7 +527,12 @@ void func_800C4764(u8 *sequence, s32 arg1, s32 arg2) {
     func_800C443C(sequence, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C4784);
+void func_800C4784(s32 a0, s32 a1, s32 a2) {
+    s32 result;
+
+    result = func_800C438C(a2);
+    func_800C443C(a0, a1, result);
+}
 
 
 /**
