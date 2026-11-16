@@ -14,6 +14,11 @@ extern CVECTOR D_800E3D10;
 extern CVECTOR D_800E3E80;
 extern u8 D_800F1B90[];
 extern u8 D_800FA4F8[];
+extern DRAWENV D_800FA508[2];
+extern DISPENV D_800FA5C0[2];
+extern u32 D_800F1BE8[];
+extern u8 D_800E3F78[];
+extern u8 D_80106000[];
 extern u8 D_800FA504[];
 extern u8 D_800FA500[];
 extern u8 D_800EEC54[];
@@ -23,6 +28,7 @@ s32 func_800C5B1C(u8 *a0);
 s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
 void func_800C6B38(u8, u8, u8);
+void func_800BAEDC(void);
 void func_800AD50C(s32);
 s32 func_800C42FC(void);
 void func_800BAD28(void *);
@@ -497,7 +503,21 @@ s32 func_800C63D4(u8 *a0, s32 a1) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C6480);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C65A8);
+void func_800C65A8(void) {
+    u32 pad[2];
+
+    SetDefDrawEnv(&D_800FA508[0], 0, 0, 0x140, 0xD8);
+    SetDefDispEnv(&D_800FA5C0[0], 0x140, 0, 0x140, 0xD8);
+    setRECT(&D_800FA5C0[0].screen, 0, 0xC, 0x100, 0xD8);
+    SetDefDrawEnv(&D_800FA508[1], 0x140, 0, 0x140, 0xD8);
+    SetDefDispEnv(&D_800FA5C0[1], 0, 0, 0x140, 0xD8);
+    setRECT(&D_800FA5C0[1].screen, 0, 0xC, 0x100, 0xD8);
+    ClearOTagR(D_800F1BE8, 0x1122);
+    D_800FA5F0 = (s32)D_80106000;
+    D_800FA4F8[0] = 0;
+    D_800FA5E8 = (BattleGfx *)((u8 *)D_800F1BE8 + D_800E3F78[0] * 0x4488);
+    func_800BAEDC();
+}
 
 /**
  * @brief Initialize palette and display state for battle effect.
