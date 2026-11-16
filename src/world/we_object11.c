@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern s32 D_800E1D58[];
+s32 func_800C02D8(s32 a0, s32 a1, s32 a2);
+
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800BF80C);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800BFBFC);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800BFCC0);
@@ -9,7 +12,19 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C0084);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C0154);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C0224);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C02D8);
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C0CA4);
+s32 func_800C0CA4(s32 a0, s32 a1, s32 a2) {
+    s32 *slot;
+    s32 *base;
+
+    base = D_800E1D58;
+    slot = (s32 *)((s32)base + a0 * 4);
+    if (*slot != 0) {
+        return 0;
+    }
+    *slot = a2;
+    *(s32 *)(a2 + 0x44) = 0;
+    return func_800C02D8(a1, 0x11, a0);
+}
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C0D00);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C1718);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C17E4);
