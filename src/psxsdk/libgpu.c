@@ -323,13 +323,33 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetSemiTrans);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", SetShadeTex);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D664);
+void func_8004D664(void *p) {
+    setlen(p, 7);
+    setcode(p, 0x24);
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D684);
+__attribute__((section(".text"))) u8 func_8004D664_pad[0xC] = {0};
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D6A4);
+void func_8004D684(void *p) {
+    setlen(p, 6);
+    setcode(p, 0x30);
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgpu", func_8004D6C4);
+__attribute__((section(".text"))) u8 func_8004D684_pad[0xC] = {0};
+
+void func_8004D6A4(void *p) {
+    setlen(p, 9);
+    setcode(p, 0x2C);
+}
+
+__attribute__((section(".text"))) u8 func_8004D6A4_pad[0xC] = {0};
+
+void func_8004D6C4(void *p) {
+    setlen(p, 8);
+    setcode(p, 0x38);
+}
+
+__attribute__((section(".text"))) u8 func_8004D6C4_pad[0xC] = {0};
 
 void SetSprt(SPRT *p) {
     setlen(p, 4);
