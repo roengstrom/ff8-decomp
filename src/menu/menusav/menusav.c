@@ -2248,7 +2248,9 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E760C); /* 0xB8 */
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E76C4); /* 0x16C */
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E7830); /* 0xCC */
+void func_801E7830(u8 *arg0) {
+    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0x0C00DCB4\n\t.word 0xAFB10014\n\t.word 0x02002021\n\t.word 0x0C00DE25\n\t.word 0x00408821\n\t.word 0x02003821\n\t.word 0x02203021\n\t.word 0x26280040\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x92020000\n\t.word 0xA2000014\n\t.word 0xA2000015\n\t.word 0xA2000016\n\t.word 0xA2000017\n\t.word 0x34420002\n\t.word 0xA2020000\n\t.word 0x92230001\n\t.word 0x24020064\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x08079E34\n\t.word 0xA2000001\n\t.word 0x92040001\n\t.word 0x0C07AC77\n\t.word 0x00000000\n\t.word 0xA2020001\n\t.word 0x9602000C\n\t.word 0x24030001\n\t.word 0xA203000E\n\t.word 0x30427FFF\n\t.word 0xA602000C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
+}
 
 /**
  * @brief Initialize save data structure with checksum and set active flag.
