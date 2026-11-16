@@ -167,7 +167,25 @@ s32 func_800C5A34(u8 *a0, u32 a1, u32 a2) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5A94);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5B1C);
+s32 func_800C5B1C(u8 *a0) {
+    u16 new_var;
+
+    if (D_800EEC54[0] != 0) {
+        return 0;
+    }
+    if (func_800C5A94(0x18, 0x40) != 0) {
+        return 0;
+    }
+    if (D_800F02F4[0] != 0) {
+        if (a0) {
+            return 0;
+        }
+        new_var = 0;
+        return new_var;
+    }
+    *(u8 *)(*(u8 **)(a0 + 0x10) + 1) = 0xFF;
+    return 2;
+}
 
 /**
  * @brief Allocate a handler with func_800C5B1C callback and initialize fields.
