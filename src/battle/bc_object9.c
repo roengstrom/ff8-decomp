@@ -1593,7 +1593,20 @@ void func_800B3470(void) {
     D_800EEED4 = 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B34B0);
+void func_800B34B0(void) {
+    s32 i;
+
+    if (D_800EEED4 != 0) {
+        for (i = 1; i < 4; i++) {
+            if (((D_800EEED4 >> i) & 1) == 0) {
+                sndDisableReverb(i);
+            }
+        }
+    } else {
+        sndDisableReverb(0);
+    }
+    sndSetMasterVolume(0x7F);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3534);
 
