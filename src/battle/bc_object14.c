@@ -165,7 +165,18 @@ s32 func_800C5A34(u8 *a0, u32 a1, u32 a2) {
     return flags = 1;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5A94);
+s32 func_800C5A94(s32 a0, s32 a1) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        BattleEffectSlot *slot = &D_800EF2D0[i];
+
+        if ((slot->flags & 2) && func_800C5A34((u8 *)slot, a0, a1)) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 s32 func_800C5B1C(u8 *a0) {
     u16 new_var;
