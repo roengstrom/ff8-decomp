@@ -28,7 +28,12 @@ void func_8004D930(void) {
     ExitCriticalSection();
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", func_8004D968);
+void func_8004D968(void) {
+    StopCARD2();
+    func_8004DB94();
+}
+
+__attribute__((section(".text"))) u8 func_8004D968_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", InitCARD2);
 
