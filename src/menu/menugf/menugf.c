@@ -37,7 +37,9 @@ void func_801E58C8(u8 *a0, s32 a1) {
  *
  * @param a0 Linear index into the ability grid.
  */
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E592C);
+void func_801E592C(s32 arg0) {
+    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x04810002\n\t.word 0x00801021\n\t.word 0x24820007\n\t.word 0x000228C3\n\t.word 0x00A01821\n\t.word 0x000310C0\n\t.word 0x00822823\n\t.word 0x00051080\n\t.word 0x00451021\n\t.word 0x000228C0\n\t.word 0x000330C0\n\t.word 0x00C33021\n\t.word 0x000630C0\n\t.word 0x00002021\n\t.word 0x24A50024\n\t.word 0x0C07C265\n\t.word 0x24C60046\n\t.word 0x8FBF0010\n\t.word 0x27BD0018");
+}
 
 /**
  * @brief Configure GF ability display by looking up base and alternate addresses.
