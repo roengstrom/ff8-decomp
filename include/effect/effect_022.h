@@ -44,11 +44,17 @@ void func_801A5820(EffectEntity *arg0, s32 a1);
 void func_801A813C(EffectEntity *arg0);
 void func_801A8184(EffectEntity *arg0);
 void func_801A81E0(EffectEntity *arg0);
+void func_801A7964(EffectEntity *arg0);
+void func_801A7D6C(EffectEntity *arg0);
+void func_801A7F54(EffectEntity *arg0);
 void func_801A8210(EffectEntity *arg0);
+void func_801A6A7C(EffectEntity *arg0);
 void func_801A824C(EffectEntity *arg0);
 void func_801A8C00(EffectEntity *arg0);
 void func_801A8C14(EffectEntity *arg0);
 void func_801A8C6C(EffectEntity *arg0);
+void func_801A6FCC(EffectEntity *arg0);
+void func_801A71DC(EffectEntity *arg0);
 void func_801A8CBC(EffectEntity *arg0);
 s32 func_801A8CF4(EffectEntity *arg0);
 

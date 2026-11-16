@@ -15,6 +15,9 @@
 #include "effect/effect_022_0D00.h"
 #include "effect/effect_022.h"
 
+extern u8 D_801A9CA8[];
+extern u8 D_801A9E1C[];
+
 static void func_801A74CC(EffectEntity *arg0);
 static void func_801A764C(EffectEntity *arg0);
 static void func_801A77C8(EffectEntity *arg0);
@@ -82,7 +85,15 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A67E8);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6934);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6A7C);
+/**
+ * @brief If the model's unk024 is at least 0x1E, set flag bit 0 and advance pc.
+ */
+void func_801A6A7C(EffectEntity *arg0) {
+    if (arg0->unk014->unk024 >= 0x1E) {
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 void func_801A6AB8(void) {
 }
@@ -107,7 +118,19 @@ void func_801A6F18(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6F20);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6FCC);
+/**
+ * @brief Select a battle sprite table based on unk068 and initialize fields.
+ */
+void func_801A6FCC(EffectEntity *arg0) {
+    arg0->unk040.vx = 0x400;
+    if (arg0->unk068 == 0) {
+        arg0->unk04C = (BattleSpriteAnim *)D_801A9CA8;
+    } else {
+        arg0->unk04C = (BattleSpriteAnim *)D_801A9E1C;
+    }
+    arg0->unk052 = 0xC;
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A700C);
 
@@ -118,7 +141,15 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A70A0);
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7148);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A71DC);
+/**
+ * @brief Set flag bit 0 and advance pc when effectStepCounter succeeds.
+ */
+void func_801A71DC(EffectEntity *arg0) {
+    if (effectStepCounter(arg0) != 0) {
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 void func_801A7224(void) {
 }
@@ -205,7 +236,13 @@ static s32 func_801A7878(EffectEntity *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7964);
+/**
+ * @brief Copy the model's unk078 vector into pos and advance pc.
+ */
+void func_801A7964(EffectEntity *arg0) {
+    arg0->pos = arg0->unk014->unk078;
+    arg0->pc++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A79A0);
 
@@ -214,7 +251,13 @@ void func_801A7CC4(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7CCC);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7D6C);
+/**
+ * @brief Copy the model's unk078 vector into pos and advance pc.
+ */
+void func_801A7D6C(EffectEntity *arg0) {
+    arg0->pos = arg0->unk014->unk078;
+    arg0->pc++;
+}
 
 static void func_801A7DA8(EffectEntity *arg0) {
     func_801A722C_arg0 *child;
@@ -244,7 +287,13 @@ void func_801A7EAC(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7EB4);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A7F54);
+/**
+ * @brief Copy the model's unk078 vector into pos and advance pc.
+ */
+void func_801A7F54(EffectEntity *arg0) {
+    arg0->pos = arg0->unk014->unk078;
+    arg0->pc++;
+}
 
 static void func_801A7F90(EffectEntity *arg0) {
     func_801A722C_arg0 *child;
@@ -288,7 +337,15 @@ void func_801A81E0(EffectEntity *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8210);
+/**
+ * @brief Increment pos.vy; advance pc once it reaches 4.
+ */
+void func_801A8210(EffectEntity *arg0) {
+    arg0->pos.vy++;
+    if (arg0->pos.vy >= 4) {
+        arg0->pc++;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A824C);
 
@@ -401,7 +458,19 @@ void func_801A8C00(EffectEntity *arg0) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8C14);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8C6C);
+/**
+ * @brief Step unk02A while below unk058, otherwise advance pc.
+ */
+void func_801A8C6C(EffectEntity *arg0) {
+    if (arg0->unk063 == 0) {
+        if (arg0->unk02A < arg0->unk058) {
+            arg0->unk02A++;
+            arg0->pc--;
+        } else {
+            arg0->pc++;
+        }
+    }
+}
 
 /**
  * @brief If unk05E is zero, set flag bit 0 and advance the script pc.

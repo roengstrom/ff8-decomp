@@ -43,7 +43,9 @@
  * Reached through @ref EffectEntity::unk010 and @ref EffectEntity::unk014.
  */
 typedef struct EffectModel {
-    /* 0x00 */ u8 pad000[0x30];
+    /* 0x00 */ u8 pad000[0x24];
+    /* 0x24 */ s16 unk024;
+    /* 0x26 */ u8 pad026[0x30 - 0x26];
     /* 0x30 */ SVECTOR unk030;
     /* 0x38 */ SVECTOR unk038;
     /* 0x40 */ SVECTOR unk040;
@@ -53,7 +55,8 @@ typedef struct EffectModel {
     /* 0x5A */ u16 unk05A;        /**< How many strands an effect builds from it. */
     /* 0x5C */ u8 pad05C[0x63 - 0x5C];
     /* 0x63 */ u8 unk063;
-    /** 0x64 */ u8 pad064[0x80 - 0x64];
+    /** 0x64 */ u8 pad064[0x78 - 0x64];
+    /** 0x78 */ SVECTOR unk078;
     /** 0x80 */ s16 unk080;
     /** 0x82 */ u8 pad082[0x86 - 0x82];
     /** 0x86 */ s16 unk086;
