@@ -1396,7 +1396,26 @@ u8 *func_800B2A38(u8 *a0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B2A84);
+void *func_800B2A84(void *pool, s32 task) {
+    u8 *list = pool;
+    u8 *node = func_800B2A38(pool);
+
+    if (node != 0) {
+        u16 flags = *(u16 *)node;
+
+        *(u16 *)(node + 2) = 0;
+        *(s32 *)(node + 4) = 0;
+        *(s32 *)(node + 8) = task;
+        *(u16 *)node = flags | 1;
+        if (*(u8 **)(pool + 4) != 0) {
+            *(u8 **)(*(u8 **)(list + 4) + 4) = node;
+        } else {
+            *(u8 **)pool = node;
+        }
+        *(u8 **)(pool + 4) = node;
+    }
+    return node;
+}
 
 /**
  * @brief Allocate a node, initialize it, and prepend to linked list.

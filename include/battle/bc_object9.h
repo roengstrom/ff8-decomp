@@ -78,7 +78,7 @@ void func_800B2A00(void *header, void *data, s32 stride, s32 count);
  * @brief Take one task off @p pool and install @p task as its per-frame step.
  * @return The task's storage, or NULL if the pool is full.
  */
-void *func_800B2A84(void *pool, void *task);
+void *func_800B2A84(void *pool, s32 task);
 
 /**
  * @brief Run one frame of every task in @p pool.
