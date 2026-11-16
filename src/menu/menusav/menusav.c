@@ -2002,7 +2002,29 @@ void func_801E5DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  */
 
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5E30); /* 0xB0 */
+s32 func_801E5E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    register s32 s6 asm("$22") = arg0;
+    register s32 s2 asm("$18") = arg1;
+    register s32 s1 asm("$17") = arg2 + 0x16;
+    register s32 s0 asm("$16") = 0;
+    register s32 s5 asm("$21") = 0xFF;
+    register s32 s4 asm("$20") = arg3 + 2;
+    register u8 *s3 asm("$19");
+    u8 id;
+    u8 *q;
+
+    s3 = (u8 *)func_801E2800(arg4);
+    do {
+        q = s3 + s0;
+        id = q[0x15];
+        if (id != s5) {
+            s2 = (s32)DrawPortraitNormalTint((void *)s6, (void *)s2, id, s1, s4);
+        }
+        s0++;
+        s1 += 0x22;
+    } while (s0 < 3);
+    return s2;
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E5EE0); /* 0x180 */
 
