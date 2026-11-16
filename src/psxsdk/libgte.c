@@ -112,9 +112,19 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MulMatrix);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", MulMatrix2);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ApplyMatrix);
+void *ApplyMatrix(void *m, void *v, void *out) {
+    register void *ret asm("$2");
+    __asm__ __volatile__("lw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tlw $11, 0xC($4)\n\tlw $12, 0x10($4)\n\tctc2 $8, $0\n\tctc2 $9, $1\n\tctc2 $10, $2\n\tctc2 $11, $3\n\tctc2 $12, $4\n\tlwc2 $0, 0($5)\n\tlwc2 $1, 4($5)\n\tnop\n\t.word 0x4A486012\n\tswc2 $25, 0($6)\n\tswc2 $26, 4($6)\n\tswc2 $27, 8($6)\n\taddu $2, $6, $0");
+    return ret;
+}
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", ApplyMatrixSV);
+void *ApplyMatrixSV(void *m, void *v, void *out) {
+    register void *ret asm("$2");
+    __asm__ __volatile__("lw $8, 0($4)\n\tlw $9, 4($4)\n\tlw $10, 8($4)\n\tlw $11, 0xC($4)\n\tlw $12, 0x10($4)\n\tctc2 $8, $0\n\tctc2 $9, $1\n\tctc2 $10, $2\n\tctc2 $11, $3\n\tctc2 $12, $4\n\tlwc2 $0, 0($5)\n\tlwc2 $1, 4($5)\n\tnop\n\t.word 0x4A486012\n\tmfc2 $8, $9\n\tmfc2 $9, $10\n\tmfc2 $10, $11\n\tsh $8, 0($6)\n\tsh $9, 2($6)\n\tsh $10, 4($6)\n\taddu $2, $6, $0");
+    return ret;
+}
+
+__attribute__((section(".text"))) u8 ApplyMatrixSV_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libgte", func_80040534);
 
