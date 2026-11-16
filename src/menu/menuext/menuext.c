@@ -91,7 +91,23 @@ u8 *func_801E59A0(s32 a0, u8 *a1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5A1C);
+u8 *func_801E5A1C(s32 a0, u8 *a1) {
+    s32 type;
+    u8 value;
+
+    type = a0;
+    value = a1[7];
+    switch (type) {
+    case 0:
+    case 2:
+        return getMagicNamePtr(value);
+    case 1:
+    case 3:
+    case 4:
+        do { return getItemName(value); } while (0);
+    }
+    return 0;
+}
 /**
  * @brief Return pointer to extended menu data area.
  *
