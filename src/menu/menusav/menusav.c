@@ -2454,7 +2454,9 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E9ADC); /* 0xE8 */
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E9BC4); /* 0x110 */
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E9CD4); /* 0xB0 */
+void func_801E9CD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB20020\n\t.word 0x00809021\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFB30024\n\t.word 0x8FB30040\n\t.word 0xAFBF0028\n\t.word 0x0C07A6F1\n\t.word 0xAFB30010\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x02003021\n\t.word 0x02203821\n\t.word 0x0C07A6B7\n\t.word 0xAFB30010\n\t.word 0x3C048020\n\t.word 0x2483AB00\n\t.word 0xA0600010\n\t.word 0xA0600011\n\t.word 0x2487AB00\n\t.word 0x8A030003\n\t.word 0x9A030000\n\t.word 0x8A050007\n\t.word 0x9A050004\n\t.word 0xA8E30003\n\t.word 0xB8E30000\n\t.word 0xA8E50007\n\t.word 0xB8E50004\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x0C07BE6B\n\t.word 0x02203821\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+}
 
 /**
  * @brief Copy rectangle parameters with offset and dispatch rendering.
