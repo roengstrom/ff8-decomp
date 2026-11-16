@@ -162,7 +162,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", S_STM_OBJ_1C);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetTransferCallback);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuGetVoiceEnvelope);
+void SpuGetVoiceEnvelope(s32 vNum, s16 *envx) {
+    u8 *base = *(u8 **)0x8005669C;
+
+    *envx = *(u16 *)(base + vNum * 16 + 0xC);
+}
+
+__attribute__((section(".text"))) u8 SpuGetVoiceEnvelope_pad[4] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libspu", SpuSetReverbModeType);
 
