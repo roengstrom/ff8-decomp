@@ -124,7 +124,23 @@ void func_801A6BC0(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A6C48);
+/**
+ * @brief Integrate velocity with gravity, advance position, and advance pc on
+ * completion.
+ */
+void func_801A6C48(EffectEntity *arg0) {
+    arg0->unk058 += ((SVECTOR *)arg0->unk060)->vx;
+    arg0->unk05A += ((SVECTOR *)arg0->unk060)->vy;
+    arg0->unk05C += ((SVECTOR *)arg0->unk060)->vz;
+    arg0->unk05A -= 6;
+    arg0->pos.vx += arg0->unk058;
+    arg0->pos.vy += arg0->unk05A;
+    arg0->pos.vz += arg0->unk05C;
+    if (effectStepCounter(arg0) != 0) {
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+}
 
 void func_801A6CFC(void) {
 }
@@ -314,7 +330,6 @@ s32 func_801A722C(EffectEntity *arg0) {
 }
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A72F8);
-
 static void func_801A74CC(EffectEntity *arg0) {
     // 0x60..0x65 holds an SVECTOR on this path, overlaying unk060 and unk063.
     arg0->unk058 += ((SVECTOR *)arg0->unk060)->vx;
@@ -669,7 +684,24 @@ INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8384);
 void func_801A84AC(void) {
 }
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A84B4);
+/**
+ * @brief Dispatch the ring handler and report the effect slot's disposition.
+ */
+s32 func_801A84B4(EffectEntity *arg0) {
+    EffectHandler handlers[3] = {
+        func_801A8368,
+        func_801A8384,
+        (EffectHandler)func_801A84AC,
+    };
+
+    handlers[arg0->pc](arg0);
+    arg0->unk024++;
+    if ((arg0->flags & 1) && arg0->wait == 0) {
+        effectReleaseWait(arg0);
+        return 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A8554);
 
