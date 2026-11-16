@@ -127,7 +127,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_OBJ_624);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_OBJ_68C);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_OBJ_69C);
+void INTR_OBJ_69C(s32 *a0, s32 a1) {
+    s32 n;
+
+    for (n = a1 - 1; n != -1; n--) {
+        *a0++ = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", startIntrVSync);
 
@@ -149,7 +155,15 @@ void INTR_VB_OBJ_C4(s32 a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", INTR_VB_OBJ_F0);
+void INTR_VB_OBJ_F0(s32 *a0, s32 a1) {
+    s32 n;
+
+    for (n = a1 - 1; n != -1; n--) {
+        *a0++ = 0;
+    }
+}
+
+__attribute__((section(".text"))) u8 INTR_VB_OBJ_F0_pad[0xC] = {0};
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libetc", startIntrDMA);
 
