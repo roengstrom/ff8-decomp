@@ -1731,7 +1731,23 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B37E0);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3960);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3AE8);
+void func_800B3AE8(u8 *a0, u8 *a1, u32 flags) {
+    u8 *src = *(u8 **)(a0 + 4);
+
+    if (!(flags & 1)) {
+        *(u32 *)(a1 + 0) = *(u32 *)(src + 0);
+    }
+    if (!(flags & 2)) {
+        *(u32 *)(a1 + 4) = *(u32 *)(src + 4);
+    }
+    if (!(flags & 4)) {
+        *(u32 *)(a1 + 8) = *(u32 *)(src + 8);
+    }
+    if (!(flags & 8)) {
+        *(u32 *)(a1 + 0xC) = *(u32 *)(src + 0xC);
+    }
+    *(u8 **)(a0 + 4) = a1;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3B54);
 
