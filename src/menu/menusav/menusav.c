@@ -441,8 +441,21 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2DDC); /* 0xC0 */
  * @param a0 Save context pointer.
  * @return 1 if available, 0 otherwise.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2E9C); /* 0x30 */
-/**
+s32 func_801E2E9C(SaveMenuCtx *a0) {
+    s32 ready;
+
+    /* Both arms are the same; this shape is what makes cc1 emit the target. */
+    if (ready) {
+        ready = a0->cardStatus[0] < 2;
+    } else {
+        ready = a0->cardStatus[0] < 2;
+    }
+    if (a0->cardStatus[1] < 2) {
+        ready = 1;
+    }
+    a0->anyCardReady = ready;
+    return ready;
+}/**
  * @brief Select and decode a string ID based on save slot status.
  *
  * Reads the active slot index from a0[0x58], checks the status byte
