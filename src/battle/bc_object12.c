@@ -216,7 +216,21 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object12", func_800C0BB8);
  * @param a1 Table index to check.
  * @return 1 if entry is valid, 0 otherwise.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object12", func_800C0CB8);
+s32 func_800C0CB8(s32 a0, s32 a1) {
+    s32 base;
+    s16 *table;
+
+    base = *(s32 *)((u8 *)a0 + 0x64);
+    table = (s16 *)*(s32 *)((u8 *)base + 0xC);
+    if (table[0] < a1) {
+        return 0;
+    }
+    if (table[a1] != 0) {
+        return 1;
+    }
+    base = 0;
+    return base;
+}
 
 /**
  * @brief Store byte to D_800F1A5C target, then look up address from table.
