@@ -380,7 +380,11 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B7D58);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B7FD4);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B81B4);
+void func_800B81B4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    func_800B7D58(a0, a1, a5, a4);
+    func_800B7D58(a0, a2, a6, a4);
+    func_800B7D58(a0, a3, a7, a4);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B8248);
 
