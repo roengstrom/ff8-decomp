@@ -2763,7 +2763,9 @@ s32 func_801EB408(s32 a0, s32 a1) {
     return func_801EB1DC(a0_new + v0);
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB458); /* 0x120 */
+s32 func_801EB458(s32 arg0) {
+    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0x308200FF\n\t.word 0x00021102\n\t.word 0x00021880\n\t.word 0x00621821\n\t.word 0x00031840\n\t.word 0x3084000F\n\t.word 0xAFB00010\n\t.word 0x00648021\n\t.word 0xAFB20018\n\t.word 0x00009021\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0x0C07AC2E\n\t.word 0xAFB10014\n\t.word 0x304200FF\n\t.word 0x2C4200A5\n\t.word 0x14400014\n\t.word 0x02409821\n\t.word 0x2A020009\n\t.word 0x14400002\n\t.word 0x02008821\n\t.word 0x24110009\n\t.word 0x0C07AC2E\n\t.word 0x00129100\n\t.word 0x26230001\n\t.word 0x304200FF\n\t.word 0x00620018\n\t.word 0x26730001\n\t.word 0x00002812\n\t.word 0x00051203\n\t.word 0x02028023\n\t.word 0x02429021\n\t.word 0x2A620004\n\t.word 0x1440FFF1\n\t.word 0x2A020009\n\t.word 0x0807AD52\n\t.word 0x00000000\n\t.word 0x0C07AC2E\n\t.word 0x24130003\n\t.word 0x304200FF\n\t.word 0x00021042\n\t.word 0x24420080\n\t.word 0x02020018\n\t.word 0x00008012\n\t.word 0x00108203\n\t.word 0x00102083\n\t.word 0x32100003\n\t.word 0x00129100\n\t.word 0x1A000003\n\t.word 0x00801821\n\t.word 0x2610FFFF\n\t.word 0x24630001\n\t.word 0x2862000A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24030009\n\t.word 0x2673FFFF\n\t.word 0x0661FFF5\n\t.word 0x02439021\n\t.word 0x16400003\n\t.word 0x02401021\n\t.word 0x24120001\n\t.word 0x02401021\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028");
+}
 
 /**
  * @brief Find a unique coordinate pair by repeated random sampling.
