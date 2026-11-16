@@ -2,10 +2,21 @@
 
 extern u8 *D_800565B8;
 extern u8 D_8008A4C0[];
+extern u32 D_8008A404[];
+void func_80039910(void);
+void func_800398A8(void);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", PadEnableCom);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_8003987C);
+void func_8003987C(void) {
+    u32 *p = D_8008A404;
+
+    __asm__ __volatile__("" : "+r"(p));
+    p[0] = (u32)func_80039910;
+    p[1] = (u32)func_800398A8;
+    p[-1] = 0;
+    p[2] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libpad", func_800398A8);
 
