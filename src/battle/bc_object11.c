@@ -119,7 +119,7 @@ void func_800BC7D4(u8 *entity) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC818);
+__asm__(".globl func_800BC818\nfunc_800BC818:\n\t.word 0x00052C00\n\t.word 0x00052C03\n\t.word 0x8C8A0004\n\t.word 0x8C830000\n\t.word 0x01453821\n\t.word 0x000748C3\n\t.word 0x90620000\n\t.word 0x90660001\n\t.word 0x90680002\n\t.word 0x00691821\n\t.word 0x30E70007\n\t.word 0xAC830000\n\t.word 0x2403FFFF\n\t.word 0x00A31804\n\t.word 0x00031827\n\t.word 0xAC870004\n\t.word 0x00063200\n\t.word 0x00461025\n\t.word 0x00084400\n\t.word 0x00481025\n\t.word 0x01421007\n\t.word 0x00431024\n\t.word 0x24030010\n\t.word 0x00651823\n\t.word 0x00621004\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x03E00008\n\t.word 0x00621007"); /* 0x74 */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC88C);
 

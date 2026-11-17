@@ -485,7 +485,7 @@ void func_800D5C28(s32 a0, s32 a1, s32 a2, s32 a3) {
     *(s32 *)(entry + 0xC) = a3;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D5C60);
+__asm__(".globl func_800D5C60\nfunc_800D5C60:\n\t.word 0x3C0C8010\n\t.word 0x258B2F30\n\t.word 0x8D872F30\n\t.word 0x8D680004\n\t.word 0x84850000\n\t.word 0x84860002\n\t.word 0x00074C02\n\t.word 0x30E7FFFF\n\t.word 0x00085402\n\t.word 0x00A7102B\n\t.word 0x10400002\n\t.word 0x3108FFFF\n\t.word 0x00A03821\n.L800D5C94:\n\t.word 0x00C9102B\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00C04821\n.L800D5CA4:\n\t.word 0x84820004\n\t.word 0x84830006\n\t.word 0x00A22821\n\t.word 0x0105102B\n\t.word 0x10400002\n\t.word 0x00C33021\n\t.word 0x00A04021\n.L800D5CC0:\n\t.word 0x0146102B\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00C05021\n.L800D5CD0:\n\t.word 0xA5872F30\n\t.word 0xA5690002\n\t.word 0xA5680004\n\t.word 0x03E00008\n\t.word 0xA56A0006"); /* 0x84 */
 
 /**
  * @brief Read a signed byte from an array element at stride 20.
@@ -502,7 +502,7 @@ s32 func_800D5CE4(s32 a0) {
     return *(s8 *)(base + 0x10);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D5D08);
+__asm__(".globl func_800D5D08\nfunc_800D5D08:\n\t.word 0x3C028010\n\t.word 0x24462E78\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x00021080\n\t.word 0x18A0000B\n\t.word 0x00463021\n\t.word 0x80C30010\n\t.word 0x24020001\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x08035750\n\t.word 0xA0C50013\n.L800D5D3C:\n\t.word 0xA0C50010\n.L800D5D40:\n\t.word 0x24020001\n\t.word 0x08035757\n\t.word 0xA0C50011\n.L800D5D4C:\n\t.word 0x2402FFFF\n\t.word 0xA0C20010\n\t.word 0xA0C20011\n\t.word 0x24020001\n.L800D5D5C:\n\t.word 0x03E00008\n\t.word 0xA0C20012"); /* 0x5C */
 
 /**
  * @brief Store a byte into an array element at stride 20.
