@@ -233,7 +233,7 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7B20);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7D04);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E811C);
+__asm__(".globl func_801E811C\nfunc_801E811C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB20020\n\t.word 0x00809021\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0x24040008\n\t.word 0xAFB00018\n\t.word 0x24D00018\n\t.word 0xAFB1001C\n\t.word 0xAFBF0028\n\t.word 0x0C079612\n\t.word 0x24F100BB\n\t.word 0x02402021\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x2606001A\n\t.word 0x26270009\n\t.word 0x02602821\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x3C058020\n\t.word 0x24A4AB00\n\t.word 0x2403004E\n\t.word 0xA0830010\n\t.word 0x2403009E\n\t.word 0xA0800011\n\t.word 0xA4B0AB00\n\t.word 0xA4830004\n\t.word 0x2403001C\n\t.word 0xA4910002\n\t.word 0xA4830006\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E81B8);
 
