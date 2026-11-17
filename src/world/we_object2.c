@@ -259,7 +259,7 @@ s32 func_8009D1B8(s32 idx) {
     return 1;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D214);
+__asm__(".globl func_8009D214\nfunc_8009D214:\n\t.word 0x3C02800D\n\t.word 0x8C43244C\n\t.word 0x3C02800D\n\t.word 0x2442A040\n\t.word 0x14620004\n\t.word 0x3C02800D\n\t.word 0x3C02800D\n\t.word 0x0802748F\n\t.word 0x24489268\n\t.word 0x24488E68\n\t.word 0x00061400\n\t.word 0x00021403\n\t.word 0x18400022\n\t.word 0x00004821\n\t.word 0x24180003\n\t.word 0x240F0060\n\t.word 0x240B0002\n\t.word 0x240A00C8\n\t.word 0x3C0E800D\n\t.word 0x00406821\n\t.word 0x25060006\n\t.word 0xA0D8FFFD\n\t.word 0xA0CF0001\n\t.word 0x94E20000\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xA4C20002\n\t.word 0x94E30002\n\t.word 0xA0CAFFFE\n\t.word 0xA0CAFFFF\n\t.word 0xA0C00000\n\t.word 0x8DC2244C\n\t.word 0xA4CB0006\n\t.word 0xA4CB0008\n\t.word 0x00651821\n\t.word 0x24420078\n\t.word 0xA4C30004\n\t.word 0x00080A00\n\t.word 0x884C0002\n\t.word 0xA8410002\n\t.word 0xA90C0002\n\t.word 0x25290001\n\t.word 0x24C60010\n\t.word 0x25080010\n\t.word 0x012D102A\n\t.word 0x1440FFE7\n\t.word 0x24E70004\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Collect the descriptor pairs of all currently-active key entries.
