@@ -624,7 +624,7 @@ void func_800BE69C(XformGroup *group) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE720);
+__asm__(".globl func_800BE720\nfunc_800BE720:\n\t.word 0x80830002\n\t.word 0x8C820018\n\t.word 0x18600032\n\t.word 0x00004021\n\t.word 0x240A0001\n\t.word 0x00605821\n\t.word 0x24460020\n\t.word 0x8CC20000\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x84C20008\n\t.word 0x00000000\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x24020001\n\t.word 0x8082001E\n\t.word 0x00000000\n\t.word 0x144A0002\n\t.word 0x24890004\n\t.word 0x24890008\n\t.word 0x144A0004\n\t.word 0x00000000\n\t.word 0x84C30008\n\t.word 0x0802F9E7\n\t.word 0x00000000\n\t.word 0x84C20008\n\t.word 0x90830001\n\t.word 0x24420001\n\t.word 0x00621823\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x1040000F\n\t.word 0x00002821\n\t.word 0x00403821\n\t.word 0x01251021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x14430005\n\t.word 0x00000000\n\t.word 0x8CC20000\n\t.word 0x00000000\n\t.word 0x1040FFE3\n\t.word 0x00000000\n\t.word 0x24A50001\n\t.word 0x00A7102A\n\t.word 0x1440FFF5\n\t.word 0x01251021\n\t.word 0x25080001\n\t.word 0x010B102A\n\t.word 0x1440FFD3\n\t.word 0x24C60034\n\t.word 0x03E00008\n\t.word 0x00001021\n");
 
 
 
