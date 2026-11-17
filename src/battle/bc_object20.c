@@ -17,7 +17,7 @@ extern u8 D_80103160[];
 extern u8 D_80103162[];
 
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800D8F90);
+__asm__(".globl func_800D8F90\nfunc_800D8F90:\n\t.word 0x27BDFFE8\n\t.word 0x3C028010\n\t.word 0xAFB00010\n\t.word 0x245032A0\n\t.word 0x8C4232A0\n\t.word 0xAFBF0014\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x00402021\n\t.word 0x00001821\n\t.word 0x92020024\n\t.word 0x00000000\n\t.word 0x1040000F\n\t.word 0x00602821\n\t.word 0x00403021\n.L800D8FCC:\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x80820001\n\t.word 0x00000000\n");
 
 __asm__(".globl func_800D8FE4\nfunc_800D8FE4:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00602821\n.L800D8FF0:\n\t.word 0x24630001\n\t.word 0x0066102A\n\t.word 0x1440FFF4\n\t.word 0x24840005\n.L800D9000:\n\t.word 0x00A01021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
