@@ -525,7 +525,7 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E7C9C);
  * @param arg5 X offset added to base position
  * @return Result of func_801F0FEC if entry exists, otherwise a1
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E7D88);
+__asm__(".globl func_801E7D88\nfunc_801E7D88:\n\t.word 0x27BDFF50\n\t.word 0xAFB300A4\n\t.word 0x00809821\n\t.word 0x3C078020\n\t.word 0x24E3AB00\n\t.word 0xAFBF00A8\n\t.word 0xAFB200A0\n\t.word 0xAFB1009C\n\t.word 0xAFB00098\n\t.word 0x8C620020\n\t.word 0x00063080\n\t.word 0x00C23021\n\t.word 0x8CC40000\n\t.word 0x00000000\n\t.word 0x10800014\n\t.word 0x00A09021\n\t.word 0x27A50018\n\t.word 0x2406FFFF\n\t.word 0x8FA200C0\n\t.word 0x84F0AB00\n\t.word 0x84710002\n\t.word 0x2442000A\n\t.word 0x02028021\n\t.word 0x0C00BDA2\n\t.word 0x26310009\n\t.word 0x02602021\n\t.word 0x02402821\n\t.word 0x02003021\n\t.word 0x27A20018\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x02203821\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x00409021\n\t.word 0x02401021\n\t.word 0x8FBF00A8\n\t.word 0x8FB300A4\n\t.word 0x8FB200A0\n\t.word 0x8FB1009C\n\t.word 0x8FB00098\n\t.word 0x27BD00B0\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Configure display parameters and invoke callback for extension rendering.
