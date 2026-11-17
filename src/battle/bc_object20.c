@@ -334,7 +334,7 @@ __asm__(".globl func_800DBF9C\nfunc_800DBF9C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
  * @param a2 Mask source value (16-bit).
  * @return Matched bit position, masked to 16 bits.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DC030);
+__asm__(".globl func_800DC030\nfunc_800DC030:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0x320400FF\n\t.word 0xAFBF0018\n\t.word 0x0C036FE1\n\t.word 0x30C5FFFF\n\t.word 0x3224FFFF\n\t.word 0x0C036B4D\n\t.word 0x3045FFFF\n\t.word 0x00408821\n\t.word 0x3222FFFF\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Initialize 7 entries of D_801030F0 table (stride 0x10).
