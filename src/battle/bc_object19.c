@@ -160,7 +160,7 @@ BattleCommandArgument *func_800D8E88(s32 a0) {
     return g_battleChars.chars[a0].magicArgs;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D8EAC);
+__asm__(".globl func_800D8EAC\nfunc_800D8EAC:\n\t.word 0x27BDFFD8\n\t.word 0x00C01021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0x24060002\n\t.word 0x00403821\n\t.word 0x24020001\n\t.word 0xAFB00018\n\t.word 0x3C108010\n\t.word 0x8FA30038\n\t.word 0x261032A0\n\t.word 0xAFBF0020\n\t.word 0xAFA20010\n\t.word 0x0C0368FC\n\t.word 0xAFA30014\n\t.word 0x24040002\n\t.word 0x3C05800E\n\t.word 0x24A590B4\n\t.word 0x3C06800E\n\t.word 0x24C68D7C\n\t.word 0x3C07800E\n\t.word 0x0C03570A\n\t.word 0x24E7C0CC\n\t.word 0x27840034\n\t.word 0x2402001A\n\t.word 0xA7820034\n\t.word 0x24020098\n\t.word 0xA7820036\n\t.word 0x2402007C\n\t.word 0xA7820038\n\t.word 0x24020040\n\t.word 0xA782003A\n\t.word 0x0C0368F0\n\t.word 0xA211001A\n\t.word 0x0C03642D\n\t.word 0x00000000\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Clear bytes at offsets 0x34+ in D_801032A0 based on count at offset 0x24.
