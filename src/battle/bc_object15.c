@@ -114,7 +114,7 @@ __asm__(".globl func_800C94EC\nfunc_800C94EC:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object15", func_800C9628); /* 0xBC */
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object15", func_800C96E4); /* 0x100 */
+__asm__(".globl func_800C96E4\nfunc_800C96E4:\n\t.word 0x27BDFFC0\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB20030\n\t.word 0x00C09021\n\t.word 0xAFB00028\n\t.word 0x3C10800F\n\t.word 0x261002C8\n\t.word 0x02002021\n\t.word 0x3C02800F\n\t.word 0xAFB1002C\n\t.word 0x2451C99C\n\t.word 0xAFBF0038\n\t.word 0xA6250010\n\t.word 0xA6250008\n\t.word 0x0C0101A9\n\t.word 0xA445C99C\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x02602021\n\t.word 0x26300014\n\t.word 0x02002821\n\t.word 0x0C01039D\n\t.word 0x27A60020\n\t.word 0x02002021\n\t.word 0x0C00FD75\n\t.word 0x27A50010\n\t.word 0x8FA20010\n\t.word 0x00000000\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x8FA20014\n\t.word 0x00000000\n\t.word 0x00520018\n\t.word 0x00002812\n\t.word 0x8FA20018\n\t.word 0x00000000\n\t.word 0x00520018\n\t.word 0x02202021\n\t.word 0x8E220014\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xAE220014\n\t.word 0x8E220018\n\t.word 0x00051B03\n\t.word 0x00431021\n\t.word 0xAE220018\n\t.word 0x8E22001C\n\t.word 0x00003012\n\t.word 0x00061B03\n\t.word 0x00431021\n\t.word 0x0C0101A9\n\t.word 0xAE22001C\n\t.word 0x0C0101CD\n\t.word 0x02202021\n\t.word 0x02201021\n\t.word 0x8FBF0038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n"); /* 0x100 */
 
 /**
  * @brief Emit one POLY_FT4 per sprite of the frame @p prim holds.
