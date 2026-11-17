@@ -73,7 +73,7 @@ void func_800B3868(TrackObj *obj) {
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3AB8);
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3ED0);
+__asm__(".globl func_800B3ED0\nfunc_800B3ED0:\n\t.word 0x27BDFFD0\n\t.word 0x00803821\n\t.word 0x00A04021\n\t.word 0x00002821\n\t.word 0x27A90010\n\t.word 0xAFA00014\n\t.word 0xAFA00004\n\t.word 0x24A60001\n\t.word 0x04C10002\n\t.word 0x00C01021\n\t.word 0x24A20004\n\t.word 0x00021083\n\t.word 0x00021080\n\t.word 0x00C21023\n\t.word 0x000210C0\n\t.word 0x00471021\n\t.word 0x000528C0\n\t.word 0x00A72821\n\t.word 0x84430000\n\t.word 0x84A40000\n\t.word 0x00000000\n\t.word 0x00641823\n\t.word 0xAFA30000\n\t.word 0x84420004\n\t.word 0x84A30004\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAFA20008\n\t.word 0x85020000\n\t.word 0x84A30000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAFA20010\n\t.word 0x85020004\n\t.word 0x84A30004\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAFA20018\n\t.word 0x8D2C0000\n\t.word 0x8D2D0004\n\t.word 0x48CC0000\n\t.word 0x8D2E0008\n\t.word 0x48CD1000\n\t.word 0x48CE2000\n\t.word 0xCBAB0008\n\t.word 0xCBA90000\n\t.word 0xCBAA0004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B70000C\n\t.word 0x27A20020\n\t.word 0xE8590000\n\t.word 0xE85A0004\n\t.word 0xE85B0008\n\t.word 0x8FA20024\n\t.word 0x00000000\n\t.word 0x18400003\n\t.word 0x00C02821\n\t.word 0x0802CFF3\n\t.word 0x00001021\n\t.word 0x28A20004\n\t.word 0x1440FFC9\n\t.word 0x24020001\n\t.word 0x03E00008\n\t.word 0x27BD0030\n");
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3FD4);
 
