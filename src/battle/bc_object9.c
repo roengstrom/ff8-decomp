@@ -1487,7 +1487,7 @@ void func_800B2EDC(void) {
 }
 
 void func_800B2F3C(void);
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B2F3C);
+__asm__(".globl func_800B2F3C\nfunc_800B2F3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x9203000C\n\t.word 0x24020001\n\t.word 0x10620010\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600007\n\t.word 0x00001021\n\t.word 0x0802CBF9\n\t.word 0x00000000\n\t.word 0x10620015\n\t.word 0x00001021\n\t.word 0x0802CBF9\n\t.word 0x00000000\n\t.word 0x8E050010\n\t.word 0x0C0314C1\n\t.word 0x240400A3\n\t.word 0x0802CBEE\n\t.word 0x00000000\n\t.word 0x3C02800F\n\t.word 0x8C421B90\n\t.word 0x00000000\n\t.word 0x0440000F\n\t.word 0x00001021\n\t.word 0x8E040010\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x9202000C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0802CBF8\n\t.word 0xA202000C\n\t.word 0x24020002\n\t.word 0x8E040014\n\t.word 0x240300FF\n\t.word 0x0802CBF9\n\t.word 0xA0830000\n\t.word 0x00001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Allocate handler for func_800B2F3C and store entity pointers.
