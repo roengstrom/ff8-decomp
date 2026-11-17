@@ -37,7 +37,7 @@ s32 func_801E5C28(void) {
     return (s32)0x801CD000;
 }
 
-INCLUDE_ASM("asm/ovl/menutmag/nonmatchings/menutmag", func_801E5C34);
+__asm__(".globl func_801E5C34\nfunc_801E5C34:\n\t.word 0x27BDFFB8\n\t.word 0x8FA20058\n\t.word 0xAFB7003C\n\t.word 0x0080B821\n\t.word 0xAFB50034\n\t.word 0x00A0A821\n\t.word 0xAFB60038\n\t.word 0x00C0B021\n\t.word 0xAFBE0040\n\t.word 0x00E0F021\n\t.word 0xAFB40030\n\t.word 0x0000A021\n\t.word 0xAFBF0044\n\t.word 0xAFB3002C\n\t.word 0xAFB20028\n\t.word 0xAFB10024\n\t.word 0xAFB00020\n\t.word 0x24530024\n\t.word 0x24520027\n\t.word 0x92430000\n\t.word 0x240200FF\n\t.word 0x10620011\n\t.word 0x00000000\n\t.word 0x86D10000\n\t.word 0x96630000\n\t.word 0x86D00002\n\t.word 0x9242FFFF\n\t.word 0x02238821\n\t.word 0x0C07970A\n\t.word 0x02028021\n\t.word 0x02E02021\n\t.word 0x02A02821\n\t.word 0x92470000\n\t.word 0x00403021\n\t.word 0xAFB10010\n\t.word 0xAFB00014\n\t.word 0x0C00DDAA\n\t.word 0xAFBE0018\n\t.word 0x0040A821\n\t.word 0x26940001\n\t.word 0x26520004\n\t.word 0x2A820004\n\t.word 0x1440FFE8\n\t.word 0x26730004\n\t.word 0x02A01021\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menutmag/nonmatchings/menutmag", func_801E5D1C);
 
