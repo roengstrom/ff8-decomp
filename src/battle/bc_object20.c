@@ -247,7 +247,7 @@ void func_800DB110(s32 a0) {
 
 __asm__(".globl func_800DB140\nfunc_800DB140:\n\t.word 0x30820001\n\t.word 0x10400003\n\t.word 0x2402BFFF\n\t.word 0x08036C56\n\t.word 0x34A54000\n.L800DB154:\n\t.word 0x00A22824\n.L800DB158:\n\t.word 0x30820030\n\t.word 0x00021902\n\t.word 0x24020001\n\t.word 0x1062000D\n\t.word 0x30820002\n\t.word 0x10600005\n\t.word 0x24020002\n\t.word 0x10620006\n\t.word 0x30820002\n\t.word 0x08036C67\n\t.word 0x00000000\n.L800DB184:\n\t.word 0x00C71024\n\t.word 0x08036C65\n\t.word 0x00A22825\n.L800DB190:\n\t.word 0x00A62825\n.L800DB194:\n\t.word 0x34A58000\n\t.word 0x30820002\n.L800DB19C:\n\t.word 0x10400002\n\t.word 0x30820080\n\t.word 0x34A52000\n.L800DB1A8:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x34A50080\n.L800DB1B4:\n\t.word 0x03E00008\n\t.word 0x00A01021\n");
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DB1BC);
+__asm__(".globl func_800DB1BC\nfunc_800DB1BC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x8602002A\n\t.word 0x9211000B\n\t.word 0x10400015\n\t.word 0x32220002\n\t.word 0x10400008\n\t.word 0x2403005C\n\t.word 0x8E020018\n\t.word 0xA7830038\n\t.word 0xAF820034\n\t.word 0x96020016\n\t.word 0x27840034\n\t.word 0x0C035718\n\t.word 0xA782003A\n.L800DB204:\n\t.word 0x32220001\n\t.word 0x10400009\n\t.word 0x24020012\n\t.word 0xA7820034\n\t.word 0x96020014\n\t.word 0x3C041F80\n\t.word 0xA7820036\n\t.word 0x8E020010\n\t.word 0x348403C4\n\t.word 0x0C035718\n\t.word 0xAF820038\n.L800DB230:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Read halfword at offset 0xE from current entity table entry.
