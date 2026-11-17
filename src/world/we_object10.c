@@ -423,7 +423,7 @@ void func_800BDDC4(SlotEntry *input) {
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BDEF4);
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE040);
+__asm__(".globl func_800BE040\nfunc_800BE040:\n\t.word 0x27BDFFC8\n\t.word 0xAFB00028\n\t.word 0x3C10800E\n\t.word 0x2610D6A8\n\t.word 0xAFBF0034\n\t.word 0xAFB20030\n\t.word 0xAFB1002C\n\t.word 0x8E020018\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x8C480034\n\t.word 0x8C490038\n\t.word 0x8C4A003C\n\t.word 0x8C4B0040\n\t.word 0xAFA80010\n\t.word 0xAFA90014\n\t.word 0xAFAA0018\n\t.word 0xAFAB001C\n\t.word 0x8868004F\n\t.word 0x9868004C\n\t.word 0x88690053\n\t.word 0x98690050\n\t.word 0xABA80023\n\t.word 0xBBA80020\n\t.word 0xABA90027\n\t.word 0xBBA90024\n\t.word 0x0C02730F\n\t.word 0x00000000\n\t.word 0x00002021\n\t.word 0x27B20010\n\t.word 0x02402821\n\t.word 0x27B10020\n\t.word 0x02203021\n\t.word 0x24070003\n\t.word 0x2442FF80\n\t.word 0x97A30022\n\t.word 0x00021080\n\t.word 0x24630200\n\t.word 0x00621821\n\t.word 0x0C02B028\n\t.word 0xA7A30022\n\t.word 0x8E020018\n\t.word 0x00000000\n\t.word 0x8848004F\n\t.word 0x9848004C\n\t.word 0x88490053\n\t.word 0x98490050\n\t.word 0xABA80023\n\t.word 0xBBA80020\n\t.word 0xABA90027\n\t.word 0xBBA90024\n\t.word 0x0C02730F\n\t.word 0x00000000\n\t.word 0x00002021\n\t.word 0x02402821\n\t.word 0x02203021\n\t.word 0x24070003\n\t.word 0x2442FF80\n\t.word 0x97A30022\n\t.word 0x00021080\n\t.word 0x2463FE00\n\t.word 0x00621823\n\t.word 0x0C02B028\n\t.word 0xA7A30022\n\t.word 0x8FBF0034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x03E00008\n\t.word 0x27BD0038\n");
 
 
 /**
