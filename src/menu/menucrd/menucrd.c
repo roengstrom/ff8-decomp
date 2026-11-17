@@ -205,7 +205,7 @@ void func_801E5F4C(CardMenuState *state) {
     func_801E582C(state);
 }
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5F7C);
+__asm__(".globl func_801E5F7C\nfunc_801E5F7C:\n\t.word 0x27BDFBC8\n\t.word 0xAFB40430\n\t.word 0x0080A021\n\t.word 0x3C088020\n\t.word 0x2507AB00\n\t.word 0xAFBF0434\n\t.word 0xAFB3042C\n\t.word 0xAFB20428\n\t.word 0xAFB10424\n\t.word 0xAFB00420\n\t.word 0x8CE30020\n\t.word 0x00061080\n\t.word 0x00431021\n\t.word 0x8C530000\n\t.word 0x00000000\n\t.word 0x1260001D\n\t.word 0x00A09021\n\t.word 0x24050001\n\t.word 0x00C71021\n\t.word 0x9044001E\n\t.word 0x8FA20448\n\t.word 0x8510AB00\n\t.word 0x84F10002\n\t.word 0x2442000A\n\t.word 0x02028021\n\t.word 0x0C079AD0\n\t.word 0x26310007\n\t.word 0x02602021\n\t.word 0x27A50020\n\t.word 0x00003021\n\t.word 0x00C03821\n\t.word 0xAFA00010\n\t.word 0xAFA20014\n\t.word 0x0C00C8D4\n\t.word 0xAFA00018\n\t.word 0x02802021\n\t.word 0x02402821\n\t.word 0x02003021\n\t.word 0x02203821\n\t.word 0x27A20020\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x00409021\n\t.word 0x02401021\n\t.word 0x8FBF0434\n\t.word 0x8FB40430\n\t.word 0x8FB3042C\n\t.word 0x8FB20428\n\t.word 0x8FB10424\n\t.word 0x8FB00420\n\t.word 0x27BD0438\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * Initializes a card dialog box with scroll parameters and
