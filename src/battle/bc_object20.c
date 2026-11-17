@@ -320,7 +320,7 @@ s32 func_800DBF84(s32 a0, s32 a1) {
     return result;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DBF9C);
+__asm__(".globl func_800DBF9C\nfunc_800DBF9C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x3C028010\n\t.word 0x90433238\n\t.word 0x0011102B\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0xA382002B\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C038010\n\t.word 0x24633248\n\t.word 0x00432021\n\t.word 0x24020001\n\t.word 0x16220003\n\t.word 0x00808021\n\t.word 0x0C036994\n\t.word 0x00000000\n.L800DBFF4:\n\t.word 0x92030027\n\t.word 0x2402007E\n\t.word 0x10710006\n\t.word 0xA6020018\n\t.word 0xA6000000\n\t.word 0xA600002A\n\t.word 0xA2110027\n\t.word 0xA2110026\n\t.word 0xA2110025\n.L800DC018:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Apply mode mask and find matching bit position.
