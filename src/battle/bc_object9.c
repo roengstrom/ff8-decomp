@@ -1610,7 +1610,7 @@ void func_800B34B0(void) {
 
 __asm__(".globl func_800B3534\nfunc_800B3534:\n\t.word 0x24840020\n\t.word 0x3C0300FF\n\t.word 0x3463FFFF\n\t.word 0x03A34024\n\t.word 0xAC80FFE0\n\t.word 0xAC80FFE4\n\t.word 0xAC80FFE8\n\t.word 0xAC80FFEC\n\t.word 0x24840010\n\t.word 0x00834824\n\t.word 0x0128102B\n\t.word 0x1440FFF8\n\t.word 0x00000000\n\t.word 0x00801021\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3574);
+__asm__(".globl func_800B3574\nfunc_800B3574:\n\t.word 0x0085102B\n\t.word 0x1040001A\n\t.word 0x00000000\n\t.word 0x2CC20010\n\t.word 0x1440000D\n\t.word 0x00000000\n\t.word 0x8CA80000\n\t.word 0x8CA90004\n\t.word 0x8CAA0008\n\t.word 0x8CAB000C\n\t.word 0xAC880000\n\t.word 0xAC890004\n\t.word 0xAC8A0008\n\t.word 0xAC8B000C\n\t.word 0x24840010\n\t.word 0x24A50010\n\t.word 0x0401FFF2\n\t.word 0x24C6FFF0\n\t.word 0x10C00007\n\t.word 0x24C6FFFF\n\t.word 0x90A80000\n\t.word 0x24A50001\n\t.word 0xA0880000\n\t.word 0x24840001\n\t.word 0x0401FFF9\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000\n\t.word 0x00862021\n\t.word 0x00A62821\n\t.word 0x2CC20010\n\t.word 0x1440000D\n\t.word 0x00000000\n\t.word 0x8CA8FFFC\n\t.word 0x8CA9FFF8\n\t.word 0x8CAAFFF4\n\t.word 0x8CABFFF0\n\t.word 0xAC88FFFC\n\t.word 0xAC89FFF8\n\t.word 0xAC8AFFF4\n\t.word 0xAC8BFFF0\n\t.word 0x24A5FFF0\n\t.word 0x2484FFF0\n\t.word 0x0401FFF2\n\t.word 0x24C6FFF0\n\t.word 0x10C00007\n\t.word 0x24C6FFFF\n\t.word 0x90A8FFFF\n\t.word 0x24A5FFFF\n\t.word 0xA088FFFF\n\t.word 0x2484FFFF\n\t.word 0x0401FFF9\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 void func_800B3650(MATRIX *m) {
     __asm__ volatile(
