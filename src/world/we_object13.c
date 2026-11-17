@@ -178,7 +178,7 @@ s32 func_800C4450(void) {
  * }
  * @endverbatim
  */
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object13", func_800C4480);
+__asm__(".globl func_800C4480\nfunc_800C4480:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0x24040001\n\t.word 0x00002821\n\t.word 0xAFBF0020\n\t.word 0x0C010D4E\n\t.word 0xAFB00010\n\t.word 0x14400003\n\t.word 0x2404FFFF\n\t.word 0x0803114E\n\t.word 0x00001021\n\t.word 0x3C10800E\n\t.word 0xAE113E70\n\t.word 0x26103E70\n\t.word 0xAE120008\n\t.word 0xA2000024\n\t.word 0xAE13001C\n\t.word 0xAE000010\n\t.word 0xAE000014\n\t.word 0x0C01098D\n\t.word 0x00000000\n\t.word 0x00002021\n\t.word 0xAE020018\n\t.word 0x24020001\n\t.word 0xAE000020\n\t.word 0xA2020025\n\t.word 0x0C010D5E\n\t.word 0x00000000\n\t.word 0x0C010D63\n\t.word 0x00002021\n\t.word 0x0C010CFD\n\t.word 0x00000000\n\t.word 0x304200C0\n\t.word 0x10400004\n\t.word 0x24040009\n\t.word 0x00002821\n\t.word 0x0C010E04\n\t.word 0x00A03021\n\t.word 0x0C0310B6\n\t.word 0x24040001\n\t.word 0x0002102A\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Query streaming status; optionally block until the current buffer
@@ -213,7 +213,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object13", func_800C4480);
  * }
  * @endverbatim
  */
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object13", func_800C4558);
+__asm__(".globl func_800C4558\nfunc_800C4558:\n\t.word 0x3C06800E\n\t.word 0x24C53E70\n\t.word 0x90A20025\n\t.word 0x00000000\n\t.word 0x304300FF\n\t.word 0x24020001\n\t.word 0x10620008\n\t.word 0x28620002\n\t.word 0x1440002C\n\t.word 0x00001021\n\t.word 0x24020002\n\t.word 0x10620026\n\t.word 0x00001021\n\t.word 0x0803118B\n\t.word 0x00000000\n\t.word 0x1080000B\n\t.word 0x00000000\n\t.word 0x90A20024\n\t.word 0x8CC33E70\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x1040001C\n\t.word 0x24020001\n\t.word 0x0803118B\n\t.word 0x00000000\n\t.word 0x90A20024\n\t.word 0x8CC33E70\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x10400012\n\t.word 0x00A02021\n\t.word 0x24050001\n\t.word 0x90820025\n\t.word 0x00000000\n\t.word 0x1445000E\n\t.word 0x2402FFFF\n\t.word 0x90820024\n\t.word 0x8CC33E70\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x1440FFF5\n\t.word 0x00001021\n\t.word 0x0803118B\n\t.word 0x00000000\n\t.word 0x0803118B\n\t.word 0x2402FFFF\n\t.word 0x00001021\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /** Exchanges the callback pointer, returning the previous value.
  * @param newVal New callback value to store.
