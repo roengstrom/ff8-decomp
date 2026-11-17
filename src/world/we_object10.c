@@ -906,7 +906,7 @@ s32 func_800BEC1C(s32 kind) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BEC60);
+__asm__(".globl func_800BEC60\nfunc_800BEC60:\n\t.word 0x27BDFFE8\n\t.word 0x0080C821\n\t.word 0x3C02800E\n\t.word 0x2444D6A8\n\t.word 0x93230002\n\t.word 0x240200FF\n\t.word 0x10620043\n\t.word 0x00004821\n\t.word 0x24180001\n\t.word 0x3C0F800D\n\t.word 0x25EB9770\n\t.word 0x27AA0008\n\t.word 0x24870020\n\t.word 0x29220002\n\t.word 0x1040003B\n\t.word 0x2408FFFF\n\t.word 0x80E2FFE2\n\t.word 0x8CE3FFF8\n\t.word 0x18400030\n\t.word 0x00003021\n\t.word 0x24650014\n\t.word 0x80A2001C\n\t.word 0x00000000\n\t.word 0x14580025\n\t.word 0x00000000\n\t.word 0x95E29770\n\t.word 0x94A3FFFC\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20000\n\t.word 0x95620002\n\t.word 0x94A3FFFE\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20002\n\t.word 0x95620004\n\t.word 0x94A30000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20004\n\t.word 0x97AC0000\n\t.word 0x97AD0002\n\t.word 0x97AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4AA00428\n\t.word 0xE9590000\n\t.word 0xE95A0004\n\t.word 0xE95B0008\n\t.word 0x8FA20008\n\t.word 0x8FA3000C\n\t.word 0x8FA40010\n\t.word 0x00431021\n\t.word 0x00441821\n\t.word 0x0068102B\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00604021\n\t.word 0x24C60001\n\t.word 0x80E2FFE2\n\t.word 0x00000000\n\t.word 0x00C2102A\n\t.word 0x1440FFD3\n\t.word 0x24A50034\n\t.word 0x25290001\n\t.word 0xACE80000\n\t.word 0x03291021\n\t.word 0x90430002\n\t.word 0x240200FF\n\t.word 0x1462FFC4\n\t.word 0x24E70024\n\t.word 0x03E00008\n\t.word 0x27BD0018\n");
 
 /**
  * @brief Search g_gameState array for an active entry with type 0xA2.
