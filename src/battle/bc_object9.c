@@ -1314,7 +1314,7 @@ s32 func_800B25E4(void) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B26B8);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B27AC);
+__asm__(".globl func_800B27AC\nfunc_800B27AC:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x9083000D\n\t.word 0x8C850010\n\t.word 0x10600005\n\t.word 0x24020001\n\t.word 0x1062000F\n\t.word 0x00001021\n\t.word 0x0802CA0E\n\t.word 0x00000000\n\t.word 0x3C03800F\n\t.word 0x8C62EC5C\n\t.word 0x00000000\n\t.word 0x34420080\n\t.word 0xAC62EC5C\n\t.word 0x240200FF\n\t.word 0xA0A20001\n\t.word 0x9082000D\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0802CA0D\n\t.word 0xA082000D\n\t.word 0x24040018\n\t.word 0x0C0316A5\n\t.word 0x24050040\n\t.word 0x14400009\n\t.word 0x00001021\n\t.word 0x24020002\n\t.word 0x3C03800F\n\t.word 0x8C64EC5C\n\t.word 0x2405FF7F\n\t.word 0x00852024\n\t.word 0x0802CA0E\n\t.word 0xAC64EC5C\n\t.word 0x00001021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Advance a two-phase process based on state byte at offset 0xD.
