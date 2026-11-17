@@ -166,7 +166,17 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DF4E4);
  * parameters: D_801031A0=0xC5, D_80103198=0x5F, D_8010319C=0x80,
  * D_8010319E=0x10, D_80103191=0.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DF6AC);
+void func_800DF6AC(void) {
+    u16 value = 0x80;
+
+    func_800D5C28(8, 0, func_800DF4E4, 0);
+    func_800D5D08(8, 3);
+    *(u16 *)D_801031A0 = 0xC5;
+    *(u16 *)D_80103198 = 0x5F;
+    *(u16 *)(D_80103198 + 4) = value;
+    *(u16 *)(D_80103198 + 6) = 0x10;
+    D_80103191[0] = 0;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DF718);
 
