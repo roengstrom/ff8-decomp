@@ -324,7 +324,7 @@ __asm__(".globl func_801E8A10\nfunc_801E8A10:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8AEC);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8BF4);
+__asm__(".globl func_801E8BF4\nfunc_801E8BF4:\n\t.word 0x27BDFFE0\n\t.word 0x8FA80034\n\t.word 0xAFBF0018\n\t.word 0x00882021\n\t.word 0x9089003B\n\t.word 0x240200FF\n\t.word 0x1122001B\n\t.word 0x00C01021\n\t.word 0x05010002\n\t.word 0x01001821\n\t.word 0x25030003\n\t.word 0x00032083\n\t.word 0x00041880\n\t.word 0x01031823\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x00021040\n\t.word 0x2442000A\n\t.word 0x00E23821\n\t.word 0x000418C0\n\t.word 0x00641823\n\t.word 0x000318C0\n\t.word 0x00641823\n\t.word 0x3C028008\n\t.word 0x8C443848\n\t.word 0x8FA20030\n\t.word 0x2463000A\n\t.word 0x00431021\n\t.word 0xAFA40014\n\t.word 0x01202021\n\t.word 0x0C07D8F7\n\t.word 0xAFA20010\n\t.word 0x8FBF0018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8C8C);
 
