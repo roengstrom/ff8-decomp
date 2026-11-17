@@ -157,7 +157,7 @@ void func_801E5A94(s32 a0, u16 *a1, u8 *a2) {
  * @param a1 Pointer to u16 offset into string table
  * @return Pointer to filtered string in D_801E8D00
  */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5AF8);
+__asm__(".globl func_801E5AF8\nfunc_801E5AF8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0x3C02801F\n\t.word 0xAFB20018\n\t.word 0x24528D00\n\t.word 0xAFB10014\n\t.word 0xAFBF001C\n\t.word 0x0C0796A2\n\t.word 0x02408821\n\t.word 0x96030000\n\t.word 0x24040002\n\t.word 0x00431821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x1444FFFD\n\t.word 0x24630001\n\t.word 0x24040002\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x24630001\n\t.word 0x1044FFFB\n\t.word 0x00000000\n\t.word 0xA2220000\n\t.word 0x080796D0\n\t.word 0x26310001\n\t.word 0xA2200000\n\t.word 0x02401021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 __asm__(".globl func_801E5B88\nfunc_801E5B88:\n\t.word 0x24020004\n\t.word 0x8FAA0010\n\t.word 0x8FA90014\n\t.word 0x14820002\n\t.word 0x00004021\n\t.word 0x24E7FFFF\n\t.word 0x0106102A\n\t.word 0x10400016\n\t.word 0x00001821\n\t.word 0x24A50006\n\t.word 0x90A2FFFF\n\t.word 0x00000000\n\t.word 0x1447000D\n\t.word 0x00000000\n\t.word 0x90A2FFFE\n\t.word 0x00000000\n\t.word 0x0122102A\n\t.word 0x1440000C\n\t.word 0x00004021\n\t.word 0x90A20000\n\t.word 0x00000000\n\t.word 0x0142102A\n\t.word 0x14400007\n\t.word 0x00034027\n\t.word 0x08079700\n\t.word 0x24680001\n\t.word 0x24630001\n\t.word 0x0066102A\n\t.word 0x1440FFED\n\t.word 0x24A50008\n\t.word 0x03E00008\n\t.word 0x01001021\n");
 
