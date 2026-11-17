@@ -12,7 +12,7 @@ void func_801E6170(s32 a0, s32 a1, s32 a2);
 
 INCLUDE_ASM("asm/ovl/menutmag/nonmatchings/menutmag", func_801E5800);
 
-INCLUDE_ASM("asm/ovl/menutmag/nonmatchings/menutmag", func_801E5AF0);
+__asm__(".globl func_801E5AF0\nfunc_801E5AF0:\n\t.word 0x8FAA0010\n\t.word 0x00000000\n\t.word 0x91420010\n\t.word 0x30E800FF\n\t.word 0x01020018\n\t.word 0x00071202\n\t.word 0x304900FF\n\t.word 0x00073C02\n\t.word 0x00004012\n\t.word 0x05010002\n\t.word 0x30E700FF\n\t.word 0x2508007F\n\t.word 0x91420011\n\t.word 0x00000000\n\t.word 0x01220018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x000841C3\n\t.word 0x2463007F\n\t.word 0x91420012\n\t.word 0x00000000\n\t.word 0x00E20018\n\t.word 0x00003812\n\t.word 0x04E10002\n\t.word 0x000349C3\n\t.word 0x24E7007F\n\t.word 0x000739C3\n\t.word 0x310800FF\n\t.word 0x312900FF\n\t.word 0x9542000E\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x30E700FF\n\t.word 0x9542000C\n\t.word 0x00000000\n\t.word 0x14400003\n\t.word 0x3C03E100\n\t.word 0x08079701\n\t.word 0x00A01021\n\t.word 0x34630400\n\t.word 0x24020004\n\t.word 0xA0A20003\n\t.word 0x24020062\n\t.word 0xACA30004\n\t.word 0xA0A2000B\n\t.word 0xA0A80008\n\t.word 0xA0A90009\n\t.word 0xA0A7000A\n\t.word 0x94C20000\n\t.word 0x95430008\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA4A2000C\n\t.word 0x94C20002\n\t.word 0x9543000A\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA4A2000E\n\t.word 0x9542000C\n\t.word 0x00000000\n\t.word 0xA4A20010\n\t.word 0x9542000E\n\t.word 0x00000000\n\t.word 0xA4A20012\n\t.word 0x00050A00\n\t.word 0x888B0002\n\t.word 0xA8810002\n\t.word 0xA8AB0002\n\t.word 0x24A20014\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Look up a triple magic menu entry address.
