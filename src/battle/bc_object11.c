@@ -21,7 +21,18 @@ s32 func_800C42FC(void);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BAEE8);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BB024);
+void func_800BB024(RECT *arg0, s32 arg1) {
+    s32 idx = *(s32 *)D_800F1668;
+    u8 *entry = D_800F1468 + (idx * 0x10);
+
+    idx = idx + 1;
+    *(s32 *)D_800F1668 = idx;
+    if (idx < 0x20) {
+        entry[0] = 0;
+        *(RECT *)(entry + 4) = *arg0;
+        *(s32 *)(entry + 0xC) = arg1;
+    }
+}
 
 u8 *func_800BB084(u8 *a0) {
     s32 idx = *(s32 *)D_800F1668;
@@ -77,7 +88,19 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BBE48);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC060);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC3B8);
+s16 *func_800BC3B8(s16 (*arg0)[3], s32 *arg1, s16 (*arg2)[3]) {
+    s32 row;
+    s32 col;
+
+    for (row = 0; row < 3; row++) {
+        s32 scale = *arg1++;
+
+        for (col = 0; col < 3; col++) {
+            arg2[col][row] = (arg0[col][row] * scale) >> 12;
+        }
+    }
+    return &arg2[0][0];
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC420);
 
