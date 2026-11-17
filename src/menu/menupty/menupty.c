@@ -257,7 +257,7 @@ void func_801E7854(s32 a0, s32 a1) {
     func_801F0A34(ctx, 0, 0x36, v0 * 50 + 0x4C);
 }
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E78BC);
+__asm__(".globl func_801E78BC\nfunc_801E78BC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB00010\n\t.word 0x00C08021\n\t.word 0xAFBF001C\n\t.word 0x14A00013\n\t.word 0xAFB10014\n\t.word 0x04E10002\n\t.word 0x00E01021\n\t.word 0x24E20003\n\t.word 0x00022083\n\t.word 0x00041880\n\t.word 0x00E31823\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x00021040\n\t.word 0x245100D0\n\t.word 0x000410C0\n\t.word 0x00441023\n\t.word 0x000210C0\n\t.word 0x00441023\n\t.word 0x08079E55\n\t.word 0x2447004E\n\t.word 0x0C07C00A\n\t.word 0x2411008E\n\t.word 0x00402021\n\t.word 0x0C00D6B9\n\t.word 0x02002821\n\t.word 0x00408021\n\t.word 0x00101040\n\t.word 0x00501021\n\t.word 0x000210C0\n\t.word 0x00501021\n\t.word 0x00021040\n\t.word 0x2447004C\n\t.word 0x32420002\n\t.word 0x10400003\n\t.word 0x32440001\n\t.word 0x2631FFFC\n\t.word 0x24E7FFFC\n\t.word 0x00002821\n\t.word 0x0C07C28D\n\t.word 0x02203021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Render party member stat label at computed position.
