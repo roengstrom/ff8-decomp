@@ -21,7 +21,7 @@ __asm__(".globl func_800D8F90\nfunc_800D8F90:\n\t.word 0x27BDFFE8\n\t.word 0x3C0
 
 __asm__(".globl func_800D8FE4\nfunc_800D8FE4:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00602821\n.L800D8FF0:\n\t.word 0x24630001\n\t.word 0x0066102A\n\t.word 0x1440FFF4\n\t.word 0x24840005\n.L800D9000:\n\t.word 0x00A01021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800D9018);
+__asm__(".globl func_800D9018\nfunc_800D9018:\n\t.word 0x24020003\n\t.word 0x14A20006\n\t.word 0x24020002\n\t.word 0x3C020004\n\t.word 0x00821024\n\t.word 0x1440000A\n\t.word 0x24020001\n\t.word 0x24020002\n.L800D9038:\n\t.word 0x14A20006\n\t.word 0x38A20001\n\t.word 0x3C030002\n\t.word 0x00831824\n\t.word 0x14600003\n\t.word 0x24020001\n\t.word 0x38A20001\n.L800D9054:\n\t.word 0x2C420001\n.L800D9058:\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Adjust and dispatch entity action based on field 0x27.
