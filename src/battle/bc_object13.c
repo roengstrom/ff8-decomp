@@ -354,7 +354,7 @@ void func_800C3F88(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C3FE8);
+__asm__(".globl func_800C3FE8\nfunc_800C3FE8:\n\t.word 0x00803021\n\t.word 0x94C20016\n\t.word 0x84C30014\n\t.word 0x24420001\n\t.word 0x00022400\n\t.word 0x00042103\n\t.word 0x0083001A\n\t.word 0x00002012\n\t.word 0x8CC5000C\n\t.word 0xA4C20016\n\t.word 0x8CC20010\n\t.word 0x84A30014\n\t.word 0x8442001C\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x94A20014\n\t.word 0x00003812\n\t.word 0x00071B03\n\t.word 0x00431021\n\t.word 0xA4A2001C\n\t.word 0x8CC20010\n\t.word 0x8CC5000C\n\t.word 0x84420020\n\t.word 0x84A30018\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x94A20018\n\t.word 0x00003812\n\t.word 0x00071B03\n\t.word 0x00431021\n\t.word 0xA4A20020\n\t.word 0x84C20016\n\t.word 0x84C30014\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x1440000B\n\t.word 0x00001021\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0x9462001C\n\t.word 0x00000000\n\t.word 0xA4620014\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0x94640020\n\t.word 0x24020002\n\t.word 0xA4640018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Allocate a handler for func_800C3FE8 and store two words + halfword.
