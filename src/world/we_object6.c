@@ -3,7 +3,7 @@
 #include "world/we_object6.h"
 #include "psxsdk/libc.h"
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800ACC68);
+__asm__(".globl func_800ACC68\nfunc_800ACC68:\n\t.word 0x27BDFFA8\n\t.word 0xAFB1004C\n\t.word 0x00808821\n\t.word 0x00A02021\n\t.word 0x27A50010\n\t.word 0xAFB00048\n\t.word 0x00C08021\n\t.word 0xAFB20050\n\t.word 0xAFBF0054\n\t.word 0x0C01049D\n\t.word 0x00E09021\n\t.word 0x0C0101A9\n\t.word 0x27A40010\n\t.word 0x86020000\n\t.word 0x00000000\n\t.word 0xAFA20030\n\t.word 0x86020002\n\t.word 0x27A40010\n\t.word 0xAFA20034\n\t.word 0x86020004\n\t.word 0x27A50030\n\t.word 0x0C01014D\n\t.word 0xAFA20038\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x02402021\n\t.word 0x27B00024\n\t.word 0x02002821\n\t.word 0x0C01039D\n\t.word 0x27A60040\n\t.word 0x27A40010\n\t.word 0x0C0103E9\n\t.word 0x02202821\n\t.word 0x02202021\n\t.word 0x02002821\n\t.word 0x0C00FF61\n\t.word 0x26260014\n\t.word 0x8E220014\n\t.word 0x8E23001C\n\t.word 0x00021023\n\t.word 0xAE220014\n\t.word 0x8E220018\n\t.word 0x00031823\n\t.word 0xAE23001C\n\t.word 0x00021023\n\t.word 0xAE220018\n\t.word 0x8FBF0054\n\t.word 0x8FB20050\n\t.word 0x8FB1004C\n\t.word 0x8FB00048\n\t.word 0x03E00008\n\t.word 0x27BD0058\n");
 
 /**
  * @brief Snapshot @c D_800D2390.tail with an angle-adjusted @c angle
