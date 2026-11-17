@@ -1415,7 +1415,7 @@ s32 func_801F6800(u16 flags, s32 max, s32 current) {
     return current;
 }
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F6888);
+__asm__(".globl func_801F6888\nfunc_801F6888:\n\t.word 0x240600FF\n\t.word 0x00003821\n\t.word 0x3C028008\n\t.word 0x2444D5F8\n\t.word 0x24050007\n\t.word 0x90830012\n\t.word 0x00000000\n\t.word 0x0066102A\n\t.word 0x10400002\n\t.word 0x00E3102A\n\t.word 0x00603021\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00603821\n\t.word 0x24A5FFFF\n\t.word 0x04A1FFF5\n\t.word 0x24840018\n\t.word 0x3C028007\n\t.word 0x24447EBC\n\t.word 0x00002821\n\t.word 0x2488F4BC\n\t.word 0x24090001\n\t.word 0x90830000\n\t.word 0x24840001\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x1040000A\n\t.word 0x24840001\n\t.word 0x0066102A\n\t.word 0x14400007\n\t.word 0x00E3102A\n\t.word 0x14400005\n\t.word 0x00661823\n\t.word 0x91020B18\n\t.word 0x00691804\n\t.word 0x00431025\n\t.word 0xA1020B18\n\t.word 0x24A50001\n\t.word 0x28A200C6\n\t.word 0x1440FFEE\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Initialize the main menu state.
