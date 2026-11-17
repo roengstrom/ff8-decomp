@@ -509,7 +509,7 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E79C8);
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E7B00);
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E7C9C);
+__asm__(".globl func_801E7C9C\nfunc_801E7C9C:\n\t.word 0x27BDFFC8\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0x8FA40048\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB5002C\n\t.word 0x00C0A821\n\t.word 0xAFB60030\n\t.word 0x00E0B021\n\t.word 0xAFB20020\n\t.word 0x26D20006\n\t.word 0xAFBF0034\n\t.word 0xAFB40028\n\t.word 0x0C008268\n\t.word 0xAFB1001C\n\t.word 0x00408821\n\t.word 0x0C00B9E9\n\t.word 0x02202021\n\t.word 0x241400F4\n\t.word 0x02821023\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0x02602021\n\t.word 0x02002821\n\t.word 0x00553021\n\t.word 0x02403821\n\t.word 0x24020007\n\t.word 0xAFB10010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x3C088020\n\t.word 0x2503AB00\n\t.word 0x8C473848\n\t.word 0x24020057\n\t.word 0xA0620010\n\t.word 0x24020016\n\t.word 0xA0600011\n\t.word 0xA515AB00\n\t.word 0xA4760002\n\t.word 0xA4740004\n\t.word 0x0C07BE6B\n\t.word 0xA4620006\n\t.word 0x8FBF0034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Render text entry from data table at computed position.
