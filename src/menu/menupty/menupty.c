@@ -9,7 +9,7 @@ static const s16 D_801E9528[4];
 static const s16 D_801E9530[4];
 extern u8 D_801E9540;
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5800);
+__asm__(".globl func_801E5800\nfunc_801E5800:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x24060006\n\t.word 0x10A00010\n\t.word 0x2407000C\n\t.word 0x90830041\n\t.word 0x00000000\n\t.word 0x10600004\n\t.word 0x00000000\n\t.word 0x90880043\n\t.word 0x0807960D\n\t.word 0x00000000\n\t.word 0x90880042\n\t.word 0x9082004F\n\t.word 0x00000000\n\t.word 0x14400008\n\t.word 0x00000000\n\t.word 0xA483002E\n\t.word 0x08079618\n\t.word 0xA4880030\n\t.word 0x24060002\n\t.word 0x24070008\n\t.word 0x9483002E\n\t.word 0x94880030\n\t.word 0x10600014\n\t.word 0x00081040\n\t.word 0x24C600CA\n\t.word 0x24E70042\n\t.word 0x05010002\n\t.word 0x01002021\n\t.word 0x25040003\n\t.word 0x00042083\n\t.word 0x00041880\n\t.word 0x01031823\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x00021040\n\t.word 0x00C23021\n\t.word 0x000410C0\n\t.word 0x00441023\n\t.word 0x000210C0\n\t.word 0x08079633\n\t.word 0x00441023\n\t.word 0x24C60020\n\t.word 0x24E70040\n\t.word 0x00481021\n\t.word 0x000210C0\n\t.word 0x00481021\n\t.word 0x00021040\n\t.word 0x00E23821\n\t.word 0x00A02021\n\t.word 0x0C07C28D\n\t.word 0x00002821\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Render party member stat label at computed position.
