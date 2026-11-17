@@ -12,10 +12,18 @@ extern u8 D_80103340[];
 extern u8 D_801031A0[];
 extern u8 D_80103198[];
 extern u8 D_80103191[];
+extern u8 D_80103420[];
 void func_800D5C28(s32, s32, s32, s32);
 void func_800D5D08(s32, s32);
 void func_800DF4E4(void);
 void func_800DF718(void);
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0x64];
+    /* 0x64 */ u8 unk64[8];
+} D_80103420_Type; /* 0x6C */
+
+s32 func_800DA62C(s32);
 
 /**
  * @brief Store a0 into indexed array and increment the index, inside a critical section.
@@ -178,7 +186,34 @@ void func_800DF6AC(void) {
     D_80103191[0] = 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DF718);
+/**
+ * @brief Clear command entries whose command type changed.
+ *
+ * Compares the command word func_800DA62C returns against the previous one in
+ * D_80103230, stores the new word, and for each of the four command slots whose
+ * type bits differ, zeroes byte 0x64 plus the slot index in all three
+ * D_80103420 entries.
+ */
+void func_800DF718(void) {
+    D_80103420_Type *row;
+    s32 newValue = func_800DA62C(0);
+    u32 oldValue = *(u16 *)D_80103230;
+    s32 bits;
+    s32 i;
+    s32 j;
+
+    *(u16 *)D_80103230 = newValue;
+    bits = ((newValue ^ oldValue) & 0x78) >> 3;
+    for (i = 0; i < 4; i++) {
+        if ((bits >> i) & 1) {
+            row = (D_80103420_Type *)D_80103420;
+            for (j = 0; j < 3; j++) {
+                row->unk64[i] = 0;
+                row++;
+            }
+        }
+    }
+}
 
 /**
  * @brief Register callback func_800DF718 and clear D_80103230.
