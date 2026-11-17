@@ -151,7 +151,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D8C18);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D8CB4);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D8D7C);
+__asm__(".globl func_800D8D7C\nfunc_800D8D7C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0x3C028010\n\t.word 0xAFBF0020\n\t.word 0xAFB00018\n\t.word 0x93830021\n\t.word 0x00000000\n\t.word 0x10600006\n\t.word 0x245032A0\n\t.word 0x86020018\n\t.word 0x00000000\n\t.word 0x04410003\n\t.word 0x00000000\n\t.word 0xA6000018\n.L800D8DB8:\n\t.word 0x86020018\n.L800D8DBC:\n\t.word 0x00000000\n\t.word 0x1040002B\n\t.word 0x00A01021\n\t.word 0x0C036F2F\n\t.word 0x02202021\n\t.word 0x2403001A\n\t.word 0xA7830034\n\t.word 0x24030098\n\t.word 0xA7830036\n\t.word 0x2403007C\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D8DE4);
 
