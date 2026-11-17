@@ -342,7 +342,7 @@ s32 func_801E668C(s32 a0) {
     return mask != 0;
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E66C0);
+__asm__(".globl func_801E66C0\nfunc_801E66C0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x92300064\n\t.word 0x0C079646\n\t.word 0x00000000\n\t.word 0x24030001\n\t.word 0x02031804\n\t.word 0x00621824\n\t.word 0x10600002\n\t.word 0x24020008\n\t.word 0x24020009\n\t.word 0xA2220067\n\t.word 0x0C07DE7E\n\t.word 0x24040002\n\t.word 0x10400002\n\t.word 0x24020008\n\t.word 0xA2220067\n\t.word 0x0C00DBB0\n\t.word 0x00000000\n\t.word 0x0C00D69B\n\t.word 0x00402021\n\t.word 0x28420002\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x92220067\n\t.word 0x00000000\n\t.word 0x34420006\n\t.word 0xA2220067\n\t.word 0x92240067\n\t.word 0x92250061\n\t.word 0x00000000\n\t.word 0x00A41007\n\t.word 0x30420001\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x0C00D6CA\n\t.word 0x00000000\n\t.word 0xA2220061\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Get the quantity of a magic spell in a character's slot.
