@@ -588,7 +588,7 @@ INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", drawMenuClock);
 
 INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F36E8);
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F3824);
+__asm__(".globl func_801F3824\nfunc_801F3824:\n\t.word 0x27BDFFB8\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB40038\n\t.word 0x00A0A021\n\t.word 0xAFB00028\n\t.word 0x00C08021\n\t.word 0xAFB5003C\n\t.word 0x00E0A821\n\t.word 0x3C028008\n\t.word 0xAFB1002C\n\t.word 0x90513858\n\t.word 0x8FA40058\n\t.word 0x27A50018\n\t.word 0xAFBF0040\n\t.word 0xAFB20030\n\t.word 0x0C00BC8F\n\t.word 0x02203021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x27B2001A\n\t.word 0x02402021\n\t.word 0x24050007\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02203021\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x02003021\n\t.word 0x02A03821\n\t.word 0x24020007\n\t.word 0xAFB20010\n\t.word 0x0C00B15B\n\t.word 0xAFA20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x2406000B\n\t.word 0x3C028008\n\t.word 0x8C423848\n\t.word 0x26070040\n\t.word 0xAFB50010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x8FBF0040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Draw character name panel with icon.
