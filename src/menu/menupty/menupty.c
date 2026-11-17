@@ -308,7 +308,7 @@ void func_801E7A1C(u8 *a0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7A6C);
+__asm__(".globl func_801E7A6C\nfunc_801E7A6C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB60028\n\t.word 0x0080B021\n\t.word 0x3C028007\n\t.word 0xAFB3001C\n\t.word 0x24537808\n\t.word 0xAFB10014\n\t.word 0x267108A8\n\t.word 0xAFB00010\n\t.word 0x00008021\n\t.word 0x2663FB70\n\t.word 0xAFBF002C\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB20018\n\t.word 0x90620D22\n\t.word 0x240400FF\n\t.word 0xA2600008\n\t.word 0x34420001\n\t.word 0xA0620D22\n\t.word 0xA2240000\n\t.word 0x02031021\n\t.word 0x26100001\n\t.word 0xA0440AF4\n\t.word 0x2A020003\n\t.word 0x1440FFFA\n\t.word 0x26310001\n\t.word 0x3C028008\n\t.word 0x245180B0\n\t.word 0x00009021\n\t.word 0x02408021\n\t.word 0x241500FF\n\t.word 0x2634F2C8\n\t.word 0x0C07C00A\n\t.word 0x00000000\n\t.word 0x02021007\n\t.word 0x30420001\n\t.word 0x10400011\n\t.word 0x02D01021\n\t.word 0x90450038\n\t.word 0x00000000\n\t.word 0x10B5000D\n\t.word 0x02541021\n\t.word 0x26520001\n\t.word 0x00051880\n\t.word 0x00651821\n\t.word 0x00031880\n\t.word 0x00651823\n\t.word 0x000318C0\n\t.word 0x00731821\n\t.word 0x26040008\n\t.word 0xA0640008\n\t.word 0xA0450AF4\n\t.word 0xA2240000\n\t.word 0x26310001\n\t.word 0x26100001\n\t.word 0x2A020003\n\t.word 0x1440FFE7\n\t.word 0x3C028007\n\t.word 0x24427378\n\t.word 0x90430AF4\n\t.word 0x90440AF5\n\t.word 0xA0430AF5\n\t.word 0x0C00DB1D\n\t.word 0xA0440AF4\n\t.word 0x8FBF002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7B9C);
 
