@@ -264,7 +264,7 @@ static void *DrawCardBacksideSprite(CardMenuState *unused, void *ot, void *head,
  * @param stackArg Color/attribute
  * @return Result from DrawSpriteFromTable
  */
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", DrawCardPicture);
+__asm__(".globl DrawCardPicture\nDrawCardPicture:\n\t.word 0x27BDFFD8\n\t.word 0x00804021\n\t.word 0x3C032E8B\n\t.word 0xAFBF0020\n\t.word 0x9502002E\n\t.word 0x3463A2E9\n\t.word 0x00021400\n\t.word 0x00022403\n\t.word 0x00830018\n\t.word 0x00A04821\n\t.word 0x00E05021\n\t.word 0x000217C3\n\t.word 0x00005810\n\t.word 0x000B1843\n\t.word 0x00621823\n\t.word 0x00032C00\n\t.word 0x00052C03\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x00822023\n\t.word 0x00042400\n\t.word 0x24A50030\n\t.word 0x3C02801E\n\t.word 0x84427D64\n\t.word 0x8FA30038\n\t.word 0x14A2000B\n\t.word 0x00043C03\n\t.word 0x91020042\n\t.word 0x00000000\n\t.word 0x14400008\n\t.word 0x01202021\n\t.word 0x00C02821\n\t.word 0x3C06801E\n\t.word 0x3C028008\n\t.word 0x8C423848\n\t.word 0x080798CA\n\t.word 0x24C67870\n\t.word 0x01202021\n\t.word 0x00C02821\n\t.word 0x3C06801E\n\t.word 0x24C67870\n\t.word 0x3C028008\n\t.word 0x8C423848\n\t.word 0x2407000B\n\t.word 0xAFAA0010\n\t.word 0xAFA30014\n\t.word 0x0C00DDAA\n\t.word 0xAFA20018\n\t.word 0x00403021\n\t.word 0x8FBF0020\n\t.word 0x00C01021\n\t.word 0x03E00008\n\t.word 0x27BD0028\n");
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E634C);
 
