@@ -137,7 +137,7 @@ u16 func_800DA62C(s32 a0) {
     return *(u16 *)D_80103162;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA650);
+__asm__(".globl func_800DA650\nfunc_800DA650:\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFB00010\n\t.word 0x00008021\n\t.word 0xAFB10014\n\t.word 0x24110003\n\t.word 0x3C038010\n\t.word 0x3C058010\n\t.word 0x3C028010\n\t.word 0x94643160\n\t.word 0x94A33162\n\t.word 0x24423010\n\t.word 0xAFB20018\n\t.word 0x24520060\n\t.word 0xAFBF0024\n\t.word 0xAFB3001C\n\t.word 0x00839825\n.L800DA698:\n\t.word 0x02331007\n\t.word 0x30420001\n\t.word 0x10400008\n\t.word 0x00000000\n\t.word 0x0C00B9E9\n\t.word 0x02402021\n\t.word 0x00401821\n\t.word 0x0203102B\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00608021\n.L800DA6C4:\n\t.word 0x26310001\n\t.word 0x2A220007\n\t.word 0x1440FFF2\n\t.word 0x26520020\n\t.word 0x26020012\n\t.word 0x00021042\n\t.word 0x00028040\n\t.word 0x2E02006C\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x2410006C\n.L800DA6F0:\n\t.word 0xA6900010\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Check if bit 15 of a halfword at offset 0x1C is clear.
