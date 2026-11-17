@@ -420,7 +420,7 @@ void func_800DC75C(s32 a0, u8 a1, u8 a2, s32 a3, s32 a4, s32 a5) {
 
 __asm__(".globl func_800DC798\nfunc_800DC798:\n\t.word 0x27BDFFD8\n\t.word 0x8FA30038\n\t.word 0x8FA8003C\n\t.word 0x3C028010\n\t.word 0xAFB1001C\n\t.word 0x8FB10040\n\t.word 0x30A500FF\n\t.word 0xAFB20020\n\t.word 0x8FB20044\n\t.word 0x90423238\n\t.word 0x30C600FF\n\t.word 0xAFBF0024\n\t.word 0xAFB00018\n\t.word 0x00028040\n\t.word 0x02028021\n\t.word 0x00108080\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C028010\n\t.word 0x24423248\n\t.word 0x02028021\n\t.word 0xAFA30010\n\t.word 0x0C037107\n\t.word 0xAFA80014\n\t.word 0xA611000C\n\t.word 0x0C036CA0\n\t.word 0xA612000E\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DC820);
+__asm__(".globl func_800DC820\nfunc_800DC820:\n\t.word 0x27BDFFD8\n\t.word 0x8FA30038\n\t.word 0x8FA8003C\n\t.word 0x3C028010\n\t.word 0xAFB1001C\n\t.word 0x8FB10040\n\t.word 0x30A500FF\n\t.word 0xAFB20020\n\t.word 0x8FB20044\n\t.word 0x90423238\n\t.word 0x30C600FF\n\t.word 0xAFBF0024\n\t.word 0xAFB00018\n\t.word 0x00028040\n\t.word 0x02028021\n\t.word 0x00108080\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C028010\n\t.word 0x24423248\n\t.word 0x02028021\n\t.word 0xAFA30010\n\t.word 0x0C037107\n\t.word 0xAFA80014\n\t.word 0x24021000\n\t.word 0xA602002A\n\t.word 0x24020001\n\t.word 0xA611000C\n\t.word 0xA612000E\n\t.word 0x0C036CA0\n\t.word 0xA6020000\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Initialize action entry and dispatch effect.
