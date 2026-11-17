@@ -738,7 +738,7 @@ void func_801F4918(s32 a0, s32 a1, s32 a2) {
 /* Party Status & HP Display                                                */
 /* ======================================================================== */
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F49A4);
+__asm__(".globl func_801F49A4\nfunc_801F49A4:\n\t.word 0x27BDFFD0\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0xAFBF002C\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x84820044\n\t.word 0x00000000\n\t.word 0x18400028\n\t.word 0x00C09821\n\t.word 0x0C07DABF\n\t.word 0x2404002A\n\t.word 0x00408821\n\t.word 0x0C00B9E9\n\t.word 0x02202021\n\t.word 0x24430014\n\t.word 0x3C128020\n\t.word 0x2650AB00\n\t.word 0x240200F8\n\t.word 0x00431023\n\t.word 0xA6030004\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021843\n\t.word 0x02802021\n\t.word 0x02602821\n\t.word 0x2466001E\n\t.word 0x24070066\n\t.word 0x2402001A\n\t.word 0xA6020006\n\t.word 0x24020007\n\t.word 0xAFB10010\n\t.word 0x24710014\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24020056\n\t.word 0xA2020010\n\t.word 0x2402005F\n\t.word 0xA2000011\n\t.word 0xA651AB00\n\t.word 0x0C07BE6B\n\t.word 0xA6020002\n\t.word 0x0807D29D\n\t.word 0x00000000\n\t.word 0x02601021\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F4A98);
 
