@@ -97,7 +97,7 @@ void func_801E6008(s32 a0, s32 a1, s32 xOff, s32 yOff, u16 *src) {
  * @param buf Buffer/primitive pointer.
  * @param entryData Entry data pointer (passed to GPU primitive setup).
  */
-INCLUDE_ASM("asm/ovl/menutmag/nonmatchings/menutmag", func_801E606C);
+__asm__(".globl func_801E606C\nfunc_801E606C:\n\t.word 0x27BDFFC8\n\t.word 0xAFB20020\n\t.word 0x00809021\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB5002C\n\t.word 0x00C0A821\n\t.word 0x24040001\n\t.word 0x2405000D\n\t.word 0x2406001C\n\t.word 0x3C028008\n\t.word 0xAFB40028\n\t.word 0x8C543848\n\t.word 0x00003821\n\t.word 0xAFBF0030\n\t.word 0xAFB30024\n\t.word 0x0C07C235\n\t.word 0xAFB1001C\n\t.word 0x00408821\n\t.word 0x0C00B9A0\n\t.word 0x02202021\n\t.word 0x3042FFFF\n\t.word 0x24130150\n\t.word 0x02621023\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x24460018\n\t.word 0x240700C8\n\t.word 0x24020007\n\t.word 0xAFB10010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x3C038020\n\t.word 0x2470AB00\n\t.word 0x02003021\n\t.word 0x24020018\n\t.word 0xA462AB00\n\t.word 0x240200C4\n\t.word 0xA6020002\n\t.word 0x24020014\n\t.word 0xA6130004\n\t.word 0xA6020006\n\t.word 0x0C00AE26\n\t.word 0x02803821\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x02003021\n\t.word 0x02803821\n\t.word 0x0C07978B\n\t.word 0xAFB50010\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menutmag/nonmatchings/menutmag", func_801E6170);
 
