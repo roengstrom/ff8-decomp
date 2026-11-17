@@ -115,7 +115,7 @@ __asm__(".globl func_801E6C68\nfunc_801E6C68:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
  * @param stackArg0 Width parameter.
  * @param stackArg1 Height parameter.
  */
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6D34);
+__asm__(".globl func_801E6D34\nfunc_801E6D34:\n\t.word 0x27BDFFC8\n\t.word 0xAFB20020\n\t.word 0x8FB20048\n\t.word 0xAFB5002C\n\t.word 0x0080A821\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFB40028\n\t.word 0x8FB4004C\n\t.word 0xAFBF0030\n\t.word 0x0C07DABF\n\t.word 0x24040012\n\t.word 0x02602021\n\t.word 0x02002821\n\t.word 0x02203021\n\t.word 0xAFA20010\n\t.word 0x02403821\n\t.word 0x0C07C3FB\n\t.word 0xAFB40014\n\t.word 0x26310033\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x00129400\n\t.word 0x3231FFFF\n\t.word 0x02513025\n\t.word 0x02A03821\n\t.word 0x0C00CCB1\n\t.word 0xAFB40010\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6DDC);
 
