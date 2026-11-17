@@ -632,7 +632,7 @@ s32 func_801E7EB4(ExtMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E8058);
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E81C8);
+__asm__(".globl func_801E81C8\nfunc_801E81C8:\n\t.word 0x27BDFFC0\n\t.word 0xAFB40028\n\t.word 0x0080A021\n\t.word 0xAFB60030\n\t.word 0x00C0B021\n\t.word 0xAFB70034\n\t.word 0x00E0B821\n\t.word 0xAFB30024\n\t.word 0x97B30054\n\t.word 0x3C028020\n\t.word 0xAFB20020\n\t.word 0x2452AB00\n\t.word 0xAFB5002C\n\t.word 0x26D50008\n\t.word 0xAFB1001C\n\t.word 0x26F1000A\n\t.word 0xAFB00018\n\t.word 0x00008021\n\t.word 0xAFBF0038\n\t.word 0x02131007\n\t.word 0x30420001\n\t.word 0x10400007\n\t.word 0x02802021\n\t.word 0xAFB00010\n\t.word 0x02A03021\n\t.word 0x0C07A016\n\t.word 0x02203821\n\t.word 0x00402821\n\t.word 0x2631000D\n\t.word 0x26100001\n\t.word 0x2A020008\n\t.word 0x1440FFF4\n\t.word 0x02131007\n\t.word 0x02802021\n\t.word 0x3C028008\n\t.word 0x8FA60050\n\t.word 0x8C473848\n\t.word 0x24020049\n\t.word 0xA2420010\n\t.word 0x240200A8\n\t.word 0xA6420004\n\t.word 0x24020078\n\t.word 0xA2400011\n\t.word 0xA6560000\n\t.word 0xA6570002\n\t.word 0x0C07BE6B\n\t.word 0xA6420006\n\t.word 0x8FBF0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E82B4);
 
