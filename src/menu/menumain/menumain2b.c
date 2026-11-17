@@ -1638,7 +1638,7 @@ s32 func_801F75A4(s32 a0) {
     return result;
 }
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F75EC);
+__asm__(".globl func_801F75EC\nfunc_801F75EC:\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x00024880\n\t.word 0x01241023\n\t.word 0x000210C0\n\t.word 0x3C038007\n\t.word 0x24637818\n\t.word 0x10C00025\n\t.word 0x00434021\n\t.word 0x00003821\n\t.word 0x2463FB60\n\t.word 0x01205021\n\t.word 0x25090001\n\t.word 0x91020000\n\t.word 0x00000000\n\t.word 0x14A20019\n\t.word 0x24E70001\n\t.word 0x91270000\n\t.word 0x00000000\n\t.word 0x00E63823\n\t.word 0x04E10002\n\t.word 0x00000000\n\t.word 0x00003821\n\t.word 0x14E0000F\n\t.word 0x01441023\n\t.word 0xA1000000\n\t.word 0x00003021\n\t.word 0x000210C0\n\t.word 0x00431821\n\t.word 0x00662021\n\t.word 0x908204EC\n\t.word 0x00000000\n\t.word 0x14450002\n\t.word 0x00000000\n\t.word 0xA08004EC\n\t.word 0x24C60001\n\t.word 0x28C20013\n\t.word 0x1440FFF8\n\t.word 0x00662021\n\t.word 0x0807DDA8\n\t.word 0xA1270000\n\t.word 0x25290002\n\t.word 0x28E20020\n\t.word 0x1440FFE1\n\t.word 0x25080002\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /** @brief Remove junction, then update cursor and recalculate party stats. */
 void func_801F76A8(s32 a0) {
