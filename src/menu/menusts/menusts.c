@@ -351,7 +351,7 @@ void func_801E9118(u8 *a0, s32 a1, s32 a2) {
     func_801E8CE4(a0, a1, a2);
 }
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E9178);
+__asm__(".globl func_801E9178\nfunc_801E9178:\n\t.word 0x240700FF\n\t.word 0x00004021\n\t.word 0x3C028008\n\t.word 0x2445D5F8\n\t.word 0x24040007\n\t.word 0x3C02801F\n\t.word 0x2442A284\n\t.word 0x24420007\n\t.word 0xA0400000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2442FFFF\n\t.word 0x24040007\n\t.word 0x90A30012\n\t.word 0x00000000\n\t.word 0x0067102A\n\t.word 0x10400002\n\t.word 0x0103102A\n\t.word 0x00603821\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00604021\n\t.word 0x2484FFFF\n\t.word 0x0481FFF5\n\t.word 0x24A50018\n\t.word 0x3C028007\n\t.word 0x24457EBC\n\t.word 0x00002021\n\t.word 0x3C02801F\n\t.word 0x2449A284\n\t.word 0x90A30000\n\t.word 0x24A50001\n\t.word 0x90A60000\n\t.word 0x00000000\n\t.word 0x10C00008\n\t.word 0x24A50001\n\t.word 0x0067102A\n\t.word 0x14400005\n\t.word 0x0103102A\n\t.word 0x14400003\n\t.word 0x00671823\n\t.word 0x00691021\n\t.word 0xA0460000\n\t.word 0x24840001\n\t.word 0x288200C6\n\t.word 0x1440FFF0\n\t.word 0x3C02801F\n\t.word 0x03E00008\n\t.word 0xA047A28C\n");
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E923C);
 
