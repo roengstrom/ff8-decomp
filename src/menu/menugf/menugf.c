@@ -121,7 +121,7 @@ void func_801E6B3C(u8 *a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
     func_801EFBB4(a1, a2, func_801E6A8C);
 }
 
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6BB8);
+__asm__(".section .rodata\n.globl D_801E7DCC\nD_801E7DCC:\n.word 0x0000FFFF\n.section .text\n.globl func_801E6BB8\n.type func_801E6BB8, @function\nfunc_801E6BB8:\n.ent func_801E6BB8\n.word 0x27BDFFC8\n.word 0xAFB10024\n.word 0x00A08821\n.word 0x00C02821\n.word 0xAFB3002C\n.word 0x00E09821\n.word 0x3C028020\n.word 0xAFB00020\n.word 0x2450AB00\n.word 0xAFB20028\n.word 0x8FB20048\n.word 0x2666001A\n.word 0xAFBF0030\n.word 0x90820030\n.word 0x00000000\n.word 0x10400004\n.word 0x26470006\n.word 0x3C02801E\n.word 0x08079B04\n.word 0x24437DD0\n.globl .L801E6C08\n.L801E6C08:\n.word 0x3C02801E\n.word 0x24437DCC\n.globl .L801E6C10\n.L801E6C10:\n.word 0x02202021\n.word 0x24020008\n.word 0xAFA20010\n.word 0x24020001\n.word 0xAFA30014\n.word 0x0C07D68E\n.word 0xAFA20018\n.word 0x02202021\n.word 0x00402821\n.word 0x3C028008\n.word 0x24061000\n.word 0x8C473848\n.word 0x240200F4\n.word 0xA6020004\n.word 0x24020012\n.word 0xA2000010\n.word 0xA2000011\n.word 0xA6130000\n.word 0xA6120002\n.word 0x0C07BE6B\n.word 0xA6020006\n.word 0x8FBF0030\n.word 0x8FB3002C\n.word 0x8FB20028\n.word 0x8FB10024\n.word 0x8FB00020\n.word 0x27BD0038\n.word 0x03E00008\n.word 0x00000000\n.size func_801E6BB8, . - func_801E6BB8\n.end func_801E6BB8");
 
 /**
  * @brief Set up GF summary display with icon and border rendering.
