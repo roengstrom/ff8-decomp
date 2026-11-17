@@ -492,7 +492,7 @@ static void func_800DC9A0(s32 index, SVECTOR *out, s32 a2) {
     func_800B3960(slot, 0xF0, a2, out);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DC9E4);
+__asm__(".globl func_800DC9E4\nfunc_800DC9E4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB00010\n\t.word 0xAFBF001C\n\t.word 0x0C02DAA7\n\t.word 0x00808021\n\t.word 0x00003821\n\t.word 0x3210FFFF\n\t.word 0x3C02800F\n\t.word 0x2446F2D0\n.L800DCA18:\n\t.word 0x00F01007\n\t.word 0x30420001\n\t.word 0x10400012\n\t.word 0x00000000\n\t.word 0xC8C00014\n\t.word 0xC8C10018\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A180001\n\t.word 0x88C20017\n\t.word 0x98C20014\n\t.word 0x88C3001B\n\t.word 0x98C30018\n\t.word 0xAA420003\n\t.word 0xBA420000\n\t.word 0xAA430007\n\t.word 0xBA430004\n\t.word 0x48025800\n\t.word 0xEA2E0000\n\t.word 0x00021023\n\t.word 0xA6220004\n.L800DCA6C:\n\t.word 0x26520008\n\t.word 0x26310008\n\t.word 0x24E70001\n\t.word 0x28E20007\n\t.word 0x1440FFE6\n\t.word 0x24C6009C\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DCAA0);
 
