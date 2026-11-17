@@ -379,7 +379,7 @@ void func_800C40B4(s32 a0, s32 a1, s32 a2) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C4114);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C4228);
+__asm__(".globl func_800C4228\nfunc_800C4228:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0xAFB40020\n\t.word 0x00C0A021\n\t.word 0xAFB10014\n\t.word 0x00E08821\n\t.word 0x3C04800C\n\t.word 0x24844114\n\t.word 0xAFBF0024\n\t.word 0x0C02CB16\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x1200000A\n\t.word 0x00000000\n\t.word 0xAE12001C\n\t.word 0xAE13000C\n\t.word 0xAE140010\n\t.word 0xAE110018\n\t.word 0x0C008F41\n\t.word 0xAE000014\n\t.word 0x30420007\n\t.word 0x24420009\n\t.word 0xA2020020\n\t.word 0x92230000\n\t.word 0x240200FF\n\t.word 0x10620006\n\t.word 0x26310001\n\t.word 0x00401821\n\t.word 0x92220000\n\t.word 0x00000000\n\t.word 0x1443FFFD\n\t.word 0x26310001\n\t.word 0x02201021\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Initialize three battle state globals.
