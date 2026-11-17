@@ -903,7 +903,7 @@ void func_801F5440(void) {
 
 INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F5490);
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F565C);
+__asm__(".globl func_801F565C\nfunc_801F565C:\n\t.word 0x00001821\n\t.word 0x3C028020\n\t.word 0x2448AB88\n\t.word 0x240700FF\n\t.word 0x00683021\n\t.word 0x90C20000\n\t.word 0x00000000\n\t.word 0x10470009\n\t.word 0x00000000\n\t.word 0x10820003\n\t.word 0x00000000\n\t.word 0x0807D59B\n\t.word 0x24630001\n\t.word 0x00603821\n\t.word 0x2463FFFF\n\t.word 0x14E30003\n\t.word 0x00000000\n\t.word 0x0807D5B7\n\t.word 0x00801021\n\t.word 0x04610002\n\t.word 0x3C028020\n\t.word 0x24030008\n\t.word 0x2442AB88\n\t.word 0x00621021\n\t.word 0x90460000\n\t.word 0x240200FF\n\t.word 0x10C2FFF3\n\t.word 0x24020001\n\t.word 0x00C21004\n\t.word 0x00A21024\n\t.word 0x1040FFEF\n\t.word 0x00C01021\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain2b", func_801F56E4);
 
