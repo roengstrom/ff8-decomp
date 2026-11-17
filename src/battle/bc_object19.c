@@ -94,7 +94,7 @@ s32 func_800D7038(u8 *a0) {
     return result + 1;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D706C);
+__asm__(".globl func_800D706C\nfunc_800D706C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB00010\n\t.word 0x00008021\n\t.word 0xAFB20018\n\t.word 0x02009021\n\t.word 0xAFBF001C\n.L800D708C:\n\t.word 0x92220001\n\t.word 0x00000000\n\t.word 0x30420008\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x0C02BFFD\n\t.word 0x00000000\n\t.word 0x08035C2F\n\t.word 0x00000000\n.L800D70B0:\n\t.word 0x92240000\n\t.word 0x0C008302\n\t.word 0x00000000\n.L800D70BC:\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x2443000E\n\t.word 0x0203102B\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00608021\n.L800D70D8:\n\t.word 0x26520001\n\t.word 0x2A420004\n\t.word 0x1440FFEA\n\t.word 0x26310004\n\t.word 0x26020015\n\t.word 0x00021042\n\t.word 0x00021040\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D7110);
 
