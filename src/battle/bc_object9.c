@@ -1525,7 +1525,7 @@ void func_800B3128(u8 *a0) {
 }
 
 void func_800B3164(void);
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3164);
+__asm__(".globl func_800B3164\nfunc_800B3164:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9223000C\n\t.word 0x24100001\n\t.word 0x10700010\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600007\n\t.word 0x00001021\n\t.word 0x0802CC96\n\t.word 0x00000000\n\t.word 0x10620028\n\t.word 0x00001021\n\t.word 0x0802CC96\n\t.word 0x00000000\n\t.word 0x3C02800F\n\t.word 0xA050EEC4\n\t.word 0x3C02800E\n\t.word 0x0802CC8C\n\t.word 0xA0503D0C\n\t.word 0x0C004F29\n\t.word 0x00000000\n\t.word 0x14400022\n\t.word 0x00001021\n\t.word 0x3C04800E\n\t.word 0x90823D0D\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C038008\n\t.word 0x24632C08\n\t.word 0x90620009\n\t.word 0xA0803D0D\n\t.word 0x38420001\n\t.word 0xA0620009\n\t.word 0x3C02800F\n\t.word 0x3C03800F\n\t.word 0x3C06800F\n\t.word 0x8C44EED0\n\t.word 0x8C65EEBC\n\t.word 0x8CC6EEC0\n\t.word 0x0C02CD5D\n\t.word 0x00000000\n\t.word 0x3C02800F\n\t.word 0x3C03800E\n\t.word 0xA050EEC4\n\t.word 0x24020002\n\t.word 0xA0623D0C\n\t.word 0x9222000C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0802CC95\n\t.word 0xA222000C\n\t.word 0x8E230010\n\t.word 0x24020002\n\t.word 0x0802CC96\n\t.word 0xA0700000\n\t.word 0x00001021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Set up audio stream from descriptor and register playback callback.
