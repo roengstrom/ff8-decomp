@@ -172,7 +172,7 @@ void func_800C3518(s32 a0, s32 a1) {
     *(s32 *)(result + 0x1C) = 0xFF;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C3568);
+__asm__(".globl func_800C3568\nfunc_800C3568:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB40020\n\t.word 0x00E0A021\n\t.word 0xAFB10014\n\t.word 0x02008821\n\t.word 0x3C04800C\n\t.word 0xAFBF0024\n\t.word 0x0C02CB16\n\t.word 0x24843104\n\t.word 0x00403821\n\t.word 0x10E00031\n\t.word 0x24080050\n\t.word 0xACF2000C\n\t.word 0xA0F00010\n\t.word 0x8E430064\n\t.word 0x322200FF\n\t.word 0x8C630004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420004\n\t.word 0x00002821\n\t.word 0x00622021\n\t.word 0x84860000\n\t.word 0x00000000\n\t.word 0x18C00011\n\t.word 0x24840002\n\t.word 0x84830000\n\t.word 0x00000000\n\t.word 0x0068102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00604021\n\t.word 0x24840002\n\t.word 0x84820000\n\t.word 0x24840002\n\t.word 0x24A50001\n\t.word 0x00021840\n\t.word 0x00621821\n\t.word 0x00031840\n\t.word 0x00A6102A\n\t.word 0x1440FFF1\n\t.word 0x00832021\n\t.word 0xA0E80011\n\t.word 0xA0E00012\n\t.word 0x8A620003\n\t.word 0x9A620000\n\t.word 0x8A630007\n\t.word 0x9A630004\n\t.word 0xA8E20017\n\t.word 0xB8E20014\n\t.word 0xA8E3001B\n\t.word 0xB8E30018\n\t.word 0x3C02800E\n\t.word 0x24463D10\n\t.word 0x88C30003\n\t.word 0x98C30000\n\t.word 0x00000000\n\t.word 0xA8E3001F\n\t.word 0xB8E3001C\n\t.word 0xA4F40020\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Increment progress counter and compute pitch ratio.
