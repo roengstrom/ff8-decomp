@@ -48,7 +48,7 @@ void func_800D6E98(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D6F10);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object19", func_800D6FA8);
+__asm__(".globl func_800D6FA8\nfunc_800D6FA8:\n\t.word 0x00004021\n\t.word 0x3C028010\n\t.word 0x24472F38\n\t.word 0x2484FFFD\n\t.word 0x000410C0\n\t.word 0x00441021\n\t.word 0x000210C0\n\t.word 0x00441023\n\t.word 0x3C03800F\n\t.word 0x2463EA88\n\t.word 0x00433021\n.L800D6FD4:\n\t.word 0x88C20003\n\t.word 0x98C20000\n\t.word 0x00000000\n\t.word 0xA8E20003\n\t.word 0xB8E20000\n\t.word 0x24E70004\n\t.word 0x25080001\n\t.word 0x29020004\n\t.word 0x1440FFF7\n\t.word 0x24C60004\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Count the last nonzero entry position in a 4-element array.
