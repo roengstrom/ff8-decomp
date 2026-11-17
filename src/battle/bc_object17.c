@@ -92,7 +92,7 @@ void func_800D056C(s32 a0) {
     ExitCriticalSection();
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D05D0);
+__asm__(".globl func_800D05D0\nfunc_800D05D0:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x3C1C1F80\n\t.word 0x379C0390\n.L800D05E0:\n\t.word 0x0C033FF1\n\t.word 0x00000000\n\t.word 0x0C009BF8\n\t.word 0x00002021\n\t.word 0x08034178\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0608);
 
