@@ -80,7 +80,7 @@ __asm__(".globl func_800E113C\nfunc_800E113C:\n\t.word 0x2407FFFF\n\t.word 0x0C0
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object22", func_800E116C);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object22", func_800E11E8);
+__asm__(".globl func_800E11E8\nfunc_800E11E8:\n\t.word 0x3C05800E\n\t.word 0x24A50BB0\n\t.word 0x3C06800E\n\t.word 0x24C60AD8\n\t.word 0x0C03570A\n\t.word 0x00003821\n\t.word 0x0C0382EC\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 __asm__(".globl func_800E1218\nfunc_800E1218:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0x00002021\n\t.word 0x3C028010\n\t.word 0xAFBF0018\n\t.word 0x0C033B43\n\t.word 0xAC403338\n\t.word 0x02002021\n");
 
