@@ -436,7 +436,7 @@ void func_800C434C(s32 a0, u8 *a1) {
     *(u8 **)(result + 0x14) = a1;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C438C);
+__asm__(".globl func_800C438C\nfunc_800C438C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x2404000C\n\t.word 0xAFBF0018\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x0C02DAA7\n\t.word 0x00408021\n\t.word 0x02202021\n\t.word 0x02002821\n\t.word 0x26060004\n\t.word 0x0C010379\n\t.word 0x26070008\n\t.word 0x3C046666\n\t.word 0x86030000\n\t.word 0x34846667\n\t.word 0x2463FF60\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021140\n\t.word 0x00440018\n\t.word 0x000217C3\n\t.word 0x00004010\n\t.word 0x000819C3\n\t.word 0x00621823\n\t.word 0x24700080\n\t.word 0x2A020050\n\t.word 0x10400003\n\t.word 0x2A0200B0\n\t.word 0x08031106\n\t.word 0x24100050\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x241000AF\n\t.word 0x0C02CDAE\n\t.word 0x2404000C\n\t.word 0x02001021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C443C);
 
