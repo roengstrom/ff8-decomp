@@ -94,7 +94,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object22", func_800E1480);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object22", func_800E1640);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object22", func_800E173C);
+__asm__(".globl func_800E173C\nfunc_800E173C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x04C10002\n\t.word 0xAFBF0014\n\t.word 0x00003021\n.L800E1754:\n\t.word 0x00064040\n\t.word 0x01064021\n\t.word 0x00084100\n\t.word 0x0107001A\n\t.word 0x00004012\n\t.word 0x02002021\n\t.word 0x3C0638FF\n\t.word 0x00C03821\n\t.word 0x34E7F2F1\n\t.word 0x24020101\n\t.word 0xA7820034\n\t.word 0x97830034\n\t.word 0x240200CF\n\t.word 0xA7820036\n\t.word 0x24420003\n\t.word 0xA782003A\n\t.word 0x00681821\n\t.word 0x0C034919\n\t.word 0xA7830038\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x24060101\n\t.word 0x240700CE\n\t.word 0x2402005A\n\t.word 0xA7800046\n\t.word 0x0C033B7E\n\t.word 0xA7820044\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x240600FC\n\t.word 0x240700C8\n\t.word 0x2402006F\n\t.word 0xA7800046\n\t.word 0x0C033B7E\n\t.word 0xA7820044\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Process entity through display pipeline.
