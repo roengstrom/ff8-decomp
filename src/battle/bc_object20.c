@@ -177,7 +177,7 @@ s32 func_800DA744(s32 val) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA778);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA938);
+__asm__(".globl func_800DA938\nfunc_800DA938:\n\t.word 0x00031080\n\t.word 0x00441021\n\t.word 0x80420001\n\t.word 0x00000000\n\t.word 0x04400003\n\t.word 0x00000000\n\t.word 0x08036A4E\n\t.word 0x00401821\n.L800DA958:\n\t.word 0x00051080\n\t.word 0x00441021\n\t.word 0xA0430000\n\t.word 0x00031080\n\t.word 0x00441021\n\t.word 0xA0450001\n.L800DA970:\n\t.word 0x01A01021\n.L800DA974:\n\t.word 0x8FB00000\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DA984);
 
