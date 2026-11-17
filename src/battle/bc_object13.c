@@ -206,7 +206,7 @@ void func_800C3704(void) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C372C);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C3898);
+__asm__(".globl func_800C3898\nfunc_800C3898:\n\t.word 0x10600008\n\t.word 0x2402FFFE\n\t.word 0x3C020004\n\t.word 0x34421021\n\t.word 0x00821024\n\t.word 0x10400035\n\t.word 0x00801021\n\t.word 0x08030E30\n\t.word 0x34840001\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C38BC);
 
