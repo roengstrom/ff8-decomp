@@ -476,7 +476,7 @@ void func_800BE1A8(SlotEntry *input, s32 marker, s32 threshold) {
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE284);
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE3D0);
+__asm__(".globl func_800BE3D0\nfunc_800BE3D0:\n\t.word 0x27BDFFC0\n\t.word 0xAFBF0038\n\t.word 0x8C880000\n\t.word 0x8C890004\n\t.word 0x8C8A0008\n\t.word 0x8C8B000C\n\t.word 0xAFA80010\n\t.word 0xAFA90014\n\t.word 0xAFAA0018\n\t.word 0xAFAB001C\n\t.word 0x88A8001F\n\t.word 0x98A8001C\n\t.word 0x88A90023\n\t.word 0x98A90020\n\t.word 0xABA80033\n\t.word 0xBBA80030\n\t.word 0xABA90037\n\t.word 0xBBA90034\n\t.word 0x9485001E\n\t.word 0x97A30030\n\t.word 0xA7A50032\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x00621823\n\t.word 0xA7A30028\n\t.word 0x9482001E\n\t.word 0x00000000\n\t.word 0x00A22823\n\t.word 0xA7A5002A\n\t.word 0x97A50034\n\t.word 0x94820020\n\t.word 0x00000000\n\t.word 0x00A22823\n\t.word 0x00051400\n\t.word 0x00021403\n\t.word 0x00420018\n\t.word 0x00001012\n\t.word 0x00031C00\n\t.word 0x00031C03\n\t.word 0x00630018\n\t.word 0xA7A5002C\n\t.word 0x00001812\n\t.word 0x0C00FD29\n\t.word 0x00432021\n\t.word 0x87A4002A\n\t.word 0x00402821\n\t.word 0x0C0107A1\n\t.word 0x00042023\n\t.word 0x87A40028\n\t.word 0x87A5002C\n\t.word 0x0C0107A1\n\t.word 0xA7A20020\n\t.word 0x24040015\n\t.word 0x27A50010\n\t.word 0x27A60020\n\t.word 0x8FA30014\n\t.word 0x00003821\n\t.word 0xA7A20022\n\t.word 0xA7A00024\n\t.word 0x2463FF38\n\t.word 0x0C02B028\n\t.word 0xAFA30014\n\t.word 0x8FBF0038\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x27BD0040\n");
 
 /**
  * @brief Linearly interpolate between two 3D vectors.
