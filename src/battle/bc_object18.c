@@ -550,7 +550,47 @@ void func_800D5DB0(s32 a0, s32 a1) {
     *(u8 *)(base + 0x12) = 1;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D5DD8);
+/**
+ * @brief Entry of the stride-20 record table at D_80102E78.
+ */
+typedef struct {
+    /* 0x00 */ u8 pad_0[0x10];
+    /* 0x10 */ s8 field_10;
+    /* 0x11 */ u8 pad_11[2];
+    /* 0x13 */ s8 field_13;
+    /* 0x14 */
+} D_80102E78_Type;
+
+/**
+ * @brief Normalize the validity bytes of record table entries.
+ *
+ * Walks entries a0 down to 0 of D_80102E78. For each entry, copies the byte
+ * at offset 0x10 to offset 0x13 unless that byte is already 1, then sets the
+ * offset-0x10 byte to 1 when it is positive, or to -1 (together with the
+ * offset-0x13 byte) when it is zero or negative.
+ *
+ * @param a0 Index of the last entry to process; nothing runs when negative.
+ */
+void func_800D5DD8(s32 a0) {
+    D_80102E78_Type *entry = (D_80102E78_Type *)D_80102E78;
+    entry = &entry[a0];
+
+    if (a0 >= 0) {
+        do {
+            if (entry->field_10 != 1) {
+                entry->field_13 = *(u8 *)&entry->field_10;
+            }
+            if (entry->field_10 > 0) {
+                entry->field_10 = 1;
+            } else {
+                entry->field_13 = -1;
+                entry->field_10 = -1;
+            }
+            a0--;
+            entry--;
+        } while (a0 >= 0);
+    }
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D5E48);
 
