@@ -58,7 +58,7 @@ u8 *func_801E5854(s32 a0) {
     return func_801F08D4(1, 2, a0, 0);
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5880);
+__asm__(".globl func_801E5880\nfunc_801E5880:\n\t.word 0x27BDFF28\n\t.word 0xAFB400D0\n\t.word 0x0080A021\n\t.word 0xAFB100C4\n\t.word 0x00008821\n\t.word 0xAFB000C0\n\t.word 0x02208021\n\t.word 0x3C028008\n\t.word 0xAFB300CC\n\t.word 0x24538720\n\t.word 0x3C028007\n\t.word 0xAFB200C8\n\t.word 0x24527378\n\t.word 0xAFBF00D4\n\t.word 0x92420061\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400016\n\t.word 0x00000000\n\t.word 0x02002021\n\t.word 0x27A50010\n\t.word 0x0C00DA73\n\t.word 0x00003021\n\t.word 0x00402021\n\t.word 0x1880000F\n\t.word 0x27A50010\n\t.word 0x02603021\n\t.word 0x90A20000\n\t.word 0x00000000\n\t.word 0x14540007\n\t.word 0x00000000\n\t.word 0x90C30620\n\t.word 0x00000000\n\t.word 0x0223102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00608821\n\t.word 0x2484FFFF\n\t.word 0x1C80FFF4\n\t.word 0x24A50008\n\t.word 0x2673000C\n\t.word 0x26100001\n\t.word 0x2A020010\n\t.word 0x1440FFE2\n\t.word 0x26520044\n\t.word 0x02201021\n\t.word 0x8FBF00D4\n\t.word 0x8FB400D0\n\t.word 0x8FB300CC\n\t.word 0x8FB200C8\n\t.word 0x8FB100C4\n\t.word 0x8FB000C0\n\t.word 0x27BD00D8\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Return GF/summon data address if enabled, else return 0.
