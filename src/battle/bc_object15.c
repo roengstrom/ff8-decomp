@@ -20,7 +20,7 @@ extern u8 D_800E6658[];
 
 static void *func_800C97E4(BattleSpritePrim *prim, u32 *ot, s32 otShift, void *head);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object15", func_800C7294); /* 0x58 */
+__asm__(".globl func_800C7294\nfunc_800C7294:\n\t.word 0xAD640184\n\t.word 0x8C6200C8\n\t.word 0x01003821\n\t.word 0x05200023\n\t.word 0xAD620188\n\t.word 0x00091100\n\t.word 0x004B2021\n.L800C72B0:\n\t.word 0x8C8200C0\n\t.word 0x00000000\n\t.word 0x00480018\n\t.word 0x8D620180\n\t.word 0x00001812\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xAD620180\n\t.word 0x8C8200C4\n\t.word 0x00000000\n\t.word 0x00480018\n\t.word 0x00001812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x01070018\n"); /* 0x58 */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object15", func_800C72EC); /* 0x68 */
 
