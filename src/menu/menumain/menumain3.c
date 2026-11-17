@@ -11,7 +11,7 @@
 
 extern u8 D_80056290[];
 
-INCLUDE_ASM("asm/ovl/menumain/nonmatchings/menumain3", func_801F776C);
+__asm__(".section .rodata\n.align 3\n.globl jtbl_801F7E18\njtbl_801F7E18:\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77C8\n.word .L801F77BC\n.word .L801F77D4\n.word .L801F77D4\n.word .L801F77D4\n.word .L801F77D4\n.word .L801F77E0\n.word .L801F77E0\n.word .L801F77E0\n.word .L801F77E0\n.section .text\n.globl func_801F776C\n.type func_801F776C, @function\nfunc_801F776C:\n.ent func_801F776C\n.word 0x3C028008\n.word 0x2446901C\n.word 0x00041100\n.word 0x00441023\n.word 0x00021080\n.word 0x00463021\n.word 0x2CA20013\n.word 0x10400018\n.word 0x3C02801F\n.word 0x24427E18\n.word 0x00051880\n.word 0x00621821\n.word 0x8C620000\n.word 0x00000000\n.word 0x00400008\n.word 0x00000000\n.globl .L801F77AC\n.L801F77AC:\n.word 0x00C51021\n.word 0x90420017\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77BC\n.L801F77BC:\n.word 0x94C20026\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77C8\n.L801F77C8:\n.word 0x90C20020\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77D4\n.L801F77D4:\n.word 0x90C20022\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77E0\n.L801F77E0:\n.word 0x94C20028\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77EC\n.L801F77EC:\n.word 0x00001021\n.globl .L801F77F0\n.L801F77F0:\n.word 0x03E00008\n.word 0x00000000\n.size func_801F776C, . - func_801F776C\n.end func_801F776C");
 
 /**
  * @brief Find ability slot by ID in character data.
