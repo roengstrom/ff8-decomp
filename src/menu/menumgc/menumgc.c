@@ -2575,7 +2575,7 @@ dispatch:
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EAF50);
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB0F4);
+__asm__(".globl func_801EB0F4\nfunc_801EB0F4:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00A08021\n\t.word 0xAFBF002C\n\t.word 0xAFB20028\n\t.word 0xAFB10024\n\t.word 0x90830067\n\t.word 0x02002021\n\t.word 0x00C02821\n\t.word 0x00E09021\n\t.word 0x2646001A\n\t.word 0x8FB10040\n\t.word 0x24020008\n\t.word 0xAFA20010\n\t.word 0x3C02801F\n\t.word 0x2442C814\n\t.word 0xAFA20014\n\t.word 0x26270006\n\t.word 0x0C07D68E\n\t.word 0xAFA30018\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x3C028020\n\t.word 0x2443AB00\n\t.word 0xA0600010\n\t.word 0xA0600011\n\t.word 0xA452AB00\n\t.word 0x240200F4\n\t.word 0xA4620004\n\t.word 0x24020012\n\t.word 0xA4710002\n\t.word 0x0C07BE6B\n\t.word 0xA4620006\n\t.word 0x8FBF002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Render a list item with name lookup and positioned text.
