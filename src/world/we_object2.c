@@ -400,7 +400,7 @@ void func_8009D630(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D688);
+__asm__(".globl func_8009D688\nfunc_8009D688:\n\t.word 0x3C02800D\n\t.word 0x8C43244C\n\t.word 0x3C02800D\n\t.word 0x2442A040\n\t.word 0x14620004\n\t.word 0x3C02800D\n\t.word 0x3C02800D\n\t.word 0x080275AC\n\t.word 0x24489698\n\t.word 0x24489668\n\t.word 0x00004821\n\t.word 0x240F0003\n\t.word 0x240E0060\n\t.word 0x240B0002\n\t.word 0x3C0D800D\n\t.word 0x3C02800D\n\t.word 0x8C4323D0\n\t.word 0x25070006\n\t.word 0x24020080\n\t.word 0x000318C0\n\t.word 0x00431023\n\t.word 0x304C00F8\n\t.word 0x84C20000\n\t.word 0x00000000\n\t.word 0x04400017\n\t.word 0x00000000\n\t.word 0xA0EFFFFD\n\t.word 0xA0EE0001\n\t.word 0x94C20000\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xA4E20002\n\t.word 0x94C30002\n\t.word 0xA0ECFFFE\n\t.word 0xA0E0FFFF\n\t.word 0xA0E00000\n\t.word 0x8DA2244C\n\t.word 0xA4EB0006\n\t.word 0xA4EB0008\n\t.word 0x00651821\n\t.word 0x24420078\n\t.word 0xA4E30004\n\t.word 0x00080A00\n\t.word 0x884A0002\n\t.word 0xA8410002\n\t.word 0xA90A0002\n\t.word 0x24E70010\n\t.word 0x25080010\n\t.word 0x25290001\n\t.word 0x29220003\n\t.word 0x1440FFE3\n\t.word 0x24C60004\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief 4-byte slot (two halfwords). Default value is two @c -1s.
