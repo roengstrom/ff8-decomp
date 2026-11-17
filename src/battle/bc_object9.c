@@ -1441,7 +1441,7 @@ s32 func_800B2B00(u8 *list, s32 callback) {
     return (s32)node;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B2B68);
+__asm__(".globl func_800B2B68\nfunc_800B2B68:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFB10014\n\t.word 0x00008821\n\t.word 0xAFBF0020\n\t.word 0xAFB20018\n\t.word 0xAFB00010\n\t.word 0x8E700000\n\t.word 0x00000000\n\t.word 0x12000016\n\t.word 0x02209021\n\t.word 0x8E020008\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x30420002\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x12200004\n\t.word 0xA6000000\n\t.word 0x8E020004\n\t.word 0x0802CAF7\n\t.word 0xAE220004\n\t.word 0x8E020004\n\t.word 0x0802CAF7\n\t.word 0xAE620000\n\t.word 0x02008821\n\t.word 0x26520001\n\t.word 0x8E100004\n\t.word 0x00000000\n\t.word 0x1600FFEC\n\t.word 0x00000000\n\t.word 0xAE710004\n\t.word 0x02401021\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Initialize D_800EEDC8 buffer via func_800B2A00 and return it.
