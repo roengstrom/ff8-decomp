@@ -433,7 +433,7 @@ void func_801E6168(s32 a0, s32 a1) {
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E61B4);
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6338);
+__asm__(".globl func_801E6338\nfunc_801E6338:\n\t.word 0x00007821\n\t.word 0x01E05821\n\t.word 0x240E0001\n\t.word 0x3C02801F\n\t.word 0x244A8C10\n\t.word 0x3C028007\n\t.word 0x244D7808\n\t.word 0x016E1004\n\t.word 0x00A21024\n\t.word 0x1040001D\n\t.word 0x00004821\n\t.word 0xA1400000\n\t.word 0x01204021\n\t.word 0x01406021\n\t.word 0x01A01821\n\t.word 0x90660010\n\t.word 0x90670011\n\t.word 0x10C00004\n\t.word 0x00000000\n\t.word 0x10E00002\n\t.word 0x010E1004\n\t.word 0x01224825\n\t.word 0x14860006\n\t.word 0x00000000\n\t.word 0x10E00004\n\t.word 0x00000000\n\t.word 0x90620011\n\t.word 0x00004821\n\t.word 0xA1820000\n\t.word 0x25080001\n\t.word 0x29020020\n\t.word 0x1440FFEF\n\t.word 0x24630002\n\t.word 0x2402FFFF\n\t.word 0x15220004\n\t.word 0x240200FF\n\t.word 0xA1420000\n\t.word 0x016E1004\n\t.word 0x01E27825\n\t.word 0x254A0001\n\t.word 0x256B0001\n\t.word 0x29620008\n\t.word 0x1440FFDC\n\t.word 0x25AD0098\n\t.word 0x01E51026\n\t.word 0x03E00008\n\t.word 0x0002102B\n");
 
 /**
  * @brief Evaluate an extension entry's compatibility level.
