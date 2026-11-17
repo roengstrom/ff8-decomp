@@ -441,7 +441,7 @@ void func_801E68F0(s32 a0, s32 a1) {
     func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6940);
+__asm__(".globl func_801E6940\nfunc_801E6940:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x80830072\n\t.word 0x84880030\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x240300D0\n\t.word 0x00623823\n\t.word 0x00061040\n\t.word 0x00461021\n\t.word 0x00021080\n\t.word 0x00461021\n\t.word 0x00E23821\n\t.word 0x24021000\n\t.word 0x00484023\n\t.word 0x05010002\n\t.word 0x01001821\n\t.word 0x2503003F\n\t.word 0x00031983\n\t.word 0x3C028020\n\t.word 0x2442A3C8\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94680000\n\t.word 0x00000000\n\t.word 0x00081080\n\t.word 0x00481021\n\t.word 0x00021140\n\t.word 0x04410003\n\t.word 0x00024303\n\t.word 0x24420FFF\n\t.word 0x00024303\n\t.word 0x2406002A\n\t.word 0x00A02021\n\t.word 0x00002821\n\t.word 0x0C07C28D\n\t.word 0x00C83023\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Draw the command-row cursor over command @p a2.
