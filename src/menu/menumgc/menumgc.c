@@ -513,7 +513,7 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6B8C);
  * @param a0 Menu context pointer.
  * @return 1 if the junction was toggled, 0 otherwise.
  */
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6CCC);
+__asm__(".globl func_801E6CCC\nfunc_801E6CCC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x0C07D63B\n\t.word 0xAFB00010\n\t.word 0x02402021\n\t.word 0x0C07D5E9\n\t.word 0x00408821\n\t.word 0x00403021\n\t.word 0x30C20001\n\t.word 0x1040000F\n\t.word 0x00001021\n\t.word 0x06210002\n\t.word 0x02208021\n\t.word 0x26300007\n\t.word 0x001080C3\n\t.word 0x02002021\n\t.word 0x0C07D454\n\t.word 0x02202821\n\t.word 0x02402021\n\t.word 0x0C07D5DB\n\t.word 0x00402821\n\t.word 0x02402021\n\t.word 0x0C07D61A\n\t.word 0x02002821\n\t.word 0x24020001\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Toggle a magic junction slot for a character if bit 0 is set.
