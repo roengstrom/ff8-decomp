@@ -208,7 +208,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C372C);
 
 __asm__(".globl func_800C3898\nfunc_800C3898:\n\t.word 0x10600008\n\t.word 0x2402FFFE\n\t.word 0x3C020004\n\t.word 0x34421021\n\t.word 0x00821024\n\t.word 0x10400035\n\t.word 0x00801021\n\t.word 0x08030E30\n\t.word 0x34840001\n");
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C38BC);
+__asm__(".globl func_800C38BC\nfunc_800C38BC:\n\t.word 0x00822024\n.L800C38C0:\n\t.word 0x08030E61\n\t.word 0x00801021\n.L800C38C8:\n\t.word 0x0C02F4B5\n\t.word 0x00000000\n\t.word 0x08030E61\n\t.word 0x00000000\n.L800C38D8:\n\t.word 0x3C02800F\n\t.word 0x90421A2C\n\t.word 0x08030E61\n\t.word 0x00000000\n.L800C38E8:\n\t.word 0x3C02800F\n\t.word 0x90421A24\n\t.word 0x08030E61\n\t.word 0x00000000\n.L800C38F8:\n\t.word 0x3C02800F\n\t.word 0x90421A2D\n\t.word 0x08030E61\n\t.word 0x00000000\n.L800C3908:\n\t.word 0x00002821\n\t.word 0x00A02021\n\t.word 0x3C02800F\n\t.word 0x2443F2D0\n.L800C3918:\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x8C620008\n\t.word 0x00000000\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24A50001\n.L800C3940:\n\t.word 0x24840001\n\t.word 0x28820003\n\t.word 0x1440FFF3\n\t.word 0x2463009C\n\t.word 0x08030E61\n\t.word 0x00A01021\n.L800C3958:\n\t.word 0x0C008F41\n\t.word 0x00000000\n\t.word 0x00101C00\n\t.word 0x00031C03\n\t.word 0x2463FFE6\n\t.word 0x0043001B\n\t.word 0x00001010\n\t.word 0x08030E61\n\t.word 0x00000000\n.L800C397C:\n\t.word 0x0C04FB81\n\t.word 0x00000000\n.L800C3984:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Store a value to one of several sound parameter tables.
