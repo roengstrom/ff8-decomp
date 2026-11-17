@@ -331,7 +331,7 @@ void func_800C3E64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object13", func_800C3EFC);
+__asm__(".globl func_800C3EFC\nfunc_800C3EFC:\n\t.word 0x00802821\n\t.word 0x84A30012\n\t.word 0x84A20010\n\t.word 0x00031B00\n\t.word 0x0062001A\n\t.word 0x00001812\n\t.word 0x84A4000C\n\t.word 0x84A2000E\n\t.word 0x00000000\n\t.word 0x00441023\n\t.word 0x00430018\n\t.word 0x3C02800F\n\t.word 0x244402C0\n\t.word 0x94A3000C\n\t.word 0x00003012\n\t.word 0x00061303\n\t.word 0x00621821\n\t.word 0xA4830002\n\t.word 0x94A20012\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0x00031023\n\t.word 0xA4820002\n\t.word 0x94A20012\n\t.word 0x84A30010\n\t.word 0x24420001\n\t.word 0xA4A20012\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0043102A\n\t.word 0x38420001\n\t.word 0x03E00008\n\t.word 0x00021040\n");
 
 /**
  * @brief Allocate a handler for func_800C3EFC and store three halfword params.
