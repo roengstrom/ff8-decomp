@@ -360,7 +360,7 @@ void func_800DC080(void) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DC0CC);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object20", func_800DC334);
+__asm__(".globl func_800DC334\nfunc_800DC334:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x3C028010\n\t.word 0x24472F50\n\t.word 0x00004821\n\t.word 0x340A8000\n\t.word 0x2408FFFF\n\t.word 0x24E6001E\n.L800DC354:\n\t.word 0x24E50024\n\t.word 0x00002021\n\t.word 0x24E30027\n\t.word 0xA4CAFFFE\n\t.word 0xA4C00000\n.L800DC368:\n\t.word 0x24840001\n\t.word 0xA0A80000\n\t.word 0xA068FFFE\n\t.word 0xA068FFFF\n\t.word 0xA0680000\n\t.word 0x24630004\n\t.word 0x28820007\n\t.word 0x1440FFF8\n\t.word 0x24A50004\n\t.word 0x25290001\n\t.word 0x24C60040\n\t.word 0x29220004\n\t.word 0x1440FFEE\n\t.word 0x24E70040\n\t.word 0x3C028010\n\t.word 0x24030002\n\t.word 0xAC433050\n\t.word 0x3C028010\n\t.word 0x0C03696B\n\t.word 0xAC403054\n\t.word 0x0C036977\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 /**
  * @brief Clear position halfwords in current entity entry and reset state.
