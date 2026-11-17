@@ -34,7 +34,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CADD4);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CB0DC);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CB31C);
+__asm__(".globl func_800CB31C\nfunc_800CB31C:\n\t.word 0x14400003\n\t.word 0x3103000F\n\t.word 0x35080080\n\t.word 0x3103000F\n.L800CB32C:\n\t.word 0x2402000F\n\t.word 0x10620040\n\t.word 0x310300F0\n\t.word 0x240200F0\n\t.word 0x1062003D\n\t.word 0x2562002C\n\t.word 0xE8470000\n\t.word 0x8D62001C\n\t.word 0x00000000\n\t.word 0x30420080\n\t.word 0x10400019\n\t.word 0x25A3000C\n\t.word 0x25A20010\n\t.word 0xC8740000\n\t.word 0xC8550000\n\t.word 0xC9560000\n\t.word 0xC9460000\n\t.word 0x8D71000C\n\t.word 0x00000000\n\t.word 0x48914000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4AF8002A\n\t.word 0x24E3000C\n\t.word 0x24E20014\n\t.word 0xE8740000\n\t.word 0xE8550000\n\t.word 0xE9360000\n\t.word 0x24E20004\n\t.word 0xC8460000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A780010\n\t.word 0xE8560000\n\t.word 0x08032CF9\n\t.word 0x25290024\n.L800CB3BC:\n\t.word 0x8D42FFF8\n\t.word 0x00000000\n\t.word 0xAD22FFF0\n\t.word 0x8D42FFFC\n\t.word 0x00000000\n\t.word 0xAD22FFF8\n\t.word 0x8D420000\n\t.word 0x00000000\n\t.word 0xAD220000\n\t.word 0x25290024\n.L800CB3E4:\n\t.word 0x8D62002C\n\t.word 0x8CE30000\n\t.word 0x00C21007\n\t.word 0x00021080\n\t.word 0x00501021\n\t.word 0x8C420000\n\t.word 0x00651824\n\t.word 0x00581024\n\t.word 0x00621825\n\t.word 0xACE30000\n\t.word 0x8D63002C\n\t.word 0x00F82024\n\t.word 0x00C31807\n\t.word 0x00031880\n\t.word 0x00701821\n\t.word 0x8C620000\n\t.word 0x24E70024\n\t.word 0x00451024\n\t.word 0x00441025\n\t.word 0xAC620000\n.L800CB434:\n\t.word 0x25EF0001\n\t.word 0x254A0018\n\t.word 0x01F9102A\n\t.word 0x1440FF38\n\t.word 0x25AD0018\n.L800CB448:\n\t.word 0xAD6D0020\n\t.word 0x00E01021\n\t.word 0x8FB10004\n\t.word 0x8FB00000\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x148 */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CB464);
 
@@ -339,7 +339,7 @@ s32 func_800CECC8(void) {
  *
  * @param a0 Nonzero to set, zero to clear.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CED0C);
+__asm__(".globl func_800CED0C\nfunc_800CED0C:\n\t.word 0x10800005\n\t.word 0x3C031F80\n\t.word 0x34630390\n\t.word 0x9462001E\n\t.word 0x08033B4D\n\t.word 0x34420010\n.L800CED24:\n\t.word 0x34630390\n\t.word 0x9462001E\n\t.word 0x00000000\n\t.word 0x3042FFEF\n.L800CED34:\n\t.word 0x03E00008\n\t.word 0xA462001E"); /* 0x30 */
 
 /**
  * @brief Return the word value at D_800FB448.
@@ -377,7 +377,7 @@ void func_800CED84(void) {
     *(volatile u8 *)D_800FB444 = 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CED9C);
+__asm__(".globl func_800CED9C\nfunc_800CED9C:\n\t.word 0x03E00008\n\t.word 0xA3800022"); /* 0x8 */
 
 /**
  * @brief Read bit 1 from scratchpad control register at 0x1F8003AE.
@@ -431,7 +431,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CF1C0);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CF2D0);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CF300);
+__asm__(".globl func_800CF300\nfunc_800CF300:\n\t.word 0x3C07FFFF\n\t.word 0x34E74C00\n\t.word 0x8F83000C\n\t.word 0x8F860008\n\t.word 0x24020002\n\t.word 0xA0A20003\n\t.word 0x00671821\n\t.word 0xACA60004\n\t.word 0xACA30008\n\t.word 0x00050A00\n\t.word 0x88880002\n\t.word 0xA8810002\n\t.word 0xA8A80002\n\t.word 0x03E00008\n\t.word 0x24A2000C"); /* 0x3C */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object16", func_800CF33C);
 

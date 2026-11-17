@@ -129,7 +129,7 @@ void func_800D0814(s32 a0, u8 a1) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0844);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0868);
+__asm__(".globl func_800D0868\nfunc_800D0868:\n\t.word 0x8CC20010\n\t.word 0x00651824\n\t.word 0x00641825\n\t.word 0x00451024\n\t.word 0x00441025\n\t.word 0xACE30010\n\t.word 0x0803422F\n\t.word 0xACC20010\n.L800D0888:\n\t.word 0x30820003\n\t.word 0x28420002\n\t.word 0x14400003\n\t.word 0x3C041F80\n\t.word 0x08034229\n\t.word 0x348403D8\n.L800D08A0:\n\t.word 0x348403EC\n.L800D08A4:\n\t.word 0x8C820010\n\t.word 0x2403FFF0\n\t.word 0x00431024\n\t.word 0x3103000F\n\t.word 0x00431025\n\t.word 0xAC820010\n.L800D08BC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
 
 /**
  * @brief Wrapper for setFocusedDialog.
@@ -150,7 +150,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0904);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0970);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D09CC);
+__asm__(".globl func_800D09CC\nfunc_800D09CC:\n\t.word 0x9604F724\n\t.word 0x0C036A8C\n\t.word 0x00000000\n\t.word 0x8FBF0058\n\t.word 0x8FB10054\n\t.word 0x8FB00050\n\t.word 0x27BD0060\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x24 */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D09F0);
 
