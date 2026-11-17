@@ -1608,7 +1608,7 @@ void func_800B34B0(void) {
     sndSetMasterVolume(0x7F);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3534);
+__asm__(".globl func_800B3534\nfunc_800B3534:\n\t.word 0x24840020\n\t.word 0x3C0300FF\n\t.word 0x3463FFFF\n\t.word 0x03A34024\n\t.word 0xAC80FFE0\n\t.word 0xAC80FFE4\n\t.word 0xAC80FFE8\n\t.word 0xAC80FFEC\n\t.word 0x24840010\n\t.word 0x00834824\n\t.word 0x0128102B\n\t.word 0x1440FFF8\n\t.word 0x00000000\n\t.word 0x00801021\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B3574);
 
