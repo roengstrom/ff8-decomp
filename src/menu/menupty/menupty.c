@@ -318,7 +318,7 @@ static const s16 D_801E9530[4] = {1, 3, -1, 0};
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E88B4);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8964);
+__asm__(".globl func_801E8964\nfunc_801E8964:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0xAFBF0024\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x8C830020\n\t.word 0x02402021\n\t.word 0x00C02821\n\t.word 0x00E08021\n\t.word 0x26060028\n\t.word 0x8FB10038\n\t.word 0x24020007\n\t.word 0xAFA20014\n\t.word 0x26270026\n\t.word 0x0C07C3FB\n\t.word 0xAFA30010\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x3C088020\n\t.word 0x2503AB00\n\t.word 0x8C473848\n\t.word 0x24020055\n\t.word 0x2610001E\n\t.word 0x2631001D\n\t.word 0xA0620010\n\t.word 0x24020144\n\t.word 0xA0600011\n\t.word 0xA510AB00\n\t.word 0xA4620004\n\t.word 0x2402001A\n\t.word 0xA4710002\n\t.word 0x0C07BE6B\n\t.word 0xA4620006\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8A10);
 
