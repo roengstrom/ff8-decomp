@@ -14,7 +14,10 @@ extern u8 D_80103420[];
 s32 func_800D134C(void);
 void func_800B86C0(u8 *, u8 *, u8 *, s32);
 void *func_800B8798(u8 *, s32);
+u8 *getBattleCharName(s32);
+void func_800D1940(s32, s32, s32, s32);
 void intToDecStringShort(s32, u8 *, s32);
+extern u8 g_battleChars[];
 void replaceLeadingZeros(u8 *, s32, s32, s32);
 
 /**
@@ -574,6 +577,28 @@ void func_800D3090(s32 index, s32 val) {
     *(u8 *)(base + 0x51) = val;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D30B8);
+/**
+ * @brief Initialize an entity from its battle character record.
+ *
+ * Assigns the character name pointer, reads the two stat halfwords used
+ * by func_800D1940, then writes the entity's display fields.
+ *
+ * @param a0 Entity record.
+ * @param a1 Value used to compute the second display halfword.
+ */
+void func_800D30B8(s32 *a0, s32 a1) {
+    u8 *ch;
+    s32 shifted;
+
+    *(s32 *)a0 = (s32)getBattleCharName(*(s8 *)((u8 *)a0 + 0x48));
+    *(u8 *)((u8 *)a0 + 0x52) = 0;
+    ch = g_battleChars + *(s8 *)((u8 *)a0 + 0x48) * 0x1D0;
+    func_800D1940(0, (s32)a0, *(s16 *)(ch + 0x172), *(s16 *)(ch + 0x174));
+    shifted = *(s16 *)(ch + 0x172) << 12;
+    *(s16 *)((u8 *)a0 + 8) = 0x7A;
+    *(s16 *)((u8 *)a0 + 0xA) = (s16)(a1 * 15 + 0xAB);
+    *(s32 *)((u8 *)a0 + 0x18) = shifted;
+    func_800D422C((s32)a0);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D3164);
