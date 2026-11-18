@@ -17,6 +17,8 @@ void func_800D5C28(s32, s32, s32, s32);
 void func_800D5D08(s32, s32);
 void func_800DF4E4(void);
 void func_800DF718(void);
+void func_800DE0C0(void);
+void func_800DE6FC(void);
 
 typedef struct {
     /* 0x00 */ u8 pad0[0x64];
@@ -148,7 +150,27 @@ void func_800DEA58(s32 a0) {
     ExitCriticalSection();
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DEAA4);
+/**
+ * @brief Process entity data, mark scratchpad state, and install handlers.
+ *
+ * @param a0 Entity parameter forwarded to func_800DE8EC.
+ * @param a1 Value shifted left two and stored in D_80103340.
+ */
+void func_800DEAA4(s32 a0, s32 a1) {
+    u8 *base = D_80103340;
+    s32 scratch;
+
+    func_800DE8EC(base, a0);
+    *(s16 *)base = (s16)(a1 << 2);
+    scratch = 0x1F800390;
+    *(u16 *)(scratch + 0x1E) |= 0x800;
+    func_800DD274(1);
+    func_800DD280(1);
+    base[0x17] = 0;
+    *(s16 *)(base + 2) = 0;
+    func_800D5C28(6, (s32)func_800DE0C0, (s32)func_800DE6FC, 0);
+    func_800D5D08(6, 3);
+}
 
 __asm__(".globl func_800DEB4C\nfunc_800DEB4C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFBF0028\n\t.word 0xAFB50024\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9382002A\n\t.word 0x00000000\n\t.word 0x2C420002\n\t.word 0x10400003\n\t.word 0x00C0A821\n\t.word 0x08037B11\n\t.word 0x00A01021\n.L800DEB8C:\n\t.word 0x9382002C\n\t.word 0x00000000\n\t.word 0x00021042\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x24020140\n\t.word 0x08037AEC\n\t.word 0xA7800046\n.L800DEBAC:\n\t.word 0xA7820046\n.L800DEBB0:\n\t.word 0x02802021\n\t.word 0x87910036\n\t.word 0x2402005C\n\t.word 0xA7820044\n\t.word 0x8782003A\n\t.word 0x87920034\n\t.word 0x93930028\n\t.word 0x87900038\n\t.word 0x02228821\n\t.word 0x26460002\n\t.word 0x2631FFF6\n\t.word 0x0C033B7E\n\t.word 0x02203821\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02508021\n\t.word 0x2606FFF7\n\t.word 0x02203821\n\t.word 0x2402005D\n\t.word 0x0C033B7E\n\t.word 0xA7820044\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02559021\n\t.word 0x26460008\n\t.word 0x87870036\n\t.word 0x24020032\n\t.word 0xA7800046\n\t.word 0x0C033B7E\n\t.word 0xA7820044\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x26460010\n\t.word 0x87870036\n\t.word 0x26730029\n\t.word 0x0C033B7E\n\t.word 0xA7930044\n.L800DEC44:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
 
