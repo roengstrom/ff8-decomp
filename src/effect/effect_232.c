@@ -330,7 +330,36 @@ void func_801A3B7C(void) {
 void func_801A3B84(void) {
 }
 
-__asm__(".globl func_801A3B8C\nfunc_801A3B8C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0x324400FF\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x0C0685BF\n\t.word 0xAFB00010\n\t.word 0x24040080\n\t.word 0x0C068581\n\t.word 0x00408021\n\t.word 0x3C0500D0\n\t.word 0x00408821\n\t.word 0x26240010\n\t.word 0x26230030\n\t.word 0xA6320008\n\t.word 0xAC830004\n\t.word 0x8E020004\n\t.word 0x34A50140\n\t.word 0x02021021\n\t.word 0xAE220030\n\t.word 0x8E020008\n\t.word 0x3C060080\n\t.word 0x02021021\n\t.word 0xAC620004\n\t.word 0x8E02000C\n\t.word 0x34C68080\n\t.word 0x02028021\n\t.word 0x26220040\n\t.word 0xAC700008\n\t.word 0x2403FFFF\n\t.word 0xAE250058\n\t.word 0x26250020\n\t.word 0xAE200054\n\t.word 0xAC46001C\n\t.word 0xAC430020\n\t.word 0xA4400024\n\t.word 0xAC400028\n\t.word 0xAC430010\n\t.word 0xA6200000\n\t.word 0xA6200002\n\t.word 0xA0A00001\n\t.word 0xAE260078\n\t.word 0x92260009\n\t.word 0x0C02F3DB\n\t.word 0x00000000\n\t.word 0x02201021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD8 */
+void *func_801A3B8C(s16 arg0) {
+    u8 *src = func_801A16FC(arg0 & 0xFF);
+    u8 *entity = func_801A1604(0x80);
+    u8 *p10 = entity + 0x10;
+    u8 *p20 = entity + 0x20;
+    u8 *p30 = entity + 0x30;
+    u8 *p40 = entity + 0x40;
+
+    *(s16 *)(entity + 0x08) = arg0;
+    *(u8 **)(p10 + 4) = p30;
+    *(u8 **)(p30 + 0x00) = src + *(s32 *)(src + 0x04);
+    *(u8 **)(p30 + 0x04) = src + *(s32 *)(src + 0x08);
+    *(u8 **)(p30 + 0x08) = src + *(s32 *)(src + 0x0C);
+
+    *(u32 *)(entity + 0x58) = 0xD00140;
+    *(u32 *)(entity + 0x54) = 0;
+    *(u32 *)(p40 + 0x1C) = 0x808080;
+    *(s32 *)(p40 + 0x20) = -1;
+    *(u16 *)(p40 + 0x24) = 0;
+    *(u32 *)(p40 + 0x28) = 0;
+    *(s32 *)(p40 + 0x10) = -1;
+
+    *(u16 *)(entity + 0x00) = 0;
+    *(u16 *)(entity + 0x02) = 0;
+    *(u8 *)(p20 + 0x01) = 0;
+    *(u32 *)(entity + 0x78) = 0x808080;
+
+    func_800BCF6C(p10, p20, *(u8 *)(entity + 0x09));
+    return entity;
+}
 
 __asm__(".globl func_801A3C64\nfunc_801A3C64:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x24040080\n\t.word 0xAFBF0018\n\t.word 0x0C068581\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C068F89\n\t.word 0xAE11000C\n\t.word 0x3C0200D0\n\t.word 0x34420140\n\t.word 0x26040040\n\t.word 0xAE000054\n\t.word 0xAE020058\n\t.word 0x8E220028\n\t.word 0x2403FFFF\n\t.word 0xAE020078\n\t.word 0xAC82001C\n\t.word 0x8E25007C\n\t.word 0x02001021\n\t.word 0xAC830010\n\t.word 0x24430020\n\t.word 0xA4800024\n\t.word 0xAC800028\n\t.word 0xAC850020\n\t.word 0xA4400000\n\t.word 0xA4400002\n\t.word 0xA0600001\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
 
