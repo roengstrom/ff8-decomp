@@ -4,7 +4,20 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x3C03801F\n\t.word 0x3C02801A\n\t.word 0x24426770\n\t.word 0xAC6296D4\n\t.word 0x3C02801E\n\t.word 0xAFBF0010\n\t.word 0xAC447A34\n\t.word 0x90830000\n\t.word 0x3C02801E\n\t.word 0x0C069007\n\t.word 0xAC437A3C\n\t.word 0x3C02801E\n\t.word 0x8FBF0010\n\t.word 0x24427A84\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x44 */
+s32 func_801A401C();                                  /* extern */
+extern s32 D_801A6770;
+extern u8 *D_801E7A34;
+extern s32 D_801E7A3C;
+extern s32 D_801E7A84;
+extern s32 *D_801E96D4;
+
+s32 *func_801A0000(u8 *arg0) {
+    D_801E96D4 = &D_801A6770;
+    D_801E7A34 = arg0;
+    D_801E7A3C = (s32) *arg0;
+    func_801A401C();
+    return &D_801E7A84;
+}
 
 __asm__(".globl func_801A0044\nfunc_801A0044:\n\t.word 0x84830026\n\t.word 0x00000000\n\t.word 0x28621101\n\t.word 0x14400003\n\t.word 0x28620600\n\t.word 0x24031100\n\t.word 0x28620600\n\t.L801A0060:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x24030600\n\t.L801A006C:\n\t.word 0x03E00008\n\t.word 0x00601021"); /* 0x30 */
 

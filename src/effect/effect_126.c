@@ -4,7 +4,11 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C068DD4\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x20 */
+s32 func_801A3750();                                  /* extern */
+
+void func_801A0000(void) {
+    func_801A3750();
+}
 
 __asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x10C00006\n\t.word 0x24C2FFFF\n\t.word 0x2403FFFF\n\t.L801A002C:\n\t.word 0xAC850000\n\t.word 0x2442FFFF\n\t.word 0x1443FFFD\n\t.word 0x24840004\n\t.L801A003C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x24 */
 
@@ -44,7 +48,11 @@ __asm__(".globl func_801A15F8\nfunc_801A15F8:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
 
 __asm__(".globl func_801A181C\nfunc_801A181C:\n\t.word 0x00803821\n\t.word 0x3C02801D\n\t.word 0x8C44745C\n\t.word 0x34028000\n\t.word 0x00821821\n\t.word 0x8C6242B4\n\t.word 0x00000000\n\t.word 0x10400004\n\t.word 0x00A04021\n\t.word 0x00403021\n\t.word 0x0806861E\n\t.word 0xAC6042B4\n\t.L801A184C:\n\t.word 0x248622B4\n\t.word 0x24030200\n\t.word 0x2404FFFF\n\t.L801A1858:\n\t.word 0x84C20006\n\t.word 0x00000000\n\t.word 0x10440005\n\t.word 0x2463FFFF\n\t.word 0x1460FFFB\n\t.word 0x24C60028\n\t.word 0x0806862F\n\t.word 0x00001021\n\t.L801A1878:\n\t.word 0x88E20003\n\t.word 0x98E20000\n\t.word 0x88E30007\n\t.word 0x98E30004\n\t.word 0xA8C20003\n\t.word 0xB8C20000\n\t.word 0xA8C30007\n\t.word 0xB8C30004\n\t.word 0x00C01021\n\t.word 0x24030002\n\t.word 0xA443000E\n\t.word 0x24030200\n\t.word 0xA4430020\n\t.word 0x24030300\n\t.word 0xA4480006\n\t.word 0xA4430022\n\t.word 0xAC400024\n\t.L801A18BC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
 
-__asm__(".globl func_801A18C4\nfunc_801A18C4:\n\t.word 0x3C02801D\n\t.word 0x03E00008\n\t.word 0xAC447460"); /* 0xC */
+extern s32 D_801D7460;
+
+void func_801A18C4(s32 arg0) {
+    D_801D7460 = arg0;
+}
 
 __asm__(".globl func_801A18D0\nfunc_801A18D0:\n\t.word 0x3C04801D\n\t.word 0x8C837460\n\t.word 0x00000000\n\t.word 0x000311C0\n\t.word 0x00431023\n\t.word 0x00431023\n\t.word 0x00431023\n\t.word 0x2442000E\n\t.word 0x30427FFF\n\t.word 0x03E00008\n\t.word 0xAC827460"); /* 0x2C */
 
