@@ -732,7 +732,13 @@ __asm__(".globl func_801A006C\nfunc_801A006C:\n\t.word 0x3C02801A\n\t.word 0x8C4
 
 __asm__(".globl func_801A0148\nfunc_801A0148:\n\t.word 0x90820028\n\t.word 0x00000000\n\t.word 0x10400007\n\t.word 0x3C02801A\n\t.word 0x8C42088C\n\t.word 0x00000000\n\t.word 0x8443004C\n\t.word 0x24020001\n\t.word 0x14620005\n\t.word 0x00000000\n\t.L801A0170:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A0180:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
 
-__asm__(".globl func_801A0188\nfunc_801A0188:\n\t.word 0x8C820010\n\t.word 0x00000000\n\t.word 0xA0400063\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x28 */
+void func_801A0188(u8 *arg0) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
+    p[0x63] = 0;
+    *(u16 *)(arg0 + 0x26) |= 1;
+    arg0[0x29]++;
+}
 
 void func_801A01B0(void) {
 }
