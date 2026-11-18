@@ -15,6 +15,8 @@ void func_800D3164(void);
 void func_800D1A20(void);
 void func_800D2F14(void);
 void func_800D5C28(s32, s32, s32, s32);
+s32 func_800D1F70(s32, s32, s32, s32, s32);
+s32 func_800D2044(s32, s32, s32, s32, s32);
 void func_800D5D08(s32, s32);
 void func_800D33F8(void);
 void func_800D3A00(void);
@@ -138,7 +140,29 @@ s32 func_800D33C0(s32 val) {
 
 __asm__(".globl func_800D33F8\nfunc_800D33F8:\n\t.word 0x27BDFFD0\n\t.word 0x3C038010\n\t.word 0xAFB50024\n\t.word 0x24753240\n\t.word 0xAFBF0028\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x92A20007\n\t.word 0x97910014\n\t.word 0x10400010\n\t.word 0x00000000\n\t.word 0x84703240\n\t.word 0x00000000\n\t.word 0x26100199\n\t.word 0x2A021000\n\t.word 0x14400004\n\t.word 0x24040005\n\t.word 0x24101000\n\t.word 0x08034D16\n\t.word 0x24050002\n\t.L800D3454:\n\t.word 0x24050003\n\t.L800D3458:\n\t.word 0x0C035742\n\t.word 0x00000000\n\t.word 0xA6B00000\n\t.word 0x08034D1D\n\t.word 0xA6B00002\n\t.L800D346C:\n\t.word 0xA4603240\n\t.word 0xA6A00004\n\t.L800D3474:\n\t.word 0x86A20004\n\t.word 0x96A30004\n\t.word 0x10400009\n\t.word 0x24040007\n\t.word 0x2462FEAB\n\t.word 0x0C035776\n\t.word 0xA6A20004\n\t.word 0x86A20004\n\t.word 0x00000000\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0xA6A00004\n\t.L800D34A4:\n\t.word 0x86A20000\n\t.word 0x00000000\n\t.word 0x1040000B\n\t.word 0xA2A00007\n\t.word 0x27840034\n\t.word 0x240200DA\n\t.word 0xA7820034\n\t.word 0x240200A4\n\t.word 0xA7820036\n\t.word 0x2402005E\n\t.word 0xA7820038\n\t.word 0x24020034\n\t.word 0x0C035718\n\t.word 0xA782003A\n\t.L800D34DC:\n\t.word 0x32220080\n\t.word 0x10400036\n\t.word 0x3C028010\n\t.word 0x24513420\n\t.word 0x00009021\n\t.word 0x0240A021\n\t.word 0x02409821\n\t.word 0x26310010\n\t.L800D34FC:\n\t.word 0x92220039\n\t.word 0x00000000\n\t.word 0x1040000C\n\t.word 0x00008021\n\t.word 0x8E22FFFC\n\t.word 0x00000000\n\t.word 0x02429025\n\t.word 0x0C034CF0\n\t.word 0x02402021\n\t.word 0x8E230000\n\t.word 0x00408021\n\t.word 0x02439025\n\t.word 0x0C034CF0\n\t.word 0x02402021\n\t.word 0x02028021\n\t.L800D3538:\n\t.word 0x2A020002\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24140001\n\t.L800D3548:\n\t.word 0x26730001\n\t.word 0x2A620003\n\t.word 0x1440FFEA\n\t.word 0x2631006C\n\t.word 0x86A30000\n\t.word 0x24021000\n\t.word 0x14620034\n\t.word 0x00000000\n\t.word 0x12800032\n\t.word 0x3C028010\n\t.word 0x24513420\n\t.word 0x00009821\n\t.word 0x26300052\n\t.L800D357C:\n\t.word 0x9202FFF7\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x02202021\n\t.word 0x92020000\n\t.word 0x0C034CD1\n\t.word 0xA2020001\n\t.word 0xA2020000\n\t.L800D359C:\n\t.word 0x26730001\n\t.word 0x2610006C\n\t.word 0x2A620003\n\t.word 0x1440FFF4\n\t.word 0x2631006C\n\t.word 0x24021000\n\t.word 0x08034D8D\n\t.word 0xA6A20004\n\t.L800D35BC:\n\t.word 0x86A20000\n\t.word 0x00000000\n\t.word 0x1040001B\n\t.word 0x3C028010\n\t.word 0x24513420\n\t.word 0x00009821\n\t.word 0x26300052\n\t.L800D35D8:\n\t.word 0x9202FFF7\n\t.word 0x00000000\n\t.word 0x1040000F\n\t.word 0x00000000\n\t.word 0x8E02FFBA\n\t.word 0x8E03FFBE\n\t.word 0x00000000\n\t.word 0x00431025\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x92050000\n\t.word 0x0C034CC3\n\t.word 0x02202021\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x0C034CD1\n\t.word 0x02202021\n\t.word 0xA2020000\n\t.L800D3620:\n\t.word 0x26730001\n\t.word 0x2610006C\n\t.word 0x2A620003\n\t.word 0x1440FFEA\n\t.word 0x2631006C\n\t.L800D3634:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x264 */
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D365C);
+/**
+ * @brief Feed the three D_80103420 records to the stat handlers.
+ *
+ * For every record whose flag byte is set, passes the current value through
+ * func_800D1F70 and func_800D2044 with a growing stack argument.
+ *
+ * @return The last value produced by func_800D2044.
+ */
+s32 func_800D365C(s32 a0, s32 a1) {
+    u8 *p = D_80103420;
+    s32 i = 0;
+    s32 offset = 0;
+
+    for (; i < 3; i++) {
+        if (p[0x49] != 0) {
+            a1 = func_800D1F70(a0, a1, (s32)p, 0xE3, offset + 0xAC);
+            a1 = func_800D2044(a0, a1, (s32)p, 0x103, offset + 0xAC);
+            offset += 0xD;
+        }
+        p += 0x6C;
+    }
+    return a1;
+}
 
 /**
  * @brief Clamp a0 and call getMenuString with offset.
