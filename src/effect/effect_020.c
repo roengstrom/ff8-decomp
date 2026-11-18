@@ -318,7 +318,21 @@ __asm__(".globl func_801A54D8\nfunc_801A54D8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801A5704\nfunc_801A5704:\n\t.word 0x27BDFFC0\n\t.word 0xAFB10034\n\t.word 0x00808821\n\t.word 0xAFBF0038\n\t.word 0xAFB00030\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400047\n\t.word 0x00000000\n\t.word 0x0C06818A\n\t.word 0x27A40010\n\t.word 0x86250046\n\t.word 0x0C0681FC\n\t.word 0x27A40010\n\t.word 0x86250044\n\t.word 0x0C068198\n\t.word 0x27A40010\n\t.word 0x86250048\n\t.word 0x0C06825F\n\t.word 0x27A40010\n\t.word 0x8622001C\n\t.word 0x00000000\n\t.word 0xAFA20024\n\t.word 0x8622001E\n\t.word 0x27A40010\n\t.word 0xAFA20028\n\t.word 0x86220020\n\t.word 0x26250030\n\t.word 0x0C010159\n\t.word 0xAFA2002C\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x0C00FF09\n\t.word 0x00A03021\n\t.word 0x0C0101A9\n\t.word 0x27A40010\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x0C02CDA6\n\t.word 0x24040068\n\t.word 0x3C10801D\n\t.word 0x8E23004C\n\t.word 0x8E0705B0\n\t.word 0x00402021\n\t.word 0xAC830000\n\t.word 0x8A220043\n\t.word 0x9A220040\n\t.word 0x00000000\n\t.word 0xA882000B\n\t.word 0xB8820008\n\t.word 0x24020030\n\t.word 0x24060002\n\t.word 0xAC820014\n\t.word 0x00401821\n\t.word 0x24020100\n\t.word 0x86250050\n\t.word 0x346300C0\n\t.word 0xA4820022\n\t.word 0xA4820020\n\t.word 0xA482002A\n\t.word 0xA4820028\n\t.word 0x3C028010\n\t.word 0xA4800018\n\t.word 0xA480001A\n\t.word 0xA480001E\n\t.word 0xA480001C\n\t.word 0xA4800026\n\t.word 0xA4800024\n\t.word 0xAC830014\n\t.word 0xAC85000C\n\t.word 0x8C45A5E8\n\t.word 0x86230052\n\t.word 0x24A50044\n\t.word 0x0C069536\n\t.word 0xAC830010\n\t.word 0x24040068\n\t.word 0x0C02CDAE\n\t.word 0xAE0205B0\n\t.L801A5844:\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x158 */
 
-__asm__(".globl func_801A585C\nfunc_801A585C:\n\t.word 0xA480001C\n\t.word 0x00002821\n\t.word 0x3C02800F\n\t.word 0x2442F738\n\t.word 0x24430028\n\t.L801A5870:\n\t.word 0x9482001C\n\t.word 0x24A50001\n\t.word 0xA0600002\n\t.word 0xA0600001\n\t.word 0xA0600000\n\t.word 0xA462FFDA\n\t.word 0x28A20004\n\t.word 0x1440FFF8\n\t.word 0x2463002C\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x4C */
+/** @brief Opcode handler: clear the screen tint. */
+void func_801A585C(EffectEntity *entity) {
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    entity->pos.vx = 0;
+    for (i = 0; i < 4; i++) {
+        tint->level = entity->pos.vx;
+        tint->b = 0;
+        tint->g = 0;
+        tint->r = 0;
+        tint++;
+    }
+    entity->pc++;
+}
 
 __asm__(".globl func_801A58A8\nfunc_801A58A8:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420400\n\t.word 0x14400009\n\t.word 0x2465F738\n\t.word 0x24020400\n\t.word 0xA482001C\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A58F0:\n\t.word 0x24030003\n\t.L801A58F4:\n\t.word 0x9482001C\n\t.word 0x2463FFFF\n\t.word 0xA4A20002\n\t.word 0x0461FFFC\n\t.word 0x24A5002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 
