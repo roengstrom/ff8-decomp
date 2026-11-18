@@ -145,7 +145,7 @@ void func_800D08E4(void) {
     renderDisplay();
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0904);
+__asm__(".globl func_800D0904\nfunc_800D0904:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C00AA22\n\t.word 0x00808021\n\t.word 0x02002021\n\t.word 0x0C037DF2\n\t.word 0x00402821\n\t.word 0x02002021\n\t.word 0x0C00C146\n\t.word 0x00402821\n\t.word 0x0C00AA2E\n\t.word 0x00402021\n\t.word 0x3C1C1F80\n\t.word 0x379C0390\n\t.word 0x0C00AA22\n\t.word 0x00000000\n\t.word 0x02002021\n\t.word 0x0C0358A5\n\t.word 0x00402821\n\t.word 0x0C00AA2E\n\t.word 0x00402021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0970);

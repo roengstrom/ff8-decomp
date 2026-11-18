@@ -60,7 +60,7 @@ u8 *func_800BB084(u8 *a0) {
 
 __asm__(".globl func_800BB0DC\nfunc_800BB0DC:\n\t.word 0x00803821\n\t.word 0x3C02800F\n\t.word 0x8C431668\n\t.word 0x00A04021\n\t.word 0x00032100\n\t.word 0x24630001\n\t.word 0xAC431668\n\t.word 0x3C02800F\n\t.word 0x24421468\n\t.word 0x28630020\n\t.word 0x1060000C\n\t.word 0x00823021\n\t.word 0x24020002\n\t.word 0xA0C20000\n\t.word 0x88E20003\n\t.word 0x98E20000\n\t.word 0x88E30007\n\t.word 0x98E30004\n\t.word 0xA8C20007\n\t.word 0xB8C20004\n\t.word 0xA8C3000B\n\t.word 0xB8C30008\n\t.word 0xACC8000C\n.L800BB138:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BB140);
+__asm__(".globl func_800BB140\nfunc_800BB140:\n\t.word 0x00804821\n\t.word 0x3C02800F\n\t.word 0x8C431668\n\t.word 0x00A04021\n\t.word 0x00032100\n\t.word 0x24630001\n\t.word 0xAC431668\n\t.word 0x3C02800F\n\t.word 0x24421468\n\t.word 0x28630020\n\t.word 0x10600010\n\t.word 0x00823821\n\t.word 0x24020003\n\t.word 0xA0E20000\n\t.word 0x89220003\n\t.word 0x99220000"); /* 0x40 */
 
 __asm__(".globl func_800BB180\nfunc_800BB180:\n\t.word 0x89230007\n\t.word 0x99230004\n\t.word 0xA8E20007\n\t.word 0xB8E20004\n\t.word 0xA8E3000B\n\t.word 0xB8E30008\n\t.word 0x00061C00\n\t.word 0x00081400\n\t.word 0x00021403\n\t.word 0x00621825\n\t.word 0xACE3000C\n.L800BB1AC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
 
@@ -125,18 +125,33 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC88C);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC908);
 
+s32 func_800BC818(s32, s32);
+
 /**
  * @brief Read next bit from a bit stream and optionally process.
  *
- * Reads a bit at position a0[4] from byte at *a0[0]. Advances the bit
- * index; when it reaches 7, advances the byte pointer and resets index.
- * If the bit was set, calls func_800BC818 and returns (result + 0x400)
- * sign-extended to s16. Otherwise returns 0x400.
+ * Reads the bit at position a0[1] of the byte pointed to by a0[0]. Advances
+ * the bit index; when it was already 7, advances the byte pointer and resets
+ * the index. If the bit was set, calls func_800BC818 and returns
+ * (result + 0x400) truncated to s16. Otherwise returns 0x400.
  *
- * @param a0 Pointer to bit stream state (word 0 = byte ptr, word 4 = bit index).
+ * @param a0 Bit stream state (word 0 = byte ptr, word 1 = bit index).
  * @return Processed value or 0x400.
  */
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC9C8);
+s32 func_800BC9C8(s32 *a0) {
+    s32 bit = *(u8 *)a0[0] & (1 << a0[1]);
+
+    if (a0[1] < 7) {
+        a0[1] = a0[1] + 1;
+    } else {
+        a0[0] = a0[0] + 1;
+        a0[1] = 0;
+    }
+    if (bit == 0) {
+        return 0x400;
+    }
+    return (s16)(func_800BC818((s32)a0, 0x10) + 0x400);
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BCA3C);
 
@@ -177,7 +192,27 @@ void func_800BD06C(u8 *entity) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD0B4);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD1B4);
+/**
+ * @brief Composite a matrix onto each matrix in a loaded record list.
+ *
+ * Walks the record list referenced by a0[1]; the first byte of the block
+ * holds the record count and records start at offset 0x10, 0x30 bytes apart.
+ * Each record's matrix (at record offset 0x10) is composited in place with
+ * the matrix pointed to by a1.
+ *
+ * @param a0 Parameter block whose word 1 points at the record block.
+ * @param a1 Matrix to composite onto every record matrix.
+ */
+void func_800BD1B4(s32 *a0, MATRIX *a1) {
+    u8 *base = *(u8 **)a0[1];
+    u8 *p = base + 0x10;
+    s32 i;
+
+    for (i = 0; i < *(u8 *)base; i++) {
+        CompMatrix(a1, (MATRIX *)(p + 0x10), (MATRIX *)(p + 0x10));
+        p = p + 0x30;
+    }
+}
 
 /**
  * @brief Call func_800C00D8 with fields from the D_800F16A4 pointer.

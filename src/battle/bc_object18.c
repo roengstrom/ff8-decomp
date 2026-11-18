@@ -90,7 +90,32 @@ s32 func_800D330C(u8 *a0, s32 bit) {
     return result != 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D3344);
+/**
+ * @brief Find the next set bit in an entity bit field.
+ *
+ * Scans up to 0x3F bit positions starting one past the cursor stored at
+ * entity + 0x52, wrapping within 6 bits, and returns the first position for
+ * which func_800D330C reports the bit set. Returns the unchanged cursor when
+ * no bit is set in that range.
+ *
+ * @param a0 Entity pointer whose bit field lives in the record at +0x52.
+ * @return Bit position found, or the cursor at +0x52 when none is set.
+ */
+s32 func_800D3344(u8 *a0) {
+    s32 count;
+    s32 i;
+    s32 bit;
+
+    count = *(u8 *)(a0 + 0x52);
+    count = count + 1;
+    for (i = 0; i < 0x3F; i++) {
+        bit = (count + i) & 0x3F;
+        if (func_800D330C(a0, bit) != 0) {
+            return bit;
+        }
+    }
+    return *(u8 *)(a0 + 0x52);
+}
 
 /**
  * @brief Count the number of set bits in a 32-bit value.
@@ -609,7 +634,33 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D60A0);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D60F4);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D6294);
+/**
+ * @brief Chain a value through the registered handler table.
+ *
+ * When the scratchpad flag halfword at 0x1F8003AE has bit 6 set, walks the
+ * first nine stride-0x14 entries of the handler table at D_80102E78 and calls
+ * each non-null handler stored at entry + 0xC, feeding a1 through every call.
+ *
+ * @param a0 First argument passed to every handler.
+ * @param a1 Value threaded through the handlers and returned.
+ * @return Result of the last handler called, or a1 unchanged.
+ */
+s32 func_800D6294(s32 a0, s32 a1) {
+    s32 entry;
+    s32 i;
+    s32 fn;
+
+    entry = (s32)D_80102E78;
+    if (*(u16 *)0x1F8003AE & 0x40) {
+        for (i = 9; i > 0; i--, entry += 0x14) {
+            fn = *(s32 *)(entry + 0xC);
+            if (fn != 0) {
+                a1 = ((s32 (*)(s32, s32, s32))fn)(a0, a1, entry);
+            }
+        }
+    }
+    return a1;
+}
 
 /**
  * @brief Clear all 9 display slots and reset scratchpad bit 5.
