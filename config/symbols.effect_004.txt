@@ -96,3 +96,4 @@ func_801A5668 = 0x801A5668; // type:func
 func_801A56C0 = 0x801A56C0; // type:func
 func_801A5710 = 0x801A5710; // type:func
 func_801A5748 = 0x801A5748; // type:func
+g_effectDrawMode = 0x801D4AC4;
