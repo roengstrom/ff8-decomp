@@ -1107,7 +1107,18 @@ void func_801A8A40(UnkStruct5E *arg0) {
 
 __asm__(".globl func_801A8A68\nfunc_801A8A68:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801B\n\t.word 0x24849EE0\n\t.word 0xAFBF0014\n\t.word 0x0C02CBFE\n\t.word 0x26050062\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
 
-__asm__(".globl func_801A8AAC\nfunc_801A8AAC:\n\t.word 0x90820062\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A8ACC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x28 */
+typedef struct {
+    u8 pad[0x29];
+    u8 unk29;
+    u8 pad2[0x38];
+    u8 unk62;
+} UnkStruct62;
+
+void func_801A8AAC(UnkStruct62 *arg0) {
+    if (arg0->unk62 != 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
+}
 
 typedef struct {
     u8 pad[0x26];
