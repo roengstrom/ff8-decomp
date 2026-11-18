@@ -285,7 +285,33 @@ void func_800DF904(void) {
     resetAllDialogs();
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DF924);
+s32 func_800CEBF8(void);
+
+/**
+ * @brief Draw a pseudo-random value in 1..3 from the battle RNG.
+ *
+ * Runs the linear-congruence step in func_800CEBF8 and reduces the state it
+ * leaves in $v0 modulo 10922 and 3, then clamps the result into 1..3.
+ *
+ * @return Drawn value, 1, 2 or 3.
+ */
+s32 func_800DF924(void) {
+    s32 state = func_800CEBF8();
+    s32 value;
+    s32 result;
+
+    value = state / 10922;
+    value %= 3;
+    value += 1;
+    if (value <= 0) {
+        result = 1;
+    } else if (value < 4) {
+        result = value;
+    } else {
+        result = 3;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800DF9A4);
 

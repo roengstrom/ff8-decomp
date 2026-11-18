@@ -162,7 +162,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0C3C);
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0D54);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0EF8);
+__asm__(".globl func_800D0EF8\nfunc_800D0EF8:\n\t.word 0x3C028007\n\t.word 0x94427E5C\n\t.word 0x27BDFFE8\n\t.word 0x30420001\n\t.word 0x10400015\n\t.word 0xAFBF0010\n\t.word 0x3C041F80\n\t.word 0x34840390\n\t.word 0x9082002D\n\t.word 0x00000000\n\t.word 0x00021600\n\t.word 0x00021E03\n\t.word 0x24020004\n\t.word 0x1062000D\n\t.word 0x24020001\n\t.word 0x0460000B\n\t.word 0x00000000\n\t.word 0x9482001E\n\t.word 0x00000000\n\t.word 0x30420010\n\t.word 0x10400006\n\t.word 0x24020001\n\t.word 0x0C0344D3\n\t.word 0x00000000\n\t.word 0x14400002\n\t.word 0x00001021\n\t.L800D0F60:\n\t.word 0x24020001\n\t.L800D0F64:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
 
 /**
  * @brief Set bit 3 of scratchpad control register inside a critical section.
@@ -194,7 +194,7 @@ void func_800D11D4(s32 a0) {
     ExitCriticalSection();
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D121C);
+__asm__(".globl func_800D121C\nfunc_800D121C:\n\t.word 0x3C028010\n\t.word 0x8C432E18\n\t.word 0x00000000\n\t.word 0x00602821\n\t.L800D122C:\n\t.word 0x14600006\n\t.word 0x00000000\n\t.L800D1234:\n\t.word 0x10A00012\n\t.word 0x2404FFFF\n\t.word 0x84A40004\n\t.word 0x080344A1\n\t.word 0x00801021\n\t.L800D1248:\n\t.word 0x84620004\n\t.word 0x00000000\n\t.word 0x14440008\n\t.word 0x00000000\n\t.word 0x8C630000\n\t.word 0x00000000\n\t.word 0x1060FFF4\n\t.word 0x00000000\n\t.word 0x84640004\n\t.word 0x080344A1\n\t.word 0x00801021\n\t.L800D1274:\n\t.word 0x8C630000\n\t.word 0x0803448B\n\t.word 0x00000000\n\t.L800D1280:\n\t.word 0x00801021\n\t.L800D1284:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
 /**
  * @brief Remove an entry from the D_80102E18 linked list by key.

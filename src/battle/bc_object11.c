@@ -10,6 +10,8 @@
 extern u8 D_800F16A4[];
 extern u8 D_800F16A8[];
 extern u8 D_800F16AC[];
+extern u8 D_800F02E8[];
+extern u8 D_800F02EC[];
 extern u8 D_800F02F4[];
 extern u8 D_800F16B4[];
 extern u8 D_800F16BC[];
@@ -121,7 +123,7 @@ void func_800BC7D4(u8 *entity) {
 
 __asm__(".globl func_800BC818\nfunc_800BC818:\n\t.word 0x00052C00\n\t.word 0x00052C03\n\t.word 0x8C8A0004\n\t.word 0x8C830000\n\t.word 0x01453821\n\t.word 0x000748C3\n\t.word 0x90620000\n\t.word 0x90660001\n\t.word 0x90680002\n\t.word 0x00691821\n\t.word 0x30E70007\n\t.word 0xAC830000\n\t.word 0x2403FFFF\n\t.word 0x00A31804\n\t.word 0x00031827\n\t.word 0xAC870004\n\t.word 0x00063200\n\t.word 0x00461025\n\t.word 0x00084400\n\t.word 0x00481025\n\t.word 0x01421007\n\t.word 0x00431024\n\t.word 0x24030010\n\t.word 0x00651823\n\t.word 0x00621004\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x03E00008\n\t.word 0x00621007"); /* 0x74 */
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC88C);
+__asm__(".globl func_800BC88C\nfunc_800BC88C:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C860000\n\t.word 0x8C850004\n\t.word 0x90C20001\n\t.word 0x90C30000\n\t.word 0x00021200\n\t.word 0x00621825\n\t.word 0x00A31807\n\t.word 0x28A20006\n\t.word 0x10400003\n\t.word 0x30670003\n\t.word 0x0802F236\n\t.word 0x24A20002\n\t.L800BC8C4:\n\t.word 0x8C820004\n\t.word 0x24C30001\n\t.word 0xAC830000\n\t.word 0x24420002\n\t.word 0x30420007\n\t.L800BC8D8:\n\t.word 0xAC820004\n\t.word 0x3C02800E\n\t.word 0x24423F14\n\t.word 0x00E21021\n\t.word 0x90450000\n\t.word 0x0C02F206\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0x8FBF0010\n\t.word 0x00021403\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x7C */
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BC908);
 
@@ -328,7 +330,28 @@ s32 func_800BD434(void) {
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD464);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD508);
+/**
+ * @brief Reset effect-slot flags and the pending-effect halfwords.
+ *
+ * Unless the mode byte at D_800F02EC is 3, a pending effect halfword in
+ * D_800F02F4 or the "effect active" bit in D_800EF724 makes the routine clear
+ * D_800F02F4 and arm D_800F02E8 with 0x1000. It then clears the effect bit of
+ * D_800EF724 and masks bits 11..3 out of every battle effect slot's flags.
+ */
+void func_800BD508(void) {
+    s32 i;
+
+    if (D_800F02EC[0] != 3) {
+        if (*(u16 *)D_800F02F4 != 0 || (D_800EF724 & 0x8000) != 0) {
+            *(u16 *)D_800F02F4 = 0;
+            *(u16 *)D_800F02E8 = 0x1000;
+        }
+    }
+    D_800EF724 &= 0x7FFF;
+    for (i = 0; i < 7; i++) {
+        D_800EF2D0[i].flags &= 0x87FF;
+    }
+}
 
 /**
  * @brief Set bit 15 of D_800EF724 halfword and clear D_800F02F4 halfword.
