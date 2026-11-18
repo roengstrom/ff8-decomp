@@ -126,7 +126,7 @@ s32 func_800B5528(s32 a0, s32 a1) {
     return ratan2(dx, dy);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B555C);
+__asm__(".globl func_800B555C\nfunc_800B555C:\n\t.word 0x00003821\n\t.word 0x00E03021\n\t.word 0x3084FFFF\n\t.word 0x3C02800E\n\t.word 0x244A3D2C\n\t.word 0x240900FF\n\t.word 0x24080001\n\t.word 0x00C41007\n\t.L800B557C:\n\t.word 0x30420001\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x00CA1821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x10490002\n\t.word 0x00481004\n\t.word 0x00E23825\n\t.L800B55A0:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF4\n\t.word 0x00C41007\n\t.word 0x00003021\n\t.word 0x24040001\n\t.word 0x3C02800E\n\t.word 0x24493D3C\n\t.word 0x240800FF\n\t.L800B55C4:\n\t.word 0x00C41004\n\t.word 0x00A21024\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x00C91821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x10480002\n\t.word 0x00441004\n\t.word 0x00E23825\n\t.L800B55EC:\n\t.word 0x24C60001\n\t.word 0x28C20020\n\t.word 0x1440FFF3\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00E01021"); /* 0xA8 */
 
 s32 func_800B5604(BattleEffectSlot* arg0) {
     s32 mask;
