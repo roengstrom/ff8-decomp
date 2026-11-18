@@ -11,6 +11,8 @@ s32 func_800C0CB8(s32, s32);
 void func_800C29C4(s32, s32);
 s32 func_800BD3A0(void);
 void func_800BD230(void);
+void func_800C2AB0(BattleEffectSlot *, s32);
+void func_800C63D4(BattleEffectSlot *, s32);
 
 /**
  * @brief Process render state machine for an entity.
@@ -53,7 +55,30 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object12", func_800BF5C4);
 
 __asm__(".globl func_800BF7E8\nfunc_800BF7E8:\n\t.word 0x27BDFFE8\n\t.word 0x00802821\n\t.word 0x3C04800F\n\t.word 0xAFBF0010\n\t.word 0x90A3000C\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441821\n\t.word 0x8C620008\n\t.word 0x00000000\n\t.word 0x3042001A\n\t.word 0x14400008\n\t.word 0x00000000\n\t.word 0x8C620074\n\t.word 0x00000000\n\t.word 0x9442002C\n\t.word 0x00000000\n\t.word 0x30420140\n\t.word 0x1040000D\n\t.word 0x00001021\n.L800BF848:\n\t.word 0x90A2000C\n\t.word 0x24050010\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C02D704\n\t.word 0x00822021\n\t.word 0x24020002\n.L800BF878:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object12", func_800BF888);
+/**
+ * @brief Copy animation state between two battle slots.
+ *
+ * Skips when D_800EEC5C has bit 0x10 set or the source byte's bit 3 is
+ * clear. Both slot indices are derived from the source byte: bits 0..7
+ * select the destination, bits 6..7 the source.
+ */
+void func_800BF888(u8 *a0) {
+    BattleEffectSlot *dst;
+    BattleEffectSlot *src;
+
+    if ((D_800EEC5C & 0x10) != 0) {
+        return;
+    }
+    if ((a0[3] & 8) == 0) {
+        return;
+    }
+    dst = &D_800EF2D0[a0[0]];
+    src = &D_800EF2D0[a0[3] >> 6];
+    *(s16 *)((u8 *)dst + 0x1C) = *(s16 *)((u8 *)src + 0x14);
+    *(s16 *)((u8 *)dst + 0x20) = *(s16 *)((u8 *)src + 0x18);
+    func_800C2AB0(dst, 0x16);
+    func_800C63D4(src, 9);
+}
 
 __asm__(".globl func_800BF92C\nfunc_800BF92C:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x2C420010\n\t.word 0x10400017\n\t.word 0x3C030030\n\t.word 0x8C820008\n\t.word 0x00000000\n\t.word 0x00431024\n\t.word 0x10400003\n\t.word 0x24020003"); /* 0x30 */
 

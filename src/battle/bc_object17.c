@@ -13,6 +13,7 @@ extern u8 D_801032F8[];
 extern u8 D_80103420[];
 s32 func_800D134C(void);
 void func_800B86C0(u8 *, u8 *, u8 *, s32);
+void *func_800B8798(u8 *, s32);
 void intToDecStringShort(s32, u8 *, s32);
 void replaceLeadingZeros(u8 *, s32, s32, s32);
 
@@ -329,7 +330,31 @@ void func_800D1388(void) {
 
 __asm__(".globl func_800D13CC\nfunc_800D13CC:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00010\n\t.word 0x3C108010\n\t.word 0x26042C60\n\t.word 0xAFBF0028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0x0C02E1CB\n\t.word 0xAFB10014\n\t.word 0x00409821\n\t.word 0x1A600063\n\t.word 0x0200A821\n\t.word 0x3C148010\n\t.L800D1408:\n\t.word 0x0C02E1F9\n\t.word 0x26A42C60\n\t.word 0x00408021\n\t.word 0x12000058\n\t.word 0x24020001\n\t.word 0x92110000\n\t.word 0x86030002\n\t.word 0x02228804\n\t.word 0x24020040\n\t.word 0x10620010\n\t.word 0x28620041\n\t.word 0x10400007\n\t.word 0x24020011\n\t.word 0x1062001D\n\t.word 0x24020012\n\t.word 0x1062002C\n\t.word 0x00000000\n\t.word 0x0803455E\n\t.word 0x00000000\n\t.L800D1454:\n\t.word 0x24020041\n\t.word 0x10620011\n\t.word 0x24020050\n\t.word 0x10620043\n\t.word 0x00000000\n\t.word 0x0803455E\n\t.word 0x00000000\n\t.L800D1470:\n\t.word 0x9782001E\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0C035776\n\t.word 0x24040007\n\t.L800D148C:\n\t.word 0x9782001E\n\t.word 0x00000000\n\t.word 0x34420040\n\t.word 0x0803455E\n\t.word 0xA782001E\n\t.L800D14A0:\n\t.word 0x9782001E\n\t.word 0x00000000\n\t.word 0x3042FFBF\n\t.word 0x0803455E\n\t.word 0xA782001E\n\t.L800D14B4:\n\t.word 0x92040000\n\t.word 0x0C0344B8\n\t.word 0x00000000\n\t.word 0x8E822E10\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x00511025\n\t.word 0x92040000\n\t.word 0x0C03500E\n\t.word 0x00000000\n\t.word 0x8E822E10\n\t.word 0x00000000\n\t.word 0x00511025\n\t.L800D14E8:\n\t.word 0x0C0344E2\n\t.word 0xAE822E10\n\t.word 0x0803455E\n\t.word 0x00000000\n\t.L800D14F8:\n\t.word 0x92040000\n\t.word 0x0C034487\n\t.word 0x00000000\n\t.word 0x92040000\n\t.word 0x0C0344A3\n\t.word 0x00409021\n\t.word 0x0C03503B\n\t.word 0x00000000\n\t.word 0x00112027\n\t.word 0x8E832E10\n\t.word 0x00408821\n\t.word 0x00641824\n\t.word 0x0C0344E2\n\t.word 0xAE832E10\n\t.word 0x8E822E10\n\t.word 0x00000000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x0C03500E\n\t.word 0x2404FFFF\n\t.word 0x0803455E\n\t.word 0x00000000\n\t.L800D1550:\n\t.word 0x92020000\n\t.word 0x00000000\n\t.word 0x16220007\n\t.word 0x00000000\n\t.word 0x0C03500E\n\t.word 0x02402021\n\t.word 0x0803455E\n\t.word 0x00000000\n\t.L800D1570:\n\t.word 0x0C0345B7\n\t.word 0x00000000\n\t.L800D1578:\n\t.word 0x0C02E20E\n\t.word 0x26A42C60\n\t.word 0x2673FFFF\n\t.word 0x1E60FFA0\n\t.word 0x00000000\n\t.L800D158C:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1E8 */
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D15B4);
+/**
+ * @brief Allocate an eight-byte list entry inside a critical section.
+ *
+ * Only indices 0..2 are accepted. The entry records the index, the second
+ * argument as a halfword, and the fourth argument as a word; the returned
+ * pointer is advanced past the record.
+ *
+ * @return Pointer past the new entry, or 0 for an invalid index.
+ */
+s32 func_800D15B4(s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 *ptr;
+
+    if (a0 >= 3) {
+        return 0;
+    }
+    EnterCriticalSection();
+    ptr = func_800B8798(D_80102C60, a2 & 0xF0);
+    if (ptr != 0) {
+        *(u8 *)ptr = (u8)a0;
+        *(s16 *)((u8 *)ptr + 2) = (s16)a1;
+        *(s32 *)((u8 *)ptr + 4) = a3;
+    }
+    ExitCriticalSection();
+    return (s32)ptr + 8;
+}
 
 /**
  * @brief Clear D_80102E10 to zero.

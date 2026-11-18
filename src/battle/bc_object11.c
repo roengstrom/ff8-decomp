@@ -350,7 +350,7 @@ s32 func_800BD434(void) {
     func_800BD3A0();
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD464);
+__asm__(".globl func_800BD464\nfunc_800BD464:\n\t.word 0x27BDFFE8\n\t.word 0x00002821\n\t.word 0x3C02800F\n\t.word 0x2444F2D0\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.L800BD47C:\n\t.word 0x94820000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x8C830064\n\t.word 0x8C820068\n\t.word 0x00000000\n\t.word 0x14620015\n\t.word 0x24020001\n\t.L800BD4A4:\n\t.word 0x24A50001\n\t.word 0x28A20007\n\t.word 0x1440FFF3\n\t.word 0x2484009C\n\t.word 0x3C02800F\n\t.word 0x8C42EC58\n\t.word 0x00000000\n\t.word 0x1440000A\n\t.word 0x00008021\n\t.word 0x3C02800F\n\t.word 0x904202F4\n\t.word 0x00000000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x0C0310BF\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02001021\n\t.L800BD4EC:\n\t.word 0x24100001\n\t.word 0x02001021\n\t.L800BD4F4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA4 */
 
 /**
  * @brief Reset effect-slot flags and the pending-effect halfwords.
