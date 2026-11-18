@@ -3,6 +3,8 @@
  * @brief Phoenix Down
  */
 #include "common.h"
+#include "effect.h"
+#include "battle.h"
 
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB20018\n\t.word 0x3C12801C\n\t.word 0x26523EA8\n\t.word 0x02402021\n\t.word 0x3C05801C\n\t.word 0x24A53DD8\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x8E220004\n\t.word 0x24060064\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90500000\n\t.word 0x0C02CA80\n\t.word 0x24070002\n\t.word 0x02402021\n\t.word 0x3C05801A\n\t.word 0x24A52890\n\t.word 0x24060064\n\t.word 0x0C068160\n\t.word 0x00003821\n\t.word 0xAC51000C\n\t.word 0xA0400029\n\t.word 0xA050002D\n\t.word 0x8E230004\n\t.word 0x00000000\n\t.word 0x90630010\n\t.word 0x3C10801A\n\t.word 0xA443005A\n\t.word 0x8E230004\n\t.word 0x26103198\n\t.word 0x90630011\n\t.word 0x02002021\n\t.word 0x0C02EC21\n\t.word 0xA4430058\n\t.word 0x3C04801C\n\t.word 0x24844048\n\t.word 0x3C05801C\n\t.word 0x24A53EB8\n\t.word 0x24060064\n\t.word 0x24070004\n\t.word 0x3C02801C\n\t.word 0xAC503DD0\n\t.word 0x3C02801C\n\t.word 0x26102000\n\t.word 0x0C02CA80\n\t.word 0xAC503DD4\n\t.word 0x3C04801C\n\t.word 0x24847898\n\t.word 0x3C05801C\n\t.word 0x24A54058\n\t.word 0x24060030\n\t.word 0x0C02CA80\n\t.word 0x2407012C\n\t.word 0x3C04801D\n\t.word 0x2484FBE8\n\t.word 0x3C05801C\n\t.word 0x24A578A8\n\t.word 0x24060070\n\t.word 0x0C02CA80\n\t.word 0x2407012C\n\t.word 0x3C04801D\n\t.word 0x24841FE8\n\t.word 0x3C05801D\n\t.word 0x24A5FBF8\n\t.word 0x2406005C\n\t.word 0x0C02CA80\n\t.word 0x24070064\n\t.word 0x02401021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x13C */
 
@@ -101,15 +103,34 @@ s16 func_801A0E64(u8 *arg0) {
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
-__asm__(".globl func_801A0E88\nfunc_801A0E88:\n\t.word 0x9083002D\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x8C830014\n\t.word 0x9442001E\n\t.word 0x94630052\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021400\n\t.word 0x03E00008\n\t.word 0x00021403"); /* 0x48 */
+s16 func_801A0E88(EffectEntity *entity) {
+    BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
-__asm__(".globl func_801A0ED0\nfunc_801A0ED0:\n\t.word 0x9083002D\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x8C830014\n\t.word 0x9442001E\n\t.word 0x9463004A\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021400\n\t.word 0x03E00008\n\t.word 0x00021403"); /* 0x48 */
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
+}
+
+s16 func_801A0ED0(EffectEntity *entity) {
+    BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
+
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
+}
 
 __asm__(".globl func_801A0F18\nfunc_801A0F18:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9083002D\n\t.word 0x8C910014\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x96300052\n\t.word 0x9624004A\n\t.word 0x00439021\n\t.word 0x0C011F3D\n\t.word 0x02048023\n\t.word 0x30420FFF\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x00500018\n\t.word 0x00002012\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x24840FFF\n\t.L801A0F84:\n\t.word 0x00042303\n\t.word 0x9642001E\n\t.word 0x96230052\n\t.word 0x00042400\n\t.word 0x00431021\n\t.word 0x00041C03\n\t.word 0x000427C2\n\t.word 0x00641821\n\t.word 0x00031843\n\t.word 0x00431023\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
 
-__asm__(".globl func_801A0FD0\nfunc_801A0FD0:\n\t.word 0x3C05800F\n\t.word 0x24A5F2D0\n\t.word 0x9083002D\n\t.word 0x8C840014\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x84830052\n\t.word 0x8484004A\n\t.word 0x9442001E\n\t.word 0x00641821\n\t.word 0x000327C2\n\t.word 0x00641821\n\t.word 0x00031843\n\t.word 0x00431021\n\t.word 0x00021400\n\t.word 0x03E00008\n\t.word 0x00021403"); /* 0x54 */
+s16 func_801A0FD0(EffectEntity *arg0) {
+    EffectModel *model = arg0->unk014;
 
-__asm__(".globl func_801A1024\nfunc_801A1024:\n\t.word 0x8C840014\n\t.word 0x00000000\n\t.word 0x84820050\n\t.word 0x84830048\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4A20000\n\t.word 0x84820052\n\t.word 0x8483004A\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4A20002\n\t.word 0x84820054\n\t.word 0x8483004C\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0x03E00008\n\t.word 0xA4A20004"); /* 0x6C */
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
+}
+
+void func_801A1024(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 __asm__(".globl func_801A1090\nfunc_801A1090:\n\t.word 0x00001821\n\t.L801A1094:\n\t.word 0x00A01021\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A10A4:\n\t.word 0x00021083\n\t.word 0x0062102A\n\t.word 0x10400004\n\t.word 0x24630001\n\t.word 0xAC800000\n\t.word 0x08068425\n\t.word 0x24840004\n\t.L801A10C0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 
