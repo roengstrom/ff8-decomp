@@ -1164,7 +1164,17 @@ void func_801B2264(u8 *arg0, s16 arg1) {
     func_801B1F3C((s16 *)(arg0 + 0x30), *(s16 *)(arg0 + 0x13a), arg1);
 }
 
-__asm__(".globl func_801B2294\nfunc_801B2294:\n\t.word 0x3C02800E\n\t.word 0x90463E80\n\t.word 0x8485013C\n\t.word 0x00000000\n\t.word 0x00C50018\n\t.word 0x24840030\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x24473E80\n\t.word 0x24630FFF\n\t.L801B22BC:\n\t.word 0x00031303\n\t.word 0x00C21023\n\t.word 0xA082002C\n\t.word 0x90E30001\n\t.word 0x00000000\n\t.word 0x00650018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801B22E4:\n\t.word 0x00021303\n\t.word 0x00621023\n\t.word 0xA082002D\n\t.word 0x90E30002\n\t.word 0x00000000\n\t.word 0x00650018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801B230C:\n\t.word 0x00021303\n\t.word 0x00621023\n\t.word 0x03E00008\n\t.word 0xA082002E"); /* 0x88 */
+/** @brief Decay the entity colour triple by its signed 12-bit level. */
+void func_801B2294(u8 *arg0) {
+    extern CVECTOR D_800E3E80;
+    u8 *dst = arg0 + 0x30;
+    s32 r = D_800E3E80.r;
+    s32 level = *(s16 *)(arg0 + 0x13C);
+
+    dst[0x2C] = r - (r * level / ONE);
+    dst[0x2D] = D_800E3E80.g - (D_800E3E80.g * level / ONE);
+    dst[0x2E] = D_800E3E80.b - (D_800E3E80.b * level / ONE);
+}
 
 void func_801B231C(u8 *arg0, u8 *arg1, s16 arg2) {
     typedef struct { u32 value; } __attribute__((packed)) Unaligned4;

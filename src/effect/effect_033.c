@@ -493,7 +493,22 @@ void func_801A9254(EffectEntity *entity) {
     entity->pc++;
 }
 
-__asm__(".globl func_801A92A0\nfunc_801A92A0:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420400\n\t.word 0x14400009\n\t.word 0x2465F738\n\t.word 0x24020400\n\t.word 0xA482001C\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A92E8:\n\t.word 0x24030003\n\t.L801A92EC:\n\t.word 0x9482001C\n\t.word 0x2463FFFF\n\t.word 0xA4A20002\n\t.word 0x0461FFFC\n\t.word 0x24A5002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+/** @brief Raise pos.vx by 0x100, clamp at 0x400, and copy it to four tints. */
+void func_801A92A0(EffectEntity *arg0) {
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    arg0->pos.vx += 0x100;
+    if (arg0->pos.vx >= 0x400) {
+        arg0->pos.vx = 0x400;
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+    for (i = 3; i >= 0; i--) {
+        tint->level = arg0->pos.vx;
+        tint++;
+    }
+}
 
 void func_801A9308(void) {
 }
