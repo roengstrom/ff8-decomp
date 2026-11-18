@@ -4,6 +4,7 @@
  */
 #include "common.h"
 
+
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C009B3C\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x244225DC\n\t.word 0x3C03801F\n\t.word 0xAC628E74\n\t.word 0x3C02801C\n\t.word 0x2442C7D4\n\t.word 0x02002021\n\t.word 0x24638E74\n\t.word 0x0C068023\n\t.word 0xAC620004\n\t.word 0x0C06C6C8\n\t.word 0x3C10801F\n\t.word 0x0C06C40F\n\t.word 0x26108E64\n\t.word 0x02002021\n\t.word 0x3C05801F\n\t.word 0x24A58E54\n\t.word 0x24060010\n\t.word 0x0C02CA80\n\t.word 0x24070001\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A50BAC\n\t.word 0x02001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
 
 __asm__(".globl func_801A008C\nfunc_801A008C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C068061\n\t.word 0x00808021\n\t.word 0x3C02801F\n\t.word 0x8C4293E0\n\t.word 0x00000000\n\t.word 0xAC5000C0\n\t.word 0x0C068037\n\t.word 0xAC4000BC\n\t.word 0x0C06808D\n\t.word 0x00000000\n\t.word 0x0C068085\n\t.word 0x00000000\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
@@ -30,6 +31,7 @@ s32 ResetCallback();                                  /* extern */
 s32 ResetGraph(s32);                                    /* extern */
 s32 func_801A0234();                                  /* extern */
 s32 srand(s32);                                         /* extern */
+
 extern s16 *D_801E93E0;
 
 void func_801A0120(void) {

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "effect.h"
 #include "battle.h"
+#include "psxsdk/libc.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
