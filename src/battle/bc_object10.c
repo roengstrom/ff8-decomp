@@ -36,6 +36,7 @@ s32 func_8013E000(s32);
 void func_800C2B88(u8 *);
 void *func_800B853C(void *);
 void func_800B6584(void);
+s32 func_800B51F8(s32, s32);
 s32 func_800B66E0(u8 *);
 void func_800B8E2C(void);
 
@@ -90,7 +91,28 @@ __asm__(".section .rodata\n\t.align 3\n\tjtbl_80099520:\n\t.word .L800B51D8\n\t.
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B51F8);
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B53F8);
+/**
+ * @brief Transform the offset between two short vectors.
+ *
+ * Builds a vector from a1 - a0, feeds it through func_800B51F8, then
+ * transforms the negated a0 vector into the matrix's translation slot.
+ *
+ * @return The value produced by func_800B51F8.
+ */
+s32 func_800B53F8(s16 *a0, s16 *a1, MATRIX *a2) {
+    VECTOR vec;
+    s32 result;
+
+    vec.vx = a1[0] - a0[0];
+    vec.vy = a1[1] - a0[1];
+    vec.vz = a1[2] - a0[2];
+    result = func_800B51F8((s32)&vec, (s32)a2);
+    vec.vx = -a0[0];
+    vec.vy = -a0[1];
+    vec.vz = -a0[2];
+    ApplyMatrixLV(a2, &vec, (VECTOR *)((u8 *)a2 + 0x14));
+    return result;
+}
 
 /**
  * @brief Compute 3D vector differences and initialize transformation data.
