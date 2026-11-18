@@ -235,11 +235,20 @@ void func_801A5A10(void) {
 
 __asm__(".section .rodata\n\tD_801A5EA4:\n\t.word func_801A5868\n\t.word func_801A58A4\n\t.word func_801A59DC\n\t.word func_801A5A10\n\t.section .text\n\t.globl func_801A5A18\n\tfunc_801A5A18:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0x24465EA4\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C06832A\n\t.word 0x02002021\n\t.word 0x0C06840E\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0x14400030\n\t.word 0x24110004\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x14510005\n\t.word 0x3C04801A\n\t.word 0x24845EC8\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801A5AB8:\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0x14400024\n\t.word 0x00000000\n\t.word 0x86030024\n\t.word 0x00000000\n\t.word 0x1071000F\n\t.word 0x24020011\n\t.word 0x14620005\n\t.word 0x24020014\n\t.word 0x02002021\n\t.word 0x24050036\n\t.word 0x080696D3\n\t.word 0x00003021\n\t.L801A5AF0:\n\t.word 0x14620005\n\t.word 0x24020028\n\t.word 0x02002021\n\t.word 0x24050034\n\t.word 0x080696D3\n\t.word 0x00003021\n\t.L801A5B08:\n\t.word 0x14620012\n\t.word 0x00000000\n\t.L801A5B10:\n\t.word 0x02002021\n\t.word 0x24050034\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050035\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050036\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050033\n\t.word 0x24060001\n\t.L801A5B4C:\n\t.word 0x0C0695BF\n\t.word 0x00000000\n\t.L801A5B54:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682BD\n\t.word 0x02002021\n\t.word 0x080696E4\n\t.word 0x24020002\n\t.L801A5B8C:\n\t.word 0x00001021\n\t.L801A5B90:\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1B0 + table */
 
-__asm__(".globl func_801A5BA8\nfunc_801A5BA8:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x14 */
+typedef struct {
+    u8 pad[0x29];
+    u8 unk29;
+} UnkStruct29;
+
+void func_801A5BA8(UnkStruct29 *arg0) {
+    arg0->unk29 = arg0->unk29 + 1;
+}
 
 __asm__(".globl func_801A5BBC\nfunc_801A5BBC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB00010\n\t.word 0x8622005A\n\t.word 0x00000000\n\t.word 0x1840000F\n\t.word 0x00008021\n\t.word 0x3C13801C\n\t.word 0x3C12801A\n\t.L801A5BF0:\n\t.word 0x26647EE4\n\t.word 0x26455A18\n\t.word 0x24060058\n\t.word 0x0C0682C7\n\t.word 0x02203821\n\t.word 0x26100001\n\t.word 0x9222002B\n\t.word 0x8623005A\n\t.word 0x24420001\n\t.word 0x0203182A\n\t.word 0x1460FFF5\n\t.word 0xA222002B\n\t.L801A5C20:\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
-__asm__(".globl func_801A5C50\nfunc_801A5C50:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x14 */
+void func_801A5C50(UnkStruct29 *arg0) {
+    arg0->unk29 = arg0->unk29 + 1;
+}
 
 __asm__(".globl func_801A5C64\nfunc_801A5C64:\n\t.word 0x8482005E\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A5C8C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
 
