@@ -454,7 +454,18 @@ void func_801AEE98(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AEEAC\nfunc_801AEEAC:\n\t.word 0x8482005E\n\t.word 0x00000000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AEECC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x28 */
+typedef struct {
+    u8 pad[0x29];
+    u8 unk29;
+    u8 pad2[0x34];
+    s16 unk5E;
+} UnkStruct5E;
+
+void func_801AEEAC(UnkStruct5E *arg0) {
+    if (arg0->unk5E == 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
+}
 
 void func_801AEED4(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
