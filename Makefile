@@ -259,8 +259,13 @@ endif
 ### Overlays ###
 # Template for overlay build rules — $(1) = overlay name
 define OVERLAY_TEMPLATE
-# $(1)_DIR is splat's build_path, from binaries.mk.
+# Pure-data overlays have no code segment, so splat emits no linker script;
+# their shipped bytes are the data asset itself. Code overlays link normally.
+ifneq ($$(wildcard $$($(1)_LD)),)
 $(1)_BIN := $$($(1)_DIR)/$$(notdir $$($(1)_TARGET))
+else
+$(1)_BIN := assets/$(1).bin
+endif
 
 # Same as the main binary: take the object list from splat's dependency file.
 $(1)_DEP := $$(basename $$($(1)_LD)).d
@@ -294,12 +299,14 @@ $$($(1)_DIR)/assets/%.o: assets/%.bin
 	@mkdir -p $$(dir $$@)
 	$$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips --rename-section .data=.data $$< $$@
 
+ifneq ($$(wildcard $$($(1)_LD)),)
 $$($(1)_ELF): $$($(1)_LD)
 	@mkdir -p $$(dir $$@)
 	$$(LD) $$($(1)_LDFLAGS) -o $$@ $$(filter %.o,$$^)
 
 $$($(1)_BIN): $$($(1)_ELF)
 	$$(OBJCOPY) -O binary $$< $$@
+endif
 
 build-$(1): $$($(1)_BIN)
 

@@ -15,14 +15,11 @@ MENU_OVERLAYS = [
 
 
 def effect_overlays():
-    """The effect overlays the Makefile compiles. The splat config carries all
-    343 of them; EFFECTS names the ones with source worth counting. `all` only
-    ever arrives on the command line, which is not a README table."""
+    """Every effect overlay defined in the splat config, in file order."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    with open(os.path.join(root, "Makefile")) as f:
-        match = re.search(r"^EFFECTS \?= (.*)$", f.read(), re.M)
-    names = match.group(1).split() if match else []
-    return [name for name in names if name != "all"]
+    with open(os.path.join(root, "config", "ff8.yaml")) as f:
+        names = re.findall(r"^- name: (effect_\d+)$", f.read(), re.M)
+    return names
 
 
 def effect_sources(name):
