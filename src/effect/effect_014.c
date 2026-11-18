@@ -635,7 +635,22 @@ __asm__(".globl func_801ADB18\nfunc_801ADB18:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801ADBB8\nfunc_801ADBB8:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x04400005\n\t.word 0x24030600\n\t.word 0x90820029\n\t.word 0xA483001C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801ADBD8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x28 */
 
-__asm__(".globl func_801ADBE0\nfunc_801ADBE0:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x2442FF00\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x1C400008\n\t.word 0x2465F738\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0xA480001C\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801ADC1C:\n\t.word 0x24030003\n\t.L801ADC20:\n\t.word 0x9482001C\n\t.word 0x2463FFFF\n\t.word 0xA4A20002\n\t.word 0x0461FFFC\n\t.word 0x24A5002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+/** @brief Lower pos.vx by 0x100, stop at zero, and copy it to four tints. */
+void func_801ADBE0(EffectEntity *arg0) {
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    arg0->pos.vx -= 0x100;
+    if (arg0->pos.vx <= 0) {
+        arg0->pos.vx = 0;
+        arg0->flags |= 1;
+        arg0->pc++;
+    }
+    for (i = 3; i >= 0; i--) {
+        tint->level = arg0->pos.vx;
+        tint++;
+    }
+}
 
 void func_801ADC3C(void) {
 }
