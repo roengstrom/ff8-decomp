@@ -102,7 +102,18 @@ void func_801A2884(s16 angle, RotMatDecomp *m) {
     m->m[2][2] = 4096;
 }
 
-__asm__(".globl func_801A2900\nfunc_801A2900:\n\t.word 0x27BDFF58\n\t.word 0xAFB10094\n\t.word 0x00808821\n\t.word 0xAFB3009C\n\t.word 0x00A09821\n\t.word 0xAFBF00A0\n\t.word 0xAFB20098\n\t.word 0xAFB00090\n\t.word 0x86240004\n\t.word 0x0C068A21\n\t.word 0x27A50010\n\t.word 0x27B00030\n\t.word 0x86240000\n\t.word 0x0C0689E2\n\t.word 0x02002821\n\t.word 0x27A40010\n\t.word 0x02002821\n\t.word 0x27B20070\n\t.word 0x0C00FEC5\n\t.word 0x02403021\n\t.word 0x27B00050\n\t.word 0x86240002\n\t.word 0x0C068A01\n\t.word 0x02002821\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x0C00FEC5\n\t.word 0x02603021\n\t.word 0x8FBF00A0\n\t.word 0x8FB3009C\n\t.word 0x8FB20098\n\t.word 0x8FB10094\n\t.word 0x8FB00090\n\t.word 0x27BD00A8\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+void func_801A2900(SVECTOR *angles, MATRIX *out) {
+    MATRIX a;
+    MATRIX b;
+    MATRIX c;
+    MATRIX d;
+
+    func_801A2884(angles->vz, (RotMatDecomp *)&a);
+    func_801A2788(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A2804(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
+}
 
 #include "psxsdk/libgte.h"
 
