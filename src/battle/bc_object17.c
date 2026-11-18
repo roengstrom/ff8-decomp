@@ -124,7 +124,53 @@ void func_800D0714(s32 a0, s32 a1, s32 a2) {
     } while (func_800CF3FC() != 0);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D0760);
+/**
+ * @brief Write sprite positioning fields into the scratchpad.
+ *
+ * A negative flag clears both position pairs. Otherwise the flag's bits
+ * select which pair is written (bit 2) and whether the inputs are adjusted
+ * before writing; a2 == 0 clears the selected pair instead.
+ */
+void func_800D0760(s32 a0, s32 a1, s32 a2, s32 a3) {
+    u8 *spad = (u8 *)0x1F8003D8;
+
+    if (a3 < 0) {
+        spad[0x12] = 0;
+        *(s16 *)(spad + 0xC) = 0;
+        *(s16 *)(spad + 0xE) = 0;
+        spad[0x26] = 0;
+        *(s16 *)(spad + 0x20) = 0;
+        *(s16 *)(spad + 0x22) = 0;
+        return;
+    }
+    if ((a3 & 4) != 0) {
+        a0 -= 8;
+        a1 -= 8;
+    } else if ((a3 & 5) == 0) {
+        a0 -= 0x17;
+    }
+    if ((a3 & 2) != 0) {
+        if (a2 != 0) {
+            *(s16 *)(spad + 0xC) = a0;
+            *(s16 *)(spad + 0xE) = a1;
+        } else {
+            *(s16 *)(spad + 0xC) = 0;
+            *(s16 *)(spad + 0xE) = 0;
+        }
+        spad[0x12] = a2;
+        spad[0x11] = a3 & 5;
+    } else {
+        if (a2 != 0) {
+            *(s16 *)(spad + 0x20) = a0;
+            *(s16 *)(spad + 0x22) = a1;
+        } else {
+            *(s16 *)(spad + 0x20) = 0;
+            *(s16 *)(spad + 0x22) = 0;
+        }
+        spad[0x26] = a2;
+        spad[0x25] = a3 & 5;
+    }
+}
 
 void func_800D0814(s32 a0, u8 a1) {
     if ((a0 & 3) >= 2) {
