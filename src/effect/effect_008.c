@@ -436,7 +436,9 @@ void func_801AEF28(void) {
     D_801E2888->unk164 = 0;
 }
 
-__asm__(".globl func_801AEF38\nfunc_801AEF38:\n\t.word 0x3C02801E\n\t.word 0x8C422888\n\t.word 0x03E00008\n\t.word 0xA4400164"); /* 0x10 */
+void func_801AEF38(void) {
+    D_801E2888->unk164 = 0;
+}
 
 __asm__(".globl func_801AEF48\nfunc_801AEF48:\n\t.word 0x3C02801E\n\t.word 0x8C422888\n\t.word 0x03E00008\n\t.word 0xA4400164"); /* 0x10 */
 
