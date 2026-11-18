@@ -3,12 +3,16 @@
 #include "psxsdk/libapi.h"
 
 extern u8 D_80102E10[];
+extern u8 D_80102C60[];
+extern u8 D_80102C70[];
+extern u8 D_80102D20[];
 extern u8 D_80102E14[];
 extern u8 D_80102E18[];
 extern u8 D_80102E20[];
 extern u8 D_801032F8[];
 extern u8 D_80103420[];
 s32 func_800D134C(void);
+void func_800B86C0(u8 *, u8 *, u8 *, s32);
 void intToDecStringShort(s32, u8 *, s32);
 void replaceLeadingZeros(u8 *, s32, s32, s32);
 
@@ -334,7 +338,29 @@ void func_800D1648(void) {
     *(s32 *)D_80102E10 = 0;
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object17", func_800D1654);
+/**
+ * @brief Reset the D_80102E18 effect list and set the scratchpad flag 0x40.
+ *
+ * Calls the setup helpers, marks the scratchpad halfword, clears the four
+ * list entries (key = index), then empties the list and its counter.
+ */
+void func_800D1654(void) {
+    s32 i;
+    s32 base;
+
+    func_800B86C0(D_80102C60, D_80102C70, D_80102D20, 0x14);
+    func_800D1648();
+    base = 0x1F800390;
+    *(u16 *)(base + 0x1E) |= 0x40;
+    for (i = 0; i < 4; i++) {
+        s32 *entry = (s32 *)(D_80102E20 + i * 8);
+        *(s16 *)((u8 *)entry + 4) = (s16)i;
+        *(s16 *)((u8 *)entry + 6) = 0;
+        *entry = 0;
+    }
+    *(s32 *)D_80102E18 = 0;
+    *(u8 *)D_80102E14 = 0;
+}
 
 /**
  * @brief Clamp D_801032F8 to a minimum value of 2.

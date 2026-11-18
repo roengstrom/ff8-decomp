@@ -18,6 +18,8 @@ extern u8 D_800F16BC[];
 extern u8 D_800F1468[];
 extern u8 D_800F1668[];
 extern u8 D_800EEC58[];
+extern u16 D_800F16B0;
+extern u16 D_800F16B2;
 
 s32 func_800C42FC(void);
 
@@ -311,7 +313,27 @@ s32 func_800BD374(void) {
     return func_800C5A34(*(s32 *)D_800F16AC, 0x1A, 0x40);
 }
 
-INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD3A0);
+/**
+ * @brief Probe the seven battle slots for an active bit and play a sound.
+ *
+ * Tests bit @c i of the union of D_800F16B0 and D_800F16B2; the first set
+ * bit calls func_800C5A34 on the matching slot and returns 1 when that
+ * call succeeds.
+ *
+ * @return 1 on success, 0 if no slot responded.
+ */
+s32 func_800BD3A0(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if ((((D_800F16B0 | D_800F16B2) >> i) & 1) != 0) {
+            if (func_800C5A34(&D_800EF2D0[i], 0x1A, 0x140) != 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 /**
  * @brief Call func_800BD374 and conditionally call func_800BD3A0.
