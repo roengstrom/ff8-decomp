@@ -4,7 +4,20 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x3C03801E\n\t.word 0x3C02801A\n\t.word 0x24424184\n\t.word 0xAC628930\n\t.word 0x3C02801D\n\t.word 0xAFBF0010\n\t.word 0xAC446C90\n\t.word 0x90830000\n\t.word 0x3C02801D\n\t.word 0x0C068A25\n\t.word 0xAC436C98\n\t.word 0x3C02801D\n\t.word 0x8FBF0010\n\t.word 0x24426CE0\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x44 */
+s32 func_801A2894();                                  /* extern */
+extern s32 D_801A4184;
+extern u8 *D_801D6C90;
+extern s32 D_801D6C98;
+extern s32 D_801D6CE0;
+extern s32 *D_801D8930;
+
+s32 *func_801A0000(u8 *arg0) {
+    D_801D8930 = &D_801A4184;
+    D_801D6C90 = arg0;
+    D_801D6C98 = (s32) *arg0;
+    func_801A2894();
+    return &D_801D6CE0;
+}
 
 __asm__(".globl func_801A0044\nfunc_801A0044:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB00010\n\t.word 0x8C820004\n\t.word 0x00E09021\n\t.word 0x8C430000\n\t.word 0x28A200F0\n\t.word 0x14400003\n\t.word 0x24640010\n\t.word 0x00651021\n\t.word 0x9045FF14\n\t.L801A007C:\n\t.word 0x00000000\n\t.word 0x00058040\n\t.word 0x02058021\n\t.word 0x00108100\n\t.word 0x00908021\n\t.word 0x26040010\n\t.word 0x02202821\n\t.word 0x2402F000\n\t.word 0x02203021\n\t.word 0xAE200004\n\t.word 0xAE200000\n\t.word 0x0C00FF61\n\t.word 0xAE220008\n\t.word 0x02202021\n\t.word 0x0C00FD75\n\t.word 0x00802821\n\t.word 0x96020024\n\t.word 0x00000000\n\t.word 0xA6420000\n\t.word 0x96020028\n\t.word 0x00000000\n\t.word 0xA6420002\n\t.word 0x9602002C\n\t.word 0x00000000\n\t.word 0xA6420004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
 
