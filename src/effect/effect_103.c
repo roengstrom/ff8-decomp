@@ -48,7 +48,20 @@ __asm__(".globl func_801A0DB0\nfunc_801A0DB0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801A0F74\nfunc_801A0F74:\n\t.word 0x8CA20000\n\t.word 0x00000000\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x1080003D\n\t.word 0x24A50004\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020001\n\t.word 0x10820035\n\t.word 0x24A50004\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020002\n\t.word 0x1082002D\n\t.word 0x24A50004\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020003\n\t.word 0x10820025\n\t.word 0x24A50004\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020004\n\t.word 0x1082001D\n\t.word 0x24A50004\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020005\n\t.word 0x10820015\n\t.word 0x24A50004\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020006\n\t.word 0x1082000D\n\t.word 0x24A50004\n\t.word 0x000310C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00A22821\n\t.word 0x8CA30000\n\t.word 0x24020007\n\t.word 0x10820005\n\t.word 0x24A50004\n\t.word 0x10C00006\n\t.word 0x00001021\n\t.word 0x08068422\n\t.word 0xACC00000\n\t.L801A107C:\n\t.word 0x10C00002\n\t.word 0x00A01021\n\t.word 0xACC30000\n\t.L801A1088:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x11C */
 
-__asm__(".globl func_801A1090\nfunc_801A1090:\n\t.word 0x10C00006\n\t.word 0x24C2FFFF\n\t.word 0x2403FFFF\n\t.L801A109C:\n\t.word 0xAC850000\n\t.word 0x2442FFFF\n\t.word 0x1443FFFD\n\t.word 0x24840004\n\t.L801A10AC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x24 */
+void func_801A1090(s32 *arg0, s32 arg1, s32 arg2) {
+    s32 *var_a0;
+    s32 var_v0;
+
+    var_a0 = arg0;
+    var_v0 = arg2 - 1;
+    if (arg2 != 0) {
+        do {
+            *var_a0 = arg1;
+            var_v0 -= 1;
+            var_a0++;
+        } while (var_v0 != -1);
+    }
+}
 
 __asm__(".globl func_801A10B4\nfunc_801A10B4:\n\t.word 0x10C00008\n\t.word 0x24C3FFFF\n\t.word 0x2406FFFF\n\t.L801A10C0:\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0x2463FFFF\n\t.word 0xAC820000\n\t.word 0x1466FFFB\n\t.word 0x24840004\n\t.L801A10D8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2C */
 
