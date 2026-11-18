@@ -4,7 +4,11 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C069692\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x20 */
+s32 func_801A5A48();                                  /* extern */
+
+void func_801A0000(void) {
+    func_801A5A48();
+}
 
 __asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x8C85000C\n\t.word 0x00000000\n\t.word 0x8CA30000\n\t.word 0x00000000\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x24420004\n\t.word 0x00A22821\n\t.word 0x00E01021\n\t.word 0x03E00008\n\t.word 0xAC85000C"); /* 0x30 */
 
