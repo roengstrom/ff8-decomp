@@ -425,7 +425,16 @@ __asm__(".globl func_801AEEAC\nfunc_801AEEAC:\n\t.word 0x27BDFFE8\n\t.word 0x3C0
 
 __asm__(".globl func_801AEEF4\nfunc_801AEEF4:\n\t.word 0x3C04801E\n\t.word 0x3C02801E\n\t.word 0x8C42288C\n\t.word 0x8C832888\n\t.word 0x8C450008\n\t.word 0x24020001\n\t.word 0xA062016A\n\t.word 0x8C620100\n\t.word 0x8C842888\n\t.word 0x00451021\n\t.word 0xAC620100\n\t.word 0x03E00008\n\t.word 0xA4800164"); /* 0x34 */
 
-__asm__(".globl func_801AEF28\nfunc_801AEF28:\n\t.word 0x3C02801E\n\t.word 0x8C422888\n\t.word 0x03E00008\n\t.word 0xA4400164"); /* 0x10 */
+typedef struct {
+    u8 pad[0x164];
+    u16 unk164;
+} UnkStruct;
+
+extern UnkStruct *D_801E2888;
+
+void func_801AEF28(void) {
+    D_801E2888->unk164 = 0;
+}
 
 __asm__(".globl func_801AEF38\nfunc_801AEF38:\n\t.word 0x3C02801E\n\t.word 0x8C422888\n\t.word 0x03E00008\n\t.word 0xA4400164"); /* 0x10 */
 
