@@ -14,7 +14,14 @@ void func_801A0000(void) {
     func_801A4AC0();
 }
 
-__asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0xAFBF001C\n\t.word 0x0C00FB8D\n\t.word 0x00C08821\n\t.word 0x02002021\n\t.word 0x0C00FB59\n\t.word 0x00408021\n\t.word 0x02402021\n\t.word 0x00021023\n\t.word 0x0C00FB59\n\t.word 0xA6220002\n\t.word 0x00500018\n\t.word 0x02402021\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0x0C00FB8D\n\t.word 0xA6220000\n\t.word 0x00021023\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+void func_801A0020(s32 arg0, s32 arg1, s16 *out) {
+    s32 c = rcos(arg0);
+    s32 s = rsin(arg0);
+
+    out[1] = -s;
+    out[0] = (rsin(arg1) * c) >> 12;
+    out[2] = (-rcos(arg1) * c) >> 12;
+}
 
 __asm__(".globl func_801A00A8\nfunc_801A00A8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x9606001A\n\t.word 0x2604000C\n\t.word 0x00063400\n\t.word 0x00062C03\n\t.word 0x00063483\n\t.word 0x0C0325B9\n\t.word 0x00063023\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x3C02801A\n\t.word 0x24424B90\n\t.word 0x3C11801D\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96030012\n\t.word 0x8C45A5E8\n\t.word 0x8E276EF0\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE226EF0\n\t.word 0x3C03000B\n\t.word 0x96070012\n\t.word 0x9605001C\n\t.word 0x96040016\n\t.word 0x9606001E\n\t.word 0x24E70001\n\t.word 0x00071400\n\t.word 0x0062102A\n\t.word 0x96030014\n\t.word 0x00862021\n\t.word 0xA6040016\n\t.word 0x9604000C\n\t.word 0x00021040\n\t.word 0xA6070012\n\t.word 0x00651821\n\t.word 0xA6030014\n\t.word 0x96030018\n\t.word 0x96050020\n\t.word 0x96060014\n\t.word 0x00651821\n\t.word 0xA6030018\n\t.word 0x9603000E\n\t.word 0x96050016\n\t.word 0x00862021\n\t.word 0xA604000C\n\t.word 0x96040010\n\t.word 0x96060018\n\t.word 0x00651821\n\t.word 0x00862021\n\t.word 0xA603000E\n\t.word 0xA6040010\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
 
