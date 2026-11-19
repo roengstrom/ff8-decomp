@@ -664,7 +664,13 @@ void func_801A5E40(u8 *arg0) {
     *(u8 *)(arg0 + 0x29) = v + 1;
 }
 
-__asm__(".globl func_801A5E6C\nfunc_801A5E6C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C06871E\n\t.word 0x00808021\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A5EA0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+void func_801A5E6C(u8 *a) {
+    extern s32 func_801A1C78(void);
+    if (func_801A1C78()) {
+        *(u16 *)(a + 0x26) |= 0x5;
+        *(u8 *)(a + 0x29) += 1;
+    }
+}
 
 void func_801A5EB4(void) {
 }
