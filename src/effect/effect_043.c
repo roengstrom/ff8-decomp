@@ -258,7 +258,13 @@ void func_801A15CC(u8 *arg0, u8 *arg1) {
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
 
-__asm__(".globl func_801A1638\nfunc_801A1638:\n\t.word 0x00001821\n\t.L801A163C:\n\t.word 0x00A01021\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A164C:\n\t.word 0x00021083\n\t.word 0x0062102A\n\t.word 0x10400004\n\t.word 0x24630001\n\t.word 0xAC800000\n\t.word 0x0806858F\n\t.word 0x24840004\n\t.L801A1668:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
+void func_801A1638(s32 *dst, s32 n) {
+    s32 i;
+    for (i = 0; i < n / 4; i++) {
+        *dst++ = 0;
+    }
+}
+
 
 __asm__(".globl func_801A1670\nfunc_801A1670:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0x16250003\n\t.word 0xAFB00010\n\t.word 0x080685B7\n\t.word 0x02201021\n\t.L801A1690:\n\t.word 0x0C011F3D\n\t.word 0x00B18023\n\t.word 0x0050001A\n\t.word 0x16000002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A16A8:\n\t.word 0x2401FFFF\n\t.word 0x16010004\n\t.word 0x3C018000\n\t.word 0x14410002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A16C0:\n\t.word 0x00001810\n\t.word 0x06000003\n\t.word 0x00000000\n\t.word 0x080685B6\n\t.word 0x00711821\n\t.L801A16D4:\n\t.word 0x02231823\n\t.L801A16D8:\n\t.word 0x00601021\n\t.L801A16DC:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
@@ -454,7 +460,6 @@ __asm__(".globl func_801A8A70\nfunc_801A8A70:\n\t.word 0x3C02801E\n\t.word 0x8C4
 
 __asm__(".globl func_801A8D14\nfunc_801A8D14:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00E09821\n\t.word 0x3C04801E\n\t.word 0x2484902C\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x240602A4\n\t.word 0xAFB00010\n\t.word 0x8FB0003C\n\t.word 0xAFBF0020\n\t.word 0x0C0682CA\n\t.word 0x00403821\n\t.word 0xAC520030\n\t.word 0xA4530298\n\t.word 0xA450029C\n\t.word 0xA451029E\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
-s32 func_801A1638(s32, s32);                            /* extern */
 extern s32 D_801D8820;
 extern s32 D_801D8824;
 extern s16 D_801D882C;

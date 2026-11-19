@@ -1229,7 +1229,12 @@ void func_801AEF48(u8 *a0) {
     { s32 i; for (i = 3; i >= 0; i--) { *(u16 *)(q + 2) = *(u16 *)(a0 + 0x1C); q += 0x2C; } }
 }
 
-__asm__(".globl func_801AEFA4\nfunc_801AEFA4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680C9\n\t.word 0x24040003\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AEFD4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
+void func_801AEFA4(u8 *a) {
+    if (func_801A0324(3)) {
+        a[0x29] += 0x1;
+    }
+}
+
 
 /** @brief Lower pos.vx by 0x100, stop at zero, and copy it to four tints. */
 void func_801AEFE8(EffectEntity *arg0) {
@@ -1271,7 +1276,12 @@ __asm__(".globl func_801AF314\nfunc_801AF314:\n\t.word 0x3C02801B\n\t.word 0x8C4
 
 __asm__(".globl func_801AF350\nfunc_801AF350:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C068097\n\t.word 0x24040003\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AF380:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
 
-__asm__(".globl func_801AF394\nfunc_801AF394:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680C9\n\t.word 0x24040003\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AF3C4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
+void func_801AF394(u8 *a) {
+    if (func_801A0324(3)) {
+        a[0x29] += 0x1;
+    }
+}
+
 
 typedef struct {
     u8 pad[0x26];

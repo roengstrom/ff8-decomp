@@ -507,7 +507,14 @@ void func_801A4E48(void *arg0) {
     (*(u8 *)((u8 *)((u8 *)arg0) + 0x29)) = (u8) ((*(u8 *)((u8 *)((u8 *)arg0) + 0x29)) + 1);
 }
 
-__asm__(".globl func_801A4E68\nfunc_801A4E68:\n\t.word 0x94820026\n\t.word 0xA0800048\n\t.word 0xA0800049\n\t.word 0xA080004A\n\t.word 0x34420001\n\t.word 0x03E00008\n\t.word 0xA4820026"); /* 0x1C */
+void func_801A4E68(void *a) {
+    u16 v = *(u16 *)((u8 *)a + 0x26);
+    ((u8 *)a)[0x48] = 0;
+    ((u8 *)a)[0x49] = 0;
+    ((u8 *)a)[0x4A] = 0;
+    *(u16 *)((u8 *)a + 0x26) = v | 0x1;
+}
+
 
 void func_801A4E84(void) {
 }

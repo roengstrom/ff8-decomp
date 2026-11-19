@@ -454,7 +454,13 @@ __asm__(".globl func_801A5868\nfunc_801A5868:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801A58A4\nfunc_801A58A4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x86420024\n\t.word 0x00000000\n\t.word 0x28420004\n\t.word 0x14400039\n\t.word 0x3C10801D\n\t.word 0x26104484\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A5437C\n\t.word 0x2406006C\n\t.word 0x0C0682C7\n\t.word 0x02403821\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A544BC\n\t.word 0x2406006C\n\t.word 0x0C0682C7\n\t.word 0x02403821\n\t.word 0x3C04801D\n\t.word 0x248496F4\n\t.word 0x3C05801A\n\t.word 0x24A5564C\n\t.word 0x24060060\n\t.word 0x0C0682C7\n\t.word 0x02403821\n\t.word 0x00008821\n\t.word 0x3C14801D\n\t.word 0x3C13801A\n\t.word 0x26841A44\n\t.L801A5938:\n\t.word 0x26654EC8\n\t.word 0x24060070\n\t.word 0x0C0682C7\n\t.word 0x02403821\n\t.word 0x00408021\n\t.word 0x00111040\n\t.word 0x0C011F3D\n\t.word 0xA6020068\n\t.word 0x26310001\n\t.word 0x304203FF\n\t.word 0x24420600\n\t.word 0xA602006E\n\t.word 0x2A220004\n\t.word 0x1440FFF2\n\t.word 0x26841A44\n\t.word 0x9242002B\n\t.word 0x00000000\n\t.word 0x1440000A\n\t.word 0x3C04801D\n\t.word 0x24844514\n\t.word 0x3C05801A\n\t.word 0x24A53558\n\t.word 0x2406003C\n\t.word 0x0C0682C7\n\t.word 0x02403821\n\t.word 0x3C03801C\n\t.word 0x24637C6C\n\t.word 0xAC430030\n\t.L801A59A8:\n\t.word 0x92420029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2420029\n\t.L801A59B8:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x138 */
 
-__asm__(".globl func_801A59DC\nfunc_801A59DC:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x2842001F\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A5A08:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
+void func_801A59DC(u8 *a) {
+    if (*(s16 *)(a + 0x24) >= 0x1F) {
+        *(u16 *)(a + 0x26) |= 0x1;
+        a[0x29]++;
+    }
+}
+
 
 void func_801A5A10(void) {
 }
