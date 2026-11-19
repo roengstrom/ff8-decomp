@@ -103,7 +103,17 @@ void func_801A0C20(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
 }
 
-__asm__(".globl func_801A0C58\nfunc_801A0C58:\n\t.word 0x24021000\n\t.word 0xA4820000\n\t.word 0xA4800006\n\t.word 0xA480000C\n\t.word 0xA4800002\n\t.word 0xA4820008\n\t.word 0xA480000E\n\t.word 0xA4800004\n\t.word 0xA480000A\n\t.word 0x03E00008\n\t.word 0xA4820010"); /* 0x2C */
+void func_801A0C58(u16 *arg0) {
+    arg0[0] = 0x1000;
+    arg0[3] = 0;
+    arg0[6] = 0;
+    arg0[1] = 0;
+    arg0[4] = 0x1000;
+    arg0[7] = 0;
+    arg0[2] = 0;
+    arg0[5] = 0;
+    arg0[8] = 0x1000;
+}
 
 void func_801A0C84(MATRIX *m, s32 angle) {
     EffectRotScratch *rot = func_800B3698(sizeof(EffectRotScratch));
