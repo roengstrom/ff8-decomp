@@ -1500,7 +1500,14 @@ __asm__(".globl func_801A57C8\nfunc_801A57C8:\n\t.word 0x00003021\n\t.word 0x3C0
 
 __asm__(".globl func_801A5820\nfunc_801A5820:\n\t.word 0x00003821\n\t.word 0x3C02800F\n\t.word 0x2442F738\n\t.word 0x24460028\n\t.word 0x00401821\n\t.L801A5834:\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00021202\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0xACC50000\n\t.word 0xA4640002\n\t.L801A5854:\n\t.word 0x24C6002C\n\t.word 0x24E70001\n\t.word 0x28E20003\n\t.word 0x1440FFF4\n\t.word 0x2463002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 
-__asm__(".globl func_801A5870\nfunc_801A5870:\n\t.word 0x3C02800F\n\t.word 0x2443F738\n\t.word 0x8C620084\n\t.word 0x00000000\n\t.word 0x30420100\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0xAC6500AC\n\t.word 0xA4640086\n\t.L801A5894:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2C */
+void func_801A5870(s16 arg0, s32 arg1) {
+    BattleTint *tint = D_800EF738;
+
+    if (*(u32 *)&tint[3].unk000 & 0x100) {
+        *(u32 *)&tint[3].r = (u32)arg1;
+        tint[3].level = arg0;
+    }
+}
 
 u8 *func_801A589C(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     u8 *gfx;
