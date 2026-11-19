@@ -1191,7 +1191,13 @@ void func_801AEEFC(EffectEntity *entity) {
     entity->pc++;
 }
 
-__asm__(".globl func_801AEF48\nfunc_801AEF48:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x24420200\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420600\n\t.word 0x14400006\n\t.word 0x2465F738\n\t.word 0x90820029\n\t.word 0x24030600\n\t.word 0xA483001C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AEF84:\n\t.word 0x24030003\n\t.L801AEF88:\n\t.word 0x9482001C\n\t.word 0x2463FFFF\n\t.word 0xA4A20002\n\t.word 0x0461FFFC\n\t.word 0x24A5002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801AEF48(u8 *a0) {
+    u8 *q = D_800EF738;
+    s16 v = *(u16 *)(a0 + 0x1C) + 0x200;
+    *(u16 *)(a0 + 0x1C) = v;
+    if (v >= 0x600) { a0[0x29]++; *(u16 *)(a0 + 0x1C) = 0x600; }
+    { s32 i; for (i = 3; i >= 0; i--) { *(u16 *)(q + 2) = *(u16 *)(a0 + 0x1C); q += 0x2C; } }
+}
 
 __asm__(".globl func_801AEFA4\nfunc_801AEFA4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680C9\n\t.word 0x24040003\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AEFD4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
 

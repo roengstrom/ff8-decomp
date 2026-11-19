@@ -296,7 +296,13 @@ s16 func_801A1A58(u8 *arg0) {
     return diff / 2;
 }
 
-__asm__(".globl func_801A1A88\nfunc_801A1A88:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x94430050\n\t.word 0x94450048\n\t.word 0x94440054\n\t.word 0x9442004C\n\t.word 0x00651823\n\t.word 0x00822023\n\t.word 0x00031C00\n\t.word 0x00033403\n\t.word 0x00042400\n\t.word 0x00042C03\n\t.word 0x00A6102A\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x000417C2\n\t.word 0x080686B6\n\t.word 0x00A21021\n\t.L801A1AD0:\n\t.word 0x000317C2\n\t.word 0x00C21021\n\t.L801A1AD8:\n\t.word 0x03E00008\n\t.word 0x00021043"); /* 0x58 */
+s32 func_801A1A88(u8 *a0) {
+    u8 *p = *(u8 **)(a0 + 0x14);
+    s16 d1 = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
+    s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
+    if (d1 > d2) { return d1 / 2; }
+    return d2 / 2;
+}
 
 s16 func_801A1AE0(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
