@@ -863,7 +863,12 @@ __asm__(".globl func_801A8478\nfunc_801A8478:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801A84CC\nfunc_801A84CC:\n\t.word 0x3C02801B\n\t.word 0x8C438F08\n\t.word 0x00000000\n\t.word 0x84620046\n\t.word 0x00000000\n\t.word 0x28420033\n\t.word 0x14400006\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A8500:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3C */
 
-__asm__(".globl func_801A8508\nfunc_801A8508:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C06808A\n\t.word 0x24040002\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A8538:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
+extern s32 func_801A0228(s32);
+void func_801A8508(EffectEntity *arg0) {
+    if (func_801A0228(2) != 0) {
+        arg0->pc++;
+    }
+}
 
 typedef struct {
     u8 pad[0x26];
