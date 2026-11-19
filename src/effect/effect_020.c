@@ -671,7 +671,12 @@ __asm__(".section .rodata\n\tD_801A6DD0:\n\t.word func_801A6498\n\t.word func_80
 
 __asm__(".globl func_801A6784\nfunc_801A6784:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x24841AE0\n\t.word 0x24A566D0\n\t.word 0x24060078\n\t.word 0xAFBF0014\n\t.word 0x0C06873A\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 
-__asm__(".globl func_801A67D4\nfunc_801A67D4:\n\t.word 0x84830024\n\t.word 0x2402001E\n\t.word 0x14620008\n\t.word 0x00000000\n\t.word 0x8C820010\n\t.word 0x00000000\n\t.word 0xA0400063\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A6800:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
+void func_801A67D4(u8* arg0) {
+    if (*(s16*)(arg0 + 0x24) == 0x1E) {
+        *(u8*)(*(u8**)(arg0 + 0x10) + 0x63) = 0;
+        arg0[0x29] = (u8)(arg0[0x29] + 1);
+    }
+}
 
 /** @brief Hand the current animation part to battle, then stop and advance. */
 void func_801A6808(EffectEntity *entity) {

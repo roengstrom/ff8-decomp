@@ -1299,7 +1299,11 @@ void func_801B1864(EffectEntity *arg0) {
     }
 }
 
-__asm__(".globl func_801B18C0\nfunc_801B18C0:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x28420046\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801B18E4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2C */
+void func_801B18C0(void *arg0) {
+    if ((*(s16 *)((u8 *)(arg0) + 0x24)) >= 0x46) {
+        (*(u8 *)((u8 *)(arg0) + 0x29)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0x29)) + 1);
+    }
+}
 
 /** @brief Lower pos.vx by 0x100, stop at zero, and copy it to four tints. */
 void func_801B18EC(EffectEntity *arg0) {
