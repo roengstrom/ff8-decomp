@@ -1342,9 +1342,15 @@ void func_801B2044(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801B207C\nfunc_801B207C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680D6\n\t.word 0x24040001\n\t.word 0x1040000A\n\t.word 0x3C04801E\n\t.word 0x24841404\n\t.word 0x3C02801B\n\t.word 0x8C454E68\n\t.word 0x0C06C24A\n\t.word 0x00003021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B20C0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
-
 extern void func_801B0928(u8 *, u8 *, s32);
+extern u8 D_801E1404[];
+void func_801B207C(u8 *arg0) {
+    if (func_801A0358(1)) {
+        func_801B0928(D_801E1404, D_801B4E68, 0);
+        arg0[0x29] = arg0[0x29] + 1;
+    }
+}
+
 extern u8 D_801E144C[];
 void func_801B20D4(u8 *arg0) {
     if (func_801B03DC() == 1) {

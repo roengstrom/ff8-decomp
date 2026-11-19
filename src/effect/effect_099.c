@@ -1741,7 +1741,11 @@ void func_801A2528(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A256C\nfunc_801A256C:\n\t.word 0x3C02801D\n\t.word 0x8C42DD54\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x84420166\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00808021\n\t.word 0x0C0640A2\n\t.word 0x24040001\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A25B0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+void func_801A256C(u8 *arg0) {
+    if (*(s16 *)((u8 *)D_801CDD54 + 0x166) == 0 && func_80190288(1) != 0) {
+        arg0[0x29] = arg0[0x29] + 1;
+    }
+}
 
 void func_801A25C4(u8 *arg0) {
     if (func_80190350(2) != 0) {
