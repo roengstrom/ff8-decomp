@@ -1203,7 +1203,14 @@ __asm__(".globl func_801AEC74\nfunc_801AEC74:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801AECB8\nfunc_801AECB8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680C3\n\t.word 0x24040001\n\t.word 0x10400009\n\t.word 0x3C04801B\n\t.word 0x2484F720\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AECF8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
 
-__asm__(".globl func_801AED0C\nfunc_801AED0C:\n\t.word 0x3C02801B\n\t.word 0x8C42F71C\n\t.word 0x00000000\n\t.word 0x84420046\n\t.word 0x00000000\n\t.word 0x28420004\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AED3C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
+#include "common.h"
+
+extern void * D_801AF71C;
+void func_801AED0C(u8 *arg0) {
+    if (*(s16 *)((u8 *)D_801AF71C + 0x46) >= 4) {
+        arg0[0x29]++;
+    }
+}
 
 __asm__(".globl func_801AED44\nfunc_801AED44:\n\t.word 0x3C02801B\n\t.word 0x8C43F71C\n\t.word 0x00000000\n\t.word 0x84620046\n\t.word 0x00000000\n\t.word 0x28420024\n\t.word 0x14400006\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AED78:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3C */
 

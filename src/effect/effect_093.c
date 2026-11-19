@@ -1321,7 +1321,7 @@ void func_801AEF98(u8 *arg0) {
 }
 
 void func_801AEFDC(u8 *arg0) {
-    extern s32 func_801A0344(s32);
+
     if (func_801A0344(1) != 0) { arg0[0x29]++; }
 }
 

@@ -812,7 +812,7 @@ extern void func_801A87E4(u8*);
 extern void func_801A7A48(u8*);
 extern void func_801A7C58(u8*);
 extern void func_801A7418(u8*);
-extern void func_801A6914(u8*);
+
 
 void func_801A7518(u8* arg0) {
     typedef struct { u8 pad[0x62]; s16 unk62; } E;
@@ -995,7 +995,7 @@ s32 func_801A9BD0(u8* arg0) {
     typedef void (*Fn)(u8*);
     typedef struct { Fn f0, f1, f2; } FT;
     extern FT D_801AA554;
-    extern void func_801A3220(u8*);
+
     FT t = D_801AA554;
     ((Fn*)&t)[arg0[0x29]](arg0);
     (*(u16*)(arg0 + 0x24))++;
@@ -1037,7 +1037,7 @@ s32 func_801A9CEC(u8* arg0) {
     typedef void (*Fn)(u8*);
     typedef struct { Fn f0, f1, f2; } FT;
     extern FT D_801AA560;
-    extern void func_801A3220(u8*);
+
     FT t = D_801AA560;
     ((Fn*)&t)[arg0[0x29]](arg0);
     (*(u16*)(arg0 + 0x24))++;
@@ -1075,7 +1075,7 @@ s32 func_801A9E38(u8* arg0) {
     typedef void (*Fn)(u8*);
     typedef struct { Fn f0, f1, f2; } FT;
     extern FT D_801AA56C;
-    extern void func_801A3220(u8*);
+
     FT t = D_801AA56C;
     ((Fn*)&t)[arg0[0x29]](arg0);
     (*(u16*)(arg0 + 0x24))++;
@@ -1089,8 +1089,8 @@ s32 func_801A9E38(u8* arg0) {
 }
 
 void func_801A9ED8(u8* arg0) {
-    extern void func_801A95E8(u8*, void*, s32, s16, s16, s16);
-    extern s32 func_801A9E38(u8*);
+
+
     extern u8 D_801D533C;
     func_801A95E8(arg0, func_801A9E38, &D_801D533C, 0, 0x2D, 0);
     arg0[0x29]++;
@@ -1121,10 +1121,10 @@ s32 func_801A9FF4(u8* arg0) {
     typedef struct { u8 pad[0x24]; s16 unk24; } E;
     extern FT D_801AA578;
     FT t = D_801AA578;
-    extern void func_801A33D4(EffectEntity*);
+
     extern void func_801A3764(u8*);
-    extern void func_800C4764(u8*, s32, s32);
-    extern void func_801A3220(u8*);
+
+
     extern u8 D_801AA5B4;
     func_801A33D4(arg0);
     func_801A3764(arg0);
@@ -1159,7 +1159,7 @@ __asm__(".globl func_801AA0F8\nfunc_801AA0F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 void func_801AA188(u8* arg0) {
     extern void func_801A3248(void*, void*, s32, u8*);
-    extern s32 func_801A9FF4(u8*);
+
     extern u8 D_801D530C;
     arg0[0x63] = 1;
     func_801A3248(&D_801D530C, func_801A9FF4, 0x58, arg0);
@@ -1180,7 +1180,7 @@ void func_801AA1E0(u8* arg0) {
 
 void func_801AA244(u8* arg0) {
     extern void func_801A3248(void*, void*, s32, u8*);
-    extern s32 func_801A9CEC(u8*);
+
     extern u8 D_801D487C;
     u16 temp = *(u16*)(arg0 + 0x60) - 1;
     *(u16*)(arg0 + 0x60) = temp;
