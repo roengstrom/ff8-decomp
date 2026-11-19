@@ -899,7 +899,27 @@ void func_801AAE60(void *arg0, u16 arg1) {
     d->unk30 = sarg;
 }
 
-__asm__(".globl func_801AAE9C\nfunc_801AAE9C:\n\t.word 0x8C850000\n\t.word 0x8C830004\n\t.word 0x14A00004\n\t.word 0x3C02801E\n\t.word 0x8C42D630\n\t.word 0x0806ABAF\n\t.word 0xAC43002C\n\t.L801AAEB8:\n\t.word 0xACA30004\n\t.L801AAEBC:\n\t.word 0x14600004\n\t.word 0x3C02801E\n\t.word 0x8C42D630\n\t.word 0x0806ABB5\n\t.word 0xAC450030\n\t.L801AAED0:\n\t.word 0xAC650000\n\t.L801AAED4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
+typedef struct S {
+    struct S *unk0;
+    struct S *unk4;
+} S;
+
+void func_801AAE9C(S *arg0) {
+    extern s16 *D_801DD630;
+    S *a = arg0->unk0;
+    S *v = arg0->unk4;
+
+    if (a == 0) {
+        *(S **)((u8 *)D_801DD630 + 0x2C) = v;
+    } else {
+        a->unk4 = v;
+    }
+    if (v == 0) {
+        *(S **)((u8 *)D_801DD630 + 0x30) = a;
+    } else {
+        v->unk0 = a;
+    }
+}
 
 void func_801AAEDC(void) {
     extern s16 * D_801DD630;

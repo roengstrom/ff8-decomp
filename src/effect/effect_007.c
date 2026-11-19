@@ -746,7 +746,30 @@ void func_801A86B0(void *arg0, u16 arg1) {
     d->unk30 = sarg;
 }
 
-__asm__(".globl func_801A86EC\nfunc_801A86EC:\n\t.word 0x8C850000\n\t.word 0x8C830004\n\t.word 0x14A00004\n\t.word 0x3C02801D\n\t.word 0x8C427C9C\n\t.word 0x0806A1C3\n\t.word 0xAC43002C\n\t.L801A8708:\n\t.word 0xACA30004\n\t.L801A870C:\n\t.word 0x14600004\n\t.word 0x3C02801D\n\t.word 0x8C427C9C\n\t.word 0x0806A1C9\n\t.word 0xAC450030\n\t.L801A8720:\n\t.word 0xAC650000\n\t.L801A8724:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
+void func_801A86EC(void *arg0) {
+    typedef struct S {
+        struct S *unk0;
+        struct S *unk4;
+        u8 pad[0x24];
+        struct S *unk2C;
+        struct S *unk30;
+    } S;
+    extern S *D_801D7C9C;
+    S *node = (S *)arg0;
+    S *prev = node->unk0;
+    S *next = node->unk4;
+
+    if (prev == 0) {
+        D_801D7C9C->unk2C = next;
+    } else {
+        prev->unk4 = next;
+    }
+    if (next == 0) {
+        D_801D7C9C->unk30 = prev;
+    } else {
+        next->unk0 = prev;
+    }
+}
 
 void func_801A872C(void) {
     extern s16 * D_801D7C9C;

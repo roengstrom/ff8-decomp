@@ -999,7 +999,11 @@ void func_801A91AC(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A91E0\nfunc_801A91E0:\n\t.word 0x90820028\n\t.word 0x00000000\n\t.word 0x10400007\n\t.word 0x3C02801B\n\t.word 0x8C4297AC\n\t.word 0x00000000\n\t.word 0x8443004C\n\t.word 0x24020001\n\t.word 0x14620005\n\t.word 0x00000000\n\t.L801A9208:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A9218:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
+void func_801A91E0(u8 *arg0) {
+    if ((*(u8 *)((u8 *)arg0 + 0x28) == 0) || (*(s16 *)((u8 *)D_801A97AC + 0x4C) == 1)) {
+        arg0[0x29]++;
+    }
+}
 
 void func_801A9220(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x10);

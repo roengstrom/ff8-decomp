@@ -487,7 +487,23 @@ void func_801A7DF8(void *arg0, u16 arg1) {
     d->unk30 = sarg;
 }
 
-__asm__(".globl func_801A7E34\nfunc_801A7E34:\n\t.word 0x8C850000\n\t.word 0x8C830004\n\t.word 0x14A00004\n\t.word 0x3C02801E\n\t.word 0x8C42CC4C\n\t.word 0x08069F95\n\t.word 0xAC43002C\n\t.L801A7E50:\n\t.word 0xACA30004\n\t.L801A7E54:\n\t.word 0x14600004\n\t.word 0x3C02801E\n\t.word 0x8C42CC4C\n\t.word 0x08069F9B\n\t.word 0xAC450030\n\t.L801A7E68:\n\t.word 0xAC650000\n\t.L801A7E6C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
+void func_801A7E34(u8 *arg0) {
+    extern s16 *D_801DCC4C;
+    void **temp_v1;
+    void *temp_a1;
+    temp_a1 = *(void **)(arg0 + 0x0);
+    temp_v1 = *(void ***)(arg0 + 0x4);
+    if (temp_a1 == 0) {
+        *(void **)((u8 *)D_801DCC4C + 0x2C) = temp_v1;
+    } else {
+        *(void **)((u8 *)temp_a1 + 0x4) = temp_v1;
+    }
+    if (temp_v1 == 0) {
+        *(void **)((u8 *)D_801DCC4C + 0x30) = temp_a1;
+        return;
+    }
+    *temp_v1 = temp_a1;
+}
 
 void func_801A7E74(void) {
     extern s16 * D_801DCC4C;

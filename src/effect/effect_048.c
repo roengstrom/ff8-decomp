@@ -462,7 +462,25 @@ void func_801A86D0(void *arg0, u16 arg1) {
     d->unk30 = sarg;
 }
 
-__asm__(".globl func_801A870C\nfunc_801A870C:\n\t.word 0x8C850000\n\t.word 0x8C830004\n\t.word 0x14A00004\n\t.word 0x3C02801E\n\t.word 0x8C42FE18\n\t.word 0x0806A1CB\n\t.word 0xAC43002C\n\t.L801A8728:\n\t.word 0xACA30004\n\t.L801A872C:\n\t.word 0x14600004\n\t.word 0x3C02801E\n\t.word 0x8C42FE18\n\t.word 0x0806A1D1\n\t.word 0xAC450030\n\t.L801A8740:\n\t.word 0xAC650000\n\t.L801A8744:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
+extern s16 * D_801DFE18;
+
+void func_801A870C(u8 *arg0) {
+    u8 *a1;
+    u8 *v1;
+
+    a1 = *(u8 **)(arg0 + 0x0);
+    v1 = *(u8 **)(arg0 + 0x4);
+    if (a1 == 0) {
+        *(u8 **)((u8 *)D_801DFE18 + 0x2C) = v1;
+    } else {
+        *(u8 **)(a1 + 0x4) = v1;
+    }
+    if (v1 == 0) {
+        *(u8 **)((u8 *)D_801DFE18 + 0x30) = a1;
+    } else {
+        *(u8 **)(v1 + 0x0) = a1;
+    }
+}
 
 void func_801A874C(void) {
     extern s16 * D_801DFE18;

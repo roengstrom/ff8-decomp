@@ -74,7 +74,15 @@ void func_801A0A14(s16 arg0, u8 *arg1) {
 
 __asm__(".globl func_801A0A88\nfunc_801A0A88:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00030\n\t.word 0x00808021\n\t.word 0xAFB10034\n\t.word 0xAFBF0038\n\t.word 0x86040000\n\t.word 0x0C068285\n\t.word 0x00A08821\n\t.word 0x86040004\n\t.word 0x0C0106B5\n\t.word 0x02202821\n\t.word 0x86040002\n\t.word 0x0C068268\n\t.word 0x27A50010\n\t.word 0x27A40010\n\t.word 0x0C0100DD\n\t.word 0x02202821\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
 
-__asm__(".globl func_801A0AE4\nfunc_801A0AE4:\n\t.word 0x24021000\n\t.word 0x0045001A\n\t.word 0x00001012\n\t.word 0x8883000B\n\t.word 0x98830008\n\t.word 0x8885000F\n\t.word 0x9885000C\n\t.word 0xA8830003\n\t.word 0xB8830000\n\t.word 0xA8850007\n\t.word 0xB8850004\n\t.word 0xA480000E\n\t.word 0x03E00008\n\t.word 0xA4820016"); /* 0x38 */
+void func_801A0AE4(u8 *arg0, s32 arg1) {
+    typedef struct { u32 x; u32 y; } __attribute__((packed)) Unaligned8;
+    register s32 q asm("v0");
+
+    q = 0x1000 / arg1;
+    *(Unaligned8 *)(u8 *)(arg0 + 0x0) = *(Unaligned8 *)(u8 *)(arg0 + 0x8);
+    *(u16 *)(arg0 + 0xE) = 0;
+    *(u16 *)(arg0 + 0x16) = q;
+}
 
 __asm__(".globl func_801A0B1C\nfunc_801A0B1C:\n\t.word 0x9483000E\n\t.word 0x94820016\n\t.word 0x00000000\n\t.word 0x00621821\n\t.word 0xA483000E\n\t.word 0x00031C00\n\t.word 0x00031C03\n\t.word 0x24021000\n\t.word 0x00431023\n\t.word 0x48824000\n\t.word 0x24820008\n\t.word 0x944C0000\n\t.word 0x944D0002\n\t.word 0x944E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x9485000E\n\t.word 0x00000000\n\t.word 0x48854000\n\t.word 0x24820010\n\t.word 0x944C0000\n\t.word 0x944D0002\n\t.word 0x944E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA48C0000\n\t.word 0xA48D0002\n\t.word 0xA48E0004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA4 */
 
