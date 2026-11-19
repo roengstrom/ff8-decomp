@@ -1364,6 +1364,12 @@ void func_801A4064(SVECTOR *angles, MATRIX *out) {
 
 #include "psxsdk/libgte.h"
 
+typedef long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+
+
 void OuterProduct12(VECTOR *, VECTOR *, VECTOR *);
 
 typedef struct {
@@ -1544,7 +1550,26 @@ void func_801A5814(void) {
     } while (var_a1 < 7);
 }
 
-__asm__(".globl func_801A5850\nfunc_801A5850:\n\t.word 0x00003021\n\t.word 0x3C02800F\n\t.word 0x2444F2D0\n\t.word 0x3C02801C\n\t.word 0x24458CE0\n\t.L801A5864:\n\t.word 0x94830000\n\t.word 0x00000000\n\t.word 0x30620002\n\t.word 0x10400006\n\t.word 0x3063FFFB\n\t.word 0x94A20000\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x00621825\n\t.word 0xA4830000\n\t.L801A588C:\n\t.word 0x2484009C\n\t.word 0x24C60001\n\t.word 0x28C20007\n\t.word 0x1440FFF2\n\t.word 0x24A50004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+extern u8 D_800EF2D0__b3alias[] __asm__("D_800EF2D0");
+extern u8 D_801B8CE0__b3alias[] __asm__("D_801B8CE0");
+
+void func_801A5850(void) {
+    s32 i;
+    u8 *p;
+    u8 *q;
+    i = 0;
+    p = (u8 *)D_800EF2D0__b3alias;
+    q = D_801B8CE0__b3alias;
+    for (; i < 7; p += 0x9C, i++, q += 4) {
+        u16 v = *(u16 *)p;
+        if (v & 2) {
+            v &= ~4;
+            v |= *(u16 *)q & 4;
+            *(u16 *)p = v;
+        }
+    }
+}
+
 
 u8 *func_801A58A8(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     u8 *gfx;

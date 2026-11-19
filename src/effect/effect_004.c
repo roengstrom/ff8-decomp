@@ -613,7 +613,15 @@ void func_801A5654(UnkStruct *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A5668\nfunc_801A5668:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24020001\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x24849AC4\n\t.word 0x24A5551C\n\t.word 0x2406005C\n\t.word 0x02003821\n\t.word 0xAFBF0014\n\t.word 0x0C06826D\n\t.word 0xA2020063\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+void func_801A5668(u8 *a0) {
+    extern u8 D_801C9AC4__b3alias[] __asm__("D_801C9AC4");
+    extern void func_801A551C__b3alias(void) __asm__("func_801A551C");
+    extern void func_801A09B4__b3alias(void *, void *, s32, void *) __asm__("func_801A09B4");
+    a0[0x63] = 1;
+    func_801A09B4__b3alias(D_801C9AC4__b3alias, func_801A551C__b3alias, 0x5C, a0);
+    a0[0x29]++;
+}
+
 
 __asm__(".globl func_801A56C0\nfunc_801A56C0:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400005\n\t.word 0x24630001\n\t.word 0x90820029\n\t.word 0xA083002A\n\t.word 0x080695C1\n\t.word 0x2442FFFF\n\t.L801A56F8:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.L801A5704:\n\t.word 0xA0820029\n\t.L801A5708:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 

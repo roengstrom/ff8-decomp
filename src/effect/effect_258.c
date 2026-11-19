@@ -4,6 +4,12 @@
  */
 #include "common.h"
 
+typedef long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+
+
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C009B3C\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x24420518\n\t.word 0x3C03801C\n\t.word 0xAC626B10\n\t.word 0x3C02801B\n\t.word 0x24421EB0\n\t.word 0x02002021\n\t.word 0x24636B10\n\t.word 0x0C068023\n\t.word 0xAC620004\n\t.word 0x0C06BEC8\n\t.word 0x3C10801C\n\t.word 0x0C06BC0F\n\t.word 0x26106B00\n\t.word 0x02002021\n\t.word 0x3C05801C\n\t.word 0x24A56AF0\n\t.word 0x24060010\n\t.word 0x0C02CA80\n\t.word 0x24070001\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A50BAC\n\t.word 0x02001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
 
 void func_801A008C(u8 *arg0) {
@@ -1608,7 +1614,19 @@ void func_801AD5D4(void) {
     *(u16 *)((u8 *)((u8 *)D_801C7090) + 0x9A) = temp_v1;
 }
 
-__asm__(".globl func_801AD604\nfunc_801AD604:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801C\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x8E037094\n\t.word 0x8C447074\n\t.word 0xAFBF0014\n\t.word 0x84620002\n\t.word 0x00000000\n\t.word 0xAC8200F0\n\t.word 0x84620004\n\t.word 0x0C06901D\n\t.word 0xAC8200F4\n\t.word 0x8E027094\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0xAE027094\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+extern void func_801A4074__b3alias(void *) __asm__("func_801A4074");
+extern u8 *D_801C7074__b3alias __asm__("D_801C7074");
+extern u8 *D_801C7094__b3alias __asm__("D_801C7094");
+
+void func_801AD604(void) {
+    u8 *a0 = D_801C7074__b3alias;
+    u8 *v1 = D_801C7094__b3alias;
+    *(s32 *)(a0 + 0xF0) = *(s16 *)(v1 + 0x2);
+    *(s32 *)(a0 + 0xF4) = *(s16 *)(v1 + 0x4);
+    func_801A4074__b3alias(a0);
+    D_801C7094__b3alias = D_801C7094__b3alias + 6;
+}
+
 
 void func_801AD65C(void) {
 }

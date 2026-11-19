@@ -1044,7 +1044,16 @@ void func_801A8AAC(UnkStruct28c *arg0) {
     }
 }
 
-__asm__(".globl func_801A8AD4\nfunc_801A8AD4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24020001\n\t.word 0x3C04801D\n\t.word 0x3C05801B\n\t.word 0x24845B70\n\t.word 0x24A589C4\n\t.word 0x24060058\n\t.word 0x02003821\n\t.word 0xAFBF0014\n\t.word 0x0C06847F\n\t.word 0xA2020063\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+extern u8 D_801D5B70__b3alias[] __asm__("D_801D5B70");
+extern void func_801A89C4__b3alias(void) __asm__("func_801A89C4");
+extern s32 func_801A11FC__b3alias(u8 *, void *, s32, u8 *) __asm__("func_801A11FC");
+
+void func_801A8AD4(u8 *arg0) {
+    arg0[0x63] = 1;
+    func_801A11FC__b3alias(D_801D5B70__b3alias, func_801A89C4__b3alias, 0x58, arg0);
+    arg0[0x29]++;
+}
+
 
 __asm__(".globl func_801A8B2C\nfunc_801A8B2C:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x14400013\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400009\n\t.word 0x24620001\n\t.word 0xA082002A\n\t.word 0x9082002E\n\t.word 0x90830029\n\t.word 0x24420001\n\t.word 0x2463FFFF\n\t.word 0xA082002E\n\t.word 0x0806A2E1\n\t.word 0xA0830029\n\t.L801A8B74:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A8B84:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
 

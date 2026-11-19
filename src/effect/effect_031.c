@@ -945,7 +945,16 @@ void func_801ACCE0(UnkStruct29 *arg0) {
 
 __asm__(".globl func_801ACCF4\nfunc_801ACCF4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400017\n\t.word 0x3C04801F\n\t.word 0x8C82B140\n\t.word 0x3C03801F\n\t.word 0xAC62B3E0\n\t.word 0x24420438\n\t.word 0x3C03801F\n\t.word 0xAC62B3E4\n\t.word 0x34038340\n\t.word 0xAC82B140\n\t.word 0x00431021\n\t.word 0x0C06A7C8\n\t.word 0xAC82B140\n\t.word 0x3C04801F\n\t.word 0x3C05801B\n\t.word 0x2484B3D0\n\t.word 0x24A5A494\n\t.word 0x24060040\n\t.word 0x0C068328\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801ACD6C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
 
-__asm__(".globl func_801ACD80\nfunc_801ACD80:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24020001\n\t.word 0x3C04801F\n\t.word 0x3C05801B\n\t.word 0x2484BE60\n\t.word 0x24A5CB84\n\t.word 0x24060058\n\t.word 0x02003821\n\t.word 0xAFBF0014\n\t.word 0x0C068328\n\t.word 0xA2020063\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+extern u8 D_801EBE60__b3alias[] __asm__("D_801EBE60");
+extern void func_801ACB84__b3alias(void) __asm__("func_801ACB84");
+extern s32 func_801A0CA0__b3alias(u8 *, void *, s32, u8 *) __asm__("func_801A0CA0");
+
+void func_801ACD80(u8 *arg0) {
+    arg0[0x63] = 1;
+    func_801A0CA0__b3alias(D_801EBE60__b3alias, func_801ACB84__b3alias, 0x58, arg0);
+    arg0[0x29]++;
+}
+
 
 __asm__(".globl func_801ACDD8\nfunc_801ACDD8:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x14400014\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400009\n\t.word 0x24620001\n\t.word 0xA082002A\n\t.word 0x9082002E\n\t.word 0x90830029\n\t.word 0x24420001\n\t.word 0x2463FFFF\n\t.word 0xA082002E\n\t.word 0x0806B38D\n\t.word 0xA0830029\n\t.L801ACE20:\n\t.word 0x90820029\n\t.word 0x2403000A\n\t.word 0xA4830060\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801ACE34:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
 

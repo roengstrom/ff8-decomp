@@ -410,7 +410,18 @@ void func_801A4EF4(void) {
 
 __asm__(".section .rodata\n\tD_801A5BD0:\n\t.word func_801A4E24\n\t.word func_801A4E44\n\t.word func_801A4E64\n\t.word func_801A4E84\n\t.word func_801A4E98\n\t.word func_801A4EB8\n\t.word func_801A4ED8\n\t.word func_801A4EF4\n\t.section .text\n\t.globl func_801A4EFC\n\tfunc_801A4EFC:\n\t.word 0x27BDFFC8\n\t.word 0xAFB00030\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0034\n\t.word 0x24465BD0\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x8CC40010\n\t.word 0x8CC50014\n\t.word 0xAFA3001C\n\t.word 0xAFA40020\n\t.word 0xAFA50024\n\t.word 0x8CC30018\n\t.word 0x8CC4001C\n\t.word 0xAFA30028\n\t.word 0xAFA4002C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA6020040\n\t.word 0x3C039249\n\t.word 0x34632493\n\t.word 0x00430018\n\t.word 0x02002021\n\t.word 0x96060050\n\t.word 0x00021FC3\n\t.word 0x24C60001\n\t.word 0x00003810\n\t.word 0x00E22821\n\t.word 0x00052883\n\t.word 0x00A32823\n\t.word 0x000518C0\n\t.word 0x00651823\n\t.word 0x00431023\n\t.word 0x00C23021\n\t.word 0x30C60007\n\t.word 0x0C068E65\n\t.word 0xA6060050\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068243\n\t.word 0x02002021\n\t.word 0x08069403\n\t.word 0x24020002\n\t.L801A5008:\n\t.word 0x00001021\n\t.L801A500C:\n\t.word 0x8FBF0034\n\t.word 0x8FB00030\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x12C + table */
 
-__asm__(".globl func_801A5020\nfunc_801A5020:\n\t.word 0x90820048\n\t.word 0x90830049\n\t.word 0x24420020\n\t.word 0xA0820048\n\t.word 0x9082004A\n\t.word 0x24630020\n\t.word 0xA0830049\n\t.word 0x90830048\n\t.word 0x24420020\n\t.word 0x2C630080\n\t.word 0x14600008\n\t.word 0xA082004A\n\t.word 0x90830029\n\t.word 0x24020080\n\t.word 0xA0820048\n\t.word 0xA0820049\n\t.word 0xA082004A\n\t.word 0x24630001\n\t.word 0xA0830029\n\t.L801A506C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
+void func_801A5020(u8 *a0) {
+    a0[0x48] += 0x20;
+    a0[0x49] += 0x20;
+    a0[0x4A] += 0x20;
+    if (a0[0x48] >= 0x80) {
+        a0[0x48] = 0x80;
+        a0[0x49] = 0x80;
+        a0[0x4A] = 0x80;
+        a0[0x29]++;
+    }
+}
+
 
 void func_801A5074(void) {
 }
@@ -471,7 +482,15 @@ void func_801A590C(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A5920\nfunc_801A5920:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24020001\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x24849F64\n\t.word 0x24A557C8\n\t.word 0x2406005C\n\t.word 0x02003821\n\t.word 0xAFBF0014\n\t.word 0x0C06824D\n\t.word 0xA2020063\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+void func_801A5920(u8 *a0) {
+    extern u8 D_801C9F64__b3alias[] __asm__("D_801C9F64");
+    extern void func_801A57C8__b3alias(void) __asm__("func_801A57C8");
+    extern void func_801A0934__b3alias(void *, void *, s32, void *) __asm__("func_801A0934");
+    a0[0x63] = 1;
+    func_801A0934__b3alias(D_801C9F64__b3alias, func_801A57C8__b3alias, 0x5C, a0);
+    a0[0x29]++;
+}
+
 
 __asm__(".globl func_801A5978\nfunc_801A5978:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400005\n\t.word 0x24630001\n\t.word 0x90820029\n\t.word 0xA083002A\n\t.word 0x0806966F\n\t.word 0x2442FFFF\n\t.L801A59B0:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.L801A59BC:\n\t.word 0xA0820029\n\t.L801A59C0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 
