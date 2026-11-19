@@ -295,7 +295,36 @@ __asm__(".globl func_80197B60\nfunc_80197B60:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
 
 __asm__(".globl func_80197D30\nfunc_80197D30:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00030\n\t.word 0x00A08021\n\t.word 0xAFB10034\n\t.word 0x00C08821\n\t.word 0xAFBF0038\n\t.word 0x8C850064\n\t.word 0x24840040\n\t.word 0x86030006\n\t.word 0x27A60010\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x8CA50000\n\t.word 0x00021100\n\t.word 0x00A22821\n\t.word 0x0C00FF09\n\t.word 0x24A50020\n\t.word 0x27A20010\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0xCA000000\n\t.word 0xCA010004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA62C0000\n\t.word 0xA62D0002\n\t.word 0xA62E0004\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
 
-__asm__(".globl func_80197DFC\nfunc_80197DFC:\n\t.word 0x24021000\n\t.word 0x00461023\n\t.word 0x48824000\n\t.word 0x948C0000\n\t.word 0x948D0002\n\t.word 0x948E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48864000\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x3C03800E\n\t.word 0x24633D78\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA46C0000\n\t.word 0xA46D0002\n\t.word 0xA46E0004\n\t.word 0x48824000\n\t.word 0x24840006\n\t.word 0x948C0000\n\t.word 0x948D0002\n\t.word 0x948E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48864000\n\t.word 0x24A50006\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x3C03800E\n\t.word 0x24633D70\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA46C0000\n\t.word 0xA46D0002\n\t.word 0xA46E0004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF8 */
+extern s16 D_800E3D70[];
+extern s16 D_800E3D78[];
+
+/**
+ * @brief GTE-interpolate two packed short vectors into scratchpad slots.
+ *
+ * @param a  First frame (three packed s16 components).
+ * @param b  Second frame.
+ * @param t  Interpolation weight (0x1000 = all of @p b).
+ */
+void func_80197DFC(s16 *a, s16 *b, s32 t) {
+    s32 s = ONE - t;
+
+    gte_lddp(s);
+    gte_ldsv(a);
+    gte_gpf1();
+    gte_lddp(t);
+    gte_ldsv(b);
+    gte_gpl1();
+    gte_stsv(&D_800E3D78);
+    gte_lddp(s);
+    a += 3;
+    gte_ldsv(a);
+    gte_gpf1();
+    gte_lddp(t);
+    b += 3;
+    gte_ldsv(b);
+    gte_gpl1();
+    gte_stsv(&D_800E3D70);
+}
 
 __asm__(".globl func_80197EF4\nfunc_80197EF4:\n\t.word 0x24080200\n\t.word 0x2409FFFF\n\t.word 0x3C03801A\n\t.word 0x2402000F\n\t.word 0x00441023\n\t.word 0x3C07801A\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0xA4623DBC\n\t.word 0x24020001\n\t.word 0x00821004\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4E23DBE\n\t.word 0x3C02801A\n\t.word 0xA4453DC0\n\t.word 0x3C02801A\n\t.word 0xA4463DC2\n\t.word 0x3C02801A\n\t.word 0x8C423E14\n\t.word 0x3C03801A\n\t.word 0xA0603DAC\n\t.word 0x24424C5C\n\t.word 0x00401821\n\t.word 0x3C02801A\n\t.word 0xAC433DB4\n\t.L80197F60:\n\t.word 0xA4690006\n\t.word 0x2508FFFF\n\t.word 0x1500FFFD\n\t.word 0x24630018\n\t.word 0x3C02801A\n\t.word 0x8C423E14\n\t.word 0x24080040\n\t.word 0x24427C5C\n\t.word 0x00401821\n\t.word 0x3C02801A\n\t.word 0xAC433DB8\n\t.L80197F8C:\n\t.word 0xAC600000\n\t.word 0x2508FFFF\n\t.word 0x1500FFFD\n\t.word 0x24630030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
 
