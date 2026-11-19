@@ -328,3 +328,4 @@ func_801AEFE8 = 0x801AEFE8; // type:func
 func_801AF038 = 0x801AF038; // type:func
 func_801AF07C = 0x801AF07C; // type:func
 func_801AF26C = 0x801AF26C; // type:func
+D_801E4F8C = 0x801E4F8C; // type:u32

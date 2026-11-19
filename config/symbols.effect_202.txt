@@ -348,3 +348,4 @@ func_801A23B4 = 0x801A23B4; // type:func
 func_801A2404 = 0x801A2404; // type:func
 func_801A2448 = 0x801A2448; // type:func
 func_801A2638 = 0x801A2638; // type:func
+D_801BBE20 = 0x801BBE20; // type:u32

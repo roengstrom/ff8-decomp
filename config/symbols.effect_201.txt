@@ -333,3 +333,4 @@ func_8019F44C = 0x8019F44C; // type:func
 func_8019F49C = 0x8019F49C; // type:func
 func_8019F4E0 = 0x8019F4E0; // type:func
 func_8019F6D0 = 0x8019F6D0; // type:func
+D_801B1878 = 0x801B1878; // type:u32
