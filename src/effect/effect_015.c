@@ -586,7 +586,16 @@ void func_801A9778(u8 *arg0, u8 *arg1) {
     }
 }
 
-__asm__(".globl func_801A97A8\nfunc_801A97A8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0x24424D88\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x24020005\n\t.word 0xA6020052\n\t.word 0x0C011F3D\n\t.word 0xA6000054\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA6020042\n\t.word 0x92030029\n\t.word 0x30420FFF\n\t.word 0xA6020044\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_801A97A8(u8 *arg0) {
+
+    extern u8 D_801D4D88[];
+    *(u8 **)(arg0 + 0x4C) = D_801D4D88;
+    *(u16 *)(arg0 + 0x52) = 5;
+    *(u16 *)(arg0 + 0x54) = 0;
+    *(u16 *)(arg0 + 0x42) = rand() & 0xFFF;
+    *(u16 *)(arg0 + 0x44) = rand() & 0xFFF;
+    arg0[0x29]++;
+}
 
 void func_801A9808(u8 *a) {
     if (((s32 (*)(void))func_801A9730)()) {

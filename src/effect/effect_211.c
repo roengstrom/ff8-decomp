@@ -156,7 +156,37 @@ __asm__(".globl func_801A0FB4\nfunc_801A0FB4:\n\t.word 0x3C02801F\n\t.word 0x8C4
 
 __asm__(".globl func_801A1030\nfunc_801A1030:\n\t.word 0x00002821\n\t.word 0x3086007F\n\t.word 0x3C02801F\n\t.word 0x244784A8\n\t.L801A1040:\n\t.word 0x00E51021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x3043007F\n\t.word 0x10660004\n\t.word 0x24A80001\n\t.word 0x08068410\n\t.word 0x24A50001\n\t.L801A1060:\n\t.word 0x24A80001\n\t.L801A1064:\n\t.word 0x00E81021\n\t.word 0x90430000\n\t.word 0x240200FF\n\t.word 0x306600FF\n\t.word 0x10C20004\n\t.word 0x00E51021\n\t.word 0xA0430000\n\t.word 0x08068418\n\t.word 0x01002821\n\t.L801A1088:\n\t.word 0x00E51821\n\t.word 0x3C02801F\n\t.word 0x24478E28\n\t.word 0x00002821\n\t.word 0x3C02801F\n\t.word 0xA0660000\n\t.word 0x8C438484\n\t.word 0x3082007F\n\t.word 0x8C630090\n\t.word 0x00021200\n\t.word 0x00431021\n\t.word 0x94430012\n\t.word 0x00E51021\n\t.L801A10BC:\n\t.word 0x84460000\n\t.word 0x00000000\n\t.word 0x14660003\n\t.word 0x00000000\n\t.word 0x08068439\n\t.word 0xA4400000\n\t.L801A10D4:\n\t.word 0x24A50002\n\t.word 0x28A20080\n\t.word 0x1440FFF7\n\t.word 0x00E51021\n\t.L801A10E4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
 
-__asm__(".globl func_801A10EC\nfunc_801A10EC:\n\t.word 0x00001821\n\t.word 0x3C02801F\n\t.word 0x24468528\n\t.L801A10F8:\n\t.word 0x00C31021\n\t.word 0x90450000\n\t.word 0x240200FF\n\t.word 0x10A2000F\n\t.word 0x30A2007F\n\t.word 0x10440004\n\t.word 0x24650001\n\t.word 0x0806843E\n\t.word 0x24630001\n\t.L801A111C:\n\t.word 0x24650001\n\t.L801A1120:\n\t.word 0x00C51021\n\t.word 0x90440000\n\t.word 0x240200FF\n\t.word 0x10820004\n\t.word 0x00C31021\n\t.word 0xA0440000\n\t.word 0x08068447\n\t.word 0x00A01821\n\t.L801A1140:\n\t.word 0xA0440000\n\t.L801A1144:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+extern u8 D_801E8528[];
+extern u8 D_801E8528[];
+extern void func_801A10EC(s32 arg0);
+
+void func_801A10EC(s32 arg0) {
+    s32 i, j;
+    u8 *base;
+    u8 c, c2;
+
+    i = 0;
+    base = ((u8 *)D_801E8528);
+loop:
+    c = base[i];
+    if (c == 0xFF) return;
+    if ((c & 0x7F) != arg0) {
+        i++;
+        goto loop;
+    }
+    j = i + 1;
+shift:
+    c2 = base[j];
+    if (c2 != 0xFF) {
+        base[i] = c2;
+        i = j;
+        j = i + 1;
+        goto shift;
+    }
+    base[i] = c2;
+    return;
+}
+
 
 extern u8 D_801E8528[];
 void func_801A114C(s32 arg0) {
@@ -1669,7 +1699,7 @@ __asm__(".globl func_801B0AD4\nfunc_801B0AD4:\n\t.word 0x3C02801F\n\t.word 0x3C0
 
 extern u8 *D_801E8480;
 extern s32 D_801E849C;
-extern void func_801A10EC(u8);
+extern void func_801A10EC(s32 arg0);
 void func_801B0AFC(void) {
     func_801A10EC(D_801E8480[0x42]);
     D_801E849C += 0x2;
@@ -1678,7 +1708,7 @@ void func_801B0AFC(void) {
 
 extern u8 *D_801E8480;
 extern s32 D_801E849C;
-extern void func_801A10EC(u8);
+extern void func_801A10EC(s32 arg0);
 void func_801B0B38(void) {
     func_801A10EC(D_801E8480[0x42]);
     D_801E849C += 0x2;
