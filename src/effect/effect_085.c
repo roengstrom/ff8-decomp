@@ -1458,7 +1458,11 @@ __asm__(".globl func_801B1100\nfunc_801B1100:\n\t.word 0x84820024\n\t.word 0x000
 
 __asm__(".globl func_801B115C\nfunc_801B115C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x3C03800F\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9622001C\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA622001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400008\n\t.word 0x2470F738\n\t.word 0x24021000\n\t.word 0x0C0680E1\n\t.word 0xA622001C\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L801B11B4:\n\t.word 0x24030003\n\t.L801B11B8:\n\t.word 0x9622001C\n\t.word 0x2463FFFF\n\t.word 0xA6020002\n\t.word 0x0461FFFC\n\t.word 0x2610002C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
 
-__asm__(".globl func_801B11E4\nfunc_801B11E4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680D1\n\t.word 0x24040006\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x0C0680EE\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B121C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_801B11E4(u8 *a0) {
+    extern void func_801A03B8(void);
+    if (func_801A0344(6)) { func_801A03B8(); a0[0x29]++; }
+}
+
 
 /** @brief Lower pos.vx by 0x100, stop at zero, and copy it to four tints. */
 void func_801B1230(EffectEntity *arg0) {
