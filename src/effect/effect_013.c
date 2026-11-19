@@ -450,7 +450,17 @@ __asm__(".section .rodata\n\tD_801A6BD4:\n\t.word func_801A5ED8\n\t.word func_80
 
 __asm__(".globl func_801A604C\nfunc_801A604C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0x3C04801E\n\t.word 0x3C05801E\n\t.word 0x3C06801E\n\t.word 0x3C07801E\n\t.word 0x2484E760\n\t.word 0x24A5A8E0\n\t.word 0xAFBF0020\n\t.word 0xAFB00018\n\t.word 0x9222002D\n\t.word 0x24C68970\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x02028021\n\t.word 0xAFB00010\n\t.word 0x9222002D\n\t.word 0x24E789A0\n\t.word 0x0C068436\n\t.word 0xAFA20014\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x34420008\n\t.word 0xA6220026\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0x34420004\n\t.word 0xA6020000\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
 
-__asm__(".globl func_801A60FC\nfunc_801A60FC:\n\t.word 0x3C02801E\n\t.word 0x2443E760\n\t.word 0x946200CE\n\t.word 0x00000000\n\t.word 0x24420200\n\t.word 0xA46200CE\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400006\n\t.word 0x24021000\n\t.word 0xA46200CE\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A613C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+void func_801A60FC(u8 *a) {
+    typedef struct { u8 pad[0xCE]; u16 v; } S;
+    extern S D_801DE760;
+    S *p = &D_801DE760;
+    u16 v = p->v + 0x200;
+    p->v = v;
+    if ((s16)v >= 0x1000) {
+        p->v = 0x1000;
+        *(u8*)(a + 0x29) = *(u8*)(a + 0x29) + 1;
+    }
+}
 
 void func_801A6144(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= 0x1C) {
