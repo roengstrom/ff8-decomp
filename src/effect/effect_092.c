@@ -1224,7 +1224,16 @@ void func_801AA058(void) {
 
 __asm__(".globl func_801AA060\nfunc_801AA060:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801B\n\t.word 0x8C42A7A0\n\t.word 0xAFBF0010\n\t.word 0x84430040\n\t.word 0x24020001\n\t.word 0x1462000C\n\t.word 0x00803821\n\t.word 0x3C04801E\n\t.word 0x2484D180\n\t.word 0x3C05801B\n\t.word 0x24A59AEC\n\t.word 0x0C0684EB\n\t.word 0x24060154\n\t.word 0x00402021\n\t.word 0x3C05801D\n\t.word 0x24A537F8\n\t.word 0x0C06A03E\n\t.word 0x24060003\n\t.L801AA0AC:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
 
-__asm__(".globl func_801AA0BC\nfunc_801AA0BC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C06A2B2\n\t.word 0x00808021\n\t.word 0x3C04801E\n\t.word 0x24849490\n\t.word 0x3C05801B\n\t.word 0x24A59FA0\n\t.word 0x24060048\n\t.word 0x0C0684EB\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
+extern void func_801A8AC8(u8*);
+extern s32 func_801A9FA0(void);
+extern void func_801A13AC(u8*, void*, s32, u8*);
+extern u8 D_801D9490;
+void func_801AA0BC(u8 *arg0) {
+    func_801A8AC8(arg0);
+    func_801A13AC(&D_801D9490, func_801A9FA0, 0x48, arg0);
+    arg0[0x29]++;
+}
+; /* 0x54 */
 
 __asm__(".globl func_801AA110\nfunc_801AA110:\n\t.word 0x3C02801B\n\t.word 0x8C42A7A0\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x84430048\n\t.word 0x24020001\n\t.word 0x14620013\n\t.word 0x00808021\n\t.word 0x9203002A\n\t.word 0x9205002B\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x8E03000C\n\t.word 0x00052040\n\t.word 0x8C630004\n\t.word 0x00852021\n\t.word 0x00431021\n\t.word 0x8C420008\n\t.word 0x000420C0\n\t.word 0x0C02FF87\n\t.word 0x00442021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AA17C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
 
