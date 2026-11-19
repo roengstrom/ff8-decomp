@@ -1356,7 +1356,11 @@ void func_801B33FC(EffectEntity *entity) {
 
 __asm__(".globl func_801B3448\nfunc_801B3448:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x24420180\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420A00\n\t.word 0x14400006\n\t.word 0x2465F738\n\t.word 0x90820029\n\t.word 0x24030A00\n\t.word 0xA483001C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801B3484:\n\t.word 0x24030003\n\t.L801B3488:\n\t.word 0x9482001C\n\t.word 0x2463FFFF\n\t.word 0xA4A20002\n\t.word 0x0461FFFC\n\t.word 0x24A5002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
 
-__asm__(".globl func_801B34A4\nfunc_801B34A4:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x2842001F\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801B34C8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2C */
+void func_801B34A4(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) >= 0x1F) {
+        arg0[0x29]++;
+    }
+}
 
 /** @brief Lower pos.vx by 0x100, stop at zero, and copy it to four tints. */
 void func_801B34D0(EffectEntity *arg0) {

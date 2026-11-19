@@ -64,7 +64,13 @@ void func_80191664(void) {
     *p = rand();
 }
 
-__asm__(".globl func_80191690\nfunc_80191690:\n\t.word 0x3C058019\n\t.word 0x3C028019\n\t.word 0x8CA47DD0\n\t.word 0x244279D0\n\t.word 0x308300FF\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x24840001\n\t.word 0x03E00008\n\t.word 0xACA47DD0"); /* 0x2C */
+extern u32 D_801979D0[];
+u32 func_80191690(void) {
+    s32 idx = D_80197DD0;
+    u32 v = D_801979D0[idx & 0xFF];
+    D_80197DD0 = idx + 1;
+    return v;
+}
 
 extern u16 D_80198C24;
 extern void *func_800B2A84(void *pool, s32 task);
