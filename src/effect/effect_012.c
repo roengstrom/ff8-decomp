@@ -72,7 +72,15 @@ void func_801A0A14(s16 arg0, u8 *arg1) {
     *(u16 *)(arg1 + 0x10) = cos;
 }
 
-__asm__(".globl func_801A0A88\nfunc_801A0A88:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00030\n\t.word 0x00808021\n\t.word 0xAFB10034\n\t.word 0xAFBF0038\n\t.word 0x86040000\n\t.word 0x0C068285\n\t.word 0x00A08821\n\t.word 0x86040004\n\t.word 0x0C0106B5\n\t.word 0x02202821\n\t.word 0x86040002\n\t.word 0x0C068268\n\t.word 0x27A50010\n\t.word 0x27A40010\n\t.word 0x0C0100DD\n\t.word 0x02202821\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A0A88(s16 *arg0, u8 *arg1) {
+    extern s32 RotMatrixZ(s32, void *);
+    extern void *MulMatrix2(void *, void *);
+    RotMatDecomp m;
+    func_801A0A14(arg0[0], arg1);
+    RotMatrixZ(arg0[2], arg1);
+    func_801A09A0(arg0[1], &m);
+    MulMatrix2(&m, arg1);
+}
 
 void func_801A0AE4(u8 *arg0, s32 arg1) {
     typedef struct { u32 x; u32 y; } __attribute__((packed)) Unaligned8;

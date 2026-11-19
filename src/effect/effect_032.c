@@ -207,7 +207,13 @@ s16 func_801A13A8(u8 *arg0) {
     return diff / 2;
 }
 
-__asm__(".globl func_801A13D8\nfunc_801A13D8:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x94430050\n\t.word 0x94450048\n\t.word 0x94440054\n\t.word 0x9442004C\n\t.word 0x00651823\n\t.word 0x00822023\n\t.word 0x00031C00\n\t.word 0x00033403\n\t.word 0x00042400\n\t.word 0x00042C03\n\t.word 0x00A6102A\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x000417C2\n\t.word 0x0806850A\n\t.word 0x00A21021\n\t.L801A1420:\n\t.word 0x000317C2\n\t.word 0x00C21021\n\t.L801A1428:\n\t.word 0x03E00008\n\t.word 0x00021043"); /* 0x58 */
+s32 func_801A13D8(u8 *a0) {
+    u8 *p = *(u8 **)(a0 + 0x14);
+    s16 d1 = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
+    s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
+    if (d1 > d2) { return d1 / 2; }
+    return d2 / 2;
+}
 
 s16 func_801A1430(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -542,7 +548,15 @@ void func_801A39CC(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A39E0\nfunc_801A39E0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x1440000B\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x248424E0\n\t.word 0x24A535B8\n\t.word 0x24060040\n\t.word 0x0C0682D3\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A3A28:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A39E0(u8 *arg0) {
+    extern u8 D_801D24E0[];
+    extern void func_801A35B8(void);
+    extern s32 func_801A0B4C(u8 *, void *, s32, u8 *);
+    if (arg0[0x28] == 0) {
+        func_801A0B4C(D_801D24E0, func_801A35B8, 0x40, arg0);
+        arg0[0x29]++;
+    }
+}
 
 extern u8 D_801D2750__b3alias[] __asm__("D_801D2750");
 extern void func_801A38A8__b3alias(void) __asm__("func_801A38A8");

@@ -238,7 +238,13 @@ s16 func_801A2544(u8 *arg0) {
     return diff / 2;
 }
 
-__asm__(".globl func_801A2574\nfunc_801A2574:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x94430050\n\t.word 0x94450048\n\t.word 0x94440054\n\t.word 0x9442004C\n\t.word 0x00651823\n\t.word 0x00822023\n\t.word 0x00031C00\n\t.word 0x00033403\n\t.word 0x00042400\n\t.word 0x00042C03\n\t.word 0x00A6102A\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x000417C2\n\t.word 0x08068971\n\t.word 0x00A21021\n\t.L801A25BC:\n\t.word 0x000317C2\n\t.word 0x00C21021\n\t.L801A25C4:\n\t.word 0x03E00008\n\t.word 0x00021043"); /* 0x58 */
+s32 func_801A2574(u8 *a0) {
+    u8 *p = *(u8 **)(a0 + 0x14);
+    s16 d1 = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
+    s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
+    if (d1 > d2) { return d1 / 2; }
+    return d2 / 2;
+}
 
 s16 func_801A25CC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -777,7 +783,14 @@ void func_801A6988(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A699C\nfunc_801A699C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x1440000B\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x248405A0\n\t.word 0x24A55918\n\t.word 0x24060040\n\t.word 0x0C06873A\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A69E4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A699C(u8 *arg0) {
+    extern u8 D_801D05A0[];
+    extern void func_801A5918(void);
+    if (arg0[0x28] == 0) {
+        func_801A1CE8(&D_801D05A0, func_801A5918, 0x40, arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801A69F8(u8 *arg0) {
     extern u8 D_801D0810;
