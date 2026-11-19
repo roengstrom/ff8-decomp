@@ -257,4 +257,263 @@ EffectTri *NAME(Build34 *s, u32 *ot, s32 otShift, EffectTri *poly) {            
     return (EffectTri *)prim;                                                      \
 }
 
+/** @name Gouraud emitter flags -- @ref Build34::flags. */
+#define EFFECT_EMIT_G_SEMITRANS 0x2
+#define EFFECT_EMIT_G_OPAQUE    0x8
+#define EFFECT_EMIT_G_TWO_SIDED 0x20
+#define EFFECT_EMIT_G_DEPTH_CUE 0x80
+
+/** @brief The gouraud triangle an emitter writes; seven words plus its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ u32 rgb1;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ u32 rgb2;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+} EffectGouraudTri; /* 0x1C */
+
+/** @brief The gouraud quad an emitter writes; nine words plus its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ u32 rgb1;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ u32 rgb2;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+    /* 0x1C */ u32 rgb3;
+    /* 0x20 */ u16 x3;
+    /* 0x22 */ u16 y3;
+} EffectGouraudQuad; /* 0x24 */
+
+/** @brief One gouraud triangle in the mesh stream: three corner colours. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u8 pad00A[2];
+    /* 0x0C */ u32 colour1;
+    /* 0x10 */ u32 colour2;
+} EffectEmitGouraudTri; /* 0x14 */
+
+/** @brief One gouraud quad in the mesh stream: four corner colours. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u16 idx3;
+    /* 0x0C */ u32 colour1;
+    /* 0x10 */ u32 colour2;
+    /* 0x14 */ u32 colour3;
+} EffectEmitGouraudQuad; /* 0x18 */
+
+/** @brief Emit the gouraud triangles the stream cursor points at. */
+#define DEFINE_GOURAUD_TRI_34(NAME)                                                \
+EffectTri *NAME(Build34 *s, u32 *ot, s32 otShift, EffectTri *poly) {               \
+    EffectEmitGouraudTri *tri;                                                     \
+    EffectGouraudTri *prim;                                                        \
+    s32 *cursor;                                                                   \
+    s32 *next;                                                                     \
+    u32 *verts;                                                                    \
+    u32 colour;                                                                    \
+    s32 count;                                                                     \
+    s32 reject;                                                                    \
+    s32 i;                                                                         \
+                                                                                   \
+    i = 0;                                                                         \
+    prim = (EffectGouraudTri *)poly;                                               \
+    cursor = s->cursor;                                                            \
+    verts = s->verts;                                                              \
+    count = cursor[0];                                                             \
+    next = cursor + 1;                                                             \
+    s->cursor = next;                                                              \
+    tri = (EffectEmitGouraudTri *)next;                                            \
+    if (count > 0) {                                                               \
+        do {                                                                       \
+            do {                                                                   \
+                gte_ldv3(&verts[tri->idx0], &verts[tri->idx1], &verts[tri->idx2]); \
+            } while (0);                                                           \
+            gte_rtpt();                                                            \
+            setlen(prim, 6);                                                       \
+            colour = tri->colour0;                                                 \
+            prim->rgb0 = colour;                                                   \
+            gte_stflg(&s->gteFlag);                                                \
+            if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {                         \
+                gte_nclip();                                                       \
+                reject = 0;                                                        \
+                gte_stopz(&s->nclip);                                              \
+                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {        \
+                    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);                   \
+                    gte_avsz3();                                                   \
+                    if (prim->x0 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject = EFFECT_CLIP_X0;                                   \
+                    }                                                              \
+                    if (prim->x1 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject |= EFFECT_CLIP_X1;                                  \
+                    }                                                              \
+                    if (prim->x2 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject |= EFFECT_CLIP_X2;                                  \
+                    }                                                              \
+                    if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y0;                                  \
+                    }                                                              \
+                    if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y1;                                  \
+                    }                                                              \
+                    if (prim->y2 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y2;                                  \
+                    }                                                              \
+                    if ((reject & EFFECT_CLIP_TRI_X) != EFFECT_CLIP_TRI_X &&       \
+                        (reject & EFFECT_CLIP_TRI_Y) != EFFECT_CLIP_TRI_Y) {       \
+                        gte_stotz(&s->otz);                                        \
+                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {                  \
+                            gte_ldrgb3(&tri->colour1, &tri->colour2,               \
+                                       &prim->rgb0);                               \
+                            gte_lddp(s->depth);                                    \
+                            gte_dpct();                                            \
+                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb0);     \
+                        } else {                                                   \
+                            prim->rgb1 = tri->colour1;                             \
+                            prim->rgb2 = tri->colour2;                             \
+                        }                                                          \
+                        if (s->flags & EFFECT_EMIT_G_SEMITRANS) {                  \
+                            prim->rgb0 |= EFFECT_PRIM_CODE(2);                     \
+                        }                                                          \
+                        if (s->flags & EFFECT_EMIT_G_OPAQUE) {                     \
+                            prim->rgb0 &= ~EFFECT_PRIM_CODE(2);                    \
+                        }                                                          \
+                        s->otz += s->unk018;                                       \
+                        if (s->otz < 0) {                                          \
+                            s->otz = 0;                                            \
+                        }                                                          \
+                        addPrim(&ot[s->otz >> otShift], prim);                     \
+                        prim++;                                                    \
+                    }                                                              \
+                }                                                                  \
+            }                                                                      \
+            do {                                                                   \
+                i++;                                                               \
+            } while (0);                                                           \
+            tri++;                                                                 \
+        } while (i < count);                                                       \
+    }                                                                              \
+    s->cursor = (s32 *)tri;                                                        \
+    return (EffectTri *)prim;                                                      \
+}
+
+/** @brief Emit the gouraud quads the stream cursor points at. */
+#define DEFINE_GOURAUD_QUAD_34(NAME)                                               \
+EffectTri *NAME(Build34 *s, u32 *ot, s32 otShift, EffectTri *poly) {               \
+    EffectEmitGouraudQuad *quad;                                                   \
+    EffectGouraudQuad *prim;                                                       \
+    s32 *cursor;                                                                   \
+    s32 *next;                                                                     \
+    u32 *verts;                                                                    \
+    u32 colour;                                                                    \
+    s32 count;                                                                     \
+    s32 reject;                                                                    \
+    s32 i;                                                                         \
+                                                                                   \
+    i = 0;                                                                         \
+    prim = (EffectGouraudQuad *)poly;                                              \
+    cursor = s->cursor;                                                            \
+    verts = s->verts;                                                              \
+    count = cursor[0];                                                             \
+    next = cursor + 1;                                                             \
+    s->cursor = next;                                                              \
+    quad = (EffectEmitGouraudQuad *)next;                                          \
+    if (count > 0) {                                                               \
+        do {                                                                       \
+            gte_ldv3(&verts[quad->idx0], &verts[quad->idx1], &verts[quad->idx2]);  \
+            gte_rtpt();                                                            \
+            setlen(prim, 8);                                                       \
+            colour = quad->colour0;                                                \
+            prim->rgb0 = colour;                                                   \
+            gte_stflg(&s->gteFlag);                                                \
+            if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {                         \
+                gte_nclip();                                                       \
+                reject = 0;                                                        \
+                gte_stopz(&s->nclip);                                              \
+                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {        \
+                    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);                   \
+                    gte_ldv0(&verts[quad->idx3]);                                  \
+                    gte_rtps();                                                    \
+                    if (prim->x0 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject = EFFECT_CLIP_X0;                                   \
+                    }                                                              \
+                    if (prim->x1 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject |= EFFECT_CLIP_X1;                                  \
+                    }                                                              \
+                    if (prim->x2 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject |= EFFECT_CLIP_X2;                                  \
+                    }                                                              \
+                    if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y0;                                  \
+                    }                                                              \
+                    if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y1;                                  \
+                    }                                                              \
+                    if (prim->y2 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y2;                                  \
+                    }                                                              \
+                    gte_stsxy(&prim->x3);                                          \
+                    gte_avsz4();                                                   \
+                    if (prim->x3 >= EFFECT_EMIT_CLIP_X) {                          \
+                        reject |= EFFECT_CLIP_X3;                                  \
+                    }                                                              \
+                    if (prim->y3 >= EFFECT_EMIT_CLIP_Y) {                          \
+                        reject |= EFFECT_CLIP_Y3;                                  \
+                    }                                                              \
+                    if ((reject & EFFECT_CLIP_QUAD_X) != EFFECT_CLIP_QUAD_X &&     \
+                        (reject & EFFECT_CLIP_QUAD_Y) != EFFECT_CLIP_QUAD_Y) {     \
+                        gte_stotz(&s->otz);                                        \
+                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {                  \
+                            gte_ldrgb3(&quad->colour1, &quad->colour2,             \
+                                       &quad->colour3);                            \
+                            gte_lddp(s->depth);                                    \
+                            gte_dpct();                                            \
+                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb3);     \
+                            gte_ldrgb(&prim->rgb0);                                \
+                            gte_dpcs();                                            \
+                            gte_strgb(&prim->rgb0);                                \
+                        } else {                                                   \
+                            prim->rgb1 = quad->colour1;                            \
+                            prim->rgb2 = quad->colour2;                            \
+                            prim->rgb3 = quad->colour3;                            \
+                        }                                                          \
+                        if (s->flags & EFFECT_EMIT_G_SEMITRANS) {                  \
+                            prim->rgb0 |= EFFECT_PRIM_CODE(2);                     \
+                        }                                                          \
+                        if (s->flags & EFFECT_EMIT_G_OPAQUE) {                     \
+                            prim->rgb0 &= ~EFFECT_PRIM_CODE(2);                    \
+                        }                                                          \
+                        s->otz += s->unk018;                                       \
+                        if (s->otz < 0) {                                          \
+                            s->otz = 0;                                            \
+                        }                                                          \
+                        addPrim(&ot[s->otz >> otShift], prim);                     \
+                        prim++;                                                    \
+                    }                                                              \
+                }                                                                  \
+            }                                                                      \
+            do {                                                                   \
+                i++;                                                               \
+            } while (0);                                                           \
+            quad++;                                                                \
+        } while (i < count);                                                       \
+    }                                                                              \
+    s->cursor = (s32 *)quad;                                                       \
+    return (EffectTri *)prim;                                                      \
+}
+
 #endif /* EFFECT_LIB_EMIT34_H */
