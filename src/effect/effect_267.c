@@ -1194,7 +1194,51 @@ __asm__(".globl func_801AB630\nfunc_801AB630:\n\t.word 0x3C02801C\n\t.word 0x8C4
 
 __asm__(".globl func_801AB768\nfunc_801AB768:\n\t.word 0x00002821\n\t.word 0x3C02801C\n\t.word 0x24097654\n\t.word 0x8C42E294\n\t.word 0x3C03801C\n\t.word 0x24460002\n\t.word 0x3C02801C\n\t.word 0x8C42E274\n\t.word 0x8C63E278\n\t.word 0x8C420044\n\t.word 0x9467004A\n\t.word 0x24480010\n\t.L801AB798:\n\t.word 0x00071400\n\t.word 0x0441000A\n\t.word 0x00000000\n\t.word 0x84C40000\n\t.word 0x00000000\n\t.word 0x10890005\n\t.word 0x01051021\n\t.word 0x8C430000\n\t.word 0x00042200\n\t.word 0x00641821\n\t.word 0xAC430000\n\t.L801AB7C4:\n\t.word 0x24C60002\n\t.L801AB7C8:\n\t.word 0x24A50004\n\t.word 0x28A20010\n\t.word 0x1440FFF1\n\t.word 0x00073840\n\t.word 0x3C02801C\n\t.word 0x03E00008\n\t.word 0xAC46E294"); /* 0x7C */
 
-__asm__(".globl func_801AB7E4\nfunc_801AB7E4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x8E22E274\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C500044\n\t.word 0x3C03801B\n\t.word 0x82020037\n\t.word 0x24633588\n\t.word 0xA6000042\n\t.word 0xA6000044\n\t.word 0xA6000046\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E24E274\n\t.word 0x00000000\n\t.word 0x948200A0\n\t.word 0x94830038\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6020042\n\t.word 0x948200A2\n\t.word 0x3C05801C\n\t.word 0xA6020044\n\t.word 0x948300A4\n\t.word 0x8CA2E294\n\t.word 0x9484003C\n\t.word 0x24420002\n\t.word 0x00641821\n\t.word 0xACA2E294\n\t.word 0xA6030046\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+typedef struct {
+    /* 0x00 */ u8 pad000[0x37];
+    /* 0x37 */ s8 unk37;
+    /* 0x38 */ u8 pad038[0x42 - 0x38];
+    /* 0x42 */ s16 unk42;
+    /* 0x44 */ u16 unk44;
+    /* 0x46 */ s16 unk46;
+} UnkCallback;
+
+typedef struct {
+    /* 0x00 */ u8 pad000[0x38];
+    /* 0x38 */ u16 unk38;
+    /* 0x3A */ u8 pad03A[0x3C - 0x3A];
+    /* 0x3C */ u16 unk3C;
+    /* 0x3E */ u8 pad03E[0x44 - 0x3E];
+    /* 0x44 */ UnkCallback *unk44;
+    /* 0x48 */ u8 pad048[0xA0 - 0x48];
+    /* 0xA0 */ u16 unkA0;
+    /* 0xA2 */ u16 unkA2;
+    /* 0xA4 */ u16 unkA4;
+} UnkState;
+
+extern UnkState *D_801BE274__b1alias __asm__("D_801BE274");
+extern s32 D_801BE294__b1alias __asm__("D_801BE294");
+extern void (*D_801B3588[])(void);
+
+void func_801AB7E4(void) {
+    UnkState **base = &D_801BE274__b1alias;
+    UnkState *first = *base;
+    UnkCallback *p = first->unk44;
+
+    p->unk42 = 0;
+    p->unk44 = 0;
+    p->unk46 = 0;
+    D_801B3588[p->unk37]();
+    {
+        UnkState *state = *base;
+        u16 a4;
+        p->unk42 = state->unkA0 + state->unk38;
+        p->unk44 = state->unkA2;
+        a4 = state->unkA4;
+        D_801BE294__b1alias += 2;
+        p->unk46 = a4 + state->unk3C;
+    }
+}
 
 extern u8 *D_801BE274;
 extern s32 D_801BE294;

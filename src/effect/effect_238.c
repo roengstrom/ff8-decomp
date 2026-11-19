@@ -908,7 +908,25 @@ __asm__(".globl func_801A6E94\nfunc_801A6E94:\n\t.word 0x3C02801E\n\t.word 0x8C4
 
 __asm__(".globl func_801A6FCC\nfunc_801A6FCC:\n\t.word 0x00002821\n\t.word 0x3C02801E\n\t.word 0x24097654\n\t.word 0x8C427514\n\t.word 0x3C03801E\n\t.word 0x24460002\n\t.word 0x3C02801E\n\t.word 0x8C4274F4\n\t.word 0x8C6374F8\n\t.word 0x8C420044\n\t.word 0x9467004A\n\t.word 0x24480010\n\t.L801A6FFC:\n\t.word 0x00071400\n\t.word 0x0441000A\n\t.word 0x00000000\n\t.word 0x84C40000\n\t.word 0x00000000\n\t.word 0x10890005\n\t.word 0x01051021\n\t.word 0x8C430000\n\t.word 0x00042200\n\t.word 0x00641821\n\t.word 0xAC430000\n\t.L801A7028:\n\t.word 0x24C60002\n\t.L801A702C:\n\t.word 0x24A50004\n\t.word 0x28A20010\n\t.word 0x1440FFF1\n\t.word 0x00073840\n\t.word 0x3C02801E\n\t.word 0x03E00008\n\t.word 0xAC467514"); /* 0x7C */
 
-__asm__(".globl func_801A7048\nfunc_801A7048:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0x8E2274F4\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C500044\n\t.word 0x3C03801B\n\t.word 0x82020037\n\t.word 0x2463EDC4\n\t.word 0xA6000042\n\t.word 0xA6000044\n\t.word 0xA6000046\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E2474F4\n\t.word 0x00000000\n\t.word 0x948200A0\n\t.word 0x94830038\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6020042\n\t.word 0x948200A2\n\t.word 0x3C05801E\n\t.word 0xA6020044\n\t.word 0x948300A4\n\t.word 0x8CA27514\n\t.word 0x9484003C\n\t.word 0x24420002\n\t.word 0x00641821\n\t.word 0xACA27514\n\t.word 0xA6030046\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+extern void (*D_801AEDC4[])(void);
+void func_801A7048(void) {
+    u8 *s = *(u8 **)(D_801E74F4 + 0x44);
+    u16 a4;
+    s32 counter;
+    u16 off3c;
+
+    *(s16 *)(s + 0x42) = 0;
+    *(u16 *)(s + 0x44) = 0;
+    *(s16 *)(s + 0x46) = 0;
+    D_801AEDC4[*(s8 *)(s + 0x37)]();
+    *(s16 *)(s + 0x42) = *(u16 *)(D_801E74F4 + 0xA0) + *(u16 *)(D_801E74F4 + 0x38);
+    *(u16 *)(s + 0x44) = *(u16 *)(D_801E74F4 + 0xA2);
+    a4 = *(u16 *)(D_801E74F4 + 0xA4);
+    counter = D_801E7514;
+    off3c = *(u16 *)(D_801E74F4 + 0x3C);
+    D_801E7514 = counter + 2;
+    *(s16 *)(s + 0x46) = a4 + off3c;
+}
 
 extern u8 *D_801E74F4;
 extern s32 D_801E7514;
