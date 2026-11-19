@@ -940,7 +940,11 @@ void func_801A7100(u8 *a0) {
     { s32 i; for (i = 3; i >= 0; i--) { *(u16 *)(q + 2) = *(u16 *)(a0 + 0x1C); q += 0x2C; } }
 }
 
-__asm__(".globl func_801A715C\nfunc_801A715C:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x28420029\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A7180:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2C */
+void func_801A715C(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) >= 0x29) {
+        arg0[0x29]++;
+    }
+}
 
 /** @brief Lower pos.vx by 0x100, stop at zero, and copy it to four tints. */
 void func_801A7188(EffectEntity *arg0) {

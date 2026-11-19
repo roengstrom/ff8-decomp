@@ -20,7 +20,12 @@ s32 *func_801A0000(u8 *arg0) {
     return &D_801E7A84;
 }
 
-__asm__(".globl func_801A0044\nfunc_801A0044:\n\t.word 0x84830026\n\t.word 0x00000000\n\t.word 0x28621101\n\t.word 0x14400003\n\t.word 0x28620600\n\t.word 0x24031100\n\t.word 0x28620600\n\t.L801A0060:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x24030600\n\t.L801A006C:\n\t.word 0x03E00008\n\t.word 0x00601021"); /* 0x30 */
+s32 func_801A0044(s16 *arg0) {
+    s32 v = arg0[0x13];
+    if (v > 0x1100) v = 0x1100;
+    if (v < 0x600) v = 0x600;
+    return v;
+}
 
 void func_801A0074(u16 *arg0) {
     u32 v = 0x1000;

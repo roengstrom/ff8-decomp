@@ -57,7 +57,20 @@ void func_801A09A0(s16 angle, RotMatDecomp *m) {
     m->m[2][2] = cos;
 }
 
-__asm__(".globl func_801A0A14\nfunc_801A0A14:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF0018\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x24031000\n\t.word 0xA6230000\n\t.word 0x00101823\n\t.word 0xA6200002\n\t.word 0xA6200004\n\t.word 0xA6200006\n\t.word 0xA6220008\n\t.word 0xA623000A\n\t.word 0xA620000C\n\t.word 0xA630000E\n\t.word 0xA6220010\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+void func_801A0A14(s16 arg0, u8 *arg1) {
+    s16 sin = rsin(arg0);
+    s16 cos = rcos(arg0);
+
+    *(u16 *)(arg1 + 0x00) = 0x1000;
+    *(u16 *)(arg1 + 0x02) = 0;
+    *(u16 *)(arg1 + 0x04) = 0;
+    *(u16 *)(arg1 + 0x06) = 0;
+    *(u16 *)(arg1 + 0x08) = cos;
+    *(u16 *)(arg1 + 0x0A) = -sin;
+    *(u16 *)(arg1 + 0x0C) = 0;
+    *(u16 *)(arg1 + 0x0E) = sin;
+    *(u16 *)(arg1 + 0x10) = cos;
+}
 
 __asm__(".globl func_801A0A88\nfunc_801A0A88:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00030\n\t.word 0x00808021\n\t.word 0xAFB10034\n\t.word 0xAFBF0038\n\t.word 0x86040000\n\t.word 0x0C068285\n\t.word 0x00A08821\n\t.word 0x86040004\n\t.word 0x0C0106B5\n\t.word 0x02202821\n\t.word 0x86040002\n\t.word 0x0C068268\n\t.word 0x27A50010\n\t.word 0x27A40010\n\t.word 0x0C0100DD\n\t.word 0x02202821\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
 

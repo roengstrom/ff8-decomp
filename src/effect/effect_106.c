@@ -35,9 +35,35 @@ void func_801A1508(s32 *arg0, s32 arg1, s32 arg2) {
 
 __asm__(".globl func_801A152C\nfunc_801A152C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0xAFB10024\n\t.word 0x00A08821\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0xAFBF0028\n\t.word 0x0C02CE58\n\t.word 0x27A70010\n\t.word 0x02002021\n\t.word 0x240500F0\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x27A70018\n\t.word 0x87A20010\n\t.word 0x87A30018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA6220000\n\t.word 0x87A20012\n\t.word 0x87A3001A\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA6220002\n\t.word 0x87A20014\n\t.word 0x87A3001C\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA6220004\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
 
-__asm__(".globl func_801A15C8\nfunc_801A15C8:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB10014\n\t.word 0x00048C00\n\t.word 0x00118C03\n\t.word 0x02202021\n\t.word 0xAFBF0020\n\t.word 0x0C00FB59\n\t.word 0xAFB00010\n\t.word 0x00138400\n\t.word 0x00108403\n\t.word 0x00500018\n\t.word 0x02202021\n\t.word 0x00001812\n\t.word 0x0C00FB8D\n\t.word 0x00038B03\n\t.word 0x00500018\n\t.word 0xA6510004\n\t.word 0x00118823\n\t.word 0xA6400002\n\t.word 0xA6400006\n\t.word 0xA6530008\n\t.word 0xA640000A\n\t.word 0xA651000C\n\t.word 0xA640000E\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6420000\n\t.word 0xA6420010\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
+void func_801A15C8(s16 arg0, u8 *arg1, s16 arg2) {
+    s32 a = (rsin(arg0) * arg2) >> 0xC;
+    s32 b = (rcos(arg0) * arg2) >> 0xC;
 
-__asm__(".globl func_801A1668\nfunc_801A1668:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF0018\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x24031000\n\t.word 0xA6230000\n\t.word 0x00101823\n\t.word 0xA6200002\n\t.word 0xA6200004\n\t.word 0xA6200006\n\t.word 0xA6220008\n\t.word 0xA623000A\n\t.word 0xA620000C\n\t.word 0xA630000E\n\t.word 0xA6220010\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+    *(u16 *)(arg1 + 0x00) = b;
+    *(u16 *)(arg1 + 0x02) = 0;
+    *(u16 *)(arg1 + 0x04) = a;
+    *(u16 *)(arg1 + 0x06) = 0;
+    *(u16 *)(arg1 + 0x08) = arg2;
+    *(u16 *)(arg1 + 0x0A) = 0;
+    *(u16 *)(arg1 + 0x0C) = -a;
+    *(u16 *)(arg1 + 0x0E) = 0;
+    *(u16 *)(arg1 + 0x10) = b;
+}
+
+void func_801A1668(s16 arg0, u8 *arg1) {
+    s16 sin = rsin(arg0);
+    s16 cos = rcos(arg0);
+
+    *(u16 *)(arg1 + 0x00) = 0x1000;
+    *(u16 *)(arg1 + 0x02) = 0;
+    *(u16 *)(arg1 + 0x04) = 0;
+    *(u16 *)(arg1 + 0x06) = 0;
+    *(u16 *)(arg1 + 0x08) = cos;
+    *(u16 *)(arg1 + 0x0A) = -sin;
+    *(u16 *)(arg1 + 0x0C) = 0;
+    *(u16 *)(arg1 + 0x0E) = sin;
+    *(u16 *)(arg1 + 0x10) = cos;
+}
 
 extern s32 rsin(s32);
 extern s32 rcos(s32);

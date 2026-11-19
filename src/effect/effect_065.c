@@ -276,7 +276,23 @@ void func_801A442C(void) {
 
 __asm__(".globl func_801A445C\nfunc_801A445C:\n\t.word 0x00002821\n\t.word 0x3C02801C\n\t.word 0x24449C7C\n\t.word 0x3C02800F\n\t.word 0x2443F2D0\n\t.L801A4470:\n\t.word 0x94620000\n\t.word 0x2463009C\n\t.word 0x24A50001\n\t.word 0xAC820000\n\t.word 0x28A20007\n\t.word 0x1440FFFA\n\t.word 0x24840004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 
-__asm__(".globl func_801A4494\nfunc_801A4494:\n\t.word 0x00002821\n\t.word 0x3C02800F\n\t.word 0x2444F2D0\n\t.L801A44A0:\n\t.word 0x94830000\n\t.word 0x00000000\n\t.word 0x30620002\n\t.word 0x10400002\n\t.word 0x34620004\n\t.word 0xA4820000\n\t.L801A44B8:\n\t.word 0x24A50001\n\t.word 0x28A20007\n\t.word 0x1440FFF7\n\t.word 0x2484009C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3C */
+void func_801A4494(void) {
+    extern u8 D_800EF2D0[];
+    s32 var_a1;
+    u16 *var_a0;
+    u16 temp_v1;
+
+    var_a1 = 0;
+    var_a0 = (u16 *)D_800EF2D0;
+    do {
+        temp_v1 = *var_a0;
+        if (temp_v1 & 2) {
+            *var_a0 = temp_v1 | 4;
+        }
+        var_a1 += 1;
+        var_a0 += 0x4E;
+    } while (var_a1 < 7);
+}
 
 void func_801A44D0(void) {
     extern u8 D_800EF2D0[];
