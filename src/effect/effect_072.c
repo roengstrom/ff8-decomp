@@ -918,7 +918,13 @@ __asm__(".globl func_801A8478\nfunc_801A8478:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801A84D8\nfunc_801A84D8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680BC\n\t.word 0x24040001\n\t.word 0x10400009\n\t.word 0x3C04801B\n\t.word 0x24848F6C\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A8518:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
 
-__asm__(".globl func_801A852C\nfunc_801A852C:\n\t.word 0x3C02801B\n\t.word 0x8C438F68\n\t.word 0x00000000\n\t.word 0x84620046\n\t.word 0x00000000\n\t.word 0x28420024\n\t.word 0x14400006\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A8560:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3C */
+void func_801A852C(u8 *arg0) {
+    extern void *D_801A8F68;
+    if (*(s16 *)((u8 *)D_801A8F68 + 0x46) >= 0x24) {
+        *(s16 *)((u8 *)D_801A8F68 + 0x48) = 1;
+        (*(u8 *)(arg0 + 0x29))++;
+    }
+}
 
 extern s32 func_801A0228(s32);
 void func_801A8568(EffectEntity *arg0) {

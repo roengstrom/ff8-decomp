@@ -1154,7 +1154,16 @@ __asm__(".globl func_8019EE14\nfunc_8019EE14:\n\t.word 0x3C02801C\n\t.word 0x3C0
 
 __asm__(".globl func_8019EE3C\nfunc_8019EE3C:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801C\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x8C4238B0\n\t.word 0x8E0538AC\n\t.word 0xAFBF0014\n\t.word 0x8C44000C\n\t.word 0x0C03126A\n\t.word 0x24A5016A\n\t.word 0x8E0238AC\n\t.word 0x00000000\n\t.word 0xA4400164\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
 
-__asm__(".globl func_8019EE84\nfunc_8019EE84:\n\t.word 0x3C04801C\n\t.word 0x3C02801C\n\t.word 0x8C4238B0\n\t.word 0x8C8338AC\n\t.word 0x8C450008\n\t.word 0x24020001\n\t.word 0xA062016A\n\t.word 0x8C620100\n\t.word 0x8C8438AC\n\t.word 0x00451021\n\t.word 0xAC620100\n\t.word 0x03E00008\n\t.word 0xA4800164"); /* 0x34 */
+void func_8019EE84(void) {
+    u8 *p, *q;
+    s32 val;
+    p = (u8 *)D_801C38AC;
+    val = *(s32 *)(D_801C38B0 + 0x8);
+    *(u8 *)(p + 0x16A) = 1;
+    q = (u8 *)D_801C38AC;
+    *(s32 *)(p + 0x100) += val;
+    *(u16 *)(q + 0x164) = 0;
+}
 
 extern UnkStruct *D_801C38AC;
 

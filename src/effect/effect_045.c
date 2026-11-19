@@ -978,7 +978,14 @@ void func_801A729C(EffectEntity *arg0) {
 
 __asm__(".globl func_801A72E0\nfunc_801A72E0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680BC\n\t.word 0x24040001\n\t.word 0x10400009\n\t.word 0x3C04801A\n\t.word 0x24847B84\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A7320:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
 
-__asm__(".globl func_801A7334\nfunc_801A7334:\n\t.word 0x3C02801A\n\t.word 0x8C437B80\n\t.word 0x00000000\n\t.word 0x84620046\n\t.word 0x00000000\n\t.word 0x28420020\n\t.word 0x14400006\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A7368:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3C */
+extern void * D_801A7B80;
+void func_801A7334(u8 *arg0) {
+    u8 *p = D_801A7B80;
+    if (*(s16 *)(p + 0x46) >= 0x20) {
+        *(s16 *)(p + 0x48) = 1;
+        arg0[0x29]++;
+    }
+}
 
 typedef struct {
     u8 pad[0x26];
