@@ -1373,7 +1373,22 @@ void func_8019F418(u8 *arg0) {
     *(u16 *)(arg0 + 0x1C) = 0xC00;
 }
 
-__asm__(".globl func_8019F430\nfunc_8019F430:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x2442FF40\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x1C400008\n\t.word 0x2465F738\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0xA480001C\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L8019F46C:\n\t.word 0x24030003\n\t.L8019F470:\n\t.word 0x9482001C\n\t.word 0x2463FFFF\n\t.word 0xA4A20002\n\t.word 0x0461FFFC\n\t.word 0x24A5002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_8019F430(u8 *arg0) {
+    typedef struct { u16 a; u16 level; u8 b[0x28]; } BT118;
+    BT118 *tint = (BT118 *)D_800EF738;
+    s32 i;
+    *(u16 *)(arg0 + 0x1C) -= 0xC0;
+    if ((s16)*(u16 *)(arg0 + 0x1C) <= 0) {
+        *(u16 *)(arg0 + 0x1C) = 0;
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+    for (i = 3; i >= 0; i--) {
+        tint->level = *(u16 *)(arg0 + 0x1C);
+        tint++;
+    }
+}
+
 
 void func_8019F48C(void) {
 }
@@ -1519,7 +1534,18 @@ void func_8019FF28(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_8019FF5C\nfunc_8019FF5C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C064094\n\t.word 0x24040006\n\t.word 0x1040000C\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x00000000\n\t.word 0x84440052\n\t.word 0x0C00C22C\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L8019FFA8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_8019FF5C(u8 *arg0) {
+    extern void *D_801A0A44;
+    extern s32 func_80190250(s32);
+    extern void stopVibration(s32);
+
+    if (func_80190250(6)) {
+        stopVibration(*(s16 *)(D_801A0A44 + 0x52));
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
+
 
 void func_8019FFBC(void) {
 }

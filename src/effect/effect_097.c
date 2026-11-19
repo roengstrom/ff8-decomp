@@ -1468,7 +1468,18 @@ void func_8019FA04(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_8019FA38\nfunc_8019FA38:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C064094\n\t.word 0x24040006\n\t.word 0x1040000C\n\t.word 0x3C02801A\n\t.word 0x8C42053C\n\t.word 0x00000000\n\t.word 0x84440052\n\t.word 0x0C00C22C\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L8019FA84:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_8019FA38(u8 *arg0) {
+    extern void *D_801A053C;
+    extern s32 func_80190250(s32);
+    extern void stopVibration(s32);
+
+    if (func_80190250(6)) {
+        stopVibration(*(s16 *)(D_801A053C + 0x52));
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
+
 
 void func_8019FA98(void) {
 }

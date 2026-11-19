@@ -61,7 +61,29 @@ void func_801A0364(void) {
     }
 }
 
-__asm__(".globl func_801A03A4\nfunc_801A03A4:\n\t.word 0x3C02800F\n\t.word 0x2443F2D0\n\t.word 0x00002821\n\t.word 0x3C02801A\n\t.word 0x8C447B80\n\t.L801A03B8:\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400008\n\t.word 0x00000000\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0xAC820020\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x34420004\n\t.word 0xA4620000\n\t.L801A03E8:\n\t.word 0x2463009C\n\t.word 0x24A50001\n\t.word 0x28A20007\n\t.word 0x1440FFF0\n\t.word 0x24840004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_801A03A4(void) {
+    extern void *D_801A7B80;
+
+
+    s32 i;
+    u8 *p;
+    u8 *q;
+    p = ((u8 *)D_800EF2D0);
+    i = 0;
+    q = ((u8 *)D_801A7B80);
+    i = 0;
+    for (;;) {
+        if (*(u16 *)p & 2) {
+            *(u32 *)(q + 0x20) = *(u16 *)p;
+            *(u16 *)p |= 4;
+        }
+        p += 0x9C;
+        q += 4;
+        i++;
+        if (i >= 7) break;
+}
+}
+
 
 void func_801A0404(void) {
     u16 *p = (u16 *)D_800EF2D0;

@@ -74,7 +74,28 @@ static void func_801A990C(EffectMesh *mesh, u32 *ot, s32 otShift,
 
 __asm__(".globl func_801A97F0\nfunc_801A97F0:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB50024\n\t.word 0x00E0A821\n\t.word 0xAFB3001C\n\t.word 0x8FB30040\n\t.word 0xAFB40020\n\t.word 0x8FB40044\n\t.word 0xAFBF0028\n\t.word 0x0C0685DE\n\t.word 0x240500E0\n\t.word 0x3C028010\n\t.word 0x2442A5F0\n\t.word 0xAE02006C\n\t.word 0xAE020070\n\t.word 0x24020140\n\t.word 0xAE120060\n\t.word 0xAE110064\n\t.word 0xAE130068\n\t.word 0xA61400D0\n\t.word 0xA6220018\n\t.word 0x24020080\n\t.word 0xA222001C\n\t.word 0xA222001D\n\t.word 0xA222001E\n\t.word 0x2402FFFF\n\t.word 0xAE350004\n\t.word 0xA6200014\n\t.word 0xA6200016\n\t.word 0xA620001A\n\t.word 0xAE220020\n\t.word 0xA6200024\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
 
-__asm__(".globl func_801A98AC\nfunc_801A98AC:\n\t.word 0x18800014\n\t.word 0x00802821\n\t.L801A98B4:\n\t.word 0x0085001A\n\t.word 0x14A00002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A98C4:\n\t.word 0x2401FFFF\n\t.word 0x14A10004\n\t.word 0x3C018000\n\t.word 0x14810002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A98DC:\n\t.word 0x00001012\n\t.word 0x00A01821\n\t.word 0x00431021\n\t.word 0x00022843\n\t.word 0x00A3182A\n\t.word 0x1460FFF0\n\t.word 0x00A01021\n\t.word 0x0806A641\n\t.word 0x00000000\n\t.L801A9900:\n\t.word 0x00001021\n\t.L801A9904:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+s32 func_801A98AC(s32 a) {
+  register s32 cur asm("a1");
+  register s32 t asm("a1");
+  register s32 cmp asm("v1");
+  s32 q, bcopy;
+  if (a <= 0) goto ret0;
+  cur = a;
+L:
+  __asm__ volatile(".set\tnoreorder\n\t.set\tnoat\n\t"
+       "div $zero,%1,%2\n\tbnez %2,1f\n\tnop\n\t.word 0x0007000D\n"
+       "1:\n\taddiu $at,$zero,-1\n\tbne %2,$at,2f\n\tlui $at,0x8000\n\t"
+       "bne %1,$at,2f\n\tnop\n\t.word 0x0006000D\n2:\n\tmflo %0\n\t"
+       ".set\tat\n\t.set\treorder"
+       : "=&r"(q) : "r"(a), "r"(cur) : "at");
+  bcopy = cur;
+  t = (q + bcopy) >> 1;
+  cmp = t < bcopy;
+  if (cmp) { cur = t; goto L; }
+  return t;
+ret0: return 0;
+}
+
 
 static void func_801A990C(EffectMesh *mesh, u32 *ot, s32 otShift,
                         ShootWarpRender *render) {
@@ -402,7 +423,17 @@ void func_801AC37C(void) {
 
 __asm__(".globl func_801AC384\nfunc_801AC384:\n\t.word 0x27BDFFB0\n\t.word 0xAFB00040\n\t.word 0x00808021\n\t.word 0x27A70010\n\t.word 0x3C02801B\n\t.word 0x2446E524\n\t.word 0x24C80030\n\t.word 0xAFBF0048\n\t.word 0xAFB10044\n\t.L801AC3A8:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x3C03801F\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x24719BC0\n\t.word 0x96020026\n\t.word 0x00000000\n\t.word 0x30420008\n\t.word 0x10400019\n\t.word 0x02202021\n\t.word 0x3C05800F\n\t.word 0x9482007C\n\t.word 0x94830074\n\t.word 0x24A5F36C\n\t.word 0x00431023\n\t.word 0xA4A2001C\n\t.word 0x00021400\n\t.word 0x9483007E\n\t.word 0x94860076\n\t.word 0x00021403\n\t.word 0xACA20054\n\t.word 0x00661823\n\t.word 0xA4A3001E\n\t.word 0x00031C00\n\t.word 0x94820080\n\t.word 0x94860078\n\t.word 0x00031C03\n\t.word 0xACA30058\n\t.word 0x00461023\n\t.word 0xA4A20020\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0C06A908\n\t.word 0xACA2005C\n\t.L801AC46C:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068310\n\t.word 0x02002021\n\t.word 0x0806B12A\n\t.word 0x24020002\n\t.L801AC4A4:\n\t.word 0x00001021\n\t.L801AC4A8:\n\t.word 0x8FBF0048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x13C */
 
-__asm__(".globl func_801AC4C0\nfunc_801AC4C0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420008\n\t.word 0x1440000B\n\t.word 0x3C04801E\n\t.word 0x3C05801B\n\t.word 0x24842300\n\t.word 0x24A5C384\n\t.word 0x240601FC\n\t.word 0x0C06831A\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AC50C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_801AC4C0(u8 *arg0) {
+    extern void func_801AC384(void);
+    extern u8 D_801E2300[];
+    extern void effectSpawnTask();
+
+    if (*(s16 *)(arg0 + 0x24) >= 8) {
+        effectSpawnTask(D_801E2300, func_801AC384, 0x1FC, arg0);
+        arg0[0x29]++;
+    }
+}
+
 
 void func_801AC520(UnkStruct29b *arg0) {
     arg0->unk26 |= 1;
