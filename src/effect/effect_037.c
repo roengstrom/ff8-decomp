@@ -910,7 +910,21 @@ __asm__(".globl func_801AD7C4\nfunc_801AD7C4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801AD928\nfunc_801AD928:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801E\n\t.word 0x2442AFF8\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0xAE02004C\n\t.word 0x2402000A\n\t.word 0xA6020052\n\t.word 0x0C011F3D\n\t.word 0xA6000054\n\t.word 0x30420FFF\n\t.word 0xA6020126\n\t.word 0x8A02001F\n\t.word 0x9A02001C\n\t.word 0x8A030023\n\t.word 0x9A030020\n\t.word 0xAA02008B\n\t.word 0xBA020088\n\t.word 0xAA03008F\n\t.word 0xBA03008C\n\t.word 0x3C02801E\n\t.word 0x244639A8\n\t.word 0x88C30003\n\t.word 0x98C30000\n\t.word 0x88C40007\n\t.word 0x98C40004\n\t.word 0xAA030083\n\t.word 0xBA030080\n\t.word 0xAA040087\n\t.word 0xBA040084\n\t.word 0x24021000\n\t.word 0x26110060\n\t.word 0xA7A00018\n\t.word 0xA7A2001A\n\t.word 0xA7A0001C\n\t.word 0x96020080\n\t.word 0x96030088\n\t.word 0x02202021\n\t.word 0x00431023\n\t.word 0xA7A20010\n\t.word 0x96020082\n\t.word 0x9603008A\n\t.word 0x27A50010\n\t.word 0x00431023\n\t.word 0xA7A20012\n\t.word 0x96020084\n\t.word 0x9603008C\n\t.word 0x27A60018\n\t.word 0x00431023\n\t.word 0x0C0682C9\n\t.word 0xA7A20014\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x02202021\n\t.word 0x304207FF\n\t.word 0x0C068266\n\t.word 0x24450400\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x304201FF\n\t.word 0x92030029\n\t.word 0x24420A00\n\t.word 0xA602012C\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x124 */
 
-__asm__(".globl func_801ADA4C\nfunc_801ADA4C:\n\t.word 0x9483012E\n\t.word 0x9482012C\n\t.word 0x24630030\n\t.word 0x00431021\n\t.word 0xA482012C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400007\n\t.word 0xA483012E\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801ADA8C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+void func_801ADA4C(u8 *a0) {
+    u16 x = *(u16 *)(a0 + 0x12E);
+    u16 y;
+    x = x + 0x30;
+    y = *(u16 *)(a0 + 0x12C) + x;
+    *(u16 *)(a0 + 0x12C) = y;
+    *(u16 *)(a0 + 0x12E) = x;
+    if ((s16)y >= 0x1000) {
+        u16 f = *(u16 *)(a0 + 0x26);
+        u8 g = *(u8 *)(a0 + 0x29);
+        *(u16 *)(a0 + 0x26) = f | 0x5;
+        *(u8 *)(a0 + 0x29) = g + 1;
+    }
+}
+
 
 void func_801ADA94(void) {
 }
