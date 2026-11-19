@@ -494,7 +494,15 @@ __asm__(".globl func_801A9640\nfunc_801A9640:\n\t.word 0x27BDFFC0\n\t.word 0xAFB
 
 __asm__(".globl func_801A9730\nfunc_801A9730:\n\t.word 0x94820050\n\t.word 0x84830052\n\t.word 0x94850052\n\t.word 0x24420001\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0062182A\n\t.word 0x14600003\n\t.word 0x24020001\n\t.word 0x0806A5DC\n\t.word 0x00001021\n\t.L801A9760:\n\t.word 0x94830026\n\t.word 0xA4850050\n\t.word 0x34630004\n\t.word 0xA4830026\n\t.L801A9770:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
 
-__asm__(".globl func_801A9778\nfunc_801A9778:\n\t.word 0x94820050\n\t.word 0x84830052\n\t.word 0x24420001\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0062182A\n\t.word 0x10600002\n\t.word 0x00000000\n\t.word 0xA4800050\n\t.L801A97A0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
+void func_801A9778(u8 *arg0, u8 *arg1) {
+    u16 *counter = (u16 *)(arg0 + 0x50);
+    s32 limit = *(s16 *)(arg0 + 0x52);
+
+    (*counter)++;
+    if (limit < (s16)*counter) {
+        *counter = 0;
+    }
+}
 
 __asm__(".globl func_801A97A8\nfunc_801A97A8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0x24424D88\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x24020005\n\t.word 0xA6020052\n\t.word 0x0C011F3D\n\t.word 0xA6000054\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA6020042\n\t.word 0x92030029\n\t.word 0x30420FFF\n\t.word 0xA6020044\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
 

@@ -256,7 +256,15 @@ __asm__(".globl func_801A3AA0\nfunc_801A3AA0:\n\t.word 0x27BDFFC0\n\t.word 0xAFB
 
 __asm__(".globl func_801A3B90\nfunc_801A3B90:\n\t.word 0x94820050\n\t.word 0x84830052\n\t.word 0x94850052\n\t.word 0x24420001\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0062182A\n\t.word 0x14600003\n\t.word 0x24020001\n\t.word 0x08068EF4\n\t.word 0x00001021\n\t.L801A3BC0:\n\t.word 0x94830026\n\t.word 0xA4850050\n\t.word 0x34630004\n\t.word 0xA4830026\n\t.L801A3BD0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
 
-__asm__(".globl func_801A3BD8\nfunc_801A3BD8:\n\t.word 0x94820050\n\t.word 0x84830052\n\t.word 0x24420001\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0062182A\n\t.word 0x10600002\n\t.word 0x00000000\n\t.word 0xA4800050\n\t.L801A3C00:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
+void func_801A3BD8(u8 *arg0, u8 *arg1) {
+    u16 *counter = (u16 *)(arg0 + 0x50);
+    s32 limit = *(s16 *)(arg0 + 0x52);
+
+    (*counter)++;
+    if (limit < (s16)*counter) {
+        *counter = 0;
+    }
+}
 
 __asm__(".globl func_801A3C08\nfunc_801A3C08:\n\t.word 0x27BDFFE8\n\t.word 0x00803821\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90E3002A\n\t.word 0x8CE4000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x8C830004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90420003\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400021\n\t.word 0x3C04801D\n\t.word 0x24849CF4\n\t.word 0x3C05801A\n\t.word 0x24A53370\n\t.word 0x0C06824D\n\t.word 0x24060050\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C068315\n\t.word 0x2605001C\n\t.word 0x8A02001F\n\t.word 0x9A02001C\n\t.word 0x8A030023\n\t.word 0x9A030020\n\t.word 0xAA02003B\n\t.word 0xBA020038\n\t.word 0xAA03003F\n\t.word 0xBA03003C\n\t.word 0x24020240\n\t.word 0xA6020040\n\t.word 0x24020120\n\t.word 0xA6020042\n\t.word 0x24020140\n\t.word 0xA6020044\n\t.word 0x240200F4\n\t.word 0xA6020046\n\t.word 0x24020020\n\t.word 0xA602004A\n\t.word 0x24020028\n\t.word 0xA602004C\n\t.word 0x24020010\n\t.word 0xA6000048\n\t.word 0xA602004E\n\t.L801A3CD0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
 
