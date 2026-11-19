@@ -1447,7 +1447,11 @@ void func_801AF5A8(UnkStruct5E *arg0) {
     }
 }
 
-__asm__(".globl func_801AF5D0\nfunc_801AF5D0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801B\n\t.word 0x2484FF68\n\t.word 0xAFBF0014\n\t.word 0x0C02CBFE\n\t.word 0x26050062\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
+void func_801AF5D0(s32 a) {
+    extern u8 D_801AFF68[];
+    func_800B2FF8(D_801AFF68, a + 0x62);
+    *(u8 *)(a + 0x29) += 1;
+}
 
 typedef struct {
     u8 pad[0x29];
