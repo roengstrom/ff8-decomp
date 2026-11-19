@@ -413,7 +413,12 @@ __asm__(".section .rodata\n\tD_801A5024:\n\t.word func_801A48DC\n\t.word func_80
 
 __asm__(".globl func_801A4A9C\nfunc_801A4A9C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x3C05801A\n\t.word 0x24A5483C\n\t.word 0x3C06801A\n\t.word 0x24C65138\n\t.word 0x24070808\n\t.word 0xAFB1001C\n\t.word 0x24110001\n\t.word 0xAFBF0020\n\t.word 0xAFA00010\n\t.word 0x0C06912A\n\t.word 0xAFB10014\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A549FC\n\t.word 0x3C06801B\n\t.word 0x24C683E0\n\t.word 0x24070280\n\t.word 0xAFB10010\n\t.word 0x0C06912A\n\t.word 0xAFA00014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
-__asm__(".globl func_801A4B20\nfunc_801A4B20:\n\t.word 0x84830024\n\t.word 0x24020014\n\t.word 0x14620008\n\t.word 0x00000000\n\t.word 0x8C820010\n\t.word 0x00000000\n\t.word 0xA0400063\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A4B4C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
+void func_801A4B20(EffectEntity *entity) {
+    if (entity->unk024 == 20) {
+        entity->unk010->unk063 = 0;
+        entity->pc++;
+    }
+}
 
 __asm__(".globl func_801A4B54\nfunc_801A4B54:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420014\n\t.word 0x14400015\n\t.word 0x00000000\n\t.word 0x9203002A\n\t.word 0x9205002B\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x8E03000C\n\t.word 0x00052040\n\t.word 0x8C630004\n\t.word 0x00852021\n\t.word 0x00431021\n\t.word 0x8C420008\n\t.word 0x000420C0\n\t.word 0x0C02FF87\n\t.word 0x00442021\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A4BC8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
 

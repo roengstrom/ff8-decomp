@@ -3,6 +3,9 @@
  * @brief Blizzaga
  */
 #include "common.h"
+typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 s32 func_801A5A48();                                  /* extern */
 
@@ -83,7 +86,22 @@ void func_801A3024(s32 *arg0, s32 arg1, s32 arg2) {
 
 __asm__(".globl func_801A3048\nfunc_801A3048:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00E09821\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF0020\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x00129400\n\t.word 0x00129403\n\t.word 0x00520018\n\t.word 0x02002021\n\t.word 0x00001812\n\t.word 0x0C00FB8D\n\t.word 0x00038303\n\t.word 0x00520018\n\t.word 0xA6300004\n\t.word 0x00108023\n\t.word 0xA6200002\n\t.word 0xA6200006\n\t.word 0xA6330008\n\t.word 0xA620000A\n\t.word 0xA630000C\n\t.word 0xA620000E\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220000\n\t.word 0xA6220010\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA4 */
 
-__asm__(".globl func_801A30EC\nfunc_801A30EC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF0018\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x24031000\n\t.word 0xA6300004\n\t.word 0x00108023\n\t.word 0xA6220000\n\t.word 0xA6200002\n\t.word 0xA6200006\n\t.word 0xA6230008\n\t.word 0xA620000A\n\t.word 0xA630000C\n\t.word 0xA620000E\n\t.word 0xA6220010\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+void func_801A30EC(s16 angle, RotMatDecomp *m) {
+    s16 sin;
+    s16 cos;
+
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[0][0] = cos;
+    m->m[0][1] = 0;
+    m->m[0][2] = sin;
+    m->m[1][0] = 0;
+    m->m[1][1] = 4096;
+    m->m[1][2] = 0;
+    m->m[2][0] = -sin;
+    m->m[2][1] = 0;
+    m->m[2][2] = cos;
+}
 
 __asm__(".globl func_801A3160\nfunc_801A3160:\n\t.word 0x24A50008\n\t.word 0x8C820000\n\t.word 0x8C840008\n\t.word 0x8C430004\n\t.word 0x24021000\n\t.word 0x00474023\n\t.word 0x2402FFFF\n\t.word 0x2463FFFF\n\t.word 0x10620020\n\t.word 0x24C60008\n\t.L801A3188:\n\t.word 0x48884000\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48874000\n\t.word 0x94CC0000\n\t.word 0x94CD0002\n\t.word 0x94CE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA48C0000\n\t.word 0xA48D0002\n\t.word 0xA48E0004\n\t.word 0x24840008\n\t.word 0x24A50008\n\t.word 0x2463FFFF\n\t.word 0x1462FFE2\n\t.word 0x24C60008\n\t.L801A3204:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
 

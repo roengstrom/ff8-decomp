@@ -1,8 +1,7 @@
 #ifndef SHOT_EMITTER_H
 #define SHOT_EMITTER_H
 
-#include "common.h"
-#include "psxsdk/libgte.h"
+#include "battle.h"
 
 /** @brief Shot effect entity as seen by the shared shot-primitive emitter. */
 typedef struct {
@@ -38,11 +37,7 @@ typedef struct {
 extern MATRIX D_800F02C8;
 extern s32 D_800F085C;
 extern s32 D_800FA4FC;
-extern void *D_800FA5E8;
-extern s32 D_800FA5F0;
 extern void *func_800B3698(s32);
 extern void func_800B36B8(s32);
-extern s32 func_800BD1B4(void *, ShotEmitterPrim *);
-extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
 
 #endif /* SHOT_EMITTER_H */

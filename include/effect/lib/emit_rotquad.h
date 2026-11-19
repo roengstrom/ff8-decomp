@@ -1,7 +1,7 @@
 #ifndef EFFECT_LIB_EMIT_ROTQUAD_H
 #define EFFECT_LIB_EMIT_ROTQUAD_H
 
-#include "psxsdk/libgte.h"
+#include "battle.h"
 
 /**
  * @file emit_rotquad.h
@@ -72,8 +72,6 @@ typedef struct {
 } RotQuadPrim;
 
 extern s32 D_800FA4FC;
-extern s32 func_800BD1B4(RotQuadSlot *, RotQuadPrim *);
-extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
 extern void func_800BBE48(RotQuadState *);
 
 /**

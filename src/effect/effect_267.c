@@ -304,10 +304,132 @@ void func_801A3D24(void) {
 void func_801A3D2C(void) {
 }
 
-__asm__(".globl func_801A3D34\nfunc_801A3D34:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24040030\n\t.word 0xAFBF0028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0x0C02CDA6\n\t.word 0xAFB10014\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x8C730000\n\t.word 0x00408821\n\t.word 0x96620000\n\t.word 0x00000000\n\t.word 0x30420100\n\t.word 0x14400040\n\t.word 0x26750010\n\t.word 0x92620000\n\t.word 0x00000000\n\t.word 0x10400098\n\t.word 0x0000A021\n\t.word 0x02A09021\n\t.L801A3D98:\n\t.word 0x86430000\n\t.word 0x2402FFFF\n\t.word 0x14620021\n\t.word 0x26440004\n\t.word 0x26500010\n\t.word 0x0C01049D\n\t.word 0x02002821\n\t.word 0x02002021\n\t.word 0x86620002\n\t.word 0x26250020\n\t.word 0xAE220028\n\t.word 0xAE220024\n\t.word 0x0C010159\n\t.word 0xAE220020\n\t.word 0x86630008\n\t.word 0x86620002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00003812\n\t.word 0x00071203\n\t.word 0xAE420024\n\t.word 0x8663000A\n\t.word 0x86620002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00003812\n\t.word 0x00071203\n\t.word 0xAE420028\n\t.word 0x8663000C\n\t.word 0x86620002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00003812\n\t.word 0x00071203\n\t.word 0x08068F99\n\t.word 0xAE42002C\n\t.L801A3E28:\n\t.word 0x0C01049D\n\t.word 0x02202821\n\t.word 0x02202821\n\t.word 0x86420000\n\t.word 0x26460010\n\t.word 0xAE200014\n\t.word 0xAE200018\n\t.word 0x00021840\n\t.word 0x00621821\n\t.word 0x00031900\n\t.word 0x02A31821\n\t.word 0x84620002\n\t.word 0x24640010\n\t.word 0x0C00FF09\n\t.word 0xAE22001C\n\t.L801A3E64:\n\t.word 0x92620000\n\t.word 0x26940001\n\t.word 0x0282102A\n\t.word 0x1440FFC9\n\t.word 0x26520030\n\t.word 0x08068FFC\n\t.word 0x00000000\n\t.L801A3E80:\n\t.word 0x92620000\n\t.word 0x00000000\n\t.word 0x10400059\n\t.word 0x0000A021\n\t.word 0x26320020\n\t.word 0x02A08021\n\t.L801A3E98:\n\t.word 0x26040004\n\t.word 0x0C01049D\n\t.word 0x02202821\n\t.word 0x8602000A\n\t.word 0x00000000\n\t.word 0xAE220020\n\t.word 0x8602000C\n\t.word 0x02202021\n\t.word 0xAE220024\n\t.word 0x8602000E\n\t.word 0x02402821\n\t.word 0x0C01000D\n\t.word 0xAE220028\n\t.word 0x86030000\n\t.word 0x2402FFFF\n\t.word 0x1462002F\n\t.word 0x00031040\n\t.word 0x02202021\n\t.word 0x86620002\n\t.word 0x02402821\n\t.word 0xAE220028\n\t.word 0xAE220024\n\t.word 0x0C010159\n\t.word 0xAE220020\n\t.word 0x86630008\n\t.word 0x86620002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00003812\n\t.word 0x00071203\n\t.word 0xAE220014\n\t.word 0x8663000A\n\t.word 0x86620002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00003812\n\t.word 0x00071203\n\t.word 0xAE220018\n\t.word 0x8663000C\n\t.word 0x86620002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00003812\n\t.word 0x00071203\n\t.word 0xAE22001C\n\t.word 0x8E220000\n\t.word 0x8E230004\n\t.word 0x8E240008\n\t.word 0x8E25000C\n\t.word 0xAE020010\n\t.word 0xAE030014\n\t.word 0xAE040018\n\t.word 0xAE05001C\n\t.word 0x8E220010\n\t.word 0x8E230014\n\t.word 0x8E240018\n\t.word 0x8E25001C\n\t.word 0xAE020020\n\t.word 0xAE030024\n\t.word 0xAE040028\n\t.word 0xAE05002C\n\t.word 0x08068FF1\n\t.word 0x26040010\n\t.L801A3F94:\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x02A21821\n\t.word 0x24640010\n\t.word 0x02202821\n\t.word 0xAE200014\n\t.word 0xAE200018\n\t.word 0x84620002\n\t.word 0x26060010\n\t.word 0x0C00FF09\n\t.word 0xAE22001C\n\t.word 0x26040010\n\t.L801A3FC4:\n\t.word 0x26250020\n\t.word 0x24024000\n\t.word 0xAE220028\n\t.word 0xAE220024\n\t.word 0x0C010159\n\t.word 0xAE220020\n\t.word 0x92620000\n\t.word 0x26940001\n\t.word 0x0282102A\n\t.word 0x1440FFAB\n\t.word 0x26100030\n\t.L801A3FF0:\n\t.word 0x0C02CDAE\n\t.word 0x24040030\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2EC */
+typedef struct {
+    u16 flags;
+    s16 unk2;
+    u8 pad4[4];
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+} Count6CSource;
+
+typedef struct {
+    s16 parent;
+    s16 unk2;
+    s16 rotX;
+    s16 rotY;
+    s16 rotZ;
+    s16 posX;
+    s16 posY;
+    s16 posZ;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+} Count6CPart;
+
+typedef struct {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+} Count6CMatrix;
+
+typedef struct { s32 a, b, c, d; } Count6CV4;
+
+typedef struct {
+    u8 pad0[4];
+    Count6CSource **src;
+} Count6CArg;
+
+extern void *func_800B3698(s32 size);
+extern void CompMatrix(void *m0, void *m1, void *m2);
+
+void func_801A3D34(Count6CArg *arg0) {
+    Count6CSource *src;
+    Count6CMatrix *m;
+    Count6CPart *parts;
+    Count6CPart *part;
+    Count6CPart *parentPart;
+    s32 i;
+    s32 scale;
+    s16 parentUnk2;
+
+    m = func_800B3698(0x30);
+    src = *arg0->src;
+    parts = (Count6CPart *)((u8 *)src + 0x10);
+
+    if (!(src->flags & 0x100)) {
+        for (i = 0; i < (u8)src->flags; i++) {
+            part = &parts[i];
+            if (part->parent == -1) {
+                RotMatrixYXZ(&part->rotX, &part->f10);
+                scale = src->unk2;
+                m->f28 = scale;
+                m->f24 = scale;
+                m->f20 = scale;
+                ScaleMatrix(&part->f10, &m->f20);
+                part->f24 = (src->unk8 * src->unk2) >> 8;
+                part->f28 = (src->unkA * src->unk2) >> 8;
+                part->f2C = (src->unkC * src->unk2) >> 8;
+            } else {
+                RotMatrixYXZ(&part->rotX, m);
+                parentPart = &parts[part->parent];
+                m->f14 = 0;
+                m->f18 = 0;
+                parentUnk2 = parentPart->unk2;
+                m->f1C = parentUnk2;
+                CompMatrix(&parentPart->f10, m, &part->f10);
+            }
+        }
+    } else {
+        for (i = 0; i < (u8)src->flags; i++) {
+            part = &parts[i];
+            RotMatrixYXZ(&part->rotX, m);
+            m->f20 = part->posX;
+            m->f24 = part->posY;
+            m->f28 = part->posZ;
+            ScaleMatrixL(m, &m->f20);
+            if (part->parent == -1) {
+                scale = src->unk2;
+                m->f28 = scale;
+                m->f24 = scale;
+                m->f20 = scale;
+                ScaleMatrix(m, &m->f20);
+                m->f14 = (src->unk8 * src->unk2) >> 8;
+                m->f18 = (src->unkA * src->unk2) >> 8;
+                m->f1C = (src->unkC * src->unk2) >> 8;
+                *(Count6CV4 *)((u8 *)part + 0x10) = *(Count6CV4 *)m;
+                *(Count6CV4 *)((u8 *)part + 0x20) = *(Count6CV4 *)((u8 *)m + 0x10);
+            } else {
+                parentPart = &parts[part->parent];
+                m->f14 = 0;
+                m->f18 = 0;
+                parentUnk2 = parentPart->unk2;
+                m->f1C = parentUnk2;
+                CompMatrix(&parentPart->f10, m, &part->f10);
+            }
+            m->f28 = 0x4000;
+            m->f24 = 0x4000;
+            m->f20 = 0x4000;
+            ScaleMatrix(&part->f10, &m->f20);
+        }
+    }
+    func_800B36B8(0x30);
+}
 
 typedef struct { s16 m[3][3]; s32 t[3]; } Family1Matrix;
-extern void CompMatrix(Family1Matrix *m0, Family1Matrix *m1, Family1Matrix *m2);
 
 void DUMMY(s32 *a0, Family1Matrix *a1) {
     u8 *base = *(u8 **)a0[1];
@@ -365,7 +487,20 @@ __asm__(".globl func_801A4B2C\nfunc_801A4B2C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801A4BBC\nfunc_801A4BBC:\n\t.word 0x3C02801C\n\t.word 0x8C42E278\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x26110010\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0x80420045\n\t.word 0x00000000\n\t.word 0x14400019\n\t.word 0x26120020\n\t.word 0x96030002\n\t.word 0x00000000\n\t.word 0x30620001\n\t.word 0x14400014\n\t.word 0x00000000\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0x10400012\n\t.word 0x30620002\n\t.word 0x1440000E\n\t.word 0x02202021\n\t.word 0x0C02F28F\n\t.word 0x02402821\n\t.word 0x24030001\n\t.word 0x14430004\n\t.word 0x02202021\n\t.word 0x92060009\n\t.word 0x0C02F3DB\n\t.word 0x02402821\n\t.L801A4C3C:\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x08069316\n\t.word 0xA6020000\n\t.L801A4C50:\n\t.word 0x0C02F108\n\t.word 0x02202021\n\t.L801A4C58:\n\t.word 0x3C02801C\n\t.word 0x8C45E274\n\t.word 0x02202021\n\t.word 0x0C02F46D\n\t.word 0x24A500E0\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA6020000\n\t.L801A4C84:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE4 */
 
-__asm__(".globl func_801A4CA0\nfunc_801A4CA0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C068A92\n\t.word 0x00808021\n\t.word 0x96020002\n\t.word 0x02002021\n\t.word 0x3042FFFD\n\t.word 0x0C0692EF\n\t.word 0xA6020002\n\t.word 0x96020002\n\t.word 0x00000000\n\t.word 0x34420002\n\t.word 0xA6020002\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+typedef struct {
+    u8 pad0[2];
+    u16 flags;
+} Count6AEntity;
+
+void func_801A2A48(Count6AEntity *arg0);
+void func_801A4BBC(Count6AEntity *arg0);
+
+void func_801A4CA0(Count6AEntity *arg0) {
+    func_801A2A48(arg0);
+    arg0->flags &= ~2;
+    func_801A4BBC(arg0);
+    arg0->flags |= 2;
+}
 
 typedef struct Fam4Vec Fam4Vec;
 struct Fam4Vec {

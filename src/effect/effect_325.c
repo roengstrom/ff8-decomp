@@ -4,6 +4,7 @@
  */
 #include "common.h"
 #include "effect/lib/emit34.h"
+#include "effect/lib/count6_comp8.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -263,7 +264,7 @@ __asm__(".globl func_80196AF0\nfunc_80196AF0:\n\t.word 0x3C02801A\n\t.word 0x8C4
 
 __asm__(".globl func_80196BB0\nfunc_80196BB0:\n\t.word 0x3C02801A\n\t.word 0x8C433E38\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x0082102A\n\t.word 0x10400009\n\t.word 0x00008021\n\t.word 0x90620002\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801A\n\t.word 0x90620001\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.L80196BF8:\n\t.word 0x3C02801A\n\t.L80196BFC:\n\t.word 0x8C423E38\n\t.word 0x00000000\n\t.word 0x90430004\n\t.word 0x24820001\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.L80196C18:\n\t.word 0x24100001\n\t.L80196C1C:\n\t.word 0x16000004\n\t.word 0x02001021\n\t.word 0x0C065A63\n\t.word 0x00000000\n\t.word 0x02001021\n\t.L80196C30:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
-__asm__(".globl func_80196C44\nfunc_80196C44:\n\t.word 0x3C030080\n\t.word 0x34638080\n\t.word 0x24020002\n\t.word 0xA4820000\n\t.word 0x2402FFFF\n\t.word 0xAC82007C\n\t.word 0xAC80008C\n\t.word 0xAC800078\n\t.word 0xA0800061\n\t.word 0xA0800060\n\t.word 0xAC850068\n\t.word 0xAC850064\n\t.word 0xA080006D\n\t.word 0xAC830028\n\t.word 0x8CC20004\n\t.word 0x00000000\n\t.word 0x00C21021\n\t.word 0xACA20000\n\t.word 0x8CC20008\n\t.word 0x00000000\n\t.word 0x00C21021\n\t.word 0xACA20004\n\t.word 0x8CC2000C\n\t.word 0x00000000\n\t.word 0x00C21021\n\t.word 0xACA20008\n\t.word 0x8CC20010\n\t.word 0x00000000\n\t.word 0x00C23021\n\t.word 0x03E00008\n\t.word 0xACA6000C"); /* 0x7C */
+DEFINE_COUNT6_COMP8_A(func_80196C44)
 
 s32 func_800BCA3C(s32, s32);                            /* extern */
 s32 func_800BCF6C(s32, s32, s16);                     /* extern */

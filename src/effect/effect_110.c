@@ -3,6 +3,9 @@
  * @brief Biggs + Wedge 1st Death
  */
 #include "common.h"
+typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 s32 *func_801A24BC();                                  /* extern */
 
@@ -25,7 +28,22 @@ void func_801A0020(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-__asm__(".globl func_801A0044\nfunc_801A0044:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF0018\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x24031000\n\t.word 0xA6300004\n\t.word 0x00108023\n\t.word 0xA6220000\n\t.word 0xA6200002\n\t.word 0xA6200006\n\t.word 0xA6230008\n\t.word 0xA620000A\n\t.word 0xA630000C\n\t.word 0xA620000E\n\t.word 0xA6220010\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+void func_801A0044(s16 angle, RotMatDecomp *m) {
+    s16 sin;
+    s16 cos;
+
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[0][0] = cos;
+    m->m[0][1] = 0;
+    m->m[0][2] = sin;
+    m->m[1][0] = 0;
+    m->m[1][1] = 4096;
+    m->m[1][2] = 0;
+    m->m[2][0] = -sin;
+    m->m[2][1] = 0;
+    m->m[2][2] = cos;
+}
 
 __asm__(".globl func_801A00B8\nfunc_801A00B8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF0018\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x00101823\n\t.word 0xA6220000\n\t.word 0xA6220008\n\t.word 0x24021000\n\t.word 0xA6230002\n\t.word 0xA6200004\n\t.word 0xA6300006\n\t.word 0xA620000A\n\t.word 0xA620000C\n\t.word 0xA620000E\n\t.word 0xA6220010\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
 

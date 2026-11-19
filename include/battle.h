@@ -950,5 +950,11 @@ extern BattleGfx *D_800FA5E8;
 /** @brief Head of the prim list a posed battle model links into. */
 extern s32 D_800FA5F0;
 
+/** @brief Link a primitive into the battle ordering table. */
+extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
+
+/** @brief Compose a battle-model matrix into a sprite primitive. */
+extern void func_800BD1B4(s32 *, MATRIX *);
+
 
 #endif /* BATTLE_H */

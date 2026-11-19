@@ -1573,7 +1573,16 @@ __asm__(".globl func_801A4C7C\nfunc_801A4C7C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801A4CDC\nfunc_801A4CDC:\n\t.word 0x9482005C\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA482005C\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A4D08:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
 
-__asm__(".globl func_801A4D10\nfunc_801A4D10:\n\t.word 0x94820050\n\t.word 0x00000000\n\t.word 0x24420200\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400008\n\t.word 0x24021000\n\t.word 0xA4820050\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A4D50:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+void func_801A4D10(EffectEntity *entity) {
+    s16 temp = entity->unk050 + 0x200;
+
+    entity->unk050 = temp;
+    if (temp >= 0x1000) {
+        entity->unk050 = 0x1000;
+        entity->flags |= EFFECT_FLAG_STOP;
+        entity->pc++;
+    }
+}
 
 void func_801A4D58(void) {
 }
@@ -1595,7 +1604,16 @@ __asm__(".globl func_801A5044\nfunc_801A5044:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801A50A4\nfunc_801A50A4:\n\t.word 0x9482005C\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA482005C\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A50D0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
 
-__asm__(".globl func_801A50D8\nfunc_801A50D8:\n\t.word 0x94820050\n\t.word 0x00000000\n\t.word 0x24420200\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400008\n\t.word 0x24021000\n\t.word 0xA4820050\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A5118:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+void func_801A50D8(EffectEntity *entity) {
+    s16 temp = entity->unk050 + 0x200;
+
+    entity->unk050 = temp;
+    if (temp >= 0x1000) {
+        entity->unk050 = 0x1000;
+        entity->flags |= EFFECT_FLAG_STOP;
+        entity->pc++;
+    }
+}
 
 void func_801A5120(void) {
 }
