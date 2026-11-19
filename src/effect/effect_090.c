@@ -160,7 +160,33 @@ s32 func_801910C0(Heading59 *arg0) {
     return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
-__asm__(".globl func_801910F0\nfunc_801910F0:\n\t.word 0x27BDFFA8\n\t.word 0xAFB00048\n\t.word 0x00808021\n\t.word 0xAFB1004C\n\t.word 0x00A08821\n\t.word 0x00052C00\n\t.word 0x14A00002\n\t.word 0xAFBF0050\n\t.word 0x24110001\n\t.L80191114:\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA7A20032\n\t.word 0x27A40010\n\t.word 0x30420FFF\n\t.word 0x0C0642F8\n\t.word 0xA7A20030\n\t.word 0x87A50032\n\t.word 0x0C06436A\n\t.word 0x27A40010\n\t.word 0x87A50030\n\t.word 0x0C064306\n\t.word 0x27A40010\n\t.word 0xA7A00038\n\t.word 0x0C011F3D\n\t.word 0xA7A0003A\n\t.word 0x00111C00\n\t.word 0x00031C03\n\t.word 0x0043001A\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L80191174:\n\t.word 0x2401FFFF\n\t.word 0x14610004\n\t.word 0x3C018000\n\t.word 0x14410002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L8019118C:\n\t.word 0x00001810\n\t.word 0x27A40010\n\t.word 0x27A50038\n\t.word 0x27A60040\n\t.word 0x0C010135\n\t.word 0xA7A3003C\n\t.word 0x9602001C\n\t.word 0x97A30040\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA602001C\n\t.word 0x9602001E\n\t.word 0x97A30042\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA602001E\n\t.word 0x96020020\n\t.word 0x97A30044\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6020020\n\t.word 0x8FBF0050\n\t.word 0x8FB1004C\n\t.word 0x8FB00048\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x108 */
+typedef struct {
+    u8 pad[0x1C];
+    SVECTOR pos;
+} ScatterEntity;
+
+void func_801910F0(ScatterEntity *arg0, s16 radius) {
+    MATRIX m;
+    SVECTOR angles;
+    SVECTOR in;
+    SVECTOR out;
+
+    if (radius == 0) {
+        radius = 1;
+    }
+    angles.vy = rand() & 0xFFF;
+    angles.vx = rand() & 0xFFF;
+    func_80190BE0((u16 *)&m);
+    func_80190DA8(&m, angles.vy);
+    func_80190C18(&m, angles.vx);
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = rand() % radius;
+    ApplyMatrixSV(&m, &in, &out);
+    arg0->pos.vx += out.vx;
+    arg0->pos.vy += out.vy;
+    arg0->pos.vz += out.vz;
+}
 
 __asm__(".globl func_801911F8\nfunc_801911F8:\n\t.word 0x27BDFFB8\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0xAFB1003C\n\t.word 0x27B10018\n\t.word 0x02202021\n\t.word 0xAFB20040\n\t.word 0x00C09021\n\t.word 0xAFBF0044\n\t.word 0xA7A00010\n\t.word 0xA7A00012\n\t.word 0x0C0642F8\n\t.word 0xA7A50014\n\t.word 0x02202021\n\t.word 0x00108400\n\t.word 0x0C06436A\n\t.word 0x00102C03\n\t.word 0x02202021\n\t.word 0x27A50010\n\t.word 0x0C010135\n\t.word 0x02403021\n\t.word 0x8FBF0044\n\t.word 0x8FB20040\n\t.word 0x8FB1003C\n\t.word 0x8FB00038\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
