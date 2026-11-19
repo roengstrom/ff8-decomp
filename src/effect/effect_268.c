@@ -1365,7 +1365,23 @@ void func_801AC1D0(void) {
     else D_801E8720 += 4;
 }
 
-__asm__(".globl func_801AC230\nfunc_801AC230:\n\t.word 0x3C04801F\n\t.word 0x3C03801F\n\t.word 0x8C828720\n\t.word 0x8C638710\n\t.word 0x84420002\n\t.word 0x00000000\n\t.word 0x00621821\n\t.word 0x90620014\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA0620014\n\t.word 0x00021600\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x8C828720\n\t.word 0x00000000\n\t.word 0x84430004\n\t.word 0x0806B0A2\n\t.word 0x00431021\n\t.L801AC27C:\n\t.word 0x8C828720\n\t.word 0x00000000\n\t.word 0x24420006\n\t.L801AC288:\n\t.word 0x03E00008\n\t.word 0xAC828720"); /* 0x60 */
+void func_801AC230(void) {
+    register s32 *p asm("a0");
+    s16 a;
+    u8 *dst;
+    u8 v;
+    s16 add;
+
+    p = &D_801E8720;
+    a = *(s16 *)(*p + 2);
+    dst = D_801E8710 + a;
+    v = *(u8 *)(dst + 0x14) - 1;
+    *(u8 *)(dst + 0x14) = v;
+    if ((v << 24) != 0) {
+        add = *(s16 *)(*p + 4);
+        *p += add;
+    } else *p += 6;
+}
 
 __asm__(".globl func_801AC290\nfunc_801AC290:\n\t.word 0x3C03801F\n\t.word 0x3C04801F\n\t.word 0x8C828720\n\t.word 0x8C65871C\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC828720\n\t.word 0x03E00008\n\t.word 0xA4A30012"); /* 0x24 */
 
