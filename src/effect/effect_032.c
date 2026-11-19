@@ -198,7 +198,23 @@ void func_801A12B4(u8 *arg0, u8 *arg1, u8 *arg2) {
     memcpy(arg2, p + 0x50, 8);
 }
 
-__asm__(".globl func_801A1304\nfunc_801A1304:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x94440050\n\t.word 0x94430048\n\t.word 0x9445004A\n\t.word 0x94460054\n\t.word 0x00832023\n\t.word 0x00042400\n\t.word 0x00043C03\n\t.word 0x94430052\n\t.word 0x9442004C\n\t.word 0x00651823\n\t.word 0x00C23023\n\t.word 0x00031C00\n\t.word 0x00032C03\n\t.word 0x00A7102A\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x00063400\n\t.word 0x00061C03\n\t.word 0x0067102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x000417C2\n\t.word 0x080684E8\n\t.word 0x00E21021\n\t.L801A136C:\n\t.word 0x000617C2\n\t.word 0x080684E8\n\t.word 0x00621021\n\t.L801A1378:\n\t.word 0x00063400\n\t.word 0x00062403\n\t.word 0x0085102A\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x000617C2\n\t.word 0x080684E8\n\t.word 0x00821021\n\t.L801A1398:\n\t.word 0x000317C2\n\t.word 0x00A21021\n\t.L801A13A0:\n\t.word 0x03E00008\n\t.word 0x00021043"); /* 0xA4 */
+s32 func_801A1304(u8 *arg0) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    s16 d1 = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
+    s16 d2 = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
+    s16 d3 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
+
+    if (d1 > d2) {
+        if (d1 > d3) {
+            return d1 / 2;
+        }
+        return d3 / 2;
+    }
+    if (d2 > d3) {
+        return d2 / 2;
+    }
+    return d3 / 2;
+}
 
 s16 func_801A13A8(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);

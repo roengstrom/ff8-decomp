@@ -131,7 +131,40 @@ void func_801A0CE8(u8 *arg0, u8 *arg1, u8 *arg2) {
     memcpy(arg2, p + 0x50, 8);
 }
 
-__asm__(".globl func_801A0D38\nfunc_801A0D38:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x94440050\n\t.word 0x94430048\n\t.word 0x9445004A\n\t.word 0x94460054\n\t.word 0x00832023\n\t.word 0x00042400\n\t.word 0x00043C03\n\t.word 0x94430052\n\t.word 0x9442004C\n\t.word 0x00651823\n\t.word 0x00C23023\n\t.word 0x00031C00\n\t.word 0x00032C03\n\t.word 0x00A7102A\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x00063400\n\t.word 0x00061C03\n\t.word 0x0067102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x000417C2\n\t.word 0x08068375\n\t.word 0x00E21021\n\t.L801A0DA0:\n\t.word 0x000617C2\n\t.word 0x08068375\n\t.word 0x00621021\n\t.L801A0DAC:\n\t.word 0x00063400\n\t.word 0x00062403\n\t.word 0x0085102A\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x000617C2\n\t.word 0x08068375\n\t.word 0x00821021\n\t.L801A0DCC:\n\t.word 0x000317C2\n\t.word 0x00A21021\n\t.L801A0DD4:\n\t.word 0x03E00008\n\t.word 0x00021043"); /* 0xA4 */
+typedef struct {
+    u16 pad[0x24];
+    u16 unk48, unk4A, unk4C, unk4E, unk50, unk52, unk54;
+} UnkA0D38Inner;
+typedef struct {
+    u8 pad[0x14];
+    UnkA0D38Inner *unk14;
+} UnkA0D38Outer;
+
+s32 func_801A0D38(UnkA0D38Outer *arg0) {
+    UnkA0D38Inner *p = arg0->unk14;
+    s32 tx = (u16) p->unk50 - (u16) p->unk48;
+    s16 x = (s16) tx;
+    s32 ty = (u16) p->unk52 - (u16) p->unk4A;
+    s16 y = (s16) ty;
+    s32 tz = (u16) p->unk54 - (u16) p->unk4C;
+    s16 z = (s16) tz;
+    s32 v;
+
+    if (x > y) {
+        if (x > z) {
+            v = x + (s32) ((u32) (tx << 0x10) >> 0x1F);
+        } else {
+            v = z + (s32) ((u32) (tz << 0x10) >> 0x1F);
+        }
+    } else {
+        if (z >= y) {
+            v = z + (s32) ((u32) (tz << 0x10) >> 0x1F);
+        } else {
+            v = y + (s32) ((u32) (ty << 0x10) >> 0x1F);
+        }
+    }
+    return v >> 1;
+}
 
 s16 func_801A0DDC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -247,7 +280,28 @@ void func_801A2108(u8 *arg0) {
 void func_801A2164(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A29DC:\n\t.word func_801A20F4\n\t.word func_801A2108\n\t.word func_801A2164\n\t.section .text\n\t.globl func_801A216C\n\tfunc_801A216C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x244629DC\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x0C0685E7\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068156\n\t.word 0x02002021\n\t.word 0x08068880\n\t.word 0x24020002\n\t.L801A21FC:\n\t.word 0x00001021\n\t.L801A2200:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 + table */
+__asm__(".section .rodata\n\tD_801A29DC:\n\t.word func_801A20F4\n\t.word func_801A2108\n\t.word func_801A2164\n\t.section .text\n");
+
+typedef void (*FnA216C)(u8 *);
+typedef struct { FnA216C f0, f1, f2; } FTA216C;
+extern FTA216C D_801A29DC;
+extern void func_801A179C(u8 *arg0);
+extern void func_801A0558(u8 *arg0);
+
+s32 func_801A216C(u8 *arg0) {
+    FTA216C t = D_801A29DC;
+
+    ((FnA216C *) &t)[arg0[0x29]](arg0);
+    func_801A179C(arg0);
+    (*(u16 *) (arg0 + 0x24))++;
+    if (*(u16 *) (arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0558(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_801A2214(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;

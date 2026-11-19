@@ -169,7 +169,26 @@ void func_801A109C(u8 *arg0, u8 *arg1, u8 *arg2) {
     memcpy(arg2, p + 0x50, 8);
 }
 
-__asm__(".globl func_801A10EC\nfunc_801A10EC:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x94440050\n\t.word 0x94430048\n\t.word 0x9445004A\n\t.word 0x94460054\n\t.word 0x00832023\n\t.word 0x00042400\n\t.word 0x00043C03\n\t.word 0x94430052\n\t.word 0x9442004C\n\t.word 0x00651823\n\t.word 0x00C23023\n\t.word 0x00031C00\n\t.word 0x00032C03\n\t.word 0x00A7102A\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x00063400\n\t.word 0x00061C03\n\t.word 0x0067102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x000417C2\n\t.word 0x08068462\n\t.word 0x00E21021\n\t.L801A1154:\n\t.word 0x000617C2\n\t.word 0x08068462\n\t.word 0x00621021\n\t.L801A1160:\n\t.word 0x00063400\n\t.word 0x00062403\n\t.word 0x0085102A\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x000617C2\n\t.word 0x08068462\n\t.word 0x00821021\n\t.L801A1180:\n\t.word 0x000317C2\n\t.word 0x00A21021\n\t.L801A1188:\n\t.word 0x03E00008\n\t.word 0x00021043"); /* 0xA4 */
+s32 func_801A10EC(EffectEntity *arg0) {
+    EffectModel *p = arg0->unk014;
+    s32 r0 = (u16) p->boundsMax.vx - (u16) p->boundsMin.vx;
+    s32 r1 = (u16) p->boundsMax.vy - (u16) p->boundsMin.vy;
+    s32 r2 = (u16) p->boundsMax.vz - (u16) p->boundsMin.vz;
+    s16 d0 = (s16) r0;
+    s16 d1 = (s16) r1;
+    s16 d2 = (s16) r2;
+
+    if (d0 > d1) {
+        if (d0 > d2) {
+            return (d0 + (s32) ((u32) (r0 << 0x10) >> 0x1F)) >> 1;
+        }
+        return (d2 + (s32) ((u32) (r2 << 0x10) >> 0x1F)) >> 1;
+    }
+    if (d1 > d2) {
+        return (d1 + (s32) ((u32) (r1 << 0x10) >> 0x1F)) >> 1;
+    }
+    return (d2 + (s32) ((u32) (r2 << 0x10) >> 0x1F)) >> 1;
+}
 
 s16 func_801A1190(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
