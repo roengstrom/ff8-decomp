@@ -432,7 +432,12 @@ void func_801A5C50(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A5C64\nfunc_801A5C64:\n\t.word 0x8482005E\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A5C8C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
+void func_801A5C64(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x5E) == 0) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        (*(u8 *)(arg0 + 0x29))++;
+    }
+}
 
 void func_801A5C94(void) {
 }
