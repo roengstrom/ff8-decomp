@@ -316,7 +316,17 @@ void func_801A3C60(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A3C9C\nfunc_801A3C9C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C068DF9\n\t.word 0x00808021\n\t.word 0x1040000C\n\t.word 0x3C02801B\n\t.word 0x2442D030\n\t.word 0xAE02004C\n\t.word 0x24020003\n\t.word 0xA6020052\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0xA6000050\n\t.word 0x3042FFFB\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A3CE4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A3C9C(u8 *arg0) {
+    extern s32 func_801A37E4(void);
+    extern u8 D_801AD030;
+    if (func_801A37E4()) {
+        *(u32 *)(arg0 + 0x4C) = (u32)&D_801AD030;
+        *(u16 *)(arg0 + 0x52) = 3;
+        *(u16 *)(arg0 + 0x50) = 0;
+        *(u16 *)(arg0 + 0x26) &= ~0x4;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A3CF8(u8 *arg0) {
     extern s16 D_801DAC78;

@@ -230,7 +230,13 @@ void func_801A2120(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A2134\nfunc_801A2134:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x9602001E\n\t.word 0x9603005A\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x0C06863F\n\t.word 0xA602001E\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A217C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A2134(u8 *arg0) {
+    *(u16 *)(arg0 + 0x1E) += *(u16 *)(arg0 + 0x5A);
+    if (((s32 (*)(void))func_801A18FC)()) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A2190(void) {
 }

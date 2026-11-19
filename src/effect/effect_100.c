@@ -348,7 +348,17 @@ void func_80191C90(u8 *a) {
 }
 
 
-__asm__(".globl func_80191CC4\nfunc_80191CC4:\n\t.word 0x00803021\n\t.word 0x2404007F\n\t.word 0x84C20038\n\t.word 0x8CC30034\n\t.word 0x00021040\n\t.word 0x00431021\n\t.word 0x84430000\n\t.word 0x94450000\n\t.word 0x14640008\n\t.word 0x3C02800F\n\t.word 0x94C20026\n\t.word 0x90C30029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4C20026\n\t.word 0x08064743\n\t.word 0xA0C30029\n\t.L80191D08:\n\t.word 0xA44502C2\n\t.L80191D0C:\n\t.word 0x94C20038\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA4C20038"); /* 0x5C */
+void func_80191CC4(u8 *a) {
+    s16 *tbl = *(s16 **)(a + 0x34);
+    s16 idx = *(s16 *)(a + 0x38);
+    if (tbl[idx] == 0x7F) {
+        *(u16 *)(a + 0x26) |= 1;
+        a[0x29]++;
+    } else {
+        D_800F02C2 = (u16)tbl[idx];
+    }
+    *(u16 *)(a + 0x38) = *(u16 *)(a + 0x38) + 1;
+}
 
 void func_80191D20(void) {
 }
