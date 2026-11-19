@@ -691,4 +691,8 @@ __asm__(".globl func_801AA040\nfunc_801AA040:\n\t.word 0x00000000\n\t.word 0x8FB
 
 __asm__(".globl func_801AA054\nfunc_801AA054:\n\t.word 0x3C03800F\n\t.word 0x2463D148\n\t.word 0x308400FF\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x00431021\n\t.word 0x904200CB\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
 
-__asm__(".globl func_801AA084\nfunc_801AA084:\n\t.word 0x30A500FF\n\t.word 0x3C02801E\n\t.word 0x2442E3B8\n\t.word 0x00052880\n\t.word 0x00A22821\n\t.word 0x8CA20000\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x20 */
+extern s32 D_801DE3B8;
+
+s32 func_801AA084(s32 arg0, s32 arg1) {
+    return *(s32 *)((u8 *)&D_801DE3B8 + (arg1 & 0xFF) * 4);
+}

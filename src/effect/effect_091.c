@@ -17,9 +17,17 @@ __asm__(".globl func_801A027C\nfunc_801A027C:\n\t.word 0x3C02801B\n\t.word 0x8C4
 
 __asm__(".globl func_801A02C0\nfunc_801A02C0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x8E052454\n\t.word 0xAFB10014\n\t.word 0xAFBF0018\n\t.word 0x94A20046\n\t.word 0x84A30040\n\t.word 0x24420001\n\t.word 0xA4A20046\n\t.word 0x84A20042\n\t.word 0x94A60042\n\t.word 0x10620004\n\t.word 0x00808821\n\t.word 0xA4A60040\n\t.word 0x0C06C6F7\n\t.word 0xA4A00046\n\t.L801A0304:\n\t.word 0x8E042454\n\t.word 0x00000000\n\t.word 0x84830042\n\t.word 0x84820044\n\t.word 0x94850044\n\t.word 0x10620004\n\t.word 0x00000000\n\t.word 0xA4850042\n\t.word 0x0C06C6F5\n\t.word 0x02202021\n\t.L801A032C:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
-__asm__(".globl func_801A0344\nfunc_801A0344:\n\t.word 0x3C02801B\n\t.word 0x8C422454\n\t.word 0x00042400\n\t.word 0x84420040\n\t.word 0x00042403\n\t.word 0x0044102A\n\t.word 0x03E00008\n\t.word 0x38420001"); /* 0x20 */
+extern void *D_801B2454;
 
-__asm__(".globl func_801A0364\nfunc_801A0364:\n\t.word 0x3C02801B\n\t.word 0x8C422454\n\t.word 0x00042400\n\t.word 0x84420042\n\t.word 0x00042403\n\t.word 0x0044102A\n\t.word 0x03E00008\n\t.word 0x38420001"); /* 0x20 */
+s32 func_801A0344(s16 arg0) {
+    return ((*(s16 *)((s8 *)(D_801B2454) + (0x40))) < arg0) ^ 1;
+}
+
+extern void *D_801B2454;
+
+s32 func_801A0364(s16 arg0) {
+    return ((*(s16 *)((s8 *)(D_801B2454) + (0x42))) < arg0) ^ 1;
+}
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_801A0384(void) {
@@ -1365,7 +1373,7 @@ __asm__(".globl func_801B1A00\nfunc_801B1A00:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 __asm__(".globl func_801B1A40\nfunc_801B1A40:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C06809F\n\t.word 0x24040001\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B1A70:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x44 */
 
 void func_801B1A84(u8 *arg0) {
-    extern s32 func_801A0344(s32);
+    extern s32 func_801A0344(s16);
     if (func_801A0344(1) != 0) { arg0[0x29]++; }
 }
 

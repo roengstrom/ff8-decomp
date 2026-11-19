@@ -17,9 +17,17 @@ __asm__(".globl func_8019024C\nfunc_8019024C:\n\t.word 0x3C02801A\n\t.word 0x8C4
 
 __asm__(".globl func_80190290\nfunc_80190290:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x3C10801A\n\t.word 0x8E05DADC\n\t.word 0xAFB10014\n\t.word 0xAFBF0018\n\t.word 0x94A20046\n\t.word 0x84A30040\n\t.word 0x24420001\n\t.word 0xA4A20046\n\t.word 0x84A20042\n\t.word 0x94A60042\n\t.word 0x10620004\n\t.word 0x00808821\n\t.word 0xA4A60040\n\t.word 0x0C06747A\n\t.word 0xA4A00046\n\t.L801902D4:\n\t.word 0x8E04DADC\n\t.word 0x00000000\n\t.word 0x84830042\n\t.word 0x84820044\n\t.word 0x94850044\n\t.word 0x10620004\n\t.word 0x00000000\n\t.word 0xA4850042\n\t.word 0x0C067478\n\t.word 0x02202021\n\t.L801902FC:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
-__asm__(".globl func_80190314\nfunc_80190314:\n\t.word 0x3C02801A\n\t.word 0x8C42DADC\n\t.word 0x00042400\n\t.word 0x84420040\n\t.word 0x00042403\n\t.word 0x0044102A\n\t.word 0x03E00008\n\t.word 0x38420001"); /* 0x20 */
+extern void *D_8019DADC;
 
-__asm__(".globl func_80190334\nfunc_80190334:\n\t.word 0x3C02801A\n\t.word 0x8C42DADC\n\t.word 0x00042400\n\t.word 0x84420042\n\t.word 0x00042403\n\t.word 0x0044102A\n\t.word 0x03E00008\n\t.word 0x38420001"); /* 0x20 */
+s32 func_80190314(s16 arg0) {
+    return ((*(s16 *)((s8 *)(D_8019DADC) + (0x40))) < arg0) ^ 1;
+}
+
+extern void *D_8019DADC;
+
+s32 func_80190334(s16 arg0) {
+    return ((*(s16 *)((s8 *)(D_8019DADC) + (0x42))) < arg0) ^ 1;
+}
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_80190354(void) {
