@@ -83,6 +83,16 @@ void func_801904E0(u32 arg0) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801D4F20[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801D4F34, D_801D4F38, buf, D_801D4F3C);
+    D_801D4F34 += 0x48;
+}
+
+
 void func_801904E0(u32 arg0) {
     u8 buf[9];
     s32 ot = (s32)D_800FA5E8 + 0x14;
@@ -368,9 +378,11 @@ s16 func_80191648(u8 *arg0) {
 
 
 
+
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s32 func_80191678(u8 *a0) {
@@ -382,6 +394,7 @@ s32 func_80191678(u8 *a0) {
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801916D0(u8 *arg0) {
@@ -392,6 +405,9 @@ s16 func_801916D0(u8 *arg0) {
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
 
 s16 func_801916F4(EffectEntity *entity) {
@@ -455,6 +471,7 @@ void func_80191C90(u8 *a) {
         *(u16 *)(a + 0x38) = 0;
     }
 }
+
 
 
 
@@ -1110,7 +1127,6 @@ void func_8019E660(void) {
 void func_8019E670(void) {
     D_801CE26C->unk164 = 0;
 }
-
 void func_8019E680(void) {
     D_801CE26C->unk164 = 0;
 }
@@ -1139,9 +1155,14 @@ void func_8019E6B0(void) {
     D_801CE26C->unk164 = 0;
 }
 
+void func_8019E6B0(void) {
+    D_801CE26C->unk164 = 0;
+}
+
 void func_8019E6C0(void) {
     D_801CE26C->unk164 = 0;
 }
+
 
 
 
@@ -1932,6 +1953,7 @@ void func_801A3538(u8 *a) {
 
 
 
+
     }
 }
 
@@ -1992,6 +2014,7 @@ void func_801A3754(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 
