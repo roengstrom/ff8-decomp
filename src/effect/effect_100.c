@@ -193,6 +193,16 @@ void func_801904E0(u32 arg0) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801D4F20[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801D4F34, D_801D4F38, buf, D_801D4F3C);
+    D_801D4F34 += 0x48;
+}
+
+
 void func_801904E0(u32 arg0) {
     u8 buf[9];
     s32 ot = (s32)D_800FA5E8 + 0x14;
@@ -584,6 +594,7 @@ void func_80191C90(u8 *a) {
         *(u16 *)(a + 0x38) = 0;
     }
 }
+
 
 
 
@@ -1337,6 +1348,9 @@ void func_8019E6B0(void) {
 void func_8019E6B0(void) {
     D_801CE26C->unk164 = 0;
 }
+void func_8019E6B0(void) {
+    D_801CE26C->unk164 = 0;
+}
 
 void func_8019E6B0(void) {
     D_801CE26C->unk164 = 0;
@@ -1369,6 +1383,7 @@ void func_8019E6B0(void) {
 void func_8019E6C0(void) {
     D_801CE26C->unk164 = 0;
 }
+
 
 
 
@@ -2181,6 +2196,7 @@ void func_801A3538(u8 *a) {
 
 
 
+
     }
 }
 
@@ -2241,6 +2257,7 @@ void func_801A3754(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

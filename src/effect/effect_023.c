@@ -40,8 +40,16 @@ s32 func_801A032C(s16 arg0) {
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_801A034C(void) {
+/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
+void func_801A0380(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
@@ -227,10 +235,16 @@ void func_801A0DA0(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -331,18 +345,34 @@ void func_801A1650(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A1680(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A16B0(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A16E0(EffectEntity *entity) {
@@ -414,12 +444,15 @@ s16 func_801A1C98(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A1CE0(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A1D28(EffectEntity *entity) {
@@ -887,6 +920,7 @@ s32 func_801A8F54(s32, u8, u8);
 extern void func_801AAE28(void *, u16);
 
 
+
 __asm__(".globl func_801A8330\nfunc_801A8330:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x0806A0F3\n\t.word 0x00000000\n\t.L801A8360:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x0806A0F3\n\t.word 0x00000000\n\t.L801A8370:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x0806A0F0\n\t.word 0x00000000\n\t.L801A8394:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801A83B0:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801A83C0:\n\t.word 0x0C06A0BE\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801A83CC:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
 
 __asm__(".globl func_801A83DC\nfunc_801A83DC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E428B7C\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x0806A12B\n\t.word 0x00000000\n\t.L801A842C:\n\t.word 0x02202021\n\t.word 0x0C069DEA\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06A0CC\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C069BE8\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C069E27\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806A12B\n\t.word 0xA62201CA\n\t.L801A8474:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x0806A12B\n\t.word 0xA62201CC\n\t.L801A8488:\n\t.word 0x0C06AB99\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E438B7C\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A84AC:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
@@ -1106,6 +1140,12 @@ void func_801AC3DC(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -1554,13 +1594,10 @@ void func_801AF234(s32 a) {
     *(u8 *)(a + 0x29) += 1;
 }
 
-typedef struct {
     u8 pad[0x29];
-    u8 unk29;
     u8 pad2[0x38];
     u8 unk62;
 } UnkStruct62;
-
 void func_801AF278(UnkStruct62 *arg0) {
     if (arg0->unk62 != 0) {
         arg0->unk29 = arg0->unk29 + 1;

@@ -59,6 +59,12 @@ void func_801A0364(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -390,6 +396,9 @@ void func_801A1800(u8 *arg0, u8 *arg1) {
 void func_801A1800(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A1800(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A1694(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -484,6 +493,7 @@ s16 func_801A1CC4(EffectEntity *entity) {
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 
 
@@ -1524,6 +1534,16 @@ extern u8 *D_801AD488__w3alias __asm__("D_801AD488");
 
 void func_801ACD10(s32 arg0) {
     void *v;
+
+    if (*(s16 *)((u8 *)D_801AD488__w3alias + 0x40) == 1) {
+        func_801ABE74__w3alias(arg0, &func_801AC448__w3alias, &D_801D8B10__w3alias, 4, 0xF, 0);
+        (void)func_801A1374__w3b(&D_801D8AE0__w3alias, &func_801ACA28__w3alias, 0x8C, (u8 *)arg0);
+        v = (void *)func_801A1374__w3b(&D_801D6780__w3alias, &func_801A2524__w3alias, 0x40, (u8 *)arg0);
+        *(s32 *)((u8 *)v + 0x34) = (s32)&D_801D6380__w3alias;
+        *(s16 *)((u8 *)v + 0x38) = 7;
+    }
+}
+
 
     if (*(s16 *)((u8 *)D_801AD488__w3alias + 0x40) == 1) {
         func_801ABE74__w3alias(arg0, &func_801AC448__w3alias, &D_801D8B10__w3alias, 4, 0xF, 0);
