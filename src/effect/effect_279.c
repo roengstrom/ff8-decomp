@@ -8,7 +8,7 @@ extern s32 rsin(s32);
 extern s32 rcos(s32);
 
 
-s32 func_801A5824();                                  /* extern */
+extern u8 *func_801A5824();
 
 void func_801A0000(void) {
     func_801A5824();

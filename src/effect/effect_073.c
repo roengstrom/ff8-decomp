@@ -481,6 +481,9 @@ void func_801A36D4(u8 *arg0, u8 *arg1) {
 void func_801A36D4(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A36D4(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A3568(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -730,6 +733,12 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
         }
     }
     return v;
+}
+
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
 }
 
 void func_801A4198(s16 *out, s16 *a, s16 *b) {
@@ -1258,7 +1267,32 @@ void func_801AA0A8(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AA0BC\nfunc_801AA0BC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x92220028\n\t.word 0x00000000\n\t.word 0x1440002A\n\t.word 0x3C050001\n\t.word 0x34A50680\n\t.word 0x3C04801D\n\t.word 0x8C824DD4\n\t.word 0x3C03801D\n\t.word 0xAC625074\n\t.word 0x24420EC4\n\t.word 0x3C03801D\n\t.word 0xAC824DD4\n\t.word 0xAC625078\n\t.word 0x00451021\n\t.word 0x0C06A595\n\t.word 0xAC824DD4\n\t.word 0x3C04801D\n\t.word 0x24845064\n\t.word 0x3C05801B\n\t.word 0x24A59B94\n\t.word 0x24060040\n\t.word 0x0C068C92\n\t.word 0x02203821\n\t.word 0x3C05801D\n\t.word 0x24A55B34\n\t.word 0x3C06801B\n\t.word 0x9222002C\n\t.word 0x24C6A6D8\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x02028021\n\t.word 0x0C02CED5\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C030AAC\n\t.word 0x24050001\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L801AA184:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+extern s32 D_801D4DD4;
+extern s32 D_801D5074, D_801D5078;
+extern u8 D_801D5064[], D_801D5B34[], D_801AA6D8[];
+extern void func_801A9654(void);
+extern void func_801A9B94(void);
+extern u8 *func_801A3248(u8 *, void *, s32, u8 *);
+extern void func_800B3B54(u8 *, u8 *, u8 *);
+extern void func_800C2AB0(u8 *, s32);
+
+void func_801AA0BC(u8 *arg0) {
+    s32 v0;
+    BattleEffectSlot *slot;
+
+    if (arg0[0x28] != 0) return;
+    D_801D5074 = D_801D4DD4;
+    v0 = D_801D4DD4 + 0xEC4;
+    D_801D4DD4 = v0;
+    D_801D5078 = v0;
+    D_801D4DD4 = v0 + 0x10680;
+    func_801A9654();
+    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
+    slot = &D_800EF2D0[arg0[0x2C]];
+    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
+    func_800C2AB0((u8 *)slot, 1);
+    arg0[0x29]++;
+}
 
 extern u8 D_801D5DB4__b3alias[] __asm__("D_801D5DB4");
 extern void func_801A9FB8__b3alias(void) __asm__("func_801A9FB8");

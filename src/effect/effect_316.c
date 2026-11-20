@@ -1,6 +1,7 @@
 #include "common.h"
+#include "battle.h"
 
-s32 func_801A2D80();                                  /* extern */
+extern void *func_801A2D80();
 
 void func_801A0000(void) {
     func_801A2D80();
@@ -50,7 +51,6 @@ u8 *func_801A1FDC(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
         u8 pad[0x20];
         u8 *unk20;
     } GfxStub;
-    extern GfxStub *D_800FA5E8;
     GfxStub *gfx;
     s8 x8 = (s8)((x * scale) >> 12);
     s8 y8 = (s8)((y * scale) >> 12);
@@ -69,7 +69,7 @@ u8 *func_801A1FDC(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     prim[4] = x8;
     prim[5] = y8;
     prim[6] = z8;
-    gfx = D_800FA5E8;
+    gfx = (GfxStub *)D_800FA5E8;
     *(u32 *)prim = (*(u32 *)prim & 0xFF000000) | ((u32)gfx->unk20 & 0xFFFFFF);
     gfx->unk20 = (u8 *)(((u32)gfx->unk20 & 0xFF000000) | ((u32)prim & 0xFFFFFF));
     return prim + 0x18;

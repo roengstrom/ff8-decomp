@@ -343,6 +343,12 @@ s32 func_801A1304(u8 *arg0) {
 }
 
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
 s16 func_801A13A8(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
@@ -698,7 +704,21 @@ s32 func_801A3108(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A31B0\nfunc_801A31B0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB00010\n\t.word 0x9223002D\n\t.word 0x2627001C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00439021\n\t.word 0x0C02CE58\n\t.word 0x02402021\n\t.word 0x8622001E\n\t.word 0x00000000\n\t.word 0x2842FE01\n\t.word 0x14400003\n\t.word 0x26300058\n\t.word 0x2402FE00\n\t.word 0xA622001E\n\t.L801A321C:\n\t.word 0x0C068191\n\t.word 0x02002021\n\t.word 0x8645000E\n\t.word 0x0C068203\n\t.word 0x02002021\n\t.word 0x8623001C\n\t.word 0x8624001E\n\t.word 0x92220029\n\t.word 0x86250020\n\t.word 0x24420001\n\t.word 0xAE23006C\n\t.word 0xAE240070\n\t.word 0xAE250074\n\t.word 0xA2220029\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
+void func_801A31B0(u8 *arg0) {
+    BattleEffectSlot *slot;
+
+    slot = &D_800EF2D0[arg0[0x2D]];
+    func_800B3960(slot, 0xF1, 0, (SVECTOR *)(arg0 + 0x1C));
+    if (*(s16 *)(arg0 + 0x1E) >= -0x1FF) {
+        *(s16 *)(arg0 + 0x1E) = -0x200;
+    }
+    func_801A0644((u16 *)(arg0 + 0x58));
+    func_801A080C((MATRIX *)(arg0 + 0x58), slot->facing);
+    *(s32 *)(arg0 + 0x6C) = *(s16 *)(arg0 + 0x1C);
+    *(s32 *)(arg0 + 0x70) = *(s16 *)(arg0 + 0x1E);
+    *(s32 *)(arg0 + 0x74) = *(s16 *)(arg0 + 0x20);
+    arg0[0x29]++;
+}
 
 typedef struct {
     u8 pad[0x24];
@@ -833,6 +853,7 @@ void func_801A39B8(UnkStruct29 *arg0) {
 void func_801A39CC(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
+
 
 
 
