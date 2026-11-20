@@ -1433,7 +1433,23 @@ void func_801AE9A4(void) {
 
 __asm__(".globl func_801AE9AC\nfunc_801AE9AC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x244633B0\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0684EF\n\t.word 0x02002021\n\t.word 0x0806BA8E\n\t.word 0x24020002\n\t.L801AEA34:\n\t.word 0x00001021\n\t.L801AEA38:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
 
-__asm__(".globl func_801AEA4C\nfunc_801AEA4C:\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C068204\n\t.word 0xAFB00010\n\t.word 0x3C03801E\n\t.word 0x8C62E2D8\n\t.word 0x00000000\n\t.word 0x84520168\n\t.word 0x00000000\n\t.word 0x2A420011\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24120010\n\t.L801AEA8C:\n\t.word 0x1A400013\n\t.word 0x00008821\n\t.word 0x00609821\n\t.L801AEA98:\n\t.word 0x8E62E2D8\n\t.word 0x00118080\n\t.word 0x02021021\n\t.word 0x8C440000\n\t.word 0x0C068258\n\t.word 0x26310001\n\t.word 0x8E62E2D8\n\t.word 0x00000000\n\t.word 0x02028021\n\t.word 0x8E040080\n\t.word 0x0C068258\n\t.word 0x00000000\n\t.word 0x0C068283\n\t.word 0x00000000\n\t.word 0x0232102A\n\t.word 0x1440FFF0\n\t.word 0x00000000\n\t.L801AEADC:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
+extern void func_801A0810(void);
+
+void func_801AEA4C(void) {
+    s32 count;
+    s32 i;
+
+    func_801A0810();
+    count = *(s16 *)((u8 *)D_801DE2D8 + 0x168);
+    if (count >= 0x11) {
+        count = 0x10;
+    }
+    for (i = 0; i < count; i++) {
+        func_801A0960(*(u32 *)((u8 *)D_801DE2D8 + i * 4));
+        func_801A0960(*(u32 *)((u8 *)D_801DE2D8 + i * 4 + 0x80));
+        func_801A0A0C();
+    }
+}
 
 void func_801AEAFC(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {

@@ -1052,7 +1052,25 @@ void func_8019CD0C(void) {
 
 __asm__(".globl func_8019CD14\nfunc_8019CD14:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x24460418\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C064363\n\t.word 0x02002021\n\t.word 0x08067368\n\t.word 0x24020002\n\t.L8019CD9C:\n\t.word 0x00001021\n\t.L8019CDA0:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
 
-__asm__(".globl func_8019CDB4\nfunc_8019CDB4:\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C0640D6\n\t.word 0xAFB00010\n\t.word 0x3C03801D\n\t.word 0x8C629EF8\n\t.word 0x00000000\n\t.word 0x84520168\n\t.word 0x00000000\n\t.word 0x2A420011\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24120010\n\t.L8019CDF4:\n\t.word 0x1A400013\n\t.word 0x00008821\n\t.word 0x00609821\n\t.L8019CE00:\n\t.word 0x8E629EF8\n\t.word 0x00118080\n\t.word 0x02021021\n\t.word 0x8C440000\n\t.word 0x0C06412A\n\t.word 0x26310001\n\t.word 0x8E629EF8\n\t.word 0x00000000\n\t.word 0x02028021\n\t.word 0x8E040080\n\t.word 0x0C06412A\n\t.word 0x00000000\n\t.word 0x0C064155\n\t.word 0x00000000\n\t.word 0x0232102A\n\t.word 0x1440FFF0\n\t.word 0x00000000\n\t.L8019CE44:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
+extern void func_80190358(void);
+extern void func_801904A8(u32);
+extern u8 *B3I027_801C9EF8 __asm__("D_801C9EF8");
+
+void func_8019CDB4(void) {
+    s32 n;
+    s32 i;
+
+    func_80190358();
+    n = *(s16 *)(B3I027_801C9EF8 + 0x168);
+    if (n >= 0x11) {
+        n = 0x10;
+    }
+    for (i = 0; i < n; i++) {
+        func_801904A8(*(s32 *)(B3I027_801C9EF8 + i * 4));
+        func_801904A8(*(s32 *)(B3I027_801C9EF8 + i * 4 + 0x80));
+        func_80190554();
+    }
+}
 
 typedef struct {
     u8 pad0[3];

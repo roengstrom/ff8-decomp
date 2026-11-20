@@ -638,7 +638,20 @@ void func_801A5FA4(void) {
 
 __asm__(".section .rodata\n\tD_801A6BD4:\n\t.word func_801A5ED8\n\t.word func_801A5F70\n\t.word func_801A5FA4\n\t.section .text\n\t.globl func_801A5FAC\n\tfunc_801A5FAC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x24466BD4\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068E80\n\t.word 0x02002021\n\t.word 0x0806980E\n\t.word 0x24020002\n\t.L801A6034:\n\t.word 0x00001021\n\t.L801A6038:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 + table */
 
-__asm__(".globl func_801A604C\nfunc_801A604C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0x3C04801E\n\t.word 0x3C05801E\n\t.word 0x3C06801E\n\t.word 0x3C07801E\n\t.word 0x2484E760\n\t.word 0x24A5A8E0\n\t.word 0xAFBF0020\n\t.word 0xAFB00018\n\t.word 0x9222002D\n\t.word 0x24C68970\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x02028021\n\t.word 0xAFB00010\n\t.word 0x9222002D\n\t.word 0x24E789A0\n\t.word 0x0C068436\n\t.word 0xAFA20014\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x34420008\n\t.word 0xA6220026\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0x34420004\n\t.word 0xA6020000\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
+extern s32 func_801A10D8(void *, void *, void *, void *, u16 *, s32);
+extern u8 B3I027_801DE760[] __asm__("D_801DE760");
+extern u8 D_801DA8E0[];
+extern u8 D_801D8970[];
+extern u8 D_801D89A0[];
+
+void func_801A604C(u8 *arg0) {
+    u16 *p = (u16 *)((u8 *)D_800EF2D0 + arg0[0x2D] * 0x9C);
+
+    func_801A10D8(&B3I027_801DE760, &D_801DA8E0, &D_801D8970, &D_801D89A0, p, arg0[0x2D]);
+    *(u16 *)(arg0 + 0x26) |= 8;
+    *p |= 4;
+    arg0[0x29]++;
+}
 
 void func_801A60FC(u8 *a) {
     typedef struct { u8 pad[0xCE]; u16 v; } S;

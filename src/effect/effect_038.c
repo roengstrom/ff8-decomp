@@ -617,7 +617,32 @@ __asm__(".globl func_801A9AB8\nfunc_801A9AB8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 void func_801A9BA4(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A9F68:\n\t.word func_801A99F8\n\t.word func_801A9AB8\n\t.word func_801A9BA4\n\t.section .text\n\t.globl func_801A9BAC\n\tfunc_801A9BAC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x24469F68\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x0C0682AB\n\t.word 0x02002021\n\t.word 0x0C06838F\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C06823E\n\t.word 0x02002021\n\t.word 0x0806A712\n\t.word 0x24020002\n\t.L801A9C44:\n\t.word 0x00001021\n\t.L801A9C48:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 + table */
+typedef void (*OpFn3)(u8 *);
+typedef struct { OpFn3 f0, f1, f2; } OT3;
+extern void func_801A99F8(void);
+extern void func_801A9AB8(void);
+extern void func_801A9BA4(void);
+__asm__(".section .rodata\n\t.globl D_801A9F68\nD_801A9F68:\n\t.word func_801A99F8\n\t.word func_801A9AB8\n\t.word func_801A9BA4\n\t.section .text\n");
+extern OT3 D_801A9F68;
+extern void func_801A0AAC(EffectEntity *);
+extern void func_801A0E3C(u8 *);
+extern void func_801A08F8(u8 *);
+
+s32 func_801A9BAC(u8 *arg0) {
+    OT3 t = D_801A9F68;
+
+    func_801A0AAC((EffectEntity *)arg0);
+    func_801A0E3C(arg0);
+    ((OpFn3 *)&t)[arg0[0x29]](arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A08F8(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 typedef struct {
     u8 pad[0x29];
