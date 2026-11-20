@@ -6,6 +6,7 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+#include "psxsdk/libgpu.h"
 #include "effect/lib/emit_rotquad.h"
 #include "effect/lib/count6_comp6.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
@@ -70,7 +71,28 @@ void func_80190554(void) {
 void func_80190574(void) {
 }
 
-__asm__(".globl func_8019057C\nfunc_8019057C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x24020009\n\t.word 0x30C603FF\n\t.word 0xAFB00010\n\t.word 0x8E30A8EC\n\t.word 0x8FA80030\n\t.word 0x8FA90034\n\t.word 0x8FA30038\n\t.word 0x00063182\n\t.word 0xAFBF0018\n\t.word 0xA2020003\n\t.word 0x2402002F\n\t.word 0x30630003\n\t.word 0x00031940\n\t.word 0xA2020007\n\t.word 0x30E20100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x34420080\n\t.word 0x00621825\n\t.word 0x00661825\n\t.word 0x30E70200\n\t.word 0x00073880\n\t.word 0x00671825\n\t.word 0x00094980\n\t.word 0x00084102\n\t.word 0x3108003F\n\t.word 0x240200FF\n\t.word 0xA6040018\n\t.word 0xA6040008\n\t.word 0x2484007F\n\t.word 0xA2020024\n\t.word 0xA2020014\n\t.word 0xA2020025\n\t.word 0xA202001D\n\t.word 0x3C028010\n\t.word 0xA200001C\n\t.word 0xA200000C\n\t.word 0xA2000015\n\t.word 0xA200000D\n\t.word 0xA6040020\n\t.word 0xA6040010\n\t.word 0x8C44A5E8\n\t.word 0x01284825\n\t.word 0xA6050012\n\t.word 0xA605000A\n\t.word 0x24A5007F\n\t.word 0xA6050022\n\t.word 0xA605001A\n\t.word 0x02002821\n\t.word 0xA6030016\n\t.word 0xA609000E\n\t.word 0x0C013561\n\t.word 0x26100028\n\t.word 0xAE30A8EC\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xFC */
+extern void *D_801CA8EC;
+
+void func_8019057C(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
+    POLY_FT4 *poly = D_801CA8EC;
+
+    setPolyFT4(poly);
+    setSemiTrans(poly, 1);
+    setShadeTex(poly, 1);
+    poly->tpage = getTPage(1, abr, tx, ty);
+    poly->clut = getClut(clutX, clutY);
+    poly->u0 = poly->u2 = 0;
+    poly->u1 = poly->u3 = 0xFF;
+    poly->v0 = poly->v1 = 0;
+    poly->v2 = poly->v3 = 0xFF;
+    poly->x0 = poly->x2 = x;
+    poly->x1 = poly->x3 = x + 0x7F;
+    poly->y0 = poly->y1 = y;
+    poly->y2 = poly->y3 = y + 0x7F;
+    AddPrim(D_800FA5E8, poly);
+    poly++;
+    D_801CA8EC = poly;
+}
 
 __asm__(".globl func_80190678\nfunc_80190678:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x24020009\n\t.word 0x30C603FF\n\t.word 0xAFB00010\n\t.word 0x8E30A8EC\n\t.word 0x8FA80030\n\t.word 0x8FA90034\n\t.word 0x8FA30038\n\t.word 0x00063182\n\t.word 0xAFBF0018\n\t.word 0xA2020003\n\t.word 0x2402002F\n\t.word 0x30630003\n\t.word 0x00031940\n\t.word 0xA2020007\n\t.word 0x30E20100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x34420080\n\t.word 0x00621825\n\t.word 0x00661825\n\t.word 0x30E70200\n\t.word 0x00073880\n\t.word 0x00671825\n\t.word 0x00094980\n\t.word 0x00084102\n\t.word 0x3108003F\n\t.word 0x240200FF\n\t.word 0xA6040018\n\t.word 0xA6040008\n\t.word 0x248400FF\n\t.word 0xA2020024\n\t.word 0xA2020014\n\t.word 0xA2020025\n\t.word 0xA202001D\n\t.word 0x3C028010\n\t.word 0xA200001C\n\t.word 0xA200000C\n\t.word 0xA2000015\n\t.word 0xA200000D\n\t.word 0xA6040020\n\t.word 0xA6040010\n\t.word 0x8C44A5E8\n\t.word 0x01284825\n\t.word 0xA6050012\n\t.word 0xA605000A\n\t.word 0x24A500FF\n\t.word 0xA6050022\n\t.word 0xA605001A\n\t.word 0x02002821\n\t.word 0xA6030016\n\t.word 0xA609000E\n\t.word 0x0C013561\n\t.word 0x26100028\n\t.word 0xAE30A8EC\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xFC */
 
@@ -266,6 +288,9 @@ void func_801910A4(u8 *arg0, u8 *arg1) {
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
 }
+
+void func_80191240(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_80191240(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
@@ -1125,6 +1150,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801C9EFC;
 extern UnkStruct * D_801C9EF8;
 void func_8019C40C(void) {
@@ -1171,8 +1197,11 @@ void func_8019C514(void) {
 void func_8019C524(void) {
     D_801C9EF8->unk164 = 0;
 }
-
 void func_8019C534(void) {
+    D_801C9EF8->unk164 = 0;
+}
+
+void func_8019C544(void) {
     D_801C9EF8->unk164 = 0;
 }
 
@@ -1203,6 +1232,7 @@ void func_8019C544(void) {
 void func_8019C554(void) {
     D_801C9EF8->unk164 = 0;
 }
+
 
 
 
@@ -1826,6 +1856,7 @@ void func_8019FA04(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

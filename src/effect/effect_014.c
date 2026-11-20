@@ -127,6 +127,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -496,6 +502,12 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1070,6 +1082,35 @@ void func_801A6E54(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[0] = func_801A6DC0(arg1[0], arg2[0]);
     arg0[1] = func_801A6DC0(arg1[1], arg2[1]);
     arg0[2] = func_801A6DC0(arg1[2], arg2[2]);
+}
+
+extern s32 func_801A6B54(s32, s32);
+
+s32 func_801A6ECC(s32 arg0, s32 arg1) {
+    s32 half = (s16)arg1 / 2;
+    s32 v = func_801A6B54(-half, half) + (s16)arg0;
+
+    if (v >= 0) {
+        while (v >= 0x1000) {
+            v -= 0x1000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x1000;
+        }
+    }
+    return v;
+}
+
+
+void func_801A6E54(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A6DC0(arg1[0], arg2[0]);
+    arg0[1] = func_801A6DC0(arg1[1], arg2[1]);
+    arg0[2] = func_801A6DC0(arg1[2], arg2[2]);
+void func_801A6F5C(s16 *arg0, s16 *arg1, s16 *arg2) {
+    arg0[0] = func_801A6ECC(arg1[0], arg2[0]);
+    arg0[1] = func_801A6ECC(arg1[1], arg2[1]);
+    arg0[2] = func_801A6ECC(arg1[2], arg2[2]);
 }
 
 extern s32 func_801A6B54(s32, s32);

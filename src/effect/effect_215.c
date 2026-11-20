@@ -173,7 +173,30 @@ s32 func_801A40E4(u8 *arg0) {
     return v;
 }
 
-__asm__(".globl func_801A411C\nfunc_801A411C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x8E23156C\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x24420008\n\t.word 0x00628021\n\t.word 0x86040000\n\t.word 0x00000000\n\t.word 0x28820003\n\t.word 0x10400008\n\t.word 0x28820005\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x8E23156C\n\t.word 0x92020000\n\t.word 0x0806906B\n\t.word 0xA0620001\n\t.L801A4178:\n\t.word 0x1040000B\n\t.word 0x00000000\n\t.word 0xA0600002\n\t.word 0x8E25156C\n\t.word 0x8E040004\n\t.word 0x0C03126A\n\t.word 0x24A50002\n\t.word 0x92020000\n\t.word 0x8E23156C\n\t.word 0x2442FFFD\n\t.word 0x0806906B\n\t.word 0xA0620001\n\t.L801A41A8:\n\t.word 0xA0600001\n\t.L801A41AC:\n\t.word 0x3C04801C\n\t.word 0x8C83156C\n\t.word 0x00000000\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620004\n\t.word 0x8C82156C\n\t.word 0x00000000\n\t.word 0xA0400000\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0020"); /* 0xCC */
+extern void func_800BB084(void *);
+extern void func_800C49A8(s32, void *);
+extern u8 *D_801C156C;
+void func_801A411C(void) {
+    s16 temp_a0;
+    s32 temp_off;
+    u8 *temp_s0;
+
+    temp_off = *(u8 *)(D_801C156C + 4) * 8 + 8;
+    temp_s0 = D_801C156C + temp_off;
+    temp_a0 = *(s16 *)(temp_s0 + 0);
+    if (temp_a0 < 3) {
+        func_800BB084((void *)(s32)*(s32 *)(temp_s0 + 4));
+        *(u8 *)(D_801C156C + 1) = *(u8 *)(temp_s0 + 0);
+    } else if (temp_a0 < 5) {
+        *(u8 *)(D_801C156C + 2) = 0;
+        func_800C49A8(*(s32 *)(temp_s0 + 4), D_801C156C + 2);
+        *(u8 *)(D_801C156C + 1) = *(u8 *)(temp_s0 + 0) - 3;
+    } else {
+        *(u8 *)(D_801C156C + 1) = 0;
+    }
+    *(u8 *)(D_801C156C + 4) = *(u8 *)(D_801C156C + 4) + 1;
+    *(u8 *)(D_801C156C + 0) = 0;
+}
 
 extern u8 * D_801C156C;
 void func_801A41E8(s16 arg0, u32 arg1, s16 arg2) {

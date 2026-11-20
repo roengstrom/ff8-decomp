@@ -265,6 +265,9 @@ void func_801A1688(u8 *arg0, u8 *arg1) {
 void func_801A16E8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A16E8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -283,11 +286,16 @@ void func_801A16B8(u8 *arg0, u8 *arg1) {
     entity->unk030.vx = bottom.vx;
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x30, 8);
 }
+
+void func_801A1884(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A16E8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A1884(u8 *arg0, u8 *arg1) {
@@ -1487,6 +1495,7 @@ void func_801AEDBC(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 void func_801AEE18(void *arg0) {

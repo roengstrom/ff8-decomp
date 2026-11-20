@@ -1397,7 +1397,26 @@ void func_801A32BC(u8 *arg0) {
     D_801A8004 = 0;
 }
 
-__asm__(".globl func_801A32FC\nfunc_801A32FC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x8E238C44\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x24420008\n\t.word 0x00628021\n\t.word 0x86040000\n\t.word 0x00000000\n\t.word 0x28820003\n\t.word 0x10400008\n\t.word 0x28820005\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x8E238C44\n\t.word 0x92020000\n\t.word 0x08068CE3\n\t.word 0xA0620001\n\t.L801A3358:\n\t.word 0x1040000B\n\t.word 0x00000000\n\t.word 0xA0600002\n\t.word 0x8E258C44\n\t.word 0x8E040004\n\t.word 0x0C03126A\n\t.word 0x24A50002\n\t.word 0x92020000\n\t.word 0x8E238C44\n\t.word 0x2442FFFD\n\t.word 0x08068CE3\n\t.word 0xA0620001\n\t.L801A3388:\n\t.word 0xA0600001\n\t.L801A338C:\n\t.word 0x3C04801C\n\t.word 0x8C838C44\n\t.word 0x00000000\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620004\n\t.word 0x8C828C44\n\t.word 0x00000000\n\t.word 0xA0400000\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+typedef struct { s16 unk0; s16 unk2; s32 unk4; } TElemC;
+extern void func_800BB084(s32);
+extern void func_800C49A8(s32, s32);
+
+void func_801A32FC(void) {
+    TElemC *e = (TElemC *)(D_801B8C44 + 8 + D_801B8C44[4] * 8);
+
+    if (e->unk0 < 3) {
+        func_800BB084(e->unk4);
+        D_801B8C44[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B8C44[2] = 0;
+        func_800C49A8(e->unk4, D_801B8C44 + 2);
+        D_801B8C44[1] = *(u8 *)e - 3;
+    } else {
+        D_801B8C44[1] = 0;
+    }
+    D_801B8C44[4]++;
+    D_801B8C44[0] = 0;
+}
 
 #include "common.h"
 
