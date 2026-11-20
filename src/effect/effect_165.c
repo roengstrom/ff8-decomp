@@ -138,6 +138,7 @@ void func_801B4D78(void) {
 
     for (; i < 4; i++, p += 11) {
         *p |= 0x200;
+        *p &= mask;
     }
 }
 
@@ -149,7 +150,20 @@ void func_801B4DA8(void) {
 
     for (; i < 4; i++, p += 11) {
         *p &= mask;
+s32 func_801B4DDC(VariantEnt *e) {
+    func_800C6DB4((e->value / e->limit) * e->frame + 0x800, 0);
+    if (D_800EEC5C & 0x201) {
+        return 0;
     }
+    e->frame++;
+    if ((s16)e->frame < e->limit) {
+        return 0;
+    }
+    if (e->extra == 0) {
+        return 2;
+    }
+    func_801B4DA8();
+    return 2;
 }
 
 typedef struct {

@@ -273,6 +273,9 @@ void func_80191240(u8 *arg0, u8 *arg1) {
 void func_80191240(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_80191240(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801910D4(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -1094,6 +1097,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801C9EFC;
 extern UnkStruct * D_801C9EF8;
 void func_8019C40C(void) {
@@ -1131,7 +1135,6 @@ void func_8019C4E4(void) {
 void func_8019C4F4(void) {
     D_801C9EF8->unk164 = 0;
 }
-
 void func_8019C504(void) {
     D_801C9EF8->unk164 = 0;
 }
@@ -1160,9 +1163,14 @@ void func_8019C544(void) {
     D_801C9EF8->unk164 = 0;
 }
 
+void func_8019C544(void) {
+    D_801C9EF8->unk164 = 0;
+}
+
 void func_8019C554(void) {
     D_801C9EF8->unk164 = 0;
 }
+
 
 
 
@@ -1783,6 +1791,7 @@ void func_8019FA04(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

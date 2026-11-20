@@ -117,6 +117,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F4D30;
     extern s32 D_801F4D4C;
@@ -216,6 +217,7 @@ check:
     i++;
     goto loop;
 }
+
 
 
 
@@ -390,6 +392,11 @@ s32 func_801A2194(s16, s16, s16, s16);
 s32 func_801A247C(u8 *, s32);
 extern u8 *D_801F4D2C;
 s32 ApplyMatrixLV(s32, s16 *, u8 *);
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801F4D2C;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -906,7 +913,30 @@ void func_801A57F0(void) {
 void func_801A57F8(void) {
 }
 
-__asm__(".globl func_801A5800\nfunc_801A5800:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x3C11801F\n\t.word 0xAFB20018\n\t.word 0x24121000\n\t.word 0x8E234D2C\n\t.word 0x3C021000\n\t.word 0xAFBF001C\n\t.word 0x246400E0\n\t.word 0xAC7200E0\n\t.word 0xAC6200E4\n\t.word 0xAC6000E8\n\t.word 0xAC7200EC\n\t.word 0x0C0101B5\n\t.word 0xAC6000F0\n\t.word 0x320200FF\n\t.word 0x8E234D2C\n\t.word 0x00021140\n\t.word 0x246400E0\n\t.word 0xAC6200E0\n\t.word 0x3202FF00\n\t.word 0x00021340\n\t.word 0x001082C2\n\t.word 0x32101FE0\n\t.word 0xAC6200E4\n\t.word 0x0C0101C1\n\t.word 0xAC7000EC\n\t.word 0x00002021\n\t.word 0x00802821\n\t.word 0x0C010221\n\t.word 0x00803021\n\t.word 0x3C031000\n\t.word 0x8E224D2C\n\t.word 0x34631000\n\t.word 0xAC4300E0\n\t.word 0xAC5200E4\n\t.word 0x244200E0\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
+void func_801A5800(s32 arg0) {
+    extern u8 *D_801F4D2C;
+    extern void SetLightMatrix(u8 *);
+    extern void SetColorMatrix(u8 *);
+    extern void SetBackColor(s32, s32, s32);
+
+    *(s32 *)(D_801F4D2C + 0xE0) = 0x1000;
+    *(s32 *)(D_801F4D2C + 0xE4) = 0x10000000;
+    *(s32 *)(D_801F4D2C + 0xE8) = 0;
+    *(s32 *)(D_801F4D2C + 0xEC) = 0x1000;
+    *(s32 *)(D_801F4D2C + 0xF0) = 0;
+    SetLightMatrix(D_801F4D2C + 0xE0);
+
+    *(s32 *)(D_801F4D2C + 0xE0) = (arg0 & 0xFF) << 5;
+    *(s32 *)(D_801F4D2C + 0xE4) = (arg0 & 0xFF00) << 13;
+    *(s32 *)(D_801F4D2C + 0xEC) = ((u32)arg0 >> 11) & 0x1FE0;
+    SetColorMatrix(D_801F4D2C + 0xE0);
+
+    SetBackColor(0, 0, 0);
+
+    *(s32 *)(D_801F4D2C + 0xE0) = 0x10001000;
+    *(s32 *)(D_801F4D2C + 0xE4) = 0x1000;
+    gte_ldv0(D_801F4D2C + 0xE0);
+}
 
 __asm__(".globl func_801A58C0\nfunc_801A58C0:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E034D48\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x8C6200BC\n\t.word 0x00000000\n\t.word 0x1440000D\n\t.word 0x2402FFFF\n\t.word 0x8C7200B8\n\t.word 0xAC6200BC\n\t.word 0x86440002\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E044D48\n\t.word 0x3C0502FF\n\t.word 0x8C8300CC\n\t.word 0x34A5FFFF\n\t.word 0xAC8200D8\n\t.word 0x00651824\n\t.word 0xAC8300CC\n\t.L801A5924:\n\t.word 0x3C03801F\n\t.word 0x3C02801F\n\t.word 0x8C464D34\n\t.word 0x8C654D2C\n\t.word 0x8E034D48\n\t.word 0x8CC2007C\n\t.word 0x00000000\n\t.word 0xACA20060\n\t.word 0x8C6400D8\n\t.word 0x00000000\n\t.word 0xACA40068\n\t.word 0x8C820008\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xACA2006C\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xACA20074\n\t.word 0x8C82001C\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xACA20078\n\t.word 0x8CC20074\n\t.word 0x00003821\n\t.word 0xACA2007C\n\t.word 0x8C860018\n\t.word 0x8CB20074\n\t.word 0x000618C0\n\t.word 0x00621821\n\t.word 0xACA60048\n\t.word 0xACA30080\n\t.word 0x8C860020\n\t.word 0x8CB00048\n\t.word 0x000610C0\n\t.word 0x00431021\n\t.word 0x1A00000A\n\t.word 0xACA20040\n\t.L801A59BC:\n\t.word 0x86460004\n\t.word 0x00000000\n\t.word 0x00E6102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00C03821\n\t.L801A59D4:\n\t.word 0x2610FFFF\n\t.word 0x1E00FFF8\n\t.word 0x26520008\n\t.L801A59E0:\n\t.word 0x3C02801F\n\t.word 0x3C03801F\n\t.word 0x8C444D2C\n\t.word 0x8C624D48\n\t.word 0xAC870044\n\t.word 0x84450098\n\t.word 0x00000000\n\t.word 0x00A70018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A5A10:\n\t.word 0x8C920074\n\t.word 0x8C900048\n\t.word 0x8C910040\n\t.word 0x1A00000E\n\t.word 0x00022B03\n\t.word 0x2403FFFF\n\t.L801A5A28:\n\t.word 0x86460004\n\t.word 0x00000000\n\t.word 0x00A6102A\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x08069692\n\t.word 0xA2230000\n\t.L801A5A44:\n\t.word 0xA2200000\n\t.L801A5A48:\n\t.word 0x26520008\n\t.word 0x2610FFFF\n\t.word 0x1E00FFF5\n\t.word 0x26310001\n\t.L801A5A58:\n\t.word 0x0C068B3A\n\t.word 0x00000000\n\t.word 0x3C03801F\n\t.word 0x8C624D2C\n\t.word 0x00000000\n\t.word 0x8C520074\n\t.word 0x8C510040\n\t.word 0x8C500048\n\t.word 0x8C53007C\n\t.word 0x1A000011\n\t.word 0x00000000\n\t.word 0x0060A021\n\t.L801A5A88:\n\t.word 0x82260000\n\t.word 0x00000000\n\t.word 0x14C00007\n\t.word 0x02402021\n\t.word 0x8E864D2C\n\t.word 0x02602821\n\t.word 0x24C600FC\n\t.word 0x0C010379\n\t.word 0x00C03821\n\t.word 0xA6620004\n\t.L801A5AB0:\n\t.word 0x26520008\n\t.word 0x26310001\n\t.word 0x2610FFFF\n\t.word 0x1E00FFF2\n\t.word 0x26730008\n\t.L801A5AC4:\n\t.word 0x3C10801F\n\t.word 0x8E044D2C\n\t.word 0x00000000\n\t.word 0x8C93006C\n\t.word 0x00000000\n\t.word 0x86660002\n\t.word 0x2402FFFF\n\t.word 0x10C20015\n\t.word 0x02601821\n\t.word 0x24630004\n\t.word 0x3C02801B\n\t.word 0xAC860070\n\t.word 0xAC83006C\n\t.word 0x86660000\n\t.word 0x2442F254\n\t.word 0x00C21021\n\t.word 0x90450000\n\t.word 0x8C820070\n\t.word 0x00000000\n\t.word 0x00A20018\n\t.word 0x00004012\n\t.word 0x01031821\n\t.word 0x0C0696DC\n\t.word 0xAC830058\n\t.word 0x8E034D2C\n\t.word 0x00000000\n\t.word 0x8C620058\n\t.word 0x080696B1\n\t.word 0xAC62006C\n\t.L801A5B38:\n\t.word 0x3C02801F\n\t.word 0x8C434D34\n\t.word 0x8C820060\n\t.word 0x00000000\n\t.word 0xAC62007C\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2B0 */
 
@@ -1239,6 +1269,7 @@ void func_801A7F2C(void) {
 
 
 
+
 extern s32 D_801F4D4C;
 
 void func_801A7F6C(void) {
@@ -1337,6 +1368,7 @@ void func_801A814C(void) {
     }
     D_801F4D4C += 2;
 }
+
 
 
 

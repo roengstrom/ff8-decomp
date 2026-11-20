@@ -209,6 +209,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     extern u8 D_801D7510[];
     s32 i;
@@ -475,6 +476,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801D7464 + 0xE0);
     SetTransMatrix(D_801D7464 + 0xE0);
 }
+
 
 
 
@@ -1095,7 +1097,29 @@ void func_801A6610(void) {
 void func_801A6618(void) {
 }
 
-__asm__(".globl func_801A6620\nfunc_801A6620:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0xAFB20018\n\t.word 0x24121000\n\t.word 0x8E237464\n\t.word 0x3C021000\n\t.word 0xAFBF001C\n\t.word 0x246400E0\n\t.word 0xAC7200E0\n\t.word 0xAC6200E4\n\t.word 0xAC6000E8\n\t.word 0xAC7200EC\n\t.word 0x0C0101B5\n\t.word 0xAC6000F0\n\t.word 0x320200FF\n\t.word 0x8E237464\n\t.word 0x00021140\n\t.word 0x246400E0\n\t.word 0xAC6200E0\n\t.word 0x3202FF00\n\t.word 0x00021340\n\t.word 0x001082C2\n\t.word 0x32101FE0\n\t.word 0xAC6200E4\n\t.word 0x0C0101C1\n\t.word 0xAC7000EC\n\t.word 0x00002021\n\t.word 0x00802821\n\t.word 0x0C010221\n\t.word 0x00803021\n\t.word 0x3C031000\n\t.word 0x8E227464\n\t.word 0x34631000\n\t.word 0xAC4300E0\n\t.word 0xAC5200E4\n\t.word 0x244200E0\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
+void func_801A6620(s32 arg0) {
+    extern u8 *D_801D7464;
+    void SetLightMatrix(void *);
+    void SetColorMatrix(void *);
+    void SetBackColor(s32, s32, s32);
+    *(s32 *)(D_801D7464 + 0xE0) = 0x1000;
+    *(s32 *)(D_801D7464 + 0xE4) = 0x10000000;
+    *(s32 *)(D_801D7464 + 0xE8) = 0;
+    *(s32 *)(D_801D7464 + 0xEC) = 0x1000;
+    *(s32 *)(D_801D7464 + 0xF0) = 0;
+    SetLightMatrix(D_801D7464 + 0xE0);
+
+    *(s32 *)(D_801D7464 + 0xE0) = (arg0 & 0xFF) << 5;
+    *(s32 *)(D_801D7464 + 0xE4) = (arg0 & 0xFF00) << 13;
+    *(s32 *)(D_801D7464 + 0xEC) = ((u32)arg0 >> 11) & 0x1FE0;
+    SetColorMatrix(D_801D7464 + 0xE0);
+
+    SetBackColor(0, 0, 0);
+
+    *(s32 *)(D_801D7464 + 0xE0) = 0x10001000;
+    *(s32 *)(D_801D7464 + 0xE4) = 0x1000;
+    gte_ldv0(D_801D7464 + 0xE0);
+}
 
 void func_801A66E0(void) {
 }
@@ -1474,6 +1498,7 @@ void func_801A9328(void) {
 
 
 
+
 extern s32 D_801D7484;
 
 void func_801A9368(void) {
@@ -1574,6 +1599,7 @@ void func_801A9548(void) {
     }
     D_801D7484 += 2;
 }
+
 
 
 
@@ -2133,6 +2159,7 @@ void func_801AD170(void) {
     *(u8 *)((u8 *)D_801D7480 + 0xDE) = b & ~(v >> 9);
     D_801D7484 += 2;
 }
+
 
 
 

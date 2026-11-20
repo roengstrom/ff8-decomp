@@ -86,6 +86,9 @@ void func_80193824(u16 *arg0) {
     arg0[8] = v;
     arg0[4] = v;
     arg0[0] = v;
+    for (; i < 4; i++, p += 11) {
+        *p |= 0x200;
+    }
 }
 
 void func_80193848(void) {
