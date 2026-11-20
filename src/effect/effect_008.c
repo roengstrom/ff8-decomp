@@ -1781,7 +1781,24 @@ __asm__(".globl func_801B26C4\nfunc_801B26C4:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 __asm__(".globl func_801B278C\nfunc_801B278C:\n\t.word 0x3C02801B\n\t.word 0x8C42376C\n\t.word 0x00000000\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88450007\n\t.word 0x98450004\n\t.word 0xA883001F\n\t.word 0xB883001C\n\t.word 0xA8850023\n\t.word 0xB8850020\n\t.word 0x90820029\n\t.word 0xA480001E\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x40 */
 
-__asm__(".globl func_801B27CC\nfunc_801B27CC:\n\t.word 0x3C02801F\n\t.word 0x94429AF0\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x96030024\n\t.word 0x24420100\n\t.word 0x30630001\n\t.word 0x14600010\n\t.word 0xA602001E\n\t.word 0x3C04801E\n\t.word 0x3C05801B\n\t.word 0x248464BC\n\t.word 0x24A526C4\n\t.word 0x24060058\n\t.word 0x0C0684F9\n\t.word 0x02003821\n\t.word 0x8A03001F\n\t.word 0x9A03001C\n\t.word 0x8A040023\n\t.word 0x9A040020\n\t.word 0xA843001F\n\t.word 0xB843001C\n\t.word 0xA8440023\n\t.word 0xB8440020\n\t.L801B2834:\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420023\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801B2860:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+void func_801B27CC(u8 *arg0) {
+    typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8;
+    extern u8 *func_801A13E4__b4(u8 *, u8 *, s32, u8 *) __asm__("func_801A13E4");
+    extern u8 D_801E64BC;
+    extern u16 D_801E9AF0;
+    extern u8 func_801B26C4;
+    u8 *v0;
+
+    *(u16 *)(arg0 + 0x1E) = D_801E9AF0 + 0x100;
+    if (!(*(u16 *)(arg0 + 0x24) & 1)) {
+        v0 = func_801A13E4__b4(&D_801E64BC, &func_801B26C4, 0x58, arg0);
+        *(Unaligned8 *)(u8 *)(v0 + 0x1C) = *(Unaligned8 *)(u8 *)(arg0 + 0x1C);
+    }
+    if ((s16)*(u16 *)(arg0 + 0x24) >= 0x23) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        *(u8 *)(arg0 + 0x29) += 1;
+    }
+}
 
 void func_801B2874(void) {
 }

@@ -473,7 +473,33 @@ __asm__(".globl func_801A329C\nfunc_801A329C:\n\t.word 0x27BDFFA8\n\t.word 0xAFB
 void func_801A3448(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A3DFC:\n\t.word func_801A31B0\n\t.word func_801A3270\n\t.word func_801A329C\n\t.word func_801A3448\n\t.section .text\n\t.globl func_801A3450\n\tfunc_801A3450:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x24463DFC\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682C9\n\t.word 0x02002021\n\t.word 0x08068D3A\n\t.word 0x24020002\n\t.L801A34E4:\n\t.word 0x00001021\n\t.L801A34E8:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB4 + table */
+typedef void (*B4UpdateHandler)(u8 *);
+typedef struct {
+    u8 pad[0x24];
+    u16 unk24;
+    u16 unk26;
+    u8 unk28;
+    u8 unk29;
+} B4UpdateEntity;
+
+extern void func_801A31B0();
+extern void func_801A329C();
+
+s32 func_801A3450(B4UpdateEntity *arg0) {
+    B4UpdateHandler handlers[4] = {
+        func_801A31B0, func_801A3270, func_801A329C, (B4UpdateHandler)func_801A3448
+    };
+
+    handlers[arg0->unk29]((u8 *)arg0);
+    arg0->unk24 = (u16)(arg0->unk24 + 1);
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            func_801A0B24((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 /** @brief Opcode handler: clear the screen tint. */
 void func_801A34FC(EffectEntity *entity) {
