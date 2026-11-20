@@ -169,8 +169,12 @@ void func_801A0E38(u8 *arg0, u8 *arg1) {
 void func_801A0E68(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A0E68(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x38, 8);
+    memcpy(arg1, p + 0x40, 8);
 }
 
 void func_801A0E68(u8 *arg0, u8 *arg1) {
@@ -191,6 +195,7 @@ void func_801A0E68(u8 *arg0, u8 *arg1) {
     entity->unk030.vx = bottom.vx;
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A0E98(u8 *arg0, u8 *arg1) {

@@ -34,6 +34,9 @@ typedef struct {
 } func_801952B0_arg0;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
+typedef struct { s16 unk0; s16 unk2; s16 unk4; } Vec3s_B7;
+extern Vec3s_B7 D_800E3D70;
+extern Vec3s_B7 D_800E3D78;
 
 
 s32 func_8019B1B8();                                  /* extern */
@@ -320,7 +323,22 @@ void func_80194424(MATRIX *arg) {
     arg->t[2] += src->t[2];
 }
 
-__asm__(".globl func_801944D0\nfunc_801944D0:\n\t.word 0x27BDFFD0\n\t.word 0xAFB60028\n\t.word 0x3C16800E\n\t.word 0xAFB40020\n\t.word 0x26D43D70\n\t.word 0xAFB3001C\n\t.word 0x3C13800E\n\t.word 0xAFB50024\n\t.word 0x26753D78\n\t.word 0xAFBF002C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x86820002\n\t.word 0x86A30002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00450018\n\t.word 0x86C23D70\n\t.word 0x86633D78\n\t.word 0x00003812\n\t.word 0x00431023\n\t.word 0x00000000\n\t.word 0x00450018\n\t.word 0x86A30004\n\t.word 0x86820004\n\t.word 0x00003012\n\t.word 0x00431023\n\t.word 0x00000000\n\t.word 0x00450018\n\t.word 0x00808021\n\t.word 0x00071B03\n\t.word 0x96A20002\n\t.word 0x00068B03\n\t.word 0x00431021\n\t.word 0xA6820002\n\t.word 0x00004812\n\t.word 0x0C00FB59\n\t.word 0x00099303\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x02220018\n\t.word 0x00001812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x02500018\n\t.word 0x00003012\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x02300018\n\t.word 0x00002812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x02420018\n\t.word 0x00661023\n\t.word 0x96633D78\n\t.word 0x00021303\n\t.word 0x00621821\n\t.word 0xA6C33D70\n\t.word 0x96A30004\n\t.word 0x00002012\n\t.word 0x00A41021\n\t.word 0x00021303\n\t.word 0x00621821\n\t.word 0xA6830004\n\t.word 0x8FBF002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x134 */
+void func_801944D0(s32 arg0, s32 arg1) {
+    s32 lo;
+    s32 dx;
+    s32 dz;
+    s32 sin;
+    s32 cos;
+
+    lo = (D_800E3D70.unk2 - D_800E3D78.unk2) * arg1;
+    dx = ((D_800E3D70.unk0 - D_800E3D78.unk0) * arg1) >> 0xC;
+    dz = ((D_800E3D70.unk4 - D_800E3D78.unk4) * arg1) >> 0xC;
+    D_800E3D70.unk2 = (u16)D_800E3D78.unk2 + (lo >> 0xC);
+    sin = rsin(arg0);
+    cos = rcos(arg0);
+    D_800E3D70.unk0 = (u16)D_800E3D78.unk0 + (((dx * cos) - (dz * sin)) >> 0xC);
+    D_800E3D70.unk4 = (u16)D_800E3D78.unk4 + (((dx * sin) + (dz * cos)) >> 0xC);
+}
 
 typedef struct {
     u8 pad0[0x40];

@@ -254,7 +254,47 @@ __asm__(".globl func_801A1DFC\nfunc_801A1DFC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801A1EEC\nfunc_801A1EEC:\n\t.word 0x27BDFFE8\n\t.word 0x00803821\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x94E20024\n\t.word 0x00000000\n\t.word 0x2442FFEB\n\t.word 0x2C420010\n\t.word 0x10400033\n\t.word 0x3C04801D\n\t.word 0x24840244\n\t.word 0x3C05801A\n\t.word 0x24A52198\n\t.word 0x0C06816B\n\t.word 0x24060070\n\t.word 0x00408021\n\t.word 0x3C02801A\n\t.word 0x244230B4\n\t.word 0xAE02004C\n\t.word 0x24020009\n\t.word 0xA6020052\n\t.word 0x24021000\n\t.word 0x0C011F3D\n\t.word 0xA6020068\n\t.word 0x02002021\n\t.word 0x2605001C\n\t.word 0x30420FFF\n\t.word 0x0C06821B\n\t.word 0xA6020042\n\t.word 0x86040042\n\t.word 0x0C00FB59\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630007\n\t.L801A1F7C:\n\t.word 0x000318C3\n\t.word 0x9602001C\n\t.word 0x86040042\n\t.word 0x00431021\n\t.word 0x0C00FB8D\n\t.word 0xA602001C\n\t.word 0x00401821\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630007\n\t.L801A1FA4:\n\t.word 0x96020020\n\t.word 0x000318C3\n\t.word 0x00431021\n\t.word 0x0C011F3D\n\t.word 0xA6020020\n\t.word 0x9603001E\n\t.word 0x304201FF\n\t.word 0x2463FF80\n\t.word 0x00621823\n\t.word 0x0C011F3D\n\t.word 0xA603001E\n\t.word 0x3042000F\n\t.word 0x24420010\n\t.word 0xA602005A\n\t.L801A1FDC:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
 
-__asm__(".globl func_801A1FF0\nfunc_801A1FF0:\n\t.word 0x27BDFFD0\n\t.word 0xAFB60028\n\t.word 0x0080B021\n\t.word 0xAFBF002C\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x96C30024\n\t.word 0x00000000\n\t.word 0x2462FFFC\n\t.word 0x2C42000C\n\t.word 0x10400032\n\t.word 0x00031400\n\t.word 0x00021C03\n\t.word 0x2862000F\n\t.word 0x14400003\n\t.word 0x2862000B\n\t.word 0x08068818\n\t.word 0x24130001\n\t.L801A2048:\n\t.word 0x10400005\n\t.word 0x24130003\n\t.word 0x28620006\n\t.word 0x14400002\n\t.word 0x24130001\n\t.word 0x24130002\n\t.L801A2060:\n\t.word 0x12600024\n\t.word 0x00008821\n\t.word 0x24150008\n\t.word 0x24120010\n\t.word 0x24140040\n\t.word 0x3C04801D\n\t.L801A2078:\n\t.word 0x3C05801A\n\t.word 0x24842644\n\t.word 0x24A510F4\n\t.word 0x2406005C\n\t.word 0x0C06816B\n\t.word 0x02C03821\n\t.word 0x00408021\n\t.word 0x24020005\n\t.word 0xA2020051\n\t.word 0x24020100\n\t.word 0xA6150056\n\t.word 0xA212004C\n\t.word 0xA212004D\n\t.word 0xA212004E\n\t.word 0xA2120050\n\t.word 0xA2150052\n\t.word 0xA602003C\n\t.word 0xA612003E\n\t.word 0xA6140040\n\t.word 0x0C011F3D\n\t.word 0xA6120042\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x2402FFC0\n\t.word 0x08068839\n\t.word 0xA6140058\n\t.L801A20E0:\n\t.word 0xA6020058\n\t.L801A20E4:\n\t.word 0x26310001\n\t.word 0x0233102A\n\t.word 0x1440FFE2\n\t.word 0x3C04801D\n\t.L801A20F4:\n\t.word 0x8FBF002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x130 */
+void func_801A1FF0(u8 *arg0) {
+    extern u8 D_801D2644[];
+    extern void func_801A10F4(u8 *);
+    extern void *func_801A05AC(void *, void *, s32, void *);
+    u16 v;
+    s32 count;
+    s32 i;
+    EffectSpark *spark;
+
+    v = *(u16 *)(arg0 + 0x24);
+    if ((u32)(v - 4) < 0xC) {
+        if ((s16)v >= 0xF) {
+            count = 1;
+        } else if ((s16)v >= 0xB) {
+            count = 3;
+        } else if ((s16)v >= 6) {
+            count = 2;
+        } else {
+            count = 1;
+        }
+        for (i = 0; i < count; i++) {
+            spark = func_801A05AC(&D_801D2644, func_801A10F4, 0x5C, arg0);
+            spark->unk051 = 5;
+            spark->unk056 = 8;
+            spark->r = 0x10;
+            spark->g = 0x10;
+            spark->b = 0x10;
+            spark->unk050 = 0x10;
+            spark->unk052 = 8;
+            spark->unk03C = 0x100;
+            spark->unk03E = 0x10;
+            spark->unk040 = 0x40;
+            spark->unk042 = 0x10;
+            if (rand() & 1) {
+                spark->unk058 = 0x40;
+            } else {
+                spark->unk058 = -0x40;
+            }
+        }
+    }
+}
 
 typedef struct {
     u8 pad[0x29];

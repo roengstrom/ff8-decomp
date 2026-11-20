@@ -1159,6 +1159,7 @@ void func_801A8A90(void) {
 
 
 
+
 extern s32 D_801D419C;
 
 void func_801A8AD0(void) {
@@ -1828,6 +1829,7 @@ void func_801AC8D8(void) {
     *(u8 *)((u8 *)D_801D4198 + 0xDE) = b & ~(v >> 9);
     D_801D419C += 2;
 }
+
 
 
 

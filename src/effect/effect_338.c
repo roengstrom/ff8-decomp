@@ -25,6 +25,8 @@ extern void func_801A4344(void);
 extern u8 D_801B019C[];
 extern u16 D_801B01EE;
 extern u16 D_801B01F4[];
+extern void *func_800B3698(s32);
+extern MATRIX D_800F02C8;
 
 
 #define EFFECT_EMIT_SEMITRANS 0x1
@@ -1439,7 +1441,55 @@ __asm__(".globl func_801A3504\nfunc_801A3504:\n\t.word 0x3C02801B\n\t.word 0x8C4
 
 __asm__(".globl func_801A3598\nfunc_801A3598:\n\t.word 0x27BDFFB8\n\t.word 0xAFB20038\n\t.word 0x00809021\n\t.word 0xAFB10034\n\t.word 0x3C11801B\n\t.word 0x8E24023C\n\t.word 0xAFBF0040\n\t.word 0xAFB3003C\n\t.word 0xAFB00030\n\t.word 0x8C821C48\n\t.word 0x00A09821\n\t.word 0x8C500000\n\t.word 0x24841C44\n\t.word 0x0C02F108\n\t.word 0x26100010\n\t.word 0x27A60010\n\t.word 0x8E24023C\n\t.word 0x86430006\n\t.word 0x24841C24\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x02028021\n\t.word 0x0C00FF09\n\t.word 0x26050010\n\t.word 0x27A20010\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0xCA400000\n\t.word 0xCA410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA66C0000\n\t.word 0xA66D0002\n\t.word 0xA66E0004\n\t.word 0x8FBF0040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF4 */
 
-__asm__(".globl func_801A368C\nfunc_801A368C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB50024\n\t.word 0x8FB50040\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB00010\n\t.word 0x00E08021\n\t.word 0xAFB40020\n\t.word 0x8FB40044\n\t.word 0xAFBF0028\n\t.word 0x0C02CDA6\n\t.word 0x24040078\n\t.word 0x00108400\n\t.word 0x00102403\n\t.word 0x00408021\n\t.word 0x0C0687B6\n\t.word 0x02002821\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x02002821\n\t.word 0x02003021\n\t.word 0xAE110014\n\t.word 0xAE120018\n\t.word 0x0C00FF09\n\t.word 0xAE13001C\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x26040020\n\t.word 0x24060002\n\t.word 0x240200F0\n\t.word 0xAE02003C\n\t.word 0x2402FF80\n\t.word 0x3C11801B\n\t.word 0xAE020038\n\t.word 0x3C028010\n\t.word 0xAE000028\n\t.word 0x8C45A5E8\n\t.word 0x8E2701E0\n\t.word 0x24A50044\n\t.word 0xAE140020\n\t.word 0x0C068722\n\t.word 0xAE15002C\n\t.word 0x24040078\n\t.word 0x0C02CDAE\n\t.word 0xAE2201E0\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF4 */
+typedef struct {
+    /* 0x00 */ MATRIX mtx;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ s32 unk30;
+    /* 0x34 */ s32 unk34;
+    /* 0x38 */ s32 unk38;
+    /* 0x3C */ s32 unk3C;
+} Blob3Work; /* 0x40 */
+
+void func_801A368C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Blob3Work *v;
+
+    v = func_800B3698(0x78);
+    func_801A1ED8((s16)arg3, (RotMatDecomp *)v);
+    v->mtx.t[0] = arg0;
+    v->mtx.t[1] = arg1;
+    v->mtx.t[2] = arg2;
+    CompMatrix(&D_800F02C8, &v->mtx, &v->mtx);
+    SetRotMatrix(&v->mtx);
+    SetTransMatrix(&v->mtx);
+    __asm__ __volatile__(
+        "addiu $4,%0,0x20\n\t"
+        "addiu $6,$0,2\n\t"
+        "addiu $2,$0,0xF0\n\t"
+        "sw $2,0x3C(%0)\n\t"
+        "addiu $2,$0,-0x80\n\t"
+        "lui $17,%%hi(D_801B01E0)\n\t"
+        "sw $2,0x38(%0)\n\t"
+        "lui $2,%%hi(D_800FA5E8)\n\t"
+        "sw $0,0x28(%0)\n\t"
+        "lw $5,%%lo(D_800FA5E8)($2)\n\t"
+        "lw $7,%%lo(D_801B01E0)($17)\n\t"
+        "addiu $5,$5,0x44\n\t"
+        "sw %2,0x20(%0)\n\t"
+        ".set\tnoreorder\n\t"
+        "jal func_801A1C88\n\t"
+        "sw %1,0x2C(%0)\n\t"
+        ".set\treorder\n\t"
+        "addiu $4,$0,0x78\n\t"
+        ".set\tnoreorder\n\t"
+        "jal func_800B36B8\n\t"
+        "sw $2,%%lo(D_801B01E0)($17)\n\t"
+        ".set\treorder"
+        : : "r"(v), "r"(arg4), "r"(arg5)
+        : "memory", "$2", "$4", "$5", "$6", "$7", "$17", "$31");
+}
 
 extern u8 *D_801B023C;
 extern s32 D_801B0188;

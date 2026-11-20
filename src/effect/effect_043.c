@@ -173,9 +173,13 @@ void func_801A0E78(EffectEntity *entity) {
     SVECTOR top;
     SVECTOR bottom;
 
+void func_801A0E78(EffectEntity *entity) {
+    BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
+    SVECTOR top;
+    SVECTOR bottom;
+
 void func_801A0E18(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
-
     memcpy(arg1, p + 0x30, 8);
 }
 

@@ -424,6 +424,11 @@ void func_801A3508(u8 *arg0, u8 *arg1) {
 void func_801A3538(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A3508(u8 *arg0, u8 *arg1) {
+
+void func_801A3538(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
 
 void func_801A3538(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -694,6 +699,12 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
         }
     }
     return v;
+}
+
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
 }
 
 void func_801A4198(s16 *out, s16 *a, s16 *b) {

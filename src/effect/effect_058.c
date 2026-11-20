@@ -217,8 +217,6 @@ void func_801A1024(u8 *arg0, u8 *arg1) {
 
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
-}
-
     memcpy(arg1, p + 0x40, 8);
 }
 
