@@ -87,10 +87,16 @@ void func_801A07D4(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -434,18 +440,34 @@ void func_801A3508(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3538(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A3568(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3598(EffectEntity *entity) {
@@ -513,6 +535,7 @@ s32 func_801A3A00(void *arg0) {
         return y / 2;
     }
     return z / 2;
+    return diff / 2;
 }
 
 s16 func_801A3AA4(u8 *arg0) {
@@ -520,6 +543,7 @@ s16 func_801A3AA4(u8 *arg0) {
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A3AD4(void *arg0) {
@@ -535,12 +559,15 @@ s32 func_801A3AD4(void *arg0) {
         return (val_v1 + (s32) ((u32) (temp_v1 << 0x10) >> 0x1F)) >> 1;
     }
     return (val_a0 + (s32) ((u32) (temp_a0 << 0x10) >> 0x1F)) >> 1;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A3B2C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A3B50(EffectEntity *entity) {
@@ -675,6 +702,22 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
     out[0] = func_801A3FFC(a[0], b[0]);
     out[1] = func_801A3FFC(a[1], b[1]);
     out[2] = func_801A3FFC(a[2], b[2]);
+    if (v >= 0) {
+        while (v >= 0x1000) {
+            v -= 0x1000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x1000;
+        }
+    }
+    return v;
+}
+
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
 }
 
 s32 func_801A4108(s16 arg0, s16 arg1) {

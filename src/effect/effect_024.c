@@ -71,10 +71,16 @@ void func_801A07D4(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -411,19 +417,39 @@ void func_801A33D4(EffectEntity *entity) {
 void func_801A3508(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A3508(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A3538(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+
+void func_801A3538(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A3568(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3598(EffectEntity *entity) {
@@ -491,6 +517,7 @@ s32 func_801A3A00(void *arg0) {
         return y / 2;
     }
     return z / 2;
+    return diff / 2;
 }
 
 s16 func_801A3AA4(u8 *arg0) {
@@ -498,6 +525,7 @@ s16 func_801A3AA4(u8 *arg0) {
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A3AD4(void *arg0) {
@@ -513,12 +541,15 @@ s32 func_801A3AD4(void *arg0) {
         return (val_v1 + (s32) ((u32) (temp_v1 << 0x10) >> 0x1F)) >> 1;
     }
     return (val_a0 + (s32) ((u32) (temp_a0 << 0x10) >> 0x1F)) >> 1;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A3B2C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A3B50(EffectEntity *entity) {
@@ -653,6 +684,22 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
     out[0] = func_801A3FFC(a[0], b[0]);
     out[1] = func_801A3FFC(a[1], b[1]);
     out[2] = func_801A3FFC(a[2], b[2]);
+    if (v >= 0) {
+        while (v >= 0x1000) {
+            v -= 0x1000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x1000;
+        }
+    }
+    return v;
+}
+
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
 }
 
 s32 func_801A4108(s16 arg0, s16 arg1) {
@@ -895,7 +942,6 @@ void func_801A8744(void) {
     extern SomeStruct *D_801D4894;
     D_801D4894->unk2C = 0;
     D_801D4894->unk30 = 0;
-}
 
 __asm__(".globl func_801A875C\nfunc_801A875C:\n\t.word 0x3C02801D\n\t.word 0x8C424894\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C50002C\n\t.word 0x00000000\n\t.word 0x12000013\n\t.word 0x24110001\n\t.L801A8784:\n\t.word 0x86020008\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x10510007\n\t.word 0x00000000\n\t.word 0x0806A1EF\n\t.word 0x00000000\n\t.L801A87A4:\n\t.word 0x0C069D46\n\t.word 0x02002021\n\t.word 0x0806A1EF\n\t.word 0x00000000\n\t.L801A87B4:\n\t.word 0x0C06971F\n\t.word 0x02002021\n\t.L801A87BC:\n\t.word 0x8E100004\n\t.word 0x00000000\n\t.word 0x1600FFEF\n\t.word 0x00000000\n\t.L801A87CC:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
 
@@ -1187,6 +1233,9 @@ void func_801AA244(u8* arg0) {
     if ((s16)temp <= 0) {
         func_801A3248(&D_801D487C, func_801A9CEC, 0x40, arg0);
         arg0[0x29]++;
+void func_801AA2AC(UnkStruct5E *arg0) {
+    if (arg0->unk5E == 0) {
+        arg0->unk29 = arg0->unk29 + 1;
     }
 }
 

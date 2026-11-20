@@ -197,6 +197,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     s32 i;
     u8 *base, *p;
@@ -1475,6 +1476,7 @@ void func_801AC12C(void) {
 
 
 
+
 void func_801AC16C(void) {
     D_801BE294 += 4;
 }
@@ -1574,6 +1576,7 @@ void func_801AC34C(void) {
     }
     D_801BE294 += 2;
 }
+
 
 
 
@@ -2118,6 +2121,7 @@ void func_801AFFC0(void) {
     *(u8 *)((u8 *)D_801BE290 + 0xDE) = b & ~(v >> 9);
     D_801BE294 += 2;
 }
+
 
 
 

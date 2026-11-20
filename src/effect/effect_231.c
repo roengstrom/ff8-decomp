@@ -208,6 +208,7 @@ check:
 
 
 
+
 extern u8 D_801D7880[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -1342,6 +1343,7 @@ void func_801A8584(void) {
     }
     D_801D77F4 += 2;
 }
+
 
 
 
