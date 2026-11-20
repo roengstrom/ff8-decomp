@@ -40,6 +40,49 @@ typedef union {
 #define STRINGIFY(x) #x
 #define MTC0(value, reg) __asm__ volatile("mtc0 %0, " STRINGIFY(reg) : : "r"(value))
 
+#ifndef GTE_INLINE_MACROS
+#define GTE_INLINE_MACROS
+#define gte_SetRotMatrix( r0 ) __asm__ volatile (        \
+    "lw     $12, 0( %0 );"                               \
+    "lw     $13, 4( %0 );"                               \
+    "ctc2   $12, $0;"                                    \
+    "ctc2   $13, $1;"                                    \
+    "lw     $12, 8( %0 );"                               \
+    "lw     $13, 12( %0 );"                              \
+    "lw     $14, 16( %0 );"                              \
+    "ctc2   $12, $2;"                                    \
+    "ctc2   $13, $3;"                                    \
+    "ctc2   $14, $4"                                     \
+    :                                                    \
+    : "r"( r0 )                                          \
+    : "$12", "$13", "$14" )
+#define gte_SetTransMatrix( r0 ) __asm__ volatile (      \
+    "lw     $12, 20( %0 );"                              \
+    "lw     $13, 24( %0 );"                              \
+    "ctc2   $12, $5;"                                    \
+    "lw     $14, 28( %0 );"                              \
+    "ctc2   $13, $6;"                                    \
+    "ctc2   $14, $7"                                     \
+    :                                                    \
+    : "r"( r0 )                                          \
+    : "$12", "$13", "$14" )
+#define gte_ldv0( r0 ) __asm__ volatile (                \
+    "lwc2   $0, 0( %0 );"                                \
+    "lwc2   $1, 4( %0 )"                                 \
+    :                                                    \
+    : "r"( r0 ) )
+#define gte_mvmva_core( r0 ) __asm__ volatile (          \
+    "nop;"                                               \
+    "nop;"                                               \
+    ".word  %0"                                          \
+    :                                                    \
+    : "g"( r0 ) )
+#define gte_mvmva( sf, mx, v, cv, lm ) gte_mvmva_core(   \
+    0x4A400012 | ((sf) << 19) | ((mx) << 17)             \
+               | ((v)  << 15) | ((cv) << 13)             \
+               | ((lm) << 10) )
+#endif
+
 
 /* Clamp value to [lo, hi] range. */
 #define CLAMP(val, lo, hi) ((val) < (lo) ? (lo) : (val) > (hi) ? (hi) : (val))

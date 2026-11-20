@@ -43,7 +43,6 @@ s32 ResetCallback();                                  /* extern */
 s32 ResetGraph(s32);                                    /* extern */
 s32 func_801A0234();                                  /* extern */
 s32 srand(s32);                                         /* extern */
-extern s16 *D_801D406C;
 
 void func_801A0120(void) {
     if (*D_801D406C & 0x8000) {
@@ -162,7 +161,6 @@ __asm__(".globl func_801A0FB4\nfunc_801A0FB4:\n\t.word 0x3C02801D\n\t.word 0x8C4
 __asm__(".globl func_801A1030\nfunc_801A1030:\n\t.word 0x00002821\n\t.word 0x3086007F\n\t.word 0x3C02801D\n\t.word 0x24474090\n\t.L801A1040:\n\t.word 0x00E51021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x3043007F\n\t.word 0x10660004\n\t.word 0x24A80001\n\t.word 0x08068410\n\t.word 0x24A50001\n\t.L801A1060:\n\t.word 0x24A80001\n\t.L801A1064:\n\t.word 0x00E81021\n\t.word 0x90430000\n\t.word 0x240200FF\n\t.word 0x306600FF\n\t.word 0x10C20004\n\t.word 0x00E51021\n\t.word 0xA0430000\n\t.word 0x08068418\n\t.word 0x01002821\n\t.L801A1088:\n\t.word 0x00E51821\n\t.word 0x3C02801D\n\t.word 0x24474A10\n\t.word 0x00002821\n\t.word 0x3C02801D\n\t.word 0xA0660000\n\t.word 0x8C43406C\n\t.word 0x3082007F\n\t.word 0x8C630090\n\t.word 0x00021200\n\t.word 0x00431021\n\t.word 0x94430012\n\t.word 0x00E51021\n\t.L801A10BC:\n\t.word 0x84460000\n\t.word 0x00000000\n\t.word 0x14660003\n\t.word 0x00000000\n\t.word 0x08068439\n\t.word 0xA4400000\n\t.L801A10D4:\n\t.word 0x24A50002\n\t.word 0x28A20080\n\t.word 0x1440FFF7\n\t.word 0x00E51021\n\t.L801A10E4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
 
 extern u8 D_801D4110[];
-extern u8 D_801D4110[];
 extern void func_801A10EC(s32 arg0);
 
 void func_801A10EC(s32 arg0) {
@@ -193,7 +191,6 @@ shift:
 }
 
 
-extern u8 D_801D4110[];
 void func_801A114C(s32 arg0) {
     s32 i;
     u8 *base, *p;
@@ -215,7 +212,6 @@ check:
 
 extern u8 *D_801D4080;
 extern u8 *D_801D4068;
-extern u8 D_801D4110[];
 void func_801A1188(s32 arg0) {
     s32 i;
     u8 *base, *p;
@@ -327,7 +323,6 @@ __asm__(".globl func_801A1AA8\nfunc_801A1AA8:\n\t.word 0x3C02801D\n\t.word 0x8C4
 
 __asm__(".globl func_801A1B14\nfunc_801A1B14:\n\t.word 0x3C02801D\n\t.word 0x8C42406C\n\t.word 0x3C07801D\n\t.word 0x8C4300A4\n\t.word 0x8C420098\n\t.word 0x00641821\n\t.word 0x000420C0\n\t.word 0x00822021\n\t.word 0x3C02801D\n\t.word 0x8C484064\n\t.word 0x80660000\n\t.word 0x94850000\n\t.word 0x8CE34080\n\t.word 0x94820002\n\t.word 0x30C60080\n\t.word 0x30A50FC0\n\t.word 0x00052982\n\t.word 0x30420100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x00021400\n\t.word 0x94630092\n\t.word 0x00021403\n\t.word 0xAD0000F8\n\t.word 0x30630060\n\t.word 0x00661825\n\t.word 0x00651825\n\t.word 0x00621825\n\t.word 0x03E00008\n\t.word 0xAD0300FC"); /* 0x78 */
 
-extern s16 * D_801D406C;
 s32 func_801A1B8C(s32 arg0) {
     u8 *p;
     arg0 <<= 3;
@@ -372,7 +367,22 @@ __asm__(".globl func_801A2910\nfunc_801A2910:\n\t.word 0x27BDFFE8\n\t.word 0x008
 void func_801A2994(void) {
 }
 
-__asm__(".globl func_801A299C\nfunc_801A299C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E024080\n\t.word 0xAFBF0014\n\t.word 0x9444009C\n\t.word 0x0C0684ED\n\t.word 0x00000000\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x8E024080\n\t.word 0x00000000\n\t.word 0x24420094\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480CC800\n\t.word 0x480DD000\n\t.word 0x480ED800\n\t.word 0x48CC2800\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+extern void *func_801A13B4(u16);
+
+void *func_801A299C(void) {
+
+    u8 *v0 = func_801A13B4(*(u16 *)(D_801D4080 + 0x9C));
+
+    gte_SetRotMatrix(v0);
+    gte_SetTransMatrix(v0);
+    gte_ldv0(D_801D4080 + 0x94);
+    gte_mvmva(1, 0, 0, 0, 0);
+    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
+                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
+                      : : : "$12", "$13", "$14");
+    return D_801D4080 + 0x94;
+}
+
 
 __asm__(".globl func_801A2A48\nfunc_801A2A48:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E024080\n\t.word 0xAFBF0014\n\t.word 0x9444009C\n\t.word 0x0C0684ED\n\t.word 0x00000000\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x8E064080\n\t.word 0x00000000\n\t.word 0x24C30094\n\t.word 0xC8600000\n\t.word 0xC8610004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480CC800\n\t.word 0x480DD000\n\t.word 0x480ED800\n\t.word 0x48CC2800\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x3C04801D\n\t.word 0x84C3008C\n\t.word 0x8C854064\n\t.word 0x00031900\n\t.word 0xACA300D4\n\t.word 0x84C3008E\n\t.word 0x00000000\n\t.word 0x00031900\n\t.word 0xACA300D8\n\t.word 0x84C30090\n\t.word 0x00000000\n\t.word 0x00031900\n\t.word 0xACA300DC\n\t.word 0x8C430000\n\t.word 0x00000000\n\t.word 0xACA300E0\n\t.word 0x8C430004\n\t.word 0x24B000E0\n\t.word 0xAE030004\n\t.word 0x8C430008\n\t.word 0x00000000\n\t.word 0xAE030008\n\t.word 0x8C43000C\n\t.word 0x00000000\n\t.word 0xAE03000C\n\t.word 0x8C430010\n\t.word 0x00000000\n\t.word 0xAE030010\n\t.word 0x8C430014\n\t.word 0x00000000\n\t.word 0xAE030014\n\t.word 0x8C430018\n\t.word 0x02002021\n\t.word 0xAE030018\n\t.word 0x8C42001C\n\t.word 0x24A500D4\n\t.word 0x0C010159\n\t.word 0xAE02001C\n\t.word 0x8E0C0000\n\t.word 0x8E0D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8E0C0008\n\t.word 0x8E0D000C\n\t.word 0x8E0E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x16C */
 
@@ -680,10 +690,8 @@ void func_801A58C4(void) {
 void func_801A58CC(void) {
 }
 
-extern void func_801A299C(void);
 extern void func_801A5B60(s32);
 extern u8 *D_801D4064;
-extern u8 *D_801D4080;
 void func_801A58D4(void) {
     u8 *p=D_801D4064, *q=D_801D4080;
     *(u32*)(p+0x48)=0; *(u32*)(p+0x44)=0; *(u32*)(p+0x40)=0;
@@ -915,7 +923,6 @@ __asm__(".globl func_801A7C34\nfunc_801A7C34:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 extern u8 * D_801D4064;
 extern u8 * D_801D4068;
-extern s32 D_801D4084;
 void func_801A7DE8(void) {
     u8 *pa, *qa, *p;
     u16 v;
@@ -931,7 +938,6 @@ void func_801A7DE8(void) {
 }
 
 extern u8 *D_801D4068;
-extern s32 D_801D4084;
 void func_801A7E20(void) {
     u8 *p = D_801D4068;
     u16 v = *(u16 *)(p + 0x4A);
@@ -939,7 +945,6 @@ void func_801A7E20(void) {
     *(u16 *)(p + 0x3E) = (v >> 8) << 7;
 }
 
-extern s32 D_801D4084;
 void func_801A7E4C(void) {
     D_801D4084 += *(s16 *)(D_801D4084 + 0x2);
 }
@@ -1008,7 +1013,6 @@ void func_801A81F0(void) {
 
 extern u8 * D_801D4064;
 extern u8 * D_801D4080;
-extern s32 D_801D4084;
 void func_801A8220(void) {
     u8 *p;
     u16 val;
@@ -1080,13 +1084,11 @@ void func_801A87D4(void) {
 
 __asm__(".globl func_801A87DC\nfunc_801A87DC:\n\t.word 0x3C05801D\n\t.word 0x3C06801D\n\t.word 0x8CA34064\n\t.word 0x8CC2406C\n\t.word 0x27BDFFD0\n\t.word 0xAFBF0028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0xAC600000\n\t.word 0x8C42007C\n\t.word 0x3C04801D\n\t.word 0xAC620004\n\t.word 0x8C620000\n\t.word 0x24914110\n\t.word 0x00511021\n\t.word 0x90430000\n\t.word 0x240200FF\n\t.word 0x1062004E\n\t.word 0x3C14801D\n\t.word 0x00A08021\n\t.word 0x3C15801D\n\t.word 0x00C09821\n\t.word 0x3C02801B\n\t.word 0x2452FF7C\n\t.L801A884C:\n\t.word 0x8E024064\n\t.word 0x00000000\n\t.word 0x8C420000\n\t.word 0x8E834068\n\t.word 0x02221021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0xA0620042\n\t.word 0x8E844068\n\t.word 0x8E65406C\n\t.word 0x90820042\n\t.word 0x8CA30090\n\t.word 0x00021200\n\t.word 0x00433021\n\t.word 0x94C20048\n\t.word 0x8C830038\n\t.word 0x30420FFF\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0xAC82004C\n\t.word 0x94C2004C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400019\n\t.word 0xAEA64080\n\t.word 0x8E034064\n\t.word 0x8CA2007C\n\t.word 0x00000000\n\t.word 0xAC620004\n\t.word 0x8CA200D8\n\t.word 0x3C038000\n\t.word 0x00431025\n\t.word 0xACA2007C\n\t.word 0x90C2001C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00521021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E63406C\n\t.word 0x8E044064\n\t.word 0x8C62007C\n\t.word 0x00000000\n\t.word 0xAC6200D8\n\t.word 0x8C820004\n\t.word 0x0806A250\n\t.word 0xAC62007C\n\t.L801A8910:\n\t.word 0x8CA2007C\n\t.word 0x3C038000\n\t.word 0x00431025\n\t.word 0xACA2007C\n\t.word 0x90C2001C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00521021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.L801A8940:\n\t.word 0x8E034064\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xAC620000\n\t.word 0x02221021\n\t.word 0x90430000\n\t.word 0x240200FF\n\t.word 0x1462FFB9\n\t.word 0x00000000\n\t.L801A896C:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1B8 */
 
-extern s32 D_801D4084;
 
 void func_801A8994(void) {
     D_801D4084 += 2;
 }
 
-extern s32 D_801D4084;
 void func_801A89AC(void) {
     D_801D4084 += *(s16 *)(D_801D4084 + 0x2);
 }
@@ -1116,19 +1118,16 @@ void func_801A8A90(void) {
     D_801D4084 += 4;
 }
 
-extern s32 D_801D4084;
 
 void func_801A8AD0(void) {
     D_801D4084 += 4;
 }
 
-extern s32 D_801D4084;
 
 void func_801A8AE8(void) {
     D_801D4084 += 4;
 }
 
-extern s32 D_801D4084;
 extern u8 * D_801D4074;
 void func_801A8B00(void) {
     s16 a = *(s16 *)((u8 *)D_801D4084 + 2);
@@ -1170,7 +1169,6 @@ void func_801A8B94(void) {
 __asm__(".globl func_801A8BF4\nfunc_801A8BF4:\n\t.word 0x3C03801D\n\t.word 0x3C04801D\n\t.word 0x8C824084\n\t.word 0x8C654080\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC824084\n\t.word 0x03E00008\n\t.word 0xA4A30012"); /* 0x24 */
 
 extern u8 *D_801D4080;
-extern s32 D_801D4084;
 void func_801A8C18(void) {
     u8 *p = D_801D4080;
     u32 b = *(u8 *)(p + 0x1B);
@@ -1217,14 +1215,12 @@ void func_801A8CB0(void) {
     D_801D4084 += 2;
 }
 
-extern s32 D_801D4084;
 
 void func_801A8D58(void) {
     D_801D4084 += 2;
 }
 
 extern s16 *D_801D407C;
-extern s32 D_801D4084;
 void func_801A8D70(void) {
     (*(u8 *)((u8 *)((u8 *)D_801D407C) + 0x6)) = (u8)(*(u8 *)((u8 *)((u8 *)D_801D4084) + 0x2));
     D_801D4084 += 4;
@@ -1249,8 +1245,6 @@ __asm__(".globl func_801A8EA4\nfunc_801A8EA4:\n\t.word 0x3C02801D\n\t.word 0x3C0
 
 __asm__(".globl func_801A8FE4\nfunc_801A8FE4:\n\t.word 0x3C02801D\n\t.word 0x3C03801D\n\t.word 0x8C424068\n\t.word 0x8C63406C\n\t.word 0x9442004A\n\t.word 0x8C6500C0\n\t.word 0x00022242\n\t.word 0x24020002\n\t.word 0x10820013\n\t.word 0x28820003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10820018\n\t.word 0x3C02801D\n\t.word 0x0806A425\n\t.word 0x00000000\n\t.L801A9024:\n\t.word 0x24020003\n\t.word 0x1482001A\n\t.word 0x3C02801D\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400020\n\t.word 0x30620002\n\t.word 0x14400019\n\t.word 0x3C03801D\n\t.word 0x0806A431\n\t.word 0x00000000\n\t.L801A9054:\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400017\n\t.word 0x30620002\n\t.word 0x14400016\n\t.word 0x3C03801D\n\t.word 0x0806A42B\n\t.word 0x00000000\n\t.L801A9078:\n\t.word 0x906400D0\n\t.word 0x906200D1\n\t.word 0x00000000\n\t.word 0x1082000E\n\t.word 0x3C03801D\n\t.word 0x0806A42B\n\t.word 0x00000000\n\t.L801A9094:\n\t.word 0x8C42406C\n\t.word 0x00000000\n\t.word 0x904200D0\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C03801D\n\t.L801A90AC:\n\t.word 0x8C624084\n\t.word 0x00000000\n\t.word 0x84440002\n\t.word 0x0806A434\n\t.word 0x00441021\n\t.L801A90C0:\n\t.word 0x3C03801D\n\t.L801A90C4:\n\t.word 0x8C624084\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801A90D0:\n\t.word 0x03E00008\n\t.word 0xAC624084"); /* 0xF4 */
 
-extern s32 D_801D4084;
-extern s16 * D_801D406C;
 s32 func_801A90D8(void) {
     s32 p, delta, q;
     p = D_801D4084;
@@ -1352,7 +1346,6 @@ void func_801A9A04(void) {
 }
 
 extern s16 *D_801D406C;
-extern s32 D_801D4084;
 void func_801A9A10(void) {
     (*(u8 *)((u8 *)((u8 *)D_801D406C) + 0xA2)) = (u8)(*(u8 *)((u8 *)((u8 *)D_801D4084) + 0x2));
     D_801D4084 += 4;
@@ -1376,7 +1369,6 @@ void func_801A9AB0(void) {
 __asm__(".globl func_801A9B10\nfunc_801A9B10:\n\t.word 0x3C05801D\n\t.word 0x8CA34068\n\t.word 0x00000000\n\t.word 0x9464004A\n\t.word 0x00000000\n\t.word 0x30828000\n\t.word 0x10400002\n\t.word 0x2402FFFF\n\t.word 0xA0620045\n\t.L801A9B34:\n\t.word 0x30824000\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x8CA24068\n\t.word 0x00000000\n\t.word 0xA0400045\n\t.L801A9B4C:\n\t.word 0x8CA24068\n\t.word 0x3C03801D\n\t.word 0x90440044\n\t.word 0x24634090\n\t.word 0x00831821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x34420080\n\t.word 0xA0620000\n\t.word 0x3C03801D\n\t.word 0x8C624084\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC624084"); /* 0x78 */
 
 extern u16 D_800EF724;
-extern s32 D_801D4084;
 
 void func_801A9B88(void) {
     D_800EF724 |= 0x8000;
@@ -1391,13 +1383,11 @@ __asm__(".globl func_801A9D08\nfunc_801A9D08:\n\t.word 0x3C03800F\n\t.word 0x3C0
 
 __asm__(".globl func_801A9D80\nfunc_801A9D80:\n\t.word 0x3C02801D\n\t.word 0x3C06801D\n\t.word 0x8C454080\n\t.word 0x3C02801D\n\t.word 0x8CC44084\n\t.word 0x8C424068\n\t.word 0x84830002\n\t.word 0x9442004A\n\t.word 0x00A32821\n\t.word 0x00021242\n\t.word 0x24030001\n\t.word 0x14430004\n\t.word 0x00000000\n\t.word 0x84820004\n\t.word 0x0806A773\n\t.word 0xA4A20000\n\t.L801A9DC0:\n\t.word 0x84820004\n\t.word 0x00000000\n\t.word 0xA0A20000\n\t.L801A9DCC:\n\t.word 0x8CC24084\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x03E00008\n\t.word 0xACC24084"); /* 0x60 */
 
-extern s32 D_801D4084;
 
 void func_801A9DE0(void) {
     D_801D4084 += 4;
 }
 
-extern s32 D_801D4084;
 
 void func_801A9DF8(void) {
     D_801D4084 += 6;
@@ -1452,7 +1442,6 @@ add_6:
 }
 
 
-extern s32 D_801D4084;
 
 void func_801AA38C(void) {
     D_801D4084 += 4;
@@ -1490,7 +1479,6 @@ void func_801AA540(void) {
 void func_801AA5A0(void) {
 }
 
-extern s32 D_801D4084;
 
 void func_801AA5A8(void) {
     D_801D4084 += 2;
@@ -1547,7 +1535,6 @@ done:
 
 
 extern void func_801A3410(void);
-extern void (*D_801AFD90[])(void);
 
 void func_801AB0F4(void) {
     register u8 *base asm("v1") = D_801D4080 + 0x50;
@@ -1582,8 +1569,6 @@ void func_801AB2B0(void) {
 void func_801AB2B8(void) {
 }
 
-extern u8 *D_801D4080;
-extern s32 D_801D4084;
 typedef struct { u8 p0[24]; u8 flag; u8 p1[92-25]; s32 s0,s1,s2; u8 p2[148-104]; s16 a,b2,c; } S;
 void func_801AB2C0(void) {
     S *p=(S*)D_801D4080;
@@ -1712,8 +1697,6 @@ void func_801AC548(void) {
 void func_801AC590(void) {
 }
 
-extern u8 *D_801D4064;
-extern u8 *D_801D4080;
 void func_801AC598(void) {
     u32 n = *(u32 *)(D_801D4064 + 0xF0);
     u8 *p = D_801D4080;
@@ -1738,14 +1721,11 @@ func_801AC754(void) {
 }
 ; /* 0x54 */
 
-extern u8 *D_801D4080;
 void func_801AC7A8(void) {
     func_801AC754();
     D_801D4080[0x1C] = 0x16;
 }
 
-extern u8 *D_801D4080;
-extern s32 D_801D4084;
 void func_801AC7D4(void) {
     func_801AC754();
     D_801D4080[0x1E] = 0x2;
@@ -1767,13 +1747,11 @@ void func_801AC854(void) {
     D_801D4080[0x1E] = 0x9;
 }
 
-extern u8 *D_801D4080;
 void func_801AC880(void) {
     func_801AC754();
     D_801D4080[0x1C] = 0x5;
 }
 
-extern u8 *D_801D4080;
 void func_801AC8AC(void) {
     func_801AC754();
     D_801D4080[0x1C] = 0x6;
@@ -1820,17 +1798,12 @@ __asm__(".globl func_801AC9BC\nfunc_801AC9BC:\n\t.word 0x3C02801D\n\t.word 0x3C0
 __asm__(".globl func_801AC9E4\nfunc_801AC9E4:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C454080\n\t.word 0x8C824084\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC824084\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
 
 extern u8 *D_801D4068;
-extern s32 D_801D4084;
-extern void func_801A10EC(s32 arg0);
 void func_801ACA0C(void) {
     func_801A10EC(D_801D4068[0x42]);
     D_801D4084 += 0x2;
 }
 
 
-extern u8 *D_801D4068;
-extern s32 D_801D4084;
-extern void func_801A10EC(s32 arg0);
 void func_801ACA48(void) {
     func_801A10EC(D_801D4068[0x42]);
     D_801D4084 += 0x2;
@@ -1911,19 +1884,16 @@ void func_801AD574(void) {
 
 __asm__(".globl func_801AD594\nfunc_801AD594:\n\t.word 0x3C02801D\n\t.word 0x90424F4C\n\t.word 0x27BDFFE8\n\t.word 0x1440000D\n\t.word 0xAFBF0010\n\t.word 0x0C06B5D5\n\t.word 0x00000000\n\t.word 0x1440000A\n\t.word 0x3C03801D\n\t.word 0x3C03801D\n\t.word 0x8C624084\n\t.word 0x00000000\n\t.word 0x2442FFFC\n\t.word 0x0C06B5F8\n\t.word 0xAC624084\n\t.word 0x10400008\n\t.word 0x00000000\n\t.L801AD5D8:\n\t.word 0x3C03801D\n\t.L801AD5DC:\n\t.word 0x3C02801D\n\t.word 0x8C424080\n\t.word 0x8C634068\n\t.word 0x944200C8\n\t.word 0x00000000\n\t.word 0xA462003E\n\t.L801AD5F4:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
-extern s32 D_801D4084;
 
 void func_801AD604(void) {
     D_801D4084 += 8;
 }
 
-extern s32 D_801D4084;
 
 void func_801AD61C(void) {
     D_801D4084 += 6;
 }
 
-extern s32 D_801D4084;
 
 void func_801AD634(void) {
     D_801D4084 += 0xA;
@@ -1950,8 +1920,6 @@ void func_801AD654(void) {
     D_801D4084 += 4;
 }
 
-extern u8 *D_801D4080;
-extern s32 D_801D4084;
 void func_801AD6FC(void) {
     u16 temp_v1;
     *(u16 *)((u8 *)((u8 *)D_801D4080) + 0x92) = (u16)(*(u16 *)((u8 *)((u8 *)D_801D4084) + 0x2));
@@ -1993,7 +1961,6 @@ __asm__(".globl func_801ADC18\nfunc_801ADC18:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801ADCF8\nfunc_801ADCF8:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x26104210\n\t.word 0x02002021\n\t.word 0x0C0101A9\n\t.word 0x00408821\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x26250014\n\t.word 0x3C10801D\n\t.word 0x3C02801D\n\t.word 0x8E044080\n\t.word 0x8C464064\n\t.word 0x24840094\n\t.word 0x0C01039D\n\t.word 0x24C600F0\n\t.word 0x8E044080\n\t.word 0x02202821\n\t.word 0x0C0103F9\n\t.word 0x2484008C\n\t.word 0x3C03801D\n\t.word 0xA6200012\n\t.word 0x8C624084\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC624084\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
 
-extern s32 D_801D4084;
 
 void func_801ADD88(void) {
     D_801D4084 += 4;
@@ -2034,15 +2001,11 @@ void func_801AE8C4(void) {
 __asm__(".globl func_801AE8CC\nfunc_801AE8CC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E234080\n\t.word 0x8E044084\n\t.word 0x3C0502FF\n\t.word 0xAFBF0018\n\t.word 0x8C6200CC\n\t.word 0x34A5FFFF\n\t.word 0xAC6000BC\n\t.word 0x00451024\n\t.word 0xAC6200CC\n\t.word 0x84840002\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E234080\n\t.word 0x24040001\n\t.word 0x0C068462\n\t.word 0xAC6200D8\n\t.word 0x8E024084\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE024084\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
 
 extern void func_801AE8CC(void);
-extern u8 *D_801D4080;
 void func_801AE948(void) {
     func_801AE8CC();
     D_801D4080[0x1C] = 0x2;
 }
 
-extern void func_801AE8CC(void);
-extern u8 *D_801D4080;
-extern s32 D_801D4084;
 void func_801AE974(void) {
     func_801AE8CC();
     D_801D4080[0x1C] = 0x9;
@@ -2067,7 +2030,6 @@ void func_801AEB10(void) {
 __asm__(".globl func_801AEB18\nfunc_801AEB18:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E024084\n\t.word 0x8E234080\n\t.word 0xAFBF0018\n\t.word 0x84420002\n\t.word 0x24040002\n\t.word 0x0C068462\n\t.word 0xAC6200B8\n\t.word 0x8E244080\n\t.word 0x24020002\n\t.word 0xA082001C\n\t.word 0x8E024084\n\t.word 0x3C034000\n\t.word 0xAC8300CC\n\t.word 0x24420004\n\t.word 0xAE024084\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 
 extern void func_801AEB18(void);
-extern u8 *D_801D4080;
 void func_801AEB80(void) {
     func_801AEB18();
     D_801D4080[0x1C] = 0x3;
@@ -2104,7 +2066,6 @@ __asm__(".globl func_801AEED0\nfunc_801AEED0:\n\t.word 0x3C05801D\n\t.word 0x8CA
 __asm__(".globl func_801AEEE8\nfunc_801AEEE8:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801D\n\t.word 0x8C43407C\n\t.word 0x3C028000\n\t.word 0xAFBF0010\n\t.word 0xAC620008\n\t.word 0x3C02801D\n\t.word 0x8C43406C\n\t.word 0x00000000\n\t.word 0x8C620070\n\t.word 0x00002821\n\t.word 0xAC620074\n\t.word 0x3C02801D\n\t.word 0x8C473B04\n\t.word 0x3C02801D\n\t.word 0x24464110\n\t.word 0x8CE8001C\n\t.word 0x3C02801D\n\t.word 0x00E82021\n\t.word 0x24474090\n\t.word 0x2408FFFF\n\t.word 0x3C02801D\n\t.word 0xAC640090\n\t.word 0xAC444080\n\t.L801AEF48:\n\t.word 0x00E51821\n\t.word 0x00C51021\n\t.word 0x24A50004\n\t.word 0xAC480000\n\t.word 0x28A20080\n\t.word 0x1440FFFA\n\t.word 0xAC680000\n\t.word 0x3C050400\n\t.word 0x34A50080\n\t.word 0x3C06801D\n\t.word 0x8CC34074\n\t.word 0x3C02801D\n\t.word 0xA0404090\n\t.word 0x24020001\n\t.word 0xA4620018\n\t.word 0x3C02801D\n\t.word 0xAC600040\n\t.word 0x8C44407C\n\t.word 0x24028000\n\t.word 0xA4620000\n\t.word 0x24020008\n\t.word 0xA4600002\n\t.word 0xA460001A\n\t.word 0xAC85000C\n\t.word 0xA4620038\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0xAC600014\n\t.word 0xA060003A\n\t.word 0xA0404F4C\n\t.word 0x3C02801D\n\t.word 0x8C434068\n\t.word 0x240200FF\n\t.word 0xA0824F4D\n\t.word 0x3C02801D\n\t.word 0x2405001F\n\t.word 0xA0600045\n\t.word 0x8C42406C\n\t.word 0x3C03801D\n\t.word 0xA04000A2\n\t.word 0x8CC24074\n\t.word 0x24674A10\n\t.word 0xAC400170\n\t.word 0xAC40016C\n\t.word 0xAC400168\n\t.L801AEFFC:\n\t.word 0xACE00000\n\t.word 0x24A5FFFF\n\t.word 0x04A1FFFD\n\t.word 0x24E70004\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C834074\n\t.word 0x00000000\n\t.word 0x94630038\n\t.word 0x8C474080\n\t.word 0x10600009\n\t.word 0x00002821\n\t.L801AF02C:\n\t.word 0xACE00000\n\t.word 0x8C824074\n\t.word 0x00000000\n\t.word 0x94420038\n\t.word 0x24A50001\n\t.word 0x00A2102A\n\t.word 0x1440FFF9\n\t.word 0x24E70100\n\t.L801AF04C:\n\t.word 0x0C0683ED\n\t.word 0x00002021\n\t.word 0x3C02801D\n\t.word 0x8C424080\n\t.word 0x0C06BCD2\n\t.word 0xA4400012\n\t.word 0x00002821\n\t.word 0x3C02801D\n\t.word 0x00404021\n\t.word 0x3C03800F\n\t.word 0x8D024074\n\t.word 0x2464F2D0\n\t.word 0x24470084\n\t.word 0x244A00D8\n\t.word 0x24490120\n\t.L801AF088:\n\t.word 0x8D034074\n\t.word 0x00051080\n\t.word 0x00431021\n\t.word 0x000518C0\n\t.word 0xAC440060\n\t.word 0x8C82001C\n\t.word 0x00E33021\n\t.word 0xACC20000\n\t.word 0x8C820020\n\t.word 0x00000000\n\t.word 0xACC20004\n\t.word 0x8C820094\n\t.word 0x01233021\n\t.word 0xACC20000\n\t.word 0x8C820098\n\t.word 0x24A50001\n\t.word 0xACC20004\n\t.word 0x8C82000C\n\t.word 0x01433021\n\t.word 0xACC20000\n\t.word 0x8C820010\n\t.word 0x00000000\n\t.word 0xACC20004\n\t.word 0x28A20007\n\t.word 0x1440FFE7\n\t.word 0x2484009C\n\t.word 0x3C03801D\n\t.word 0x3C02801D\n\t.word 0x8C42406C\n\t.word 0x8C634080\n\t.word 0x8C420094\n\t.word 0x8FBF0010\n\t.word 0xAC620000\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x22C */
 
 s32 func_801AEEE8();                                  /* extern */
-extern s16 *D_801D407C;
 
 void func_801AF114(void) {
     *D_801D407C = 1;
@@ -2123,8 +2084,6 @@ __asm__(".globl func_801AF348\nfunc_801AF348:\n\t.word 0x3C02801D\n\t.word 0x8C4
 
 __asm__(".globl func_801AF454\nfunc_801AF454:\n\t.word 0x3C02801D\n\t.word 0x8C424068\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C430038\n\t.word 0xA440003E\n\t.word 0xA0400044\n\t.word 0xAC43004C\n\t.L801AF47C:\n\t.word 0x3C06801D\n\t.word 0x8CC54068\n\t.word 0x3C02801D\n\t.word 0x90A30044\n\t.word 0x24424090\n\t.word 0x00621821\n\t.word 0x90640000\n\t.word 0x240200FF\n\t.word 0x10820065\n\t.word 0x00000000\n\t.word 0x80A20045\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x30820080\n\t.word 0x10400026\n\t.word 0x3C02801D\n\t.L801AF4BC:\n\t.word 0x3082007F\n\t.word 0xA0A20042\n\t.word 0x3C05801D\n\t.word 0x3C02801D\n\t.word 0x8CC44068\n\t.word 0x8C43406C\n\t.word 0x90820042\n\t.word 0x8C630090\n\t.word 0x00021200\n\t.word 0x00431021\n\t.word 0xACA24080\n\t.word 0xA0800043\n\t.word 0x3C02801D\n\t.L801AF4F0:\n\t.word 0x8C444068\n\t.word 0x3C03801D\n\t.word 0x90820043\n\t.word 0x8C654080\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x8C430000\n\t.word 0x3C02801D\n\t.word 0x04600016\n\t.word 0xAC434084\n\t.L801AF518:\n\t.word 0x3C04801D\n\t.word 0x8C834068\n\t.word 0x00000000\n\t.word 0x90620043\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620043\n\t.word 0x8C824068\n\t.word 0x00000000\n\t.word 0x90420043\n\t.word 0x00000000\n\t.word 0x2C420003\n\t.word 0x1440FFE9\n\t.word 0x3C02801D\n\t.L801AF550:\n\t.word 0x8C434068\n\t.word 0x00000000\n\t.word 0x90620044\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806BD1F\n\t.word 0xA0620044\n\t.L801AF56C:\n\t.word 0x90820043\n\t.word 0x00000000\n\t.word 0x00021040\n\t.word 0x00451821\n\t.word 0x8464000C\n\t.word 0x00000000\n\t.word 0x18800007\n\t.word 0x3C11801D\n\t.word 0x84A200C8\n\t.word 0x00000000\n\t.word 0x00822023\n\t.word 0x0806BD46\n\t.word 0xA464000C\n\t.L801AF5A0:\n\t.word 0x3C11801D\n\t.L801AF5A4:\n\t.word 0x3C10801D\n\t.word 0x8E224084\n\t.word 0x3C03801B\n\t.word 0x84440000\n\t.word 0x8E024068\n\t.word 0x24630120\n\t.word 0xA444004A\n\t.word 0x308401FF\n\t.word 0x00041080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E064068\n\t.word 0x00000000\n\t.word 0x84C7003E\n\t.word 0x00000000\n\t.word 0x10E0FFEC\n\t.word 0x3C02801D\n\t.word 0x90C30043\n\t.word 0x8C454080\n\t.word 0x00031840\n\t.word 0x00651821\n\t.word 0x84A400C8\n\t.word 0x9462000C\n\t.word 0x00E42023\n\t.word 0x00441021\n\t.word 0xA462000C\n\t.word 0x90C20043\n\t.word 0x8E234084\n\t.word 0xA4C0003E\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x0806BD46\n\t.word 0xAC430000\n\t.L801AF634:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1F8 */
 
-extern u8 *D_801D4068;
-extern s32 D_801D4084;
 void func_801AF64C(void) {
     u8 *p = D_801D4068;
     u16 v = *(u16 *)(p + 0x4A);
@@ -2155,7 +2114,6 @@ void func_801AF838(void) {
     }
 }
 
-extern s32 D_801D4084;
 
 void func_801AF890(void) {
     D_801D4084 += 4;
