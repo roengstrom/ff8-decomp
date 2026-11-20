@@ -39,8 +39,16 @@ s32 func_801A0310(s16 arg0) {
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_801A0330(void) {
+/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
+void func_801A0364(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
@@ -222,10 +230,16 @@ void func_801A0D84(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -345,10 +359,31 @@ void func_801A1664(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x38, 8);
 }
 
+void func_801A1664(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+    memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+}
+
 void func_801A1694(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A16C4(EffectEntity *entity) {
@@ -420,19 +455,25 @@ s16 func_801A1C58(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A1C7C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1CC4(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A1D0C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -1276,6 +1317,18 @@ void func_801AC7C4(u8 *arg0) {
     sp.vx = ((AD454View *)D_801AD454)->unk8 - ((AD454View *)D_801AD454)->unk0;
     sp.vz = ((AD454View *)D_801AD454)->unkC - ((AD454View *)D_801AD454)->unk4;
     ((AD454View *)D_801AD454)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+    if (*(s16 *)(arg0 + 0x24) >= 5) {
+        BattleTint *tint = D_800EF738;
+        *(u16 *)(arg0 + 0x1C) = 0;
+        for (i = 0; i < 4; i++) {
+            tint->level = *(u16 *)(arg0 + 0x1C);
+            tint->b = 0;
+            tint->g = 0;
+            tint->r = 0;
+            tint++;
+        }
+        arg0[0x29]++;
+    }
 }
 
 void func_801AC8DC(u8 *arg0) {
@@ -1354,6 +1407,12 @@ s32 func_801ACA28(u8 *arg0) {
 }
 
 extern s32 func_801A0228(s32);
+void func_801ACAD8(EffectEntity *arg0) {
+    if (func_801A0228(1) != 0) {
+        arg0->pc++;
+    }
+}
+
 
 void func_801ACAD8(EffectEntity *arg0) {
     if (func_801A0228(1) != 0) {
@@ -1417,6 +1476,16 @@ extern u8 D_801D6DD4;
 
 void func_801ACCDC(s32 arg0) {
     void *v;
+
+    if (*(s16 *)((u8 *)D_801AD454 + 0x40) == 1) {
+        func_801ABE74(arg0, &func_801AC448, &D_801D9564, 0, 0xF, 0);
+        (void)func_801A1374(&D_801D9534, &func_801ACA28, 0x8C, (u8 *)arg0);
+        v = (void *)func_801A1374__b3alias(&D_801D71D4, &func_801A2524, 0x40, (u8 *)arg0);
+        *(s32 *)((u8 *)v + 0x34) = (s32)&D_801D6DD4;
+        *(s16 *)((u8 *)v + 0x38) = 0x18;
+    }
+}
+
 
     if (*(s16 *)((u8 *)D_801AD454 + 0x40) == 1) {
         func_801ABE74(arg0, &func_801AC448, &D_801D9564, 0, 0xF, 0);
@@ -1512,7 +1581,6 @@ void func_801AD114(UnkStruct29 *arg0) {
 void func_801AD128(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
-
 void func_801AD13C(UnkStruct29b *arg0) {
     arg0->unk26 |= 1;
     arg0->unk29 = arg0->unk29 + 1;

@@ -6,6 +6,9 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
+extern s32 rsin(s32);
+extern s32 rcos(s32);
 
 extern u8 D_801ADF00[];
 extern u8 D_801E76E4[];
@@ -48,6 +51,23 @@ s32 func_801A0364(s16 arg0) {
 void func_801A0384(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+s32 func_801A0364(s16 arg0) {
+    return ((*(s16 *)((s8 *)(D_801ADEFC) + (0x42))) < arg0) ^ 1;
+}
+
+/** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
+void func_801A0384(void) {
+/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
+void func_801A03B8(void) {
+    u32 *p = (u32 *)D_800EF738;
+    s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
@@ -159,6 +179,21 @@ extern s32 D_801E9268;
 extern s32 D_801E926C;
 extern s32 D_801E9270;
 extern s32 func_8002C56C(s32, s32, s32, s32, u8 *, s32);
+void func_801A0944(u32 arg0) {
+    u8 buf[9];
+    s32 ot = (s32)D_800FA5E8 + 0x14;
+    s32 i;
+    u32 v = arg0;
+
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801E9254[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801E9268, D_801E926C, buf, D_801E9270);
+    D_801E9268 += 0x48;
+}
+
 
 void func_801A0944(u32 arg0) {
     u8 buf[9];
@@ -231,10 +266,16 @@ void func_801A0DD8(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -302,6 +343,8 @@ void func_801A1298(ScatterEntity *arg0, s16 radius) {
 
 void func_801A13A0(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x18);
+    if (p != NULL) {
+        p[0x28]--;
 
     if (p != NULL) {
         p[0x28]--;
@@ -332,21 +375,41 @@ void func_801A1554(EffectEntity *entity) {
 }
 
 void func_801A1688(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
     memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+    memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x38, 8);
+}
+
+void func_801A16B8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+    memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A16E8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A1718(EffectEntity *entity) {
@@ -413,18 +476,23 @@ s16 func_801A1CAC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A1CD0(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1D18(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
 
 s16 func_801A1D60(EffectEntity *entity) {
@@ -868,6 +936,12 @@ void func_801A7270(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -1113,6 +1187,7 @@ typedef struct {
     u16 unk164;
 } UnkStruct;
 
+
 extern u8 * D_801E2824;
 extern UnkStruct * D_801E2820;
 void func_801A8BD8(void) {
@@ -1141,7 +1216,6 @@ void func_801A8C7C(void) {
 }
 
 extern UnkStruct *D_801E2820;
-
 void func_801A8CB0(void) {
     D_801E2820->unk164 = 0;
 }
@@ -1163,6 +1237,10 @@ void func_801A8CF0(void) {
 }
 
 void func_801A8D00(void) {
+    D_801E2820->unk164 = 0;
+}
+
+void func_801A8D10(void) {
     D_801E2820->unk164 = 0;
 }
 
@@ -1607,6 +1685,8 @@ extern u8 D_801E07B4[];
 void func_801AB614(u8 *arg0) {
     if (func_801A99E8() == 1) {
         func_801A9F34(D_801E07B4, D_801ADEFC, 0);
+extern u8 D_801E07FC[];
+
         arg0[0x29] = arg0[0x29] + 1;
     }
 }
@@ -1723,6 +1803,21 @@ typedef void (*Fn)(u8 *);
 typedef struct { Fn f0, f1, f2; } FT;
 extern FT D_801ADE24;
 extern void func_801A5AC0(u8 *arg0);
+s32 func_801ABE68(u8 *arg0) {
+    FT t = D_801ADE24;
+
+    ((Fn *)&t)[arg0[0x29]](arg0);
+    func_801A5AC0(arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A13A0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801ABE68(u8 *arg0) {
     FT t = D_801ADE24;
@@ -1857,9 +1952,13 @@ void func_801AD318(u8 *arg0) {
 extern s32 func_801A027C(s32);
 void func_801AD350(u8 *a) {
     if (func_801A027C(2)) {
+void func_801AD394(u8 *a) {
+    if (func_801A0344(2)) {
         a[0x29] += 0x1;
     }
 }
+
+
 
 
 void func_801AD394(u8 *a) {
@@ -1881,6 +1980,7 @@ void func_801AD40C(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
 
 
 void func_801AD450(s32 a) {
@@ -2020,6 +2120,12 @@ void func_801ADAA0(s32 a) {
     extern u8 D_801B2938[];
     func_800B2FF8(D_801B2938, a + 0x62);
     *(u8 *)(a + 0x29) += 1;
+}
+
+void func_801ADAE4(UnkStruct62 *arg0) {
+    if (arg0->unk62 != 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
 }
 
 typedef struct {

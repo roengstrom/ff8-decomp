@@ -63,6 +63,12 @@ void func_801A2788(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -325,6 +331,11 @@ void func_801A442C(void) {
     extern u32 D_800EF738[];
     s32 i = 0;
     u32 *p = D_800EF738;
+    for (; i < 4; i++, p += 11) {
+        *p |= 0x200;
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p |= 0x200;
@@ -332,6 +343,18 @@ void func_801A442C(void) {
 }
 
 #include "common.h"
+    var_a1 = 0;
+    var_a0 = (u16 *)D_800EF2D0;
+    do {
+        temp_v1 = *var_a0;
+        if (temp_v1 & 2) {
+            *var_a0 = temp_v1 | 4;
+        }
+        var_a1 += 1;
+        var_a0 += 0x4E;
+    } while (var_a1 < 7);
+}
+
 
 typedef long long s64;
 typedef unsigned long long u64;

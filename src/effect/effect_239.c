@@ -108,6 +108,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DF584;
     extern s32 D_801DF5A0;
@@ -1291,6 +1292,7 @@ void func_801A813C(void) {
 
 
 
+
 extern u8 * D_801DF590;
 extern s32 D_801DF5A0;
 
@@ -1391,6 +1393,7 @@ void func_801A835C(void) {
     }
     D_801DF5A0 += 2;
 }
+
 
 
 

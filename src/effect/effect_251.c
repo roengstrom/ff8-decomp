@@ -151,6 +151,12 @@ void func_801A3F50(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -170,6 +176,11 @@ void func_801A3FCC(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = 4096;
     m->m[0][2] = -sin;
     m->m[2][2] = cos;
+    func_801A404C(angles->vz, (RotMatDecomp *)&a);
+    func_801A3F50(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A3FCC(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
 }
 
 void func_801A404C(s16 angle, RotMatDecomp *m) {
@@ -358,29 +369,15 @@ extern void func_801A5420(void);
 extern u8 *D_801B6D20__b12 __asm__("D_801B6D20");
 
 
-void func_801A5528(void) {
-    u8 i0;
-    u8 i1;
-    TElem *e;
 
     if (D_801B6D20__b12[0] == 0) {
         if (D_801B6D20__b12[4] < D_801B6D20__b12[3]) {
             i1 = D_801B6D20__b12[1];
             e = (TElem *)((D_801B6D20__b12 + 8) + D_801B6D20__b12[4] * 8);
-            if (i1 != 0) {
                 D_801B6D20__b12[1] = i1 - 1;
-                return;
-            }
-            func_8009B5C4(e->unk2, e->unk4, 0, &func_801A5420);
             D_801B6D20__b12[0] = 1U;
-            return;
-        }
         i0 = D_801B6D20__b12[1];
-        if (i0 != 0) {
             D_801B6D20__b12[1] = i0 - 1;
-        }
-    }
-}
 
 
 

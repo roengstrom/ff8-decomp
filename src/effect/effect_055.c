@@ -49,6 +49,12 @@ void func_801A0364(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -472,6 +478,7 @@ s16 func_801A1B4C(EffectEntity *entity) {
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 
 s16 func_801A1B94(EffectEntity *entity) {
@@ -972,7 +979,15 @@ void func_801A6A10(u8 *arg0) {
         *(s32 *)(D_801A8F08 + 0x3C) = 0x1000;
     } else if (value >= 0x2001) {
         *(s32 *)(D_801A8F08 + 0x3C) = 0x2000;
+    entity->pos.vx = 0;
+    for (i = 0; i < 4; i++) {
+        tint->level = entity->pos.vx;
+        tint->b = 0;
+        tint->g = 0;
+        tint->r = 0;
+        tint++;
     }
+    entity->pc++;
 }
 
 /** @brief Opcode handler: clear the screen tint. */
@@ -1326,6 +1341,12 @@ typedef struct {
     u8 pad[0x29];
     u8 unk29;
 } UnkStruct29;
+void func_801A8AAC(UnkStruct28c *arg0) {
+    if (arg0->unk28 == 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
+}
+
 
 void func_801A8A84(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
