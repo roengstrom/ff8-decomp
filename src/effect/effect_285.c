@@ -335,8 +335,52 @@ void func_801A40C8(void) {
     for (i = 0; i < 7; i++) D_801AFFA0[i] = D_800EF2D0[i].x;
 }
 
-__asm__(".globl func_801A4100\nfunc_801A4100:\n\t.word 0x24050003\n\t.word 0x30820001\n\t.word 0x00023240\n\t.word 0x2408FDFF\n\t.word 0x2407FFFF\n\t.word 0x3C02800F\n\t.word 0x2442F738\n\t.word 0x24430084\n\t.L801A4120:\n\t.word 0x8C620000\n\t.word 0x24A5FFFF\n\t.word 0x00481024\n\t.word 0x00461025\n\t.word 0xAC620000\n\t.word 0x14A7FFFA\n\t.word 0x2463FFD4\n\t.word 0x24070006\n\t.word 0x2408FFFF\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x244503A8\n\t.word 0x3C02801B\n\t.word 0x2442FFA0\n\t.word 0x24460018\n\t.L801A415C:\n\t.word 0x10800008\n\t.word 0x00000000\n\t.word 0x94A30000\n\t.word 0x94C20000\n\t.word 0x3063FFFB\n\t.word 0x30420004\n\t.word 0x00621825\n\t.word 0x08069064\n\t.word 0xA4A30000\n\t.L801A4180:\n\t.word 0x94A20000\n\t.word 0x00000000\n\t.word 0x34420004\n\t.word 0xA4A20000\n\t.L801A4190:\n\t.word 0x24A5FF64\n\t.word 0x24E7FFFF\n\t.word 0x14E8FFF0\n\t.word 0x24C6FFFC\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+void func_801A4100(s32 arg0) {
+    extern u8 D_800EF738[];
+    u8 *base;
+    u8 *p;
+    u8 *base2;
+    u8 *q;
+    u32 *base3;
+    u32 *r;
+    register s32 i asm("a1");
+    register s32 mask asm("a2");
+    register s32 v asm("v0");
+    s32 clear;
+    s32 end;
+    s32 j;
+    s32 end2;
 
+    i = 3;
+    v = arg0 & 1;
+    mask = v << 9;
+    clear = ~0x200;
+    end = -1;
+    base = D_800EF738;
+    p = base + 0x84;
+    do {
+        i -= 1;
+        *(s32 *)p = (*(s32 *)p & clear) | mask;
+        p -= 0x2C;
+    } while (i != end);
+
+    j = 6;
+    end2 = -1;
+    base2 = D_800EF2D0;
+    q = base2 + 0x3A8;
+    base3 = D_801AFFA0;
+    r = &base3[6];
+    do {
+        if (arg0 != 0) {
+            *(u16 *)q = (*(u16 *)q & 0xFFFB) | (*r & 4);
+        } else {
+            *(u16 *)q |= 4;
+        }
+        q -= 0x9C;
+        r -= 1;
+        j -= 1;
+    } while (j != end2);
+}
 u8 *func_801A41A8(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     typedef struct {
         u8 pad[0x20];

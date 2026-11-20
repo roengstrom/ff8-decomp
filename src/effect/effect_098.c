@@ -927,8 +927,28 @@ void func_8019C320(void) {
 
 __asm__(".globl func_8019C328\nfunc_8019C328:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x244608E8\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x8E020074\n\t.word 0x00000000\n\t.word 0x8C440010\n\t.word 0x00000000\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x24840003\n\t.L8019C394:\n\t.word 0x00042083\n\t.word 0x00042080\n\t.word 0x00442021\n\t.word 0x0C064716\n\t.word 0x24050012\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C064363\n\t.word 0x02002021\n\t.word 0x080670F9\n\t.word 0x24020002\n\t.L8019C3E0:\n\t.word 0x00001021\n\t.L8019C3E4:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
 
-__asm__(".globl func_8019C3F8\nfunc_8019C3F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066B94\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x02002021\n\t.word 0x8843000B\n\t.word 0x98430008\n\t.word 0x8845000F\n\t.word 0x9845000C\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x9603001E\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0xAE020050\n\t.word 0x2463FE0C\n\t.word 0x0C066E51\n\t.word 0xA603001E\n\t.word 0x3C04801A\n\t.word 0x24840D68\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA4 */
+void func_8019C3F8(u8 *arg0) {
+    extern u8 D_801A0D68[];
+    extern void func_8019B944__b15(u8 *, s32) __asm__("func_8019B944");
+    u8 *ptr;
+    register u8 *callarg asm("a0");
+    register s32 tmp asm("v1");
+    register s32 v asm("a1");
 
+    func_8019AE50(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
+    ptr = D_801A0A44;
+    asm volatile("");
+    callarg = arg0;
+    asm volatile("lwl %0, 11(%2)\n\tlwr %0, 8(%2)\n\tlwl %1, 15(%2)\n\tlwr %1, 12(%2)\n\tswl %0, 31(%3)\n\tswr %0, 28(%3)\n\tswl %1, 35(%3)\n\tswr %1, 32(%3)"
+                 : "=&r"(tmp), "=&r"(v) : "r"(ptr), "r"(arg0));
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    *(u16 *)(arg0 + 0x1E) = *(u16 *)(arg0 + 0x1E) - 0x1F4;
+    func_8019B944__b15(callarg, v);
+    func_800C4764(D_801A0D68, 0, 0x80);
+    *(u8 *)(arg0 + 0x29) = *(u8 *)(arg0 + 0x29) + 1;
+}
 void func_8019C49C(EffectEntity *arg0) {
     if (func_8019B944() == 0) {
         arg0->flags |= 1;
