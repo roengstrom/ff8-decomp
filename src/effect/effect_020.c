@@ -176,6 +176,17 @@ void func_801A035C(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801D5660[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801D05B0 = func_8002C56C(ot, D_801D05B0, D_801D5674,
+                               D_801D5678, text, D_801D567C);
+    D_801D5674 += 0x48;
+}
+
+
 void func_801A035C(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -436,6 +447,8 @@ void func_801A1FA8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 void func_801A1FA8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+void func_801A1FA8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x30, 8);
 }
@@ -525,6 +538,12 @@ s32 func_801A24A0(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1431,6 +1450,25 @@ s32 func_801A66D0(u8 *arg0) {
     return 0;
 }
 
+
+extern void func_801A5F88(u8 *arg0);
+
+s32 func_801A66D0(u8 *arg0) {
+    OpFn t[6];
+
+    memcpy(t, &D_801A6DD0, sizeof(D_801A6DD0));
+    t[arg0[0x29]](arg0);
+    func_801A5F88(arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A1CC0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern void func_801A1CE8(void *, void *, s32, void *);
 extern u8 D_801D1AE0[];
 void func_801A6784(u8 *arg0) {
@@ -1485,6 +1523,7 @@ s32 func_801A6898(EffectEntity *arg0) {
 void func_801A6988(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
+
 
 
 

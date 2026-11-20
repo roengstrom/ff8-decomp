@@ -246,9 +246,18 @@ EffectTri *func_801A10DC(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return (EffectTri *)prim;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
+    m->m[2][2] = cos;
 }
 
 EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
@@ -370,6 +379,11 @@ EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
     s->cursor = (s32 *)tri;
     return prim;
     return (EffectTri *)prim;
+    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
+    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
 }
 
 #define EFFECT_CLIP_X3 0x8

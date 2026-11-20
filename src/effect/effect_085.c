@@ -155,6 +155,12 @@ void func_801A03B8(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -458,6 +464,9 @@ void func_801A16B8(u8 *arg0, u8 *arg1) {
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+
+void func_801A16B8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
     }
@@ -473,6 +482,9 @@ void func_801A16B8(u8 *arg0, u8 *arg1) {
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
 }
+
+void func_801A1854(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -1884,9 +1896,36 @@ void func_801AEDBC(s32 arg0) {
 }
 
 typedef struct {
-    u8 pad[0x164];
-    u16 unk164;
+    u8 pad000[0x100];
+    s32 unk100;
+    s32 unk104;
+    s32 unk108;
+    s32 unk10C;
+    s32 unk110;
+    s32 unk114;
+    s32 unk118;
+    s32 unk11C;
+    s32 unk120;
+    s32 unk124;
+    s32 unk128;
+    s32 unk12C;
+    s32 unk130;
+    s32 unk134;
+    s32 unk138;
+    s32 unk13C;
+    s32 unk140;
+    s32 unk144;
+    s32 unk148;
+    s32 unk14C;
+    s32 unk150;
+    s32 unk154;
+    s32 unk158;
+    s32 unk15C;
+    s32 unk160;
+    s16 unk164;
+    s16 unk166;
 } UnkStruct;
+
 
 
 
@@ -1984,6 +2023,9 @@ void func_801AEF3C(void) {
 void func_801AEF3C(void) {
     D_801E2CBC->unk164 = 0;
 }
+void func_801AEF3C(void) {
+    D_801E2CBC->unk164 = 0;
+}
 
 void func_801AEF3C(void) {
     D_801E2CBC->unk164 = 0;
@@ -2026,7 +2068,43 @@ s32 func_801AEF5C(s32 arg0) {
     return 0;
 }
 
-__asm__(".globl func_801AEFB0\nfunc_801AEFB0:\n\t.word 0x27BDFFE8\n\t.word 0x3C03801E\n\t.word 0x3C02801E\n\t.word 0x2442290C\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x3C04801E\n\t.word 0x24842B50\n\t.word 0x2405016C\n\t.word 0xAFBF0014\n\t.word 0xAC622CC0\n\t.word 0x0C0687B6\n\t.word 0xAE042CBC\n\t.word 0x3C03801D\n\t.word 0x34634000\n\t.word 0x3C07801D\n\t.word 0x3C06801E\n\t.word 0x34E77548\n\t.word 0x8E022CBC\n\t.word 0x8CC42B40\n\t.word 0x3405A000\n\t.word 0xAC440100\n\t.word 0x00852021\n\t.word 0xACC42B40\n\t.word 0x3C04801F\n\t.word 0xAC440114\n\t.word 0xAC430118\n\t.word 0xAC43011C\n\t.word 0xAC430120\n\t.word 0xAC430104\n\t.word 0xAC430108\n\t.word 0xAC43010C\n\t.word 0xAC430110\n\t.word 0xAC430124\n\t.word 0xAC430128\n\t.word 0xAC47012C\n\t.word 0xAC430130\n\t.word 0xAC430134\n\t.word 0xAC430138\n\t.word 0xAC43013C\n\t.word 0xAC430140\n\t.word 0xAC430144\n\t.word 0xAC430148\n\t.word 0xAC43014C\n\t.word 0xAC430150\n\t.word 0xAC430154\n\t.word 0xAC430158\n\t.word 0xAC43015C\n\t.word 0xAC430160\n\t.word 0xA4400164\n\t.word 0xA4400166\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+extern s32 D_801E290C;
+extern s32 D_801E2B40;
+extern s32 D_801E2B50;
+
+void func_801AEFB0(void) {
+    D_801E2CC0 = (u8 *)&D_801E290C;
+    D_801E2CBC = (UnkStruct *)&D_801E2B50;
+    func_801A1ED8(&D_801E2B50, 0x16C);
+    D_801E2CBC->unk100 = D_801E2B40;
+    D_801E2B40 += 0xA000;
+    D_801E2CBC->unk114 = 0x801F0000;
+    D_801E2CBC->unk118 = 0x801D4000;
+    D_801E2CBC->unk11C = 0x801D4000;
+    D_801E2CBC->unk120 = 0x801D4000;
+    D_801E2CBC->unk104 = 0x801D4000;
+    D_801E2CBC->unk108 = 0x801D4000;
+    D_801E2CBC->unk10C = 0x801D4000;
+    D_801E2CBC->unk110 = 0x801D4000;
+    D_801E2CBC->unk124 = 0x801D4000;
+    D_801E2CBC->unk128 = 0x801D4000;
+    D_801E2CBC->unk12C = 0x801D7548;
+    D_801E2CBC->unk130 = 0x801D4000;
+    D_801E2CBC->unk134 = 0x801D4000;
+    D_801E2CBC->unk138 = 0x801D4000;
+    D_801E2CBC->unk13C = 0x801D4000;
+    D_801E2CBC->unk140 = 0x801D4000;
+    D_801E2CBC->unk144 = 0x801D4000;
+    D_801E2CBC->unk148 = 0x801D4000;
+    D_801E2CBC->unk14C = 0x801D4000;
+    D_801E2CBC->unk150 = 0x801D4000;
+    D_801E2CBC->unk154 = 0x801D4000;
+    D_801E2CBC->unk158 = 0x801D4000;
+    D_801E2CBC->unk15C = 0x801D4000;
+    D_801E2CBC->unk160 = 0x801D4000;
+    D_801E2CBC->unk164 = 0;
+    D_801E2CBC->unk166 = 0;
+}
 
 void func_801AF090(void) {
     u8 *a1 = D_801E2CBC;
@@ -2316,6 +2394,21 @@ typedef void (*OpFn10)(u8 *);
 typedef struct { OpFn10 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9; } OpTable10;
 
 extern OpTable10 D_801B3B58;
+
+s32 func_801B1034(u8 *arg0) {
+    OpTable10 t = D_801B3B58;
+
+    ((OpFn10 *)&t)[arg0[0x29]](arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A13A0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801B1034(u8 *arg0) {
     OpTable10 t = D_801B3B58;
@@ -3195,6 +3288,18 @@ s32 func_801B2A14(u8 *arg0) {
     return 0;
 }
 
+
+    ((OpFn5 *)&t)[arg0[0x29]](arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A13A0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern void func_800D056C(s32);
 extern s32 func_801A027C(s32);
 void func_801B2AC4(u8 *a0) {
@@ -3278,6 +3383,7 @@ void func_801B2D98(u8 *a) {
 
 
 
+
     }
 }
 
@@ -3340,6 +3446,7 @@ void func_801B302C(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
 
 
 

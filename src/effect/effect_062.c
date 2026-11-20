@@ -345,9 +345,11 @@ s16 func_801A1600(u8 *arg0) {
 
 
 
+
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s32 func_801A1630(u8 *a0) {
@@ -359,6 +361,7 @@ s32 func_801A1630(u8 *a0) {
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1688(u8 *arg0) {
@@ -369,7 +372,11 @@ s16 func_801A1688(u8 *arg0) {
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A16AC(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -474,6 +481,23 @@ typedef struct {
 
 extern void func_801A1F74();
 extern void func_801A1FD8();
+
+s32 func_801A205C(B4UpdateEntity *arg0) {
+    B4UpdateHandler handlers[4] = {
+        func_801A1F44, func_801A1F74, func_801A1FD8, (B4UpdateHandler)func_801A2054
+    };
+
+    handlers[arg0->unk29]((u8 *)arg0);
+    arg0->unk24 = (u16)(arg0->unk24 + 1);
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            func_801A0D7C((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801A205C(B4UpdateEntity *arg0) {
     B4UpdateHandler handlers[4] = {
@@ -738,6 +762,7 @@ void func_801A2AE0(UnkStruct28c *arg0) {
         arg0->unk29 = arg0->unk29 + 1;
     }
 }
+
 
 
 

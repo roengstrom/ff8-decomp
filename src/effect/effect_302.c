@@ -132,6 +132,28 @@ typedef struct {
 } EffectGouraudTri; /* 0x1C */
 
 /** @brief One gouraud triangle in the mesh stream: three corner colours. */
+/** @brief The gouraud textured quad an emitter writes; fourteen words. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u32 rgb1;
+    /* 0x14 */ u16 x1;
+    /* 0x16 */ u16 y1;
+    /* 0x18 */ EffectPrimUV uv1;
+    /* 0x1C */ u32 rgb2;
+    /* 0x20 */ u16 x2;
+    /* 0x22 */ u16 y2;
+    /* 0x24 */ EffectPrimUV uv2;
+    /* 0x28 */ u32 rgb3;
+    /* 0x2C */ u16 x3;
+    /* 0x2E */ u16 y3;
+    /* 0x30 */ EffectPrimUV uv3;
+} EffectGouraudTexQuad; /* 0x34 */
+
+/** @brief One gouraud textured quad in the mesh stream. */
 typedef struct {
     /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;

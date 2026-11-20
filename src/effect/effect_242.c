@@ -3,6 +3,8 @@
  * @brief Beam Cannon
  */
 #include "common.h"
+extern s32 D_801DA3B8__b4 __asm__("D_801B7024");
+extern void (*D_801AEDA8[])(void);
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801B7020;
@@ -183,6 +185,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801B70B0);
+    base = D_801B70B0;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -200,8 +203,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801B70B0[];
@@ -428,6 +440,20 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 *D_801B7004;
     extern u8 *D_801B7020;
     u8 *temp_v0;
+    func_801A1440(arg1, arg3);
+    temp_v0 = func_801A13B4(*(u16 *)(D_801B7020 + 0x9C));
+    SetRotMatrix(temp_v0);
+    SetTransMatrix(temp_v0);
+    RotTrans(arg0, D_801B7004 + 0xF4, D_801B7004 + 0xC0);
+    MulMatrix2(temp_v0, D_801B7004 + 0xE0);
+    *(s32 *)(D_801B7004 + 0xC8) = arg2;
+    *(s32 *)(D_801B7004 + 0xC4) = arg2;
+    *(s32 *)(D_801B7004 + 0xC0) = arg2;
+    ScaleMatrix(D_801B7004 + 0xE0, D_801B7004 + 0xC0);
+    SetRotMatrix(D_801B7004 + 0xE0);
+    SetTransMatrix(D_801B7004 + 0xE0);
+}
+
 
     func_801A1440(arg1, arg3);
     temp_v0 = func_801A13B4(*(u16 *)(D_801B7020 + 0x9C));
@@ -1278,6 +1304,7 @@ void func_801A7BD0(void) {
     D_801B7024 += 4;
 }
 
+
 extern s32 D_801B7024;
 
 void func_801A7C10(void) {
@@ -1380,6 +1407,7 @@ void func_801A7DF0(void) {
     }
     D_801B7024 += 2;
 }
+
 
 extern s32 D_801B7024;
 
@@ -2018,6 +2046,7 @@ void func_801ABA18(void) {
 }
 
 
+
 void func_801ABA58(void) {
 
     register u32 h asm("v0");
@@ -2232,6 +2261,25 @@ __asm__(".globl func_801AC9C0\nfunc_801AC9C0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 void func_801ACA44(void) {
     extern void *func_801A1324(void);
+    extern u8 *D_801B7020;
+    extern u8 *D_801B7004;
+    extern s16 *D_801B700C;
+    extern s32 D_801B7024;
+    extern u8 D_801B71B0[];
+    u8 *temp_s0 = func_801A1324();
+    u8 *base = D_801B71B0;
+    SetRotMatrix(base);
+    SetTransMatrix(base);
+    RotTrans((s16 *)((u8 *)D_801B7020 + 0x94), temp_s0 + 0x14, (s32 *)((u8 *)D_801B7004 + 0xF0));
+    *(s32 *)(temp_s0 + 0x00) = *(s32 *)(base + 0x00);
+    *(s32 *)(temp_s0 + 0x04) = *(s32 *)(base + 0x04);
+    *(s32 *)(temp_s0 + 0x08) = *(s32 *)(base + 0x08);
+    *(s32 *)(temp_s0 + 0x0C) = *(s32 *)(base + 0x0C);
+    *(s32 *)(temp_s0 + 0x10) = *(s32 *)(base + 0x10);
+    *(u16 *)(temp_s0 + 0x12) = *(u16 *)((u8 *)D_801B700C + 0x02);
+    D_801B7024 += 4;
+}
+
     extern u8 *D_801B7020;
     extern u8 *D_801B7004;
     extern s16 *D_801B700C;
