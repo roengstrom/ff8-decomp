@@ -40,8 +40,16 @@ s32 func_801A0374(s16 arg0) {
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_801A0394(void) {
+/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
+void func_801A03C8(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
@@ -239,10 +247,16 @@ void func_801A0E14(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -315,18 +329,34 @@ void func_801A15BC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A15EC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A161C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A164C(EffectEntity *entity) {
@@ -393,13 +423,16 @@ s32 func_801A1AB4(u8 *arg0) {
         return d2 / 2;
     }
     return d3 / 2;
+    return diff / 2;
 }
+
 
 s16 func_801A1B58(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A1B88(u8 *a0) {
@@ -408,19 +441,25 @@ s32 func_801A1B88(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A1BE0(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1C04(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A1C4C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -1158,6 +1197,12 @@ void func_801AEB44(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -1414,6 +1459,7 @@ typedef struct {
     u16 unk164;
 } UnkStruct;
 
+
 extern u8 * D_801E8B84;
 extern UnkStruct * D_801E8B80;
 void func_801B0380(void) {
@@ -1440,7 +1486,6 @@ void func_801B0424(void) {
 }
 
 extern UnkStruct *D_801E8B80;
-
 void func_801B0458(void) {
     D_801E8B80->unk164 = 0;
 }
@@ -1462,6 +1507,10 @@ void func_801B0498(void) {
 }
 
 void func_801B04A8(void) {
+    D_801E8B80->unk164 = 0;
+}
+
+void func_801B04B8(void) {
     D_801E8B80->unk164 = 0;
 }
 
@@ -1908,6 +1957,7 @@ void func_801B33FC(EffectEntity *entity) {
     entity->pc++;
 }
 
+
 void func_801B3448(EffectEntity *arg0) {
     BattleTint *tint = D_800EF738;
     s32 i;
@@ -2255,6 +2305,7 @@ extern s32 func_801A028C(s32);
 void func_801B52A8(u8 *a) {
     if (func_801A028C(2)) {
         a[0x29] += 0x1;
+
     }
 }
 
@@ -2406,6 +2457,12 @@ void func_801B5BFC(s32 a) {
     extern u8 D_801B7148[];
     func_800B2FF8(D_801B7148, a + 0x62);
     *(u8 *)(a + 0x29) += 1;
+}
+
+void func_801B5C40(UnkStruct62 *arg0) {
+    if (arg0->unk62 != 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
 }
 
 typedef struct {

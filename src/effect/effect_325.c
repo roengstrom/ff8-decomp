@@ -343,7 +343,28 @@ __asm__(".globl func_80197A68\nfunc_80197A68:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 __asm__(".globl func_80197B60\nfunc_80197B60:\n\t.word 0x27BDFFC8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0x2404005C\n\t.word 0xAFBF0030\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB30024\n\t.word 0x0C02CDA6\n\t.word 0xAFB1001C\n\t.word 0x02002021\n\t.word 0x24060010\n\t.word 0x3C158010\n\t.word 0x3C148010\n\t.word 0x00409821\n\t.word 0x26110060\n\t.word 0x8EA5A5E8\n\t.word 0x8E87A5F0\n\t.word 0x0C02F018\n\t.word 0x24A54040\n\t.word 0xAE82A5F0\n\t.word 0x8E020040\n\t.word 0x00000000\n\t.word 0xAE620000\n\t.word 0x8E020044\n\t.word 0x00000000\n\t.word 0xAE620004\n\t.word 0x8E020048\n\t.word 0x00000000\n\t.word 0xAE620008\n\t.word 0x8E02004C\n\t.word 0x00000000\n\t.word 0xAE62000C\n\t.word 0x96020050\n\t.word 0x00000000\n\t.word 0xA6620010\n\t.word 0x8E020054\n\t.word 0x00000000\n\t.word 0xAE620014\n\t.word 0x8E020058\n\t.word 0x02602021\n\t.word 0xAE620018\n\t.word 0x8E02005C\n\t.word 0x02402821\n\t.word 0x0C010159\n\t.word 0xAE62001C\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x02602821\n\t.word 0x0C00FF09\n\t.word 0x02603021\n\t.word 0x02202021\n\t.word 0x0C02F46D\n\t.word 0x02602821\n\t.word 0x24020140\n\t.word 0xA6620048\n\t.word 0x3C02800F\n\t.word 0x8C43085C\n\t.word 0x240200D8\n\t.word 0x26720030\n\t.word 0xA6600044\n\t.word 0xA6600046\n\t.word 0xA662004A\n\t.word 0xAE630034\n\t.word 0x8E020028\n\t.word 0x02402821\n\t.word 0xAE600058\n\t.word 0xAE62004C\n\t.word 0x3C028010\n\t.word 0x8E03007C\n\t.word 0x8C42A4FC\n\t.word 0x8E84A5F0\n\t.word 0x8EA6A5E8\n\t.word 0x24070004\n\t.word 0xAE630050\n\t.word 0xAE620040\n\t.word 0xAFA40010\n\t.word 0x8E240004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x02202021\n\t.word 0x0C02F108\n\t.word 0xAE82A5F0\n\t.word 0x8E100078\n\t.word 0x00000000\n\t.word 0x12000010\n\t.word 0x02002021\n\t.word 0x02602821\n\t.word 0x2402FFFF\n\t.word 0x0C02F46D\n\t.word 0xACA20050\n\t.word 0x02402821\n\t.word 0x8E82A5F0\n\t.word 0x8EA6A5E8\n\t.word 0x24070004\n\t.word 0xAFA20010\n\t.word 0x8E040004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x02002021\n\t.word 0x0C02F108\n\t.word 0xAE82A5F0\n\t.L80197D00:\n\t.word 0x0C02CDAE\n\t.word 0x2404005C\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1D0 */
 
-__asm__(".globl func_80197D30\nfunc_80197D30:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00030\n\t.word 0x00A08021\n\t.word 0xAFB10034\n\t.word 0x00C08821\n\t.word 0xAFBF0038\n\t.word 0x8C850064\n\t.word 0x24840040\n\t.word 0x86030006\n\t.word 0x27A60010\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x8CA50000\n\t.word 0x00021100\n\t.word 0x00A22821\n\t.word 0x0C00FF09\n\t.word 0x24A50020\n\t.word 0x27A20010\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0xCA000000\n\t.word 0xCA010004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA62C0000\n\t.word 0xA62D0002\n\t.word 0xA62E0004\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+typedef struct {
+    u8 pad0[0x40];
+    MATRIX unk40;
+    u8 pad60[4];
+    u8 **unk64;
+} Arg0;
+
+typedef struct {
+    u8 pad0[6];
+    s16 unk6;
+} Input1;
+
+void func_80197D30(Arg0 *arg0, Input1 *arg1, SVECTOR *arg2) {
+    MATRIX sp10;
+
+    CompMatrix(&arg0->unk40, (MATRIX *)((u8 *)*arg0->unk64 + arg1->unk6 * 0x30 + 0x20), &sp10);
+    gte_SetRotMatrix(&sp10);
+    gte_SetTransMatrix(&sp10);
+    gte_ldv0(arg1);
+    gte_rt();
+    gte_stsv(arg2);
+}
 
 extern s16 D_800E3D70[];
 extern s16 D_800E3D78[];

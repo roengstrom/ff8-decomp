@@ -17,6 +17,21 @@ extern u8 D_801E3988[];
 extern void *D_801DBC78;
 extern s32 D_801E39A4;
 extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
+void func_801A0378(u32 value) {
+    u8 *ot = (u8 *)D_800FA5E8->frontOT;
+    u8 text[9];
+    s32 i;
+
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801E3988[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DBC78 = func_8002C56C(ot, D_801DBC78, D_801E399C,
+                               D_801E39A0, text, D_801E39A4);
+    D_801E399C += 0x48;
+}
+
 
 void func_801A0378(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
@@ -167,18 +182,34 @@ void func_801A10BC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A10EC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A111C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A114C(EffectEntity *entity) {
@@ -245,13 +276,16 @@ s32 func_801A15B4(u8 *arg0) {
         return d2 / 2;
     }
     return d3 / 2;
+    return diff / 2;
 }
+
 
 s16 func_801A1658(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A1688(u8 *a0) {
@@ -260,19 +294,25 @@ s32 func_801A1688(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A16E0(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1704(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A174C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -938,6 +978,9 @@ s32 func_801AC224(u8 *arg0) {
     return 0;
 }
 
+void func_801AC26C(u8 *arg0, u8 *arg1) {
+    u16 *counter = (u16 *)(arg0 + 0x50);
+    s32 limit = *(s16 *)(arg0 + 0x52);
 
 void func_801AC26C(u8 *arg0, u8 *arg1) {
     u16 *counter = (u16 *)(arg0 + 0x50);
@@ -1000,7 +1043,37 @@ __asm__(".globl func_801ACA3C\nfunc_801ACA3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 void func_801ACAAC(void) {
 }
 
-__asm__(".globl func_801ACAB4\nfunc_801ACAB4:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF003C\n\t.word 0x2446E70C\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x8CC40010\n\t.word 0x8CC50014\n\t.word 0xAFA3001C\n\t.word 0xAFA40020\n\t.word 0xAFA50024\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400016\n\t.word 0x3C04801B\n\t.word 0x24840BC0\n\t.word 0x96020054\n\t.word 0x8E05004C\n\t.word 0x96070058\n\t.word 0x244200A0\n\t.word 0x30420FFF\n\t.word 0x24E7FF60\n\t.word 0xA6020054\n\t.word 0x86060054\n\t.word 0x30E70FFF\n\t.word 0x0C06B15E\n\t.word 0xA6070058\n\t.word 0x9602005E\n\t.word 0x02002021\n\t.word 0x24420008\n\t.word 0x3042007F\n\t.word 0x0C06AFCF\n\t.word 0xA602005E\n\t.word 0x8E04004C\n\t.word 0x0C06AF8A\n\t.word 0x27A50028\n\t.L801ACB84:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068375\n\t.word 0x02002021\n\t.word 0x0806B2F0\n\t.word 0x24020002\n\t.L801ACBBC:\n\t.word 0x00001021\n\t.L801ACBC0:\n\t.word 0x8FBF003C\n\t.word 0x8FB00038\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+extern s32 D_801AE70C[];
+extern s32 D_801B0BC0[];
+extern void func_801AC578(s32 *arg0, s32 *arg1, s16 arg2, s16 arg3);
+extern void func_801ABF3C(u8 *arg0);
+extern void func_801ABE28(s32 *arg0, u8 *arg1);
+extern void func_801A0DD4(u8 *arg0);
+
+s32 func_801ACAB4(u8 *arg0) {
+    s32 dispatch[10];
+
+    memcpy(dispatch, D_801AE70C, 0x18);
+    ((void (*)(u8 *))dispatch[*(u8 *)(arg0 + 0x29)])(arg0);
+    if ((*(u16 *)(arg0 + 0x26) & 4) == 0) {
+        u16 val58 = (*(u16 *)(arg0 + 0x58) - 0xA0) & 0xFFF;
+
+        *(u16 *)(arg0 + 0x54) = (*(u16 *)(arg0 + 0x54) + 0xA0) & 0xFFF;
+        *(u16 *)(arg0 + 0x58) = val58;
+        func_801AC578((s32 *)&D_801B0BC0, *(s32 **)(arg0 + 0x4C), *(s16 *)(arg0 + 0x54), val58);
+        *(u16 *)(arg0 + 0x5E) = (*(u16 *)(arg0 + 0x5E) + 8) & 0x7F;
+        func_801ABF3C(arg0);
+        func_801ABE28(*(s32 **)(arg0 + 0x4C), (u8 *)&dispatch[6]);
+    }
+    *(u16 *)(arg0 + 0x24) += 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0DD4(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_801ACBD4(u8 *arg0) {
     extern u8 D_801DAED8[];

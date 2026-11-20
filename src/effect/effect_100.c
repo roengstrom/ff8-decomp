@@ -47,6 +47,21 @@ extern s32 D_801D4F34;
 extern s32 D_801D4F38;
 extern s32 D_801D4F3C;
 extern s32 func_8002C56C(s32, s32, s32, s32, u8 *, s32);
+void func_801904E0(u32 arg0) {
+    u8 buf[9];
+    s32 ot = (s32)D_800FA5E8 + 0x14;
+    s32 i;
+    u32 v = arg0;
+
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801D4F20[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801D4F34, D_801D4F38, buf, D_801D4F3C);
+    D_801D4F34 += 0x48;
+}
+
 
 void func_801904E0(u32 arg0) {
     u8 buf[9];
@@ -119,10 +134,16 @@ void func_80190974(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -143,6 +164,27 @@ void func_80190B00(MATRIX *m, s32 angle) {
     rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
+void func_80190CBC(ScatterEntity *arg0, s16 radius) {
+    MATRIX m;
+    SVECTOR angles;
+    SVECTOR in;
+    SVECTOR out;
+
+    if (radius == 0) {
+        radius = 1;
+    }
+    angles.vy = rand() & 0xFFF;
+    angles.vx = rand() & 0xFFF;
+    func_801907AC((u16 *)&m);
+    func_80190974(&m, angles.vy);
+    func_801907E4(&m, angles.vx);
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = rand() % radius;
+    ApplyMatrixSV(&m, &in, &out);
+    arg0->pos.vx += out.vx;
+    arg0->pos.vy += out.vy;
+    arg0->pos.vz += out.vz;
 }
 
 typedef struct {
@@ -219,9 +261,11 @@ void func_801910AC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801910DC(u8 *arg0, u8 *arg1) {
+void func_8019110C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
@@ -231,6 +275,7 @@ void func_8019110C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_8019113C(EffectEntity *entity) {
@@ -297,6 +342,9 @@ s32 func_801915A4(u8 *arg0) {
 s16 func_80191648(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
+    return diff / 2;
+}
+
 
     return diff / 2;
 }
@@ -307,23 +355,26 @@ s32 func_80191678(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s16 func_801916D0(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801916F4(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_8019173C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
-
     return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
@@ -373,6 +424,7 @@ void func_80191C90(u8 *a) {
         *(u16 *)(a + 0x38) = 0;
     }
 }
+
 
 
 void func_80191CC4(u8 *a) {
@@ -786,6 +838,12 @@ void func_8019C8D4(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -1010,7 +1068,6 @@ void func_8019E61C(void) {
 }
 
 extern UnkStruct *D_801CE26C;
-
 void func_8019E650(void) {
     D_801CE26C->unk164 = 0;
 }
@@ -1039,9 +1096,14 @@ void func_8019E6B0(void) {
     D_801CE26C->unk164 = 0;
 }
 
+void func_8019E6B0(void) {
+    D_801CE26C->unk164 = 0;
+}
+
 void func_8019E6C0(void) {
     D_801CE26C->unk164 = 0;
 }
+
 
 s32 func_8019E6D0(void) {
     u8 *a1 = D_801CE26C;
@@ -1286,6 +1348,16 @@ void func_801A0524(u8 *arg0, u8 *arg1, s16 arg2) {
 void func_801A05E4(u8 *arg0, s16 arg1) {
     *(s16 *)(arg0 + 0x136) = 0;
     func_800BCF6C(arg0 + 0x90, arg0 + 0x9c, arg1);
+s32 func_801A06B4(u8 *arg0) {
+    s32 result;
+
+    result = 0;
+    *(u16 *)(arg0 + 0x136) = *(u16 *)(arg0 + 0x136) + 1;
+    if (func_800BCA3C(arg0 + 0x90, arg0 + 0x9C) == 1) {
+        *(u16 *)(arg0 + 0x138) = 0;
+        result = 1;
+    }
+    return result;
 }
 
 s32 func_801A0618(u8 *arg0) {
@@ -1761,7 +1833,6 @@ void func_801A3404(u8 *arg0) {
         arg0[0x29]++;
     }
 }
-
 extern s32 func_80190288(s32);
 void func_801A3438(u8 *a) {
     if (func_80190288(3)) {
@@ -1791,6 +1862,7 @@ void func_801A3504(u8 *arg0) {
 void func_801A3538(u8 *a) {
     if (func_80190288(6)) {
         a[0x29] += 0x1;
+
     }
 }
 
@@ -1851,6 +1923,7 @@ void func_801A3754(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 void func_801A3788(u8 *arg0) {
     extern void *D_801A44D0;
@@ -1973,6 +2046,12 @@ void func_801A3F80(s32 a) {
     extern u8 D_801A4EA8[];
     func_800B2FF8(D_801A4EA8, a + 0x62);
     *(u8 *)(a + 0x29) += 1;
+}
+
+void func_801A3FC4(UnkStruct62 *arg0) {
+    if (arg0->unk62 != 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
 }
 
 typedef struct {

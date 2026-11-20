@@ -3,6 +3,8 @@
  * @brief Shot - Dark Shot
  */
 #include "common.h"
+#include "psxsdk/libgte.h"
+
 #include "effect/shot_emitter.h"
 
 s32 func_801A36B4();                                  /* extern */
@@ -62,7 +64,25 @@ void func_801A11B4(void *arg0, s32 arg1, void *arg2, void *arg3) {
     *(u16 *)((u8 *)arg3 + 0x04) = *(u16 *)(entry + 0x2C);
 }
 
-__asm__(".globl func_801A126C\nfunc_801A126C:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00030\n\t.word 0x00808021\n\t.word 0xAFB20038\n\t.word 0x00C09021\n\t.word 0xAFBF003C\n\t.word 0xAFB10034\n\t.word 0x8E040078\n\t.word 0x00000000\n\t.word 0x10800022\n\t.word 0x00E08821\n\t.word 0x0C06846D\n\t.word 0x00000000\n\t.word 0x26040040\n\t.word 0x8E050078\n\t.word 0x27A60010\n\t.word 0x0C00FF09\n\t.word 0x24A50024\n\t.word 0x27A40010\n\t.word 0x02402821\n\t.word 0x0C00FF61\n\t.word 0x02403021\n\t.word 0x02402021\n\t.word 0x0C00FD75\n\t.word 0x00802821\n\t.word 0x27A40010\n\t.word 0x02202821\n\t.word 0x0C010135\n\t.word 0x02203021\n\t.word 0x96220000\n\t.word 0x97A30024\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6220000\n\t.word 0x96220002\n\t.word 0x97A30028\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6220002\n\t.word 0x96220004\n\t.word 0x97A3002C\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6220004\n\t.L801A131C:\n\t.word 0x8FBF003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+typedef struct {
+    u8 pad0[0x78];
+    s32 unk78;
+} Input;
+
+void func_801A126C(Input *arg0, u16 *arg1, VECTOR *arg2, SVECTOR *arg3) {
+    MATRIX sp10;
+
+    if (arg0->unk78 != 0) {
+        func_801A11B4((void *)arg0->unk78, (s32)arg1, (void *)arg2, (void *)arg3);
+        CompMatrix((MATRIX *)((u8 *)arg0 + 0x40), (MATRIX *)(arg0->unk78 + 0x24), &sp10);
+        ApplyMatrixLV(&sp10, arg2, arg2);
+        VectorNormal(arg2, arg2);
+        ApplyMatrixSV(&sp10, arg3, arg3);
+        arg3->vx = (u16)arg3->vx + (u16)sp10.t[0];
+        arg3->vy = (u16)arg3->vy + (u16)sp10.t[1];
+        arg3->vz = (u16)arg3->vz + (u16)sp10.t[2];
+    }
+}
 
 typedef struct {
     u8 pad0[0xC];
