@@ -224,6 +224,7 @@ check:
 
 
 
+
 extern u8 D_801D40D0[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -1311,6 +1312,7 @@ void func_801A8CB0(void) {
     }
     D_801D4044__w3alias += 2;
 }
+
 
 
 

@@ -147,6 +147,17 @@ void func_801A0358(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801DF704[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DD464 = func_8002C56C(ot, D_801DD464, D_801DF718,
+                               D_801DF71C, text, D_801DF720);
+    D_801DF718 += 0x48;
+}
+
+
 void func_801A0358(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -347,6 +358,8 @@ void func_801A1018(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 void func_801A1018(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+void func_801A1018(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
     memcpy(arg1, p + 0x40, 8);
 void func_801A0EAC(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
@@ -379,6 +392,9 @@ void func_801A1018(u8 *arg0, u8 *arg1) {
 
 void func_801A1048(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+
+    memcpy(arg1, p + 0x40, 8);
+}
 
     memcpy(arg1, p + 0x40, 8);
 }
@@ -449,6 +465,12 @@ s32 func_801A1314(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;

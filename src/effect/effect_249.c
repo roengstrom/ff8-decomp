@@ -215,6 +215,7 @@ check:
 
 
 
+
 extern u8 D_801D4474[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -1210,6 +1211,7 @@ void func_801A7314(void) {
 
 
 
+
 extern s32 D_801D43E8;
 
 void func_801A7354(void) {
@@ -1311,6 +1313,7 @@ void func_801A7534(void) {
     }
     D_801D43E8 += 2;
 }
+
 
 
 
@@ -1873,6 +1876,7 @@ void func_801AB15C(void) {
     *(u8 *)((u8 *)D_801D43E4 + 0xDE) = b & ~(v >> 9);
     D_801D43E8 += 2;
 }
+
 
 
 
