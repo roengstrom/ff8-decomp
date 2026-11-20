@@ -612,6 +612,7 @@ void func_801A48A8(u8 *arg0) {
 
 
 
+
     temp_v0 = *(u16 *)(arg0 + 0x50) - 0x200;
     *(u16 *)(arg0 + 0x50) = temp_v0;
     if ((temp_v0 << 0x10) <= 0) {
@@ -655,6 +656,7 @@ void func_801A4A14(u8 *a) {
         *(u16 *)(a + 0x50) = 0;
     }
 }
+
 
 
 
@@ -776,6 +778,7 @@ void func_801A53B4(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x46) = 0;
+
 
 
 
@@ -1134,6 +1137,28 @@ void func_801A8DD8(u8 *arg0) {
         func_801A2970(D_801DE358, func_801A4A84, 0x6C, arg0);
         func_801A2970(D_801DE358, func_801A50F4, 0x6C, arg0);
         arg0[0x29]++;
+void func_801A8E80(EffectEntity *arg0) {
+    BattleEffectSlot *slot;
+    u8 *ret;
+
+    if (arg0->wait != 0) {
+        return;
+    }
+
+    slot = &D_800EF2D0[arg0->unk02D];
+    if (arg0->unk02A == *(s16 *)((u8 *)arg0->unk010 + 0x58)) {
+        func_801A2970(D_801DB868, func_801A8754, 0x78, (u8 *)arg0);
+    } else {
+        if (*(s16 *)(D_801AA320 + 0x3A) < -0x1FFF) {
+            ret = func_801A2970__ret(D_801DB868, func_801A85E8, 0x78, (u8 *)arg0);
+            *(s16 *)(ret + 0x68) = 3;
+        }
+    }
+    func_801A2970(D_801DB868, func_801A6A54, 0x78, (u8 *)arg0);
+    slot->flags &= 0x87FF;
+    arg0->pc++;
+}
+
     }
 }
 
@@ -1209,6 +1234,26 @@ extern void func_801A85E8(void);
 
 void func_801A9324(EffectEntity *arg0) {
     u8 *ret;
+
+    if (arg0->wait != 0) {
+        return;
+    }
+    {
+        BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02D];
+
+        if (arg0->unk02A == *(s16 *)((u8 *)arg0->unk010 + 0x58)) {
+            func_801A2970(D_801DB868, func_801A8754, 0x78, (u8 *)arg0);
+        } else {
+            if (*(s16 *)(D_801AA320 + 0x3A) < -0x1FFF) {
+                ret = func_801A2970__ret(D_801DB868, func_801A85E8, 0x78, (u8 *)arg0);
+                *(s16 *)(ret + 0x68) = 3;
+            }
+        }
+        slot->flags &= 0x87FF;
+        arg0->pc++;
+    }
+}
+
 
     if (arg0->wait != 0) {
         return;

@@ -118,6 +118,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F07E0;
     extern s32 D_801F07FC;
@@ -218,6 +219,7 @@ check:
     i++;
     goto loop;
 }
+
 
 
 
@@ -395,6 +397,11 @@ s32 func_801A2194(s16, s16, s16, s16);
 s32 func_801A247C(u8 *, s32);
 extern u8 *D_801F07DC;
 s32 ApplyMatrixLV(s32, s16 *, u8 *);
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801F07DC;
+    s32 temp_v0;
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
     s32 a2v = arg2;
@@ -1034,9 +1041,53 @@ void func_801A58A0(void) {
 void func_801A58A8(void) {
 }
 
-__asm__(".globl func_801A58B0\nfunc_801A58B0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E0207F8\n\t.word 0xAFB10014\n\t.word 0x3C11801F\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0x9444009C\n\t.word 0x8E3207DC\n\t.word 0x0C0684ED\n\t.word 0x00000000\n\t.word 0x264400C0\n\t.word 0x24051000\n\t.word 0x8E0607F8\n\t.word 0x00408021\n\t.word 0x84C3008C\n\t.word 0x8E3107DC\n\t.word 0x00031900\n\t.word 0xAC830010\n\t.word 0x84C3008E\n\t.word 0x263100E0\n\t.word 0xAC850018\n\t.word 0x00031900\n\t.word 0xAC830014\n\t.word 0x24030400\n\t.word 0xA64300C0\n\t.word 0xA4800002\n\t.word 0x94C30090\n\t.word 0x02202821\n\t.word 0x0C0103F9\n\t.word 0xA4830004\n\t.word 0x02002021\n\t.word 0x0C0100DD\n\t.word 0x02202821\n\t.word 0x02202021\n\t.word 0x0C010159\n\t.word 0x264500D0\n\t.word 0x0C0101A9\n\t.word 0x02202021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
+extern void *func_801A13B4__b9(u16) __asm__("func_801A13B4");
+extern u8 *D_801F07DC__b9 __asm__("D_801F07DC");
+extern u8 *D_801F07F8__b9 __asm__("D_801F07F8");
+extern void RotMatrix__b9(void *, void *, void *) __asm__("RotMatrix");
+extern s32 MulMatrix2__b9(void *, void *) __asm__("MulMatrix2");
+extern void ScaleMatrix__b9(void *, void *) __asm__("ScaleMatrix");
+extern void SetRotMatrix__b9(void *) __asm__("SetRotMatrix");
 
-__asm__(".globl func_801A596C\nfunc_801A596C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E0207F8\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x9444009C\n\t.word 0x3C02801F\n\t.word 0x8C5107DC\n\t.word 0x0C0684ED\n\t.word 0x00000000\n\t.word 0x8E0607F8\n\t.word 0x00000000\n\t.word 0x84C3008C\n\t.word 0x26240020\n\t.word 0x00031900\n\t.word 0xAC830010\n\t.word 0x84C3008C\n\t.word 0x24051000\n\t.word 0xAC850018\n\t.word 0x00031900\n\t.word 0xAC830014\n\t.word 0xA6200020\n\t.word 0x94C3008E\n\t.word 0x00408021\n\t.word 0xA4830002\n\t.word 0x94C30090\n\t.word 0x24050001\n\t.word 0x0C068510\n\t.word 0xA4830004\n\t.word 0x02002021\n\t.word 0x00408021\n\t.word 0x0C0100DD\n\t.word 0x02002821\n\t.word 0x02002021\n\t.word 0x0C010159\n\t.word 0x26250030\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB4 */
+void func_801A58B0(void) {
+    u8 *temp_s2 = D_801F07DC__b9;
+    u8 *temp_a0 = temp_s2 + 0xC0;
+    void *temp_s0 = func_801A13B4__b9(*(u16 *)(D_801F07F8__b9 + 0x9C));
+    u8 *new_var;
+    u8 *temp_s1;
+
+    new_var = D_801F07DC__b9;
+    *(s32 *)(temp_a0 + 0x10) = *(s16 *)(D_801F07F8__b9 + 0x8C) * 0x10;
+    *(s32 *)(temp_a0 + 0x14) = *(s16 *)(D_801F07F8__b9 + 0x8E) * 0x10;
+    temp_s1 = new_var + 0xE0;
+    *(s32 *)(temp_a0 + 0x18) = 0x1000;
+    *(u16 *)(temp_s2 + 0xC0) = 0x400;
+    *(u16 *)(temp_a0 + 0x2) = 0;
+    *(u16 *)(temp_a0 + 0x4) = *(u16 *)(D_801F07F8__b9 + 0x90);
+    RotMatrix__b9(temp_a0, temp_s1, D_801F07F8__b9);
+    MulMatrix2__b9(temp_s0, temp_s1);
+    ScaleMatrix__b9(temp_s1, temp_s2 + 0xD0);
+    SetRotMatrix__b9(temp_s1);
+}
+
+void func_801A596C(void) {
+    extern void *func_801A1440(void *, s32);
+    u8 *temp_s1 = D_801F07DC;
+    u8 *temp_a0 = temp_s1 + 0x20;
+    void *temp_s0 = func_801A13B4(*(u16 *)(D_801F07F8 + 0x9C));
+    void *temp_v0;
+
+    *(s32 *)(temp_a0 + 0x10) = *(s16 *)(D_801F07F8 + 0x8C) * 0x10;
+    *(s32 *)(temp_a0 + 0x14) = *(s16 *)(D_801F07F8 + 0x8C) * 0x10;
+    *(s32 *)(temp_a0 + 0x18) = 0x1000;
+    *(u16 *)(temp_s1 + 0x20) = 0;
+    *(u16 *)(temp_a0 + 0x2) = *(u16 *)(D_801F07F8 + 0x8E);
+    *(u16 *)(temp_a0 + 0x4) = *(u16 *)(D_801F07F8 + 0x90);
+    temp_v0 = func_801A1440(temp_a0, 1);
+    MulMatrix2(temp_s0, temp_v0);
+    ScaleMatrix(temp_v0, temp_s1 + 0x30);
+    SetRotMatrix(temp_v0);
+}
 
 __asm__(".globl func_801A5A20\nfunc_801A5A20:\n\t.word 0x27BDFFE0\n\t.word 0x3C02801F\n\t.word 0x8C4507F8\n\t.word 0x3C02801F\n\t.word 0xAFB10014\n\t.word 0x8C5107DC\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB00010\n\t.word 0x84A3008C\n\t.word 0x262400C0\n\t.word 0x00039100\n\t.word 0xAC920010\n\t.word 0x84A3008E\n\t.word 0x24021000\n\t.word 0xAC820018\n\t.word 0x00039100\n\t.word 0xAC920014\n\t.word 0xA62000C0\n\t.word 0xA4800002\n\t.word 0x94A20090\n\t.word 0x263000E0\n\t.word 0xA4820004\n\t.word 0x90A300DE\n\t.word 0x02002821\n\t.word 0x3C02801F\n\t.word 0x24421348\n\t.word 0x30630003\n\t.word 0x00031940\n\t.word 0x0C0103F9\n\t.word 0x00629021\n\t.word 0x02402021\n\t.word 0x0C0100DD\n\t.word 0x02002821\n\t.word 0x02002021\n\t.word 0x0C010159\n\t.word 0x262500D0\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
 
@@ -1106,6 +1157,8 @@ void func_801A6A00(void) {
     *(u16 *)(b + 0x3E) = v;
     *(u32 *)(e + 0x30) = 0;
     *(u32 *)(e + 0x8) = 0;
+}
+
 }
 
 }
@@ -1293,6 +1346,7 @@ void func_801A76A8(void) {
 
 
 
+
 extern s32 D_801F07FC;
 
 void func_801A76E8(void) {
@@ -1391,6 +1445,7 @@ void func_801A78C8(void) {
     }
     D_801F07FC += 2;
 }
+
 
 
 
@@ -1955,6 +2010,8 @@ void func_801AB530(void) {
     if (v & 3) *(s8 *)(D_801F07F8 + 0xDE) = v;
     else *(s8 *)(D_801F07F8 + 0xDE) = *(u8 *)(D_801F07F8 + 0xDE) | v;
     D_801F07FC += 2;
+}
+
 }
 
 }

@@ -404,6 +404,30 @@ u8 *func_801A76E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     } else {
         return func_801A7628(arg1, arg2, arg3, 0x1000, arg7);
     }
+extern BattleSpriteAnim D_801AAE10;
+extern void *D_801C3B8C;
+
+s32 func_801A7798(func_801A7798_ent *arg0) {
+    BattleSpritePrim *prim;
+    void **head = &D_801C3B8C;
+    u16 frame;
+    s32 limit = 0xB000000;
+    u8 next;
+
+    func_800C96E4((SVECTOR *)((u8 *)arg0 + 0xC), (s16)arg0->unk12, -((s16)arg0->unk12 >> 2));
+    prim = func_800B3698(0xB4);
+    prim->anim = &D_801AAE10;
+    frame = (s8)arg0->unk17;
+    prim->frame = frame;
+    prim->flags = 0;
+    *head = func_800C9E10(prim, D_800FA5E8->ot, 2, *head);
+    func_800B36B8(0xB4);
+    next = arg0->unk17 + 1;
+    arg0->unkC = (u16)(arg0->unkC + ((s32)(arg0->unk14 << 0x18) >> 0x16));
+    arg0->unkE = (u16)(arg0->unkE + ((s32)(arg0->unk15 << 0x18) >> 0x16));
+    arg0->unk10 = (u16)(arg0->unk10 + ((s32)(arg0->unk16 << 0x18) >> 0x16));
+    arg0->unk17 = next;
+    return ((next << 0x18) >= limit + 1) * 2;
 }
 
 #include "battle.h"

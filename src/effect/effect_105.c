@@ -255,6 +255,12 @@ typedef struct {
     u16 unk26;
     u16 unk28;
 } Unk801A33B8Entity;
+typedef struct {
+    s32 unk0;
+    u16 unk4;
+    u8 pad6[0x1E];
+    u16 unk24;
+} Unk801A33B8Prim;
 
 typedef struct {
     s32 unk0;

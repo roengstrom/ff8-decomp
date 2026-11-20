@@ -373,6 +373,27 @@ void func_801A2C60(u8 *arg0, u8 *arg1) {
 void func_801A2C90(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A2C60(u8 *arg0, u8 *arg1) {
+    memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+}
+
+void func_801A2C90(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
@@ -813,6 +834,7 @@ void func_801A48A8(u8 *arg0) {
 
 
 
+
     temp_v0 = *(u16 *)(arg0 + 0x50) - 0x200;
     *(u16 *)(arg0 + 0x50) = temp_v0;
     if ((temp_v0 << 0x10) <= 0) {
@@ -859,6 +881,7 @@ void func_801A4A14(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x50) = 0;
+
 
 
 
@@ -974,6 +997,7 @@ void func_801A53B4(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x46) = 0;
+
 
 
 
@@ -1391,6 +1415,25 @@ void func_801A8E50(EffectEntity *arg0) {
     arg0->pc++;
 }
 
+
+    if (arg0->wait != 0) {
+        return;
+    }
+
+    slot = &D_800EF2D0[arg0->unk02D];
+    if (arg0->unk02A == *(s16 *)((u8 *)arg0->unk010 + 0x58)) {
+        func_801A2970(D_801DB7F8, func_801A8724, 0x78, (u8 *)arg0);
+    } else {
+        if (*(s16 *)(D_801AA2B0 + 0x3A) < -0x1FFF) {
+            ret = func_801A2970__ret(D_801DB7F8, func_801A85B8, 0x78, (u8 *)arg0);
+            *(s16 *)(ret + 0x68) = 3;
+        }
+    }
+    func_801A2970(D_801DB7F8, func_801A6A54, 0x78, (u8 *)arg0);
+    slot->flags &= 0x87FF;
+    arg0->pc++;
+}
+
 void func_801A8F64(void *arg0) {
     if ((*(u8 *)((u8 *)((u8 *)arg0) + 0x28)) == 0) {
         (*(u16 *)((u8 *)((u8 *)arg0) + 0x26)) = (u16) ((*(u16 *)((u8 *)((u8 *)arg0) + 0x26)) | 1);
@@ -1438,6 +1481,26 @@ extern void func_801A85B8(void);
 
 void func_801A92F4(EffectEntity *arg0) {
     u8 *ret;
+
+    if (arg0->wait != 0) {
+        return;
+    }
+    {
+        BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02D];
+
+        if (arg0->unk02A == *(s16 *)((u8 *)arg0->unk010 + 0x58)) {
+            func_801A2970(D_801DB7F8, func_801A8724, 0x78, (u8 *)arg0);
+        } else {
+            if (*(s16 *)(D_801AA2B0 + 0x3A) < -0x1FFF) {
+                ret = func_801A2970__ret(D_801DB7F8, func_801A85B8, 0x78, (u8 *)arg0);
+                *(s16 *)(ret + 0x68) = 3;
+            }
+        }
+        slot->flags &= 0x87FF;
+        arg0->pc++;
+    }
+}
+
 
     if (arg0->wait != 0) {
         return;
