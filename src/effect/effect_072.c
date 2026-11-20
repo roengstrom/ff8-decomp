@@ -61,6 +61,12 @@ void func_801A0364(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -383,7 +389,6 @@ void func_801A154C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
     SVECTOR top;
     SVECTOR bottom;
-
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
     }
@@ -408,6 +413,9 @@ void func_801A1688(u8 *arg0, u8 *arg1) {
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+
+    memcpy(arg1, p + 0x38, 8);
+}
 
     memcpy(arg1, p + 0x38, 8);
 }
@@ -475,6 +483,7 @@ s16 func_801A1B4C(EffectEntity *entity) {
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 
 
@@ -1340,6 +1349,7 @@ void func_801A8B0C(UnkStruct28c *arg0) {
         arg0->unk29 = arg0->unk29 + 1;
     }
 }
+
 
 
 

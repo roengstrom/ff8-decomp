@@ -117,6 +117,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801D99D8;
     extern s32 D_801D99F4;
@@ -1323,6 +1324,7 @@ void func_801A7EBC(void) {
 
 
 
+
 extern s32 D_801D99F4;
 
 void func_801A7EFC(void) {
@@ -1429,6 +1431,7 @@ void func_801A80DC(void) {
     }
     D_801D99F4__w3alias += 2;
 }
+
 
 
 

@@ -174,6 +174,7 @@ void func_801A114C(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801C74BC);
+    base = D_801C74BC;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -191,8 +192,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801C74BC[];
@@ -1262,6 +1272,7 @@ void func_801AD234(void) {
     D_801C7430 += 4;
 }
 
+
 extern s32 D_801C7430;
 
 void func_801AD274(void) {
@@ -1357,6 +1368,19 @@ extern s32 D_801C7430;
 
 void func_801AD454(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(D_801C7414 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(D_801C742C + 0x1B) = **(u8 **)(D_801C7418__b3w1 + 0xC0);
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(D_801C742C + 0x1B) = *(u8 *)(D_801C7430 + 2);
+        D_801C7430 += 2;
+    } else {
+        *(u8 *)(D_801C742C + 0x1B) = *(u8 *)(D_801C7420 + 0x48);
+    }
+    D_801C7430 += 2;
+}
+
 
     temp_v1 = *(u16 *)(D_801C7414 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -1954,6 +1978,7 @@ void func_801B11F8(void) {
     *(u8 *)((u8 *)D_801C742C + 0xDE) = b & ~(v >> 9);
     D_801C7430 += 2;
 }
+
 
 void func_801B1238(void) {
     extern u8 *D_801C7414;

@@ -566,7 +566,61 @@ __asm__(".globl func_801970D0\nfunc_801970D0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_80197190\nfunc_80197190:\n\t.word 0x3C02801D\n\t.word 0x8C42A0D4\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C53002C\n\t.word 0x00000000\n\t.word 0x12600033\n\t.word 0x00000000\n\t.L801971C4:\n\t.word 0x86640008\n\t.word 0x24020001\n\t.word 0x1482002B\n\t.word 0x3C02801D\n\t.word 0x8C43A0D4\n\t.word 0x926201D6\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C540000\n\t.word 0x00000000\n\t.word 0x92820016\n\t.word 0x00000000\n\t.word 0x2C420003\n\t.word 0x1040001F\n\t.word 0x02608821\n\t.word 0x8E620170\n\t.word 0x00000000\n\t.word 0x1040001B\n\t.word 0x00000000\n\t.word 0x926201D8\n\t.word 0x00000000\n\t.word 0x14440005\n\t.word 0x02602021\n\t.word 0x0C065C34\n\t.word 0x02802821\n\t.word 0x08065C9F\n\t.word 0x00000000\n\t.L80197234:\n\t.word 0x10400011\n\t.word 0x00009021\n\t.word 0x02608021\n\t.L80197240:\n\t.word 0x8602019C\n\t.word 0x02202021\n\t.word 0xAE2200C0\n\t.word 0x8602019E\n\t.word 0x02802821\n\t.word 0xAE2200C4\n\t.word 0x860201A0\n\t.word 0x26520001\n\t.word 0x0C065C34\n\t.word 0xAE2200C8\n\t.word 0x922201D8\n\t.word 0x00000000\n\t.word 0x0242102A\n\t.word 0x1440FFF2\n\t.word 0x26100008\n\t.L8019727C:\n\t.word 0x8E730004\n\t.word 0x00000000\n\t.word 0x1660FFCF\n\t.word 0x00000000\n\t.L8019728C:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
 
-__asm__(".globl func_801972B0\nfunc_801972B0:\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB10014\n\t.word 0x00008821\n\t.word 0x3C02801D\n\t.word 0xAFB00010\n\t.word 0x8450A0D8\n\t.word 0x02202821\n\t.word 0xAFBF0024\n\t.word 0x001010C0\n\t.word 0x00501023\n\t.word 0x00021080\n\t.word 0x00501023\n\t.word 0x00022080\n\t.word 0x3C02801D\n\t.L80197300:\n\t.word 0x8C42A0CC\n\t.word 0x00000000\n\t.word 0x00821821\n\t.word 0x90620069\n\t.word 0x00000000\n\t.word 0x14400014\n\t.word 0x00000000\n\t.word 0x00608821\n\t.word 0x00602021\n\t.word 0x0C064631\n\t.word 0x2405006C\n\t.word 0x24020001\n\t.word 0xA2220069\n\t.word 0x3C02801D\n\t.word 0xA232006A\n\t.word 0xA233006B\n\t.word 0x8C43A0D4\n\t.word 0x02202021\n\t.word 0xAE34005C\n\t.word 0x94620014\n\t.word 0x00002821\n\t.word 0x24420001\n\t.word 0x0C066461\n\t.word 0xA4620014\n\t.word 0x08065CE5\n\t.word 0x26100001\n\t.L80197368:\n\t.word 0x26100001\n\t.word 0x2A020027\n\t.word 0x14400003\n\t.word 0x2484006C\n\t.word 0x00002021\n\t.word 0x00808021\n\t.L80197380:\n\t.word 0x24A50001\n\t.word 0x28A20028\n\t.word 0x1440FFDD\n\t.word 0x3C02801D\n\t.word 0x26100001\n\t.L80197394:\n\t.word 0x2A020027\n\t.word 0x14400002\n\t.word 0x3C02801D\n\t.word 0x00008021\n\t.L801973A4:\n\t.word 0xA450A0D8\n\t.word 0x02201021\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+s32 func_801972B0__alloc(void *owner, s16 source, s16 index) __asm__("func_801972B0");
+s32 func_801972B0__alloc(void *owner, s16 source, s16 index) {
+    typedef struct {
+        u8 pad00[0x5C];
+        void *owner;
+        u8 pad60[0x9];
+        u8 inUse;
+        u8 unk06A;
+        u8 unk06B;
+    } Emitter;
+
+    typedef struct {
+        u8 pad00[0x14];
+        u16 count;
+    } DrawList;
+
+    typedef struct EllOther EllOther;
+
+    extern Emitter *emitterBank__x __asm__("D_801CA0CC");
+    extern s16 emitterCursor__x __asm__("D_801CA0D8");
+    extern DrawList *drawList__x __asm__("D_801CA0D4");
+
+    extern void zeroWords__x(void *dst, s32 size) __asm__("func_801918C4");
+    extern void listAppend__x(EllOther *particle, s16 value) __asm__("func_80199184");
+
+    Emitter *found = NULL;
+    s32 i = emitterCursor__x;
+    s32 n;
+
+    for (n = 0; n < 39 + 1; n++) {
+        if (emitterBank__x[i].inUse == 0) {
+            Emitter *emitter = &emitterBank__x[i];
+
+            found = emitter;
+            zeroWords__x(emitter, sizeof(Emitter));
+            emitter->inUse = 1;
+            emitter->unk06A = source;
+            emitter->unk06B = index;
+            emitter->owner = owner;
+            drawList__x->count++;
+            listAppend__x((EllOther *)emitter, 0);
+            break;
+        }
+        i++;
+        if (i >= 39) {
+            i = 0;
+        }
+    }
+    i++;
+    if (i >= 39) {
+        i = 0;
+    }
+    emitterCursor__x = i;
+    return (s32)found;
+}
 
 __asm__(".globl func_801973D0\nfunc_801973D0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x96020064\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6020064\n\t.word 0x00021400\n\t.word 0x1C40000B\n\t.word 0x00000000\n\t.word 0x0C066470\n\t.word 0x00000000\n\t.word 0x3C02801D\n\t.word 0xA2000069\n\t.word 0x8C43A0D4\n\t.word 0x00000000\n\t.word 0x94620014\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620014\n\t.L80197424:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 
