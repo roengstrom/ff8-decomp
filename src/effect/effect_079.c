@@ -7,6 +7,9 @@
 #include "battle.h"
 #include "psxsdk/libc.h"
 #include "effect/lib/emit_rotquad.h"
+
+extern void func_801A1EF4(s32 *, s32);
+
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -1807,7 +1810,30 @@ void func_801B0B3C(void) {
 
 __asm__(".globl func_801B0B44\nfunc_801B0B44:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x24463420\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0684EF\n\t.word 0x02002021\n\t.word 0x0806C2F4\n\t.word 0x24020002\n\t.L801B0BCC:\n\t.word 0x00001021\n\t.L801B0BD0:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
 
-__asm__(".globl func_801B0BE4\nfunc_801B0BE4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB40020\n\t.word 0x00A0A021\n\t.word 0xAFB00010\n\t.word 0x00C08021\n\t.word 0xAFB20018\n\t.word 0x00E09021\n\t.word 0xAFB3001C\n\t.word 0x8FB30038\n\t.word 0xAFBF0024\n\t.word 0x0C0687BD\n\t.word 0x240500D4\n\t.word 0x3C028010\n\t.word 0x2442A5F0\n\t.word 0xAE220068\n\t.word 0xAE22006C\n\t.word 0x24020140\n\t.word 0xAE300060\n\t.word 0xAE320064\n\t.word 0xA63300A8\n\t.word 0xA6020018\n\t.word 0x24020080\n\t.word 0xA202001C\n\t.word 0xA202001D\n\t.word 0xA202001E\n\t.word 0x2402FFFF\n\t.word 0xAE140004\n\t.word 0xA6000014\n\t.word 0xA6000016\n\t.word 0xA600001A\n\t.word 0xAE020020\n\t.word 0xA6000024\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+
+void func_801B0BE4(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    register s32 v3 asm("s2");
+    register s32 v4 asm("s3");
+    v3 = arg3;
+    v4 = arg4;
+    func_801A1EF4((s32 *)arg0, 0xD4);
+    *(u32 *)(arg0 + 0x68) = (u32)&D_800FA5F0;
+    *(u32 *)(arg0 + 0x6C) = (u32)&D_800FA5F0;
+    *(u32 *)(arg0 + 0x60) = (u32)arg2;
+    *(u32 *)(arg0 + 0x64) = (u32)v3;
+    *(u16 *)(arg0 + 0xA8) = (u16)v4;
+    *(u16 *)(arg2 + 0x18) = 0x140;
+    *(u8 *)(arg2 + 0x1C) = 0x80;
+    *(u8 *)(arg2 + 0x1D) = 0x80;
+    *(u8 *)(arg2 + 0x1E) = 0x80;
+    *(s32 *)(arg2 + 0x4) = arg1;
+    *(u16 *)(arg2 + 0x14) = 0;
+    *(u16 *)(arg2 + 0x16) = 0;
+    *(u16 *)(arg2 + 0x1A) = 0;
+    *(s32 *)(arg2 + 0x20) = -1;
+    *(u16 *)(arg2 + 0x24) = 0;
+}
+
 
 s32 func_801B0C90(s32 a) {
   register s32 cur asm("a1");

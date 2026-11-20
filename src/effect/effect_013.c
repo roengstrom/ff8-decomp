@@ -7,6 +7,11 @@
 #include "battle.h"
 #include "psxsdk/libc.h"
 
+typedef struct { u32 value; } __attribute__((packed)) Unaligned4;
+typedef struct { u8 pad0[0x26]; u16 flags; u8 pad28[0x20]; Unaligned4 unk48; s32 anim; u16 frame; u8 pad52[2]; s16 unk54; } Unk801A49E0Entity;
+typedef struct { s32 anim; u16 frame; u8 pad6[0x16]; Unaligned4 unk1C; u8 pad20[4]; u16 flags; } Unk801A49E0Prim;
+
+
 typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
@@ -381,7 +386,24 @@ __asm__(".globl func_801A482C\nfunc_801A482C:\n\t.word 0x27BDFFD0\n\t.word 0x248
 
 __asm__(".globl func_801A4944\nfunc_801A4944:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400018\n\t.word 0x00000000\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x2624001C\n\t.word 0x24051000\n\t.word 0x86260054\n\t.word 0x0C0325B9\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x3C10801D\n\t.word 0x8E22004C\n\t.word 0x8E073734\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230050\n\t.word 0x8C45A5E8\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE023734\n\t.L801A49C8:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
 
-__asm__(".globl func_801A49E0\nfunc_801A49E0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x1440001C\n\t.word 0x2624001C\n\t.word 0x86260054\n\t.word 0x0C0325B9\n\t.word 0x24051000\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x24060002\n\t.word 0x3C028010\n\t.word 0x3C10801D\n\t.word 0x8C45A5E8\n\t.word 0x8E22004C\n\t.word 0x8E073734\n\t.word 0xAC820000\n\t.word 0x96230050\n\t.word 0x24020004\n\t.word 0xA4820024\n\t.word 0xA4830004\n\t.word 0x8A22004B\n\t.word 0x9A220048\n\t.word 0x00000000\n\t.word 0xA882001F\n\t.word 0xB882001C\n\t.word 0x0C032784\n\t.word 0x24A50044\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE023734\n\t.L801A4A74:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+
+void func_801A49E0(Unk801A49E0Entity *arg0) {
+    Unk801A49E0Prim *prim;
+    s32 head;
+
+    if (!(arg0->flags & 4)) {
+        func_800C96E4((u8 *)arg0 + 0x1C, 0x1000, arg0->unk54);
+        prim = func_800B3698(0xB4);
+        prim->anim = arg0->anim;
+        prim->frame = arg0->frame;
+        prim->flags = 4;
+        prim->unk1C = arg0->unk48;
+        head = D_801D3734;
+        D_801D3734 = func_800C9E10(prim, (u8 *)D_800FA5E8 + 0x44, 2, head);
+        func_800B36B8(0xB4);
+    }
+}
+
 
 s32 func_801A4A8C(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 1;
@@ -471,7 +493,7 @@ void func_801A51E4(void) {
 }
 
 extern void func_801A4944(EffectEntity *entity);
-extern void func_801A49E0(EffectEntity *entity);
+extern void func_801A49E0(Unk801A49E0Entity *arg0);
 extern void func_801A4FFC(EffectEntity *entity);
 extern void func_801A5158(EffectEntity *entity);
 extern void func_801A5294(EffectEntity *entity);
