@@ -48,6 +48,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1205,7 +1211,6 @@ typedef struct {
 extern void func_801ACE64(void *, void *, void *);
 extern s32 func_801AC6E8;
 extern s32 D_801D92F0;
-
 s32 func_801AD498(u8 *arg0) {
     Work sp10;
 
@@ -1578,6 +1583,8 @@ s32 func_801AE6F4(u8 *arg0) {
         }
     }
     return 0;
+}
+
 }
 
 }

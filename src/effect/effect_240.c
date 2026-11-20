@@ -205,6 +205,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     extern u8 D_801D7510[];
     s32 i;
@@ -454,6 +455,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801D7464 + 0xE0);
     SetTransMatrix(D_801D7464 + 0xE0);
 }
+
 
 extern s32 func_801A11DC__b12(void) __asm__("func_801A11DC");
 
@@ -1445,6 +1447,7 @@ void func_801A9328(void) {
 
 
 
+
 extern s32 D_801D7484;
 
 void func_801A9368(void) {
@@ -1545,6 +1548,7 @@ void func_801A9548(void) {
     }
     D_801D7484 += 2;
 }
+
 
 
 
@@ -2100,6 +2104,7 @@ void func_801AD170(void) {
     *(u8 *)((u8 *)D_801D7480 + 0xDE) = b & ~(v >> 9);
     D_801D7484 += 2;
 }
+
 
 
 

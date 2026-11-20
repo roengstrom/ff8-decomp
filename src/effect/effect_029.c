@@ -102,6 +102,17 @@ void func_801A0324(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801D1EEC[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801D1C7C = func_8002C56C(ot, D_801D1C7C, D_801D1F00,
+                               D_801D1F04, text, D_801D1F08);
+    D_801D1F00 += 0x48;
+}
+
+
 void func_801A0324(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -278,6 +289,9 @@ void func_801A0E48(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
 }
+
+void func_801A0FE4(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A0FE4(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);

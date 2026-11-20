@@ -59,6 +59,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -173,6 +179,16 @@ void func_801A0928(u32 arg0) {
     s32 ot = (s32)D_800FA5E8 + 0x14;
     s32 i;
     u32 v = arg0;
+
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801D6FD4[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801D6FE8, D_801D6FEC, buf, D_801D6FF0);
+    D_801D6FE8 += 0x48;
+}
+
 
     for (i = 7; i >= 0; i--) {
         buf[i] = D_801D6FD4[v & 0xF];
@@ -397,8 +413,12 @@ void func_801A14F4(u8 *arg0, u8 *arg1) {
 void func_801A14F4(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A14F4(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A1524(u8 *arg0, u8 *arg1) {
@@ -486,6 +506,7 @@ s32 func_801A19EC(UnkA19ECOuter *arg0) {
 
 
 
+
     if (x > y) {
         if (x > z) {
             v = x + (s32) ((u32) (tx << 0x10) >> 0x1F);
@@ -501,6 +522,7 @@ s32 func_801A19EC(UnkA19ECOuter *arg0) {
     }
     return v >> 1;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A1A90(u8 *arg0) {
@@ -510,6 +532,7 @@ s16 func_801A1A90(u8 *arg0) {
     return diff / 2;
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s32 func_801A1AC0(u8 *a0) {
@@ -520,6 +543,8 @@ s32 func_801A1AC0(u8 *a0) {
     return d2 / 2;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A1B18(u8 *arg0) {
@@ -1345,6 +1370,7 @@ void func_801A9758(u8 *a) {
 
 
 
+
 extern void func_800C4764(u8*, s32, s32);
 extern u8 D_801AA23C;
 void func_801A979C(u8 *arg0) {
@@ -1472,6 +1498,7 @@ void func_801A9D70(UnkStruct28c *arg0) {
         arg0->unk29 = arg0->unk29 + 1;
     }
 }
+
 
 
 void func_801A9D48(UnkStruct29 *arg0) {

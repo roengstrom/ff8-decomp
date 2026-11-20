@@ -113,6 +113,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F07E0;
     extern s32 D_801F07FC;
@@ -213,6 +214,7 @@ check:
     i++;
     goto loop;
 }
+
 
 
 
@@ -1064,6 +1066,8 @@ void func_801A6A00(void) {
 
 }
 
+}
+
 extern u8 *D_801F07E0;
 extern s32 D_801F07FC;
 void func_801A6A38(void) {
@@ -1224,6 +1228,7 @@ void func_801A76A8(void) {
 
 
 
+
 extern s32 D_801F07FC;
 
 void func_801A76E8(void) {
@@ -1322,6 +1327,7 @@ void func_801A78C8(void) {
     }
     D_801F07FC += 2;
 }
+
 
 
 
@@ -1881,6 +1887,8 @@ void func_801AB530(void) {
     if (v & 3) *(s8 *)(D_801F07F8 + 0xDE) = v;
     else *(s8 *)(D_801F07F8 + 0xDE) = *(u8 *)(D_801F07F8 + 0xDE) | v;
     D_801F07FC += 2;
+}
+
 }
 
 }

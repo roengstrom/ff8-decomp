@@ -111,6 +111,12 @@ void func_80190388(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -438,6 +444,9 @@ void func_801915B0(u8 *arg0, u8 *arg1) {
 void func_801915B0(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801915B0(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
 void func_80191580(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -538,6 +547,12 @@ s32 func_80191A48(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1221,6 +1236,7 @@ typedef struct {
 
 
 
+
 extern UnkStruct * D_801A5E34;
 extern u8 * D_801A5E38;
 void func_80198734(void) {
@@ -1265,6 +1281,9 @@ void func_8019884C(void) {
     D_801A5E34->unk164 = 0;
 }
 void func_8019885C(void) {
+    D_801A5E34->unk164 = 0;
+}
+void func_8019886C(void) {
     D_801A5E34->unk164 = 0;
 }
 void func_8019886C(void) {
@@ -1867,6 +1886,23 @@ s32 func_8019B8C8(EffectEntity *arg0) {
     return 0;
 }
 
+
+s32 func_8019B8C8(EffectEntity *arg0) {
+    u32 sp10[5];
+
+    memcpy(sp10, D_8019D9AC, 0x14);
+    ((EffectHandler *)sp10)[arg0->pc](arg0);
+    func_80195B60(arg0, 0x100);
+    arg0->unk024 = (s16)(arg0->unk024 + 1);
+    if (arg0->flags & 1) {
+        if (arg0->wait == 0) {
+            func_80191268((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern s32 D_8019E294;
 extern char D_8019DFD8[];
 void func_8019B984(u8 *arg0) {
@@ -2050,6 +2086,26 @@ void func_8019C714(u8 *arg0) {
         u16 unk20;
     } View;
     u16 sp[3];
+
+    func_8019A65C(arg0);
+    if (func_80190314(6) != 0) {
+        View *v = (View *)(arg0 + 0x30);
+
+        v->unkE = *(u16 *)((u8 *)D_8019DADC + 0x4A);
+        *(SVECTOR *)(arg0 + 0x4C) = *(SVECTOR *)((u8 *)D_8019DADC + 8);
+        func_801911F8(v->unkE, -0x130, (u16 *)(arg0 + 0x124));
+        func_801911F8(v->unkE, -0x180, sp);
+        v->unk1C -= sp[0];
+        v->unk1E -= sp[1];
+        v->unk20 -= sp[2];
+        func_801911F8(v->unkE, -0x17C, sp);
+        v->unk1C -= sp[0];
+        v->unk1E -= sp[1];
+        v->unk20 -= sp[2];
+        arg0[0x29]++;
+    }
+}
+
 
     func_8019A65C(arg0);
     if (func_80190314(6) != 0) {

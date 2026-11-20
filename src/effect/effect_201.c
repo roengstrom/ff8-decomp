@@ -166,6 +166,7 @@ void func_801910EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801B1904);
+    base = D_801B1904;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -183,8 +184,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801B1904[];
@@ -1243,6 +1253,7 @@ void func_801983E8(void) {
     D_801B1878 += 4;
 }
 
+
 extern s32 D_801B1878;
 
 void func_80198428(void) {
@@ -1344,6 +1355,7 @@ void func_80198608(void) {
     }
     D_801B1878 += 2;
 }
+
 
 extern s32 D_801B1878;
 
@@ -1661,7 +1673,6 @@ void func_8019A9AC(void) {
     s16 idx = *(s16 *)((u8 *)D_801B1878 + 2);
     s32 *p = (s32 *)(base + (idx << 2));
     s32 val = *p;
-
     if (idx > 0) {
         *p = ~val + 1;
         if (idx >= 6) goto done;
@@ -1829,6 +1840,19 @@ extern void func_8019BBA8(void);
 void func_8019BDF8(void) {
     s32 i;
     s32 n;
+    n = *(s8 *)(D_801B1868 + 0x41);
+    i = 0;
+    if (n > 0) {
+        do {
+            func_8019BBA8();
+            *(u8 *)(*(u8 **)(D_801B1858 + 0xFC) + 0x1B) = *(u8 *)(D_801B1868 + i + 0x48);
+            i++;
+            D_801B1878 -= 4;
+        } while (--n > 0);
+    }
+    D_801B1878 += 4;
+}
+
 
     n = *(s8 *)(D_801B1868 + 0x41);
     i = 0;
@@ -1931,6 +1955,7 @@ void func_8019C238(void) {
     *(u8 *)((u8 *)D_801B1874 + 0xDE) = b & ~(v >> 9);
     D_801B1878 += 2;
 }
+
 
 
 void func_8019C278(void) {

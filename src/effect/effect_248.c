@@ -218,6 +218,7 @@ check:
 
 
 
+
 extern u8 D_801C8D7C[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -465,6 +466,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801C8CD0 + 0xE0);
     SetTransMatrix(D_801C8CD0 + 0xE0);
 }
+
 
 extern u8 *func_801A11DC__b12(void) __asm__("func_801A11DC");
 
@@ -1321,6 +1323,14 @@ void func_801A6F6C(void) {
     D_801C8CF0 += 4;
 }
 
+
+    v1 = *(u16 *)((u8 *)D_801C8CD4 + 0x4A);
+    a0 = *(s16 *)((u8 *)D_801C8CF0 + 0x2);
+    v0 = D_801C8CEC;
+    *(u8 *)(v0 + (v1 >> 14) + 0x20) = (s8) a0;
+    D_801C8CF0 += 4;
+}
+
 extern s32 D_801C8CF0;
 
 void func_801A6FAC(void) {
@@ -1421,6 +1431,7 @@ void func_801A718C(void) {
     }
     D_801C8CF0 += 2;
 }
+
 
 
 
@@ -1975,6 +1986,14 @@ void func_801AAE1C(void) {
     register u16 v0 asm("v0");
     register u8 v1 asm("v1");
     register u8 *a0 asm("a0");
+
+    v0 = *(u16 *)((u8 *)D_801C8CD4 + 0x4A);
+    a0 = D_801C8CEC;
+    v1 = *(u8 *)(a0 + 0xDE);
+    *(u8 *)(a0 + 0xDE) = (u8) (v1 & ~(v0 >> 9));
+    D_801C8CF0 += 2;
+}
+
 
     v0 = *(u16 *)((u8 *)D_801C8CD4 + 0x4A);
     a0 = D_801C8CEC;
