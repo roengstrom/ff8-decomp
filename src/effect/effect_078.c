@@ -738,6 +738,12 @@ void func_801A4198(s16 *out, s16 *a, s16 *b) {
     out[2] = func_801A4108(a[2], b[2]);
 }
 
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
+}
+
 s32 func_801A4108(s16 arg0, s16 arg1) {
     s32 half = arg1 / 2;
     s32 v = func_801A3D90(-half, half) + arg0;
@@ -1116,7 +1122,32 @@ __asm__(".globl func_801A9FB0\nfunc_801A9FB0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 void func_801AA038(void) {
 }
 
-__asm__(".globl func_801AA040\nfunc_801AA040:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x2446A5C4\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C068CF5\n\t.word 0x02002021\n\t.word 0x0C068DD9\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x86030024\n\t.word 0x2402000A\n\t.word 0x14620005\n\t.word 0x3C04801B\n\t.word 0x2484A600\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801AA0CC:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068C88\n\t.word 0x02002021\n\t.word 0x0806A842\n\t.word 0x24020002\n\t.L801AA104:\n\t.word 0x00001021\n\t.L801AA108:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+extern u8 D_801AA600[];
+extern void func_800C4764(u8 *, s32, s32);
+extern void func_801A3764(u8 *arg0);
+
+typedef void (*OpFn4_801AA040)(u8 *);
+typedef struct { OpFn4_801AA040 f0, f1, f2, f3; } OT4_801AA040;
+extern OT4_801AA040 D_801AA5C4;
+
+s32 func_801AA040(u8 *arg0) {
+    OT4_801AA040 t = D_801AA5C4;
+
+    func_801A33D4((EffectEntity *)arg0);
+    func_801A3764(arg0);
+    ((OpFn4_801AA040 *)&t)[arg0[0x29]](arg0);
+    if (*(s16 *)(arg0 + 0x24) == 0xA) {
+        func_800C4764(D_801AA600, 0, 0x80);
+    }
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A3220(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 typedef struct {
     u8 pad[0x29];

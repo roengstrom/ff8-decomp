@@ -88,6 +88,12 @@ void func_801A03B8(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -273,6 +279,48 @@ void func_801A0DD8(MATRIX *m, s32 angle) {
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
     rot->m.m[2][1] = 0;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
+}
+void func_801A0C48(MATRIX *m, s32 angle) {
+    EffectRotScratch *rot = func_800B3698(sizeof(EffectRotScratch));
+
+void func_801A0F64(MATRIX *m, s32 angle) {
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
+}
+
+void func_801A0DD8(MATRIX *m, s32 angle) {
+    EffectRotScratch *rot = func_800B3698(sizeof(EffectRotScratch));
+
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = rot->cos;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = rot->sin;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = ONE;
+    rot->m.m[1][2] = 0;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][1] = 0;
+    rot->m.m[2][2] = ONE;
     rot->m.m[2][2] = rot->cos;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
@@ -834,6 +882,34 @@ void func_801A13A0(u8 *arg0) {
 
     if (p != NULL) {
         p[0x28]--;
+void func_801A1298(ScatterEntity *arg0, s16 radius) {
+    MATRIX m;
+    SVECTOR angles;
+    SVECTOR in;
+    SVECTOR out;
+
+    if (radius == 0) {
+        radius = 1;
+    }
+    angles.vy = rand() & 0xFFF;
+    angles.vx = rand() & 0xFFF;
+    func_801A0C10((u16 *)&m);
+    func_801A0DD8(&m, angles.vy);
+    func_801A0C48(&m, angles.vx);
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = rand() % radius;
+    ApplyMatrixSV(&m, &in, &out);
+    arg0->pos.vx += out.vx;
+    arg0->pos.vy += out.vy;
+    arg0->pos.vz += out.vz;
+}
+
+void func_801A13A0(u8 *arg0) {
+    u8 *p = *(u8 **)(arg0 + 0x18);
+
+    if (p != NULL) {
+        p[0x28]--;
     }
 }
 
@@ -862,6 +938,23 @@ void func_801A1554(EffectEntity *entity) {
 
 void func_801A1688(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+
+    memcpy(arg1, p + 0x30, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+}
 
     memcpy(arg1, p + 0x30, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -2645,6 +2738,30 @@ __asm__(".globl func_801B20D0\nfunc_801B20D0:\n\t.word 0x27BDFFB8\n\t.word 0xAFB
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
     memcpy(arg1, p + 0x40, 8);
+}
+
+void func_801A1718(EffectEntity *entity) {
+    BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
+    SVECTOR top;
+    SVECTOR bottom;
+
+    memcpy(arg1, p + 0x40, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x38, 8);
+    memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A1718(EffectEntity *entity) {

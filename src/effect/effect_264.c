@@ -1,4 +1,6 @@
 #include "common.h"
+extern s32 D_801DA3B8__b4 __asm__("D_801DBD3C");
+extern void (*D_801B37E4[])(void);
 
 extern void *func_801A13B4(u16);
 
@@ -92,6 +94,7 @@ void func_801A09DC(void) {
     D_801DBD3C += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DBD20;
     extern s32 D_801DBD3C;
@@ -166,6 +169,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801DBDC8);
+    base = D_801DBDC8;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -183,8 +187,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801DBDC8[];
@@ -714,6 +727,28 @@ void func_801A4CA0(Count6AEntity *arg0) {
     arg0->flags &= ~2;
     func_801A4BBC(arg0);
     arg0->flags |= 2;
+typedef struct {
+    u8 pad0[0xC];
+    Fam4Vec *b;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    u8 pad1[0x30 - 0x1C];
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+} Fam4Ctx;
+
+typedef struct { s32 a, b, c; } Fam4V3;
+typedef struct { s32 a, b, c, d; } Fam4V4;
+
+void func_801A4CEC(Fam4Ctx *arg0) {
+    Fam4Vec *p = arg0->b;
+
+    *(Fam4V3 *)((u8 *)arg0 + 0x10) = *(Fam4V3 *)((u8 *)p + 0x60);
+    p = *(Fam4Vec **)((u8 *)p + 0x64);
+    *(Fam4V4 *)((u8 *)arg0 + 0x30) = *(Fam4V4 *)p;
 }
 
 typedef struct Fam4Vec Fam4Vec;
@@ -1433,6 +1468,7 @@ void func_801AC26C(void) {
     D_801DBD3C = (s32)((u8 *)D_801DBD3C + 4);
 }
 
+
 extern s32 D_801DBD3C;
 
 void func_801AC2AC(void) {
@@ -1525,6 +1561,19 @@ extern s32 D_801DBD3C;
 
 void func_801AC48C(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(D_801DBD20 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(D_801DBD38 + 0x1B) = **(u8 **)(D_801DBD24__b3w1 + 0xC0);
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(D_801DBD38 + 0x1B) = *(u8 *)(D_801DBD3C + 2);
+        D_801DBD3C += 2;
+    } else {
+        *(u8 *)(D_801DBD38 + 0x1B) = *(u8 *)(D_801DBD2C + 0x48);
+    }
+    D_801DBD3C += 2;
+}
+
 
     temp_v1 = *(u16 *)(D_801DBD20 + 0x4A);
     if (temp_v1 & 0x8000) {

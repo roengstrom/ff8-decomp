@@ -106,6 +106,7 @@ void func_801A09DC(void) {
     D_801E6820 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E6804;
     extern s32 D_801E6820;
@@ -176,6 +177,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801E68AC);
+    base = D_801E68AC;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -193,7 +195,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1270,6 +1280,7 @@ void func_801AA020(void) {
     D_801E6820 += 4;
 }
 
+
 extern s32 D_801E6820;
 
 void func_801AA060(void) {
@@ -1362,6 +1373,19 @@ extern s32 D_801E6820;
 
 void func_801AA240(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(D_801E6804 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(D_801E681C + 0x1B) = **(u8 **)(D_801E6808__b3w1 + 0xC0);
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(D_801E681C + 0x1B) = *(u8 *)(D_801E6820 + 2);
+        D_801E6820 += 2;
+    } else {
+        *(u8 *)(D_801E681C + 0x1B) = *(u8 *)(D_801E6810 + 0x48);
+    }
+    D_801E6820 += 2;
+}
+
 
     temp_v1 = *(u16 *)(D_801E6804 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -1935,6 +1959,13 @@ void func_801ADE68(void) {
 void func_801ADEA8(void) {
     register u32 h asm("v0");
     register s32 v asm("a0");
+    h = *(u16 *)(D_801E6804 + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801E681C + 0xDE) = v;
+    else *(s8 *)(D_801E681C + 0xDE) = *(u8 *)(D_801E681C + 0xDE) | v;
+    D_801E6820 += 2;
+}
+
 
     h = *(u16 *)(D_801E6804 + 0x4A);
     v = h >> 9;

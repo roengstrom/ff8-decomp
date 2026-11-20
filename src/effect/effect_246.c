@@ -2252,8 +2252,10 @@ void func_801AB0F0(void) {
     extern s32 D_801CCF7C;
 
     func_801A10EC(*(u8 *)(*(u32 *)0x801CCF60 + 0x42));
+    func_801A114C(*(u8 *)(*(u32 *)0x801CCF60 + 0x42));
     D_801CCF7C += 2;
 }
+
 
 void func_801AB12C(void) {
     extern void func_801A114C(u8);

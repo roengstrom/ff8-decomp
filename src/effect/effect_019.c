@@ -66,6 +66,12 @@ void func_801A0360(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -179,6 +185,17 @@ void func_801A08EC(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
     s32 i;
+
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801E2320[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801E2334,
+                               D_801E2338, text, D_801E233C);
+    D_801E2334 += 0x48;
+}
+
 
     for (i = 7; i >= 0; i--) {
         text[i] = D_801E2320[value & 0xF];
@@ -474,10 +491,12 @@ s16 func_801A194C(u8 *arg0) {
 
 
 
+
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s32 func_801A197C(u8 *a0) {
@@ -490,10 +509,17 @@ s32 func_801A197C(u8 *a0) {
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A19D4(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMin.vy;

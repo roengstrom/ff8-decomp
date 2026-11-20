@@ -167,6 +167,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801C9D48);
+    base = D_801C9D48;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -184,8 +185,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801C9D48[];
@@ -1178,6 +1188,7 @@ void func_801AB0AC(void) {
     D_801C9CBC += 4;
 }
 
+
 extern s32 D_801C9CBC;
 
 void func_801AB0EC(void) {
@@ -1278,6 +1289,7 @@ void func_801AB2CC(void) {
     }
     D_801C9CBC += 2;
 }
+
 
 extern s32 D_801C9CBC;
 
@@ -1814,6 +1826,7 @@ void func_801AF108(void) {
     *(u8 *)(p + 0xDE) = b & ~(v >> 9);
     D_801C9CBC += 2;
 }
+
 
 
 void func_801AF148(void) {

@@ -3,6 +3,8 @@
  * @brief Massive Anchor
  */
 #include "common.h"
+extern s32 func_800BC060(u16 *, s32, s32, s32);
+extern void func_801AB7E0__call(u8 *, u8 *, s32) __asm__("func_801AB7E0");
 
 extern s32 func_801A11DC(s16);
 
@@ -103,6 +105,7 @@ void func_801A09DC(void) {
     D_801EAAAC += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801EAA90;
     extern s32 D_801EAAAC;
@@ -179,6 +182,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801EAB38);
+    base = D_801EAB38;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -196,7 +200,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1142,10 +1154,18 @@ void func_801A7CD8(void) {
     D_801EAAAC += 4;
 }
 
+
 extern s32 D_801EAAAC;
 
 void func_801A7D18(void) {
     D_801EAAAC += 4;
+}
+extern u8 * D_801EAA9C;
+void func_801A7D48(void) {
+    s16 a = *(s16 *)((u8 *)D_801EAAAC + 2);
+    s32 b = *(s16 *)((u8 *)D_801EAAAC + 4);
+    *(u8 *)((u8 *)D_801EAA9C + a + 0x14) = b;
+    D_801EAAAC += 6;
 }
 
 extern s32 D_801EAAAC;

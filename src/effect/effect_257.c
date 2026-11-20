@@ -3,6 +3,10 @@
  * @brief Mega Flare
  */
 #include "common.h"
+extern s32 func_800BC060(u16 *, s32, s32, s32);
+extern s32 D_801DA3B8__b4 __asm__("D_801EDAEC");
+extern void (*D_801AEE3C[])(void);
+extern void func_801AB718__call(u8 *, u8 *, s32) __asm__("func_801AB718");
 
 extern s32 func_801A11DC(s16);
 
@@ -109,6 +113,7 @@ void func_801A09DC(void) {
     D_801EDAEC += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801EDAD0;
     extern s32 D_801EDAEC;
@@ -179,6 +184,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801EDB78);
+    base = D_801EDB78;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -196,8 +202,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801EDB78[];
@@ -1134,6 +1149,7 @@ void func_801A7C10(void) {
     D_801EDAEC += 4;
 }
 
+
 extern s32 D_801EDAEC;
 
 void func_801A7C50(void) {
@@ -1770,6 +1786,13 @@ void func_801ABA58(void) {
 void func_801ABA98(void) {
     register u32 h asm("v0");
     register s32 v asm("a0");
+    h = *(u16 *)(D_801EDAD0 + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801EDAE8 + 0xDE) = v;
+    else *(s8 *)(D_801EDAE8 + 0xDE) = *(u8 *)(D_801EDAE8 + 0xDE) | v;
+    D_801EDAEC += 2;
+}
+
 
     h = *(u16 *)(D_801EDAD0 + 0x4A);
     v = h >> 9;

@@ -113,6 +113,7 @@ void func_801A09DC(void) {
     D_801D99F4 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801D99D8;
     extern s32 D_801D99F4;
@@ -185,6 +186,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801D9A80);
+    base = D_801D9A80;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -202,7 +204,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1279,6 +1289,7 @@ void func_801A7EBC(void) {
     D_801D99F4 += 4;
 }
 
+
 extern s32 D_801D99F4;
 
 void func_801A7EFC(void) {
@@ -1385,6 +1396,7 @@ void func_801A80DC(void) {
     }
     D_801D99F4__w3alias += 2;
 }
+
 
 extern s32 D_801D99F4;
 

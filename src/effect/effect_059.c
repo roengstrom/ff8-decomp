@@ -611,7 +611,28 @@ __asm__(".globl func_801A95C8\nfunc_801A95C8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 void func_801A9650(void) {
 }
 
-__asm__(".globl func_801A9658\nfunc_801A9658:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x24469BD8\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C068331\n\t.word 0x02002021\n\t.word 0x0C068415\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x86030024\n\t.word 0x24020008\n\t.word 0x14620005\n\t.word 0x3C04801B\n\t.word 0x24849C14\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801A96E4:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682C4\n\t.word 0x02002021\n\t.word 0x0806A5C8\n\t.word 0x24020002\n\t.L801A971C:\n\t.word 0x00001021\n\t.L801A9720:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef void (*OpHandler)(u8 *);
+typedef struct { OpHandler f0, f1, f2, f3; } OpHandlers4;
+extern u8 D_801A9C14[];
+extern OpHandlers4 D_801A9BD8;
+extern void func_801A1054(u8 *);
+s32 func_801A9658(u8 *arg0) {
+    OpHandlers4 t = D_801A9BD8;
+    func_801A0CC4(arg0);
+    func_801A1054(arg0);
+    ((OpHandler *)&t)[arg0[0x29]](arg0);
+    if (*(s16 *)(arg0 + 0x24) == 8) {
+        func_800C4764(D_801A9C14, 0, 0x80);
+    }
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0B10(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 typedef struct {
     u8 pad[0x29];

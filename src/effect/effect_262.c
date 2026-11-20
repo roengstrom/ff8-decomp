@@ -3,6 +3,7 @@
  * @brief Blood Pain
  */
 #include "common.h"
+extern void func_801ABB68__call(u8 *, u8 *, s32) __asm__("func_801ABB68");
 
 extern void *func_801A13B4(u16);
 
@@ -110,6 +111,7 @@ void func_801A09DC(void) {
     D_801E13F8 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E13DC;
     extern s32 D_801E13F8;
@@ -181,6 +183,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801E1484);
+    base = D_801E1484;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -198,8 +201,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801E1484[];
@@ -1209,6 +1221,7 @@ void func_801A7FDC(void) {
     D_801E13F8 += 4;
 }
 
+
 extern s32 D_801E13F8;
 
 void func_801A801C(void) {
@@ -1304,6 +1317,18 @@ extern s32 D_801E13F8;
 
 void func_801A81FC(void) {
     u16 temp = *(u16 *)(D_801E13DC + 0x4A);
+
+    if (temp & 0x8000) {
+        *(u8 *)(D_801E13F4 + 0x1B) = **(u8 **)(D_801E13E0__b3w5 + 0xC0);
+    } else if (temp & 0x1000) {
+        *(u8 *)(D_801E13F4 + 0x1B) = *(u8 *)(D_801E13F8 + 2);
+        D_801E13F8 += 2;
+    } else {
+        *(u8 *)(D_801E13F4 + 0x1B) = *(u8 *)(D_801E13E8 + 0x48);
+    }
+    D_801E13F8 += 2;
+}
+
 
     if (temp & 0x8000) {
         *(u8 *)(D_801E13F4 + 0x1B) = **(u8 **)(D_801E13E0__b3w5 + 0xC0);
@@ -1846,6 +1871,7 @@ void func_801ABEA8(void) {
     *(u8 *)((u8 *)D_801E13F4 + 0xDE) = b & ~(v >> 9);
     D_801E13F8 += 2;
 }
+
 
 
 void func_801ABEE8(void) {

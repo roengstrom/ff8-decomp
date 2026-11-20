@@ -2245,8 +2245,10 @@ void func_801AB0F0(void) {
     extern s32 D_801CCF7C;
 
     func_801A10EC(*(u8 *)(*(u32 *)0x801CCF60 + 0x42));
+    func_801A114C(*(u8 *)(*(u32 *)0x801CCF60 + 0x42));
     D_801CCF7C += 2;
 }
+
 
 void func_801AB12C(void) {
     extern void func_801A114C(u8);
@@ -2811,7 +2813,6 @@ void func_801AD3E4(void) {
     e = *pg;
     SetFogFar(*(s16 *)(e + 0x94), *(s16 *)(e + 0x96));
     D_801CCF7C += 2;
-}
 
 __asm__(".globl func_801AD44C\nfunc_801AD44C:\n\t.word 0x3C05801D\n\t.word 0x8CA4CF7C\n\t.word 0x00000000\n\t.word 0x24820004\n\t.word 0x03E00008\n\t.word 0xACA2CF7C"); /* 0x18 */
 

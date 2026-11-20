@@ -5,11 +5,13 @@
 #include "common.h"
 
 extern s32 func_801A11DC(s16);
+extern s32 func_800BC060(u16 *, s32, s32, s32);
+extern void (*D_801B1D2C[])(void);
+extern void func_801AE530__b4w3(u8 *, u8 *, s32) __asm__("func_801AE530");
 
 
 extern void *func_801A13B4(u16);
 extern s32 func_800BC060(u16 *, s32, s32, s32);
-extern u8 *D_801E93F4;
 
 
 extern void (*D_801B1D2C[])(void);
@@ -110,6 +112,7 @@ void func_801A09DC(void) {
     D_801E93F8 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E93DC;
     extern s32 D_801E93F8;
@@ -181,6 +184,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801E9484);
+    base = D_801E9484;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -198,8 +202,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801E9484[];
@@ -1227,6 +1240,7 @@ void func_801AAA28(void) {
     D_801E93F8 += 4;
 }
 
+
 extern s32 D_801E93F8;
 
 void func_801AAA68(void) {
@@ -1321,6 +1335,19 @@ extern u8 *D_801E93F8_b3 __asm__("D_801E93F8");
 
 void func_801AAC48(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(D_801E93DC_b3 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(D_801E93F4_b3 + 0x1B) = *(u8 *)(*(u8 **)(D_801E93E0_b3 + 0xC0));
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(D_801E93F4_b3 + 0x1B) = *(u8 *)(D_801E93F8_b3 + 2);
+        D_801E93F8_b3 += 2;
+    } else {
+        *(u8 *)(D_801E93F4_b3 + 0x1B) = *(u8 *)(D_801E93E8_b3 + 0x48);
+    }
+    D_801E93F8_b3 += 2;
+}
+
 
     temp_v1 = *(u16 *)(D_801E93DC_b3 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -1882,6 +1909,13 @@ extern s32 D_801E93F8;
 void func_801AE8B0(void) {
     register u32 h asm("v0");
     register s32 v asm("a0");
+    h = *(u16 *)(D_801E93DC + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801E93F4 + 0xDE) = v;
+    else *(s8 *)(D_801E93F4 + 0xDE) = *(u8 *)(D_801E93F4 + 0xDE) | v;
+    D_801E93F8 += 2;
+}
+
 
     h = *(u16 *)(D_801E93DC + 0x4A);
     v = h >> 9;
