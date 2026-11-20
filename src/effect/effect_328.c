@@ -56,6 +56,7 @@ void func_80190294(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_8019031C(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -68,6 +69,7 @@ void func_8019034C(s32 arg0) {
         func_800BCF6C(s1, s2, *(u8 *)s2);
     }
 }
+
 
 
 
@@ -130,7 +132,52 @@ void func_801903C0(u8 *arg0, void *arg1) {
     func_800B36B8(0x4C);
 }
 
-__asm__(".globl func_801904B0\nfunc_801904B0:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0x8C870084\n\t.word 0x00000000\n\t.word 0x8CE40030\n\t.word 0x00000000\n\t.word 0x10800037\n\t.word 0x00852821\n\t.word 0x90A20000\n\t.word 0x00000000\n\t.word 0x10400033\n\t.word 0x00001821\n\t.word 0x2409FFFF\n\t.word 0x94E80002\n\t.word 0x00823821\n\t.word 0x00061040\n\t.word 0x24420005\n\t.word 0x00E23021\n\t.word 0x90E50000\n\t.word 0x00681007\n\t.L80190500:\n\t.word 0x30420001\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x24A5FFFF\n\t.word 0x14A90003\n\t.word 0x00000000\n\t.word 0x0806414C\n\t.word 0x00602821\n\t.L80190520:\n\t.word 0x24630001\n\t.word 0x2862000C\n\t.word 0x1440FFF5\n\t.word 0x00681007\n\t.L80190530:\n\t.word 0x000517C2\n\t.word 0x00A21021\n\t.word 0x00021043\n\t.word 0x00021180\n\t.word 0x24040340\n\t.word 0x90C30000\n\t.word 0x00822023\n\t.word 0x00641821\n\t.word 0xA7A30010\n\t.word 0x30A30001\n\t.word 0x90C20001\n\t.word 0x000319C0\n\t.word 0x00431021\n\t.word 0x24420100\n\t.word 0xA7A20012\n\t.word 0x90E20003\n\t.word 0x00000000\n\t.word 0xA7A20014\n\t.word 0x90E20004\n\t.word 0x00000000\n\t.word 0xA7A20016\n\t.word 0x90E50001\n\t.word 0x90E60002\n\t.word 0x00A42821\n\t.word 0x00052C00\n\t.word 0x00C33021\n\t.word 0x27A40010\n\t.word 0x00052C03\n\t.word 0x0C02EC50\n\t.word 0x24C60100\n\t.L801905A8:\n\t.word 0x8FBF0018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x108 */
+extern void func_800BB140(s16 *, s16, s16);
+
+void func_801904B0(u8 *arg0, s32 arg1, s32 arg2) {
+    s16 sp[4];
+    u8 *data;
+    u8 *table;
+    u8 *entry;
+    u8 *anim;
+    u8 *dst;
+    s32 value;
+    s32 i;
+    s32 flags;
+    s32 base;
+    s32 step;
+
+    data = *(u8 **)(arg0 + 0x84);
+    table = *(u8 **)(data + 0x30);
+    if (table == NULL) {
+        return;
+    }
+    entry = table + arg1;
+    if (*entry == 0) {
+        return;
+    }
+    i = 0;
+    flags = *(u16 *)(data + 2);
+    anim = table + *entry;
+    dst = anim + (arg2 * 2 + 5);
+    value = *anim;
+    for (i = 0; i < 12; i++) {
+        if (((flags >> i) & 1) != 0) {
+            value--;
+            if (value == -1) {
+                value = i;
+                break;
+            }
+        }
+    }
+    base = 0x340 - ((value / 2) << 6);
+    sp[0] = *dst + base;
+    step = (value & 1) << 7;
+    sp[1] = *(dst + 1) + step + 0x100;
+    sp[2] = *(anim + 3);
+    sp[3] = *(anim + 4);
+    func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
+}
 
 void func_801905B8(u16 *a, u16 *b, u16 *out) {
     out[0] = a[1] * b[2] - b[1] * a[2];
@@ -434,6 +481,22 @@ s32 func_80196B88(FrameAdvanceEnt *e) {
     e->frame++;
     return ((s16)e->frame >= e->limit) << 1;
 }
+
+s32 func_80196C38(FrameAdvanceEnt *e) {
+    s32 q = e->value / e->limit;
+
+    func_800C6DB4(e->value - q * e->frame, 0);
+    if (D_800EEC5C & 0x201) {
+        return 0;
+    }
+    e->frame++;
+    if ((s16)e->frame < e->limit) {
+        return 0;
+    }
+    func_800C6DB4(0, 0);
+    return 2;
+}
+
 
 s32 func_80196C38(FrameAdvanceEnt *e) {
     s32 q = e->value / e->limit;

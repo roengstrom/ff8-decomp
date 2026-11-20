@@ -108,6 +108,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -889,6 +895,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     return r;
 }
 
+}
+
 
 __asm__(".globl func_801A66E4\nfunc_801A66E4:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB00018\n\t.word 0x8C830000\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x00A08021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A6708:\n\t.word 0x00031403\n\t.word 0xA7A20010\n\t.word 0x8C830004\n\t.word 0x00000000\n\t.word 0x04610004\n\t.word 0x00031403\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.word 0x00031403\n\t.L801A672C:\n\t.word 0xA7A20012\n\t.word 0x8C830008\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x02002021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A6748:\n\t.word 0x00031403\n\t.word 0x0C0682F6\n\t.word 0xA7A20014\n\t.word 0x87A50014\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C0683CB\n\t.word 0x02002021\n\t.L801A676C:\n\t.word 0x87A50010\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C068304\n\t.word 0x02002021\n\t.L801A6784:\n\t.word 0x87A50012\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C068368\n\t.word 0x02002021\n\t.L801A679C:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
 
@@ -988,6 +996,7 @@ __asm__(".globl func_801A81DC\nfunc_801A81DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 __asm__(".globl func_801A82F8\nfunc_801A82F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A30030\n\t.word 0x24020001\n\t.word 0x14620005\n\t.word 0x00000000\n\t.word 0x90A50031\n\t.word 0x908601D9\n\t.word 0x0C06A3D5\n\t.word 0x00000000\n\t.L801A8320:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 s32 func_801A8F54(s32, u8, u8);
 extern void func_801AAE28(void *, u16);
+
 
 
 
@@ -1502,7 +1511,6 @@ s32 func_801AD498(u8 *arg0) {
 extern void func_801ACE64(void *, void *, void *);
 extern s32 func_801AC6E8;
 extern s32 D_801D92F0;
-
 s32 func_801AD498(u8 *arg0) {
     Work sp10;
 
@@ -1875,6 +1883,8 @@ s32 func_801AE6F4(u8 *arg0) {
         }
     }
     return 0;
+}
+
 }
 
 }

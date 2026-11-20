@@ -143,6 +143,12 @@ void func_801A03B8(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -446,6 +452,9 @@ void func_801A16B8(u8 *arg0, u8 *arg1) {
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+
+void func_801A16B8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
     }
@@ -461,6 +470,9 @@ void func_801A16B8(u8 *arg0, u8 *arg1) {
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
 }
+
+void func_801A1854(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -1865,6 +1877,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801E2CC0;
 extern UnkStruct * D_801E2CBC;
 void func_801AEE04(void) {
@@ -1909,6 +1922,9 @@ void func_801AEF1C(void) {
     D_801E2CBC->unk164 = 0;
 }
 void func_801AEF2C(void) {
+    D_801E2CBC->unk164 = 0;
+}
+void func_801AEF3C(void) {
     D_801E2CBC->unk164 = 0;
 }
 void func_801AEF3C(void) {
@@ -2270,6 +2286,21 @@ typedef void (*OpFn10)(u8 *);
 typedef struct { OpFn10 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9; } OpTable10;
 
 extern OpTable10 D_801B3B58;
+
+s32 func_801B1034(u8 *arg0) {
+    OpTable10 t = D_801B3B58;
+
+    ((OpFn10 *)&t)[arg0[0x29]](arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A13A0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801B1034(u8 *arg0) {
     OpTable10 t = D_801B3B58;
@@ -3095,6 +3126,18 @@ s32 func_801B2A14(u8 *arg0) {
     return 0;
 }
 
+
+    ((OpFn5 *)&t)[arg0[0x29]](arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A13A0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern void func_800D056C(s32);
 extern s32 func_801A027C(s32);
 void func_801B2AC4(u8 *a0) {
@@ -3176,6 +3219,7 @@ void func_801B2D98(u8 *a) {
 
 
 
+
     }
 }
 
@@ -3238,6 +3282,7 @@ void func_801B302C(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
 
 
 

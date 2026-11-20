@@ -56,6 +56,16 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
+/** @brief A prim's UV pair and the id that shares its word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} EffectPrimUV; /* 0x4 */
+
+/** @brief The textured quad an emitter writes; eleven words including its tag. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -303,9 +313,18 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[1][0] = -sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = cos;
+    m->m[0][1] = sin;
+    m->m[2][2] = 4096;
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -1406,7 +1425,6 @@ typedef struct { u8 unk0; u8 unk1; u8 pad[1]; u8 unk3; u8 unk4; u8 pad2[3]; } T3
 typedef struct { u8 pad[2]; s16 unk2; s32 unk4; } TElem;
 extern void func_8009B5C4(s16, s32, s32, void *);
 extern void func_801A3234(void);
-
 void func_801A333C(void) {
     u8 i0;
     u8 i1;

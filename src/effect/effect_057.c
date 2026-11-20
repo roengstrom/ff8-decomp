@@ -48,6 +48,7 @@ void func_801A0414(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
 
 
 
+
 void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
     POLY_FT4 *poly = D_801D50AC;
 
@@ -72,13 +73,19 @@ void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
     rot->sin = rsin(angle);
     rot->cos = rsin((angle + 0x400) & 0xFFF);
     rot->m.m[0][0] = ONE;
+    rot->m.m[0][0] = rot->cos;
     rot->m.m[0][1] = 0;
     rot->m.m[0][2] = 0;
+    rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = -rot->sin;
     rot->m.m[2][0] = 0;
     rot->m.m[2][1] = rot->sin;
+    rot->m.m[1][1] = ONE;
+    rot->m.m[1][2] = 0;
+    rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
@@ -556,6 +563,8 @@ void func_801A3508(u8 *arg0, u8 *arg1) {
 }
     memcpy(arg1, p + 0x30, 8);
 }
+    memcpy(arg1, p + 0x30, 8);
+}
 
     memcpy(arg1, p + 0x30, 8);
 }
@@ -570,6 +579,25 @@ void func_801A3568(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+}
+
+void func_801A3568(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
     }
@@ -1138,6 +1166,12 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
         }
     }
     return v;
+}
+
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
 }
 
 void func_801A4198(s16 *out, s16 *a, s16 *b) {

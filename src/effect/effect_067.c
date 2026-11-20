@@ -48,6 +48,7 @@ void func_801A0414(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
 
 
 
+
 void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
     POLY_FT4 *poly = D_801D50AC;
 
@@ -72,13 +73,19 @@ void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
     rot->sin = rsin(angle);
     rot->cos = rsin((angle + 0x400) & 0xFFF);
     rot->m.m[0][0] = ONE;
+    rot->m.m[0][0] = rot->cos;
     rot->m.m[0][1] = 0;
     rot->m.m[0][2] = 0;
+    rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = -rot->sin;
     rot->m.m[2][0] = 0;
     rot->m.m[2][1] = rot->sin;
+    rot->m.m[1][1] = ONE;
+    rot->m.m[1][2] = 0;
+    rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
@@ -796,6 +803,12 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
         }
     }
     return v;
+}
+
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
 }
 
 void func_801A4198(s16 *out, s16 *a, s16 *b) {

@@ -220,6 +220,8 @@ typedef struct {
 } EffectGouraudTri; /* 0x1C */
 
 /** @brief One gouraud triangle in the mesh stream: three corner colours. */
+void OuterProduct12(VECTOR *, VECTOR *, VECTOR *);
+
 typedef struct {
     /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
