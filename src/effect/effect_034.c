@@ -432,7 +432,71 @@ __asm__(".globl func_801A3EEC\nfunc_801A3EEC:\n\t.word 0x27BDFF88\n\t.word 0xAFB
 
 __asm__(".globl func_801A44A8\nfunc_801A44A8:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB00010\n\t.word 0x00E08021\n\t.word 0x3C04801E\n\t.word 0x248487F4\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x2406089C\n\t.word 0xAFB20018\n\t.word 0x8FB2003C\n\t.word 0xAFBF0020\n\t.word 0x0C06825B\n\t.word 0x00403821\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0xAC530074\n\t.word 0xAC500078\n\t.word 0xA4510080\n\t.word 0xA4520082\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
-__asm__(".globl func_801A4520\nfunc_801A4520:\n\t.word 0x27BDFF88\n\t.word 0x00803021\n\t.word 0xAFBF0070\n\t.word 0x88C2001F\n\t.word 0x98C2001C\n\t.word 0x88C30023\n\t.word 0x98C30020\n\t.word 0xABA20033\n\t.word 0xBBA20030\n\t.word 0xABA30037\n\t.word 0xBBA30034\n\t.word 0x3C02801D\n\t.word 0x244230F4\n\t.word 0xAFA20058\n\t.word 0x84C30082\n\t.word 0x24020001\n\t.word 0x14620002\n\t.word 0x00000000\n\t.word 0xAFA30050\n\t.L801A456C:\n\t.word 0x94C20086\n\t.word 0x00000000\n\t.word 0xA7A20064\n\t.word 0x8CC2007C\n\t.word 0x00000000\n\t.word 0xAFA20054\n\t.word 0x88C20073\n\t.word 0x98C20070\n\t.word 0x00000000\n\t.word 0xABA2004B\n\t.word 0xBBA20048\n\t.word 0x94C2008C\n\t.word 0x00000000\n\t.word 0xA7A2005C\n\t.word 0x94C2008E\n\t.word 0x3C05801A\n\t.word 0xA7A2005E\n\t.word 0x94C20090\n\t.word 0x24C40094\n\t.word 0xA7A20060\n\t.word 0x94C20092\n\t.word 0x24A536D8\n\t.word 0xA7A20062\n\t.word 0x94C20080\n\t.word 0x27A60010\n\t.word 0x0C068FBB\n\t.word 0xA7A20066\n\t.word 0x8FBF0070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 */
+extern void *memcpy(void *, const void *, unsigned int);
+
+typedef struct {
+    u8 pad000[0x1C];
+    u8 unk1C[4];
+    u8 unk20[4];
+    u8 pad024[0x70 - 0x24];
+    u8 unk70[4];
+    u8 pad074[0x7C - 0x74];
+    s16 unk7C;
+    s16 unk7E;
+    s16 unk80;
+    s16 unk82;
+    s16 unk84;
+    s16 unk86;
+    s16 unk88;
+    s16 unk8A;
+    s16 unk8C;
+    s16 unk8E;
+    s16 unk90;
+    s16 unk92;
+    s16 unk94;
+    s16 unk96;
+} P5B5_Entity;
+
+typedef struct {
+    u8 pad000[0x20];
+    u8 f20[4];
+    u8 f24[4];
+    u8 pad028[0x38 - 0x28];
+    u8 f38[4];
+    u8 pad03C[0x40 - 0x3C];
+    s32 f40;
+    s32 f44;
+    u8 *f48;
+    u16 f4C;
+    u16 f4E;
+    u16 f50;
+    u16 f52;
+    u16 f54;
+    u16 f56;
+    u8 pad058[8];
+} P5B5_Draw;
+
+s32 func_801A3EEC(void *, s32 *, s32 *);
+extern u8 D_801D30F4;
+extern s32 func_801A36D8;
+
+void func_801A4520(P5B5_Entity *a) {
+    P5B5_Draw s;
+    memcpy((u8 *)&s + 0x20, (u8 *)a + 0x1C, 8);
+    s.f48 = &D_801D30F4;
+    if (a->unk82 == 1) {
+        s.f40 = a->unk82;
+    }
+    s.f54 = a->unk86;
+    s.f44 = ((u32 *)&a->unk7C)[0];
+    memcpy(s.f38, a->unk70, 4);
+    s.f4C = a->unk8C;
+    s.f4E = a->unk8E;
+    s.f50 = a->unk90;
+    s.f52 = a->unk92;
+    s.f56 = a->unk80;
+    func_801A3EEC((void *)&a->unk94, &func_801A36D8, (s32 *)&s);
+}
 
 __asm__(".globl func_801A45E8\nfunc_801A45E8:\n\t.word 0x27BDFF88\n\t.word 0x00803021\n\t.word 0xAFBF0070\n\t.word 0x88C2001F\n\t.word 0x98C2001C\n\t.word 0x88C30023\n\t.word 0x98C30020\n\t.word 0xABA20033\n\t.word 0xBBA20030\n\t.word 0xABA30037\n\t.word 0xBBA30034\n\t.word 0x3C02801D\n\t.word 0x244230F4\n\t.word 0xAFA20058\n\t.word 0x84C30082\n\t.word 0x24020001\n\t.word 0x14620002\n\t.word 0x00000000\n\t.word 0xAFA30050\n\t.L801A4634:\n\t.word 0x94C20086\n\t.word 0x00000000\n\t.word 0xA7A20064\n\t.word 0x8CC2007C\n\t.word 0x00000000\n\t.word 0xAFA20054\n\t.word 0x88C20073\n\t.word 0x98C20070\n\t.word 0x00000000\n\t.word 0xABA2004B\n\t.word 0xBBA20048\n\t.word 0x94C2008C\n\t.word 0x00000000\n\t.word 0xA7A2005C\n\t.word 0x94C2008E\n\t.word 0x3C05801A\n\t.word 0xA7A2005E\n\t.word 0x94C20090\n\t.word 0x24C40094\n\t.word 0xA7A20060\n\t.word 0x94C20092\n\t.word 0x24A536D8\n\t.word 0xA7A20062\n\t.word 0x94C20080\n\t.word 0x27A60010\n\t.word 0x0C068FBB\n\t.word 0xA7A20066\n\t.word 0x8FBF0070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 */
 

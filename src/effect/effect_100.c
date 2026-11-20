@@ -1868,7 +1868,36 @@ void func_801A3788(u8 *arg0) {
 void func_801A37E8(void) {
 }
 
-__asm__(".globl func_801A37F0\nfunc_801A37F0:\n\t.word 0x27BDFF88\n\t.word 0xAFB00070\n\t.word 0x00808021\n\t.word 0x27A70010\n\t.word 0x3C02801A\n\t.word 0x24464410\n\t.word 0x24C80060\n\t.word 0xAFBF0074\n\t.L801A3810:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x0C0640B3\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C064371\n\t.word 0x02002021\n\t.word 0x08068E28\n\t.word 0x24020002\n\t.L801A389C:\n\t.word 0x00001021\n\t.L801A38A0:\n\t.word 0x8FBF0074\n\t.word 0x8FB00070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC4 */
+extern void *memcpy(void *, const void *, unsigned int);
+
+typedef struct {
+    u8 pad000[0x24];
+    s16 unk24;
+    u16 unk26;
+    u8 unk28;
+    u8 unk29;
+} P5B6_Entity;
+
+extern u32 D_801A4410[];
+s32 func_801902CC(P5B6_Entity *);
+s32 p5b6_func_80190DC4(P5B6_Entity *) __asm__("func_80190DC4");
+
+s32 func_801A37F0(P5B6_Entity *arg0) {
+    u32 sp10[0x18];
+
+    memcpy(sp10, D_801A4410, 0x60);
+    func_801902CC(arg0);
+    ((void (*)(P5B6_Entity *))sp10[arg0->unk29])(arg0);
+    arg0->unk24 = (u16)(arg0->unk24 + 1);
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            p5b6_func_80190DC4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 void func_801A38B4(void) {
 }
