@@ -373,7 +373,28 @@ void func_801A3ED4(u8 *arg0) {
 void func_801A3F10(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E00:\n\t.word func_801A3A10\n\t.word func_801A3B30\n\t.word func_801A3C88\n\t.word func_801A3DE0\n\t.word func_801A3ED4\n\t.word func_801A3F10\n\t.section .text\n\t.globl func_801A3F18\n\tfunc_801A3F18:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00028\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF002C\n\t.word 0x24465E00\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x8CC40010\n\t.word 0x8CC50014\n\t.word 0xAFA3001C\n\t.word 0xAFA40020\n\t.word 0xAFA50024\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x0C068E0D\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682BD\n\t.word 0x02002021\n\t.word 0x08068FF1\n\t.word 0x24020002\n\t.L801A3FC0:\n\t.word 0x00001021\n\t.L801A3FC4:\n\t.word 0x8FBF002C\n\t.word 0x8FB00028\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 + table */
+__asm__(".section .rodata\n\tD_801A5E00:\n\t.word func_801A3A10\n\t.word func_801A3B30\n\t.word func_801A3C88\n\t.word func_801A3DE0\n\t.word func_801A3ED4\n\t.word func_801A3F10\n\t.section .text\n");
+
+typedef void (*OpFn)(u8 *);
+typedef struct { OpFn f0, f1, f2, f3, f4, f5; } OpTable6;
+extern OpTable6 D_801A5E00;
+
+extern void func_801A3834(u8 *arg0);
+
+s32 func_801A3F18(u8 *arg0) {
+    OpTable6 t = D_801A5E00;
+
+    ((OpFn *)&t)[arg0[0x29]](arg0);
+    func_801A3834(arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 extern u8 D_801A6D8C[];
 
@@ -396,7 +417,6 @@ typedef struct {
     void (*unk8)(u8 *);
 } UnkFuncTable;
 
-extern void func_801A3834(u8 *arg0);
 extern UnkFuncTable D_801A5E18;
 extern UnkFuncTable D_801A5E24;
 extern UnkFuncTable D_801A5E30;
