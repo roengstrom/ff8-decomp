@@ -3,6 +3,7 @@
  * @brief Homing Laser
  */
 #include "common.h"
+extern void func_801AC598__call(u8 *, u8 *, s32) __asm__("func_801AC598");
 
 extern s32 func_801A11DC(s16);
 
@@ -185,6 +186,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801D40D0);
+    base = D_801D40D0;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -202,8 +204,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801D40D0[];
@@ -1293,6 +1304,7 @@ void func_801A8CB0(void) {
     }
     D_801D4044__w3alias += 2;
 }
+
 
 extern s32 D_801D4044;
 

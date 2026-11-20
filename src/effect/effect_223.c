@@ -175,6 +175,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801BFE24);
+    base = D_801BFE24;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -192,8 +193,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801BFE24[];
@@ -1138,6 +1148,7 @@ void func_801A9464(void) {
     D_801BFD98 += 4;
 }
 
+
 extern s32 D_801BFD98;
 
 void func_801A94A4(void) {
@@ -1234,6 +1245,18 @@ extern u8 *D_801BFD98__b3w7 __asm__("D_801BFD98");
 
 void func_801A9684(void) {
     u16 flags = *(u16 *)(D_801BFD7C__b3w7 + 0x4A);
+
+    if (flags & 0x8000) {
+        *(u8 *)(D_801BFD94__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801BFD80__b3w7 + 0xC0));
+    } else if (flags & 0x1000) {
+        *(u8 *)(D_801BFD94__b3w7 + 0x1B) = *(u8 *)(D_801BFD98__b3w7 + 2);
+        D_801BFD98__b3w7 += 2;
+    } else {
+        *(u8 *)(D_801BFD94__b3w7 + 0x1B) = *(u8 *)(D_801BFD88__b3w7 + 0x48);
+    }
+    D_801BFD98__b3w7 += 2;
+}
+
 
     if (flags & 0x8000) {
         *(u8 *)(D_801BFD94__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801BFD80__b3w7 + 0xC0));
@@ -1808,6 +1831,12 @@ void func_801AD280(void) {
 void func_801AD2AC(void) {
     register u16 v asm("v0");
     register u8 b asm("v1");
+    v = *(u16 *)((u8 *)D_801BFD7C + 0x4A);
+    b = *(u8 *)((u8 *)D_801BFD94 + 0xDE);
+    *(u8 *)((u8 *)D_801BFD94 + 0xDE) = b & ~(v >> 9);
+    D_801BFD98 += 2;
+}
+
 
     v = *(u16 *)((u8 *)D_801BFD7C + 0x4A);
     b = *(u8 *)((u8 *)D_801BFD94 + 0xDE);

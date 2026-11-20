@@ -1,4 +1,5 @@
 #include "common.h"
+extern void func_801AB4DC__call(u8 *, u8 *, s32) __asm__("func_801AB4DC");
 
 extern void *func_801A13B4(u16);
 
@@ -93,6 +94,7 @@ void func_801A09DC(void) {
     D_801D82AC += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801D8290;
     extern s32 D_801D82AC;
@@ -148,6 +150,10 @@ void func_801A0F70(s32 arg0) {
     SystemError(0x6F, arg0);
     while (1) {
         ((u32 *)D_801D828C)[4]++;
+
+    SystemError(0x6F, arg0);
+    while (1) {
+        ((u32 *)D_801D828C)[4]++;
     }
 }
 
@@ -166,6 +172,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801D8338);
+    base = D_801D8338;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -183,8 +190,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801D8338[];
@@ -1137,6 +1153,7 @@ void func_801A79A4(void) {
     D_801D82AC += 4;
 }
 
+
 extern s32 D_801D82AC;
 
 void func_801A79E4(void) {
@@ -1243,6 +1260,7 @@ void func_801A7BF4(void) {
     }
     D_801D82AC__w3alias += 2;
 }
+
 
 extern s32 D_801D82AC;
 
@@ -1787,7 +1805,13 @@ void func_801AB81C(void) {
     v = *(u16 *)((u8 *)D_801D8290 + 0x4A);
     b = *(u8 *)((u8 *)D_801D82A8 + 0xDE);
     *(u8 *)((u8 *)D_801D82A8 + 0xDE) = b & ~(v >> 9);
+    h = *(u16 *)(D_801D8290 + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801D82A8 + 0xDE) = v;
+    else *(s8 *)(D_801D82A8 + 0xDE) = *(u8 *)(D_801D82A8 + 0xDE) | v;
     D_801D82AC += 2;
+}
+
 }
 
 void func_801AB85C(void) {

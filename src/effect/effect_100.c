@@ -73,6 +73,16 @@ void func_801904E0(u32 arg0) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801D4F20[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801D4F34, D_801D4F38, buf, D_801D4F3C);
+    D_801D4F34 += 0x48;
+}
+
+
 void func_801904E0(u32 arg0) {
     u8 buf[9];
     s32 ot = (s32)D_800FA5E8 + 0x14;
@@ -357,8 +367,10 @@ s16 func_80191648(u8 *arg0) {
 
 
 
+
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s32 func_80191678(u8 *a0) {
@@ -369,6 +381,7 @@ s32 func_80191678(u8 *a0) {
     return d2 / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801916D0(u8 *arg0) {
@@ -377,11 +390,12 @@ s16 func_801916D0(u8 *arg0) {
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMin.vy;
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801916F4(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
-
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
@@ -441,6 +455,7 @@ void func_80191C90(u8 *a) {
         *(u16 *)(a + 0x38) = 0;
     }
 }
+
 
 
 
@@ -1092,7 +1107,6 @@ void func_8019E650(void) {
 void func_8019E660(void) {
     D_801CE26C->unk164 = 0;
 }
-
 void func_8019E670(void) {
     D_801CE26C->unk164 = 0;
 }
@@ -1121,9 +1135,14 @@ void func_8019E6B0(void) {
     D_801CE26C->unk164 = 0;
 }
 
+void func_8019E6B0(void) {
+    D_801CE26C->unk164 = 0;
+}
+
 void func_8019E6C0(void) {
     D_801CE26C->unk164 = 0;
 }
+
 
 
 
@@ -1594,8 +1613,16 @@ s32 func_801A1378(u8 *arg0) {
             func_80190DC4(arg0);
             return 2;
         }
+    entity->pos.vx = 0;
+    for (i = 0; i < 4; i++) {
+        tint->level = entity->pos.vx;
+        tint->b = 0;
+        tint->g = 0;
+        tint->r = 0;
+        tint++;
     }
     return 0;
+    entity->pc++;
 }
 
 /** @brief Opcode handler: clear the screen tint. */
@@ -1904,6 +1931,7 @@ void func_801A3538(u8 *a) {
         a[0x29] += 0x1;
 
 
+
     }
 }
 
@@ -1964,6 +1992,7 @@ void func_801A3754(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

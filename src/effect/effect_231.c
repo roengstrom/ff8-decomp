@@ -175,6 +175,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801D7880);
+    base = D_801D7880;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -192,8 +193,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801D7880[];
@@ -1330,6 +1340,7 @@ void func_801A8584(void) {
     }
     D_801D77F4 += 2;
 }
+
 
 extern s32 D_801D77F4;
 

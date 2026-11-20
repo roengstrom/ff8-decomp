@@ -3,6 +3,9 @@
  * @brief Twin Homing Laser
  */
 #include "common.h"
+extern s32 D_801DA3B8__b4 __asm__("D_801D419C");
+extern void (*D_801AFDA0[])(void);
+extern void func_801AC598__call(u8 *, u8 *, s32) __asm__("func_801AC598");
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801D4198;
@@ -168,6 +171,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801D4228);
+    base = D_801D4228;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -185,7 +189,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1143,6 +1155,7 @@ void func_801A8A90(void) {
     D_801D419C += 4;
 }
 
+
 extern s32 D_801D419C;
 
 void func_801A8AD0(void) {
@@ -1812,6 +1825,7 @@ void func_801AC8D8(void) {
     *(u8 *)((u8 *)D_801D4198 + 0xDE) = b & ~(v >> 9);
     D_801D419C += 2;
 }
+
 
 
 void func_801AC918(void) {

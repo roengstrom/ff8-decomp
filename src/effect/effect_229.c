@@ -3,6 +3,8 @@
  * @brief Homing Laser (Quistis)
  */
 #include "common.h"
+extern u8 *D_801DA39C;
+extern void func_801AC61C__call(u8 *, u8 *, s32) __asm__("func_801AC61C");
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801DA39C;
@@ -98,6 +100,7 @@ void func_801A09DC(void) {
     D_801DA3B8 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DA39C;
     extern s32 D_801DA3B8;
@@ -168,6 +171,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801DA444);
+    base = D_801DA444;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -185,7 +189,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1101,10 +1113,18 @@ void func_801A8B14(void) {
     D_801DA3B8 += 4;
 }
 
+
 extern s32 D_801DA3B8;
 
 void func_801A8B54(void) {
     D_801DA3B8 += 4;
+}
+extern u8 * D_801DA3A8;
+void func_801A8B84(void) {
+    s16 a = *(s16 *)((u8 *)D_801DA3B8 + 2);
+    s32 b = *(s16 *)((u8 *)D_801DA3B8 + 4);
+    *(u8 *)((u8 *)((s16 *)D_801DA3A8) + a + 0x14) = b;
+    D_801DA3B8 += 6;
 }
 
 extern s32 D_801DA3B8;

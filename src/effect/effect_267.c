@@ -164,6 +164,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801BE320);
+    base = D_801BE320;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -181,8 +182,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 void func_801A114C(s32 arg0) {
@@ -685,6 +695,28 @@ void func_801A4CA0(Count6AEntity *arg0) {
     arg0->flags &= ~2;
     func_801A4BBC(arg0);
     arg0->flags |= 2;
+typedef struct {
+    u8 pad0[0xC];
+    Fam4Vec *b;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    u8 pad1[0x30 - 0x1C];
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+} Fam4Ctx;
+
+typedef struct { s32 a, b, c; } Fam4V3;
+typedef struct { s32 a, b, c, d; } Fam4V4;
+
+void func_801A4CEC(Fam4Ctx *arg0) {
+    Fam4Vec *p = arg0->b;
+
+    *(Fam4V3 *)((u8 *)arg0 + 0x10) = *(Fam4V3 *)((u8 *)p + 0x60);
+    p = *(Fam4Vec **)((u8 *)p + 0x64);
+    *(Fam4V4 *)((u8 *)arg0 + 0x30) = *(Fam4V4 *)p;
 }
 
 typedef struct Fam4Vec Fam4Vec;
@@ -1438,6 +1470,7 @@ void func_801AC12C(void) {
 }
 
 
+
 void func_801AC16C(void) {
     D_801BE294 += 4;
 }
@@ -1537,6 +1570,7 @@ void func_801AC34C(void) {
     }
     D_801BE294 += 2;
 }
+
 
 
 void func_801AC3F4(void) {
@@ -2073,6 +2107,12 @@ void func_801AFF94(void) {
 void func_801AFFC0(void) {
     register u16 v asm("v0");
     register u8 b asm("v1");
+    v = *(u16 *)((u8 *)D_801BE278 + 0x4A);
+    b = *(u8 *)((u8 *)D_801BE290 + 0xDE);
+    *(u8 *)((u8 *)D_801BE290 + 0xDE) = b & ~(v >> 9);
+    D_801BE294 += 2;
+}
+
 
     v = *(u16 *)((u8 *)D_801BE278 + 0x4A);
     b = *(u8 *)((u8 *)D_801BE290 + 0xDE);
