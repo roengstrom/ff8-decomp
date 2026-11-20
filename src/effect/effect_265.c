@@ -600,7 +600,40 @@ void func_801A5114(void) {
     D_801E6820 += 4;
 }
 
-__asm__(".globl func_801A516C\nfunc_801A516C:\n\t.word 0x3C08801E\n\t.word 0x3C02801E\n\t.word 0x3C03801E\n\t.word 0x8C426804\n\t.word 0x8D066820\n\t.word 0x9442004A\n\t.word 0x84C70002\n\t.word 0x00022302\n\t.word 0x8C62681C\n\t.word 0x24030001\n\t.word 0x8C4500BC\n\t.word 0x1083000D\n\t.word 0x24C20002\n\t.word 0x28820002\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x10800012\n\t.word 0x00073827\n\t.word 0x08069483\n\t.word 0x00000000\n\t.L801A51BC:\n\t.word 0x24020008\n\t.word 0x10820009\n\t.word 0x24C30004\n\t.word 0x08069483\n\t.word 0x00000000\n\t.L801A51D0:\n\t.word 0xACA2007C\n\t.word 0x94A20002\n\t.word 0x24C30006\n\t.word 0xAD036820\n\t.word 0x08069482\n\t.word 0x34420004\n\t.L801A51E8:\n\t.word 0x94A20002\n\t.word 0xAD036820\n\t.word 0x08069482\n\t.word 0x00471025\n\t.L801A51F8:\n\t.word 0x94A20002\n\t.word 0x24C30004\n\t.word 0xAD036820\n\t.word 0x00471024\n\t.L801A5208:\n\t.word 0xA4A20002\n\t.L801A520C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+extern u8 *D_801E6804;
+extern s32 D_801E6820;
+
+void func_801A516C(void) {
+    s32 arg = *(s16 *)(D_801E6820 + 2);
+    u16 mode = *(u16 *)(D_801E6804 + 0x4A) >> 12;
+    u8 *ent = *(u8 **)(D_801E681C + 0xBC);
+    u32 val;
+    s32 next;
+
+    switch (mode) {
+    case 1:
+        val = D_801E6820 + 2;
+        *(u32 *)(ent + 0x7C) = val;
+        val = *(u16 *)(ent + 2);
+        next = D_801E6820 + 6;
+        D_801E6820 = next;
+        *(u16 *)(ent + 2) = val | 4;
+        break;
+    case 8:
+        val = *(u16 *)(ent + 2);
+        next = D_801E6820 + 4;
+        D_801E6820 = next;
+        *(u16 *)(ent + 2) = val | arg;
+        break;
+    case 0:
+        arg = ~arg;
+        val = *(u16 *)(ent + 2);
+        next = D_801E6820 + 4;
+        D_801E6820 = next;
+        *(u16 *)(ent + 2) = val & arg;
+        break;
+    }
+}
 
 void func_801A5214(void) {
     extern u8 *D_801E681C;
