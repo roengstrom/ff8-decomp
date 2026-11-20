@@ -548,7 +548,35 @@ __asm__(".globl func_801A75D0\nfunc_801A75D0:\n\t.word 0x3C02801B\n\t.word 0x8C4
 
 __asm__(".globl func_801A766C\nfunc_801A766C:\n\t.word 0x27BDFFB0\n\t.word 0xAFB10044\n\t.word 0x00808821\n\t.word 0xAFB00040\n\t.word 0x00A08021\n\t.word 0x00002021\n\t.word 0xAFBF0048\n\t.word 0x0C068A01\n\t.word 0x27A50010\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x3C02801B\n\t.word 0x24431AD4\n\t.word 0x84421AD4\n\t.word 0x84630004\n\t.word 0x00A03021\n\t.word 0xAFA00028\n\t.word 0xAFA20024\n\t.word 0x0C00FF09\n\t.word 0xAFA3002C\n\t.word 0x26240048\n\t.word 0x3C05801A\n\t.word 0x24A52BB4\n\t.word 0x3C02801B\n\t.word 0x2442AF3C\n\t.word 0x00108140\n\t.word 0xAFA20030\n\t.word 0x3C02801B\n\t.word 0xA7B0003A\n\t.word 0x3C10801B\n\t.word 0x8C421C74\n\t.word 0x8E031AD0\n\t.word 0x27A60010\n\t.word 0xA7A00038\n\t.word 0x24426CB8\n\t.word 0xAFA2003C\n\t.word 0x0C068D2F\n\t.word 0xAFA30034\n\t.word 0x8FA20034\n\t.word 0x00000000\n\t.word 0xAE021AD0\n\t.word 0x8FBF0048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
 
-__asm__(".globl func_801A772C\nfunc_801A772C:\n\t.word 0x27BDFFB8\n\t.word 0xAFB00040\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0xAFBF0044\n\t.word 0x0C068A01\n\t.word 0x27A50010\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x3C02801B\n\t.word 0x24431AD4\n\t.word 0x84421AD4\n\t.word 0x84630004\n\t.word 0x00A03021\n\t.word 0xAFA00028\n\t.word 0xAFA20024\n\t.word 0x0C00FF09\n\t.word 0xAFA3002C\n\t.word 0x26040048\n\t.word 0x3C05801A\n\t.word 0x24A52BB4\n\t.word 0x3C02801B\n\t.word 0x24421AE4\n\t.word 0xAFA20030\n\t.word 0x3C02801B\n\t.word 0x3C10801B\n\t.word 0x8C421C74\n\t.word 0x8E031AD0\n\t.word 0x27A60010\n\t.word 0xA7A00038\n\t.word 0x24426CB8\n\t.word 0xAFA2003C\n\t.word 0x0C068D2F\n\t.word 0xAFA30034\n\t.word 0x8FA20034\n\t.word 0x00000000\n\t.word 0xAE021AD0\n\t.word 0x8FBF0044\n\t.word 0x8FB00040\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+typedef struct { s16 m[3][3]; s16 pad; s32 f14; s32 f18; s32 f1C; void *f20; s32 f24; s16 f28; s32 f2C; } Work;
+typedef struct { s16 m[3][3]; s16 pad; } Mat20;
+extern void func_801A34BC(s32, void *, Work *);
+extern s16 D_801B1AD4[];
+extern void *D_801B1AE4;
+extern s32 D_801B1AD0;
+extern void func_801A2BB4(void);
+extern void func_801A2804__b12(s32, Mat20 *) __asm__("func_801A2804");
+extern void CompMatrix__b12(void *, void *, void *) __asm__("CompMatrix");
+extern void *D_800F02C8__b12 __asm__("D_800F02C8");
+extern s32 D_801B1C74__b12 __asm__("D_801B1C74");
+
+
+void func_801A772C(s32 arg0) {
+    Work sp10;
+
+    func_801A2804__b12(0, (Mat20 *)&sp10);
+    sp10.f18 = 0;
+    sp10.f14 = D_801B1AD4[0];
+    sp10.f1C = D_801B1AD4[2];
+    CompMatrix__b12(&D_800F02C8__b12, &sp10, &sp10);
+    sp10.f20 = &D_801B1AE4;
+    sp10.f28 = 0;
+    sp10.f2C = D_801B1C74__b12 + 0x6CB8;
+    sp10.f24 = D_801B1AD0;
+    func_801A34BC(arg0 + 0x48, &func_801A2BB4, &sp10);
+    D_801B1AD0 = sp10.f24;
+}
+
 
 __asm__(".globl func_801A77D8\nfunc_801A77D8:\n\t.word 0x248A0008\n\t.word 0x8C890004\n\t.word 0x240CFFFE\n\t.word 0x3C02801B\n\t.word 0x244B5C7C\n\t.word 0x24A80004\n\t.word 0x2484000C\n\t.L801A77F4:\n\t.word 0x94820000\n\t.word 0x00000000\n\t.word 0x004C1024\n\t.word 0x00021400\n\t.word 0x000213C3\n\t.word 0x01621023\n\t.word 0x84420000\n\t.word 0x00000000\n\t.word 0x00460018\n\t.word 0x85420000\n\t.word 0x00000000\n\t.word 0x00021040\n\t.word 0x00006812\n\t.word 0x000D1B03\n\t.word 0x00431021\n\t.word 0xA4A20000\n\t.word 0x94820000\n\t.word 0x00000000\n\t.word 0x004C1024\n\t.word 0x00021400\n\t.word 0x000213C3\n\t.word 0x01621023\n\t.word 0x84420000\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x2529FFFF\n\t.word 0x254A0008\n\t.word 0x8483FFFE\n\t.word 0x24A50008\n\t.word 0x00031840\n\t.word 0x00006812\n\t.word 0x000D1303\n\t.word 0x00621821\n\t.word 0xA503FFFE\n\t.word 0x84820000\n\t.word 0x24840008\n\t.word 0x000210C0\n\t.word 0xA5020000\n\t.word 0x1520FFD9\n\t.word 0x25080008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC4 */
 

@@ -355,7 +355,30 @@ __asm__(".globl func_801A45C0\nfunc_801A45C0:\n\t.word 0x8C820034\n\t.word 0x8C8
 
 __asm__(".globl func_801A4638\nfunc_801A4638:\n\t.word 0x8C820014\n\t.word 0x00000000\n\t.word 0x84430058\n\t.word 0x24020002\n\t.word 0x14620005\n\t.word 0x24030003\n\t.word 0x90820029\n\t.word 0xA483006C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A4660:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
 
-__asm__(".globl func_801A4668\nfunc_801A4668:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8602006C\n\t.word 0x00000000\n\t.word 0x1440001F\n\t.word 0x00000000\n\t.word 0x86020050\n\t.word 0x00000000\n\t.word 0x28420A01\n\t.word 0x1040000A\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x24840104\n\t.word 0x24A55288\n\t.word 0x24060070\n\t.word 0x0C06824D\n\t.word 0x02003821\n\t.word 0x3C03801A\n\t.word 0x24635F48\n\t.word 0xAC43004C\n\t.L801A46C0:\n\t.word 0x96020050\n\t.word 0x00000000\n\t.word 0x24420200\n\t.word 0xA6020050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400008\n\t.word 0x24021000\n\t.word 0xA6020050\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A4700:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+extern u8 D_801D0104[];
+extern u8 D_801A5F48[];
+extern void *func_801A0934__b12(void *, void *, s32, void *) __asm__("func_801A0934");
+extern void func_801A5288__b12(void) __asm__("func_801A5288");
+
+
+void func_801A4668(u8 *arg0) {
+    s16 temp_v0;
+
+    if (*(s16 *)(arg0 + 0x6C) == 0) {
+        if (*(s16 *)(arg0 + 0x50) < 0xA01) {
+            void *r = func_801A0934__b12(D_801D0104, &func_801A5288__b12, 0x70, arg0);
+            *(u32 *)((u8 *)r + 0x4C) = (u32)D_801A5F48;
+        }
+        temp_v0 = *(u16 *)(arg0 + 0x50) + 0x200;
+        *(u16 *)(arg0 + 0x50) = temp_v0;
+        if (temp_v0 >= 0x1000) {
+            *(u16 *)(arg0 + 0x50) = 0x1000;
+            *(u16 *)(arg0 + 0x26) |= 5;
+            arg0[0x29] = (u8)(arg0[0x29] + 1);
+        }
+    }
+}
+
 
 void func_801A4714(void) {
 }
