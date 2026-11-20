@@ -364,6 +364,19 @@ void func_801A442C(void) {
 }
 
 
+    var_a1 = 0;
+    var_a0 = (u16 *)D_800EF2D0;
+    do {
+        temp_v1 = *var_a0;
+        if (temp_v1 & 2) {
+            *var_a0 = temp_v1 | 4;
+        }
+        var_a1 += 1;
+        var_a0 += 0x4E;
+    } while (var_a1 < 7);
+}
+
+
     for (; i < 4; i++, p += 11) {
         *p |= 0x200;
     }

@@ -61,6 +61,12 @@ void func_801903A8(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -470,12 +476,14 @@ s32 func_801919F8(u8 *arg0) {
 }
 
 
+
 s16 func_80191A9C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s32 func_80191ACC(u8 *a0) {
@@ -485,6 +493,7 @@ s32 func_80191ACC(u8 *a0) {
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_80191B24(u8 *arg0) {
@@ -492,10 +501,17 @@ s16 func_80191B24(u8 *arg0) {
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_80191B48(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -582,6 +598,7 @@ void func_80192C98(void *arg0, s16 arg1) {
         func_800B36B8(0xB4);
     }
 }
+
 
 
 s32 func_80192D30(u8 *arg0) {
@@ -1167,6 +1184,7 @@ typedef struct {
 } UnkStruct;
 
 
+
 extern u8 * D_801D1778;
 extern UnkStruct * D_801D1774;
 void func_8019C374(void) {
@@ -1198,7 +1216,6 @@ extern UnkStruct *D_801D1774;
 void func_8019C44C(void) {
     D_801D1774->unk164 = 0;
 }
-
 void func_8019C45C(void) {
     D_801D1774->unk164 = 0;
 }
@@ -1216,6 +1233,10 @@ void func_8019C48C(void) {
 }
 
 void func_8019C49C(void) {
+    D_801D1774->unk164 = 0;
+}
+
+void func_8019C4AC(void) {
     D_801D1774->unk164 = 0;
 }
 
@@ -1767,6 +1788,12 @@ s32 func_8019F5A4(u8 *arg0) {
     }
     return 0;
 }
+
+void func_8019F654(u8 *arg0) {
+    extern u8 D_801D15B0[];
+    extern u8 D_801A0924[];
+    register u8 *src asm("v1");
+    register s32 z asm("a1");
 
 void func_8019F654(u8 *arg0) {
     extern u8 D_801D15B0[];

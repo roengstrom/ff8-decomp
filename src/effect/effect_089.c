@@ -397,7 +397,19 @@ u8 *func_801A4A40(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     return prim + 0x18;
 }
 
-__asm__(".globl func_801A4AFC\nfunc_801A4AFC:\n\t.word 0x27BDFFE0\n\t.word 0x8FA30030\n\t.word 0x8FA80038\n\t.word 0x00E04821\n\t.word 0xAFBF001C\n\t.word 0x0083102A\n\t.word 0x1040000C\n\t.word 0xAFB00018\n\t.word 0x24870001\n\t.word 0x00073B00\n\t.word 0x00E3001A\n\t.word 0x00003812\n\t.word 0x00A02021\n\t.word 0x00C02821\n\t.word 0x3C108010\n\t.word 0x8E02A5F0\n\t.word 0x01203021\n\t.word 0x080692EB\n\t.word 0xAFA20010\n\t.L801A4B48:\n\t.word 0x8FA20034\n\t.word 0x00000000\n\t.word 0x00433821\n\t.word 0x0087102A\n\t.word 0x10400008\n\t.word 0x3C108010\n\t.word 0x00A02021\n\t.word 0x00C02821\n\t.word 0x01203021\n\t.word 0x8E02A5F0\n\t.word 0x24071000\n\t.word 0x080692EB\n\t.word 0xAFA20010\n\t.L801A4B7C:\n\t.word 0x24E7FFFF\n\t.word 0x00873823\n\t.word 0x00073B00\n\t.word 0x00E8001A\n\t.word 0x00003812\n\t.word 0x00A02021\n\t.word 0x00C02821\n\t.word 0x8E02A5F0\n\t.word 0x01203021\n\t.word 0xAFA20010\n\t.word 0x24021000\n\t.word 0x00473823\n\t.L801A4BAC:\n\t.word 0x0C069290\n\t.word 0x00000000\n\t.word 0xAE02A5F0\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+extern s32 D_800FA5F0;
+s32 func_801A4AFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 new_var;
+
+    if (arg0 < arg4) {
+        return D_800FA5F0 = (s32)func_801A4A40(arg1, arg2, arg3, ((s32)((arg0 + 1) << 0xC)) / arg4, (u8 *)D_800FA5F0);
+    } else if (arg0 >= (arg5 + arg4)) {
+        new_var = (arg5 + arg4) - 1;
+        return D_800FA5F0 = (s32)func_801A4A40(arg1, arg2, arg3, 0x1000 - (((arg0 - new_var) << 0xC) / arg6), (u8 *)D_800FA5F0);
+    } else {
+        return D_800FA5F0 = (s32)func_801A4A40(arg1, arg2, arg3, 0x1000, (u8 *)D_800FA5F0);
+    }
+}
 
 extern s32 D_801C82A4;
 extern s32 D_801C840C;
