@@ -60,6 +60,12 @@ void func_801A03AC(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -359,6 +365,10 @@ void func_801A1548(EffectEntity *entity) {
 void func_801A167C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x30, 8);
+}
+
 void func_801A167C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -383,11 +393,16 @@ void func_801A16AC(u8 *arg0, u8 *arg1) {
     entity->unk030.vx = bottom.vx;
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x30, 8);
 }
+
+void func_801A1878(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A16DC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A1878(u8 *arg0, u8 *arg1) {
@@ -465,12 +480,14 @@ s32 func_801A1B74(u8 *arg0) {
 }
 
 
+
 s16 func_801A1C18(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s32 func_801A1C48(u8 *a0) {
@@ -480,6 +497,7 @@ s32 func_801A1C48(u8 *a0) {
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A1CA0(u8 *arg0) {
@@ -487,10 +505,17 @@ s16 func_801A1CA0(u8 *arg0) {
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A1CC4(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -2008,6 +2033,7 @@ void func_801B3E64(u8 *a) {
         *(u16 *)(a + 0x50) = 0;
     }
 }
+
 
 
 

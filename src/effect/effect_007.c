@@ -459,6 +459,9 @@ void func_801A34FC(u8 *arg0, u8 *arg1) {
 void func_801A34FC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A34FC(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     memcpy(arg1, p + 0x40, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -475,6 +478,7 @@ void func_801A34FC(u8 *arg0, u8 *arg1) {
     entity->unk030.vx = bottom.vx;
     entity->unk030.vy = slot->unk024;
     entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A352C(u8 *arg0, u8 *arg1) {
@@ -575,6 +579,7 @@ s32 func_801A39F4(u8 *arg0) {
 
 
 
+
 s16 func_801A3A98(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
@@ -583,6 +588,7 @@ s16 func_801A3A98(u8 *arg0) {
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s32 func_801A3AC8(u8 *a0) {
@@ -594,10 +600,17 @@ s32 func_801A3AC8(u8 *a0) {
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A3B20(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + model->boundsMax.vy - offset / 2;

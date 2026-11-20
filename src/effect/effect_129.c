@@ -6,6 +6,8 @@
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
+// The owner of this global has no header yet.
+extern u8 *D_801DE56C;
 
 
 s32 func_801A6EA8();                                  /* extern */
@@ -1418,7 +1420,41 @@ u8 *func_801A5DC8(CopyCtx *arg0, s16 arg1) {
     return arg0->dst;
 }
 
-__asm__(".globl func_801A5E98\nfunc_801A5E98:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0x24040034\n\t.word 0xAFBF0020\n\t.word 0x0C02CDA6\n\t.word 0xAFB20018\n\t.word 0x3C03801E\n\t.word 0x8C63E56C\n\t.word 0x00409021\n\t.word 0xAE430000\n\t.word 0x8E020004\n\t.word 0x02002021\n\t.word 0x0C02F108\n\t.word 0xAE420004\n\t.word 0x0C06964C\n\t.word 0x02402021\n\t.word 0x2673FFFF\n\t.word 0x2402FFFF\n\t.word 0x12620028\n\t.word 0xAE510030\n\t.L801A5EFC:\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x8643002C\n\t.word 0x00000000\n\t.word 0x00430018\n\t.word 0x00004012\n\t.word 0x0C011F3D\n\t.word 0x000883C3\n\t.word 0x9647002A\n\t.word 0x00000000\n\t.word 0x00073C00\n\t.word 0x00071C03\n\t.word 0x00430018\n\t.word 0x02402021\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x02002821\n\t.word 0x00071443\n\t.word 0x00073C83\n\t.word 0x00004012\n\t.word 0x00083403\n\t.word 0x00C23021\n\t.word 0x00C73021\n\t.word 0x00063400\n\t.word 0x0C06970C\n\t.word 0x00063403\n\t.word 0x00021400\n\t.word 0x00028C03\n\t.word 0x1211FFE3\n\t.word 0x02402021\n\t.word 0x0C069772\n\t.word 0x02002821\n\t.word 0x02402021\n\t.word 0x0C069772\n\t.word 0x02202821\n\t.word 0x2673FFFF\n\t.word 0x2402FFFF\n\t.word 0x1662FFDA\n\t.word 0x00000000\n\t.L801A5F98:\n\t.word 0x0C02CDAE\n\t.word 0x24040034\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x128 */
+void func_801A5930(CopyCtx *arg0);
+s16 func_801A5C30(CopyCtx *arg0, s16 arg1, s16 arg2, s32 arg3);
+
+void func_801A5E98(u8 *arg0, s32 arg1, s32 arg2) {
+    CopyCtx *ctx;
+    s16 idx0;
+    s16 idx1;
+    s32 shifted;
+    s32 rnd;
+
+    ctx = func_800B3698(0x34);
+    ctx->base = D_801DE56C;
+    *(s32 *)((u8 *)ctx + 4) = *(s32 *)(arg0 + 4);
+    func_800BC420(arg0);
+    func_801A5930(ctx);
+    arg2--;
+    ctx->dst = (u8 *)arg1;
+    while (arg2 != -1) {
+        do {
+            s32 value;
+
+            value = (rand() * *(s16 *)((u8 *)ctx + 0x2C)) >> 15;
+            rnd = rand();
+            shifted = *(u16 *)((u8 *)ctx + 0x2A) << 16;
+            idx0 = (s16)value;
+            idx1 = func_801A5C30(ctx, idx0,
+                                 (s16)(((rnd * (shifted >> 16)) >> 16) + (shifted >> 17) + (shifted >> 18)),
+                                 shifted >> 18);
+        } while (idx0 == idx1);
+        func_801A5DC8(ctx, idx0);
+        func_801A5DC8(ctx, idx1);
+        arg2--;
+    }
+    func_800B36B8(0x34);
+}
 
 __asm__(".globl func_801A5FC0\nfunc_801A5FC0:\n\t.word 0x00A05821\n\t.word 0x24840004\n\t.word 0x24880004\n\t.word 0x3C02801B\n\t.word 0x244A1928\n\t.word 0x3C02801E\n\t.word 0x8C42E5B8\n\t.word 0x8C890000\n\t.word 0x244635F0\n\t.word 0x244735F2\n\t.L801A5FE8:\n\t.word 0xC9000000\n\t.word 0xC9010004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA4CC0000\n\t.word 0xA4CD0002\n\t.word 0xA4CE0004\n\t.word 0x95030006\n\t.word 0x00000000\n\t.word 0x30620FFE\n\t.word 0x00021040\n\t.word 0x004A1021\n\t.word 0x00031C00\n\t.word 0x00031C03\n\t.word 0x006B1821\n\t.word 0x30630FFF\n\t.word 0x00031880\n\t.word 0x006A1821\n\t.word 0x94450000\n\t.word 0x84620000\n\t.word 0x00052C00\n\t.word 0x00052D03\n\t.word 0x00450018\n\t.word 0x94E20000\n\t.word 0x00007812\n\t.word 0x000F2303\n\t.word 0x00441023\n\t.word 0xA4E20000\n\t.word 0x84620002\n\t.word 0x00000000\n\t.word 0x00450018\n\t.word 0x25080008\n\t.word 0x2529FFFF\n\t.word 0x24E70008\n\t.word 0x94C20000\n\t.word 0x00007812\n\t.word 0x000F1B03\n\t.word 0x00431021\n\t.word 0xA4C20000\n\t.word 0x1520FFD4\n\t.word 0x24C60008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE4 */
 

@@ -252,12 +252,17 @@ void func_801A12AC(u8 *arg0, u8 *arg1, u8 *arg2) {
 }
 
 
+    return diff / 2;
+}
+
+
 s32 func_801A12FC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 a = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
     s16 b = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
     s16 c = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     return diff / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 
@@ -273,8 +278,14 @@ s32 func_801A12FC(u8 *arg0) {
     return c / 2;
     return diff / 2;
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
 s16 func_801A13A0(u8 *arg0) {
