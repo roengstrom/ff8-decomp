@@ -1337,7 +1337,28 @@ __asm__(".globl func_801ACC48\nfunc_801ACC48:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 void func_801ACD08(void) {
 }
 
-__asm__(".globl func_801ACD10\nfunc_801ACD10:\n\t.word 0x3C02801B\n\t.word 0x8C42D488\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0xAFBF001C\n\t.word 0x84430040\n\t.word 0x24020001\n\t.word 0x1462001D\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A5C448\n\t.word 0x3C06801E\n\t.word 0x24C68B10\n\t.word 0x24070004\n\t.word 0x2402000F\n\t.word 0xAFA20010\n\t.word 0x0C06AF9D\n\t.word 0xAFA00014\n\t.word 0x3C04801E\n\t.word 0x24848AE0\n\t.word 0x3C05801B\n\t.word 0x24A5CA28\n\t.word 0x2406008C\n\t.word 0x0C0684DD\n\t.word 0x02003821\n\t.word 0x3C04801D\n\t.word 0x24846780\n\t.word 0x3C05801A\n\t.word 0x24A52524\n\t.word 0x24060040\n\t.word 0x0C0684DD\n\t.word 0x02003821\n\t.word 0x3C03801D\n\t.word 0x24636380\n\t.word 0xAC430034\n\t.word 0x24030007\n\t.word 0xA4430038\n\t.L801ACDA4:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+extern void func_801ABE74__w3alias(s32, void *, void *, s32, s32, s32) __asm__("func_801ABE74");
+extern s32 func_801A1374__w3b(u8 *, void *, s32, u8 *) __asm__("func_801A1374");
+extern void func_801AC448__w3alias(void) __asm__("func_801AC448");
+extern void func_801ACA28__w3alias(void) __asm__("func_801ACA28");
+extern void func_801A2524__w3alias(void) __asm__("func_801A2524");
+extern u8 D_801D8B10__w3alias[] __asm__("D_801D8B10");
+extern u8 D_801D8AE0__w3alias[] __asm__("D_801D8AE0");
+extern u8 D_801D6780__w3alias[] __asm__("D_801D6780");
+extern u8 D_801D6380__w3alias[] __asm__("D_801D6380");
+extern u8 *D_801AD488__w3alias __asm__("D_801AD488");
+
+void func_801ACD10(s32 arg0) {
+    void *v;
+
+    if (*(s16 *)((u8 *)D_801AD488__w3alias + 0x40) == 1) {
+        func_801ABE74__w3alias(arg0, &func_801AC448__w3alias, &D_801D8B10__w3alias, 4, 0xF, 0);
+        (void)func_801A1374__w3b(&D_801D8AE0__w3alias, &func_801ACA28__w3alias, 0x8C, (u8 *)arg0);
+        v = (void *)func_801A1374__w3b(&D_801D6780__w3alias, &func_801A2524__w3alias, 0x40, (u8 *)arg0);
+        *(s32 *)((u8 *)v + 0x34) = (s32)&D_801D6380__w3alias;
+        *(s16 *)((u8 *)v + 0x38) = 7;
+    }
+}
 
 extern void func_801AC7C4(u8*);
 extern s32 func_801ACC48(void);
