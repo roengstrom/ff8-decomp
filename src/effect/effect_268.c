@@ -1,4 +1,6 @@
 #include "common.h"
+extern void func_801AFC80__call(u8 *, u8 *, s32) __asm__("func_801AFC80");
+extern s32 func_800BC060(u16 *, s32, s32, s32);
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801E871C;
@@ -108,6 +110,7 @@ void func_801A09DC(void) {
     D_801E8720 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E8704;
     extern s32 D_801E8720;
@@ -183,6 +186,7 @@ void func_801A10EC(s32 arg0) {
     u8 c, c2;
 
     i = 0;
+    var_a1 = 0;
     base = D_801E87AC;
 loop:
     c = base[i];
@@ -199,6 +203,17 @@ shift:
         i = j;
         j = i + 1;
         goto shift;
+loop_1:
+    var_a2 = var_a1 + base;
+    temp_v1 = *var_a2;
+    if (temp_v1 != 0xFF) {
+        masked = temp_v1 & 0x7F;
+        if (masked != arg0) {
+            var_a1 += 1;
+            goto loop_1;
+        }
+    } else {
+        *var_a2 = arg0;
     }
     base[i] = c2;
     return;
@@ -717,6 +732,28 @@ void func_801A4CA0(Count6AEntity *arg0) {
     arg0->flags &= ~2;
     func_801A4BBC(arg0);
     arg0->flags |= 2;
+typedef struct {
+    u8 pad0[0xC];
+    Fam4Vec *b;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    u8 pad1[0x30 - 0x1C];
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+} Fam4Ctx;
+
+typedef struct { s32 a, b, c; } Fam4V3;
+typedef struct { s32 a, b, c, d; } Fam4V4;
+
+void func_801A4CEC(Fam4Ctx *arg0) {
+    Fam4Vec *p = arg0->b;
+
+    *(Fam4V3 *)((u8 *)arg0 + 0x10) = *(Fam4V3 *)((u8 *)p + 0x60);
+    p = *(Fam4Vec **)((u8 *)p + 0x64);
+    *(Fam4V4 *)((u8 *)arg0 + 0x30) = *(Fam4V4 *)p;
 }
 
 typedef struct Fam4Vec Fam4Vec;
@@ -1480,6 +1517,7 @@ void func_801AC12C(void) {
     D_801E8720 += 4;
 }
 
+
 extern s32 D_801E8720;
 
 void func_801AC16C(void) {
@@ -1581,6 +1619,7 @@ void func_801AC34C(void) {
     }
     D_801E8720 += 2;
 }
+
 
 extern s32 D_801E8720;
 

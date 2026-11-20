@@ -3,6 +3,7 @@
  * @brief Elvoret Death
  */
 #include "common.h"
+extern void func_801AFE08__call(u8 *, u8 *, s32) __asm__("func_801AFE08");
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801DE434;
@@ -102,6 +103,7 @@ void func_801A09DC(void) {
     D_801DE438 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DE41C;
     extern s32 D_801DE438;
@@ -191,8 +193,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 void func_801A114C(s32 arg0) {
@@ -698,6 +709,28 @@ void func_801A4CA0(Count6AEntity *arg0) {
     arg0->flags &= ~2;
     func_801A4BBC(arg0);
     arg0->flags |= 2;
+typedef struct {
+    u8 pad0[0xC];
+    Fam4Vec *b;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    u8 pad1[0x30 - 0x1C];
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+} Fam4Ctx;
+
+typedef struct { s32 a, b, c; } Fam4V3;
+typedef struct { s32 a, b, c, d; } Fam4V4;
+
+void func_801A4CEC(Fam4Ctx *arg0) {
+    Fam4Vec *p = arg0->b;
+
+    *(Fam4V3 *)((u8 *)arg0 + 0x10) = *(Fam4V3 *)((u8 *)p + 0x60);
+    p = *(Fam4Vec **)((u8 *)p + 0x64);
+    *(Fam4V4 *)((u8 *)arg0 + 0x30) = *(Fam4V4 *)p;
 }
 
 typedef struct Fam4Vec Fam4Vec;
@@ -1456,6 +1489,7 @@ void func_801AC2B4(void) {
     D_801DE438 += 4;
 }
 
+
 extern s32 D_801DE438;
 
 void func_801AC2F4(void) {
@@ -2115,6 +2149,8 @@ void func_801B0188(void) {
     if (v & 3) *(s8 *)(D_801DE434 + 0xDE) = v;
     else *(s8 *)(D_801DE434 + 0xDE) = *(u8 *)(D_801DE434 + 0xDE) | v;
     D_801DE438 += 2;
+}
+
 }
 
 void func_801B01E8(void) {

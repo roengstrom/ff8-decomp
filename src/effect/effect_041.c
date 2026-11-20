@@ -44,6 +44,17 @@ void func_801A033C(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801E2BAC[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DAA6C = func_8002C56C(ot, D_801DAA6C, D_801E2BC0,
+                               D_801E2BC4, text, D_801E2BC8);
+    D_801E2BC0 += 0x48;
+}
+
+
 void func_801A033C(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -291,6 +302,7 @@ s32 func_801A1404(EffectEntity *arg0) {
 
 
 
+
 s16 func_801A14A8(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
@@ -298,6 +310,7 @@ s16 func_801A14A8(u8 *arg0) {
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s32 func_801A14D8(u8 *a0) {
@@ -308,6 +321,7 @@ s32 func_801A14D8(u8 *a0) {
     return d2 / 2;
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1530(u8 *arg0) {
@@ -317,7 +331,11 @@ s16 func_801A1530(u8 *arg0) {
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A1554(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];

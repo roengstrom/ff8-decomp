@@ -108,6 +108,7 @@ void func_801A09DC(void) {
     D_801F5784 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F5768;
     extern s32 D_801F5784;
@@ -184,6 +185,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801F5810);
+    base = D_801F5810;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -201,8 +203,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 extern u8 D_801F5810[];
@@ -1139,6 +1150,7 @@ void func_801A8110(void) {
     D_801F5784 += 4;
 }
 
+
 extern s32 D_801F5784;
 
 void func_801A8150(void) {
@@ -1231,6 +1243,18 @@ extern s32 D_801F5784;
 
 void func_801A8330(void) {
     u16 temp = *(u16 *)(D_801F5768 + 0x4A);
+
+    if (temp & 0x8000) {
+        *(u8 *)(D_801F5780 + 0x1B) = **(u8 **)(D_801F576C__b3w5 + 0xC0);
+    } else if (temp & 0x1000) {
+        *(u8 *)(D_801F5780 + 0x1B) = *(u8 *)(D_801F5784 + 2);
+        D_801F5784 += 2;
+    } else {
+        *(u8 *)(D_801F5780 + 0x1B) = *(u8 *)(D_801F5774 + 0x48);
+    }
+    D_801F5784 += 2;
+}
+
 
     if (temp & 0x8000) {
         *(u8 *)(D_801F5780 + 0x1B) = **(u8 **)(D_801F576C__b3w5 + 0xC0);

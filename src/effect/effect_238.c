@@ -3,6 +3,9 @@
  * @brief Breath
  */
 #include "common.h"
+extern s32 D_801DA3B8__b4 __asm__("D_801E7514");
+extern void (*D_801AEC4C[])(void);
+extern void func_801AB54C__call(u8 *, u8 *, s32) __asm__("func_801AB54C");
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801E7510;
@@ -113,6 +116,7 @@ void func_801A09DC(void) {
     D_801E7514 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E74F8;
     extern s32 D_801E7514;
@@ -187,6 +191,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801E75A0);
+    base = D_801E75A0;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -204,7 +209,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1144,6 +1157,7 @@ void func_801A7990(void) {
     D_801E7514 += 4;
 }
 
+
 extern s32 D_801E7514;
 
 void func_801A79D0(void) {
@@ -1794,6 +1808,13 @@ extern s32 D_801E7514;
 void func_801AB8CC(void) {
     register u32 h asm("v0");
     register s32 v asm("a0");
+    h = *(u16 *)(D_801E74F8 + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801E7510 + 0xDE) = v;
+    else *(s8 *)(D_801E7510 + 0xDE) = *(u8 *)(D_801E7510 + 0xDE) | v;
+    D_801E7514 += 2;
+}
+
 
     h = *(u16 *)(D_801E74F8 + 0x4A);
     v = h >> 9;

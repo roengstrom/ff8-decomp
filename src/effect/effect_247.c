@@ -108,6 +108,7 @@ void func_801A09DC(void) {
     D_801F07FC += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F07E0;
     extern s32 D_801F07FC;
@@ -180,6 +181,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801F0888);
+    base = D_801F0888;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -197,8 +199,17 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
+
 
 
 void func_801A114C(s32 arg0) {
@@ -980,6 +991,8 @@ void func_801A6A00(void) {
     *(u32 *)(e + 0x8) = 0;
 }
 
+}
+
 extern u8 *D_801F07E0;
 extern s32 D_801F07FC;
 void func_801A6A38(void) {
@@ -1135,6 +1148,7 @@ void func_801A76A8(void) {
     D_801F07FC += 4;
 }
 
+
 extern s32 D_801F07FC;
 
 void func_801A76E8(void) {
@@ -1233,6 +1247,7 @@ void func_801A78C8(void) {
     }
     D_801F07FC += 2;
 }
+
 
 extern s32 D_801F07FC;
 
@@ -1782,6 +1797,13 @@ void func_801AB4F0(void) {
 void func_801AB530(void) {
     register u32 h asm("v0");
     register s32 v asm("a0");
+    h = *(u16 *)(D_801F07E0 + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801F07F8 + 0xDE) = v;
+    else *(s8 *)(D_801F07F8 + 0xDE) = *(u8 *)(D_801F07F8 + 0xDE) | v;
+    D_801F07FC += 2;
+}
+
 
     h = *(u16 *)(D_801F07E0 + 0x4A);
     v = h >> 9;

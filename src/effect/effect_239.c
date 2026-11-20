@@ -3,6 +3,11 @@
  * @brief Ochu Dance
  */
 #include "common.h"
+extern u8 *D_801DF59C__b11 __asm__("D_801DF59C");
+extern s32 D_801DA3B8__b4 __asm__("D_801DF5A0");
+extern void (*D_801AF324[])(void);
+extern void func_801ABC44__call(u8 *, u8 *, s32) __asm__("func_801ABC44");
+extern s32 func_800BC060(u16 *, s32, s32, s32);
 
 extern u8 *func_801A13B4(u16);
 extern u8 *D_801DF59C__b11 __asm__("D_801DF59C");
@@ -99,6 +104,7 @@ void func_801A09DC(void) {
     D_801DF5A0 += 2;
 }
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DF584;
     extern s32 D_801DF5A0;
@@ -169,6 +175,7 @@ void func_801A10EC(s32 arg0) {
 
     i = 0;
     base = ((u8 *)D_801DF62C);
+    base = D_801DF62C;
 loop:
     c = base[i];
     if (c == 0xFF) return;
@@ -186,7 +193,15 @@ shift:
         goto shift;
     }
     base[i] = c2;
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
     return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1097,7 +1112,6 @@ void func_801A77F4(void) {
     D_801DF5A0 += 2;
     *(u16 *)(p + 0x46) = v;
 }
-
 extern u8* D_801DF580;
 void func_801A789C(void) {
     *(u8*)(*(u8**)(D_801DF580 + 0x44) + 0x37) = 2;
@@ -1214,12 +1228,14 @@ void func_801A813C(void) {
     D_801DF5A0 += 4;
 }
 
+
 extern s32 D_801DF5A0;
 
 void func_801A817C(void) {
     D_801DF5A0 += 4;
 }
 
+extern u8 * D_801DF590;
 extern s32 D_801DF5A0;
 
 void func_801A8194(void) {
@@ -1311,6 +1327,7 @@ void func_801A835C(void) {
     }
     D_801DF5A0 += 2;
 }
+
 
 extern s32 D_801DF5A0;
 
