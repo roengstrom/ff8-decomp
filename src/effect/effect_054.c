@@ -424,6 +424,16 @@ void func_801A12AC(u8 *arg0, u8 *arg1, u8 *arg2) {
 
 
 
+    return diff / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
+
 s32 func_801A12FC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 a = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
@@ -756,7 +766,36 @@ s32 func_801A527C(u8 *particle, u8 *step) {
 }
 
 
-__asm__(".globl func_801A5328\nfunc_801A5328:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801D\n\t.word 0x8E4226B8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x080694FE\n\t.word 0x00000000\n\t.L801A5378:\n\t.word 0x02202021\n\t.word 0x0C0691BD\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06949F\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C068FBB\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C0691FA\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x080694FE\n\t.word 0xA62201CA\n\t.L801A53C0:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x080694FE\n\t.word 0xA62201CC\n\t.L801A53D4:\n\t.word 0x0C069F6C\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E4326B8\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A53F8:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+void func_801A5328(u8 *arg0) {
+    extern u8 *D_801D26B8;
+    extern void func_801A3EEC(u8 *, u8 *);
+    extern void func_801A46F4(u8 *, u8 *);
+    extern void func_801A47E8(u8 *, u8 *);
+    extern void func_801A7DB0(u8 *);
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D26B8 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A46F4(arg0, step);
+        if (func_801A527C(arg0, step) == 0) {
+            func_801A3EEC(arg0, step);
+            func_801A47E8(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A7DB0(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D26B8 + 0x16) = *(u16 *)(D_801D26B8 + 0x16) - 1;
+        return;
+    }
+}
 
 typedef struct {
     u8 pad[8];

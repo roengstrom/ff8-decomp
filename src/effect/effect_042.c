@@ -3,6 +3,7 @@
  * @brief Shoot
  */
 #include "common.h"
+#include "effect.h"
 
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,17 @@ void func_801ADEC0(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801ADEF4\nfunc_801ADEF4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x86420024\n\t.word 0x00000000\n\t.word 0x2842007D\n\t.word 0x14400028\n\t.word 0x00000000\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x10400017\n\t.word 0x00008021\n\t.word 0x02008821\n\t.L801ADF50:\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C440008\n\t.word 0x26100001\n\t.word 0x0C02FF87\n\t.word 0x00912021\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x0202102A\n\t.word 0x1440FFEC\n\t.word 0x26310018\n\t.L801ADFA4:\n\t.word 0x96420026\n\t.word 0x92430029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6420026\n\t.word 0xA2430029\n\t.L801ADFBC:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE4 */
+void func_801ADEF4(EffectEntity *arg0) {
+    s32 i;
+
+    if (arg0->unk024 >= 125) {
+        for (i = 0; i < arg0->animSet->anims[arg0->unk02A].unk010; i++) {
+            func_800BFE1C(&arg0->animSet->anims[arg0->unk02A].parts[i]);
+        }
+        arg0->flags |= EFFECT_FLAG_STOP;
+        arg0->pc++;
+    }
+}
 
 void func_801ADFD8(void) {
 }

@@ -95,6 +95,12 @@ void func_801A0398(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -445,6 +451,9 @@ void func_801A16BC(u8 *arg0, u8 *arg1) {
 void func_801A16BC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A16BC(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A1550(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -524,6 +533,12 @@ s32 func_801A19E8(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
 s16 func_801A1A8C(u8 *arg0) {
@@ -1595,7 +1610,6 @@ s32 func_801AD73C(u8 *arg0) {
 extern void func_801AD0A4(void *, void *, void *);
 extern s32 func_801AC90C;
 extern s32 D_801D9F10;
-
 s32 func_801AD73C(u8 *arg0) {
     Work sp10;
 
@@ -1792,6 +1806,9 @@ void func_801AE0B8(void) {
     D_801D955C->unk164 = 0;
 }
 void func_801AE0C8(void) {
+    D_801D955C->unk164 = 0;
+}
+void func_801AE0D8(void) {
     D_801D955C->unk164 = 0;
 }
 void func_801AE0D8(void) {

@@ -83,8 +83,62 @@ typedef struct {
     /* 0x34 */ u8 pad034[0x58 - 0x34];
 } EffectPrimBuild; /* 0x58 */
 
+/** @brief A prim's UV pair and the id that shares its word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} EffectPrimUV; /* 0x4 */
+
+/** @brief The textured quad an emitter writes; eleven words including its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ EffectPrimUV uv1;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+    /* 0x1C */ EffectPrimUV uv2;
+    /* 0x20 */ u16 x3;
+    /* 0x22 */ u16 y3;
+    /* 0x24 */ EffectPrimUV uv3;
+} EffectTexQuad; /* 0x28 */
+
+/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
 typedef struct {
     /* 0x00 */ u32 colour;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u16 idx3;
+    /* 0x0C */ u32 uv0;
+    /* 0x10 */ u32 uv1;
+    /* 0x14 */ u32 uv23;
+} EffectEmitTexQuad; /* 0x18 */
+
+/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ u32 rgb1;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ u32 rgb2;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+} EffectGouraudTri; /* 0x1C */
+
+/** @brief One gouraud triangle in the mesh stream: three corner colours. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -132,6 +186,7 @@ typedef struct {
 } EffectEmitTexQuad; /* 0x18 */
 
 /** @brief The gouraud triangle an emitter writes; eight words including its tag. */
+/** @brief The gouraud textured quad an emitter writes; fourteen words. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb0;
@@ -243,9 +298,18 @@ EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             tri++;
         } while (i < count);
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
     }
     s->cursor = (s32 *)tri;
     return prim;
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[0][0] = 4096;
+    m->m[1][1] = cos;
+    m->m[2][1] = -sin;
+    m->m[1][2] = sin;
+    m->m[2][2] = cos;
 }
 
 #define EFFECT_CLIP_X3 0x8
@@ -1507,6 +1571,21 @@ void func_801A32BC(u8 *arg0) {
     D_801A8004 = 0;
 void func_801A32FC(void) {
     TElemC *e = (TElemC *)(D_801B8C44 + 8 + D_801B8C44[4] * 8);
+
+    if (e->unk0 < 3) {
+        func_800BB084(e->unk4);
+        D_801B8C44[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B8C44[2] = 0;
+        func_800C49A8(e->unk4, D_801B8C44 + 2);
+        D_801B8C44[1] = *(u8 *)e - 3;
+    } else {
+        D_801B8C44[1] = 0;
+    }
+    D_801B8C44[4]++;
+    D_801B8C44[0] = 0;
+}
+
 
     if (e->unk0 < 3) {
         func_800BB084(e->unk4);

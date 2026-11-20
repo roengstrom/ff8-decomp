@@ -44,6 +44,31 @@ typedef struct {
 } EffectQuad; /* 0x18 */
 
 /** @brief One flat quad in the mesh stream: a colour and four vertex slots. */
+/** @brief One UV pair and its page/CLUT id in the same word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} TexTriUV; /* 0x4 */
+
+/** @brief The textured triangle an emitter writes. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ TexTriUV uv0;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ TexTriUV uv1;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+    /* 0x1C */ TexTriUV uv2;
+} TexTriPrim; /* 0x20 */
+
+/** @brief One textured triangle in the mesh stream. */
 typedef struct {
     /* 0x00 */ u32 colour;
     /* 0x04 */ u16 idx0;
@@ -63,6 +88,7 @@ typedef union {
 } TexTriUV; /* 0x4 */
 
 /** @brief The textured triangle an emitter writes. */
+/** @brief The textured quad an emitter writes; eleven words including its tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -2155,6 +2181,425 @@ EffectTri *func_801A1C88(EffectPrimBuild *prim, u32 *ot, s32 otShift,
     return head;
 }
 
+/** @brief The gouraud textured quad an emitter writes; fourteen words. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u32 rgb1;
+    /* 0x14 */ u16 x1;
+    /* 0x16 */ u16 y1;
+    /* 0x18 */ EffectPrimUV uv1;
+    /* 0x1C */ u32 rgb2;
+    /* 0x20 */ u16 x2;
+    /* 0x22 */ u16 y2;
+    /* 0x24 */ EffectPrimUV uv2;
+    /* 0x28 */ u32 rgb3;
+    /* 0x2C */ u16 x3;
+    /* 0x2E */ u16 y3;
+    /* 0x30 */ EffectPrimUV uv3;
+} EffectGouraudTexQuad; /* 0x34 */
+
+/** @brief One gouraud textured quad in the mesh stream. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u16 idx3;
+    /* 0x0C */ u32 uv0;
+    /* 0x10 */ u32 uv1;
+    /* 0x14 */ u32 uv23;
+    /* 0x18 */ u32 colour1;
+    /* 0x1C */ u32 colour2;
+    /* 0x20 */ u32 colour3;
+} EffectEmitGouraudTexQuad; /* 0x24 */
+
+EffectTri *func_801A10DC(EffectPrimBuild *s, u32 *ot, s32 otShift,
+                            EffectTri *poly) {
+    EffectEmitGouraudQuad *quad;
+    EffectGouraudQuad *prim;
+    s32 *cursor;
+    s32 *next;
+    u32 *verts;
+    u32 colour;
+    s32 count;
+    s32 reject;
+    s32 i;
+
+    i = 0;
+    prim = (EffectGouraudQuad *)poly;
+    cursor = s->cursor;
+    verts = s->verts;
+    count = cursor[0];
+    next = cursor + 1;
+    s->cursor = next;
+    quad = (EffectEmitGouraudQuad *)next;
+    if (count > 0) {
+        do {
+            gte_ldv3(&verts[quad->idx0], &verts[quad->idx1],
+                     &verts[quad->idx2]);
+            gte_rtpt();
+            setlen(prim, 8);
+            colour = quad->colour0;
+            prim->rgb0 = colour;
+            if (s->flags & EFFECT_EMIT_G_SEMITRANS) {
+                prim->rgb0 = colour | EFFECT_PRIM_CODE(2);
+            }
+            if (s->flags & EFFECT_EMIT_G_OPAQUE) {
+                prim->rgb0 &= ~EFFECT_PRIM_CODE(2);
+            }
+            gte_stflg(&s->gteFlag);
+            if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {
+                gte_nclip();
+                reject = 0;
+                gte_stopz(&s->nclip);
+                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {
+                    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);
+                    gte_ldv0(&verts[quad->idx3]);
+                    gte_rtps();
+                    if (prim->x0 >= EFFECT_EMIT_CLIP_X) {
+                        reject = EFFECT_CLIP_X0;
+                    }
+                    if (prim->x1 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X1;
+                    }
+                    if (prim->x2 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X2;
+                    }
+                    if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y0;
+                    }
+                    if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y1;
+                    }
+                    if (prim->y2 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y2;
+                    }
+                    gte_stsxy(&prim->x3);
+                    gte_avsz4();
+                    if (prim->x3 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X3;
+                    }
+                    if (prim->y3 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y3;
+                    }
+                    if ((reject & EFFECT_CLIP_QUAD_X) != EFFECT_CLIP_QUAD_X &&
+                        (reject & EFFECT_CLIP_QUAD_Y) != EFFECT_CLIP_QUAD_Y) {
+                        gte_stotz(&s->otz);
+                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {
+                            gte_ldrgb3(&quad->colour1, &quad->colour2,
+                                       &quad->colour3);
+                            gte_lddp(s->depth);
+                            gte_dpct();
+                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb3);
+                            gte_ldrgb(&prim->rgb0);
+                            gte_dpcs();
+                            gte_strgb(&prim->rgb0);
+                        } else {
+                            prim->rgb1 = quad->colour1;
+                            prim->rgb2 = quad->colour2;
+                            prim->rgb3 = quad->colour3;
+                        }
+                        s->otz += s->unk018;
+                        if (s->otz < 0) {
+                            s->otz = 0;
+                        }
+                        addPrim(&ot[s->otz >> otShift], prim);
+                        prim++;
+                    }
+                }
+            }
+            do {
+                i++;
+            } while (0);
+            quad++;
+        } while (i < count);
+    }
+    s->cursor = (s32 *)quad;
+    return (EffectTri *)prim;
+}
+
+EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
+                            EffectTri *poly) {
+    EffectEmitGouraudTexTri *tri;
+    EffectGouraudTexTri *prim;
+    s32 *cursor;
+    s32 *next;
+    u32 *verts;
+    u32 colour;
+    s32 count;
+    s32 reject;
+    s32 i;
+
+    i = 0;
+    prim = (EffectGouraudTexTri *)poly;
+    cursor = s->cursor;
+    verts = s->verts;
+    count = cursor[0];
+    next = cursor + 1;
+    s->cursor = next;
+    tri = (EffectEmitGouraudTexTri *)next;
+    if (count > 0) {
+        do {
+            do {
+                gte_ldv3(&verts[tri->idx0], &verts[tri->idx1],
+                         &verts[(u16)tri->idx2uv2]);
+            } while (0);
+            gte_rtpt();
+            setlen(prim, 9);
+            colour = tri->colour0;
+            prim->rgb0 = colour;
+            if (s->flags & EFFECT_EMIT_G_SEMITRANS) {
+                prim->rgb0 = colour | EFFECT_PRIM_CODE(2);
+            }
+            if (s->flags & EFFECT_EMIT_G_OPAQUE) {
+                prim->rgb0 &= ~EFFECT_PRIM_CODE(2);
+            }
+            prim->uv0.word = tri->uv0;
+            prim->uv1.word = tri->uv1;
+            prim->uv2.word = tri->idx2uv2 >> 16;
+            gte_stflg(&s->gteFlag);
+            if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {
+                gte_nclip();
+                if (s->flags & EFFECT_EMIT_TPAGE_ADD) {
+                    prim->uv1.h.id = prim->uv1.h.id + s->tpage;
+                } else if (s->flags & EFFECT_EMIT_TPAGE_SET) {
+                    prim->uv1.h.id = s->tpage;
+                }
+                if (s->flags & EFFECT_EMIT_CLUT_ADD) {
+                    prim->uv0.h.id = prim->uv0.h.id + s->clut;
+                } else if (s->flags & EFFECT_EMIT_CLUT_SET) {
+                    prim->uv0.h.id = s->clut;
+                }
+                reject = 0;
+                gte_stopz(&s->nclip);
+                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {
+                    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);
+                    gte_avsz3();
+                    if (prim->x0 >= EFFECT_EMIT_CLIP_X) {
+                        reject = EFFECT_CLIP_X0;
+                    }
+                    if (prim->x1 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X1;
+                    }
+                    if (prim->x2 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X2;
+                    }
+                    if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y0;
+                    }
+                    if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y1;
+                    }
+                    if (prim->y2 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y2;
+                    }
+                    if ((reject & EFFECT_CLIP_TRI_X) != EFFECT_CLIP_TRI_X &&
+                        (reject & EFFECT_CLIP_TRI_Y) != EFFECT_CLIP_TRI_Y) {
+                        gte_stotz(&s->otz);
+                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {
+                            gte_ldrgb3(&tri->colour1, &tri->colour2,
+                                       &prim->rgb0);
+                            gte_lddp(s->depth);
+                            gte_dpct();
+                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb0);
+                        } else {
+                            prim->rgb1 = tri->colour1;
+                            prim->rgb2 = tri->colour2;
+                        }
+                        s->otz += s->unk018;
+                        if (s->otz < 0) {
+                            s->otz = 0;
+                        }
+                        addPrim(&ot[s->otz >> otShift], prim);
+                        prim++;
+                    }
+                }
+            }
+            do {
+                i++;
+            } while (0);
+            tri++;
+        } while (i < count);
+    }
+    s->cursor = (s32 *)tri;
+    return (EffectTri *)prim;
+}
+
+EffectTri *func_801A1840(EffectPrimBuild *s, u32 *ot, s32 otShift,
+                            EffectTri *poly) {
+    EffectEmitGouraudTexQuad *quad;
+    EffectGouraudTexQuad *prim;
+    s32 *cursor;
+    s32 *next;
+    u32 *verts;
+    u32 colour;
+    u32 uv;
+    s32 count;
+    s32 reject;
+    s32 i;
+
+    i = 0;
+    prim = (EffectGouraudTexQuad *)poly;
+    cursor = s->cursor;
+    verts = s->verts;
+    count = cursor[0];
+    next = cursor + 1;
+    s->cursor = next;
+    quad = (EffectEmitGouraudTexQuad *)next;
+    if (count > 0) {
+        do {
+            gte_ldv3(&verts[quad->idx0], &verts[quad->idx1],
+                     &verts[quad->idx2]);
+            gte_rtpt();
+            setlen(prim, 0xC);
+            colour = quad->colour0;
+            prim->rgb0 = colour;
+            if (s->flags & EFFECT_EMIT_G_SEMITRANS) {
+                prim->rgb0 = colour | EFFECT_PRIM_CODE(2);
+            }
+            if (s->flags & EFFECT_EMIT_G_OPAQUE) {
+                prim->rgb0 &= ~EFFECT_PRIM_CODE(2);
+            }
+            prim->uv0.word = quad->uv0;
+            prim->uv1.word = quad->uv1;
+            uv = quad->uv23;
+            prim->uv2.word = uv;
+            prim->uv3.word = uv >> 16;
+            gte_stflg(&s->gteFlag);
+            if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {
+                gte_nclip();
+                if (s->flags & EFFECT_EMIT_TPAGE_ADD) {
+                    prim->uv1.h.id = prim->uv1.h.id + s->tpage;
+                } else if (s->flags & EFFECT_EMIT_TPAGE_SET) {
+                    prim->uv1.h.id = s->tpage;
+                }
+                if (s->flags & EFFECT_EMIT_CLUT_ADD) {
+                    prim->uv0.h.id = prim->uv0.h.id + s->clut;
+                } else if (s->flags & EFFECT_EMIT_CLUT_SET) {
+                    prim->uv0.h.id = s->clut;
+                }
+                reject = 0;
+                gte_stopz(&s->nclip);
+                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {
+                    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);
+                    gte_ldv0(&verts[quad->idx3]);
+                    gte_rtps();
+                    if (prim->x0 >= EFFECT_EMIT_CLIP_X) {
+                        reject = EFFECT_CLIP_X0;
+                    }
+                    if (prim->x1 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X1;
+                    }
+                    if (prim->x2 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X2;
+                    }
+                    if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y0;
+                    }
+                    if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y1;
+                    }
+                    if (prim->y2 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y2;
+                    }
+                    gte_stsxy(&prim->x3);
+                    gte_avsz4();
+                    if (prim->x3 >= EFFECT_EMIT_CLIP_X) {
+                        reject |= EFFECT_CLIP_X3;
+                    }
+                    if (prim->y3 >= EFFECT_EMIT_CLIP_Y) {
+                        reject |= EFFECT_CLIP_Y3;
+                    }
+                    if ((reject & EFFECT_CLIP_QUAD_X) != EFFECT_CLIP_QUAD_X &&
+                        (reject & EFFECT_CLIP_QUAD_Y) != EFFECT_CLIP_QUAD_Y) {
+                        gte_stotz(&s->otz);
+                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {
+                            gte_ldrgb3(&quad->colour1, &quad->colour2,
+                                       &quad->colour3);
+                            gte_lddp(s->depth);
+                            gte_dpct();
+                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb3);
+                            gte_ldrgb(&prim->rgb0);
+                            gte_dpcs();
+                            gte_strgb(&prim->rgb0);
+                        } else {
+                            prim->rgb1 = quad->colour1;
+                            prim->rgb2 = quad->colour2;
+                            prim->rgb3 = quad->colour3;
+                        }
+                        s->otz += s->unk018;
+                        if (s->otz < 0) {
+                            s->otz = 0;
+                        }
+                        addPrim(&ot[s->otz >> otShift], prim);
+                        prim++;
+                    }
+                }
+            }
+            do {
+                i++;
+            } while (0);
+            quad++;
+        } while (i < count);
+    }
+    s->cursor = (s32 *)quad;
+    return (EffectTri *)prim;
+}
+
+EffectTri *func_801A1C88(EffectPrimBuild *prim, u32 *ot, s32 otShift,
+                            EffectTri *head) {
+    if (!(prim->flags & 0x2000)) {
+        prim->verts = (u32 *)(prim->stream + 2);
+    }
+    prim->cursor = (s32 *)((u8 *)prim->stream + prim->stream[0]);
+    gte_ldfcb(prim->r, prim->g, prim->b);
+    if (*prim->cursor != 0) {
+        head = func_801A0020(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A0308(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A0648(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A09D4(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A0DB8(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A10DC(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A1480(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    if (*prim->cursor != 0) {
+        head = func_801A1840(prim, ot, otShift, head);
+    } else {
+        prim->cursor++;
+    }
+    return head;
+}
+
 __asm__(".globl func_801A1EB4\nfunc_801A1EB4:\n\t.word 0x27BDFFE8\n\t.word 0x00805021\n\t.word 0xAFB20008\n\t.word 0x00A09021\n\t.word 0xAFB3000C\n\t.word 0x00C09821\n\t.word 0x0000C021\n\t.word 0xAFB40010\n\t.word 0xAFB10004\n\t.word 0xAFB00000\n\t.word 0x8D430020\n\t.word 0x8D4E0004\n\t.word 0x24620004\n\t.word 0x8C700000\n\t.word 0x00407821\n\t.word 0x1A0000C7\n\t.word 0xAD4F0020\n\t.word 0x24110001\n\t.word 0x3C0B00FF\n\t.word 0x356BFFFF\n\t.word 0x3C19FF00\n\t.word 0x246D000C\n\t.word 0x24E9FFE4\n\t.L801A1F10:\n\t.word 0x95A4FFFC\n\t.word 0x95A3FFFE\n\t.word 0x95A20000\n\t.word 0x00042080\n\t.word 0x01C42021\n\t.word 0x00031880\n\t.word 0x01C31821\n\t.word 0x00021080\n\t.word 0x01C21021\n\t.word 0xC8800000\n\t.word 0xC8810004\n\t.word 0xC8620000\n\t.word 0xC8630004\n\t.word 0xC8440000\n\t.word 0xC8450004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A280030\n\t.word 0x24020004\n\t.word 0xA122001F\n\t.word 0x8DE30000\n\t.word 0x00000000\n\t.word 0xAD230020\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x3C020200\n\t.word 0x00621025\n\t.word 0xAD220020\n\t.L801A1F88:\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x10400005\n\t.word 0x3C03FDFF\n\t.word 0x8D220020\n\t.word 0x3463FFFF\n\t.word 0x00431024\n\t.word 0xAD220020\n\t.L801A1FAC:\n\t.word 0x25420030\n\t.word 0x484CF800\n\t.word 0x00000000\n\t.word 0xAC4C0000\n\t.word 0x8D420030\n\t.word 0x3C030006\n\t.word 0x00431024\n\t.word 0x1440008C\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B400006\n\t.word 0x00002821\n\t.word 0x25420024\n\t.word 0xE8580000\n\t.word 0x8D420024\n\t.word 0x00000000\n\t.word 0x04410006\n\t.word 0x24E40008\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420010\n\t.word 0x1040007D\n\t.word 0x00000000\n\t.L801A200C:\n\t.word 0x24E3000C\n\t.word 0x24E20010\n\t.word 0xE88C0000\n\t.word 0xE86D0000\n\t.word 0xE84E0000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B58002D\n\t.word 0x95220024\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24050001\n\t.L801A2044:\n\t.word 0x95220028\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50002\n\t.L801A205C:\n\t.word 0x9522002C\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50004\n\t.L801A2074:\n\t.word 0x95220026\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50010\n\t.L801A208C:\n\t.word 0x9522002A\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50020\n\t.L801A20A4:\n\t.word 0x9522002E\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400003\n\t.word 0x30A30007\n\t.word 0x34A50040\n\t.word 0x30A30007\n\t.L801A20C0:\n\t.word 0x24020007\n\t.word 0x1062004D\n\t.word 0x30A30070\n\t.word 0x24020070\n\t.word 0x1062004A\n\t.word 0x2542002C\n\t.word 0xE8470000\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x10400009\n\t.word 0x24E20004\n\t.word 0xC8460000\n\t.word 0x8D54000C\n\t.word 0x00000000\n\t.word 0x48944000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A780010\n\t.word 0xE8560000\n\t.L801A2110:\n\t.word 0x8D43002C\n\t.word 0x8D420018\n\t.word 0x00000000\n\t.word 0x00621821\n\t.word 0x04610002\n\t.word 0xAD43002C\n\t.word 0xAD40002C\n\t.L801A212C:\n\t.word 0x00E02821\n\t.word 0x24E70014\n\t.word 0x00E04021\n\t.word 0x2529001C\n\t.word 0x24E70008\n\t.word 0x3C02E100\n\t.word 0x34420220\n\t.word 0x3C06E100\n\t.word 0x8D44002C\n\t.word 0x34C60240\n\t.word 0xA1110003\n\t.word 0x8D030000\n\t.word 0x00AB2824\n\t.word 0xAD020004\n\t.word 0x02642007\n\t.word 0x00042080\n\t.word 0x02442021\n\t.word 0x8C820000\n\t.word 0x00791824\n\t.word 0x004B1024\n\t.word 0x00621825\n\t.word 0x010B1024\n\t.word 0xAD030000\n\t.word 0x8C830000\n\t.word 0x00E04021\n\t.word 0x00791824\n\t.word 0x00621825\n\t.word 0xAC830000\n\t.word 0x8D220000\n\t.word 0x006B1824\n\t.word 0x00591024\n\t.word 0x00431025\n\t.word 0xAD220000\n\t.word 0x8C820000\n\t.word 0x24E70008\n\t.word 0x00591024\n\t.word 0x00451025\n\t.word 0xAC820000\n\t.word 0xA1110003\n\t.word 0x8D030000\n\t.word 0x25290008\n\t.word 0xAD060004\n\t.word 0x8C820000\n\t.word 0x00791824\n\t.word 0x004B1024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x8C830000\n\t.word 0x010B1024\n\t.word 0x00791824\n\t.word 0x00621825\n\t.word 0xAC830000\n\t.L801A21FC:\n\t.word 0x27180001\n\t.word 0x25AD000C\n\t.word 0x0310102A\n\t.word 0x1440FF41\n\t.word 0x25EF000C\n\t.L801A2210:\n\t.word 0xAD4F0020\n\t.word 0x00E01021\n\t.word 0x8FB40010\n\t.word 0x8FB3000C\n\t.word 0x8FB20008\n\t.word 0x8FB10004\n\t.word 0x8FB00000\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x384 */
 
 __asm__(".globl func_801A2238\nfunc_801A2238:\n\t.word 0x27BDFFE8\n\t.word 0x00805021\n\t.word 0xAFB20008\n\t.word 0x00A09021\n\t.word 0xAFB3000C\n\t.word 0x00C09821\n\t.word 0x0000C021\n\t.word 0xAFB40010\n\t.word 0xAFB10004\n\t.word 0xAFB00000\n\t.word 0x8D430020\n\t.word 0x8D4E0004\n\t.word 0x24620004\n\t.word 0x8C700000\n\t.word 0x00407821\n\t.word 0x1A0000DD\n\t.word 0xAD4F0020\n\t.word 0x24110001\n\t.word 0x3C0B00FF\n\t.word 0x356BFFFF\n\t.word 0x3C19FF00\n\t.word 0x246D000E\n\t.word 0x24E9FFE0\n\t.L801A2294:\n\t.word 0x95A4FFFA\n\t.word 0x95A3FFFC\n\t.word 0x95A2FFFE\n\t.word 0x00042080\n\t.word 0x01C42021\n\t.word 0x00031880\n\t.word 0x01C31821\n\t.word 0x00021080\n\t.word 0x01C21021\n\t.word 0xC8800000\n\t.word 0xC8810004\n\t.word 0xC8620000\n\t.word 0xC8630004\n\t.word 0xC8440000\n\t.word 0xC8450004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A280030\n\t.word 0x24020005\n\t.word 0xA1220023\n\t.word 0x8DE30000\n\t.word 0x00000000\n\t.word 0xAD230024\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x3C020200\n\t.word 0x00621025\n\t.word 0xAD220024\n\t.L801A230C:\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x10400005\n\t.word 0x3C03FDFF\n\t.word 0x8D220024\n\t.word 0x3463FFFF\n\t.word 0x00431024\n\t.word 0xAD220024\n\t.L801A2330:\n\t.word 0x25420030\n\t.word 0x484CF800\n\t.word 0x00000000\n\t.word 0xAC4C0000\n\t.word 0x8D420030\n\t.word 0x3C030006\n\t.word 0x00431024\n\t.word 0x144000A2\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B400006\n\t.word 0x00002821\n\t.word 0x25420024\n\t.word 0xE8580000\n\t.word 0x8D420024\n\t.word 0x00000000\n\t.word 0x04410006\n\t.word 0x24E40008\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420010\n\t.word 0x10400093\n\t.word 0x00000000\n\t.L801A2390:\n\t.word 0x24E3000C\n\t.word 0x24E20010\n\t.word 0xE88C0000\n\t.word 0xE86D0000\n\t.word 0xE84E0000\n\t.word 0x95A20000\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x01C21021\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A180001\n\t.word 0x95220028\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24050001\n\t.L801A23E0:\n\t.word 0x9522002C\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50002\n\t.L801A23F8:\n\t.word 0x95220030\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50004\n\t.L801A2410:\n\t.word 0x9522002A\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50010\n\t.L801A2428:\n\t.word 0x9522002E\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50020\n\t.L801A2440:\n\t.word 0x95220032\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x24E20014\n\t.word 0x34A50040\n\t.L801A2458:\n\t.word 0xE84E0000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B68002E\n\t.word 0x95220034\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34A50008\n\t.L801A2480:\n\t.word 0x95220036\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400003\n\t.word 0x30A3000F\n\t.word 0x34A50080\n\t.word 0x30A3000F\n\t.L801A249C:\n\t.word 0x2402000F\n\t.word 0x1062004D\n\t.word 0x30A300F0\n\t.word 0x240200F0\n\t.word 0x1062004A\n\t.word 0x2542002C\n\t.word 0xE8470000\n\t.word 0x8D42001C\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x10400009\n\t.word 0x24E20004\n\t.word 0xC8460000\n\t.word 0x8D54000C\n\t.word 0x00000000\n\t.word 0x48944000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A780010\n\t.word 0xE8560000\n\t.L801A24EC:\n\t.word 0x8D43002C\n\t.word 0x8D420018\n\t.word 0x00000000\n\t.word 0x00621821\n\t.word 0x04610002\n\t.word 0xAD43002C\n\t.word 0xAD40002C\n\t.L801A2508:\n\t.word 0x00E02821\n\t.word 0x24E70018\n\t.word 0x00E04021\n\t.word 0x25290020\n\t.word 0x24E70008\n\t.word 0x3C02E100\n\t.word 0x34420220\n\t.word 0x3C06E100\n\t.word 0x8D44002C\n\t.word 0x34C60240\n\t.word 0xA1110003\n\t.word 0x8D030000\n\t.word 0x00AB2824\n\t.word 0xAD020004\n\t.word 0x02642007\n\t.word 0x00042080\n\t.word 0x02442021\n\t.word 0x8C820000\n\t.word 0x00791824\n\t.word 0x004B1024\n\t.word 0x00621825\n\t.word 0x010B1024\n\t.word 0xAD030000\n\t.word 0x8C830000\n\t.word 0x00E04021\n\t.word 0x00791824\n\t.word 0x00621825\n\t.word 0xAC830000\n\t.word 0x8D220000\n\t.word 0x006B1824\n\t.word 0x00591024\n\t.word 0x00431025\n\t.word 0xAD220000\n\t.word 0x8C820000\n\t.word 0x24E70008\n\t.word 0x00591024\n\t.word 0x00451025\n\t.word 0xAC820000\n\t.word 0xA1110003\n\t.word 0x8D030000\n\t.word 0x25290008\n\t.word 0xAD060004\n\t.word 0x8C820000\n\t.word 0x00791824\n\t.word 0x004B1024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x8C830000\n\t.word 0x010B1024\n\t.word 0x00791824\n\t.word 0x00621825\n\t.word 0xAC830000\n\t.L801A25D8:\n\t.word 0x27180001\n\t.word 0x25AD000C\n\t.word 0x0310102A\n\t.word 0x1440FF2B\n\t.word 0x25EF000C\n\t.L801A25EC:\n\t.word 0xAD4F0020\n\t.word 0x00E01021\n\t.word 0x8FB40010\n\t.word 0x8FB3000C\n\t.word 0x8FB20008\n\t.word 0x8FB10004\n\t.word 0x8FB00000\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3DC */
@@ -2472,6 +2917,21 @@ void func_801A5478(void) {
 }
 
 
+    if (e->unk0 < 3) {
+        func_800BB084_b14(e->unk4);
+        D_801B8CDC[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B8CDC[2] = 0;
+        func_800C49A8_b14(e->unk4, D_801B8CDC + 2);
+        D_801B8CDC[1] = *(u8 *)e - 3;
+    } else {
+        D_801B8CDC[1] = 0;
+    }
+    D_801B8CDC[4]++;
+    D_801B8CDC[0] = 0;
+}
+
+
 void func_801A5478(void) {
     TElemC *e = (TElemC *)(D_801B8CDC + 8 + D_801B8CDC[4] * 8);
 
@@ -2563,10 +3023,21 @@ void func_801A57DC(void) {
 
 
 
+
 void func_801A5814(void) {
     s32 var_a1;
     u16 *var_a0;
     u16 temp_v1;
+    if (arg0 < arg4) {
+        return D_801B8C14 = (s32)func_801A58A8(arg1, arg2, arg3, ((s32)((arg0 + 1) << 0xC)) / arg4, (u8 *)D_801B8C14);
+    } else if (arg0 >= (arg5 + arg4)) {
+        new_var = (arg5 + arg4) - 1;
+        return D_801B8C14 = (s32)func_801A58A8(arg1, arg2, arg3, 0x1000 - (((arg0 - new_var) << 0xC) / arg6), (u8 *)D_801B8C14);
+    } else {
+        return D_801B8C14 = (s32)func_801A58A8(arg1, arg2, arg3, 0x1000, (u8 *)D_801B8C14);
+    }
+}
+
 
     var_a1 = 0;
     var_a0 = (u16 *)D_800EF2D0;
@@ -2793,4 +3264,27 @@ __asm__(".globl func_801A705C\nfunc_801A705C:\n\t.word 0x27BDFF28\n\t.word 0xAFB
 
 __asm__(".globl func_801A7DB8\nfunc_801A7DB8:\n\t.word 0x27BDFFB0\n\t.word 0xAFB60040\n\t.word 0x0080B021\n\t.word 0xAFBF004C\n\t.word 0xAFBE0048\n\t.word 0xAFB70044\n\t.word 0xAFB5003C\n\t.word 0xAFB40038\n\t.word 0xAFB30034\n\t.word 0xAFB20030\n\t.word 0xAFB1002C\n\t.word 0xAFB00028\n\t.word 0x92C2000E\n\t.word 0x00000000\n\t.word 0x1040000D\n\t.word 0x3C050001\n\t.word 0x34A5AE9C\n\t.word 0x3C04801C\n\t.word 0x3C02801C\n\t.word 0x8C438CB8\n\t.word 0x3402AE9C\n\t.word 0x00621021\n\t.word 0xAC828C14\n\t.word 0x3C02801C\n\t.word 0x00651821\n\t.word 0xAC438C18\n\t.word 0x08069F98\n\t.word 0xA2C0000E\n\t.L801A7E28:\n\t.word 0x3C030001\n\t.word 0x3463AE9C\n\t.word 0x3C050002\n\t.word 0x34A5AE9C\n\t.word 0x3C02801C\n\t.word 0x8C428CB8\n\t.word 0x3C04801C\n\t.word 0x00431821\n\t.word 0xAC838C14\n\t.word 0x3C03801C\n\t.word 0x00451021\n\t.word 0xAC628C18\n\t.word 0x24020001\n\t.word 0xA2C2000E\n\t.L801A7E60:\n\t.word 0x86C3000C\n\t.word 0x3C02801C\n\t.word 0xAC408CAC\n\t.word 0x24020001\n\t.word 0x146200B5\n\t.word 0x00000000\n\t.word 0x92C2000F\n\t.word 0x00000000\n\t.word 0x144000B5\n\t.word 0x00000000\n\t.word 0x0C0695F7\n\t.word 0xA2C3000F\n\t.word 0x0C06968D\n\t.word 0x3C11801C\n\t.word 0x0C06986F\n\t.word 0x3C10801C\n\t.word 0x8E248CB8\n\t.word 0x0C069510\n\t.word 0x24840678\n\t.word 0x26108C34\n\t.word 0x02002021\n\t.word 0x2406115C\n\t.word 0x8E258CB8\n\t.word 0x24070001\n\t.word 0x0C02CA80\n\t.word 0x24A506C0\n\t.word 0x3C04801C\n\t.word 0x24848C24\n\t.word 0x24060114\n\t.word 0x8E258CB8\n\t.word 0x0C02CA80\n\t.word 0x24070006\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A5705C\n\t.word 0x00409021\n\t.word 0x2644000C\n\t.word 0x00002821\n\t.word 0x0C068FB2\n\t.word 0x24060454\n\t.word 0x3C04801B\n\t.word 0x2484873C\n\t.word 0x24050001\n\t.word 0x0C00C24F\n\t.word 0x24060080\n\t.word 0xAE420010\n\t.word 0x24027FFF\n\t.word 0xA7A20014\n\t.word 0xA7A20012\n\t.word 0xA7A20010\n\t.word 0x3C02801C\n\t.word 0x8C438C1C\n\t.word 0x24028001\n\t.word 0xA7A2001A\n\t.word 0xA7A20018\n\t.word 0xA7A20016\n\t.word 0x8C620004\n\t.word 0x00000000\n\t.word 0x90420010\n\t.word 0x00008821\n\t.word 0x10400065\n\t.word 0xA642000E\n\t.word 0x3C02800F\n\t.word 0x2457F2D0\n\t.word 0x3C15801C\n\t.word 0x24140014\n\t.word 0x02209821\n\t.L801A7F70:\n\t.word 0x3C02801C\n\t.word 0x8C428C1C\n\t.word 0x00000000\n\t.word 0x8C420004\n\t.word 0x00000000\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x02621021\n\t.word 0x90430000\n\t.word 0x02548021\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00571021\n\t.word 0xAE020000\n\t.word 0x8843001F\n\t.word 0x9843001C\n\t.word 0x88440023\n\t.word 0x98440020\n\t.word 0xAA030007\n\t.word 0xBA030004\n\t.word 0xAA04000B\n\t.word 0xBA040008\n\t.word 0x3C02801C\n\t.word 0x24468C84\n\t.word 0x88C30003\n\t.word 0x98C30000\n\t.word 0x88C40007\n\t.word 0x98C40004\n\t.word 0xAA03000F\n\t.word 0xBA03000C\n\t.word 0xAA040013\n\t.word 0xBA040010\n\t.word 0x8E040000\n\t.word 0x0C031B7B\n\t.word 0x27A50020\n\t.word 0x87A40020\n\t.word 0x87A20010\n\t.word 0x97A30020\n\t.word 0x0082102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xA7A30010\n\t.L801A8024:\n\t.word 0x87A20016\n\t.word 0x00000000\n\t.word 0x0044102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xA7A30016\n\t.L801A803C:\n\t.word 0x87A40022\n\t.word 0x87A20012\n\t.word 0x97A30022\n\t.word 0x0082102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xA7A30012\n\t.L801A8058:\n\t.word 0x87A20018\n\t.word 0x00000000\n\t.word 0x0044102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xA7A30018\n\t.L801A8070:\n\t.word 0x87A40024\n\t.word 0x87A20014\n\t.word 0x97A30024\n\t.word 0x0082102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xA7A30014\n\t.L801A808C:\n\t.word 0x87A2001A\n\t.word 0x00000000\n\t.word 0x0044102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xA7A3001A\n\t.L801A80A4:\n\t.word 0x3C0396F9\n\t.word 0x8E020000\n\t.word 0x34636F97\n\t.word 0x00571023\n\t.word 0x00430018\n\t.word 0x00004012\n\t.word 0x00081083\n\t.word 0x28420003\n\t.word 0x14400002\n\t.word 0x24020001\n\t.word 0x2402FFFF\n\t.L801A80D0:\n\t.word 0xAEA28CB4\n\t.word 0x26940018\n\t.word 0x8642000E\n\t.word 0x26310001\n\t.word 0x0222102A\n\t.word 0x1440FFA2\n\t.word 0x26730018\n\t.L801A80EC:\n\t.word 0x3C05801C\n\t.word 0x87A20010\n\t.word 0x87A30016\n\t.word 0x87A4001A\n\t.word 0x00431021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x87A30012\n\t.word 0x00021043\n\t.word 0xA4A28C90\n\t.word 0x87A20018\n\t.word 0x24A58C90\n\t.word 0x00621821\n\t.word 0x000317C2\n\t.word 0x00621821\n\t.word 0x87A20014\n\t.word 0x00031843\n\t.word 0xA4A30002\n\t.word 0x00441021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4A20004\n\t.L801A8148:\n\t.word 0x92C2000F\n\t.word 0x00000000\n\t.word 0x1040000E\n\t.word 0x3C10801C\n\t.L801A8158:\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x3C05801C\n\t.word 0x0C06903D\n\t.word 0x24A58CBC\n\t.word 0x3C04801C\n\t.word 0x0C02CADA\n\t.word 0x24848C34\n\t.word 0x3C04801C\n\t.word 0x24848C24\n\t.word 0x0C02CADA\n\t.word 0x0040F021\n\t.word 0x3C10801C\n\t.L801A818C:\n\t.word 0x3C11801C\n\t.word 0x8E048CAC\n\t.word 0x8E228CB0\n\t.word 0x00000000\n\t.word 0x10820027\n\t.word 0x00000000\n\t.word 0x0C031B6D\n\t.word 0x00002821\n\t.word 0x8E028CAC\n\t.word 0x00000000\n\t.word 0x28421000\n\t.word 0x1440000D\n\t.word 0x00002021\n\t.word 0x2405FDFF\n\t.word 0x3C02800F\n\t.word 0x2443F738\n\t.L801A81CC:\n\t.word 0x8C620000\n\t.word 0x24840001\n\t.word 0x00451024\n\t.word 0xAC620000\n\t.word 0x28820004\n\t.word 0x1440FFFA\n\t.word 0x2463002C\n\t.word 0x0806A08C\n\t.word 0x3C02801C\n\t.L801A81F0:\n\t.word 0x8E228CB0\n\t.word 0x00000000\n\t.word 0x28421000\n\t.word 0x1440000C\n\t.word 0x3C02801C\n\t.word 0x00002021\n\t.word 0x3C02800F\n\t.word 0x2443F738\n\t.L801A8210:\n\t.word 0x8C620000\n\t.word 0x24840001\n\t.word 0x34420200\n\t.word 0xAC620000\n\t.word 0x28820004\n\t.word 0x1440FFFA\n\t.word 0x2463002C\n\t.word 0x3C02801C\n\t.L801A8230:\n\t.word 0x8C438CAC\n\t.word 0x3C02801C\n\t.word 0xAC438CB0\n\t.L801A823C:\n\t.word 0x92C2000F\n\t.word 0x00000000\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x17C00005\n\t.word 0x00002021\n\t.word 0x0C031B6D\n\t.word 0x00802821\n\t.word 0x0806A09D\n\t.word 0x24020002\n\t.L801A8264:\n\t.word 0x96C3000C\n\t.word 0x00001021\n\t.word 0x24630001\n\t.word 0xA6C3000C\n\t.L801A8274:\n\t.word 0x8FBF004C\n\t.word 0x8FBE0048\n\t.word 0x8FB70044\n\t.word 0x8FB60040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4F0 */
 
-__asm__(".globl func_801A82A8\nfunc_801A82A8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x26108CFC\n\t.word 0x02002021\n\t.word 0xAFBF001C\n\t.word 0x0C02EC21\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x26318C44\n\t.word 0x02202021\n\t.word 0x3C05801C\n\t.word 0x24A58C54\n\t.word 0x24060010\n\t.word 0x3C02801C\n\t.word 0xAC508CB8\n\t.word 0x3C02801C\n\t.word 0xAC528C1C\n\t.word 0x92430000\n\t.word 0x3C07801C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0xACE28C20\n\t.word 0x0C02CA80\n\t.word 0x24070001\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A57DB8\n\t.word 0x2444000C\n\t.word 0x00002821\n\t.word 0x0C068FB2\n\t.word 0x24060001\n\t.word 0x02201021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC4 */
+typedef struct { u8 slot; } func_801A82A8_arg0;
+extern u8 D_801B8CFC__b3c[] __asm__("D_801B8CFC");
+extern u8 D_801B8C44__b3c[] __asm__("D_801B8C44");
+extern void *D_801B8CB8__b3c __asm__("D_801B8CB8");
+extern void *D_801B8C1C__b3c __asm__("D_801B8C1C");
+extern void *D_801B8C20__b3c __asm__("D_801B8C20");
+extern u8 D_801B8C54__b3c[] __asm__("D_801B8C54");
+extern u8 D_800EF2D0__b3c[] __asm__("D_800EF2D0");
+extern u8 *func_800BB084__b3c(u8 *) __asm__("func_800BB084");
+extern void func_800B2A00__b3c(void *, void *, s32, s32) __asm__("func_800B2A00");
+extern void *func_800B2A84__b3c(void *, s32) __asm__("func_800B2A84");
+extern void func_800C3BE0__b3c(u8 *) __asm__("func_800C3BE0");
+extern void func_801A7DB8__b3c(void) __asm__("func_801A7DB8");
+extern void func_801A3EC8__b3c(s32 *, s32, s32) __asm__("func_801A3EC8");
+
+s32 func_801A82A8(func_801A82A8_arg0 *arg0) {
+    func_800BB084__b3c(D_801B8CFC__b3c);
+    D_801B8CB8__b3c = D_801B8CFC__b3c;
+    D_801B8C1C__b3c = arg0;
+    D_801B8C20__b3c = (void *)((u8 *)D_800EF2D0__b3c + arg0->slot * 0x9C);
+    func_800B2A00__b3c(D_801B8C44__b3c, D_801B8C54__b3c, 0x10, 1);
+    func_801A3EC8__b3c((s32 *)((s32)func_800B2A84__b3c(D_801B8C44__b3c, (s32)func_801A7DB8__b3c) + 0xC), 0, 1);
+    return (s32)D_801B8C44__b3c;
+}

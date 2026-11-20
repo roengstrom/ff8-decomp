@@ -639,7 +639,18 @@ s32 func_801A994C(u8 *arg0) {
 
 __asm__(".globl func_801A99F8\nfunc_801A99F8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x3C02800F\n\t.word 0x2444F738\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C82002C\n\t.word 0x00000000\n\t.word 0x30420100\n\t.word 0x10400006\n\t.word 0x00001821\n\t.word 0x8C820034\n\t.word 0x00000000\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0002182B\n\t.L801A9A3C:\n\t.word 0x24020001\n\t.word 0x1462000D\n\t.word 0x3C04801B\n\t.word 0x3C10801B\n\t.word 0x2610B834\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A595DC\n\t.word 0x24060034\n\t.word 0x0C068248\n\t.word 0x02203821\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x0806A6A1\n\t.word 0x24A5979C\n\t.L801A9A78:\n\t.word 0x2484B834\n\t.word 0x3C05801B\n\t.word 0x24A5994C\n\t.L801A9A84:\n\t.word 0x24060034\n\t.word 0x0C068248\n\t.word 0x02203821\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
 
-__asm__(".globl func_801A9AB8\nfunc_801A9AB8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x92420028\n\t.word 0x00000000\n\t.word 0x1440002B\n\t.word 0x00000000\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x10400017\n\t.word 0x00008021\n\t.word 0x02008821\n\t.L801A9B10:\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C440008\n\t.word 0x26100001\n\t.word 0x0C02FF87\n\t.word 0x00912021\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x0202102A\n\t.word 0x1440FFEC\n\t.word 0x26310018\n\t.L801A9B64:\n\t.word 0x8E420010\n\t.word 0x00000000\n\t.word 0xA0400063\n\t.word 0x96420026\n\t.word 0x92430029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6420026\n\t.word 0xA2430029\n\t.L801A9B88:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+void func_801A9AB8(EffectEntity *arg0) {
+    s32 i;
+
+    if (arg0->wait == 0) {
+        for (i = 0; i < arg0->animSet->anims[arg0->unk02A].unk010; i++) {
+            func_800BFE1C(&arg0->animSet->anims[arg0->unk02A].parts[i]);
+        }
+        arg0->unk010->unk063 = 0;
+        arg0->flags |= EFFECT_FLAG_STOP;
+        arg0->pc++;
+    }
+}
 
 void func_801A9BA4(void) {
 }

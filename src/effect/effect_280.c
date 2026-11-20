@@ -134,6 +134,28 @@ typedef struct {
 } EffectGouraudTri; /* 0x1C */
 
 /** @brief One gouraud triangle in the mesh stream: three corner colours. */
+/** @brief The gouraud textured quad an emitter writes; fourteen words. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u32 rgb1;
+    /* 0x14 */ u16 x1;
+    /* 0x16 */ u16 y1;
+    /* 0x18 */ EffectPrimUV uv1;
+    /* 0x1C */ u32 rgb2;
+    /* 0x20 */ u16 x2;
+    /* 0x22 */ u16 y2;
+    /* 0x24 */ EffectPrimUV uv2;
+    /* 0x28 */ u32 rgb3;
+    /* 0x2C */ u16 x3;
+    /* 0x2E */ u16 y3;
+    /* 0x30 */ EffectPrimUV uv3;
+} EffectGouraudTexQuad; /* 0x34 */
+
+/** @brief One gouraud textured quad in the mesh stream. */
 typedef struct {
     /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
@@ -307,6 +329,43 @@ EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
     m->m[2][2] = cos;
+void OuterProduct12(VECTOR *, VECTOR *, VECTOR *);
+
+typedef struct {
+    u8 pad0[2]; s16 unk2; u8 pad4[4]; s16 unk8; u8 padA[4]; s16 unkE;
+    u8 pad10[4]; s32 unk14, unk18, unk1C;
+} Fam1Src;
+
+typedef struct {
+    u16 h[10];
+    s32 unk14, unk18, unk1C;
+} Fam1Dst;
+
+void func_801A20E0(Fam1Src *arg0, Fam1Dst *arg1) {
+    VECTOR a, b, c;
+
+    b.vx = arg0->unk2;
+    b.vy = arg0->unk8;
+    b.vz = arg0->unkE;
+    VectorNormal(&b, &b);
+    arg1->h[1] = (u16)b.vx;
+    arg1->h[4] = (u16)b.vy;
+    arg1->h[7] = (u16)b.vz;
+    a.vz = 0;
+    a.vx = b.vy;
+    a.vy = -b.vx;
+    VectorNormal(&a, &a);
+    arg1->h[0] = (u16)a.vx;
+    arg1->h[3] = (u16)a.vy;
+    arg1->h[6] = (u16)a.vz;
+    OuterProduct12(&a, &b, &c);
+    VectorNormal(&c, &c);
+    arg1->h[2] = (u16)c.vx;
+    arg1->h[5] = (u16)c.vy;
+    arg1->h[8] = (u16)c.vz;
+    arg1->unk14 = arg0->unk14;
+    arg1->unk18 = arg0->unk18;
+    arg1->unk1C = arg0->unk1C;
 }
 
 #define EFFECT_CLIP_X3 0x8
