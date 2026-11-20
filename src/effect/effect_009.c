@@ -1094,7 +1094,32 @@ __asm__(".globl func_801A92DC\nfunc_801A92DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801A93F4\nfunc_801A93F4:\n\t.word 0x00802821\n\t.word 0x3C03801E\n\t.word 0x2463CDE4\n\t.word 0x94620054\n\t.word 0x94A4006E\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xA4620054\n\t.word 0x3C03801D\n\t.word 0x24633D04\n\t.word 0x94620002\n\t.word 0x94A4006E\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xA4620002\n\t.word 0x94A20078\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4A20078\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90A20029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0A20029\n\t.L801A945C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
-__asm__(".globl func_801A9464\nfunc_801A9464:\n\t.word 0x00803821\n\t.word 0x3C02801E\n\t.word 0x2448CDE4\n\t.word 0x95020054\n\t.word 0x94E3006E\n\t.word 0x90E6002D\n\t.word 0x95040056\n\t.word 0x00431021\n\t.word 0x3C03801D\n\t.word 0x24633D04\n\t.word 0xA5020054\n\t.word 0x94620002\n\t.word 0x94E5006E\n\t.word 0x2484FFF0\n\t.word 0xA5040056\n\t.word 0x00042400\n\t.word 0x00451021\n\t.word 0xA4620002\n\t.word 0x00061080\n\t.word 0x00461021\n\t.word 0x000210C0\n\t.word 0x00461023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x1C800018\n\t.word 0x00432821\n\t.word 0xA5000056\n\t.word 0x94E20026\n\t.word 0x2403000A\n\t.word 0xA4E30078\n\t.word 0x3042FFF7\n\t.word 0xA4E20026\n\t.word 0x94A30000\n\t.word 0x00000000\n\t.word 0x3063FFF7\n\t.word 0xA4A30000\n\t.word 0x94E20074\n\t.word 0x00000000\n\t.word 0x30420008\n\t.word 0x00621825\n\t.word 0x3C02801B\n\t.word 0xA4A30000\n\t.word 0x8C43A238\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x90E20029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0E20029\n\t.L801A952C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+typedef struct { u8 pad[0x54]; u16 unk54; u16 unk56; } EffectState_801A9464;
+typedef struct { u8 pad[2]; u16 unk2; } EffectCounter_801A9464;
+extern EffectState_801A9464 D_801DCDE4;
+extern EffectCounter_801A9464 D_801D3D04;
+
+void func_801A9464(u8 *arg0) {
+    u16 v;
+    BattleEffectSlot *slot = &D_800EF2D0[arg0[0x2D]];
+
+    D_801DCDE4.unk54 += *(u16 *)(arg0 + 0x6E);
+    D_801D3D04.unk2 += *(u16 *)(arg0 + 0x6E);
+    v = D_801DCDE4.unk56 - 0x10;
+    D_801DCDE4.unk56 = v;
+    if ((s16)v <= 0) {
+        D_801DCDE4.unk56 = 0;
+        *(u16 *)(arg0 + 0x78) = 10;
+        *(u16 *)(arg0 + 0x26) &= 0xFFF7;
+        v = *(u16 *)slot;
+        v &= 0xFFF7;
+        *(u16 *)slot = v;
+        v |= *(u16 *)(arg0 + 0x74) & 8;
+        *(u16 *)slot = v;
+        *(u16 *)((u8 *)D_801AA238 + 0x48) = 1;
+        arg0[0x29]++;
+    }
+}
 
 __asm__(".globl func_801A9534\nfunc_801A9534:\n\t.word 0x00802821\n\t.word 0x3C03801E\n\t.word 0x2463CDE4\n\t.word 0x94620054\n\t.word 0x94A4006E\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xA4620054\n\t.word 0x3C03801D\n\t.word 0x24633D04\n\t.word 0x94620002\n\t.word 0x94A4006E\n\t.word 0x00000000\n\t.word 0x00441021\n\t.word 0xA4620002\n\t.word 0x94A20078\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4A20078\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90A20029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0A20029\n\t.L801A959C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 

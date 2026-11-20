@@ -28,7 +28,57 @@ __asm__(".globl func_801A0900\nfunc_801A0900:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801A0C30\nfunc_801A0C30:\n\t.word 0xAFA60008\n\t.word 0x27A60004\n\t.word 0xAFA7000C\n\t.word 0x2407FFFF\n\t.word 0x2403007F\n\t.word 0xAFA50004\n\t.word 0xAFA50004\n\t.word 0xA0800003\n\t.word 0xA0800002\n\t.word 0xA0800001\n\t.word 0xA0800000\n\t.word 0x93A20004\n\t.word 0x2485007F\n\t.word 0xA0820004\n\t.L801A0C68:\n\t.word 0xA0A70005\n\t.word 0x2463FFFF\n\t.word 0x0461FFFD\n\t.word 0x24A5FFFF\n\t.word 0x8FA20004\n\t.word 0x00000000\n\t.word 0x1840000C\n\t.word 0x00001821\n\t.word 0x24C60004\n\t.L801A0C8C:\n\t.word 0x8CC20000\n\t.word 0x00000000\n\t.word 0x00821021\n\t.word 0xA0430005\n\t.word 0x8FA20004\n\t.word 0x24630001\n\t.word 0x0062102A\n\t.word 0x1440FFF8\n\t.word 0x24C60004\n\t.word 0x24C6FFFC\n\t.L801A0CB4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
 
-__asm__(".globl func_801A0CBC\nfunc_801A0CBC:\n\t.word 0x00803021\n\t.word 0x90A40002\n\t.word 0x90A30002\n\t.word 0x24020001\n\t.word 0xA0A20000\n\t.word 0x24820001\n\t.word 0x00031A40\n\t.word 0x24630088\n\t.word 0xA0A20002\n\t.word 0x90A20002\n\t.word 0x00A35021\n\t.word 0x2C420002\n\t.word 0x14400002\n\t.word 0xA0A40003\n\t.word 0xA0A00002\n\t.L801A0CF8:\n\t.word 0x90A20001\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0A20001\n\t.word 0x304200FF\n\t.word 0x2C420003\n\t.word 0x14400002\n\t.word 0x24020002\n\t.word 0xA0A20001\n\t.L801A0D1C:\n\t.word 0x8CC20064\n\t.word 0x00000000\n\t.word 0x8C490000\n\t.word 0x00003821\n\t.word 0x91220000\n\t.word 0x00000000\n\t.word 0x10400015\n\t.word 0x25230010\n\t.word 0x00604021\n\t.L801A0D40:\n\t.word 0x00A71021\n\t.word 0x80420005\n\t.word 0x00000000\n\t.word 0x0440000A\n\t.word 0x00021140\n\t.word 0x24060008\n\t.word 0x25040010\n\t.word 0x01421821\n\t.L801A0D60:\n\t.word 0x8C820000\n\t.word 0x24840004\n\t.word 0x24C6FFFF\n\t.word 0xAC620000\n\t.word 0x14C0FFFB\n\t.word 0x24630004\n\t.L801A0D78:\n\t.word 0x91220000\n\t.word 0x24E70001\n\t.word 0x00E2102A\n\t.word 0x1440FFEE\n\t.word 0x25080030\n\t.L801A0D8C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD8 */
+void func_801A0CBC(u8 *arg0, u8 *arg1) {
+    u8 *holder = arg0;
+    u8 *list;
+    u8 *entry;
+    u8 *src;
+    u8 *dst;
+    u32 offset;
+    s32 i;
+    s32 j;
+    s8 index;
+    u8 a = arg1[2];
+    u8 b = *(volatile u8 *)(arg1 + 2);
+
+    arg1[0] = 1;
+    arg1[2] = a + 1;
+    offset = b * 0x200 + 0x88;
+    arg1[3] = a;
+    dst = arg1 + offset;
+    if (arg1[2] >= 2) {
+        arg1[2] = 0;
+    }
+    arg1[1]++;
+    if (arg1[1] >= 3) {
+        arg1[1] = 2;
+    }
+    list = **(u8 ***)(holder + 0x64);
+    entry = list + 0x10;
+    i = 0;
+    if (*list != 0) {
+        src = entry;
+        do {
+            index = *(s8 *)(arg1 + i + 5);
+            if (index >= 0) {
+                u8 *data;
+                u8 *out;
+
+                j = 8;
+                data = src + 0x10;
+                out = dst + index * 0x20;
+                do {
+                    *(u32 *)out = *(u32 *)data;
+                    data += 4;
+                    out += 4;
+                    j--;
+                } while (j != 0);
+            }
+            src += 0x30;
+            i++;
+        } while (i < *list);
+    }
+}
 
 DEFINE_FLAT_TRI_34(func_801A0D94)
 
