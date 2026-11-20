@@ -196,6 +196,12 @@ void func_801A03D4(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1018,7 +1024,17 @@ s32 func_801A694C(s32 arg0, s32 arg1) {
 
 __asm__(".globl func_801A69F0\nfunc_801A69F0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x8E240000\n\t.word 0x8E450000\n\t.word 0x0C069A53\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E240004\n\t.word 0x8E450004\n\t.word 0x0C069A53\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E240008\n\t.word 0x8E450008\n\t.word 0x0C069A53\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
-__asm__(".globl func_801A6A68\nfunc_801A6A68:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB00018\n\t.word 0x8C830000\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x00A08021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A6A8C:\n\t.word 0x00031403\n\t.word 0xA7A20010\n\t.word 0x8C830004\n\t.word 0x00000000\n\t.word 0x04610004\n\t.word 0x00031403\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.word 0x00031403\n\t.L801A6AB0:\n\t.word 0xA7A20012\n\t.word 0x8C830008\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x02002021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A6ACC:\n\t.word 0x00031403\n\t.word 0x0C06830B\n\t.word 0xA7A20014\n\t.word 0x87A50014\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C0683E0\n\t.word 0x02002021\n\t.L801A6AF0:\n\t.word 0x87A50010\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C068319\n\t.word 0x02002021\n\t.L801A6B08:\n\t.word 0x87A50012\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C06837D\n\t.word 0x02002021\n\t.L801A6B20:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+void func_801A6A68(s32 *arg0, void *arg1) {
+    s16 v[3];
+
+    v[0] = arg0[0] / 65536;
+    v[1] = arg0[1] / 65536;
+    v[2] = arg0[2] / 65536;
+    func_801A0C2C(arg1);
+    if (v[2]) func_801A0F80(arg1, v[2]);
+    if (v[0]) func_801A0C64(arg1, v[0]);
+    if (v[1]) func_801A0DF4(arg1, v[1]);
+}
 
 __asm__(".globl func_801A6B34\nfunc_801A6B34:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x000517C2\n\t.word 0x00451021\n\t.word 0x00021043\n\t.word 0x00022023\n\t.word 0xAFBF0014\n\t.word 0x0C069A53\n\t.word 0x00402821\n\t.word 0x00501821\n\t.word 0x0460000E\n\t.word 0x3C020FFF\n\t.word 0x3442FFFF\n\t.word 0x0043102A\n\t.word 0x1040000F\n\t.word 0x3C05F000\n\t.word 0x3C040FFF\n\t.word 0x3484FFFF\n\t.word 0x00651821\n\t.L801A6B84:\n\t.word 0x0083102A\n\t.word 0x1440FFFE\n\t.word 0x00651821\n\t.word 0x00651823\n\t.word 0x08069AED\n\t.word 0x00601021\n\t.L801A6B9C:\n\t.word 0x3C021000\n\t.word 0x00621821\n\t.L801A6BA4:\n\t.word 0x1860FFFF\n\t.word 0x00621821\n\t.word 0x00621823\n\t.L801A6BB0:\n\t.word 0x00601021\n\t.L801A6BB4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
@@ -1517,6 +1533,8 @@ void func_801ADB30(s32 key, s32 *table, s32 *out) {
     s32 v = *table;
 void func_801ADB30(s32 key, s32 *table, s32 *out) {
     s32 v = *table;
+void func_801ADB30(s32 key, s32 *table, s32 *out) {
+    s32 v = *table;
     if (v < key) {
         do {
             if (v == -1) {
@@ -1633,6 +1651,7 @@ typedef struct {
     u8 pad[0x164];
     u16 unk164;
 } UnkStruct;
+
 
 
 
@@ -2909,6 +2928,43 @@ void func_801B04C8(SVECTOR *a0) {
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
 }
 
+
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
+
 void func_801B0658(s32 arg0, s16 arg1, s16 arg2) {
     s16 out;
     func_800B3960(arg0, arg1, arg2, &out);
@@ -3121,6 +3177,7 @@ void func_801B2640(u8 *a) {
 
 
 
+
 func_801B2674(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 0x400;
     *(u16 *)(arg0 + 0x50) = v;
@@ -3211,6 +3268,7 @@ void func_801B2A48(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
 
 
 

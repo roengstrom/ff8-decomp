@@ -72,6 +72,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -442,6 +448,15 @@ void func_801A169C(u8 *arg0, u8 *arg1) {
 void func_801A1868(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A169C(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
+}
+
+void func_801A1868(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
     memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x40, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -560,6 +575,7 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
 
 
 
+
 s32 func_801A1B64(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 d1 = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
@@ -580,6 +596,7 @@ s32 func_801A1B64(u8 *arg0) {
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1C08(u8 *arg0) {
@@ -593,7 +610,11 @@ s16 func_801A1C08(u8 *arg0) {
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s32 func_801A1C38(u8 *a0) {
     u8 *p = *(u8 **)(a0 + 0x14);
@@ -1056,7 +1077,36 @@ void func_801A6C7C(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[2] = func_801A6BD8(arg1[2], arg2[2]);
 }
 
-__asm__(".globl func_801A6CF4\nfunc_801A6CF4:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB00018\n\t.word 0x8C830000\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x00A08021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A6D18:\n\t.word 0x00031403\n\t.word 0xA7A20010\n\t.word 0x8C830004\n\t.word 0x00000000\n\t.word 0x04610004\n\t.word 0x00031403\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.word 0x00031403\n\t.L801A6D3C:\n\t.word 0xA7A20012\n\t.word 0x8C830008\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x02002021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A6D58:\n\t.word 0x00031403\n\t.word 0x0C0682FD\n\t.word 0xA7A20014\n\t.word 0x87A50014\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C0683D2\n\t.word 0x02002021\n\t.L801A6D7C:\n\t.word 0x87A50010\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C06830B\n\t.word 0x02002021\n\t.L801A6D94:\n\t.word 0x87A50012\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C06836F\n\t.word 0x02002021\n\t.L801A6DAC:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+void func_801A6CF4(s32 *arg0, MATRIX *m) {
+    s16 rot[3];
+    s32 v;
+
+    v = arg0[0];
+    if (v < 0) {
+        v = v + 0xFFFF;
+    }
+    rot[0] = v >> 16;
+    v = arg0[1];
+    if (v < 0) {
+        v = v + 0xFFFF;
+    }
+    rot[1] = v >> 16;
+    v = arg0[2];
+    if (v < 0) {
+        v = v + 0xFFFF;
+    }
+    rot[2] = v >> 16;
+    func_801A0BF4((u16 *)m);
+    if (rot[2]) {
+        func_801A0F48(m, rot[2]);
+    }
+    if (rot[0]) {
+        func_801A0C2C(m, rot[0]);
+    }
+    if (rot[1]) {
+        func_801A0DBC(m, rot[1]);
+    }
+}
 
 
 s32 func_801A6DC0(s32 arg0, s32 arg1) {
@@ -1080,6 +1130,35 @@ void func_801A6E54(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[0] = func_801A6DC0(arg1[0], arg2[0]);
     arg0[1] = func_801A6DC0(arg1[1], arg2[1]);
     arg0[2] = func_801A6DC0(arg1[2], arg2[2]);
+}
+
+extern s32 func_801A6B54(s32, s32);
+
+s32 func_801A6ECC(s32 arg0, s32 arg1) {
+    s32 half = (s16)arg1 / 2;
+    s32 v = func_801A6B54(-half, half) + (s16)arg0;
+
+    if (v >= 0) {
+        while (v >= 0x1000) {
+            v -= 0x1000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x1000;
+        }
+    }
+    return v;
+}
+
+
+void func_801A6E54(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A6DC0(arg1[0], arg2[0]);
+    arg0[1] = func_801A6DC0(arg1[1], arg2[1]);
+    arg0[2] = func_801A6DC0(arg1[2], arg2[2]);
+void func_801A6F5C(s16 *arg0, s16 *arg1, s16 *arg2) {
+    arg0[0] = func_801A6ECC(arg1[0], arg2[0]);
+    arg0[1] = func_801A6ECC(arg1[1], arg2[1]);
+    arg0[2] = func_801A6ECC(arg1[2], arg2[2]);
 }
 
 extern s32 func_801A6B54(s32, s32);

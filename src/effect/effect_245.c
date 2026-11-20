@@ -2270,6 +2270,7 @@ void func_801AB0F0(void) {
 
 
 
+
 void func_801AB12C(void) {
     extern void func_801A114C(u8);
     extern s32 D_801CCF7C;

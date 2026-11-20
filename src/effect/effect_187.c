@@ -40,6 +40,7 @@ void func_80191BE8(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_80191C70(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -180,6 +181,9 @@ void func_801959AC(u16 *arg0) {
     arg0[8] = v;
     arg0[4] = v;
     arg0[0] = v;
+    for (; i < 4; i++, p += 11) {
+        *p |= 0x200;
+    }
 }
 
 void func_801959D0(void) {

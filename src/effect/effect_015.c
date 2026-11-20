@@ -200,6 +200,9 @@ void func_801A10D0(u8 *arg0, u8 *arg1) {
 void func_801A10D0(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A10D0(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
@@ -297,6 +300,12 @@ s32 func_801A1598(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -441,7 +450,36 @@ s32 func_801A19AC(s32 lo, s32 hi) {
 
 __asm__(".globl func_801A1A50\nfunc_801A1A50:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x8E240000\n\t.word 0x8E450000\n\t.word 0x0C06866B\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E240004\n\t.word 0x8E450004\n\t.word 0x0C06866B\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E240008\n\t.word 0x8E450008\n\t.word 0x0C06866B\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
-__asm__(".globl func_801A1AC8\nfunc_801A1AC8:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB00018\n\t.word 0x8C830000\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x00A08021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A1AEC:\n\t.word 0x00031403\n\t.word 0xA7A20010\n\t.word 0x8C830004\n\t.word 0x00000000\n\t.word 0x04610004\n\t.word 0x00031403\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.word 0x00031403\n\t.L801A1B10:\n\t.word 0xA7A20012\n\t.word 0x8C830008\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x02002021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L801A1B2C:\n\t.word 0x00031403\n\t.word 0x0C06818A\n\t.word 0xA7A20014\n\t.word 0x87A50014\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C06825F\n\t.word 0x02002021\n\t.L801A1B50:\n\t.word 0x87A50010\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C068198\n\t.word 0x02002021\n\t.L801A1B68:\n\t.word 0x87A50012\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C0681FC\n\t.word 0x02002021\n\t.L801A1B80:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+void func_801A1AC8(s32 *arg0, MATRIX *m) {
+    s16 rot[3];
+    s32 v;
+
+    v = arg0[0];
+    if (v < 0) {
+        v = v + 0xFFFF;
+    }
+    rot[0] = v >> 16;
+    v = arg0[1];
+    if (v < 0) {
+        v = v + 0xFFFF;
+    }
+    rot[1] = v >> 16;
+    v = arg0[2];
+    if (v < 0) {
+        v = v + 0xFFFF;
+    }
+    rot[2] = v >> 16;
+    func_801A0628((u16 *)m);
+    if (rot[2]) {
+        func_801A097C(m, rot[2]);
+    }
+    if (rot[0]) {
+        func_801A0660(m, rot[0]);
+    }
+    if (rot[1]) {
+        func_801A07F0(m, rot[1]);
+    }
+}
 
 __asm__(".globl func_801A1B94\nfunc_801A1B94:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x000517C2\n\t.word 0x00451021\n\t.word 0x00021043\n\t.word 0x00022023\n\t.word 0xAFBF0014\n\t.word 0x0C06866B\n\t.word 0x00402821\n\t.word 0x00501821\n\t.word 0x0460000E\n\t.word 0x3C020FFF\n\t.word 0x3442FFFF\n\t.word 0x0043102A\n\t.word 0x1040000F\n\t.word 0x3C05F000\n\t.word 0x3C040FFF\n\t.word 0x3484FFFF\n\t.word 0x00651821\n\t.L801A1BE4:\n\t.word 0x0083102A\n\t.word 0x1440FFFE\n\t.word 0x00651821\n\t.word 0x00651823\n\t.word 0x08068705\n\t.word 0x00601021\n\t.L801A1BFC:\n\t.word 0x3C021000\n\t.word 0x00621821\n\t.L801A1C04:\n\t.word 0x1860FFFF\n\t.word 0x00621821\n\t.word 0x00621823\n\t.L801A1C10:\n\t.word 0x00601021\n\t.L801A1C14:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
@@ -850,6 +888,7 @@ void func_801A9778(u8 *arg0, u8 *arg1) {
         *counter = 0;
     }
 }
+
 
 
 

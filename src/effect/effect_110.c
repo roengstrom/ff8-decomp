@@ -26,6 +26,12 @@ typedef struct {
     /* 0x24 */ s32 unk24;
     /* 0x28 */ u8 data[8];
 } func_801A0D44_prim;
+typedef struct {
+    /* 0x00 */ u8 pad00[0x20];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ u8 data[8];
+} func_801A0D44_prim;
 
 typedef struct {
     /* 0x00 */ u8 pad00[0x4];

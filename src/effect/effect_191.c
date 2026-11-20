@@ -118,6 +118,9 @@ void func_801937F8(s32 arg) {
     u16 *p = func_800B2A84(&D_801A8668, arg);
     p[6] = 0;
     p[7] = 0;
+    for (; i < 4; i++, p += 11) {
+        *p |= 0x200;
+    }
 }
 
 void func_80193824(u16 *arg0) {

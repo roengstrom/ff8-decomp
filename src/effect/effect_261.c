@@ -119,6 +119,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F892C;
     extern s32 D_801F8948;
@@ -170,6 +171,10 @@ extern u8 * D_801F8928;
 
 void func_801A0F70(s32 arg0) {
     extern u8 *D_801F8928;
+
+    SystemError(0x6F, arg0);
+    while (1) {
+        ((u32 *)D_801F8928)[4]++;
 
     SystemError(0x6F, arg0);
     while (1) {
@@ -1616,6 +1621,14 @@ void func_801A9C9C(void) {
     D_801F8948 += 6;
 }
 
+extern u8 * D_801F8938;
+void func_801A9C9C(void) {
+    s16 a = *(s16 *)((u8 *)D_801F8948 + 2);
+    s32 b = *(s16 *)((u8 *)D_801F8948 + 4);
+    *(u8 *)((u8 *)((s16 *)D_801F8938) + a + 0x14) = b;
+    D_801F8948 += 6;
+}
+
 extern s32 D_801F8948;
 extern u8 * D_801F8938;
 void func_801A9C9C(void) {
@@ -1723,6 +1736,19 @@ extern u8 *D_801F8948_b3 __asm__("D_801F8948");
 
 void func_801A9E4C(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(D_801F892C_b3 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(D_801F8944_b3 + 0x1B) = *(u8 *)(*(u8 **)(D_801F8930_b3 + 0xC0));
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(D_801F8944_b3 + 0x1B) = *(u8 *)(D_801F8948_b3 + 2);
+        D_801F8948_b3 += 2;
+    } else {
+        *(u8 *)(D_801F8944_b3 + 0x1B) = *(u8 *)(D_801F8938_b3 + 0x48);
+    }
+    D_801F8948_b3 += 2;
+}
+
 
     temp_v1 = *(u16 *)(D_801F892C_b3 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -2700,7 +2726,25 @@ __asm__(".globl func_801AEAA0\nfunc_801AEAA0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801AEB74\nfunc_801AEB74:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x3C038020\n\t.word 0x3C118020\n\t.word 0x00408021\n\t.word 0x8C63892C\n\t.word 0x8E248944\n\t.word 0x9465004A\n\t.word 0x2484008C\n\t.word 0x0C068510\n\t.word 0x00052B02\n\t.word 0x3C048020\n\t.word 0x24848AD4\n\t.word 0x00402821\n\t.word 0x0C00FEC5\n\t.word 0x02003021\n\t.word 0x8E238944\n\t.word 0x00000000\n\t.word 0x84620094\n\t.word 0x00000000\n\t.word 0xAE020014\n\t.word 0x84620096\n\t.word 0x00000000\n\t.word 0xAE020018\n\t.word 0x84620098\n\t.word 0x00000000\n\t.word 0xAE02001C\n\t.word 0x3C028020\n\t.word 0x8C428930\n\t.word 0x00000000\n\t.word 0x94420002\n\t.word 0x3C038020\n\t.word 0xA6020012\n\t.word 0x8C628948\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC628948\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
 
-__asm__(".globl func_801AEC2C\nfunc_801AEC2C:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x3C108020\n\t.word 0x26108AD4\n\t.word 0x02002021\n\t.word 0x0C0101A9\n\t.word 0x00408821\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x26250014\n\t.word 0x3C128020\n\t.word 0x3C028020\n\t.word 0x8E448944\n\t.word 0x8C468928\n\t.word 0x24840094\n\t.word 0x0C01039D\n\t.word 0x24C600F0\n\t.word 0x3C028020\n\t.word 0x8C42892C\n\t.word 0x8E448944\n\t.word 0x9445004A\n\t.word 0x2484008C\n\t.word 0x0C068510\n\t.word 0x00052B02\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x0C00FEC5\n\t.word 0x02203021\n\t.word 0x3C038020\n\t.word 0xA6200012\n\t.word 0x8C628948\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC628948\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB4 */
+void func_801AEC2C(void) {
+    extern void *func_801A1324(void);
+    extern void *func_801A1440(s32, u32);
+    extern u8 *D_801F8944;
+    extern u8 *D_801F8928;
+    extern u8 *D_801F892C;
+    extern s32 D_801F8948;
+    extern u8 D_801F8AD4[];
+    void *s1 = func_801A1324();
+
+    SetRotMatrix(D_801F8AD4);
+    SetTransMatrix(D_801F8AD4);
+    RotTrans(D_801F8944 + 0x94, (u8 *)s1 + 0x14, D_801F8928 + 0xF0);
+    MulMatrix0(D_801F8AD4,
+               func_801A1440(D_801F8944 + 0x8C, *(u16 *)((u8 *)D_801F892C + 0x4A) >> 12),
+               s1);
+    *(u16 *)((u8 *)s1 + 0x12) = 0;
+    D_801F8948 += 4;
+}
 
 void func_801AECE0(void) {
     typedef struct { s16 m[3][3]; s32 t[3]; } LocalMatrix;

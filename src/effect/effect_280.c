@@ -222,6 +222,13 @@ typedef struct {
 /** @brief One gouraud triangle in the mesh stream: three corner colours. */
 void OuterProduct12(VECTOR *, VECTOR *, VECTOR *);
 
+    func_801A1F54(angles->vy, (RotMatDecomp *)&a);
+    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A1FD4(angles->vz, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
+}
+
 typedef struct {
     /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;

@@ -36,6 +36,7 @@ void func_80191ECC(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_80191F54(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -65,6 +66,39 @@ void func_801920E8(u8 *arg0, s32 arg1, s32 arg2) {
     s32 flags;
     s32 base;
     s32 step;
+
+    data = *(u8 **)(arg0 + 0x84);
+    table = *(u8 **)(data + 0x30);
+    if (table == NULL) {
+        return;
+    }
+    entry = table + arg1;
+    if (*entry == 0) {
+        return;
+    }
+    i = 0;
+    flags = *(u16 *)(data + 2);
+    anim = table + *entry;
+    dst = anim + (arg2 * 2 + 5);
+    value = *anim;
+    for (i = 0; i < 12; i++) {
+        if (((flags >> i) & 1) != 0) {
+            value--;
+            if (value == -1) {
+                value = i;
+                break;
+            }
+        }
+    }
+    base = 0x340 - ((value / 2) << 6);
+    sp[0] = *dst + base;
+    step = (value & 1) << 7;
+    sp[1] = *(dst + 1) + step + 0x100;
+    sp[2] = *(anim + 3);
+    sp[3] = *(anim + 4);
+    func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
+}
+
 
     data = *(u8 **)(arg0 + 0x84);
     table = *(u8 **)(data + 0x30);
@@ -148,6 +182,14 @@ void func_80195C0C(s32 arg) {
     u16 *p = func_800B2A84(&D_801A76E8, arg);
     p[6] = 0;
     p[7] = 0;
+    REGALLOC_BARRIER(v);
+    *(u32 *)(arg0 + 6) = 0;
+    *(u32 *)(arg0 + 4) = 0;
+    *(u32 *)(arg0 + 2) = 0;
+    *(u32 *)(arg0 + 0) = 0;
+    arg0[8] = v;
+    arg0[4] = v;
+    arg0[0] = v;
 }
 
 void func_80195C38(u16 *arg0) {
