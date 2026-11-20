@@ -105,6 +105,19 @@ void func_801A0640(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A0678(MATRIX *m, s32 angle) {
@@ -250,6 +263,8 @@ void func_801A1118(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
+}
+    memcpy(arg1, p + 0x40, 8);
 }
     memcpy(arg1, p + 0x40, 8);
 }

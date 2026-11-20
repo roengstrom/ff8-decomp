@@ -113,6 +113,19 @@ void func_801A0564(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A059C(MATRIX *m, s32 angle) {
@@ -269,18 +282,37 @@ void func_801A3CE8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
-}
-
-void func_801A3D18(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
     memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3D48(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A3D18(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+    memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+}
+
+void func_801A3D48(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x40, 8);
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3D78(EffectEntity *entity) {
@@ -350,13 +382,16 @@ s32 func_801A41E0(EffectEntity *arg0) {
         return (d1 + (s32) ((u32) (r1 << 0x10) >> 0x1F)) >> 1;
     }
     return (d2 + (s32) ((u32) (r2 << 0x10) >> 0x1F)) >> 1;
+    return diff / 2;
 }
+
 
 s16 func_801A4284(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A42B4(u8 *a0) {
@@ -365,19 +400,25 @@ s32 func_801A42B4(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A430C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A4330(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A4378(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -452,7 +493,19 @@ s32 func_801A4A8C(u8 *arg0) {
         return 1;
     }
     return 0;
+void func_801A4B04(u8 *arg0) {
+    *(u16 *)(arg0 + 0x54) = 0x1000;
+    *(u16 *)(arg0 + 0x56) = 0x1000;
+    *(u32 *)(arg0 + 0x30) = 0x1000;
+    *(u32 *)(arg0 + 0x34) = 0x1000;
+    *(u32 *)(arg0 + 0x38) = 0x1000;
+    *(u8 *)(arg0 + 0x40) = 0;
+    *(u8 *)(arg0 + 0x41) = 0;
+    *(u8 *)(arg0 + 0x42) = 0;
+    *(u32 *)(arg0 + 0x4C) = (u32)&D_801A8910;
+    arg0[0x29] = arg0[0x29] + 1;
 }
+
 
 
 void func_801A4AD4(u8 *arg0, u8 *arg1) {
@@ -731,6 +784,14 @@ typedef struct {
 void func_801A6438(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
+
+void func_801A644C(u8 *arg0) {
+    extern void func_801A6200(void);
+    extern void func_801A3A28();
+
+    if (*(s16 *)(arg0 + 0x24) >= 0x10) {
+        func_801A3A28(D_801D3D50, func_801A6200, 0x30, arg0);
+        arg0[0x29]++;
 
 void func_801A644C(u8 *arg0) {
     extern u8 D_801D3D50[];

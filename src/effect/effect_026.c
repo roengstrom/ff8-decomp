@@ -116,6 +116,19 @@ void func_801A0574(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A05AC(MATRIX *m, s32 angle) {
@@ -322,12 +335,14 @@ s32 func_801A12D4(EffectEntity *arg0) {
 }
 
 
+
 s16 func_801A1378(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s32 func_801A13A8(u8 *a0) {
@@ -337,6 +352,7 @@ s32 func_801A13A8(u8 *a0) {
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A1400(u8 *arg0) {
@@ -344,10 +360,17 @@ s16 func_801A1400(u8 *arg0) {
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    return D_800EF2D0[arg0->unk02D].pos.vy +
+           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A1424(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -498,6 +521,25 @@ s32 func_801A3F18(u8 *arg0) {
 
 extern u8 D_801A6D8C[];
 
+extern void func_801A3834(u8 *arg0);
+
+s32 func_801A3F18(u8 *arg0) {
+    OpTable6 t = D_801A5E00;
+
+    ((OpFn *)&t)[arg0[0x29]](arg0);
+    func_801A3834(arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
+extern u8 D_801A6D8C[];
+
 void func_801A3FD8(u8 *arg0) {
     *(u32 *)(arg0 + 0x4C) = (u32)&D_801A6D8C;
     *(u32 *)(arg0 + 0x38) = 0x100;
@@ -521,6 +563,26 @@ extern UnkFuncTable D_801A5E18;
 extern UnkFuncTable D_801A5E24;
 extern UnkFuncTable D_801A5E30;
 extern UnkFuncTable D_801A5E3C;
+
+__asm__(".section .rodata\n\tD_801A5E18:\n\t.word func_801A3FD8\n\t.word func_801A4004\n\t.word func_801A4094\n\t.section .text");
+
+s32 func_801A409C(u8 *arg0) {
+    UnkFuncTable table;
+
+    table = D_801A5E18;
+    ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);
+    func_801A3834(arg0);
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 
 __asm__(".section .rodata\n\tD_801A5E18:\n\t.word func_801A3FD8\n\t.word func_801A4004\n\t.word func_801A4094\n\t.section .text");
 
@@ -611,6 +673,21 @@ s32 func_801A4230(u8 *arg0) {
     return 0;
 }
 
+
+    table = D_801A5E24;
+    ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);
+    func_801A3834(arg0);
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 extern u8 D_801A636C;
 void func_801A42D8(u8 *arg0) {
     *(u8 **)(arg0 + 0x4C) = &D_801A636C;
@@ -630,6 +707,21 @@ __asm__(".section .rodata\n\tD_801A5E30:\n\t.word func_801A42D8\n\t.word func_80
 
 s32 func_801A437C(u8 *arg0) {
     UnkFuncTable table;
+
+    table = D_801A5E30;
+    ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);
+    func_801A3834(arg0);
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 
     table = D_801A5E30;
     ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);

@@ -344,6 +344,8 @@ void func_801A6FB4(void) {
     *(u8 *)(D_801C3C48 + 0) = 0;
 }
 
+}
+
 extern u8 * D_801C3C48;
 void func_801A7084(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p = D_801C3C48;
@@ -455,7 +457,6 @@ s32 func_801A7798(func_801A7798_ent *arg0) {
 #include "battle.h"
 #include "battle/bc_object15.h"
 extern void *func_800B3698(s32);
-
     /* 0x00 */ u8 pad0[0xC];
     /* 0x0C */ u16 unkC;
     /* 0x0E */ u16 unkE;

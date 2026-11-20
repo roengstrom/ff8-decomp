@@ -191,6 +191,9 @@ void func_801A10D0(u8 *arg0, u8 *arg1) {
 void func_801A10D0(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A10D0(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
@@ -289,9 +292,15 @@ s32 func_801A1598(u8 *arg0) {
 
 
 
+
 s16 func_801A163C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
@@ -823,6 +832,7 @@ void func_801A9778(u8 *arg0, u8 *arg1) {
         *counter = 0;
     }
 }
+
 
 
 

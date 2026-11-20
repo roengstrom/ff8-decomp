@@ -21,6 +21,21 @@ extern u8 D_801D8804[];
 extern void *D_801D2E88;
 extern s32 D_801D8820;
 extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
+void func_801A0324(u32 value) {
+    u8 *ot = (u8 *)D_800FA5E8->frontOT;
+    u8 text[9];
+    s32 i;
+
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801D8804[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
+                               D_801D881C, text, D_801D8820);
+    D_801D8818 += 0x48;
+}
+
 
 void func_801A0324(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
@@ -101,6 +116,19 @@ void func_801A05F0(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A0628(MATRIX *m, s32 angle) {
@@ -173,7 +201,14 @@ void func_801A0AF8(EffectEntity *entity) {
 void func_801A0C2C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A0C2C(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x30, 8);
+}
+
+void func_801A0C5C(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A0C5C(u8 *arg0, u8 *arg1) {
@@ -252,13 +287,16 @@ s32 func_801A1124(u8 *arg0) {
         return d2 / 2;
     }
     return d3 / 2;
+    return diff / 2;
 }
+
 
 s16 func_801A11C8(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A11F8(u8 *a0) {
@@ -267,19 +305,25 @@ s32 func_801A11F8(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A1250(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1274(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A12BC(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -366,6 +410,12 @@ void func_801A33CC(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -592,6 +642,12 @@ typedef struct {
     u8 unk28;
     u8 unk29;
 } UnkStruct28c;
+void func_801A4CE8(UnkStruct28c *arg0) {
+    if (arg0->unk28 == 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
+}
+
 
 void func_801A4CE8(UnkStruct28c *arg0) {
     if (arg0->unk28 == 0) {

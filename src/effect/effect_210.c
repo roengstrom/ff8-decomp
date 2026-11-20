@@ -364,6 +364,20 @@ void func_801A5D98(void) {
     extern void func_800C49A8(s32, u8 *);
     u8 *e = D_801BD0F4 + ((D_801BD0F4[4] << 3) + 8);
     s16 x = *(s16 *)(e + 0);
+    if (x < 3) {
+        func_800BB084(*(s32 *)(e + 4));
+        D_801BD0F4[1] = e[0];
+    } else if (x < 5) {
+        D_801BD0F4[2] = 0;
+        func_800C49A8(*(s32 *)(e + 4), D_801BD0F4 + 2);
+        D_801BD0F4[1] = e[0] - 3;
+    } else {
+        D_801BD0F4[1] = 0;
+    }
+    D_801BD0F4[4]++;
+    D_801BD0F4[0] = 0;
+}
+
 
     if (x < 3) {
         func_800BB084(*(s32 *)(e + 4));

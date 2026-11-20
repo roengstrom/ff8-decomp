@@ -6,6 +6,7 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+extern s32 D_801DF938;
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -44,6 +45,12 @@ void func_801A0384(void) {
 void func_801A03B8(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
