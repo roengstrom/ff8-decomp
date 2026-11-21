@@ -58,6 +58,11 @@ void func_801A0730(u8 *arg0) {
     u8 *prim = *(u8 **)(arg0 + 0x2C);
     s32 mask = 0x24000000;
 
+
+void func_801A0730(u8 *arg0) {
+    u8 *prim = *(u8 **)(arg0 + 0x2C);
+    s32 mask = 0x24000000;
+
     prim[3] = 7;
     *(u32 *)(prim + 4) = *(u32 *)(arg0 + 0x18) | ((*(u32 *)(arg0 + 0x20) & 0x02000000) | mask);
     *(u32 *)(prim + 0xC) = *(u32 *)(arg0 + 0x1C);
