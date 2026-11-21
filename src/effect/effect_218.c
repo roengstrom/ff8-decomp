@@ -44,6 +44,7 @@ void func_80191ECC(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_80191F54(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -57,7 +58,55 @@ void func_80191F84(s32 arg0) {
     }
 }
 
-__asm__(".globl func_80191FF8\nfunc_80191FF8:\n\t.word 0x27BDFFD0\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0x2404004C\n\t.word 0xAFBF0028\n\t.word 0xAFB30024\n\t.word 0x0C02CDA6\n\t.word 0xAFB20020\n\t.word 0x02002021\n\t.word 0x26250040\n\t.word 0x00408021\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x26330060\n\t.word 0x02602021\n\t.word 0x0C02F46D\n\t.word 0x02002821\n\t.word 0x24020140\n\t.word 0xA6020038\n\t.word 0x3C02801A\n\t.word 0x3C038010\n\t.word 0x8C4464A8\n\t.word 0x240200D8\n\t.word 0x8C63A4FC\n\t.word 0x26050020\n\t.word 0xA6000034\n\t.word 0xA6000036\n\t.word 0xA602003A\n\t.word 0xAE040024\n\t.word 0xAE030030\n\t.word 0x8E220028\n\t.word 0x3C128010\n\t.word 0xAE000048\n\t.word 0xA6000044\n\t.word 0xAE02003C\n\t.word 0x3C028010\n\t.word 0x8E23007C\n\t.word 0x8C46A5E8\n\t.word 0x8E42A5F0\n\t.word 0x24070004\n\t.word 0xAE030040\n\t.word 0xAFA20010\n\t.word 0x8E640004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x02602021\n\t.word 0x0C02F108\n\t.word 0xAE42A5F0\n\t.word 0x0C02CDAE\n\t.word 0x2404004C\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF0 */
+typedef struct {
+    u8 pad00[0x24];
+    s32 unk24;
+    u8 pad28[0x08];
+    s32 unk30;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s32 unk3C;
+    s32 unk40;
+    s16 unk44;
+    u8 pad46[0x02];
+    u32 unk48;
+} func_80191FF8_Prim;
+
+extern s32 D_800FA4FC;
+extern u8 *D_800FA5E8;
+extern s32 D_800FA5F0;
+extern s32 D_801A64A8;
+extern s32 CompMatrix(void *, void *, void *);
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
+extern void func_800BC420(u8 *);
+extern void func_800BD1B4(void *, void *);
+
+void func_80191FF8(u8 *arg0, void *arg1) {
+    u8 *unk90;
+    func_80191FF8_Prim *prim = func_800B3698(0x4C);
+    unk90 = arg0 + 0x60;
+
+    CompMatrix(arg1, arg0 + 0x40, prim);
+    func_800BD1B4(unk90, prim);
+    prim->unk38 = 0x140;
+    prim->unk34 = 0;
+    prim->unk36 = 0;
+    prim->unk3A = 0xD8;
+    prim->unk24 = D_801A64A8;
+    prim->unk30 = D_800FA4FC;
+    prim->unk3C = *(s32 *)(arg0 + 0x28);
+    prim->unk48 = 0;
+    prim->unk44 = 0;
+    prim->unk40 = *(s32 *)(arg0 + 0x7C);
+    D_800FA5F0 = func_800BB1B4(*(s32 *)(unk90 + 4), (u8 *)prim + 0x20,
+                               (u8 *)D_800FA5E8 + 0x44, 4, D_800FA5F0);
+    func_800BC420(unk90);
+    func_800B36B8(0x4C);
+}
 
 extern void func_800BB140(s16 *, s16, s16);
 
@@ -73,6 +122,39 @@ void func_801920E8(u8 *arg0, s32 arg1, s32 arg2) {
     s32 flags;
     s32 base;
     s32 step;
+
+    data = *(u8 **)(arg0 + 0x84);
+    table = *(u8 **)(data + 0x30);
+    if (table == NULL) {
+        return;
+    }
+    entry = table + arg1;
+    if (*entry == 0) {
+        return;
+    }
+    i = 0;
+    flags = *(u16 *)(data + 2);
+    anim = table + *entry;
+    dst = anim + (arg2 * 2 + 5);
+    value = *anim;
+    for (i = 0; i < 12; i++) {
+        if (((flags >> i) & 1) != 0) {
+            value--;
+            if (value == -1) {
+                value = i;
+                break;
+            }
+        }
+    }
+    base = 0x340 - ((value / 2) << 6);
+    sp[0] = *dst + base;
+    step = (value & 1) << 7;
+    sp[1] = *(dst + 1) + step + 0x100;
+    sp[2] = *(anim + 3);
+    sp[3] = *(anim + 4);
+    func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
+}
+
 
     data = *(u8 **)(arg0 + 0x84);
     table = *(u8 **)(data + 0x30);

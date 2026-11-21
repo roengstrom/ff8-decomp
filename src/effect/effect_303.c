@@ -26,6 +26,20 @@ extern void *D_801A92A0;
 extern u8 D_801A92A8[];
 extern void func_801A5F90(void);
 
+void *func_801A61D8();                                 /* extern */
+
+extern void func_800B2A00(void *, void *, s32, s32);
+extern void *func_800B2A84(void *, s32);
+extern void func_801A1EB4(s32 *, s32, s32);
+extern u8 D_801A906C[];
+extern u8 *D_801A91F0;
+extern BattleEffectSlot *D_801A91F4;
+extern BattleEffectSlot *D_801A91F8;
+extern u8 D_801A91FC[];
+extern u8 D_801A924C[];
+extern void *D_801A92A0;
+extern u8 D_801A92A8[];
+extern void func_801A5F90(void);
 #define EFFECT_EMIT_SEMITRANS 0x1
 #define EFFECT_EMIT_OPAQUE 0x4
 #define EFFECT_EMIT_TWO_SIDED 0x10
@@ -42,6 +56,7 @@ extern void func_801A5F90(void);
 #define EFFECT_EMIT_CLIP_Y 0xD9
 #define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
 
+/** @brief One flat quad: six words including the OT tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -53,6 +68,16 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
+/** @brief One UV pair and its page/CLUT id in the same word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} TexTriUV; /* 0x4 */
+
+/** @brief The textured triangle an emitter writes. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -84,13 +109,80 @@ typedef struct {
 } EffectEmitTri; /* 0xC */
 
 EffectTri *func_801A0020(EffectPrimBuild *s, u32 *ot, s32 otShift,
+/** @brief A prim's UV pair and the id that shares its word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} EffectPrimUV; /* 0x4 */
+
+/** @brief The textured quad an emitter writes; eleven words including its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ EffectPrimUV uv1;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+    /* 0x1C */ EffectPrimUV uv2;
+    /* 0x20 */ u16 x3;
+    /* 0x22 */ u16 y3;
+    /* 0x24 */ EffectPrimUV uv3;
+} EffectTexQuad; /* 0x28 */
+
+/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
+typedef struct {
+    /* 0x00 */ u32 colour;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u16 idx3;
+    /* 0x0C */ u32 uv0;
+    /* 0x10 */ u32 uv1;
+    /* 0x14 */ u32 uv23;
+} EffectEmitTexQuad; /* 0x18 */
+
+/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ u32 rgb1;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ u32 rgb2;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+} EffectGouraudTri; /* 0x1C */
+
+/** @brief One gouraud triangle in the mesh stream: three corner colours. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u8 pad00A[0xC - 0xA];
+    /* 0x0C */ u32 colour1;
+    /* 0x10 */ u32 colour2;
+} EffectEmitGouraudTri; /* 0x14 */
+EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
                          EffectTri *poly) {
     EffectEmitTri *tri;
     EffectTri *prim;
+    EffectEmitTexQuad *quad;
+    EffectTexQuad *prim;
     s32 *cursor;
     s32 *next;
     u32 *verts;
     u32 colour;
+    u32 uv;
     s32 count;
     s32 reject;
     s32 i;
@@ -193,8 +285,31 @@ typedef struct {
 } EffectQuad; /* 0x18 */
 
 /** @brief One flat quad in the mesh stream: a colour and four vertex slots. */
+/** @brief The gouraud textured quad an emitter writes; fourteen words. */
 typedef struct {
     /* 0x00 */ u32 colour;
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u32 rgb1;
+    /* 0x14 */ u16 x1;
+    /* 0x16 */ u16 y1;
+    /* 0x18 */ EffectPrimUV uv1;
+    /* 0x1C */ u32 rgb2;
+    /* 0x20 */ u16 x2;
+    /* 0x22 */ u16 y2;
+    /* 0x24 */ EffectPrimUV uv2;
+    /* 0x28 */ u32 rgb3;
+    /* 0x2C */ u16 x3;
+    /* 0x2E */ u16 y3;
+    /* 0x30 */ EffectPrimUV uv3;
+} EffectGouraudTexQuad; /* 0x34 */
+
+/** @brief One gouraud textured quad in the mesh stream. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -300,9 +415,18 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[0][0] = 4096;
+    m->m[1][1] = cos;
+    m->m[2][1] = -sin;
+    m->m[1][2] = sin;
+    m->m[2][2] = cos;
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -1403,26 +1527,14 @@ void func_801A41C4(void) {
     u8 i0;
     u8 i1;
     TElem *e;
-
     if (D_801A92A4[0] == 0) {
         if (D_801A92A4[4] < D_801A92A4[3]) {
             i1 = D_801A92A4[1];
             e = (TElem *)((D_801A92A4 + 8) + D_801A92A4[4] * 8);
-            if (i1 != 0) {
                 D_801A92A4[1] = i1 - 1;
-                return;
-            }
-            func_8009B5C4(e->unk2, e->unk4, 0, &func_801A40BC);
             D_801A92A4[0] = 1U;
-            return;
-        }
         i0 = D_801A92A4[1];
-        if (i0 != 0) {
             D_801A92A4[1] = i0 - 1;
-        }
-    }
-}
-
 
 
 __asm__(".globl func_801A4270\nfunc_801A4270:\n\t.word 0x3C05801B\n\t.word 0x8CA492A4\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90830003\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x1462000D\n\t.word 0x00000000\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x90820002\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x90820001\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00001021\n\t.L801A42C4:\n\t.word 0x0C069071\n\t.word 0x00000000\n\t.word 0x080690BA\n\t.word 0x24020001\n\t.L801A42D4:\n\t.word 0xA0800004\n\t.word 0xA0800003\n\t.word 0x8CA492A4\n\t.word 0x24030001\n\t.word 0xA0830002\n\t.L801A42E8:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
@@ -1452,6 +1564,7 @@ void func_801A559C(u8 *arg0, SVECTOR *arg1) {
     gte_mvmva(1, 0, 0, 0, 0);
     gte_stsv(arg1);
 }
+
 
 extern u8 D_801A641C[];
 extern s32 D_801A9260;

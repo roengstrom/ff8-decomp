@@ -48,6 +48,7 @@ void func_80191BE8(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_80191C70(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -61,7 +62,55 @@ void func_80191CA0(s32 arg0) {
     }
 }
 
-__asm__(".globl func_80191D14\nfunc_80191D14:\n\t.word 0x27BDFFD0\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0x2404004C\n\t.word 0xAFBF0028\n\t.word 0xAFB30024\n\t.word 0x0C02CDA6\n\t.word 0xAFB20020\n\t.word 0x02002021\n\t.word 0x26250040\n\t.word 0x00408021\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x26330060\n\t.word 0x02602021\n\t.word 0x0C02F46D\n\t.word 0x02002821\n\t.word 0x24020140\n\t.word 0xA6020038\n\t.word 0x3C02801A\n\t.word 0x3C038010\n\t.word 0x8C442818\n\t.word 0x240200D8\n\t.word 0x8C63A4FC\n\t.word 0x26050020\n\t.word 0xA6000034\n\t.word 0xA6000036\n\t.word 0xA602003A\n\t.word 0xAE040024\n\t.word 0xAE030030\n\t.word 0x8E220028\n\t.word 0x3C128010\n\t.word 0xAE000048\n\t.word 0xA6000044\n\t.word 0xAE02003C\n\t.word 0x3C028010\n\t.word 0x8E23007C\n\t.word 0x8C46A5E8\n\t.word 0x8E42A5F0\n\t.word 0x24070004\n\t.word 0xAE030040\n\t.word 0xAFA20010\n\t.word 0x8E640004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x02602021\n\t.word 0x0C02F108\n\t.word 0xAE42A5F0\n\t.word 0x0C02CDAE\n\t.word 0x2404004C\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF0 */
+typedef struct {
+    u8 pad00[0x24];
+    s32 unk24;
+    u8 pad28[0x08];
+    s32 unk30;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s32 unk3C;
+    s32 unk40;
+    s16 unk44;
+    u8 pad46[0x02];
+    u32 unk48;
+} func_80191D14_Prim;
+
+extern s32 D_800FA4FC;
+extern u8 *D_800FA5E8;
+extern s32 D_800FA5F0;
+extern s32 D_801A2818;
+extern s32 CompMatrix(void *, void *, void *);
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
+extern void func_800BC420(u8 *);
+extern void func_800BD1B4(void *, void *);
+
+void func_80191D14(u8 *arg0, void *arg1) {
+    u8 *unk90;
+    func_80191D14_Prim *prim = func_800B3698(0x4C);
+    unk90 = arg0 + 0x60;
+
+    CompMatrix(arg1, arg0 + 0x40, prim);
+    func_800BD1B4(unk90, prim);
+    prim->unk38 = 0x140;
+    prim->unk34 = 0;
+    prim->unk36 = 0;
+    prim->unk3A = 0xD8;
+    prim->unk24 = D_801A2818;
+    prim->unk30 = D_800FA4FC;
+    prim->unk3C = *(s32 *)(arg0 + 0x28);
+    prim->unk48 = 0;
+    prim->unk44 = 0;
+    prim->unk40 = *(s32 *)(arg0 + 0x7C);
+    D_800FA5F0 = func_800BB1B4(*(s32 *)(unk90 + 4), (u8 *)prim + 0x20,
+                               (u8 *)D_800FA5E8 + 0x44, 4, D_800FA5F0);
+    func_800BC420(unk90);
+    func_800B36B8(0x4C);
+}
 
 extern void func_800BB140(s16 *, s16, s16);
 
@@ -147,7 +196,26 @@ void func_80194400(u16 *a, u16 *b, u16 *out) {
     out[2] = a[0] * b[1] - b[0] * a[1];
 }
 
-__asm__(".globl func_80194494\nfunc_80194494:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0x94A20000\n\t.word 0x96030000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20010\n\t.word 0x94A20002\n\t.word 0x96030002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20012\n\t.word 0x94A20004\n\t.word 0x96030004\n\t.word 0x00E08821\n\t.word 0x00431023\n\t.word 0xA7A20014\n\t.word 0x94C20000\n\t.word 0x96030000\n\t.word 0x27A40010\n\t.word 0x00431023\n\t.word 0xA7A20018\n\t.word 0x94C20002\n\t.word 0x96030002\n\t.word 0x27A50018\n\t.word 0x00431023\n\t.word 0xA7A2001A\n\t.word 0x94C20004\n\t.word 0x96030004\n\t.word 0x02203021\n\t.word 0x00431023\n\t.word 0x0C065100\n\t.word 0xA7A2001C\n\t.word 0x02202021\n\t.word 0x0C00FD81\n\t.word 0x02202821\n\t.word 0x86230000\n\t.word 0x86020000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x86230002\n\t.word 0x00002812\n\t.word 0x86020002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x86230004\n\t.word 0x00002012\n\t.word 0x86020004\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00A41021\n\t.word 0x00001812\n\t.word 0x00431021\n\t.word 0x00021303\n\t.word 0x00021023\n\t.word 0xA6220006\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+typedef struct {
+    s16 vx, vy;
+    s16 vz, pad;
+} SVECTOR;
+s32 VectorNormalSS(SVECTOR *v0, SVECTOR *v1);
+
+void func_80194494(s16 *arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
+    s16 a[3];
+    s16 b[3];
+
+    a[0] = arg1[0] - arg0[0];
+    a[1] = arg1[1] - arg0[1];
+    a[2] = arg1[2] - arg0[2];
+    b[0] = arg2[0] - arg0[0];
+    b[1] = arg2[1] - arg0[1];
+    b[2] = arg2[2] - arg0[2];
+    func_80194400((u16 *)a, (u16 *)b, (u16 *)arg3);
+    VectorNormalSS((SVECTOR *)arg3, (SVECTOR *)arg3);
+    arg3[3] = (s16) -((s32) ((arg3[0] * (s16) arg0[0]) + (arg3[1] * (s16) arg0[1]) + (arg3[2] * (s16) arg0[2])) >> 0xC);
+}
 
 void func_80194598(s16 *a, s16 *b) {
     b[3] = (s16) -((b[0] * a[0] + b[1] * a[1] + b[2] * a[2]) >> 12);
@@ -162,6 +230,11 @@ __asm__(".globl func_801948F4\nfunc_801948F4:\n\t.word 0x8C88002C\n\t.word 0xC8A
 #define gte_stsxy3(r0, r1, r2) __asm__ volatile ("swc2 $12, 0(%0); swc2 $13, 0(%1); swc2 $14, 0(%2)" : : "r"(r0), "r"(r1), "r"(r2) : "memory")
 #define gte_avsz3() __asm__ volatile ("nop; nop; .word 0x4B58002D" : : )
 #define gte_stotz(r0) __asm__ volatile ("swc2 $7, 0(%0)" : : "r"(r0) : "memory")
+
+
+void func_80194A24(u8 *arg0) {
+    u8 *prim = *(u8 **)(arg0 + 0x2C);
+    s32 mask = 0x24000000;
 
 
 void func_80194A24(u8 *arg0) {

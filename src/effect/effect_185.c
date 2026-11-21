@@ -56,7 +56,55 @@ void func_80191C90(s32 arg0) {
     }
 }
 
-__asm__(".globl func_80191D04\nfunc_80191D04:\n\t.word 0x27BDFFD0\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0x2404004C\n\t.word 0xAFBF0028\n\t.word 0xAFB30024\n\t.word 0x0C02CDA6\n\t.word 0xAFB20020\n\t.word 0x02002021\n\t.word 0x26250040\n\t.word 0x00408021\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x26330060\n\t.word 0x02602021\n\t.word 0x0C02F46D\n\t.word 0x02002821\n\t.word 0x24020140\n\t.word 0xA6020038\n\t.word 0x3C02801B\n\t.word 0x3C038010\n\t.word 0x8C44FD34\n\t.word 0x240200D8\n\t.word 0x8C63A4FC\n\t.word 0x26050020\n\t.word 0xA6000034\n\t.word 0xA6000036\n\t.word 0xA602003A\n\t.word 0xAE040024\n\t.word 0xAE030030\n\t.word 0x8E220028\n\t.word 0x3C128010\n\t.word 0xAE000048\n\t.word 0xA6000044\n\t.word 0xAE02003C\n\t.word 0x3C028010\n\t.word 0x8E23007C\n\t.word 0x8C46A5E8\n\t.word 0x8E42A5F0\n\t.word 0x24070004\n\t.word 0xAE030040\n\t.word 0xAFA20010\n\t.word 0x8E640004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x02602021\n\t.word 0x0C02F108\n\t.word 0xAE42A5F0\n\t.word 0x0C02CDAE\n\t.word 0x2404004C\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF0 */
+typedef struct {
+    u8 pad0[0x24];
+    u32 unk24;
+    u8 pad28[0x8];
+    u32 unk30;
+    s16 unk34;
+    s16 unk36;
+    u16 unk38;
+    u16 unk3A;
+    u32 unk3C;
+    u32 unk40;
+    u16 unk44;
+    u8 pad46[2];
+    u32 unk48;
+} Prim_80191D04;
+
+void func_80191D04(u8 *arg0, void *arg1) {
+    extern void *func_800B3698(s32);
+    extern s32 func_800B36B8(s32);
+    extern s32 func_800BB1B4(s32, void *, s32, s32, s32);
+    extern s32 func_800BC420(void *);
+    extern s32 func_800BD1B4(void *, void *);
+    extern void CompMatrix__b9(void *, void *, void *) __asm__("CompMatrix");
+    extern u32 D_801AFD34;
+    extern u32 *D_800FA4FC;
+    extern u8 *D_800FA5E8;
+    extern s32 D_800FA5F0;
+    Prim_80191D04 *prim;
+    u8 *temp_s3;
+
+    prim = func_800B3698(0x4C);
+    temp_s3 = arg0 + 0x60;
+    CompMatrix__b9(arg1, arg0 + 0x40, prim);
+    func_800BD1B4(temp_s3, prim);
+    prim->unk38 = 0x140;
+    prim->unk24 = D_801AFD34;
+    prim->unk30 = (u32) D_800FA4FC;
+    prim->unk34 = 0;
+    prim->unk36 = 0;
+    prim->unk3A = 0xD8;
+    prim->unk3C = *(u32 *)(arg0 + 0x28);
+    prim->unk48 = 0;
+    prim->unk44 = 0;
+    prim->unk40 = *(u32 *)(arg0 + 0x7C);
+    D_800FA5F0 = func_800BB1B4(*(s32 *)(temp_s3 + 4), (u8 *) prim + 0x20,
+                               (s32)(D_800FA5E8 + 0x44), 4, D_800FA5F0);
+    func_800BC420(temp_s3);
+    func_800B36B8(0x4C);
+}
 
 extern void func_800BB140(s16 *, s16, s16);
 
