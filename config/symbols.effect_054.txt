@@ -117,3 +117,4 @@ func_801A9978 = 0x801A9978; // type:func
 func_801A998C = 0x801A998C; // type:func
 func_801A99A0 = 0x801A99A0; // type:func
 func_801A99C4 = 0x801A99C4; // type:func
+D_801D26B8 = 0x801D26B8; // type:u32 size:0x4

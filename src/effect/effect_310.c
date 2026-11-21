@@ -14,7 +14,40 @@ void func_801A0000(void) {
     func_801A3778();
 }
 
-__asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x3C0396F9\n\t.word 0x34636F97\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00822023\n\t.word 0x00830018\n\t.word 0x3C03801A\n\t.word 0x8C624CA4\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C420004\n\t.word 0x00008021\n\t.word 0x90420010\n\t.word 0x00002812\n\t.word 0x10400019\n\t.word 0x00059883\n\t.word 0x00609021\n\t.word 0x02008821\n\t.L801A0078:\n\t.word 0x8E424CA4\n\t.word 0x00000000\n\t.word 0x8C420004\n\t.word 0x00000000\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x02222021\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x14530003\n\t.word 0x00000000\n\t.word 0x0C02FF87\n\t.word 0x00000000\n\t.L801A00AC:\n\t.word 0x8E424CA4\n\t.word 0x00000000\n\t.word 0x8C420004\n\t.word 0x00000000\n\t.word 0x90420010\n\t.word 0x26100001\n\t.word 0x0202102A\n\t.word 0x1440FFEB\n\t.word 0x26310018\n\t.L801A00D0:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+typedef struct {
+    u8 unk0;
+    u8 pad[0x17];
+} func_801A0020_part;
+
+typedef struct {
+    u8 pad0[8];
+    func_801A0020_part *unk8;
+    u8 padC[4];
+    u8 unk10;
+} func_801A0020_anim;
+
+typedef struct {
+    u8 pad0[4];
+    func_801A0020_anim *unk4;
+} func_801A0020_bank;
+
+extern func_801A0020_bank *D_801A4CA4__801A0020 __asm__("D_801A4CA4");
+extern void func_800BFE1C(void *);
+extern u8 D_800EF2D0__801A0020[] __asm__("D_800EF2D0");
+
+void func_801A0020(u8 *arg0) {
+    s32 i;
+    s32 id = (s32)(arg0 - D_800EF2D0__801A0020) * (s32)0x96F96F97 >> 2;
+
+    for (i = 0; i < D_801A4CA4__801A0020->unk4->unk10; i++) {
+        // The integer cast puts the offset first in the generated address addition.
+        u8 *part = (u8 *)((i * 0x18) + (u32)D_801A4CA4__801A0020->unk4->unk8);
+
+        if (*part == id) {
+            func_800BFE1C(part);
+        }
+    }
+}
 
 #include "effect.h"
 #include "psxsdk/libgpu.h"
