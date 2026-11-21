@@ -244,6 +244,12 @@ void func_801A03D4(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1733,6 +1739,8 @@ void func_801ADB30(s32 key, s32 *table, s32 *out) {
     s32 v = *table;
 void func_801ADB30(s32 key, s32 *table, s32 *out) {
     s32 v = *table;
+void func_801ADB30(s32 key, s32 *table, s32 *out) {
+    s32 v = *table;
     if (v < key) {
         do {
             if (v == -1) {
@@ -1839,7 +1847,6 @@ s32 func_801AEA74(EffectEntity *arg0) {
     return 0;
 }
 extern void func_801AD948(s32, u8 *, s32);
-
 void func_801AEB24(u8 *arg0) {
     typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8;
 
@@ -1925,6 +1932,7 @@ typedef struct {
     s16 unk164;
     s16 unk166;
 } UnkStruct;
+
 
 
 
@@ -2061,6 +2069,8 @@ void func_801AEFFC(void) {
     D_801E2888->unk160 = 0x801F530C;
     D_801E2888->unk164 = 0;
     D_801E2888->unk166 = 0;
+}
+
 }
 
 }
@@ -3585,6 +3595,43 @@ void func_801B04C8(SVECTOR *a0) {
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
 }
 
+
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
+
 void func_801B0658(s32 arg0, s16 arg1, s16 arg2) {
     s16 out;
     func_800B3960(arg0, arg1, arg2, &out);
@@ -3872,6 +3919,7 @@ void func_801B2640(u8 *a) {
 
 
 
+
 func_801B2674(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 0x400;
     *(u16 *)(arg0 + 0x50) = v;
@@ -3962,6 +4010,7 @@ void func_801B2A48(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
 
 
 

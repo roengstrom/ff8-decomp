@@ -33,6 +33,16 @@ void func_801A02A8(u32 arg0) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        sp18[i] = *(D_801DE368 + (arg0 & 0xF));
+        arg0 >>= 4;
+    }
+    sp18[8] = 0;
+    D_801DACA0 = (s32)func_8002C56C(ot, (void *)D_801DACA0, D_801DE37C, D_801DE380, sp18, D_801DE384);
+    D_801DE37C += 0x48;
+}
+
+
     u8 buf[9];
     s32 ot = (s32)D_800FA5E8 + 0x14;
     u8 sp18[0x10];
@@ -313,7 +323,31 @@ s16 func_801A33C0(EffectEntity *arg0) {
 
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
+    if (*(u16 *)(arg0 + 0x26) & 4) {
+        return;
+    }
+    func_801A0574((u16 *)&sp10);
+    func_801A073C(&sp10, *(s16 *)(arg0 + 0x46));
+    func_801A05AC(&sp10, *(s16 *)(arg0 + 0x44));
+    func_801A08C8(&sp10, *(s16 *)(arg0 + 0x48));
+    sp10.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.t[2] = *(s16 *)(arg0 + 0x20);
+    ScaleMatrix(&sp10, (VECTOR *)(arg0 + 0x30));
+    SetRotMatrix(&sp10);
+    SetTransMatrix(&sp10);
+    prim = func_800B3698(0x58);
+    prim->dispatch = *(s32 **)(arg0 + 0x4C);
+    memcpy((u8 *)prim + 8, arg0 + 0x40, 4);
+    prim->flags = 0x30;
+    prim->depth = *(s16 *)(arg0 + 0x50);
+    prim->flags |= 0xC0;
+    head = D_801DACA0;
+    D_801DACA0 = func_801A26F4(prim, (u8 *)D_800FA5E8 + 0x44, 2, (void *)head);
+    func_800B36B8(0x58);
 }
+
+__asm__(".globl func_801A36C8\nfunc_801A36C8:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB3001C\n\t.word 0x24530008\n\t.word 0xAFB20018\n\t.word 0x24B20008\n\t.word 0xAFB10014\n\t.word 0x24D10008\n\t.word 0x24040008\n\t.word 0xAFB00010\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0x8C540004\n\t.word 0x0C02CDA6\n\t.word 0x00E08021\n\t.word 0x00001821\n\t.word 0x00402021\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x24021000\n\t.word 0x00501023\n\t.word 0xAC820000\n\t.word 0x1A800025\n\t.word 0xAC900004\n\t.L801A3728:\n\t.word 0x8C880000\n\t.word 0x00000000\n\t.word 0x48884000\n\t.word 0x966C0000\n\t.word 0x966D0002\n\t.word 0x966E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x26730008\n\t.word 0x8C880004\n\t.word 0x00000000\n\t.word 0x48884000\n\t.word 0x964C0000\n\t.word 0x964D0002\n\t.word 0x964E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x26520008\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA62C0000\n\t.word 0xA62D0002\n\t.word 0xA62E0004\n\t.word 0x24630001\n\t.word 0x0074102A\n\t.word 0x1440FFDD\n\t.word 0x26310008\n\t.L801A37B8:\n\t.word 0x0C02CDAE\n\t.word 0x24040008\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x11C */
 
 void func_801A3414(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -769,6 +803,37 @@ s32 func_801A4778(EffectEntity *arg0) {
     return 0;
 }
 
+
+extern HandlerTable040 D_801AA138;
+extern void func_801A36C8(s32, s32, s32, s16);
+extern void func_801A34B8(EffectEntity *arg0);
+
+s32 func_801A4778(EffectEntity *arg0) {
+    HandlerTable040 handlers = D_801AA138;
+    u8 *p = (u8 *)arg0;
+    temp_v0 = *(u16 *)(arg0 + 0x50) - 0x200;
+    *(u16 *)(arg0 + 0x50) = temp_v0;
+    if ((temp_v0 << 0x10) <= 0) {
+        *(u16 *)(arg0 + 0x50) = 0;
+        arg0[0x29]++;
+    }
+}
+
+
+    ((EffectHandler *)&handlers)[arg0->pc](arg0);
+    func_801A36C8(*(s32 *)(p + 0x54), *(s32 *)(p + 0x58), *(s32 *)(p + 0x4C),
+                  *(s16 *)(p + 0x6A));
+    func_801A34B8(arg0);
+    arg0->unk024++;
+    if (arg0->flags & EFFECT_FLAG_STOP) {
+        if (arg0->wait == 0) {
+            func_801A2948(p);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern s32 D_801AAF6C;
 func_801A485C(u8 *arg0) {
     *(s16 *)(arg0 + 0x1C) = -0xF80;
@@ -865,6 +930,7 @@ void func_801A4A14(u8 *a) {
         *(u16 *)(a + 0x50) = 0;
     }
 }
+
 
 
 
@@ -1000,6 +1066,7 @@ void func_801A53B4(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x46) = 0;
+
 
 
 
@@ -1736,6 +1803,9 @@ void func_801A8DD8(u8 *arg0) {
         func_801A2970(D_801DE358, func_801A4A84, 0x6C, arg0);
         func_801A2970(D_801DE358, func_801A50F4, 0x6C, arg0);
         arg0[0x29]++;
+    }
+}
+
     }
 }
 

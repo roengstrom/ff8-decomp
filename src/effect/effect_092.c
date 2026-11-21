@@ -173,6 +173,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -572,6 +578,9 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
@@ -1550,7 +1559,6 @@ s32 func_801A78DC(u8 *arg0) {
 extern void func_801A72A8(void *, void *, void *);
 extern s32 func_801A6B2C;
 extern s32 D_801D9330;
-
 s32 func_801A78DC(u8 *arg0) {
     Work sp10;
 
@@ -2044,6 +2052,7 @@ void func_801A9CF0(EffectEntity *arg0) {
 
 
 
+
 void func_801A9D4C(void *arg0) {
     if ((*(s16 *)((u8 *)(arg0) + 0x24)) >= 0x46) {
         (*(u8 *)((u8 *)(arg0) + 0x29)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0x29)) + 1);
@@ -2202,6 +2211,10 @@ s32 func_801AA200(EffectEntity *arg0) {
     return 0;
 }
 
+void func_801AA2D4(UnkStruct29 *arg0) {
+    arg0->unk29 = arg0->unk29 + 1;
+}
+
 typedef struct {
     u8 pad[0x29];
     u8 unk29;
@@ -2209,6 +2222,10 @@ typedef struct {
 
 void func_801AA2C0(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
+void func_801AA2E8(UnkStruct28c *arg0) {
+    if (arg0->unk28 == 0) {
+        arg0->unk29 = arg0->unk29 + 1;
+    }
 }
 
 void func_801AA2D4(UnkStruct29 *arg0) {
