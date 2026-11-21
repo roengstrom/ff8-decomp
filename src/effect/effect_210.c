@@ -414,6 +414,8 @@ void func_801A5D98(void) {
 
 }
 
+}
+
 
     if (x < 3) {
         func_800BB084(*(s32 *)(e + 4));

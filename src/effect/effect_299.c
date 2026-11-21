@@ -34,6 +34,7 @@ void func_801A0000(void) {
 #define EFFECT_EMIT_CLIP_Y 0xD9
 #define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
 
+/** @brief One flat quad: six words including the OT tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -45,6 +46,16 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
+/** @brief One UV pair and its page/CLUT id in the same word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} TexTriUV; /* 0x4 */
+
+/** @brief The textured triangle an emitter writes. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -76,13 +87,80 @@ typedef struct {
 } EffectEmitTri; /* 0xC */
 
 EffectTri *func_801A0020(EffectPrimBuild *s, u32 *ot, s32 otShift,
+/** @brief A prim's UV pair and the id that shares its word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} EffectPrimUV; /* 0x4 */
+
+/** @brief The textured quad an emitter writes; eleven words including its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ EffectPrimUV uv1;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+    /* 0x1C */ EffectPrimUV uv2;
+    /* 0x20 */ u16 x3;
+    /* 0x22 */ u16 y3;
+    /* 0x24 */ EffectPrimUV uv3;
+} EffectTexQuad; /* 0x28 */
+
+/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
+typedef struct {
+    /* 0x00 */ u32 colour;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u16 idx3;
+    /* 0x0C */ u32 uv0;
+    /* 0x10 */ u32 uv1;
+    /* 0x14 */ u32 uv23;
+} EffectEmitTexQuad; /* 0x18 */
+
+/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ u32 rgb1;
+    /* 0x10 */ u16 x1;
+    /* 0x12 */ u16 y1;
+    /* 0x14 */ u32 rgb2;
+    /* 0x18 */ u16 x2;
+    /* 0x1A */ u16 y2;
+} EffectGouraudTri; /* 0x1C */
+
+/** @brief One gouraud triangle in the mesh stream: three corner colours. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
+    /* 0x04 */ u16 idx0;
+    /* 0x06 */ u16 idx1;
+    /* 0x08 */ u16 idx2;
+    /* 0x0A */ u8 pad00A[0xC - 0xA];
+    /* 0x0C */ u32 colour1;
+    /* 0x10 */ u32 colour2;
+} EffectEmitGouraudTri; /* 0x14 */
+EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
                          EffectTri *poly) {
     EffectEmitTri *tri;
     EffectTri *prim;
+    EffectEmitTexQuad *quad;
+    EffectTexQuad *prim;
     s32 *cursor;
     s32 *next;
     u32 *verts;
     u32 colour;
+    u32 uv;
     s32 count;
     s32 reject;
     s32 i;
@@ -185,8 +263,31 @@ typedef struct {
 } EffectQuad; /* 0x18 */
 
 /** @brief One flat quad in the mesh stream: a colour and four vertex slots. */
+/** @brief The gouraud textured quad an emitter writes; fourteen words. */
 typedef struct {
     /* 0x00 */ u32 colour;
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb0;
+    /* 0x08 */ u16 x0;
+    /* 0x0A */ u16 y0;
+    /* 0x0C */ EffectPrimUV uv0;
+    /* 0x10 */ u32 rgb1;
+    /* 0x14 */ u16 x1;
+    /* 0x16 */ u16 y1;
+    /* 0x18 */ EffectPrimUV uv1;
+    /* 0x1C */ u32 rgb2;
+    /* 0x20 */ u16 x2;
+    /* 0x22 */ u16 y2;
+    /* 0x24 */ EffectPrimUV uv2;
+    /* 0x28 */ u32 rgb3;
+    /* 0x2C */ u16 x3;
+    /* 0x2E */ u16 y3;
+    /* 0x30 */ EffectPrimUV uv3;
+} EffectGouraudTexQuad; /* 0x34 */
+
+/** @brief One gouraud textured quad in the mesh stream. */
+typedef struct {
+    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -292,9 +393,18 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[0][0] = 4096;
+    m->m[1][1] = cos;
+    m->m[2][1] = -sin;
+    m->m[1][2] = sin;
+    m->m[2][2] = cos;
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -312,6 +422,13 @@ typedef union {
 } TexTriUV; /* 0x4 */
 
 /** @brief The textured triangle an emitter writes. */
+    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
+    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
+}
+
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
