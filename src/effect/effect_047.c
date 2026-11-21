@@ -162,6 +162,12 @@ void func_801A0398(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -545,6 +551,9 @@ void func_801A16BC(u8 *arg0, u8 *arg1) {
 void func_801A16BC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A16BC(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A1550(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -635,6 +644,62 @@ s32 func_801A19E8(u8 *arg0) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+void func_801A1EA8(u16 *out) {
+    volatile unsigned long pad;
+    s16 count = 0;
+    s32 i = 3;
+    u8 *base;
+    func_801A1EA8_slot *slot;
+    base = (u8 *)D_800EF2D0;
+    slot = (func_801A1EA8_slot *)(base + 0x1D4);
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    do {
+        if (slot->unk0 & 2) {
+            out[0] = (u16)(out[0] + slot->unk1C);
+            count++;
+            out[2] = (u16)(out[2] + slot->unk20);
+        }
+        i++;
+        slot++;
+    } while (i < 7);
+    if (count != 0) {
+        out[0] = (u16)(((s16)out[0]) / count);
+        out[2] = (u16)(((s16)out[2]) / count);
+    }
+}
+
+    for (i = 0; i < 3; i++) {
+        BattleEffectSlot *slot = &D_800EF2D0[i];
+        if (slot->flags & BATTLE_SLOT_FLAG_UNK02) {
+            if (n == 0) {
+                maxX = minX = slot->pos.vx;
+                maxZ = minZ = slot->pos.vz;
+            } else {
+                if (slot->pos.vx < minX) {
+                    minX = slot->pos.vx;
+                } else if (maxX < slot->pos.vx) {
+                    maxX = slot->pos.vx;
+                }
+                if (slot->pos.vz < minZ) {
+                    minZ = slot->pos.vz;
+                } else if (maxZ < slot->pos.vz) {
+                    maxZ = slot->pos.vz;
+                }
+            }
+            n++;
+        }
+    }
+    out->vx = (minX + maxX) / 2;
+    out->vy = 0;
+    out->vz = (minZ + maxZ) / 2;
 }
 
 
@@ -2250,6 +2315,39 @@ extern s32 func_801AC90C;
 extern s32 D_801D9F10;
 s32 func_801AD73C(u8 *arg0) {
     Work sp10;
+    func_801A0BF0((u16 *)&sp10.m);
+    if (*(s16 *)(arg0 + 0x62) != 0) {
+        func_801A0DB8(&sp10.m, *(s16 *)(arg0 + 0x62));
+    }
+    if (*(s16 *)(arg0 + 0x60) != 0) {
+        func_801A0C28(&sp10.m, *(s16 *)(arg0 + 0x60));
+    }
+    if (*(s16 *)(arg0 + 0x64) != 0) {
+        func_801A0F44(&sp10.m, *(s16 *)(arg0 + 0x64));
+    }
+    ScaleMatrix(&sp10.m, (VECTOR *)(arg0 + 0x50));
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    CompMatrix(&D_800F02C8, &sp10.m, &sp10.m);
+    sp10.dispatch = &D_801D9F10;
+    sp10.unk54 = *(u16 *)(arg0 + 0x86);
+    sp10.unk44 = *(s32 *)(arg0 + 0x7C);
+    memcpy(&sp10.unk38, arg0 + 0x70, 4);
+    sp10.unk4C = *(u16 *)(arg0 + 0x8C);
+    sp10.unk4E = *(u16 *)(arg0 + 0x8E);
+    sp10.unk50 = *(u16 *)(arg0 + 0x90);
+    sp10.unk52 = *(u16 *)(arg0 + 0x92);
+    sp10.unk56 = *(u16 *)(arg0 + 0x80);
+    sp10.unk58 = *(u16 *)(arg0 + 0x88);
+    func_801AD0A4(arg0 + 0x94, &func_801AC90C, &sp10);
+}
+extern void func_801AD0A4(void *, void *, void *);
+extern s32 func_801AC90C;
+extern s32 D_801D9F10;
+
+s32 func_801AD73C(u8 *arg0) {
+    Work sp10;
 
     func_801A0BF0((u16 *)&sp10.m);
     if (*(s16 *)(arg0 + 0x62) != 0) {
@@ -2508,6 +2606,9 @@ void func_801AE0D8(void) {
 void func_801AE0D8(void) {
     D_801D955C->unk164 = 0;
 }
+void func_801AE0D8(void) {
+    D_801D955C->unk164 = 0;
+}
 
 void func_801AE0D8(void) {
     D_801D955C->unk164 = 0;
@@ -2585,6 +2686,8 @@ void func_801AE14C(void) {
     D_801D955C->unk160 = 0x801F530C;
     D_801D955C->unk164 = 0;
     D_801D955C->unk166 = 0;
+}
+
 }
 
 }
@@ -2819,7 +2922,30 @@ void func_801AED0C(s32 arg0) {
     func_801AECD4(arg0, D_801D93BC, D_801D93BE);
 }
 
-__asm__(".globl func_801AEE20\nfunc_801AEE20:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0x3C11801B\n\t.word 0x8E24FD8C\n\t.word 0xAFBF0020\n\t.word 0x0C068750\n\t.word 0x24050054\n\t.word 0x3C04800F\n\t.word 0x9203002D\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8E24FD8C\n\t.word 0x00000000\n\t.word 0x00801821\n\t.word 0x8845001F\n\t.word 0x9845001C\n\t.word 0x88460023\n\t.word 0x98460020\n\t.word 0xA885000B\n\t.word 0xB8850008\n\t.word 0xA886000F\n\t.word 0xB886000C\n\t.word 0x94640008\n\t.word 0xA4600000\n\t.word 0x94620000\n\t.word 0xA4600002\n\t.word 0xA4600004\n\t.word 0x00822023\n\t.word 0xA7A40010\n\t.word 0x00042400\n\t.word 0x9462000C\n\t.word 0x94630004\n\t.word 0x00042403\n\t.word 0x00431023\n\t.word 0x00022C00\n\t.word 0x00052C03\n\t.word 0x0C0107A1\n\t.word 0xA7A20014\n\t.word 0x24420800\n\t.word 0x8E23FD8C\n\t.word 0x30420FFF\n\t.word 0xA462004A\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u8 pad6[2];
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u8 padE[0x3C];
+    u16 unk4A;
+} func_801AEE20_View;
+
+void func_801AEE20(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1D40((s32 *)D_801AFD8C, 0x54);
+    *(SVECTOR *)((u8 *)D_801AFD8C + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((func_801AEE20_View *)D_801AFD8C)->unk0 = 0;
+    ((func_801AEE20_View *)D_801AFD8C)->unk2 = 0;
+    ((func_801AEE20_View *)D_801AFD8C)->unk4 = 0;
+    sp.vx = ((func_801AEE20_View *)D_801AFD8C)->unk8 - ((func_801AEE20_View *)D_801AFD8C)->unk0;
+    sp.vz = ((func_801AEE20_View *)D_801AFD8C)->unkC - ((func_801AEE20_View *)D_801AFD8C)->unk4;
+    ((func_801AEE20_View *)D_801AFD8C)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
 
 /** @brief Opcode handler: clear the screen tint. */
 void func_801AEEFC(EffectEntity *entity) {

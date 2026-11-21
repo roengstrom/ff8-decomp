@@ -155,6 +155,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1078,6 +1084,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A66E4(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1206,6 +1214,7 @@ __asm__(".globl func_801A81DC\nfunc_801A81DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 __asm__(".globl func_801A82F8\nfunc_801A82F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A30030\n\t.word 0x24020001\n\t.word 0x14620005\n\t.word 0x00000000\n\t.word 0x90A50031\n\t.word 0x908601D9\n\t.word 0x0C06A3D5\n\t.word 0x00000000\n\t.L801A8320:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 s32 func_801A8F54(s32, u8, u8);
 extern void func_801AAE28(void *, u16);
+
 
 
 
@@ -1804,7 +1813,30 @@ void func_801AE37C(s32 arg0) {
     func_801AE344(arg0, D_801D8760, D_801D8762);
 }
 
-__asm__(".globl func_801AE490\nfunc_801AE490:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0x3C11801B\n\t.word 0x8E24F5F0\n\t.word 0xAFBF0020\n\t.word 0x0C0687A8\n\t.word 0x24050054\n\t.word 0x3C04800F\n\t.word 0x9203002D\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8E24F5F0\n\t.word 0x00000000\n\t.word 0x00801821\n\t.word 0x8845001F\n\t.word 0x9845001C\n\t.word 0x88460023\n\t.word 0x98460020\n\t.word 0xA885000B\n\t.word 0xB8850008\n\t.word 0xA886000F\n\t.word 0xB886000C\n\t.word 0x94640008\n\t.word 0xA4600000\n\t.word 0x94620000\n\t.word 0xA4600002\n\t.word 0xA4600004\n\t.word 0x00822023\n\t.word 0xA7A40010\n\t.word 0x00042400\n\t.word 0x9462000C\n\t.word 0x94630004\n\t.word 0x00042403\n\t.word 0x00431023\n\t.word 0x00022C00\n\t.word 0x00052C03\n\t.word 0x0C0107A1\n\t.word 0xA7A20014\n\t.word 0x24420800\n\t.word 0x8E23F5F0\n\t.word 0x30420FFF\n\t.word 0xA462004A\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u8 pad6[2];
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u8 padE[0x3C];
+    u16 unk4A;
+} func_801AE490_View;
+
+void func_801AE490(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1EA0((s32 *)D_801AF5F0, 0x54);
+    *(SVECTOR *)((u8 *)D_801AF5F0 + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((func_801AE490_View *)D_801AF5F0)->unk0 = 0;
+    ((func_801AE490_View *)D_801AF5F0)->unk2 = 0;
+    ((func_801AE490_View *)D_801AF5F0)->unk4 = 0;
+    sp.vx = ((func_801AE490_View *)D_801AF5F0)->unk8 - ((func_801AE490_View *)D_801AF5F0)->unk0;
+    sp.vz = ((func_801AE490_View *)D_801AF5F0)->unkC - ((func_801AE490_View *)D_801AF5F0)->unk4;
+    ((func_801AE490_View *)D_801AF5F0)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
 
 extern u8 D_801AF6FC[];
 void func_801AE56C(u8 *arg0) {

@@ -651,6 +651,29 @@ void func_801A16B8(u8 *arg0, u8 *arg1) {
 void func_801A16E8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A16B8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+    memcpy(arg1, p + 0x38, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+}
+
+void func_801A16E8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
 }
@@ -1220,6 +1243,8 @@ __asm__(".globl func_801A66A4\nfunc_801A66A4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
         r = arg0 - r;
     }
     return r;
+}
+
 }
 
 }
@@ -1886,6 +1911,39 @@ extern s32 func_801AC720;
 extern s32 D_801DD220;
 s32 func_801AD4D0(u8 *arg0) {
     Work sp10;
+    func_801A0C10((u16 *)&sp10.m);
+    if (*(s16 *)(arg0 + 0x62) != 0) {
+        func_801A0DD8(&sp10.m, *(s16 *)(arg0 + 0x62));
+    }
+    if (*(s16 *)(arg0 + 0x60) != 0) {
+        func_801A0C48(&sp10.m, *(s16 *)(arg0 + 0x60));
+    }
+    if (*(s16 *)(arg0 + 0x64) != 0) {
+        func_801A0F64(&sp10.m, *(s16 *)(arg0 + 0x64));
+    }
+    ScaleMatrix(&sp10.m, (VECTOR *)(arg0 + 0x50));
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    CompMatrix(&D_800F02C8, &sp10.m, &sp10.m);
+    sp10.dispatch = &D_801DD220;
+    sp10.unk54 = *(u16 *)(arg0 + 0x86);
+    sp10.unk44 = *(s32 *)(arg0 + 0x7C);
+    memcpy(&sp10.unk38, arg0 + 0x70, 4);
+    sp10.unk4C = *(u16 *)(arg0 + 0x8C);
+    sp10.unk4E = *(u16 *)(arg0 + 0x8E);
+    sp10.unk50 = *(u16 *)(arg0 + 0x90);
+    sp10.unk52 = *(u16 *)(arg0 + 0x92);
+    sp10.unk56 = *(u16 *)(arg0 + 0x80);
+    sp10.unk58 = *(u16 *)(arg0 + 0x88);
+    func_801ACE9C(arg0 + 0x94, &func_801AC720, &sp10);
+}
+extern void func_801ACE9C(void *, void *, void *);
+extern s32 func_801AC720;
+extern s32 D_801DD220;
+
+s32 func_801AD4D0(u8 *arg0) {
+    Work sp10;
 
     func_801A0C10((u16 *)&sp10.m);
     if (*(s16 *)(arg0 + 0x62) != 0) {
@@ -2247,7 +2305,30 @@ void func_801AE794(s32 arg0) {
     func_801AE75C(arg0, D_801D8B88, D_801D8B8A);
 }
 
-__asm__(".globl func_801AE8A8\nfunc_801AE8A8:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0x3C11801B\n\t.word 0x8E24F9BC\n\t.word 0xAFBF0020\n\t.word 0x0C0687B6\n\t.word 0x24050054\n\t.word 0x3C04800F\n\t.word 0x9203002D\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8E24F9BC\n\t.word 0x00000000\n\t.word 0x00801821\n\t.word 0x8845001F\n\t.word 0x9845001C\n\t.word 0x88460023\n\t.word 0x98460020\n\t.word 0xA885000B\n\t.word 0xB8850008\n\t.word 0xA886000F\n\t.word 0xB886000C\n\t.word 0x94640008\n\t.word 0xA4600000\n\t.word 0x94620000\n\t.word 0xA4600002\n\t.word 0xA4600004\n\t.word 0x00822023\n\t.word 0xA7A40010\n\t.word 0x00042400\n\t.word 0x9462000C\n\t.word 0x94630004\n\t.word 0x00042403\n\t.word 0x00431023\n\t.word 0x00022C00\n\t.word 0x00052C03\n\t.word 0x0C0107A1\n\t.word 0xA7A20014\n\t.word 0x24420800\n\t.word 0x8E23F9BC\n\t.word 0x30420FFF\n\t.word 0xA462004A\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u8 pad6[2];
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u8 padE[0x3C];
+    u16 unk4A;
+} func_801AE8A8_View;
+
+void func_801AE8A8(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1ED8((s32 *)D_801AF9BC, 0x54);
+    *(SVECTOR *)((u8 *)D_801AF9BC + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((func_801AE8A8_View *)D_801AF9BC)->unk0 = 0;
+    ((func_801AE8A8_View *)D_801AF9BC)->unk2 = 0;
+    ((func_801AE8A8_View *)D_801AF9BC)->unk4 = 0;
+    sp.vx = ((func_801AE8A8_View *)D_801AF9BC)->unk8 - ((func_801AE8A8_View *)D_801AF9BC)->unk0;
+    sp.vz = ((func_801AE8A8_View *)D_801AF9BC)->unkC - ((func_801AE8A8_View *)D_801AF9BC)->unk4;
+    ((func_801AE8A8_View *)D_801AF9BC)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
 
 extern u8 D_801AF9C0[];
 extern u8 D_801EAFC0[];
@@ -2301,6 +2382,7 @@ void func_801AEDBC(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 

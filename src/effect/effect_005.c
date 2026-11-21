@@ -183,6 +183,27 @@ void func_801A08A0(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x38, 8);
 }
 
+void func_801A08A0(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x40, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
+}
+
 void func_801A0870(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x38, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -304,6 +325,7 @@ s32 func_801A0D38(UnkA0D38Outer *arg0) {
 
 
 
+
     if (x > y) {
         if (x > z) {
             v = x + (s32) ((u32) (tx << 0x10) >> 0x1F);
@@ -324,7 +346,11 @@ s32 func_801A0D38(UnkA0D38Outer *arg0) {
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
     return D_800EF2D0[arg0->unk02D].pos.vy +
            (model->boundsMax.vy + model->boundsMin.vy) / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A0DDC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -454,7 +480,7 @@ __asm__(".globl func_801A1B90\nfunc_801A1B90:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 void func_801A1DD0(u8 *arg0) {
     extern u8 D_801CFBE8[];
-    extern void func_801A2338(u8 *);
+    extern s32 func_801A2338(u8 *);
     extern void *func_801A0580(void *, void *, s32, void *);
     extern u8 D_801A2E80;
     u8 *spark;
@@ -525,6 +551,7 @@ void func_801A20F4(UnkStruct29 *arg0) {
 
 
 
+
 typedef struct {
     u8 pad[0x29];
     u8 unk29;
@@ -588,7 +615,34 @@ void func_801A2228(u8 *arg0) {
 void func_801A2330(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A29E8:\n\t.word func_801A2214\n\t.word func_801A2228\n\t.word func_801A2330\n\t.section .text\n\t.globl func_801A2338\n\tfunc_801A2338:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x244629E8\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96050068\n\t.word 0x9602006A\n\t.word 0x02002021\n\t.word 0x00A22821\n\t.word 0xA6050068\n\t.word 0x00052C00\n\t.word 0x0C068620\n\t.word 0x00052C03\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068156\n\t.word 0x02002021\n\t.word 0x080688F9\n\t.word 0x24020002\n\t.L801A23E0:\n\t.word 0x00001021\n\t.L801A23E4:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 + table */
+__asm__(".section .rodata\n\tD_801A29E8:\n\t.word func_801A2214\n\t.word func_801A2228\n\t.word func_801A2330\n\t.section .text\n");
+
+typedef void (*Handler)(u8 *);
+typedef struct { Handler f0, f1, f2; } Handlers3;
+
+extern Handlers3 D_801A29E8;
+extern void func_801A1880(u8 *, s16);
+extern void func_801A0558(u8 *);
+
+s32 func_801A2338(u8 *arg0) {
+    Handlers3 t = D_801A29E8;
+    s16 v;
+
+    ((Handler *)&t)[arg0[0x29]](arg0);
+
+    v = *(u16 *)(arg0 + 0x68) + *(u16 *)(arg0 + 0x6A);
+    *(u16 *)(arg0 + 0x68) = v;
+    func_801A1880(arg0, v);
+
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0558(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_801A23F8(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
