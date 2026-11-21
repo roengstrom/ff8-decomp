@@ -174,6 +174,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801EDAD0;
     extern s32 D_801EDAEC;
@@ -300,6 +301,80 @@ loop_7:
     if (i < 0x80) {
         goto loop_7;
     }
+}
+
+
+    i = 0;
+    m = arg0 & 0x7F;
+    v0 = (s32)D_801EDAF8;
+    base = (u8 *)v0;
+loop_1:
+    v0 = (s32)base + i;
+    v0 = *(u8 *)v0;
+    v1 = v0 & 0x7F;
+    if (v1 == m) {
+        goto loop_4;
+    }
+    t0 = i + 1;
+    i += 1;
+    goto loop_1;
+loop_4:
+    t0 = i + 1;
+loop_5:
+    v0 = (s32)base + t0;
+    v1 = *(u8 *)v0;
+    m = v1 & 0xFF;
+    if (m == 0xFF) {
+        goto loop_8;
+    }
+    v0 = (s32)base + i;
+    *(u8 *)v0 = v1;
+    i = t0;
+    t0 = i + 1;
+    goto loop_5;
+loop_8:
+    v1 = (s32)base + i;
+    v0 = (s32)D_801EE478;
+    base = (u8 *)v0;
+    i = 0;
+    v0 = (s32)&D_801EDAD4;
+    *(u8 *)v1 = m;
+    v1 = *(s32 *)v0;
+    v0 = arg0 & 0x7F;
+    v1 = *(s32 *)(v1 + 0x90);
+    v0 = v0 << 8;
+    v0 = v0 + v1;
+    key = *(u16 *)(v0 + 0x12);
+loop_7:
+    v0 = (s32)base + i;
+    m = *(s16 *)v0;
+    if (key == m) {
+        // Keep t0 live so the register allocation matches the original.
+        if (t0) {
+            *(s16 *)v0 = 0;
+            return;
+        }
+        *(s16 *)v0 = 0;
+        return;
+    }
+    i += 2;
+    if (i < 0x80) {
+        goto loop_7;
+    }
+}
+
+    i = 0;
+    base = D_801EDB78;
+loop:
+    p = base + i;
+    c = *p;
+    if (c != 0xFF) goto check;
+    *p = arg0;
+    return;
+check:
+    if ((c & 0x7F) == arg0) return;
+    i++;
+    goto loop;
 }
 
 
@@ -1810,6 +1885,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 
 
+
 extern u8 *func_801A11DC__b13(void) __asm__("func_801A11DC");
 extern u8 *func_801A13B4__b13(u16) __asm__("func_801A13B4");
 
@@ -2719,6 +2795,7 @@ void func_801A7C10(void) {
 
 
 
+
 extern s32 D_801EDAEC;
 
 void func_801A7C50(void) {
@@ -3518,6 +3595,8 @@ void func_801ABA98(void) {
 
 }
 
+}
+
 
     h = *(u16 *)(D_801EDAD0 + 0x4A);
     v = h >> 9;
@@ -3781,7 +3860,29 @@ __asm__(".globl func_801AC960\nfunc_801AC960:\n\t.word 0x3C02801F\n\t.word 0x904
 
 __asm__(".globl func_801ACA00\nfunc_801ACA00:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x3C02801F\n\t.word 0x8C44DAE8\n\t.word 0x02002821\n\t.word 0x0C0103F9\n\t.word 0x24840094\n\t.word 0x3C02801F\n\t.word 0x2443DC8C\n\t.word 0x8C42DC8C\n\t.word 0x2464FFEC\n\t.word 0xAE020014\n\t.word 0x8C620004\n\t.word 0x26060014\n\t.word 0xACC20004\n\t.word 0x8C620008\n\t.word 0x02002821\n\t.word 0x0C0100DD\n\t.word 0xACC20008\n\t.word 0x3C03801F\n\t.word 0xA6000048\n\t.word 0x8C62DAEC\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC62DAEC\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
-__asm__(".globl func_801ACA84\nfunc_801ACA84:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x3C12801F\n\t.word 0x2651DC78\n\t.word 0x02202021\n\t.word 0x0C0101A9\n\t.word 0x00408021\n\t.word 0x0C0101CD\n\t.word 0x02202021\n\t.word 0x3C02801F\n\t.word 0x8C44DAE8\n\t.word 0x3C02801F\n\t.word 0x26050014\n\t.word 0x8C46DACC\n\t.word 0x24840094\n\t.word 0x0C01039D\n\t.word 0x24C600F0\n\t.word 0x8E42DC78\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E220004\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E220008\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8E22000C\n\t.word 0x00000000\n\t.word 0xAE02000C\n\t.word 0x8E220010\n\t.word 0x00000000\n\t.word 0xAE020010\n\t.word 0x3C02801F\n\t.word 0x8C42DAD4\n\t.word 0x00000000\n\t.word 0x94420002\n\t.word 0x3C03801F\n\t.word 0xA6020012\n\t.word 0x8C62DAEC\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC62DAEC\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD4 */
+void func_801ACA84(void) {
+    extern u8 *alloc_01ACA84(void) __asm__("func_801A1324");
+    extern void SetRotMatrix_01ACA84(void *) __asm__("SetRotMatrix");
+    extern void SetTransMatrix_01ACA84(void *) __asm__("SetTransMatrix");
+    extern void RotTrans_01ACA84(void *, void *, void *) __asm__("RotTrans");
+    extern u8 *D_801EDAE8;
+    extern u8 *D_801EDACC;
+    extern u8 *D_801EDAD4_01ACA84 __asm__("D_801EDAD4");
+    extern s32 D_801EDAEC;
+    extern u8 D_801EDC78[];
+    u8 *s0 = alloc_01ACA84();
+
+    SetRotMatrix_01ACA84(D_801EDC78);
+    SetTransMatrix_01ACA84(D_801EDC78);
+    RotTrans_01ACA84(D_801EDAE8 + 0x94, s0 + 0x14, D_801EDACC + 0xF0);
+    *(s32 *)(s0 + 0x00) = *(s32 *)(D_801EDC78 + 0x00);
+    *(s32 *)(s0 + 0x04) = *(s32 *)(D_801EDC78 + 0x04);
+    *(s32 *)(s0 + 0x08) = *(s32 *)(D_801EDC78 + 0x08);
+    *(s32 *)(s0 + 0x0C) = *(s32 *)(D_801EDC78 + 0x0C);
+    *(s32 *)(s0 + 0x10) = *(s32 *)(D_801EDC78 + 0x10);
+    *(u16 *)(s0 + 0x12) = *(u16 *)(D_801EDAD4_01ACA84 + 0x02);
+    D_801EDAEC += 4;
+}
 
 void func_801ACB58(void) {
     extern u8 *func_801A1324__b8e257(void) __asm__("func_801A1324");
@@ -3822,6 +3923,18 @@ void func_801ACC10(void) {
                s1);
     *(u16 *)((u8 *)s1 + 0x12) = 0;
     D_801EDAEC += 4;
+    temp_s1 = func_801A1324();
+    temp_s3 = func_801A13B4__s(*(s16 *)((u8 *)D_801EDAEC + 4));
+    m = (LocalMatrix *)&D_801EDC78;
+    RotMatrix((s16 *)((u8 *)D_801EDAE8 + 0x8C), temp_s1);
+    MulMatrix(temp_s1, m);
+    MulMatrix(temp_s1, temp_s3);
+    temp_s1->t[0] = *(s16 *)((u8 *)D_801EDAE8 + 0x94);
+    temp_a0 = temp_s1->t;
+    *(s32 *)((u8 *)temp_a0 + 4) = *(s16 *)((u8 *)D_801EDAE8 + 0x96);
+    *(s32 *)((u8 *)temp_a0 + 8) = *(s16 *)((u8 *)D_801EDAE8 + 0x98);
+    *(volatile u16 *)((u8 *)temp_s1 + 0x12) = 0;
+    D_801EDAEC += 6;
 }
 
 void func_801ACCC4(void) {

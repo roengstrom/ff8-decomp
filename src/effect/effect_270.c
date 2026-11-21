@@ -56,6 +56,8 @@ extern void func_801AFC80__call(u8 *, u8 *, s32) __asm__("func_801AFC80");
 
 extern void func_801AFC80__call(u8 *, u8 *, s32) __asm__("func_801AFC80");
 
+extern void func_801AFC80__call(u8 *, u8 *, s32) __asm__("func_801AFC80");
+
 extern void *func_801A13B4(u16);
 extern u8 *D_801DC700;
 
@@ -173,6 +175,7 @@ void func_801A09DC(void) {
     func_800C4A00(0x80, 1, *(u16 *)(D_801DC6E8 + 0x4A) >> 9);
     D_801DC704 += 2;
 }
+
 
 
 
@@ -631,6 +634,11 @@ s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s32 a2v = arg2;
     u8 **pp = &D_801DC6E4;
     s32 temp_v0;
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801DC6E4;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -731,6 +739,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801DC6E4 + 0xE0);
     SetTransMatrix(D_801DC6E4 + 0xE0);
 }
+
 
 
 
@@ -1996,6 +2005,7 @@ void func_801AC12C(void) {
 
 
 
+
 extern s32 D_801DC704;
 
 void func_801AC16C(void) {
@@ -2088,6 +2098,18 @@ extern u8 *D_801DC704__b3w7 __asm__("D_801DC704");
 
 void func_801AC34C(void) {
     u16 flags = *(u16 *)(D_801DC6E8__b3w7 + 0x4A);
+
+    if (flags & 0x8000) {
+        *(u8 *)(D_801DC700__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801DC6EC__b3w7 + 0xC0));
+    } else if (flags & 0x1000) {
+        *(u8 *)(D_801DC700__b3w7 + 0x1B) = *(u8 *)(D_801DC704__b3w7 + 2);
+        D_801DC704__b3w7 += 2;
+    } else {
+        *(u8 *)(D_801DC700__b3w7 + 0x1B) = *(u8 *)(D_801DC6F4__b3w7 + 0x48);
+    }
+    D_801DC704__b3w7 += 2;
+}
+
 
     if (flags & 0x8000) {
         *(u8 *)(D_801DC700__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801DC6EC__b3w7 + 0xC0));
@@ -3505,6 +3527,17 @@ void func_801B0FEC(void) {
     *(s32 *)(s0 + 0x10) = *(s32 *)(D_801DC890 + 0x10);
     *(u16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801DC6EC + 0x02);
     D_801DC704 += 4;
+void func_801B10C0(void) {
+    u8 *s0 = func_801A1324__p7();
+    s32 rot = *(u16 *)(D_801DC6E8__p7 + 0x4A) >> 12;
+    u8 *v0 = func_801A1440__p7(D_801DC700__p7 + 0x8C, rot);
+
+    MulMatrix0__p7(D_801DC890__p7, v0, s0);
+    *(s32 *)(s0 + 0x14) = *(s16 *)(D_801DC700__p7 + 0x94);
+    *(s32 *)(s0 + 0x18) = *(s16 *)(D_801DC700__p7 + 0x96);
+    *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801DC700__p7 + 0x98);
+    *(s16 *)(s0 + 0x12) = *(u16 *)(D_801DC6EC__p7 + 0x2);
+    D_801DC704__p7 += 4;
 }
 
 extern u8 *func_801A1324__p7(void) __asm__("func_801A1324");

@@ -4,7 +4,75 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x00804821\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x261062DC\n\t.word 0x02002021\n\t.word 0x3C05801C\n\t.word 0x24A562CC\n\t.word 0x24060010\n\t.word 0x24070001\n\t.word 0x3C08801C\n\t.word 0x3C02801A\n\t.word 0xAFBF0014\n\t.word 0x8D230004\n\t.word 0x24423C50\n\t.word 0xAD02710C\n\t.word 0x8C630008\n\t.word 0x3C02801C\n\t.word 0xAC4962BC\n\t.word 0x90630000\n\t.word 0x3C02801C\n\t.word 0xAC4362C0\n\t.word 0x91230000\n\t.word 0x3C02801C\n\t.word 0x0C02CA80\n\t.word 0xAC4362C4\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53AA0\n\t.word 0x3C10801C\n\t.word 0x261070FC\n\t.word 0x02002021\n\t.word 0x3C05801C\n\t.word 0x24A562EC\n\t.word 0x24060024\n\t.word 0x24070064\n\t.word 0x0C02CA80\n\t.word 0xA440000C\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53508\n\t.word 0x24040063\n\t.word 0x3C03801C\n\t.word 0x2463711C\n\t.word 0x24630948\n\t.word 0xA440000C\n\t.L801A00C0:\n\t.word 0xAC600000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2463FFE8\n\t.word 0x0C02F565\n\t.word 0x00000000\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x24843B24\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x24843C50\n\t.word 0x3C02801C\n\t.word 0x244262DC\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x10C */
+typedef struct {
+    u8 unk000;
+    u8 pad[7];
+} func_801A0000_Part;
+
+typedef struct {
+    u8 unk000;
+    u8 pad[7];
+    func_801A0000_Part *parts;
+} func_801A0000_Anim;
+
+typedef struct {
+    u8 slot;
+    u8 flags;
+    u8 pad[2];
+    func_801A0000_Anim *anims;
+} func_801A0000_arg0;
+
+typedef struct {
+    u8 pad[0xC];
+    u16 unkC;
+} func_801A0000_Alloc;
+
+extern void func_800B2A00(void *, void *, s32, s32);
+extern void *func_800B2A84(void *, s32);
+extern void func_800BB084(u8 *);
+extern void func_800C3BE0(u8 *);
+extern void func_800BD594(void);
+extern void func_801A3AA0(void);
+extern void func_801A3508(void);
+extern u8 D_801C62DC[];
+extern u8 D_801C62CC[];
+extern u8 D_801C70FC[];
+extern u8 D_801C62EC[];
+extern u8 D_801C711C[];
+extern u8 D_801A3B24[];
+extern u8 D_801A3C50[];
+extern func_801A0000_arg0 *D_801C62BC;
+extern s32 D_801C62C0;
+extern s32 D_801C62C4;
+extern u8 *D_801C710C;
+
+void *func_801A0000(func_801A0000_arg0 *arg0) {
+    func_801A0000_Alloc *alloc;
+    u8 *base;
+    s32 *p;
+    s32 i;
+
+    D_801C710C = D_801A3C50;
+    D_801C62BC = arg0;
+    D_801C62C0 = arg0->anims->parts->unk000;
+    D_801C62C4 = arg0->slot;
+    func_800B2A00(D_801C62DC, D_801C62CC, 0x10, 1);
+    ((func_801A0000_Alloc *)func_800B2A84(D_801C62DC, (s32)func_801A3AA0))->unkC = 0;
+    func_800B2A00(D_801C70FC, D_801C62EC, 0x24, 100);
+    alloc = (func_801A0000_Alloc *)func_800B2A84(D_801C70FC, (s32)func_801A3508);
+    i = 0x63;
+    base = D_801C711C;
+    p = (s32 *)(base + 0x948);
+    alloc->unkC = 0;
+    do {
+        *p = 0;
+        p -= 6;
+    } while (--i >= 0);
+    func_800BD594();
+    func_800C3BE0(D_801A3B24);
+    func_800BB084(D_801A3C50);
+    return D_801C62DC;
+}
 
 void func_801A010C(u16 *a, u16 *b, u16 *out) {
     out[0] = a[1] * b[2] - b[1] * a[2];
@@ -27,6 +95,11 @@ __asm__(".globl func_801A0600\nfunc_801A0600:\n\t.word 0x8C88002C\n\t.word 0xC8A
 #define gte_stsxy3(r0, r1, r2) __asm__ volatile ("swc2 $12, 0(%0); swc2 $13, 0(%1); swc2 $14, 0(%2)" : : "r"(r0), "r"(r1), "r"(r2) : "memory")
 #define gte_avsz3() __asm__ volatile ("nop; nop; .word 0x4B58002D" : : )
 #define gte_stotz(r0) __asm__ volatile ("swc2 $7, 0(%0)" : : "r"(r0) : "memory")
+
+
+void func_801A0730(u8 *arg0) {
+    u8 *prim = *(u8 **)(arg0 + 0x2C);
+    s32 mask = 0x24000000;
 
 
 void func_801A0730(u8 *arg0) {

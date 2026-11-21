@@ -293,6 +293,7 @@ check:
 
 
 
+
 extern u8 D_801D40D0[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -569,6 +570,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801D4024 + 0xE0);
     SetTransMatrix(D_801D4024 + 0xE0);
 }
+
 
 
 
@@ -1749,6 +1751,7 @@ void func_801A8CB0(void) {
 
 
 
+
 extern s32 D_801D4044;
 
 void func_801A8D58(void) {
@@ -2522,7 +2525,42 @@ void func_801AD168(void) {
 void func_801AD170(void) {
 }
 
-__asm__(".globl func_801AD178\nfunc_801AD178:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801D\n\t.word 0x8C424028\n\t.word 0x3C03800E\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x8C683D10\n\t.word 0x00021242\n\t.word 0x10400004\n\t.word 0x3C02801D\n\t.word 0x8C424040\n\t.word 0x0806B46F\n\t.word 0x2447008C\n\t.L801AD1B0:\n\t.word 0x8C424040\n\t.word 0x00000000\n\t.word 0x24470094\n\t.L801AD1BC:\n\t.word 0x310600FF\n\t.word 0x24C3FF80\n\t.word 0x3102FF00\n\t.word 0x00023203\n\t.word 0x3C10801D\n\t.word 0x24C5FF80\n\t.word 0x84E20000\n\t.word 0x8E044024\n\t.word 0x00431021\n\t.word 0x00081C02\n\t.word 0xAC8200F0\n\t.word 0x84E20002\n\t.word 0x306600FF\n\t.word 0x00451021\n\t.word 0xAC8200F4\n\t.word 0x84E20004\n\t.word 0x24C3FF80\n\t.word 0x00431021\n\t.word 0x0C068831\n\t.word 0xAC8200F8\n\t.word 0x3C02801D\n\t.word 0x8C424040\n\t.word 0x3C03801D\n\t.word 0x9042001B\n\t.word 0x8C634034\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8E034024\n\t.word 0x8C440060\n\t.word 0x8C6200FC\n\t.word 0x3C03801D\n\t.word 0xAC820028\n\t.word 0x8C624044\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0xAC624044\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE8 */
+extern u8 *D_801D4028__v8b8 __asm__("D_801D4028");
+extern u8 *D_801D4040__v8b8 __asm__("D_801D4040");
+extern u8 *D_801D4024__v8b8 __asm__("D_801D4024");
+extern u8 *D_801D4034__v8b8 __asm__("D_801D4034");
+extern s32 D_801D4044__v8b8 __asm__("D_801D4044");
+extern u32 D_800E3D10__v8b8 __asm__("D_800E3D10");
+extern void func_801A20C4__v8b8(u8 *, s32, s32, u8 *) __asm__("func_801A20C4");
+
+void func_801AD178(void) {
+    u32 color = D_800E3D10__v8b8;
+    s32 tmp;
+    s32 ro;
+    s32 go;
+    s32 b_off;
+    s32 braw;
+    u8 *p;
+
+    if ((*(u16 *)(D_801D4028__v8b8 + 0x4A) >> 9) != 0) {
+        p = D_801D4040__v8b8 + 0x8C;
+    } else {
+        p = D_801D4040__v8b8 + 0x94;
+    }
+    tmp = color & 0xFF;
+    ro = tmp - 0x80;
+    tmp = (s32)(color & 0xFF00) >> 8;
+    go = tmp - 0x80;
+    braw = color >> 16;
+    tmp = braw & 0xFF;
+    b_off = tmp - 0x80;
+    *(s32 *)(D_801D4024__v8b8 + 0xF0) = *(s16 *)p + ro;
+    *(s32 *)(D_801D4024__v8b8 + 0xF4) = *(s16 *)(p + 2) + go;
+    *(s32 *)(D_801D4024__v8b8 + 0xF8) = *(s16 *)(p + 4) + b_off;
+    func_801A20C4__v8b8(D_801D4024__v8b8, go, tmp, p);
+    *(s32 *)(*(u8 **)(D_801D4034__v8b8 + *(u8 *)(D_801D4040__v8b8 + 0x1B) * 4 + 0x60) + 0x28) = *(s32 *)(D_801D4024__v8b8 + 0xFC);
+    D_801D4044__v8b8 += 2;
+}
 
 void func_801AD260(void) {
     extern u8 *mat_f __asm__("D_801D4024");
@@ -2694,6 +2732,13 @@ void func_801AD9D8(void) {
     *(s32 *)(s0 + 0x18) = *(s16 *)(D_801D4040 + 0x96);
     *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801D4040 + 0x98);
     *(s16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801D402C__801ad9d8 + 0x2);
+    SetRotMatrix(D_801D41D0);
+    SetTransMatrix(D_801D41D0);
+    RotTrans(D_801D4040 + 0x94, s1 + 0x14, D_801D4024 + 0xF0);
+    MulMatrix0(D_801D41D0,
+               func_801A1440((s32)(D_801D4040 + 0x8C), *(u16 *)(D_801D4028 + 0x4A) >> 12),
+               s1);
+    *(u16 *)(s1 + 0x12) = 0;
     D_801D4044 += 4;
 }
 
@@ -2702,6 +2747,17 @@ void func_801ADA90(void) {
     extern void *func_801A1440(s32, u32);
     extern u8 *D_801D4024;
     extern u8 *D_801D4028;
+typedef struct {
+    s16 vx, vy, vz, pad;
+} GteSVector;
+
+extern s32 D_801D4044;
+extern GteMatrix *func_801A1324__mat(void) __asm__("func_801A1324");
+extern void *func_801A13B4__s16(s16) __asm__("func_801A13B4");
+extern GteMatrix *RotMatrix__gte(GteSVector *, GteMatrix *) __asm__("RotMatrix");
+extern GteMatrix *MulMatrix__gte(GteMatrix *, GteMatrix *) __asm__("MulMatrix");
+
+void func_801ADB44(void) {
     extern u8 *D_801D4040;
     extern u8 D_801D41D0[];
     extern s32 D_801D4044;

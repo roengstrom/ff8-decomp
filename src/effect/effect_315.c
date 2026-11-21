@@ -4,7 +4,74 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x00804821\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x2610B238\n\t.word 0x02002021\n\t.word 0x3C05801E\n\t.word 0x24A5B218\n\t.word 0x24060010\n\t.word 0x24070002\n\t.word 0x3C08801E\n\t.word 0x3C02801A\n\t.word 0xAFBF0014\n\t.word 0x8D230004\n\t.word 0x24427624\n\t.word 0xAD02C068\n\t.word 0x8C630008\n\t.word 0x3C02801E\n\t.word 0xAC49B208\n\t.word 0x90630000\n\t.word 0x3C02801E\n\t.word 0xAC43B20C\n\t.word 0x91230000\n\t.word 0x3C02801E\n\t.word 0x0C02CA80\n\t.word 0xAC43B210\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A5744C\n\t.word 0x3C10801E\n\t.word 0x2610C058\n\t.word 0x02002021\n\t.word 0x3C05801E\n\t.word 0x24A5B248\n\t.word 0x24060024\n\t.word 0x24070064\n\t.word 0x0C02CA80\n\t.word 0xA440000C\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A56A44\n\t.word 0x240400C7\n\t.word 0x3C03801E\n\t.word 0x2463C078\n\t.word 0x246312A8\n\t.word 0xA440000C\n\t.L801A00C0:\n\t.word 0xAC600000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2463FFE8\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x248474E8\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x24847624\n\t.word 0x3C02801E\n\t.word 0x2442B238\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+typedef struct {
+    u8 unk000;
+    u8 pad[7];
+} func_801A0000_Part;
+
+typedef struct {
+    u8 unk000;
+    u8 pad[7];
+    func_801A0000_Part *parts;
+} func_801A0000_Anim;
+
+typedef struct {
+    u8 slot;
+    u8 flags;
+    u8 pad[2];
+    func_801A0000_Anim *anims;
+} func_801A0000_arg0;
+
+typedef struct {
+    u8 pad[0xC];
+    u16 unkC;
+    u16 unkE;
+} func_801A0000_Alloc;
+
+extern void func_800B2A00(void *, void *, s32, s32);
+extern void *func_800B2A84(void *, s32);
+extern u8 *func_800BB084(u8 *);
+extern void func_800C3BE0(u8 *);
+extern void func_801A6A44(void);
+extern void func_801A744C(void);
+extern u8 D_801A74E8[];
+extern u8 D_801A7624[];
+extern void *D_801DB208;
+extern s32 D_801DB20C;
+extern s32 D_801DB210;
+extern u8 D_801DB218[];
+extern u8 D_801DB238[];
+extern u8 D_801DB248[];
+extern u8 D_801DC058[];
+extern u8 *D_801DC068;
+extern u8 D_801DC078[];
+
+void *func_801A0000(func_801A0000_arg0 *arg0) {
+    func_801A0000_Alloc *alloc;
+    s32 *p;
+    s32 i;
+
+    D_801DC068 = D_801A7624;
+    D_801DB208 = arg0;
+    D_801DB20C = arg0->anims->parts->unk000;
+    D_801DB210 = arg0->slot;
+    func_800B2A00(D_801DB238, D_801DB218, 0x10, 2);
+    ((func_801A0000_Alloc *)func_800B2A84(D_801DB238, (s32)func_801A744C))->unkC = 0;
+    func_800B2A00(D_801DC058, D_801DB248, 0x24, 100);
+    alloc = func_800B2A84(D_801DC058, (s32)func_801A6A44);
+    i = 0xC7;
+    p = (s32 *)D_801DC078;
+    p = (s32 *)((u8 *)p + 0x12A8);
+    alloc->unkC = 0;
+    do {
+        *p = 0;
+        i--;
+        p -= 6;
+    } while (i >= 0);
+    func_800C3BE0(D_801A74E8);
+    func_800BB084(D_801A7624);
+    return D_801DB238;
+}
 
 #include "effect.h"
 #include "psxsdk/libgpu.h"

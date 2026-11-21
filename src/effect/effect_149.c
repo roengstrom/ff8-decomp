@@ -4,7 +4,87 @@
  */
 #include "common.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x00804821\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x2610C7D4\n\t.word 0x02002021\n\t.word 0x3C05801E\n\t.word 0x24A5C7B4\n\t.word 0x24060010\n\t.word 0x24070002\n\t.word 0x3C08801E\n\t.word 0x3C02801A\n\t.word 0xAFBF0014\n\t.word 0x8D230004\n\t.word 0x244249DC\n\t.word 0xAD02D604\n\t.word 0x8C630008\n\t.word 0x3C02801E\n\t.word 0xAC49C7A4\n\t.word 0x90630000\n\t.word 0x3C02801E\n\t.word 0xAC43C7A8\n\t.word 0x91230000\n\t.word 0x3C02801E\n\t.word 0x0C02CA80\n\t.word 0xAC43C7AC\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A54598\n\t.word 0x3C10801E\n\t.word 0x2610D5F4\n\t.word 0x02002021\n\t.word 0x3C05801E\n\t.word 0x24A5C7E4\n\t.word 0x24060024\n\t.word 0x24070064\n\t.word 0x0C02CA80\n\t.word 0xA440000C\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53D74\n\t.word 0x24040063\n\t.word 0x3C03801E\n\t.word 0x2463D614\n\t.word 0x24630948\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.L801A00C4:\n\t.word 0xAC600000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2463FFE8\n\t.word 0x24040063\n\t.word 0x3C02801E\n\t.word 0x2442DF74\n\t.word 0x24420948\n\t.L801A00E4:\n\t.word 0xAC400000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2442FFE8\n\t.word 0x0C02F565\n\t.word 0x00000000\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x24844634\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x248449DC\n\t.word 0x3C02801E\n\t.word 0x2442C7D4\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x130 */
+typedef struct {
+    u8 unk000;
+    u8 pad[7];
+} func_801A0000_Part;
+
+typedef struct {
+    u8 unk000;
+    u8 pad[7];
+    func_801A0000_Part *parts;
+} func_801A0000_Anim;
+
+typedef struct {
+    u8 slot;
+    u8 flags;
+    u8 pad[2];
+    func_801A0000_Anim *anims;
+} func_801A0000_arg0;
+
+typedef struct {
+    u8 pad[0xC];
+    u16 unkC;
+    u16 unkE;
+} func_801A0000_Alloc;
+
+extern void func_800B2A00(void *, void *, s32, s32);
+extern void *func_800B2A84(void *, s32);
+extern void func_800BB084(u8 *);
+extern void func_800C3BE0(u8 *);
+extern void func_800BD594(void);
+extern void func_801A3D74(void);
+extern void func_801A4598(void);
+extern u8 D_801A4634[];
+extern u8 D_801A49DC[];
+extern void *D_801DC7A4;
+extern s32 D_801DC7A8;
+extern s32 D_801DC7AC;
+extern u8 D_801DC7B4[];
+extern u8 D_801DC7D4[];
+extern u8 D_801DC7E4[];
+extern u8 D_801DD5F4[];
+extern u8 *D_801DD604;
+extern u8 D_801DD614[];
+extern u8 D_801DDF74[];
+
+void *func_801A0000(func_801A0000_arg0 *arg0) {
+    func_801A0000_Alloc *alloc;
+    s32 *p;
+    s32 *q;
+    s32 i;
+
+    D_801DD604 = D_801A49DC;
+    D_801DC7A4 = arg0;
+    D_801DC7A8 = arg0->anims->parts->unk000;
+    D_801DC7AC = arg0->slot;
+    func_800B2A00(D_801DC7D4, D_801DC7B4, 0x10, 2);
+    ((func_801A0000_Alloc *)func_800B2A84(D_801DC7D4, (s32)func_801A4598))->unkC = 0;
+    func_800B2A00(D_801DD5F4, D_801DC7E4, 0x24, 100);
+    alloc = func_800B2A84(D_801DD5F4, (s32)func_801A3D74);
+    i = 0x63;
+    p = (s32 *)D_801DD614;
+    p = (s32 *)((u8 *)p + 0x948);
+    alloc->unkC = 0;
+    alloc->unkE = 0;
+    do {
+        *p = 0;
+        i--;
+        p -= 6;
+    } while (i >= 0);
+    i = 0x63;
+    q = (s32 *)D_801DDF74;
+    q = (s32 *)((u8 *)q + 0x948);
+    do {
+        *q = 0;
+        i--;
+        q -= 6;
+    } while (i >= 0);
+    func_800BD594();
+    func_800C3BE0(D_801A4634);
+    func_800BB084(D_801A49DC);
+    return D_801DC7D4;
+}
 
 __asm__(".globl func_801A0130\nfunc_801A0130:\n\t.word 0x8C830024\n\t.word 0x00000000\n\t.word 0x8C650000\n\t.word 0x24630004\n\t.word 0x00051040\n\t.word 0x00451021\n\t.word 0x00021080\n\t.word 0x00621821\n\t.word 0x00E01021\n\t.word 0x03E00008\n\t.word 0xAC830024"); /* 0x2C */
 

@@ -255,6 +255,7 @@ check:
 
 
 
+
 extern u8 D_801B35D4[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -511,6 +512,7 @@ void func_801A3174(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B3528 + 0xE0);
     SetTransMatrix(D_801B3528 + 0xE0);
 }
+
 
 
 
@@ -1545,6 +1547,7 @@ void func_801A848C(void) {
 
 
 
+
 extern s32 D_801B3548;
 
 void func_801A84CC(void) {
@@ -1647,6 +1650,7 @@ void func_801A86AC(void) {
     }
     D_801B3548 += 2;
 }
+
 
 
 
@@ -2444,6 +2448,7 @@ void func_801AC2D4(void) {
 
 
 
+
 void func_801AC314(void) {
 
     register u32 h asm("v0");
@@ -2568,7 +2573,41 @@ void func_801ACB64(void) {
 void func_801ACB6C(void) {
 }
 
-__asm__(".globl func_801ACB74\nfunc_801ACB74:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801B\n\t.word 0x8C42352C\n\t.word 0x3C03800E\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x8C683D10\n\t.word 0x00021242\n\t.word 0x10400004\n\t.word 0x3C02801B\n\t.word 0x8C423544\n\t.word 0x0806B2EE\n\t.word 0x2447008C\n\t.L801ACBAC:\n\t.word 0x8C423544\n\t.word 0x00000000\n\t.word 0x24470094\n\t.L801ACBB8:\n\t.word 0x310600FF\n\t.word 0x24C3FF80\n\t.word 0x3102FF00\n\t.word 0x00023203\n\t.word 0x3C10801B\n\t.word 0x24C5FF80\n\t.word 0x84E20000\n\t.word 0x8E043528\n\t.word 0x00431021\n\t.word 0x00081C02\n\t.word 0xAC8200F0\n\t.word 0x84E20002\n\t.word 0x306600FF\n\t.word 0x00451021\n\t.word 0xAC8200F4\n\t.word 0x84E20004\n\t.word 0x24C3FF80\n\t.word 0x00431021\n\t.word 0x0C0688C6\n\t.word 0xAC8200F8\n\t.word 0x3C02801B\n\t.word 0x8C423544\n\t.word 0x3C03801B\n\t.word 0x9042001B\n\t.word 0x8C633538\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8E033528\n\t.word 0x8C440060\n\t.word 0x8C6200FC\n\t.word 0x3C03801B\n\t.word 0xAC820028\n\t.word 0x8C623548\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0xAC623548\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE8 */
+void func_801ACB74(void) {
+    extern u8 *D_801B3528;
+    extern u8 *D_801B352C;
+    extern u8 *D_801B3538;
+    extern u8 *D_801B3544;
+    extern s32 D_801B3548;
+    extern u32 D_800E3D10;
+    extern void func_801A2318(u8 *, s32, s32, u8 *);
+    u32 color = D_800E3D10;
+    s32 tmp;
+    s32 ro;
+    s32 go;
+    s32 b_off;
+    s32 braw;
+    u8 *p;
+
+    if ((*(u16 *)(D_801B352C + 0x4A) >> 9) != 0) {
+        p = D_801B3544 + 0x8C;
+    } else {
+        p = D_801B3544 + 0x94;
+    }
+    tmp = color & 0xFF;
+    ro = tmp - 0x80;
+    tmp = (s32)(color & 0xFF00) >> 8;
+    go = tmp - 0x80;
+    braw = color >> 16;
+    tmp = braw & 0xFF;
+    b_off = tmp - 0x80;
+    *(s32 *)(D_801B3528 + 0xF0) = *(s16 *)p + ro;
+    *(s32 *)(D_801B3528 + 0xF4) = *(s16 *)(p + 2) + go;
+    *(s32 *)(D_801B3528 + 0xF8) = *(s16 *)(p + 4) + b_off;
+    func_801A2318(D_801B3528, go, tmp, p);
+    *(s32 *)(*(u8 **)(D_801B3538 + *(u8 *)(D_801B3544 + 0x1B) * 4 + 0x60) + 0x28) = *(s32 *)(D_801B3528 + 0xFC);
+    D_801B3548 += 2;
+}
 
 extern u8 *D_801B3528;
 extern s32 D_801B3548;
@@ -2917,7 +2956,6 @@ void func_801AD3E4(void) {
     *(u16 *)(temp_s0 + 0x12) = *(u16 *)((u8 *)D_801B3530 + 0x02);
     D_801B3548 += 4;
 }
-
     extern u8 *D_801B3544;
     extern u8 *D_801B3528;
     extern s16 *D_801B3530;
@@ -2925,6 +2963,17 @@ void func_801AD3E4(void) {
     extern u8 D_801B36D4[];
     u8 *temp_s0 = func_801A1324();
     u8 *base = D_801B36D4;
+    SetRotMatrix(base);
+    SetTransMatrix(base);
+    RotTrans((s16 *)((u8 *)D_801B3544 + 0x94), temp_s0 + 0x14, (s32 *)((u8 *)D_801B3528 + 0xF0));
+    *(s32 *)(temp_s0 + 0x00) = *(s32 *)(base + 0x00);
+    *(s32 *)(temp_s0 + 0x04) = *(s32 *)(base + 0x04);
+    *(s32 *)(temp_s0 + 0x08) = *(s32 *)(base + 0x08);
+    *(s32 *)(temp_s0 + 0x0C) = *(s32 *)(base + 0x0C);
+    *(s32 *)(temp_s0 + 0x10) = *(s32 *)(base + 0x10);
+    *(u16 *)(temp_s0 + 0x12) = *(u16 *)((u8 *)D_801B3530 + 0x02);
+    D_801B3548 += 4;
+}
 
     SetRotMatrix(base);
     SetTransMatrix(base);
@@ -2938,10 +2987,40 @@ void func_801AD3E4(void) {
     D_801B3548 += 4;
 }
 
+extern u8 *func_801A1324__u4(void) __asm__("func_801A1324");
+extern void *func_801A1440__u4(void *, s32) __asm__("func_801A1440");
+extern void MulMatrix0__u4(void *, void *, void *) __asm__("MulMatrix0");
+extern u8 *D_801B352C__u4 __asm__("D_801B352C");
+extern u8 *D_801B3530__u4 __asm__("D_801B3530");
+extern u8 *D_801B3544__u4 __asm__("D_801B3544");
+extern s32 D_801B3548__u4 __asm__("D_801B3548");
+extern u8 D_801B36D4__u4[] __asm__("D_801B36D4");
+
+void func_801AD4B8(void) {
+    u8 *s0 = func_801A1324__u4();
+    s32 mode = *(u16 *)(D_801B352C__u4 + 0x4A) >> 12;
+    u8 *v0 = func_801A1440__u4(D_801B3544__u4 + 0x8C, mode);
+
+    MulMatrix0__u4(D_801B36D4__u4, v0, s0);
+    *(s32 *)(s0 + 0x14) = *(s16 *)(D_801B3544__u4 + 0x94);
+    *(s32 *)(s0 + 0x18) = *(s16 *)(D_801B3544__u4 + 0x96);
+    *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801B3544__u4 + 0x98);
+    *(s16 *)(s0 + 0x12) = *(u16 *)(D_801B3530__u4 + 0x2);
+    D_801B3548__u4 += 4;
+}
+
+void func_801AD570(void) {
+    extern void SetRotMatrix(void *);
+    extern void SetTransMatrix(void *);
+    extern void RotTrans(void *, void *, void *);
+    extern void MulMatrix0(void *, void *, void *);
+    extern u8 *func_801A1324(void);
+    extern void *func_801A1440(void *, s32);
     extern u8 *D_801B3544;
     extern u8 *D_801B3528;
     extern s16 *D_801B3530;
     extern s32 D_801B3548;
+    extern u8 *D_801B352C;
     extern u8 D_801B36D4[];
     u8 *temp_s0 = func_801A1324();
     u8 *base = D_801B36D4;
@@ -3046,6 +3125,7 @@ __asm__(".globl func_801AD6F8\nfunc_801AD6F8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     *(volatile u16 *)((u8 *)temp_s1 + 0x12) = 0;
     D_801B3548__p += 6;
 }
+
 
 
 

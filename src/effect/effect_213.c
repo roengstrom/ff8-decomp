@@ -83,6 +83,9 @@ void func_801A00C0(s16 angle, RotMatDecomp *m) {
 typedef struct { s16 vx, vy, vz; } Family2Vector;
 extern void MulMatrix0(RotMatDecomp *m0, RotMatDecomp *m1, RotMatDecomp *m2);
 
+typedef struct { s16 vx, vy, vz; } Family2Vector;
+extern void MulMatrix0(RotMatDecomp *m0, RotMatDecomp *m1, RotMatDecomp *m2);
+
     for (i = 5; i != 0; i--) {
         *p++ = 0;
     }

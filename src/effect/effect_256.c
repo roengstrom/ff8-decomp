@@ -263,6 +263,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     extern u8 D_801C0850[];
     s32 i;
@@ -524,6 +525,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801C07A4 + 0xE0);
     SetTransMatrix(D_801C07A4 + 0xE0);
 }
+
 
 
 
@@ -1529,6 +1531,7 @@ void func_801A72B4(void) {
 
 
 
+
 extern s32 D_801C07C4;
 
 void func_801A72F4(void) {
@@ -1633,6 +1636,7 @@ void func_801A74D4(void) {
     }
     D_801C07C4 += 2;
 }
+
 
 
 
@@ -2273,6 +2277,8 @@ void func_801AACBC(void) {
 
 }
 
+}
+
 void func_801AAD6C(void) {
     extern u8 *D_801C07A4;
     extern void func_801AAA6C(void);
@@ -2538,7 +2544,42 @@ void func_801AB98C(void) {
 void func_801AB994(void) {
 }
 
-__asm__(".globl func_801AB99C\nfunc_801AB99C:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801C\n\t.word 0x8C4207A8\n\t.word 0x3C03800E\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x8C683D10\n\t.word 0x00021242\n\t.word 0x10400004\n\t.word 0x3C02801C\n\t.word 0x8C4207C0\n\t.word 0x0806AE78\n\t.word 0x2447008C\n\t.L801AB9D4:\n\t.word 0x8C4207C0\n\t.word 0x00000000\n\t.word 0x24470094\n\t.L801AB9E0:\n\t.word 0x310600FF\n\t.word 0x24C3FF80\n\t.word 0x3102FF00\n\t.word 0x00023203\n\t.word 0x3C10801C\n\t.word 0x24C5FF80\n\t.word 0x84E20000\n\t.word 0x8E0407A4\n\t.word 0x00431021\n\t.word 0x00081C02\n\t.word 0xAC8200F0\n\t.word 0x84E20002\n\t.word 0x306600FF\n\t.word 0x00451021\n\t.word 0xAC8200F4\n\t.word 0x84E20004\n\t.word 0x24C3FF80\n\t.word 0x00431021\n\t.word 0x0C068831\n\t.word 0xAC8200F8\n\t.word 0x3C02801C\n\t.word 0x8C4207C0\n\t.word 0x3C03801C\n\t.word 0x9042001B\n\t.word 0x8C6307B4\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8E0307A4\n\t.word 0x8C440060\n\t.word 0x8C6200FC\n\t.word 0x3C03801C\n\t.word 0xAC820028\n\t.word 0x8C6207C4\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0xAC6207C4\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE8 */
+void func_801AB99C(void) {
+    extern u8 *D_801C07A8_p47 __asm__("D_801C07A8");
+    extern u8 *D_801C07C0_p47 __asm__("D_801C07C0");
+    extern u8 *D_801C07A4_p47 __asm__("D_801C07A4");
+    extern u8 *D_801C07B4_p47 __asm__("D_801C07B4");
+    extern s32 D_801C07C4_p47 __asm__("D_801C07C4");
+    extern u32 D_800E3D10_p47 __asm__("D_800E3D10");
+    extern void func_801A20C4_p47(u8 *, s32, s32, u8 *) __asm__("func_801A20C4");
+
+    u32 color = D_800E3D10_p47;
+    s32 tmp;
+    s32 ro;
+    s32 go;
+    s32 b_off;
+    s32 braw;
+    u8 *p;
+
+    if ((*(u16 *)(D_801C07A8_p47 + 0x4A) >> 9) != 0) {
+        p = D_801C07C0_p47 + 0x8C;
+    } else {
+        p = D_801C07C0_p47 + 0x94;
+    }
+    tmp = color & 0xFF;
+    ro = tmp - 0x80;
+    tmp = (s32)(color & 0xFF00) >> 8;
+    go = tmp - 0x80;
+    braw = color >> 16;
+    tmp = braw & 0xFF;
+    b_off = tmp - 0x80;
+    *(s32 *)(D_801C07A4_p47 + 0xF0) = *(s16 *)p + ro;
+    *(s32 *)(D_801C07A4_p47 + 0xF4) = *(s16 *)(p + 2) + go;
+    *(s32 *)(D_801C07A4_p47 + 0xF8) = *(s16 *)(p + 4) + b_off;
+    func_801A20C4_p47(D_801C07A4_p47, go, tmp, p);
+    *(s32 *)(*(u8 **)(D_801C07B4_p47 + *(u8 *)(D_801C07C0_p47 + 0x1B) * 4 + 0x60) + 0x28) = *(s32 *)(D_801C07A4_p47 + 0xFC);
+    D_801C07C4_p47 += 2;
+}
 
 void func_801ABA84(void) {
     extern u8 *D_801C07A4;
@@ -2719,6 +2760,26 @@ void func_801AC24C(void) {
     *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801C07C0__u4 + 0x98);
     *(s16 *)(s0 + 0x12) = *(u16 *)(D_801C07AC__u4 + 0x2);
     D_801C07C4__u4 += 4;
+void func_801AC3B8(void) {
+    extern u8 *D_801C07C0;
+    extern GteMatrix D_801C0950;
+    GteMatrix *temp_s1;
+    GteMatrix *temp_s3;
+    s32 *temp_a0;
+    GteMatrix *m;
+
+    temp_s1 = func_801A1324__mat();
+    temp_s3 = func_801A13B4__s16(*(s16 *)((u8 *)D_801C07C4 + 4));
+    m = &D_801C0950;
+    RotMatrix__gte((GteSVector *)((u8 *)D_801C07C0 + 0x8C), temp_s1);
+    MulMatrix__gte(temp_s1, m);
+    MulMatrix__gte(temp_s1, temp_s3);
+    temp_s1->t[0] = *(s16 *)((u8 *)D_801C07C0 + 0x94);
+    temp_a0 = temp_s1->t;
+    *(temp_a0 + 1) = *(s16 *)((u8 *)D_801C07C0 + 0x96);
+    *(temp_a0 + 2) = *(s16 *)((u8 *)D_801C07C0 + 0x98);
+    *(volatile u16 *)((u8 *)temp_s1 + 0x12) = 0;
+    D_801C07C4 += 6;
 }
 
 void func_801AC304(void) {

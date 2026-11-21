@@ -166,6 +166,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E4F70;
     extern s32 D_801E4F8C;
@@ -264,6 +265,7 @@ check:
     i++;
     goto loop;
 }
+
 
 
 
@@ -620,6 +622,11 @@ s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s32 a2v = arg2;
     u8 **pp = &D_801E4F6C;
     s32 temp_v0;
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801E4F6C;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -745,6 +752,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801E4F6C + 0xE0);
     SetTransMatrix(D_801E4F6C + 0xE0);
 }
+
 
 
 
@@ -1824,6 +1832,7 @@ void func_801A8230(void) {
 
 
 
+
 extern s32 D_801E4F8C;
 
 void func_801A8270(void) {
@@ -1916,6 +1925,18 @@ extern u8 *D_801E4F8C__b3w7 __asm__("D_801E4F8C");
 
 void func_801A8450(void) {
     u16 flags = *(u16 *)(D_801E4F70__b3w7 + 0x4A);
+
+    if (flags & 0x8000) {
+        *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801E4F74__b3w7 + 0xC0));
+    } else if (flags & 0x1000) {
+        *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(D_801E4F8C__b3w7 + 2);
+        D_801E4F8C__b3w7 += 2;
+    } else {
+        *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(D_801E4F7C__b3w7 + 0x48);
+    }
+    D_801E4F8C__b3w7 += 2;
+}
+
 
     if (flags & 0x8000) {
         *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801E4F74__b3w7 + 0xC0));
@@ -3216,6 +3237,7 @@ void func_801AC078(void) {
 
 
 
+
 void func_801AC0B8(void) {
 
     register u32 h asm("v0");
@@ -3530,6 +3552,13 @@ void func_801AD178(void) {
     *(s32 *)(s0 + 0x18) = *(s16 *)(D_801E4F88 + 0x96);
     *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801E4F88 + 0x98);
     *(s16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801E4F74 + 2);
+    SetRotMatrix(D_801E5118);
+    SetTransMatrix(D_801E5118);
+    RotTrans(D_801E4F88 + 0x94, s1 + 0x14, D_801E4F6C + 0xF0);
+    MulMatrix0(D_801E5118,
+               func_801A1440((s32)(D_801E4F88 + 0x8C), *(u16 *)(D_801E4F70 + 0x4A) >> 12),
+               s1);
+    *(u16 *)(s1 + 0x12) = 0;
     D_801E4F8C += 4;
 }
 

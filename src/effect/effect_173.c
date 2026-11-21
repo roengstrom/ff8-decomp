@@ -18,7 +18,50 @@ extern s32 rsin(s32);
 extern s32 rcos(s32);
 
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x00804821\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x2610819C\n\t.word 0x02002021\n\t.word 0x3C05801F\n\t.word 0x24A5817C\n\t.word 0x24060010\n\t.word 0x24070002\n\t.word 0x3C08801F\n\t.word 0x3C02801A\n\t.word 0xAFBF0014\n\t.word 0x8D230004\n\t.word 0x24423F18\n\t.word 0xAD028FCC\n\t.word 0x8C630008\n\t.word 0x3C02801F\n\t.word 0xAC49816C\n\t.word 0x90630000\n\t.word 0x3C02801F\n\t.word 0xAC438170\n\t.word 0x91230000\n\t.word 0x3C02801F\n\t.word 0x0C02CA80\n\t.word 0xAC438174\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53DA0\n\t.word 0x3C10801F\n\t.word 0x26108FBC\n\t.word 0x02002021\n\t.word 0x3C05801F\n\t.word 0x24A581AC\n\t.word 0x24060024\n\t.word 0x24070064\n\t.word 0x0C02CA80\n\t.word 0xA440000C\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53790\n\t.word 0x24040063\n\t.word 0x3C03801F\n\t.word 0x2463904C\n\t.word 0x24630948\n\t.word 0xA440000C\n\t.L801A00C0:\n\t.word 0xAC600000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2463FFE8\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x24843E48\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x24843F18\n\t.word 0x3C02801F\n\t.word 0x2442819C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+typedef struct { u8 pad0[4]; u8 *unk4; } func_801A0000_arg0;
+typedef struct { u8 pad0[8]; u8 *unk8; } func_801A0000_sub;
+
+u8 *func_801A0000(func_801A0000_arg0 *arg0) {
+    extern void func_801A3790(void);
+    extern void func_801A3DA0(void);
+    extern u8 D_801A3E48[];
+    extern u8 D_801A3F18[];
+    extern void *D_801E816C;
+    extern s32 D_801E8170;
+    extern s32 D_801E8174;
+    extern u8 D_801E817C[];
+    extern u8 D_801E819C[];
+    extern u8 D_801E81AC[];
+    extern u8 D_801E8FBC[];
+    extern u8 *D_801E8FCC;
+    extern u8 D_801E904C[];
+    extern void *func_800B2A00(u8 *, u8 *, s32, s32);
+    extern u16 *func_800B2A84(u8 *, void *);
+    extern void *func_800C3BE0(u8 *);
+    extern void func_800BB084(u8 *);
+    u8 *q;
+    s32 i;
+
+    D_801E8FCC = D_801A3F18;
+    D_801E816C = arg0;
+    D_801E8170 = *((func_801A0000_sub *)arg0->unk4)->unk8;
+    D_801E8174 = *(u8 *)arg0;
+    func_800B2A00(D_801E819C, D_801E817C, 0x10, 2);
+    func_800B2A84(D_801E819C, func_801A3DA0)[6] = 0;
+    func_800B2A00(D_801E8FBC, D_801E81AC, 0x24, 0x64);
+    func_800B2A84(D_801E8FBC, func_801A3790)[6] = 0;
+    i = 0x63;
+    q = (u8 *)&D_801E904C;
+    q += 0x948;
+    do {
+        *(u32 *)q = 0;
+        i--;
+        q -= 0x18;
+    } while (i >= 0);
+    func_800C3BE0(D_801A3E48);
+    func_800BB084(D_801A3F18);
+    return D_801E819C;
+}
 
 void func_801A0104(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;

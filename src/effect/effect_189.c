@@ -6,7 +6,66 @@
 #include "psxsdk/libgte.h"
 #include "effect/lib/emit_texquad.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x00804021\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x261079E8\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A579C8\n\t.word 0x24060010\n\t.word 0xAFBF0014\n\t.word 0x8D020004\n\t.word 0x24070002\n\t.word 0x8C430008\n\t.word 0x3C02801B\n\t.word 0xAC4879B8\n\t.word 0x90630000\n\t.word 0x3C02801B\n\t.word 0xAC4379BC\n\t.word 0x91030000\n\t.word 0x3C02801B\n\t.word 0x0C02CA80\n\t.word 0xAC4379C0\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A55588\n\t.word 0x3C10801C\n\t.word 0x26108808\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A579F8\n\t.word 0x24060024\n\t.word 0x24070064\n\t.word 0x0C02CA80\n\t.word 0xA440000C\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A5512C\n\t.word 0x24040095\n\t.word 0x3C03801D\n\t.word 0x24634828\n\t.word 0x24630DF8\n\t.word 0xA440000C\n\t.L801A00B0:\n\t.word 0xAC600000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2463FFE8\n\t.word 0x24040063\n\t.word 0x3C02801D\n\t.word 0x24425638\n\t.word 0x24420948\n\t.L801A00D0:\n\t.word 0xAC400000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2442FFE8\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x2484563C\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x24845714\n\t.word 0x3C02801B\n\t.word 0x244279E8\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x114 */
+typedef struct {
+    u8 pad0[4];
+    struct func_801A0000_inner *unk4;
+} func_801A0000_arg0;
+
+typedef struct func_801A0000_inner {
+    u8 pad0[8];
+    u8 *unk8;
+} func_801A0000_inner;
+
+extern u8 *D_801B79B8;
+extern s32 D_801B79BC;
+extern s32 D_801B79C0;
+extern u8 D_801B79C8[];
+extern u8 D_801B79E8[];
+extern u8 D_801B79F8[];
+extern u8 D_801B8808[];
+extern u8 D_801A563C[];
+extern u8 D_801A5714[];
+extern u8 D_801D4828[];
+extern u8 D_801D5638[];
+extern void func_801A5588(void);
+extern void func_801A512C(void);
+void func_800B2A00(void *, void *, s32, s32);
+void *func_800B2A84(void *, s32);
+void func_800C3BE0(u8 *);
+u8 *func_800BB084(u8 *);
+
+u8 *func_801A0000(u8 *arg0) {
+    s32 i;
+    u8 *q;
+    u8 *r;
+
+    D_801B79B8 = arg0;
+    D_801B79BC = *(u8 *)((func_801A0000_arg0 *)arg0)->unk4->unk8;
+    D_801B79C0 = *arg0;
+    func_800B2A00(D_801B79E8, D_801B79C8, 16, 2);
+    ((u16 *)func_800B2A84(D_801B79E8, (s32)func_801A5588))[6] = 0;
+    func_800B2A00(D_801B8808, D_801B79F8, 36, 100);
+    ((u16 *)func_800B2A84(D_801B8808, (s32)func_801A512C))[6] = 0;
+    i = 149;
+    q = (u8 *)&D_801D4828;
+    q += 3576;
+    do {
+        *(u32 *)q = 0;
+        i--;
+        q -= 24;
+    } while (i >= 0);
+    i = 99;
+    r = (u8 *)&D_801D5638;
+    r += 2376;
+    do {
+        *(u32 *)r = 0;
+        i--;
+        r -= 24;
+    } while (i >= 0);
+    func_800C3BE0(D_801A563C);
+    func_800BB084(D_801A5714);
+    return D_801B79E8;
+}
 
 void func_801A0114(u16 *a, u16 *b, u16 *out) {
     out[0] = a[1] * b[2] - b[1] * a[2];
