@@ -325,3 +325,5 @@ func_801AEC10 = 0x801AEC10; // type:func
 func_801AEC54 = 0x801AEC54; // type:func
 func_801AEE44 = 0x801AEE44; // type:func
 D_801BCC54 = 0x801BCC54; // type:u32
+D_801BCC60 = 0x801BCC60; // type:u8 size:0x80
+D_801BD5E0 = 0x801BD5E0; // type:s16 size:0x80
