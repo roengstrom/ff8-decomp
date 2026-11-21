@@ -143,6 +143,16 @@ void func_801A02A8(u32 arg0) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        sp18[i] = *(D_801DE368 + (arg0 & 0xF));
+        arg0 >>= 4;
+    }
+    sp18[8] = 0;
+    D_801DACA0 = (s32)func_8002C56C(ot, (void *)D_801DACA0, D_801DE37C, D_801DE380, sp18, D_801DE384);
+    D_801DE37C += 0x48;
+}
+
+
     u8 buf[9];
     s32 ot = (s32)D_800FA5E8 + 0x14;
     u8 sp18[0x10];
@@ -173,9 +183,47 @@ void func_801A0354(void) {
 void func_801A0374(void) {
 }
 
-__asm__(".globl func_801A037C\nfunc_801A037C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0x24020009\n\t.word 0x30C603FF\n\t.word 0xAFB00010\n\t.word 0x8E30ACA0\n\t.word 0x8FA80030\n\t.word 0x8FA90034\n\t.word 0x8FA30038\n\t.word 0x00063182\n\t.word 0xAFBF0018\n\t.word 0xA2020003\n\t.word 0x2402002F\n\t.word 0x30630003\n\t.word 0x00031940\n\t.word 0xA2020007\n\t.word 0x30E20100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x34420080\n\t.word 0x00621825\n\t.word 0x00661825\n\t.word 0x30E70200\n\t.word 0x00073880\n\t.word 0x00671825\n\t.word 0x00094980\n\t.word 0x00084102\n\t.word 0x3108003F\n\t.word 0x240200FF\n\t.word 0xA6040018\n\t.word 0xA6040008\n\t.word 0x2484007F\n\t.word 0xA2020024\n\t.word 0xA2020014\n\t.word 0xA2020025\n\t.word 0xA202001D\n\t.word 0x3C028010\n\t.word 0xA200001C\n\t.word 0xA200000C\n\t.word 0xA2000015\n\t.word 0xA200000D\n\t.word 0xA6040020\n\t.word 0xA6040010\n\t.word 0x8C44A5E8\n\t.word 0x01284825\n\t.word 0xA6050012\n\t.word 0xA605000A\n\t.word 0x24A5007F\n\t.word 0xA6050022\n\t.word 0xA605001A\n\t.word 0x02002821\n\t.word 0xA6030016\n\t.word 0xA609000E\n\t.word 0x0C013561\n\t.word 0x26100028\n\t.word 0xAE30ACA0\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xFC */
+void func_801A037C(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
+    POLY_FT4 *poly = (POLY_FT4 *)D_801DACA0;
 
-__asm__(".globl func_801A0478\nfunc_801A0478:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0x24020009\n\t.word 0x30C603FF\n\t.word 0xAFB00010\n\t.word 0x8E30ACA0\n\t.word 0x8FA80030\n\t.word 0x8FA90034\n\t.word 0x8FA30038\n\t.word 0x00063182\n\t.word 0xAFBF0018\n\t.word 0xA2020003\n\t.word 0x2402002F\n\t.word 0x30630003\n\t.word 0x00031940\n\t.word 0xA2020007\n\t.word 0x30E20100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x34420080\n\t.word 0x00621825\n\t.word 0x00661825\n\t.word 0x30E70200\n\t.word 0x00073880\n\t.word 0x00671825\n\t.word 0x00094980\n\t.word 0x00084102\n\t.word 0x3108003F\n\t.word 0x240200FF\n\t.word 0xA6040018\n\t.word 0xA6040008\n\t.word 0x248400FF\n\t.word 0xA2020024\n\t.word 0xA2020014\n\t.word 0xA2020025\n\t.word 0xA202001D\n\t.word 0x3C028010\n\t.word 0xA200001C\n\t.word 0xA200000C\n\t.word 0xA2000015\n\t.word 0xA200000D\n\t.word 0xA6040020\n\t.word 0xA6040010\n\t.word 0x8C44A5E8\n\t.word 0x01284825\n\t.word 0xA6050012\n\t.word 0xA605000A\n\t.word 0x24A500FF\n\t.word 0xA6050022\n\t.word 0xA605001A\n\t.word 0x02002821\n\t.word 0xA6030016\n\t.word 0xA609000E\n\t.word 0x0C013561\n\t.word 0x26100028\n\t.word 0xAE30ACA0\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xFC */
+    setPolyFT4(poly);
+    setSemiTrans(poly, 1);
+    setShadeTex(poly, 1);
+    poly->tpage = getTPage(1, abr, tx, ty);
+    poly->clut = getClut(clutX, clutY);
+    poly->u0 = poly->u2 = 0;
+    poly->u1 = poly->u3 = 0xFF;
+    poly->v0 = poly->v1 = 0;
+    poly->v2 = poly->v3 = 0xFF;
+    poly->x0 = poly->x2 = x;
+    poly->x1 = poly->x3 = x + 0x7F;
+    poly->y0 = poly->y1 = y;
+    poly->y2 = poly->y3 = y + 0x7F;
+    AddPrim(D_800FA5E8, poly);
+    poly++;
+    D_801DACA0 = (s32)poly;
+}
+
+void func_801A0478(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
+    POLY_FT4 *poly = (POLY_FT4 *)D_801DACA0;
+
+    setPolyFT4(poly);
+    setSemiTrans(poly, 1);
+    setShadeTex(poly, 1);
+    poly->tpage = getTPage(1, abr, tx, ty);
+    poly->clut = getClut(clutX, clutY);
+    poly->u0 = poly->u2 = 0;
+    poly->u1 = poly->u3 = 0xFF;
+    poly->v0 = poly->v1 = 0;
+    poly->v2 = poly->v3 = 0xFF;
+    poly->x0 = poly->x2 = x;
+    poly->x1 = poly->x3 = x + 0xFF;
+    poly->y0 = poly->y1 = y;
+    poly->y2 = poly->y3 = y + 0xFF;
+    AddPrim(D_800FA5E8, poly);
+    poly++;
+    D_801DACA0 = (s32)poly;
+}
 
 void func_801A0574(u16 *arg0) {
     arg0[0] = 0x1000;
@@ -1244,6 +1292,37 @@ s32 func_801A4778(EffectEntity *arg0) {
     return 0;
 }
 
+
+extern HandlerTable040 D_801AA138;
+extern void func_801A36C8(s32, s32, s32, s16);
+extern void func_801A34B8(EffectEntity *arg0);
+
+s32 func_801A4778(EffectEntity *arg0) {
+    HandlerTable040 handlers = D_801AA138;
+    u8 *p = (u8 *)arg0;
+    temp_v0 = *(u16 *)(arg0 + 0x50) - 0x200;
+    *(u16 *)(arg0 + 0x50) = temp_v0;
+    if ((temp_v0 << 0x10) <= 0) {
+        *(u16 *)(arg0 + 0x50) = 0;
+        arg0[0x29]++;
+    }
+}
+
+
+    ((EffectHandler *)&handlers)[arg0->pc](arg0);
+    func_801A36C8(*(s32 *)(p + 0x54), *(s32 *)(p + 0x58), *(s32 *)(p + 0x4C),
+                  *(s16 *)(p + 0x6A));
+    func_801A34B8(arg0);
+    arg0->unk024++;
+    if (arg0->flags & EFFECT_FLAG_STOP) {
+        if (arg0->wait == 0) {
+            func_801A2948(p);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern s32 D_801AAF6C;
 func_801A485C(u8 *arg0) {
     *(s16 *)(arg0 + 0x1C) = -0xF80;
@@ -1334,6 +1413,23 @@ s32 func_801A4918(u8 *arg0) {
             func_801A2948(arg0);
             return 2;
         }
+    }
+    return 0;
+}
+
+
+s32 func_801A4918(u8 *arg0) {
+    func_801A4918_Table t = D_801AA154;
+
+    ((func_801A4918_Handler *)&t)[arg0[0x29]](arg0);
+    func_801A34B8((EffectEntity *)arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A2948(arg0);
+            return 2;
+        }
+
     }
     return 0;
 }
@@ -1689,6 +1785,7 @@ s32 func_801A52B8(EffectEntity *arg0) {
             func_801A2948(p);
             return 2;
         }
+
 
 
 
@@ -2481,6 +2578,9 @@ void func_801A8DD8(u8 *arg0) {
         func_801A2970(D_801DE358, func_801A4A84, 0x6C, arg0);
         func_801A2970(D_801DE358, func_801A50F4, 0x6C, arg0);
         arg0[0x29]++;
+    }
+}
+
     }
 }
 

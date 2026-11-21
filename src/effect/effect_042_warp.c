@@ -481,7 +481,37 @@ void func_801AC154(UnkAc154Arg *arg0) {
     arg0->unk29 = (u8) (arg0->unk29 + 1);
 }
 
-__asm__(".globl func_801AC190\nfunc_801AC190:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0x3C03800F\n\t.word 0x9462F36C\n\t.word 0x3C04801F\n\t.word 0xAFB10014\n\t.word 0x24919BC0\n\t.word 0xAFB00010\n\t.word 0x2470F36C\n\t.word 0xAFBF001C\n\t.word 0xAE2200C4\n\t.word 0x8E040074\n\t.word 0x34421000\n\t.word 0xA462F36C\n\t.word 0x90830000\n\t.word 0x24020006\n\t.word 0x1062001C\n\t.word 0x02002021\n\t.word 0x0C030AAC\n\t.word 0x2405001A\n\t.word 0x8624008C\n\t.word 0x8603001C\n\t.word 0x9602000E\n\t.word 0x00832823\n\t.word 0x24420800\n\t.word 0x30420FFF\n\t.word 0x04A10002\n\t.word 0xA602000E\n\t.word 0x24A5000F\n\t.L801AC208:\n\t.word 0x86240090\n\t.word 0x86030020\n\t.word 0x00051103\n\t.word 0xA6220094\n\t.word 0x00831023\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x2442000F\n\t.L801AC228:\n\t.word 0x00021103\n\t.word 0xA6220098\n\t.word 0x24020010\n\t.word 0xA62200D2\n\t.word 0x92420029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2420029\n\t.L801AC248:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD4 */
+extern u8 D_801E9BC0[];
+extern u16 D_800EF36C __asm__("D_800EF2D0 + 156");
+
+void func_801AC190(u8 *arg0) {
+    extern void func_800C2AB0(void *, u8);
+    u8 *s1 = D_801E9BC0;
+    u16 *s0 = &D_800EF36C;
+    u16 v0 = *s0;
+    s32 a1;
+    s32 v1;
+
+    *(u32 *)(s1 + 0xC4) = v0;
+    *s0 = v0 | 0x1000;
+    if (*(u8 *)(*(u8 **)((u8 *)s0 + 0x74)) != 6) {
+        func_800C2AB0(s0, 0x1A);
+        v0 = (*(u16 *)((u8 *)s0 + 0xE) + 0x800) & 0xFFF;
+        a1 = *(s16 *)(s1 + 0x8C) - *(s16 *)((u8 *)s0 + 0x1C);
+        *(u16 *)((u8 *)s0 + 0xE) = v0;
+        if (a1 < 0) {
+            a1 += 0xF;
+        }
+        *(u16 *)(s1 + 0x94) = a1 >> 4;
+        v1 = *(s16 *)(s1 + 0x90) - *(s16 *)((u8 *)s0 + 0x20);
+        if (v1 < 0) {
+            v1 += 0xF;
+        }
+        *(u16 *)(s1 + 0x98) = v1 >> 4;
+        *(u16 *)(s1 + 0xD2) = 0x10;
+        arg0[0x29]++;
+    }
+}
 
 void func_801AC264(UnkStruct29b *arg0) {
     extern u8 D_801E9BC0[];

@@ -377,18 +377,6 @@ void func_801A53E0(u8 *arg0) {
     D_801B6D20 = (s32)arg0;
     arg0[0] = 0;
     *(u8 *)((u8 *)D_801B6D20 + 1) = 0;
-    p = (u8 *)D_801B6D20;
-    p[4] = 0;
-    p[3] = 0;
-    *(u8 *)((u8 *)D_801B6D20 + 2) = 1;
-    D_801A7274 = 0;
-}
-
-extern u8 *D_801B6D20__b5 __asm__("D_801B6D20");
-extern void func_800BB084__b5(s32) __asm__("func_800BB084");
-extern void func_800C49A8__b5(s32, s32) __asm__("func_800C49A8");
-typedef struct { s16 unk0; s16 unk2; s32 unk4; } TElemB5;
-
 void func_801A5420(void) {
     TElemB5 *e = (TElemB5 *)(D_801B6D20__b5 + 8 + D_801B6D20__b5[4] * 8);
 
@@ -406,6 +394,34 @@ void func_801A5420(void) {
     D_801B6D20__b5[0] = 0;
 }
 
+    p = (u8 *)D_801B6D20;
+    p[4] = 0;
+    p[3] = 0;
+    *(u8 *)((u8 *)D_801B6D20 + 2) = 1;
+    D_801A7274 = 0;
+}
+
+extern u8 *D_801B6D20__b5 __asm__("D_801B6D20");
+extern void func_800BB084__b5(s32) __asm__("func_800BB084");
+extern void func_800C49A8__b5(s32, s32) __asm__("func_800C49A8");
+typedef struct { s16 unk0; s16 unk2; s32 unk4; } TElemB5;
+
+void func_801A5420(void) {
+    TElemB5 *e = (TElemB5 *)(D_801B6D20__b5 + 8 + D_801B6D20__b5[4] * 8);
+extern u8 *D_801B6D20__b12 __asm__("D_801B6D20");
+
+    if (e->unk0 < 3) {
+        func_800BB084__b5(e->unk4);
+        D_801B6D20__b5[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B6D20__b5[2] = 0;
+        func_800C49A8__b5(e->unk4, D_801B6D20__b5 + 2);
+        D_801B6D20__b5[1] = *(u8 *)e - 3;
+    } else {
+        D_801B6D20__b5[1] = 0;
+    D_801B6D20__b5[4]++;
+    D_801B6D20__b5[0] = 0;
+
 extern s32 D_801B6D20;
 void func_801A54F0(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p;
@@ -418,7 +434,6 @@ void func_801A54F0(s16 arg0, s32 arg1, s16 arg2) {
     *(u16 *)(p + 2) = arg0;
     *(u32 *)(p + 4) = arg1;
 }
-
 typedef struct { u8 unk0; u8 unk1; u8 pad[1]; u8 unk3; u8 unk4; u8 pad2[3]; } T38;
 typedef struct { u8 pad[2]; s16 unk2; s32 unk4; } TElem;
 extern void func_8009B5C4(s16, s32, s32, void *);

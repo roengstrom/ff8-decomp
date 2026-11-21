@@ -2254,6 +2254,17 @@ void func_801A9528(void) {
 }
 
 
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801A9528_State *)D_801CCF78__c1)->unk5C;
+    ((func_801A9528_State *)D_801CCF78__c1)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801A9528_State *)D_801CCF78__c1)->unk60;
+    ((func_801A9528_State *)D_801CCF78__c1)->unk78 = new_var2 / divisor;
+    ((func_801A9528_State *)D_801CCF78__c1)->unk7C = (new_var2 = src->unk64 - ((func_801A9528_State *)D_801CCF78__c1)->unk64) / divisor;
+    script += 4;
+    D_801CCF7C__c1 = (s32)script;
+}
+
+
     ret = (u8 *)func_801A11DC(*(s16 *)((u8 *)D_801CCF7C + 2));
     div = *(s16 *)((u8 *)D_801CCF7C + 4);
     dst = D_801CCF78__d1;
@@ -2496,6 +2507,17 @@ extern s32 *D_801CCF78__a344 __asm__("D_801CCF78");
 
 void func_801AA344(void) {
     s32 s2, a, t;
+
+    s2 = func_801A1674(0x1000);
+    a = func_801A1674(*(s16 *)(D_801CCF7C + 4));
+    t = a + *(s16 *)(D_801CCF7C + 2);
+    *(D_801CCF78__a344 + 0x19) += (rcos(s2) * t) << 4;
+    a = func_801A1674(*(s16 *)(D_801CCF7C + 8));
+    t = a + *(s16 *)(D_801CCF7C + 6);
+    *(D_801CCF78__a344 + 0x17) += (rsin(s2) * t) << 4;
+    D_801CCF7C += 0xA;
+}
+
 
     s2 = func_801A1674(0x1000);
     a = func_801A1674(*(s16 *)(D_801CCF7C + 4));
@@ -2873,6 +2895,7 @@ void func_801AB0F0(void) {
     func_801A114C(*(u8 *)(*(u32 *)0x801CCF60 + 0x42));
     D_801CCF7C += 2;
 }
+
 
 
 
@@ -3295,6 +3318,20 @@ extern s32 D_801CCF78_c540 __asm__("D_801CCF78");
 void func_801AC540(void) {
     s32 v, prev, s0, a0;
     s16 h4, h6;
+
+    v = func_801A11DC_c540(*(s16 *)((u8 *)D_801CCF7C_c540 + 2));
+    prev = D_801CCF78_c540;
+    D_801CCF78_c540 = v;
+    h4 = *(s16 *)((u8 *)D_801CCF7C_c540 + 4);
+    if (h4 == 0) s0 = (s32)func_801A1324_c540(); else s0 = v + h4;
+    D_801CCF78_c540 = prev;
+    h6 = *(s16 *)((u8 *)D_801CCF7C_c540 + 6);
+    if (h6 == 0) a0 = (s32)func_801A1324_c540(); else a0 = prev + h6;
+    func_801A15C0_c540(a0, s0);
+    D_801CCF7C_c540 += 8;
+}
+ /* 0xBC */
+
 
     v = func_801A11DC_c540(*(s16 *)((u8 *)D_801CCF7C_c540 + 2));
     prev = D_801CCF78_c540;

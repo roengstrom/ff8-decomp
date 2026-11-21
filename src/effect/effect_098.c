@@ -127,6 +127,19 @@ void func_80190678(s16 arg0, s16 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5, s
     AddPrim(D_800FA5E8, p);
     p++;
     D_801CAF4C = p;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_80190774(u16 *arg0) {
@@ -142,6 +155,19 @@ void func_80190774(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = rot->cos;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][2] = rot->sin;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][1] = ONE;
+    rot->m.m[1][2] = 0;
+    rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][1] = 0;
+    rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801907AC(MATRIX *m, s32 angle) {
@@ -160,6 +186,8 @@ void func_801907AC(MATRIX *m, s32 angle) {
     rot->m.m[2][2] = rot->cos;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
+s32 func_80190C54(Heading59 *arg0) {
+    return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
 void func_8019093C(MATRIX *m, s32 angle) {
@@ -602,6 +630,8 @@ __asm__(".globl func_80192BA8\nfunc_80192BA8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 __asm__(".globl func_80192C20\nfunc_80192C20:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB00018\n\t.word 0x8C830000\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x00A08021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L80192C44:\n\t.word 0x00031403\n\t.word 0xA7A20010\n\t.word 0x8C830004\n\t.word 0x00000000\n\t.word 0x04610004\n\t.word 0x00031403\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.word 0x00031403\n\t.L80192C68:\n\t.word 0xA7A20012\n\t.word 0x8C830008\n\t.word 0x00000000\n\t.word 0x04610003\n\t.word 0x02002021\n\t.word 0x3402FFFF\n\t.word 0x00621821\n\t.L80192C84:\n\t.word 0x00031403\n\t.word 0x0C0641DD\n\t.word 0xA7A20014\n\t.word 0x87A50014\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C0642B2\n\t.word 0x02002021\n\t.L80192CA8:\n\t.word 0x87A50010\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C0641EB\n\t.word 0x02002021\n\t.L80192CC0:\n\t.word 0x87A50012\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C06424F\n\t.word 0x02002021\n\t.L80192CD8:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
 
@@ -764,6 +794,11 @@ loop_1:
 check:
     if (var_s0 >= 0x63) {
         var_s0 = 0;
+    }
+    D_801CA73A = var_s0;
+    return result;
+}
+
     }
     D_801CA73A = var_s0;
     return result;
@@ -1833,6 +1868,33 @@ void func_8019C3F8(u8 *arg0) {
     register s32 tmp asm("v1");
     register s32 v asm("a1");
 
+    ((Handler *)&t)[arg0[0x29]](arg0);
+
+    hdr = *(u8 **)(arg0 + 0x74);
+    n = *(s32 *)(hdr + 0x10);
+    if (n < 0) {
+        n += 3;
+    }
+    func_80191C58((s32 *)(hdr + ((n >> 2) * 4)), 18);
+
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_80190D8C(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
+void func_8019C3F8(u8 *arg0) {
+    extern u8 D_801A0D68[];
+    extern void func_8019B944__b15(u8 *, s32) __asm__("func_8019B944");
+    u8 *ptr;
+    register u8 *callarg asm("a0");
+    register s32 tmp asm("v1");
+    register s32 v asm("a1");
+
     func_8019AE50(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
     ptr = D_801A0A44;
     asm volatile("");
@@ -1894,6 +1956,7 @@ typedef struct {
     u8 pad[0x164];
     u16 unk164;
 } UnkStruct;
+
 
 
 
@@ -2091,6 +2154,9 @@ void func_8019C9AC(void) {
 void func_8019C9AC(void) {
     D_801CA558->unk164 = 0;
 }
+void func_8019C9AC(void) {
+    D_801CA558->unk164 = 0;
+}
 
 void func_8019C9AC(void) {
     D_801CA558->unk164 = 0;
@@ -2124,6 +2190,42 @@ void func_8019C9BC(void) {
     D_801CA558->unk164 = 0;
 }
 
+
+
+    D_801CA55C = (u8 *)&D_801CA0D8;
+    D_801CA558 = (UnkStruct *)&D_801CA3EC;
+    func_801918C4(&D_801CA3EC, 0x16C);
+    p = (s32 *)D_801CA558;
+    d = D_801CA3DC;
+    p[0x100 / 4] = d;
+    D_801CA3DC = d + 0xA000;
+    p[0x114 / 4] = 0x801E1000;
+    p[0x118 / 4] = 0x801E1000;
+    p[0x11C / 4] = 0x801E1000;
+    p[0x120 / 4] = 0x801E1000;
+    p[0x104 / 4] = 0x801E1000;
+    p[0x108 / 4] = 0x801E5EE0;
+    p[0x10C / 4] = 0x801E1000;
+    p[0x110 / 4] = 0x801E1000;
+    p[0x124 / 4] = 0x801E1000;
+    p[0x128 / 4] = 0x801E1000;
+    p[0x12C / 4] = 0x801E7864;
+    p[0x130 / 4] = 0x801EB56C;
+    p[0x134 / 4] = 0x801EEE58;
+    p[0x138 / 4] = 0x801E1000;
+    p[0x13C / 4] = 0x801E1000;
+    p[0x140 / 4] = 0x801E1000;
+    p[0x144 / 4] = 0x801E1000;
+    p[0x148 / 4] = 0x801E1000;
+    p[0x14C / 4] = 0x801E1000;
+    p[0x150 / 4] = 0x801E1000;
+    p[0x154 / 4] = 0x801E1000;
+    p[0x158 / 4] = 0x801E1000;
+    p[0x15C / 4] = 0x801E1000;
+    p[0x160 / 4] = 0x801E1000;
+    *(u16 *)((u8 *)p + 0x164) = 0;
+    *(u16 *)((u8 *)p + 0x166) = 0;
+}
 
 
     D_801CA55C = (u8 *)&D_801CA0D8;
@@ -3518,6 +3620,7 @@ void func_8019FF28(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

@@ -295,6 +295,8 @@ void func_80196884(void) {
     D_801A3E38[0] = 0;
 }
 
+}
+
 void func_80196954(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p = D_801A3E38;
     u32 i = *(p + 3);
