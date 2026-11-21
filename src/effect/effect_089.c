@@ -180,7 +180,32 @@ void func_801A37B4(u8 *arg0) {
     D_801C8410[2] = 1;
 }
 
-__asm__(".globl func_801A37EC\nfunc_801A37EC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x8E238410\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x24420008\n\t.word 0x00628021\n\t.word 0x86040000\n\t.word 0x00000000\n\t.word 0x28820003\n\t.word 0x10400008\n\t.word 0x28820005\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x8E238410\n\t.word 0x92020000\n\t.word 0x08068E1F\n\t.word 0xA0620001\n\t.L801A3848:\n\t.word 0x1040000B\n\t.word 0x00000000\n\t.word 0xA0600002\n\t.word 0x8E258410\n\t.word 0x8E040004\n\t.word 0x0C03126A\n\t.word 0x24A50002\n\t.word 0x92020000\n\t.word 0x8E238410\n\t.word 0x2442FFFD\n\t.word 0x08068E1F\n\t.word 0xA0620001\n\t.L801A3878:\n\t.word 0xA0600001\n\t.L801A387C:\n\t.word 0x3C04801D\n\t.word 0x8C838410\n\t.word 0x00000000\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620004\n\t.word 0x8C828410\n\t.word 0x00000000\n\t.word 0xA0400000\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+extern u8 *D_801C8410;
+
+extern void func_800BB084__r9(u8 *) __asm__("func_800BB084");
+extern void func_800C49A8__r9(s32, u8 *) __asm__("func_800C49A8");
+
+void func_801A37EC(void) {
+    s16 temp_a0;
+    s32 temp_off;
+    u8 *temp_s0;
+
+    temp_off = *(u8 *)(D_801C8410 + 4) * 8 + 8;
+    temp_s0 = D_801C8410 + temp_off;
+    temp_a0 = *(s16 *)(temp_s0 + 0);
+    if (temp_a0 < 3) {
+        func_800BB084__r9((u8 *)(s32)*(s32 *)(temp_s0 + 4));
+        *(u8 *)(D_801C8410 + 1) = *(u8 *)(temp_s0 + 0);
+    } else if (temp_a0 < 5) {
+        *(u8 *)(D_801C8410 + 2) = 0;
+        func_800C49A8__r9(*(s32 *)(temp_s0 + 4), D_801C8410 + 2);
+        *(u8 *)(D_801C8410 + 1) = *(u8 *)(temp_s0 + 0) - 3;
+    } else {
+        *(u8 *)(D_801C8410 + 1) = 0;
+    }
+    *(u8 *)(D_801C8410 + 4) = *(u8 *)(D_801C8410 + 4) + 1;
+    *(u8 *)(D_801C8410 + 0) = 0;
+}
 
 extern u8 * D_801C8410;
 void func_801A38BC(s16 arg0, s32 arg1, s16 arg2) {

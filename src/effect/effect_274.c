@@ -1337,7 +1337,36 @@ void func_801A4338(u8 *arg0) {
     D_801D3A84[2] = 1;
 }
 
-__asm__(".globl func_801A4370\nfunc_801A4370:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x8E243A84\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x24420008\n\t.word 0x00828021\n\t.word 0x86030000\n\t.word 0x00000000\n\t.word 0x28620003\n\t.word 0x10400008\n\t.word 0x28620005\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x8E233A84\n\t.word 0x92020000\n\t.word 0x0806910B\n\t.word 0xA0620001\n\t.L801A43CC:\n\t.word 0x1040000B\n\t.word 0x24020010\n\t.word 0xA0800002\n\t.word 0x8E253A84\n\t.word 0x8E040004\n\t.word 0x0C03126A\n\t.word 0x24A50002\n\t.word 0x92020000\n\t.word 0x8E233A84\n\t.word 0x2442FFFD\n\t.word 0x0806910B\n\t.word 0xA0620001\n\t.L801A43FC:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x24844220\n\t.word 0x8E223A84\n\t.word 0x0806910B\n\t.word 0xA0400001\n\t.L801A4428:\n\t.word 0xA0800001\n\t.L801A442C:\n\t.word 0x3C04801D\n\t.word 0x8C833A84\n\t.word 0x00000000\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620004\n\t.word 0x8C823A84\n\t.word 0x00000000\n\t.word 0xA0400000\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xFC */
+extern u8 *D_801D3A84;
+
+extern void func_800BB084__r9(u8 *) __asm__("func_800BB084");
+extern void func_800C49A8__r9(s32, u8 *) __asm__("func_800C49A8");
+
+void func_801A4370(void) {
+    s16 temp_a0;
+    s32 temp_off;
+    u8 *temp_s0;
+
+    temp_off = *(u8 *)(D_801D3A84 + 4) * 8 + 8;
+    temp_s0 = D_801D3A84 + temp_off;
+    temp_a0 = *(s16 *)(temp_s0 + 0);
+    if (temp_a0 < 3) {
+        func_800BB084__r9((u8 *)(s32)*(s32 *)(temp_s0 + 4));
+        *(u8 *)(D_801D3A84 + 1) = *(u8 *)(temp_s0 + 0);
+    } else if (temp_a0 < 5) {
+        *(u8 *)(D_801D3A84 + 2) = 0;
+        func_800C49A8__r9(*(s32 *)(temp_s0 + 4), D_801D3A84 + 2);
+        *(u8 *)(D_801D3A84 + 1) = *(u8 *)(temp_s0 + 0) - 3;
+    } else if (temp_a0 == 0x10) {
+        func_800BB084__r9((u8 *)(s32)*(s32 *)(temp_s0 + 4));
+        func_800BB084__r9((u8 *)(s32)(*(s32 *)(temp_s0 + 4) + 0x4220));
+        *(u8 *)(D_801D3A84 + 1) = 0;
+    } else {
+        *(u8 *)(D_801D3A84 + 1) = 0;
+    }
+    *(u8 *)(D_801D3A84 + 4) = *(u8 *)(D_801D3A84 + 4) + 1;
+    *(u8 *)(D_801D3A84 + 0) = 0;
+}
 
 void func_801A446C(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p = D_801D3A84;

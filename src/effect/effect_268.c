@@ -169,6 +169,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E8704;
     extern s32 D_801E8720;
@@ -541,6 +542,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801E8700 + 0xE0);
     SetTransMatrix(D_801E8700 + 0xE0);
 }
+
 
 
 
@@ -1809,6 +1811,7 @@ void func_801AC12C(void) {
 
 
 
+
 extern s32 D_801E8720;
 
 void func_801AC16C(void) {
@@ -1910,6 +1913,7 @@ void func_801AC34C(void) {
     }
     D_801E8720 += 2;
 }
+
 
 
 

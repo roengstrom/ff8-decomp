@@ -112,6 +112,11 @@ extern void (*D_801AF324[])(void);
 extern void func_801ABC44__call(u8 *, u8 *, s32) __asm__("func_801ABC44");
 extern s32 func_800BC060(u16 *, s32, s32, s32);
 
+extern s32 D_801DA3B8__b4 __asm__("D_801DF5A0");
+extern void (*D_801AF324[])(void);
+extern void func_801ABC44__call(u8 *, u8 *, s32) __asm__("func_801ABC44");
+extern s32 func_800BC060(u16 *, s32, s32, s32);
+
 extern u8 *func_801A13B4(u16);
 extern u8 *D_801DF59C__b11 __asm__("D_801DF59C");
 
@@ -231,6 +236,7 @@ void func_801A09DC(void) {
     func_800C4A00(0x80, 1, *(u16 *)(D_801DF584 + 0x4A) >> 9);
     D_801DF5A0 += 2;
 }
+
 
 
 
@@ -657,6 +663,11 @@ s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s32 a2v = arg2;
     u8 **pp = &D_801DF580;
     s32 temp_v0;
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801DF580;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -756,6 +767,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801DF580 + 0xE0);
     SetTransMatrix(D_801DF580 + 0xE0);
 }
+
 
 
 
@@ -1789,6 +1801,7 @@ void func_801A813C(void) {
 
 
 
+
 extern u8 * D_801DF590;
 extern s32 D_801DF5A0;
 
@@ -1889,6 +1902,7 @@ void func_801A835C(void) {
     }
     D_801DF5A0 += 2;
 }
+
 
 
 

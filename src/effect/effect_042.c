@@ -95,6 +95,8 @@ void func_801ADE00(u8 *arg0) {
     arg0[0x29] = (u8)(arg0[0x29] + 1);
 }
 
+}
+
 void func_801ADEC0(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) == 0x7D) {
         *(u8 *)(*(u8 **)(arg0 + 0x10) + 0x63) = 0;

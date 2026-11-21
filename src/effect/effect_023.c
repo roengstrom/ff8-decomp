@@ -209,6 +209,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1193,6 +1199,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A66E4(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1367,6 +1375,11 @@ check:
     }
     D_801D8B82 = var_s0;
     return result;
+}
+
+s32 func_801A8F54(s32, u8, u8);
+extern void func_801AAE28(void *, u16);
+
 }
 
 s32 func_801A8F54(s32, u8, u8);
@@ -2142,6 +2155,17 @@ void func_801AE37C(s32 arg0) {
     func_801AE344(arg0, D_801D8760, D_801D8762);
 void func_801AE490(u8 *arg0) {
     SVECTOR sp;
+
+    func_801A1EA0((s32 *)D_801AF5F0, 0x54);
+    *(SVECTOR *)((u8 *)D_801AF5F0 + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((func_801AE490_View *)D_801AF5F0)->unk0 = 0;
+    ((func_801AE490_View *)D_801AF5F0)->unk2 = 0;
+    ((func_801AE490_View *)D_801AF5F0)->unk4 = 0;
+    sp.vx = ((func_801AE490_View *)D_801AF5F0)->unk8 - ((func_801AE490_View *)D_801AF5F0)->unk0;
+    sp.vz = ((func_801AE490_View *)D_801AF5F0)->unkC - ((func_801AE490_View *)D_801AF5F0)->unk4;
+    ((func_801AE490_View *)D_801AF5F0)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
+
 
     func_801A1EA0((s32 *)D_801AF5F0, 0x54);
     *(SVECTOR *)((u8 *)D_801AF5F0 + 8) = D_800EF2D0[arg0[0x2D]].pos;

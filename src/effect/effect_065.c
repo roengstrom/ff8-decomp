@@ -223,7 +223,29 @@ void func_801A3B1C(u8 *arg0) {
     D_801AAF4C = 0;
 }
 
-__asm__(".globl func_801A3B5C\nfunc_801A3B5C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801B\n\t.word 0x8E231C78\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x24420008\n\t.word 0x00628021\n\t.word 0x86040000\n\t.word 0x00000000\n\t.word 0x28820003\n\t.word 0x10400008\n\t.word 0x28820005\n\t.word 0x8E040004\n\t.word 0x0C02EC21\n\t.word 0x00000000\n\t.word 0x8E231C78\n\t.word 0x92020000\n\t.word 0x08068EFB\n\t.word 0xA0620001\n\t.L801A3BB8:\n\t.word 0x1040000B\n\t.word 0x00000000\n\t.word 0xA0600002\n\t.word 0x8E251C78\n\t.word 0x8E040004\n\t.word 0x0C03126A\n\t.word 0x24A50002\n\t.word 0x92020000\n\t.word 0x8E231C78\n\t.word 0x2442FFFD\n\t.word 0x08068EFB\n\t.word 0xA0620001\n\t.L801A3BE8:\n\t.word 0xA0600001\n\t.L801A3BEC:\n\t.word 0x3C04801B\n\t.word 0x8C831C78\n\t.word 0x00000000\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620004\n\t.word 0x8C821C78\n\t.word 0x00000000\n\t.word 0xA0400000\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+extern u8 *D_801B1C78;
+extern u8 *func_800BB084(u8 *);
+extern void func_800C49A8(s32, u8 *);
+
+void func_801A3B5C(void) {
+    u8 *p;
+    s16 a;
+
+    p = D_801B1C78 + ((D_801B1C78[4] << 3) + 8);
+    a = *(s16 *)(p + 0);
+    if (a < 3) {
+        func_800BB084((u8 *)*(s32 *)(p + 4));
+        D_801B1C78[1] = *p;
+    } else if (a < 5) {
+        D_801B1C78[2] = 0;
+        func_800C49A8(*(s32 *)(p + 4), D_801B1C78 + 2);
+        D_801B1C78[1] = *p - 3;
+    } else {
+        D_801B1C78[1] = 0;
+    }
+    D_801B1C78[4] = D_801B1C78[4] + 1;
+    D_801B1C78[0] = 0;
+}
 
 #include "common.h"
 
@@ -353,6 +375,19 @@ void func_801A442C(void) {
     }
 }
 
+
+
+    var_a1 = 0;
+    var_a0 = (u16 *)D_800EF2D0;
+    do {
+        temp_v1 = *var_a0;
+        if (temp_v1 & 2) {
+            *var_a0 = temp_v1 | 4;
+        }
+        var_a1 += 1;
+        var_a0 += 0x4E;
+    } while (var_a1 < 7);
+}
 
 
     var_a1 = 0;
@@ -1018,6 +1053,21 @@ extern void *D_801AAF3C;
 
 void func_801A766C(s32 arg0, s16 arg1) {
     Work sp10;
+
+    func_801A2804__b12(0, (Mat20 *)&sp10);
+    sp10.f18 = 0;
+    sp10.f14 = D_801B1AD4[0];
+    sp10.f1C = D_801B1AD4[2];
+    CompMatrix__b12(&D_800F02C8__b12, &sp10, &sp10);
+    sp10.f20 = &D_801AAF3C;
+    sp10.f28 = 0;
+    sp10.f2A = arg1 << 5;
+    sp10.f2C = D_801B1C74__b12 + 0x6CB8;
+    sp10.f24 = D_801B1AD0;
+    func_801A34BC(arg0 + 0x48, &func_801A2BB4, &sp10);
+    D_801B1AD0 = sp10.f24;
+}
+
 
     func_801A2804__b12(0, (Mat20 *)&sp10);
     sp10.f18 = 0;
