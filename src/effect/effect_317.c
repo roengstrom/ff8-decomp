@@ -322,7 +322,52 @@ s32 func_801A20F0(Unk801A20F0Entity *arg0) {
     return ((v2 < 0x10) ^ 1) * 2;
 }
 
-__asm__(".globl func_801A21A0\nfunc_801A21A0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x26040010\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x86050016\n\t.word 0x0C0325B9\n\t.word 0x00003021\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x3C02801A\n\t.word 0x24426518\n\t.word 0x3C11801D\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x9603000C\n\t.word 0x8C45A5E8\n\t.word 0x8E2734C4\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE2234C4\n\t.word 0x8E07000C\n\t.word 0x96030010\n\t.word 0x96050018\n\t.word 0x96040012\n\t.word 0x9606001A\n\t.word 0x24E70001\n\t.word 0x28E20009\n\t.word 0x38420001\n\t.word 0x00021040\n\t.word 0x00651821\n\t.word 0x00862021\n\t.word 0xA6040012\n\t.word 0x00C02021\n\t.word 0xA6030010\n\t.word 0x96030014\n\t.word 0x9605001C\n\t.word 0x24840010\n\t.word 0xA604001A\n\t.word 0xAE07000C\n\t.word 0x00651821\n\t.word 0xA6030014\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef struct {
+    u8 pad0[0xC];
+    s32 unkC;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
+} func_801A21A0_arg0;
+typedef struct {
+    void *unk0;
+    u16 unk4;
+    u8 pad6[0x1E];
+    u16 unk24;
+} func_801A21A0_prim;
+extern u8 D_801A6518__21A0[] __asm__("D_801A6518");
+extern void *D_800FA5E8__21A0 __asm__("D_800FA5E8");
+extern void *D_801D34C4__21A0 __asm__("D_801D34C4");
+extern void func_800C96E4__21A0(void *, s16, s32) __asm__("func_800C96E4");
+extern void *func_800B3698__21A0(s32) __asm__("func_800B3698");
+extern void *func_800C9E10__21A0(void *, void *, s32, void *) __asm__("func_800C9E10");
+extern void func_800B36B8__21A0(s32) __asm__("func_800B36B8");
+
+s32 func_801A21A0(func_801A21A0_arg0 *arg0) {
+    func_801A21A0_prim *prim;
+    void *head;
+    s32 frame;
+
+    func_800C96E4__21A0((void *)((u8 *)arg0 + 0x10), arg0->unk16, 0);
+    prim = func_800B3698__21A0(0xB4);
+    prim->unk0 = D_801A6518__21A0;
+    prim->unk4 = arg0->unkC;
+    prim->unk24 = 0;
+    head = D_801D34C4__21A0;
+    D_801D34C4__21A0 = func_800C9E10__21A0(prim, (u8 *)D_800FA5E8__21A0 + 0x44, 2, head);
+    func_800B36B8__21A0(0xB4);
+    frame = arg0->unkC + 1;
+    arg0->unk10 = arg0->unk10 + arg0->unk18;
+    arg0->unk12 = arg0->unk12 + arg0->unk1A;
+    arg0->unk14 = arg0->unk14 + arg0->unk1C;
+    arg0->unk1A = arg0->unk1A + 0x10;
+    arg0->unkC = frame;
+    return ((frame < 9) ^ 1) * 2;
+}
 
 typedef struct {
     /* 0x00 */ u8 pad0[0xC];

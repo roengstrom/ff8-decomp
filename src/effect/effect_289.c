@@ -1403,7 +1403,53 @@ void func_801A30CC(s32 arg0, s32 arg1, s16 *out) {
     out[2] = (-rcos(arg1) * c) >> 12;
 }
 
-__asm__(".globl func_801A3154\nfunc_801A3154:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x26040014\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x8E060010\n\t.word 0x86050010\n\t.word 0x00063083\n\t.word 0x0C0325B9\n\t.word 0x00063023\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x3C11801B\n\t.word 0x8E02000C\n\t.word 0x8E278C4C\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x9603001A\n\t.word 0x8C45A5E8\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE228C4C\n\t.word 0x9607001A\n\t.word 0x86030022\n\t.word 0x9604001C\n\t.word 0x9605001E\n\t.word 0x96060020\n\t.word 0x24E70001\n\t.word 0x00071400\n\t.word 0x00021403\n\t.word 0x0043102A\n\t.word 0x38420001\n\t.word 0x96030014\n\t.word 0x00021040\n\t.word 0xA607001A\n\t.word 0x00641821\n\t.word 0xA6030014\n\t.word 0x96030016\n\t.word 0x96040018\n\t.word 0x00651821\n\t.word 0x00862021\n\t.word 0xA6030016\n\t.word 0xA6040018\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+    u16 unk1A;
+    u16 unk1C;
+    u16 unk1E;
+    u16 unk20;
+    s16 unk22;
+} Arg;
+typedef struct {
+    s32 unk0;
+    u16 unk4;
+    u8 pad6[0x1E];
+    u16 unk24;
+} Prim;
+
+extern void func_800C96E4__3154(void *, s16, s32) __asm__("func_800C96E4");
+extern void *func_800C9E10__3154(void *, void *, s32, void *) __asm__("func_800C9E10");
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+
+s32 func_801A3154(Arg *arg0) {
+    Prim *prim;
+    s32 head;
+    u16 frame;
+    s16 next;
+
+    func_800C96E4__3154((void *)&arg0->unk14, arg0->unk10, -(arg0->unk10 >> 2));
+    prim = func_800B3698(0xB4);
+    prim->unk0 = arg0->unkC;
+    frame = arg0->unk1A;
+    prim->unk4 = frame;
+    prim->unk24 = 0;
+    head = D_801A8C4C;
+    D_801A8C4C = (s32)func_800C9E10__3154(prim, (u8 *)D_800FA5E8 + 0x44, 2, (void *)head);
+    func_800B36B8(0xB4);
+    next = arg0->unk1A + 1;
+    arg0->unk14 = arg0->unk14 + arg0->unk1C;
+    arg0->unk16 = arg0->unk16 + arg0->unk1E;
+    arg0->unk18 = arg0->unk18 + arg0->unk20;
+    arg0->unk1A = (u16)next;
+    return ((next < arg0->unk22) ^ 1) * 2;
+}
 
 __asm__(".globl func_801A3234\nfunc_801A3234:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0xAFBF003C\n\t.word 0x0C0687D5\n\t.word 0x27A50010\n\t.word 0x3C04800F\n\t.word 0x8602000C\n\t.word 0x248402C8\n\t.word 0xAFA20024\n\t.word 0x8602000E\n\t.word 0x27A50010\n\t.word 0xAFA20028\n\t.word 0x86020010\n\t.word 0x00A03021\n\t.word 0x0C00FF09\n\t.word 0xAFA2002C\n\t.word 0x26040014\n\t.word 0x3C05801A\n\t.word 0x24A52274\n\t.word 0x27A60010\n\t.word 0x3C02801B\n\t.word 0x8C42AC58\n\t.word 0x2403FF80\n\t.word 0xAFA30030\n\t.word 0x24421520\n\t.word 0x0C068A8F\n\t.word 0xAFA20034\n\t.word 0x2C420001\n\t.word 0x00021040\n\t.word 0x8FBF003C\n\t.word 0x8FB00038\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
 

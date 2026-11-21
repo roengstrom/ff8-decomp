@@ -224,6 +224,17 @@ void func_801A0324(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801D8804[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
+                               D_801D881C, text, D_801D8820);
+    D_801D8818 += 0x48;
+}
+
+
 void func_801A0324(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -499,6 +510,12 @@ void func_801A0C2C(u8 *arg0, u8 *arg1) {
 void func_801A0C5C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A0C2C(u8 *arg0, u8 *arg1) {
+}
+
+void func_801A0C5C(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
 }
 
 void func_801A0C5C(u8 *arg0, u8 *arg1) {
@@ -584,6 +601,12 @@ s32 func_801A1124(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1042,6 +1065,7 @@ void func_801A4CE8(UnkStruct28c *arg0) {
         arg0->unk29 = arg0->unk29 + 1;
     }
 }
+
 
 
 

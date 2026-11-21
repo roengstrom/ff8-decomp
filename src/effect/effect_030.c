@@ -222,6 +222,17 @@ void func_801A0374(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801D74D4[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801D5624 = (s32)func_8002C56C(ot, (void *)D_801D5624, D_801D74E8,
+                                   D_801D74EC, text, D_801D74F0);
+    D_801D74E8 += 0x48;
+}
+
+
 void func_801A0374(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -642,6 +653,8 @@ __asm__(".globl func_801A1A68\nfunc_801A1A68:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A1AE0(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -836,6 +849,8 @@ check:
     }
     D_801D4E12 = var_s0;
     return result;
+}
+
 }
 
 }

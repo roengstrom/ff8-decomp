@@ -204,6 +204,13 @@ typedef struct {
 
 /** @brief The gouraud triangle an emitter writes; eight words including its tag. */
 /** @brief The gouraud textured quad an emitter writes; fourteen words. */
+    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
+    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
+}
+
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb0;

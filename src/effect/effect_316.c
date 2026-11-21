@@ -104,6 +104,25 @@ void func_801A2730(Unk *arg0) {
             *(u16 *)(p + 0xE) &= 0x7FFF;
             p += 0x14;
         } while (--arg0->unk6 != 0xFFFF);
+    for (i = 0; i < count; i++) {
+        u16 *src = (u16 *)((u8 *)*(s32 **)((u8 *)arg0 + 4) + *p++);
+        s32 n = *(s16 *)src++;
+        s32 v;
+
+        for (j = 0; j < n; j++) {
+            s32 val;
+            src++;
+            val = *(s16 *)src++;
+            src += val * 3;
+        }
+
+        src = (u16 *)(((u32)src + 3) & ~3);
+        arg1->unk4 = *src++;
+        v = *src;
+        src += 5;
+        arg1->unk6 = v;
+        arg1->unk0 = (u8 *)src;
+        func_801A2730(arg1);
     }
 }
 
