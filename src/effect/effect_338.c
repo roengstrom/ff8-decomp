@@ -56,16 +56,6 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -108,184 +98,19 @@ EffectTri *func_801A0020(EffectPrimBuild *s, u32 *ot, s32 otShift,
     s32 reject;
     s32 i;
 
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u16 idx3;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 uv1;
-    /* 0x14 */ u32 uv23;
-    /* 0x18 */ u32 colour1;
-    /* 0x1C */ u32 colour2;
-    /* 0x20 */ u32 colour3;
-} EffectEmitGouraudTexQuad; /* 0x24 */
-
-EffectTri *func_801A10DC(EffectPrimBuild *s, u32 *ot, s32 otShift,
-                            EffectTri *poly) {
-    EffectEmitGouraudQuad *quad;
-    EffectGouraudQuad *prim;
-    s32 *cursor;
-    s32 *next;
-    u32 *verts;
-    u32 colour;
-    s32 count;
-    s32 reject;
-    s32 i;
-
     i = 0;
     prim = poly;
-    prim = (EffectGouraudQuad *)poly;
     cursor = s->cursor;
     verts = s->verts;
     count = cursor[0];
     next = cursor + 1;
     s->cursor = next;
     tri = (EffectEmitTri *)next;
-    quad = (EffectEmitGouraudQuad *)next;
-    if (count > 0) {
-        do {
-            gte_ldv3(&verts[quad->idx0], &verts[quad->idx1],
-                     &verts[quad->idx2]);
-            gte_rtpt();
-            setlen(prim, 8);
-            colour = quad->colour0;
-            prim->rgb0 = colour;
-            if (s->flags & EFFECT_EMIT_G_SEMITRANS) {
-                prim->rgb0 = colour | EFFECT_PRIM_CODE(2);
-            }
-            if (s->flags & EFFECT_EMIT_G_OPAQUE) {
-                prim->rgb0 &= ~EFFECT_PRIM_CODE(2);
-            }
-            gte_stflg(&s->gteFlag);
-            if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {
-                gte_nclip();
-                reject = 0;
-                gte_stopz(&s->nclip);
-                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {
-                    gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);
-                    gte_ldv0(&verts[quad->idx3]);
-                    gte_rtps();
-                    if (prim->x0 >= EFFECT_EMIT_CLIP_X) {
-                        reject = EFFECT_CLIP_X0;
-                    }
-                    if (prim->x1 >= EFFECT_EMIT_CLIP_X) {
-                        reject |= EFFECT_CLIP_X1;
-                    }
-                    if (prim->x2 >= EFFECT_EMIT_CLIP_X) {
-                        reject |= EFFECT_CLIP_X2;
-                    }
-                    if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {
-                        reject |= EFFECT_CLIP_Y0;
-                    }
-                    if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {
-                        reject |= EFFECT_CLIP_Y1;
-                    }
-                    if (prim->y2 >= EFFECT_EMIT_CLIP_Y) {
-                        reject |= EFFECT_CLIP_Y2;
-                    }
-                    gte_stsxy(&prim->x3);
-                    gte_avsz4();
-                    if (prim->x3 >= EFFECT_EMIT_CLIP_X) {
-                        reject |= EFFECT_CLIP_X3;
-                    }
-                    if (prim->y3 >= EFFECT_EMIT_CLIP_Y) {
-                        reject |= EFFECT_CLIP_Y3;
-                    }
-                    if ((reject & EFFECT_CLIP_QUAD_X) != EFFECT_CLIP_QUAD_X &&
-                        (reject & EFFECT_CLIP_QUAD_Y) != EFFECT_CLIP_QUAD_Y) {
-                        gte_stotz(&s->otz);
-                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {
-                            gte_ldrgb3(&quad->colour1, &quad->colour2,
-                                       &quad->colour3);
-                            gte_lddp(s->depth);
-                            gte_dpct();
-                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb3);
-                            gte_ldrgb(&prim->rgb0);
-                            gte_dpcs();
-                            gte_strgb(&prim->rgb0);
-                        } else {
-                            prim->rgb1 = quad->colour1;
-                            prim->rgb2 = quad->colour2;
-                            prim->rgb3 = quad->colour3;
-                        }
-                        s->otz += s->unk018;
-                        if (s->otz < 0) {
-                            s->otz = 0;
-                        }
-                        addPrim(&ot[s->otz >> otShift], prim);
-                        prim++;
-                    }
-                }
-            }
-            do {
-                i++;
-            } while (0);
-            quad++;
-        } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
-    }
-    s->cursor = (s32 *)quad;
-    return (EffectTri *)prim;
-    sin = rsin(-angle);
-    cos = rcos(-angle);
-    m->m[2][0] = sin;
-    m->m[0][0] = cos;
-    m->m[1][1] = 4096;
-    m->m[0][2] = -sin;
-    m->m[2][2] = cos;
-}
-
-EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
-                            EffectTri *poly) {
-    EffectEmitGouraudTexTri *tri;
-    EffectGouraudTexTri *prim;
-    s32 *cursor;
-    s32 *next;
-    u32 *verts;
-    u32 colour;
-    s32 count;
-    s32 reject;
-    s32 i;
-
-    i = 0;
-    prim = (EffectGouraudTexTri *)poly;
-    cursor = s->cursor;
-    verts = s->verts;
-    count = cursor[0];
-    next = cursor + 1;
-    s->cursor = next;
-    tri = (EffectEmitGouraudTexTri *)next;
     if (count > 0) {
         do {
             do {
                 gte_ldv3(&verts[tri->idx0], &verts[tri->idx1],
                          &verts[tri->idx2]);
-                         &verts[(u16)tri->idx2uv2]);
             } while (0);
             gte_rtpt();
             setlen(prim, 4);
@@ -293,37 +118,16 @@ EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
             prim->rgb = colour;
             if (s->flags & EFFECT_EMIT_SEMITRANS) {
                 prim->rgb = colour | EFFECT_PRIM_CODE(2);
-            setlen(prim, 9);
-            colour = tri->colour0;
-            prim->rgb0 = colour;
-            if (s->flags & EFFECT_EMIT_G_SEMITRANS) {
-                prim->rgb0 = colour | EFFECT_PRIM_CODE(2);
             }
             if (s->flags & EFFECT_EMIT_OPAQUE) {
                 prim->rgb &= ~EFFECT_PRIM_CODE(2);
-            if (s->flags & EFFECT_EMIT_G_OPAQUE) {
-                prim->rgb0 &= ~EFFECT_PRIM_CODE(2);
             }
-            prim->uv0.word = tri->uv0;
-            prim->uv1.word = tri->uv1;
-            prim->uv2.word = tri->idx2uv2 >> 16;
             gte_stflg(&s->gteFlag);
             if (!(s->gteFlag & EFFECT_GTE_OUT_OF_RANGE)) {
                 gte_nclip();
-                if (s->flags & EFFECT_EMIT_TPAGE_ADD) {
-                    prim->uv1.h.id = prim->uv1.h.id + s->tpage;
-                } else if (s->flags & EFFECT_EMIT_TPAGE_SET) {
-                    prim->uv1.h.id = s->tpage;
-                }
-                if (s->flags & EFFECT_EMIT_CLUT_ADD) {
-                    prim->uv0.h.id = prim->uv0.h.id + s->clut;
-                } else if (s->flags & EFFECT_EMIT_CLUT_SET) {
-                    prim->uv0.h.id = s->clut;
-                }
                 reject = 0;
                 gte_stopz(&s->nclip);
                 if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_TWO_SIDED)) {
-                if (s->nclip >= 0 || (s->flags & EFFECT_EMIT_G_TWO_SIDED)) {
                     gte_stsxy3(&prim->x0, &prim->x1, &prim->x2);
                     gte_avsz3();
                     if (prim->x0 >= EFFECT_EMIT_CLIP_X) {
@@ -349,17 +153,9 @@ EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
                         gte_stotz(&s->otz);
                         if (s->flags & EFFECT_EMIT_DEPTH_CUE) {
                             gte_ldrgb(&prim->rgb);
-                        if (s->flags & EFFECT_EMIT_G_DEPTH_CUE) {
-                            gte_ldrgb3(&tri->colour1, &tri->colour2,
-                                       &prim->rgb0);
                             gte_lddp(s->depth);
                             gte_dpcs();
                             gte_strgb(&prim->rgb);
-                            gte_dpct();
-                            gte_strgb3(&prim->rgb1, &prim->rgb2, &prim->rgb0);
-                        } else {
-                            prim->rgb1 = tri->colour1;
-                            prim->rgb2 = tri->colour2;
                         }
                         s->otz += s->unk018;
                         if (s->otz < 0) {
@@ -378,12 +174,6 @@ EffectTri *func_801A1480(EffectPrimBuild *s, u32 *ot, s32 otShift,
     }
     s->cursor = (s32 *)tri;
     return prim;
-    return (EffectTri *)prim;
-    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
-    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
-    MulMatrix0(&a, &b, &d);
-    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
-    MulMatrix0(&d, &c, out);
 }
 
 #define EFFECT_CLIP_X3 0x8
@@ -413,18 +203,6 @@ typedef struct {
     /* 0x08 */ u16 idx2;
     /* 0x0A */ u16 idx3;
 } EffectEmitQuad; /* 0xC */
-
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
-    }
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[1][0] = -sin;
-    m->m[0][0] = cos;
-    m->m[1][1] = cos;
-    m->m[0][1] = sin;
-    m->m[2][2] = 4096;
-}
 
 /**
  * @brief Emit the flat quads the stream cursor points at.
@@ -525,23 +303,9 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[1][0] = -sin;
-    m->m[0][0] = cos;
-    m->m[1][1] = cos;
-    m->m[0][1] = sin;
-    m->m[2][2] = 4096;
-    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
-    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
-    MulMatrix0(&a, &b, &d);
-    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
-    MulMatrix0(&d, &c, out);
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -1645,126 +1409,8 @@ void func_801A3234(void) {
     D_801B0240[0] = 0;
 }
 
-
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
-    if (op < 3) {
-        func_800BB084__3234(*(s32 *)(e + 4));
-        D_801B0240[1] = *e;
-    } else if (op < 5) {
-        D_801B0240[2] = 0;
-        func_800C49A8__3234(*(s32 *)(e + 4), D_801B0240 + 2);
-        D_801B0240[1] = *e - 3;
-    } else {
-        D_801B0240[1] = 0;
-    }
-    D_801B0240[4]++;
-    D_801B0240[0] = 0;
-}
 extern u8 * D_801B0240;
+
 void func_801A3304(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p = D_801B0240;
     u32 idx = *(u8 *)(p + 3);
@@ -1775,10 +1421,12 @@ void func_801A3304(s16 arg0, s32 arg1, s16 arg2) {
     *(u16 *)(q + 2) = arg0;
     *(u32 *)(q + 4) = arg1;
 }
+
 typedef struct { u8 unk0; u8 unk1; u8 pad[1]; u8 unk3; u8 unk4; u8 pad2[3]; } T38;
 typedef struct { u8 pad[2]; s16 unk2; s32 unk4; } TElem;
 extern void func_8009B5C4(s16, s32, s32, void *);
 extern void func_801A3234(void);
+
 void func_801A333C(void) {
     u8 i0;
     u8 i1;
@@ -1811,7 +1459,23 @@ __asm__(".globl func_801A3470\nfunc_801A3470:\n\t.word 0x3C02801B\n\t.word 0x8C4
 
 __asm__(".globl func_801A3504\nfunc_801A3504:\n\t.word 0x3C02801B\n\t.word 0x8C430240\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x0082102A\n\t.word 0x10400009\n\t.word 0x00008021\n\t.word 0x90620002\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801B\n\t.word 0x90620001\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.L801A354C:\n\t.word 0x3C02801B\n\t.L801A3550:\n\t.word 0x8C420240\n\t.word 0x00000000\n\t.word 0x90430004\n\t.word 0x24820001\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.L801A356C:\n\t.word 0x24100001\n\t.L801A3570:\n\t.word 0x16000004\n\t.word 0x02001021\n\t.word 0x0C068CCF\n\t.word 0x00000000\n\t.word 0x02001021\n\t.L801A3584:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
-__asm__(".globl func_801A3598\nfunc_801A3598:\n\t.word 0x27BDFFB8\n\t.word 0xAFB20038\n\t.word 0x00809021\n\t.word 0xAFB10034\n\t.word 0x3C11801B\n\t.word 0x8E24023C\n\t.word 0xAFBF0040\n\t.word 0xAFB3003C\n\t.word 0xAFB00030\n\t.word 0x8C821C48\n\t.word 0x00A09821\n\t.word 0x8C500000\n\t.word 0x24841C44\n\t.word 0x0C02F108\n\t.word 0x26100010\n\t.word 0x27A60010\n\t.word 0x8E24023C\n\t.word 0x86430006\n\t.word 0x24841C24\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x02028021\n\t.word 0x0C00FF09\n\t.word 0x26050010\n\t.word 0x27A20010\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0xCA400000\n\t.word 0xCA410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA66C0000\n\t.word 0xA66D0002\n\t.word 0xA66E0004\n\t.word 0x8FBF0040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF4 */
+extern u8 *D_801B023C;
+extern void func_800BC420(void *);
+
+void func_801A3598(u8 *arg0, u8 *arg1) {
+    MATRIX m;
+    u8 *base = *(u8 **)(D_801B023C + 0x1C48);
+    u8 *src = *(u8 **)base + 0x10;
+
+    func_800BC420(D_801B023C + 0x1C44);
+    CompMatrix((MATRIX *)(D_801B023C + 0x1C24),
+               (MATRIX *)(src + (*(s16 *)(arg0 + 6) * 0x30) + 0x10), &m);
+    gte_SetRotMatrix(&m);
+    gte_SetTransMatrix(&m);
+    gte_ldv0((SVECTOR *)arg0);
+    gte_rt();
+    gte_stsv((SVECTOR *)arg1);
+}
 
 typedef struct {
     /* 0x00 */ MATRIX mtx;
@@ -1880,11 +1544,47 @@ __asm__(".globl func_801A3C28\nfunc_801A3C28:\n\t.word 0x27BDFFD0\n\t.word 0x240
 
 __asm__(".globl func_801A3E00\nfunc_801A3E00:\n\t.word 0x3C02801B\n\t.word 0x8C440188\n\t.word 0x00000000\n\t.word 0x8482000A\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x3C02801B\n\t.L801A3E1C:\n\t.word 0x3C02801B\n\t.word 0x8C43023C\n\t.word 0x00000000\n\t.word 0x246205E8\n\t.word 0x0082102B\n\t.word 0x14400004\n\t.word 0x24820018\n\t.word 0x3C02801B\n\t.word 0x08068F93\n\t.word 0xAC430188\n\t.L801A3E44:\n\t.word 0x3C03801B\n\t.word 0xAC620188\n\t.L801A3E4C:\n\t.word 0x08068F9E\n\t.word 0x00801021\n\t.L801A3E54:\n\t.word 0x8C44023C\n\t.word 0x24030040\n\t.L801A3E5C:\n\t.word 0x8482000A\n\t.word 0x00000000\n\t.word 0x1040FFED\n\t.word 0x2463FFFF\n\t.word 0x1460FFFB\n\t.word 0x24840018\n\t.word 0x00001021\n\t.L801A3E78:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
 
-__asm__(".globl func_801A3E80\nfunc_801A3E80:\n\t.word 0x3C02801B\n\t.word 0x8C42023C\n\t.word 0x24070040\n\t.word 0x24460008\n\t.L801A3E90:\n\t.word 0x84C20002\n\t.word 0x94C30002\n\t.word 0x10400020\n\t.word 0x2462FFFF\n\t.word 0xA4C20002\n\t.word 0x94C2FFFC\n\t.word 0x94C40004\n\t.word 0x94C3FFFE\n\t.word 0x94C50006\n\t.word 0x00441021\n\t.word 0xA4C2FFFC\n\t.word 0x94C20000\n\t.word 0x94C40008\n\t.word 0x00651821\n\t.word 0xA4C3FFFE\n\t.word 0x90C3000C\n\t.word 0x00441021\n\t.word 0x00031E00\n\t.word 0x00031D83\n\t.word 0xA4C20000\n\t.word 0x94C20004\n\t.word 0x90C4000D\n\t.word 0x00431021\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0xA4C20004\n\t.word 0x00A01021\n\t.word 0x90C3000E\n\t.word 0x00441021\n\t.word 0xA4C20006\n\t.word 0x94C20000\n\t.word 0x00031E00\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0xA4C20000\n\t.L801A3F1C:\n\t.word 0x24E7FFFF\n\t.word 0x14E0FFDB\n\t.word 0x24C60018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
+extern s32 D_801B023C__clone __asm__("D_801B023C");
+
+void func_801A3E80(void) {
+    u8 *base;
+    s32 i;
+    u8 *p;
+
+    base = (u8 *)(D_801B023C__clone + 0x8 + 0x40 * 0x18);
+    for (i = 0x40; i != 0; i--) {
+        p = (u8 *)(base - i * 0x18);
+        if (*(s16 *)(p + 2) != 0) {
+            *(u16 *)(p + 2) = *(u16 *)(p + 2) - 1;
+            *(u16 *)(p - 4) = *(u16 *)(p - 4) + *(u16 *)(p + 4);
+            *(u16 *)(p - 2) = *(u16 *)(p - 2) + *(u16 *)(p + 6);
+            *(u16 *)(p + 0) = *(u16 *)(p + 0) + *(u16 *)(p + 8);
+            *(u16 *)(p + 4) = *(u16 *)(p + 4) + ((s32)(*(u8 *)(p + 0xC) << 24) >> 22);
+            *(u16 *)(p + 6) = *(u16 *)(p + 6) + ((s32)(*(u8 *)(p + 0xD) << 24) >> 22);
+            *(u16 *)(p + 0) = *(u16 *)(p + 0) + ((s32)(*(u8 *)(p + 0xE) << 24) >> 22);
+        }
+    }
+}
 
 __asm__(".globl func_801A3F30\nfunc_801A3F30:\n\t.word 0x27BDFFD0\n\t.word 0x27A50010\n\t.word 0xAFBF0028\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0x0C068D66\n\t.word 0xAFB00018\n\t.word 0x0C068F80\n\t.word 0x00000000\n\t.word 0x00408021\n\t.word 0x12000057\n\t.word 0x24110007\n\t.word 0x3C126666\n\t.word 0x36526667\n\t.word 0x3C02801B\n\t.word 0x8FA30010\n\t.word 0x2453AD20\n\t.word 0xAE030004\n\t.word 0x97A30014\n\t.word 0x02201021\n\t.word 0xA602000A\n\t.word 0x24020BB8\n\t.word 0xA6020012\n\t.word 0x3C02801B\n\t.word 0x2442AF88\n\t.word 0xA6000010\n\t.word 0xAE00000C\n\t.word 0xAE000014\n\t.word 0xAE020000\n\t.word 0x2463FE0C\n\t.word 0xA6030008\n\t.L801A3FB0:\n\t.word 0x0C068F80\n\t.word 0x00000000\n\t.word 0x00408021\n\t.word 0x1200003F\n\t.word 0x00000000\n\t.word 0x8FA20010\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x97A30014\n\t.word 0x2402000A\n\t.word 0xA602000A\n\t.word 0x2463FE0C\n\t.word 0x0C011F3D\n\t.word 0xA6030008\n\t.word 0x3042007F\n\t.word 0x24420080\n\t.word 0x0C011F3D\n\t.word 0xA602000C\n\t.word 0x3042007F\n\t.word 0x96030006\n\t.word 0x2442FFC0\n\t.word 0xA602000E\n\t.word 0x00021040\n\t.word 0x00621821\n\t.word 0x0C011F3D\n\t.word 0xA6030006\n\t.word 0x30420001\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x9602000C\n\t.word 0x00000000\n\t.word 0x00021023\n\t.word 0xA602000C\n\t.L801A4034:\n\t.word 0x9603000C\n\t.word 0x00000000\n\t.word 0x00031C00\n\t.word 0x00031403\n\t.word 0x00520018\n\t.word 0x9604000E\n\t.word 0x2631FFFF\n\t.word 0xA2000016\n\t.word 0xA6000010\n\t.word 0xAE130000\n\t.word 0x00003810\n\t.word 0x00042400\n\t.word 0x00041403\n\t.word 0x00520018\n\t.word 0x00031FC3\n\t.word 0x000427C3\n\t.word 0x24020C00\n\t.word 0xA6020012\n\t.word 0x00071083\n\t.word 0x00431023\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x00021023\n\t.word 0x00021083\n\t.word 0xA2020014\n\t.word 0x00002810\n\t.word 0x00051083\n\t.word 0x00441023\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x00021023\n\t.word 0x00021083\n\t.word 0x1620FFBE\n\t.word 0xA2020015\n\t.L801A40BC:\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1AC */
 
-__asm__(".globl func_801A40DC\nfunc_801A40DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0x02401821\n\t.word 0x24020005\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.L801A4104:\n\t.word 0xAC600000\n\t.word 0x2442FFFF\n\t.word 0x1440FFFD\n\t.word 0x24630004\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0x00108023\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x00138C00\n\t.word 0x00118C03\n\t.word 0x00510018\n\t.word 0x02002021\n\t.word 0x00003812\n\t.word 0x0C00FB8D\n\t.word 0x00078303\n\t.word 0x00510018\n\t.word 0xA650000C\n\t.word 0x00108023\n\t.word 0xA6530008\n\t.word 0xA6500004\n\t.word 0x00003812\n\t.word 0x00071303\n\t.word 0xA6420000\n\t.word 0xA6420010\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+void func_801A40DC(s16 arg0, s16 arg1, void *arg2) {
+    s32 *p = arg2;
+    s32 i;
+    s16 sin;
+    s16 cos;
+
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
+    }
+    sin = rsin(-arg0) * arg1 >> 12;
+    cos = rcos(-arg0) * arg1 >> 12;
+    ((RotMatDecomp *)arg2)->m[2][0] = sin;
+    ((RotMatDecomp *)arg2)->m[0][0] = cos;
+    ((RotMatDecomp *)arg2)->m[1][1] = arg1;
+    ((RotMatDecomp *)arg2)->m[0][2] = -sin;
+    ((RotMatDecomp *)arg2)->m[2][2] = cos;
+}
 
 __asm__(".globl func_801A4188\nfunc_801A4188:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0x24040098\n\t.word 0xAFBF0020\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x00408821\n\t.word 0x26320078\n\t.word 0x02403021\n\t.word 0x9264001D\n\t.word 0x86650020\n\t.word 0x00042600\n\t.word 0x0C069037\n\t.word 0x00042503\n\t.word 0x26300058\n\t.word 0x9264001C\n\t.word 0x02002821\n\t.word 0x00042600\n\t.word 0x0C0687B6\n\t.word 0x00042503\n\t.word 0x02002021\n\t.word 0x0C010099\n\t.word 0x02402821\n\t.word 0x3C04800F\n\t.word 0x8662000C\n\t.word 0x248402C8\n\t.word 0xAE22006C\n\t.word 0x8662000E\n\t.word 0x02002821\n\t.word 0xAE220070\n\t.word 0x86620010\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0xAE220074\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x02202021\n\t.word 0x3C02801B\n\t.word 0x2442C80C\n\t.word 0x3C10801B\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x8E0701E0\n\t.word 0x24060002\n\t.word 0xAC80001C\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0x24040098\n\t.word 0x0C02CDAE\n\t.word 0xAE0201E0\n\t.word 0x9262001B\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA262001B\n\t.word 0x00021600\n\t.word 0x10400028\n\t.word 0x00001021\n\t.word 0x92670018\n\t.word 0x92690019\n\t.word 0x9268001A\n\t.word 0x9263001C\n\t.word 0x9265001E\n\t.word 0x9264001D\n\t.word 0x9266001F\n\t.word 0x00073E00\n\t.word 0x00073E03\n\t.word 0x00094E00\n\t.word 0x00094E03\n\t.word 0x00084600\n\t.word 0x00084603\n\t.word 0x00651821\n\t.word 0xA263001C\n\t.word 0x9663000C\n\t.word 0x96650012\n\t.word 0x00862021\n\t.word 0xA264001D\n\t.word 0x9664000E\n\t.word 0x96660014\n\t.word 0x00651821\n\t.word 0xA663000C\n\t.word 0x96630010\n\t.word 0x96650016\n\t.word 0x00862021\n\t.word 0xA664000E\n\t.word 0x96640012\n\t.word 0x00651821\n\t.word 0x00872021\n\t.word 0xA6630010\n\t.word 0x00C01821\n\t.word 0xA6640012\n\t.word 0x00A02021\n\t.word 0x00691821\n\t.word 0x00882021\n\t.word 0xA6630014\n\t.word 0x080690C9\n\t.word 0xA6640016\n\t.L801A4320:\n\t.word 0x24020002\n\t.L801A4324:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1BC */
 

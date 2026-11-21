@@ -34,7 +34,6 @@ void func_801A0000(void) {
 #define EFFECT_EMIT_CLIP_Y 0xD9
 #define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
 
-/** @brief One flat quad: six words including the OT tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -46,16 +45,6 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -78,84 +67,8 @@ typedef struct {
     /* 0x34 */ u8 pad034[0x58 - 0x34];
 } EffectPrimBuild; /* 0x58 */
 
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ EffectPrimUV uv1;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-    /* 0x1C */ EffectPrimUV uv2;
-    /* 0x20 */ u16 x3;
-    /* 0x22 */ u16 y3;
-    /* 0x24 */ EffectPrimUV uv3;
-} EffectTexQuad; /* 0x28 */
-
-/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
 typedef struct {
     /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u16 idx3;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 uv1;
-    /* 0x14 */ u32 uv23;
-} EffectEmitTexQuad; /* 0x18 */
-
-/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u32 rgb1;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ u32 rgb2;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-} EffectGouraudTri; /* 0x1C */
-
-/** @brief One gouraud triangle in the mesh stream: three corner colours. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -163,95 +76,13 @@ typedef struct {
 } EffectEmitTri; /* 0xC */
 
 EffectTri *func_801A0020(EffectPrimBuild *s, u32 *ot, s32 otShift,
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ EffectPrimUV uv1;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-    /* 0x1C */ EffectPrimUV uv2;
-    /* 0x20 */ u16 x3;
-    /* 0x22 */ u16 y3;
-    /* 0x24 */ EffectPrimUV uv3;
-} EffectTexQuad; /* 0x28 */
-
-/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u16 idx3;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 uv1;
-    /* 0x14 */ u32 uv23;
-} EffectEmitTexQuad; /* 0x18 */
-
-/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
-    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
-    MulMatrix0(&a, &b, &d);
-    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
-    MulMatrix0(&d, &c, out);
-}
-
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u32 rgb1;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ u32 rgb2;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-} EffectGouraudTri; /* 0x1C */
-
-/** @brief One gouraud triangle in the mesh stream: three corner colours. */
-    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
-    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
-    MulMatrix0(&a, &b, &d);
-    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
-    MulMatrix0(&d, &c, out);
-}
-
-typedef struct {
-    /* 0x00 */ u32 colour0;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-    /* 0x0C */ u32 colour1;
-    /* 0x10 */ u32 colour2;
-} EffectEmitGouraudTri; /* 0x14 */
-EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
                          EffectTri *poly) {
     EffectEmitTri *tri;
     EffectTri *prim;
-    EffectEmitTexQuad *quad;
-    EffectTexQuad *prim;
     s32 *cursor;
     s32 *next;
     u32 *verts;
     u32 colour;
-    u32 uv;
     s32 count;
     s32 reject;
     s32 i;
@@ -329,18 +160,9 @@ EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             tri++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)tri;
     return prim;
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[0][0] = 4096;
-    m->m[1][1] = cos;
-    m->m[2][1] = -sin;
-    m->m[1][2] = sin;
-    m->m[2][2] = cos;
 }
 
 #define EFFECT_CLIP_X3 0x8
@@ -363,38 +185,8 @@ typedef struct {
 } EffectQuad; /* 0x18 */
 
 /** @brief One flat quad in the mesh stream: a colour and four vertex slots. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
-    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
-    MulMatrix0(&a, &b, &d);
-    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
-    MulMatrix0(&d, &c, out);
-}
-
 typedef struct {
     /* 0x00 */ u32 colour;
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -500,18 +292,9 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[0][0] = 4096;
-    m->m[1][1] = cos;
-    m->m[2][1] = -sin;
-    m->m[1][2] = sin;
-    m->m[2][2] = cos;
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -529,13 +312,6 @@ typedef union {
 } TexTriUV; /* 0x4 */
 
 /** @brief The textured triangle an emitter writes. */
-    func_801A1FD4(angles->vz, (RotMatDecomp *)&a);
-    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
-    MulMatrix0(&a, &b, &d);
-    func_801A1F54(angles->vy, (RotMatDecomp *)&c);
-    MulMatrix0(&d, &c, out);
-}
-
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -1712,7 +1488,68 @@ s32 func_801A3174(func_801A3174_ent *arg0) {
     return ((next << 0x10) >= limit + 1) * 2;
 }
 
-__asm__(".globl func_801A3278\nfunc_801A3278:\n\t.word 0x27BDFFB8\n\t.word 0xAFB1003C\n\t.word 0x00808821\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x26250010\n\t.word 0x27A60010\n\t.word 0xAFBF0040\n\t.word 0x0C00FF09\n\t.word 0xAFB00038\n\t.word 0x26240030\n\t.word 0x3C05801A\n\t.word 0x24A521E4\n\t.word 0x27A60010\n\t.word 0x3C02801B\n\t.word 0x8C429580\n\t.word 0x2403FF80\n\t.word 0xAFA30030\n\t.word 0x244245A8\n\t.word 0x0C068A51\n\t.word 0xAFA20034\n\t.word 0x8623000C\n\t.word 0x00000000\n\t.word 0x2863000E\n\t.word 0x14600005\n\t.word 0x27A40010\n\t.word 0x14400023\n\t.word 0x24020002\n\t.word 0x08068CE0\n\t.word 0x00000000\n\t.L801A32F0:\n\t.word 0x24021000\n\t.word 0xA7A20020\n\t.word 0xA7A20018\n\t.word 0xA7A20010\n\t.word 0xA7A0001E\n\t.word 0xA7A0001C\n\t.word 0xA7A0001A\n\t.word 0xA7A00016\n\t.word 0xA7A00014\n\t.word 0x0C0101A9\n\t.word 0xA7A00012\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x3C02801A\n\t.word 0x2442411C\n\t.word 0x3C10801B\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x9623000C\n\t.word 0x8C45A5E8\n\t.word 0x8E07955C\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE02955C\n\t.L801A3370:\n\t.word 0x9623000C\n\t.word 0x00001021\n\t.word 0x24630001\n\t.word 0xA623000C\n\t.L801A3380:\n\t.word 0x8FBF0040\n\t.word 0x8FB1003C\n\t.word 0x8FB00038\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+typedef struct {
+    MATRIX m;
+    s32 unk20;
+    s32 unk24;
+} Work_801A3278;
+typedef struct {
+    /* 0x00 */ void *unk0;
+    /* 0x04 */ u16 unk4;
+    /* 0x06 */ u8 pad6[0x1E];
+    /* 0x24 */ u16 unk24;
+} func_801A3278_prim;
+
+extern MATRIX D_800F02C8;
+extern BattleGfx *D_800FA5E8;
+extern s32 D_801A955C;
+extern s32 D_801A9580;
+extern u8 D_801A411C;
+extern void func_801A21E4(void);
+extern s32 func_801A2944(void *, void *, void *);
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+extern void *func_800C9E10(BattleSpritePrim *, u32 *, s32, void *);
+
+s32 func_801A3278(u8 *arg0) {
+    Work_801A3278 w;
+    func_801A3278_prim *prim;
+    s32 head;
+    u16 frame;
+    s32 ret;
+
+    CompMatrix(&D_800F02C8, (void *)(arg0 + 0x10), (void *)&w);
+    w.unk20 = -0x80;
+    w.unk24 = D_801A9580 + 0x45A8;
+    ret = func_801A2944(arg0 + 0x30, &func_801A21E4, &w);
+    if (*(s16 *)(arg0 + 0xC) >= 0xE) {
+        if (ret == 0) {
+            return 2;
+        }
+    } else {
+        w.m.m[2][2] = 0x1000;
+        w.m.m[1][1] = 0x1000;
+        w.m.m[0][0] = 0x1000;
+        w.m.m[2][1] = 0;
+        w.m.m[2][0] = 0;
+        w.m.m[1][2] = 0;
+        w.m.m[1][0] = 0;
+        w.m.m[0][2] = 0;
+        w.m.m[0][1] = 0;
+        SetRotMatrix((void *)&w);
+        SetTransMatrix((void *)&w);
+        prim = func_800B3698(0xB4);
+        prim->unk0 = &D_801A411C;
+        frame = *(u16 *)(arg0 + 0xC);
+        prim->unk4 = frame;
+        prim->unk24 = 0;
+        head = D_801A955C;
+        D_801A955C = (s32)func_800C9E10((BattleSpritePrim *)prim, (u32 *)((u8 *)D_800FA5E8 + 0x44), 2, (void *)head);
+        func_800B36B8(0xB4);
+    }
+    (*(u16 *)(arg0 + 0xC))++;
+    return 0;
+}
 
 __asm__(".globl func_801A3398\nfunc_801A3398:\n\t.word 0x27BDFF68\n\t.word 0xAFB3007C\n\t.word 0x00809821\n\t.word 0x240400B4\n\t.word 0xAFBF0094\n\t.word 0xAFBE0090\n\t.word 0xAFB7008C\n\t.word 0xAFB60088\n\t.word 0xAFB50084\n\t.word 0xAFB40080\n\t.word 0xAFB20078\n\t.word 0xAFB10074\n\t.word 0x0C02CDA6\n\t.word 0xAFB00070\n\t.word 0x0040A821\n\t.word 0x2414000B\n\t.word 0x27BE0024\n\t.word 0x3C02800F\n\t.word 0x245602C8\n\t.word 0x24021000\n\t.word 0xA7A20060\n\t.word 0xA7A20058\n\t.word 0xA7A20050\n\t.word 0xA7A0005E\n\t.word 0xA7A0005C\n\t.word 0xA7A0005A\n\t.word 0xA7A00056\n\t.word 0xA7A00054\n\t.word 0xA7A00052\n\t.word 0x8662002A\n\t.word 0x27B70050\n\t.word 0x2452FB38\n\t.word 0x2E421000\n\t.L801A341C:\n\t.word 0x10400065\n\t.word 0x00128043\n\t.word 0x86620020\n\t.word 0x00000000\n\t.word 0x02420018\n\t.word 0x02002021\n\t.word 0x00004012\n\t.word 0x0C00FB59\n\t.word 0x00088B03\n\t.word 0x00510018\n\t.word 0x02002021\n\t.word 0x00004012\n\t.word 0x00081023\n\t.word 0x00021303\n\t.word 0x0C00FB8D\n\t.word 0xA7A2003A\n\t.word 0x00510018\n\t.word 0xA7A00038\n\t.word 0x00004012\n\t.word 0x00081023\n\t.word 0x00021303\n\t.word 0xA7A2003C\n\t.word 0x2662000C\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x27A20038\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A486012\n\t.word 0xEBD90000\n\t.word 0xEBDA0004\n\t.word 0xEBDB0008\n\t.word 0x86630024\n\t.word 0x8FA20024\n\t.word 0x02C02021\n\t.word 0x00431021\n\t.word 0xAFA20024\n\t.word 0x86630026\n\t.word 0x8FA20028\n\t.word 0x03C02821\n\t.word 0x00431021\n\t.word 0xAFA20028\n\t.word 0x86630028\n\t.word 0x8FA2002C\n\t.word 0x27A60064\n\t.word 0x00431021\n\t.word 0x0C00FF61\n\t.word 0xAFA2002C\n\t.word 0x8FA20064\n\t.word 0x8EC30014\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAFA20064\n\t.word 0x8FA20068\n\t.word 0x8EC40018\n\t.word 0x8FA3006C\n\t.word 0x8EC5001C\n\t.word 0x00441021\n\t.word 0x00651821\n\t.word 0xAFA20068\n\t.word 0xAFA3006C\n\t.word 0x8EEC0000\n\t.word 0x8EED0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8EEC0008\n\t.word 0x8EED000C\n\t.word 0x8EEE0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8EEC0014\n\t.word 0x8EED0018\n\t.word 0x48CC2800\n\t.word 0x8EEE001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x02A02021\n\t.word 0x3C02801A\n\t.word 0x24423FD8\n\t.word 0xAEA20000\n\t.word 0x3C028010\n\t.word 0x3C08801B\n\t.word 0x8C45A5E8\n\t.word 0x8D07955C\n\t.word 0x24060002\n\t.word 0xA6B40004\n\t.word 0xA6A00024\n\t.word 0x0C032784\n\t.word 0x24A50044\n\t.word 0x3C08801B\n\t.word 0xAD02955C\n\t.L801A35B4:\n\t.word 0x26520066\n\t.word 0x2A421000\n\t.word 0x10400004\n\t.word 0x2402FFFF\n\t.word 0x2694FFFF\n\t.word 0x1682FF94\n\t.word 0x2E421000\n\t.L801A35D0:\n\t.word 0x0C02CDAE\n\t.word 0x240400B4\n\t.word 0x9662002A\n\t.word 0x00000000\n\t.word 0x00028400\n\t.word 0x00109403\n\t.word 0x2A421001\n\t.word 0x10400051\n\t.word 0x00108443\n\t.word 0x86620020\n\t.word 0x00000000\n\t.word 0x02420018\n\t.word 0x02002021\n\t.word 0x00004012\n\t.word 0x0C00FB59\n\t.word 0x00088B03\n\t.word 0x00510018\n\t.word 0x02002021\n\t.word 0x00004012\n\t.word 0x00081023\n\t.word 0x00021303\n\t.word 0x0C00FB8D\n\t.word 0xA7A2003A\n\t.word 0x00510018\n\t.word 0x2664000C\n\t.word 0x27A50038\n\t.word 0x27A60024\n\t.word 0xA7A00038\n\t.word 0x00004012\n\t.word 0x00081023\n\t.word 0x00021303\n\t.word 0x0C010121\n\t.word 0xA7A2003C\n\t.word 0x86620024\n\t.word 0x8FA40024\n\t.word 0x00000000\n\t.word 0x00822021\n\t.word 0xAFA40024\n\t.word 0x86630026\n\t.word 0x8FA20028\n\t.word 0x00000000\n\t.word 0x00432821\n\t.word 0xAFA50028\n\t.word 0x86620028\n\t.word 0x8FA3002C\n\t.word 0x00000000\n\t.word 0x00621821\n\t.word 0xAFA3002C\n\t.word 0x8662002C\n\t.word 0x00000000\n\t.word 0x00822023\n\t.word 0xAFA40040\n\t.word 0x86620030\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x1C400004\n\t.word 0xAFA20048\n\t.word 0x8662002E\n\t.word 0x08068DB3\n\t.word 0x00451023\n\t.L801A36C0:\n\t.word 0x8662002E\n\t.word 0x00000000\n\t.word 0x00A21023\n\t.L801A36CC:\n\t.word 0xAFA20044\n\t.word 0x97A20024\n\t.word 0x00000000\n\t.word 0xA662002C\n\t.word 0x97A20028\n\t.word 0x27A40040\n\t.word 0xA662002E\n\t.word 0x97A2002C\n\t.word 0x27A50010\n\t.word 0x0C02D47E\n\t.word 0xA6620030\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x0C00FF09\n\t.word 0x00A03021\n\t.word 0x26640034\n\t.word 0x3C05801A\n\t.word 0x24A521E4\n\t.word 0x3C02801B\n\t.word 0x8C429580\n\t.word 0x27A60010\n\t.word 0xAFA00030\n\t.word 0x244245A8\n\t.word 0x0C068A51\n\t.word 0xAFA20034\n\t.L801A3734:\n\t.word 0x9662002A\n\t.word 0x96630032\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA662002A\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400079\n\t.word 0x2402FFFF\n\t.word 0x86630022\n\t.word 0x00000000\n\t.word 0x10620075\n\t.word 0x3C04801B\n\t.word 0x24849518\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53278\n\t.word 0x00408021\n\t.word 0x1200002F\n\t.word 0x27A40040\n\t.word 0x26050010\n\t.word 0xA600000C\n\t.word 0x0C02D47E\n\t.word 0xAFA00044\n\t.word 0x8662002C\n\t.word 0x00000000\n\t.word 0xAE020024\n\t.word 0x8662002E\n\t.word 0x00000000\n\t.word 0xAE020028\n\t.word 0x86620030\n\t.word 0x00000000\n\t.word 0xAE02002C\n\t.word 0x86620022\n\t.word 0x00000000\n\t.word 0x1440001A\n\t.word 0x3C04801A\n\t.word 0x3C04801A\n\t.word 0x2484683C\n\t.word 0x26050030\n\t.word 0x0C068941\n\t.word 0x240600A0\n\t.word 0x3C02801B\n\t.word 0x8C429500\n\t.word 0x00000000\n\t.word 0x8C420004\n\t.word 0x00000000\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90420000\n\t.word 0x24050004\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C030AAC\n\t.word 0x00822021\n\t.word 0x08068E11\n\t.word 0x24120010\n\t.L801A3830:\n\t.word 0x24847B10\n\t.word 0x26050030\n\t.word 0x0C068941\n\t.word 0x24060114\n\t.L801A3840:\n\t.word 0x24120010\n\t.L801A3844:\n\t.word 0x3C04801B\n\t.L801A3848:\n\t.word 0x24849508\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A53174\n\t.word 0x00408821\n\t.word 0x12200032\n\t.word 0x00000000\n\t.word 0x8A62002F\n\t.word 0x9A62002C\n\t.word 0x8A630033\n\t.word 0x9A630030\n\t.word 0xAA22000F\n\t.word 0xBA22000C\n\t.word 0xAA230013\n\t.word 0xBA230010\n\t.word 0x0C011F3D\n\t.word 0xA6200012\n\t.word 0x0C011F3D\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x26300014\n\t.word 0x0C068BE4\n\t.word 0x02003021\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x3042003F\n\t.word 0x24420080\n\t.word 0x48824000\n\t.word 0x960C0000\n\t.word 0x960D0002\n\t.word 0x960E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA60C0000\n\t.word 0xA60D0002\n\t.word 0xA60E0004\n\t.word 0x86220014\n\t.word 0x86230016\n\t.word 0x00021023\n\t.word 0x00021103\n\t.word 0x00031823\n\t.word 0xA622001C\n\t.word 0x86220018\n\t.word 0x00031903\n\t.word 0xA623001E\n\t.word 0x00021023\n\t.word 0x00021103\n\t.word 0xA6220020\n\t.L801A3928:\n\t.word 0x2652FFFF\n\t.word 0x1640FFC6\n\t.word 0x3C04801B\n\t.word 0x2402FFFF\n\t.word 0xA6620022\n\t.L801A393C:\n\t.word 0x8662002A\n\t.word 0x00000000\n\t.word 0x284214C8\n\t.word 0x38420001\n\t.word 0x00021040\n\t.word 0x8FBF0094\n\t.word 0x8FBE0090\n\t.word 0x8FB7008C\n\t.word 0x8FB60088\n\t.word 0x8FB50084\n\t.word 0x8FB40080\n\t.word 0x8FB3007C\n\t.word 0x8FB20078\n\t.word 0x8FB10074\n\t.word 0x8FB00070\n\t.word 0x27BD0098\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5EC */
 

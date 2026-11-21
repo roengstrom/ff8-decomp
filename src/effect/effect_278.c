@@ -39,7 +39,6 @@ void func_801A0000(void) {
 #define EFFECT_EMIT_CLIP_Y 0xD9
 #define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
 
-/** @brief One flat quad: six words including the OT tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -51,16 +50,6 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -83,84 +72,8 @@ typedef struct {
     /* 0x34 */ u8 pad034[0x58 - 0x34];
 } EffectPrimBuild; /* 0x58 */
 
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ EffectPrimUV uv1;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-    /* 0x1C */ EffectPrimUV uv2;
-    /* 0x20 */ u16 x3;
-    /* 0x22 */ u16 y3;
-    /* 0x24 */ EffectPrimUV uv3;
-} EffectTexQuad; /* 0x28 */
-
-/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
 typedef struct {
     /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u16 idx3;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 uv1;
-    /* 0x14 */ u32 uv23;
-} EffectEmitTexQuad; /* 0x18 */
-
-/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u32 rgb1;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ u32 rgb2;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-} EffectGouraudTri; /* 0x1C */
-
-/** @brief One gouraud triangle in the mesh stream: three corner colours. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -168,81 +81,13 @@ typedef struct {
 } EffectEmitTri; /* 0xC */
 
 EffectTri *func_801A0020(EffectPrimBuild *s, u32 *ot, s32 otShift,
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ EffectPrimUV uv1;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-    /* 0x1C */ EffectPrimUV uv2;
-    /* 0x20 */ u16 x3;
-    /* 0x22 */ u16 y3;
-    /* 0x24 */ EffectPrimUV uv3;
-} EffectTexQuad; /* 0x28 */
-
-/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u16 idx3;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 uv1;
-    /* 0x14 */ u32 uv23;
-} EffectEmitTexQuad; /* 0x18 */
-
-/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u32 rgb1;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ u32 rgb2;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-} EffectGouraudTri; /* 0x1C */
-
-/** @brief One gouraud triangle in the mesh stream: three corner colours. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-    /* 0x0C */ u32 colour1;
-    /* 0x10 */ u32 colour2;
-} EffectEmitGouraudTri; /* 0x14 */
-EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
                          EffectTri *poly) {
     EffectEmitTri *tri;
     EffectTri *prim;
-    EffectEmitTexQuad *quad;
-    EffectTexQuad *prim;
     s32 *cursor;
     s32 *next;
     u32 *verts;
     u32 colour;
-    u32 uv;
     s32 count;
     s32 reject;
     s32 i;
@@ -320,18 +165,9 @@ EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             tri++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)tri;
     return prim;
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[0][0] = 4096;
-    m->m[1][1] = cos;
-    m->m[2][1] = -sin;
-    m->m[1][2] = sin;
-    m->m[2][2] = cos;
 }
 
 #define EFFECT_CLIP_X3 0x8
@@ -354,31 +190,8 @@ typedef struct {
 } EffectQuad; /* 0x18 */
 
 /** @brief One flat quad in the mesh stream: a colour and four vertex slots. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
 typedef struct {
     /* 0x00 */ u32 colour;
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -484,18 +297,9 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[0][0] = 4096;
-    m->m[1][1] = cos;
-    m->m[2][1] = -sin;
-    m->m[1][2] = sin;
-    m->m[2][2] = cos;
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -1591,473 +1395,7 @@ void func_801A32BC(u8 *arg0) {
     t[3] = 0;
     D_801B8C44[2] = 1;
     D_801A8004 = 0;
-void func_801A32FC(void) {
-    TElemC *e = (TElemC *)(D_801B8C44 + 8 + D_801B8C44[4] * 8);
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
 }
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
-
-    if (e->unk0 < 3) {
-        func_800BB084(e->unk4);
-        D_801B8C44[1] = *(u8 *)e;
-    } else if (e->unk0 < 5) {
-        D_801B8C44[2] = 0;
-        func_800C49A8(e->unk4, D_801B8C44 + 2);
-        D_801B8C44[1] = *(u8 *)e - 3;
-    } else {
-        D_801B8C44[1] = 0;
-    }
-    D_801B8C44[4]++;
-    D_801B8C44[0] = 0;
-}
-
 
 typedef struct { s16 unk0; s16 unk2; s32 unk4; } TElemC;
 extern void func_800BB084(s32);
@@ -2106,14 +1444,26 @@ void func_801A3404(void) {
     u8 i0;
     u8 i1;
     TElem *e;
+
     if (D_801B8C44[0] == 0) {
         if (D_801B8C44[4] < D_801B8C44[3]) {
             i1 = D_801B8C44[1];
             e = (TElem *)((D_801B8C44 + 8) + D_801B8C44[4] * 8);
+            if (i1 != 0) {
                 D_801B8C44[1] = i1 - 1;
+                return;
+            }
+            func_8009B5C4(e->unk2, e->unk4, 0, &func_801A32FC);
             D_801B8C44[0] = 1U;
+            return;
+        }
         i0 = D_801B8C44[1];
+        if (i0 != 0) {
             D_801B8C44[1] = i0 - 1;
+        }
+    }
+}
+
 
 
 s32 func_801A34B0(void) {
@@ -2315,7 +1665,64 @@ void func_801A6A70(s32 arg0, s32 arg1) {
 
 __asm__(".globl func_801A6BA4\nfunc_801A6BA4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x240400B4\n\t.word 0xAFBF0018\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x2624000C\n\t.word 0x24050800\n\t.word 0x2406FE00\n\t.word 0x0C0325B9\n\t.word 0x00408021\n\t.word 0x8622001A\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x3C02801B\n\t.word 0x08069AFD\n\t.word 0x2442E370\n\t.L801A6BEC:\n\t.word 0x3C02801B\n\t.word 0x2442E1E4\n\t.L801A6BF4:\n\t.word 0x02002021\n\t.word 0x3C10801C\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230012\n\t.word 0x8C45A5E8\n\t.word 0x8E078C0C\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE028C0C\n\t.word 0x3C02801B\n\t.word 0x8C428004\n\t.word 0x00000000\n\t.word 0x14400014\n\t.word 0x00001021\n\t.word 0x3C03000D\n\t.word 0x96270012\n\t.word 0x96240014\n\t.word 0x96250016\n\t.word 0x96260018\n\t.word 0x24E70001\n\t.word 0x00071400\n\t.word 0x0062102A\n\t.word 0x9623000C\n\t.word 0x00021040\n\t.word 0xA6270012\n\t.word 0x00641821\n\t.word 0xA623000C\n\t.word 0x9623000E\n\t.word 0x96240010\n\t.word 0x00651821\n\t.word 0x00862021\n\t.word 0xA623000E\n\t.word 0xA6240010\n\t.L801A6C90:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
 
-__asm__(".globl func_801A6CA8\nfunc_801A6CA8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x240400B4\n\t.word 0xAFBF0018\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x2624000C\n\t.word 0x24050400\n\t.word 0x2406FF00\n\t.word 0x0C0325B9\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x3C02801B\n\t.word 0x2442E0B8\n\t.word 0x3C10801C\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230012\n\t.word 0x8C45A5E8\n\t.word 0x8E078C0C\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE028C0C\n\t.word 0x3C02801B\n\t.word 0x8C428004\n\t.word 0x00000000\n\t.word 0x14400008\n\t.word 0x00001021\n\t.word 0x96230012\n\t.word 0x3C04000A\n\t.word 0x24630001\n\t.word 0x00031400\n\t.word 0x0082102A\n\t.word 0x00021040\n\t.word 0xA6230012\n\t.L801A6D4C:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ u16 unkC;
+    /* 0x0E */ u16 unkE;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ u16 unk14;
+    /* 0x16 */ u16 unk16;
+    /* 0x18 */ u16 unk18;
+    /* 0x1A */ u16 pad1A;
+    /* 0x1C */ u16 unk1C;
+    /* 0x1E */ u16 unk1E;
+    /* 0x20 */ u16 unk20;
+} func_801A6CA8_ent;
+
+extern u8 D_801AE0B8[];
+
+extern void *D_801B8C0C;
+
+typedef struct {
+    /* 0x00 */ void *anim;
+    /* 0x04 */ u16 frame;
+    /* 0x06 */ u8 pad6[0x1E];
+    /* 0x24 */ u16 flags;
+} func_801A6CA8_prim;
+
+typedef struct { u8 pad[0xB4]; } func_801A6CA8_battleprim;
+typedef struct { u8 pad[4]; } func_801A6CA8_anim;
+extern void *D_800FA5E8;
+
+void *func_800B3698(s32 size);
+void func_800B36B8(s32 size);
+void func_800C96E4(SVECTOR *pos, s32 scale, s16 angle);
+void *func_800C9E10(func_801A6CA8_battleprim *prim, u32 *ot, s32 shift, void *head);
+
+s32 func_801A6CA8(func_801A6CA8_ent *arg0) {
+    func_801A6CA8_prim *prim;
+    s32 head;
+    u16 frame;
+    s32 limit = 0xA0000;
+    u16 next;
+
+    prim = func_800B3698(0xB4);
+    func_800C96E4((SVECTOR *)((u8 *)arg0 + 0xC), 0x400, -0x100);
+    prim->anim = (func_801A6CA8_anim *)&D_801AE0B8;
+    frame = arg0->unk12;
+    prim->frame = frame;
+    prim->flags = 0;
+    head = (s32)D_801B8C0C;
+    D_801B8C0C = (void *)func_800C9E10((func_801A6CA8_battleprim *)prim, (u32 *)((u8 *)D_800FA5E8 + 0x44), 2, (void *)head);
+    func_800B36B8(0xB4);
+    if (D_801A8004 != 0) {
+        return 0;
+    }
+    next = arg0->unk12 + 1;
+    arg0->unk12 = next;
+    return ((next << 0x10) >= limit + 1) * 2;
+}
 
 __asm__(".globl func_801A6D64\nfunc_801A6D64:\n\t.word 0x27BDFF78\n\t.word 0xAFB5007C\n\t.word 0x0080A821\n\t.word 0xAFBF0080\n\t.word 0xAFB40078\n\t.word 0xAFB30074\n\t.word 0xAFB20070\n\t.word 0xAFB1006C\n\t.word 0xAFB00068\n\t.word 0x86A4000C\n\t.word 0x00000000\n\t.word 0x28820008\n\t.word 0x10400003\n\t.word 0x3C03801C\n\t.word 0x08069B71\n\t.word 0x00041200\n\t.L801A6DA4:\n\t.word 0x28820114\n\t.word 0x14400005\n\t.word 0x2402011B\n\t.word 0x3C03801C\n\t.word 0x00441023\n\t.word 0x08069B71\n\t.word 0x00021200\n\t.L801A6DC0:\n\t.word 0x24020800\n\t.L801A6DC4:\n\t.word 0xAC628C24\n\t.word 0x86A2000C\n\t.word 0x96A3000C\n\t.word 0x2451FFDC\n\t.word 0x2E2200C8\n\t.word 0x10400014\n\t.word 0x2462FF6E\n\t.word 0x2C420045\n\t.word 0x14400011\n\t.word 0x3C02801B\n\t.word 0x8C428004\n\t.word 0x00000000\n\t.word 0x14400004\n\t.word 0x26A40020\n\t.word 0x0C068C49\n\t.word 0x26A40020\n\t.word 0x26A40020\n\t.L801A6E08:\n\t.word 0x3C108010\n\t.word 0x3C02801C\n\t.word 0x3C038010\n\t.word 0x8E06A5F0\n\t.word 0x8C458C40\n\t.word 0x8C67A4FC\n\t.word 0x0C068C61\n\t.word 0x24A52E84\n\t.word 0xAE02A5F0\n\t.L801A6E2C:\n\t.word 0x86B2000C\n\t.word 0x96A3000C\n\t.word 0x2651FFFF\n\t.word 0x2E220107\n\t.word 0x104000A8\n\t.word 0x2462FF6F\n\t.word 0x2C420056\n\t.word 0x144000A5\n\t.word 0x00000000\n\t.word 0x0C02CDA6\n\t.word 0x24040058\n\t.word 0x3C03800F\n\t.word 0x9063F738\n\t.word 0x00000000\n\t.word 0x2463FFD4\n\t.word 0x2C630003\n\t.word 0x10600006\n\t.word 0x0040A021\n\t.word 0x3C04801C\n\t.word 0x24848C38\n\t.word 0x3C05801C\n\t.word 0x0C06988F\n\t.word 0x24A58C2C\n\t.L801A6E88:\n\t.word 0x00002021\n\t.word 0x27B00048\n\t.word 0x0C0687D5\n\t.word 0x02002821\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x02002821\n\t.word 0x3C02801C\n\t.word 0x8C428C1C\n\t.word 0x02003021\n\t.word 0xAFA00060\n\t.word 0xAFA0005C\n\t.word 0x2442FF38\n\t.word 0x0C00FF09\n\t.word 0xAFA20064\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x3C02801B\n\t.word 0x24431D7C\n\t.word 0x24022030\n\t.word 0xAE82001C\n\t.word 0x3C02801C\n\t.word 0x8C428C24\n\t.word 0x24041000\n\t.word 0xAE830000\n\t.word 0x00821023\n\t.word 0x000211C0\n\t.word 0x00021303\n\t.word 0xA282000A\n\t.word 0xA2820009\n\t.word 0xA2820008\n\t.word 0x2E22000F\n\t.word 0x1040000C\n\t.word 0x24060002\n\t.word 0x02802021\n\t.word 0x3C108010\n\t.word 0x3C028010\n\t.word 0x8E07A5F0\n\t.word 0x8C45A5E8\n\t.word 0x24620008\n\t.word 0xAC820004\n\t.word 0x0C069A5F\n\t.word 0x24A50044\n\t.word 0x08069C36\n\t.word 0xAE02A5F0\n\t.L801A6F44:\n\t.word 0x2E220023\n\t.word 0x1040003E\n\t.word 0x2642FFF0\n\t.word 0x00021300\n\t.word 0x3C03CCCC\n\t.word 0x3463CCCD\n\t.word 0x00430019\n\t.word 0x00004010\n\t.word 0x00089902\n\t.L801A6F68:\n\t.word 0x0C069A6D\n\t.word 0x02602021\n\t.word 0x02802021\n\t.word 0x24060002\n\t.word 0x3C118010\n\t.word 0x3C02801C\n\t.word 0x3C128010\n\t.word 0x8E27A5F0\n\t.word 0x8E45A5E8\n\t.word 0x8C428C40\n\t.word 0x24A50044\n\t.word 0x24422E84\n\t.word 0x0C069A5F\n\t.word 0xAE820004\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27B00048\n\t.word 0x02002821\n\t.word 0x3C03801C\n\t.word 0x8C638C1C\n\t.word 0x02003021\n\t.word 0xAE22A5F0\n\t.word 0xA7B30058\n\t.word 0xA7B30050\n\t.word 0xA7B30048\n\t.word 0xA7A00056\n\t.word 0xA7A00054\n\t.word 0xA7A00052\n\t.word 0xA7A0004E\n\t.word 0xA7A0004C\n\t.word 0xA7A0004A\n\t.word 0xAFA00060\n\t.word 0xAFA0005C\n\t.word 0x2463FF38\n\t.word 0x0C00FF09\n\t.word 0xAFA30064\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x02802021\n\t.word 0x24060002\n\t.word 0x3C02801B\n\t.word 0x8E27A5F0\n\t.word 0x8E45A5E8\n\t.word 0x24420B7C\n\t.word 0xAC820000\n\t.word 0x24420008\n\t.word 0xAC820004\n\t.word 0x24022000\n\t.word 0xAC82001C\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0x08069C36\n\t.word 0xAE22A5F0\n\t.L801A7044:\n\t.word 0x86A3000C\n\t.word 0x00000000\n\t.word 0x286200F7\n\t.word 0x14400008\n\t.word 0x24060002\n\t.word 0x2462FF09\n\t.word 0x00021240\n\t.word 0x00829823\n\t.word 0x0661FFC0\n\t.word 0x00000000\n\t.word 0x08069BDA\n\t.word 0x00009821\n\t.L801A7074:\n\t.word 0x02802021\n\t.word 0x3C108010\n\t.word 0x3C02801B\n\t.word 0x3C118010\n\t.word 0x8E07A5F0\n\t.word 0x8E25A5E8\n\t.word 0x244229B4\n\t.word 0xAE820004\n\t.word 0x0C069A5F\n\t.word 0x24A50044\n\t.word 0x02802021\n\t.word 0x24060002\n\t.word 0x00403821\n\t.word 0x3C02801B\n\t.word 0x8E25A5E8\n\t.word 0x24420B7C\n\t.word 0xAC820000\n\t.word 0x24420008\n\t.word 0xAC820004\n\t.word 0x24022000\n\t.word 0xAE07A5F0\n\t.word 0xAC82001C\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0xAE02A5F0\n\t.L801A70D8:\n\t.word 0x0C02CDAE\n\t.word 0x24040058\n\t.L801A70E0:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF92\n\t.word 0x2E220024\n\t.word 0x10400026\n\t.word 0x00000000\n\t.word 0x16200007\n\t.word 0x24040A00\n\t.word 0x3C04801B\n\t.word 0x2484367C\n\t.word 0x26A500CC\n\t.word 0x0C06897F\n\t.word 0x24060514\n\t.word 0x24040A00\n\t.L801A7118:\n\t.word 0x0C0687B6\n\t.word 0x27A50010\n\t.word 0x26A40020\n\t.word 0x00002821\n\t.word 0x240600B0\n\t.word 0x0C068DE6\n\t.word 0x27A70038\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x87A20038\n\t.word 0x87A3003A\n\t.word 0x87A7003C\n\t.word 0x00A03021\n\t.word 0xAFA20024\n\t.word 0xAFA30028\n\t.word 0x0C00FF09\n\t.word 0xAFA7002C\n\t.word 0x26A400CC\n\t.word 0x3C05801A\n\t.word 0x24A52274\n\t.word 0x27A60010\n\t.word 0x3C02801C\n\t.word 0x8C428C40\n\t.word 0x2403FF00\n\t.word 0xAFA30030\n\t.word 0x24422E84\n\t.word 0x0C068A96\n\t.word 0xAFA20034\n\t.L801A718C:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF6F\n\t.word 0x2E220020\n\t.word 0x1040001A\n\t.word 0x00000000\n\t.word 0x16200007\n\t.word 0x00002021\n\t.word 0x3C04801B\n\t.word 0x24846D00\n\t.word 0x26A500CC\n\t.word 0x0C06897F\n\t.word 0x240603D8\n\t.word 0x00002021\n\t.L801A71C4:\n\t.word 0x0C0687B6\n\t.word 0x27A50010\n\t.word 0x26A400CC\n\t.word 0x3C05801A\n\t.word 0x24A52274\n\t.word 0x27A60010\n\t.word 0x24021000\n\t.word 0xAFA2002C\n\t.word 0x3C02801C\n\t.word 0x8C428C40\n\t.word 0x2403FE00\n\t.word 0xAFA00024\n\t.word 0xAFA00028\n\t.word 0xAFA30030\n\t.word 0x24422E84\n\t.word 0x0C068A96\n\t.word 0xAFA20034\n\t.L801A7208:\n\t.word 0x86A3000C\n\t.word 0x24020096\n\t.word 0x14620012\n\t.word 0x00000000\n\t.word 0x0C068D2C\n\t.word 0x00000000\n\t.word 0x144001AA\n\t.word 0x00001021\n\t.word 0x3C110002\n\t.word 0x36313ECC\n\t.word 0x240402CD\n\t.word 0x3C10801C\n\t.word 0x8E058C40\n\t.word 0x24060001\n\t.word 0x0C068CF3\n\t.word 0x00B12821\n\t.word 0x240402CE\n\t.word 0x8E058C40\n\t.word 0x00003021\n\t.word 0x0C068CF3\n\t.word 0x00B12821\n\t.L801A725C:\n\t.word 0x0C068D01\n\t.word 0x00000000\n\t.word 0x86A3000C\n\t.word 0x24020001\n\t.word 0x14620004\n\t.word 0x24020056\n\t.word 0x3C04801C\n\t.word 0x08069CAD\n\t.word 0x24848540\n\t.L801A7280:\n\t.word 0x14620004\n\t.word 0x24020091\n\t.word 0x3C04801C\n\t.word 0x08069CAD\n\t.word 0x2484869C\n\t.L801A7294:\n\t.word 0x14620004\n\t.word 0x240200D7\n\t.word 0x3C04801C\n\t.word 0x08069CAD\n\t.word 0x248487FC\n\t.L801A72A8:\n\t.word 0x14620005\n\t.word 0x3C04801C\n\t.word 0x248488F8\n\t.L801A72B4:\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801A72C0:\n\t.word 0x86A2000C\n\t.word 0x96A3000C\n\t.word 0x2451FFAA\n\t.word 0x2E220018\n\t.word 0x14400005\n\t.word 0x24110004\n\t.word 0x2462FF25\n\t.word 0x2C42000C\n\t.word 0x1040001C\n\t.word 0x00000000\n\t.L801A72E8:\n\t.word 0x3C13801C\n\t.word 0x3C12801A\n\t.word 0x26648BC8\n\t.L801A72F4:\n\t.word 0x0C02CAA1\n\t.word 0x26456CA8\n\t.word 0x00408021\n\t.word 0x12000011\n\t.word 0x00000000\n\t.word 0x0C06951B\n\t.word 0x00000000\n\t.word 0x8EA30084\n\t.word 0x00000000\n\t.word 0x8C630000\n\t.word 0x00000000\n\t.word 0x90630000\n\t.word 0x00000000\n\t.word 0x00430018\n\t.word 0x26A40020\n\t.word 0x00003021\n\t.word 0x2607000C\n\t.word 0x00004012\n\t.word 0x0C02CE58\n\t.word 0x00082BC3\n\t.word 0xA6000012\n\t.L801A7348:\n\t.word 0x2631FFFF\n\t.word 0x1620FFE9\n\t.word 0x26648BC8\n\t.L801A7354:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF6F\n\t.word 0x2E22000C\n\t.word 0x10400024\n\t.word 0x32220003\n\t.word 0x14400022\n\t.word 0x00111082\n\t.word 0x86A3000E\n\t.word 0x24420001\n\t.word 0x00628823\n\t.word 0x0620001D\n\t.word 0x3C04801C\n\t.word 0x24848BA8\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A55AF8\n\t.word 0x00408021\n\t.word 0x12000016\n\t.word 0x2604000C\n\t.word 0x00002821\n\t.word 0x0C0687AD\n\t.word 0x24060040\n\t.word 0x00111080\n\t.word 0x00551021\n\t.word 0x8C440014\n\t.word 0x2605005C\n\t.word 0x0C031B7B\n\t.word 0xAE040010\n\t.word 0x3C04801B\n\t.word 0x24842D4C\n\t.word 0x26050064\n\t.word 0x8602005C\n\t.word 0x8603005E\n\t.word 0x86070060\n\t.word 0x240600A8\n\t.word 0xA600005E\n\t.word 0xAE020028\n\t.word 0xAE03002C\n\t.word 0x0C06897F\n\t.word 0xAE070030\n\t.L801A73F8:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF19\n\t.word 0x2E220004\n\t.word 0x1040002E\n\t.word 0x00000000\n\t.word 0x16200006\n\t.word 0x3C04801C\n\t.word 0x0C068D2C\n\t.word 0x00000000\n\t.word 0x1440012A\n\t.word 0x00001021\n\t.word 0x3C04801C\n\t.L801A742C:\n\t.word 0x24848BB8\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A56BA4\n\t.word 0x00408021\n\t.word 0x12000020\n\t.word 0x00000000\n\t.word 0x0C06951B\n\t.word 0x00000000\n\t.word 0x3042007F\n\t.word 0x2442FFC0\n\t.word 0x0C06951B\n\t.word 0xA602000C\n\t.word 0x3042007F\n\t.word 0x2442FFC0\n\t.word 0xA6020010\n\t.word 0x00021400\n\t.word 0x9603000C\n\t.word 0x00021483\n\t.word 0xA600000E\n\t.word 0xA6000012\n\t.word 0xA6020018\n\t.word 0x00031C00\n\t.word 0x00031C83\n\t.word 0x0C06951B\n\t.word 0xA6030014\n\t.word 0x3042001F\n\t.word 0x00021023\n\t.word 0x2442FFC0\n\t.word 0x0C06951B\n\t.word 0xA6020016\n\t.word 0x3C04801C\n\t.word 0x96030010\n\t.word 0x94848C1C\n\t.word 0x30420001\n\t.word 0xA602001A\n\t.word 0x00641821\n\t.word 0xA6030010\n\t.L801A74C4:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FFDC\n\t.word 0x2E2200C8\n\t.word 0x1040000B\n\t.word 0x2402004A\n\t.word 0x16220004\n\t.word 0x24020064\n\t.word 0x26A40020\n\t.word 0x08069D3F\n\t.word 0x24050001\n\t.L801A74F0:\n\t.word 0x16220004\n\t.word 0x26A40020\n\t.word 0x24050002\n\t.L801A74FC:\n\t.word 0x0C068C3D\n\t.word 0x00000000\n\t.L801A7504:\n\t.word 0x86A3000C\n\t.word 0x24020107\n\t.word 0x14620006\n\t.word 0x3C02801C\n\t.word 0x8C448C40\n\t.word 0x3C05801C\n\t.word 0x24A58C28\n\t.word 0x0C02CBFE\n\t.word 0x24843ECC\n\t.L801A7528:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FFFF\n\t.word 0x2E220024\n\t.word 0x1040003E\n\t.word 0x3C0338E3\n\t.word 0x34638E39\n\t.word 0x00111300\n\t.word 0x00430019\n\t.word 0x00004010\n\t.word 0x16200016\n\t.word 0x000880C2\n\t.word 0x0C02F565\n\t.word 0x00000000\n\t.word 0x3C02800F\n\t.word 0x3C038010\n\t.word 0xA44002A0\n\t.word 0x24020120\n\t.word 0x3C05800E\n\t.word 0xA4A03D78\n\t.word 0x24A53D78\n\t.word 0x3C04800E\n\t.word 0xA462A500\n\t.word 0x3C02801C\n\t.word 0xA4A00002\n\t.word 0xA4803D70\n\t.word 0x24843D70\n\t.word 0x94428C1C\n\t.word 0x2403F060\n\t.word 0xA4830002\n\t.word 0xA4A20004\n\t.word 0x24420BB8\n\t.word 0xA4820004\n\t.L801A75AC:\n\t.word 0x24020001\n\t.word 0x16220015\n\t.word 0x24040003\n\t.word 0x3C02801C\n\t.word 0x94458C20\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x244301D4\n\t.L801A75CC:\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x94620020\n\t.word 0x00000000\n\t.word 0x00451021\n\t.word 0xA4620020\n\t.L801A75F0:\n\t.word 0x24840001\n\t.word 0x28820007\n\t.word 0x1440FFF4\n\t.word 0x2463009C\n\t.word 0x0C069837\n\t.word 0x00000000\n\t.L801A7608:\n\t.word 0x0C00FB8D\n\t.word 0x02002021\n\t.word 0x00022183\n\t.word 0x0C069A9C\n\t.word 0x24050FAA\n\t.word 0x3C03800E\n\t.word 0x24633D70\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0x24420032\n\t.word 0xA4620002\n\t.L801A7634:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FFAA\n\t.word 0x2E220018\n\t.word 0x10400011\n\t.word 0x2E220006\n\t.word 0x10400006\n\t.word 0x26A40020\n\t.word 0x00002821\n\t.word 0x240600B0\n\t.word 0x3C07800E\n\t.word 0x0C068DE6\n\t.word 0x24E73D78\n\t.L801A7668:\n\t.word 0x2404FFE0\n\t.word 0x0C069A9C\n\t.word 0x24050FA0\n\t.word 0x3C03800E\n\t.word 0x24633D70\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0x2442FFE2\n\t.word 0xA4620002\n\t.L801A768C:\n\t.word 0x86A4000C\n\t.word 0x00000000\n\t.word 0x2491FF92\n\t.word 0x2E220024\n\t.word 0x10400018\n\t.word 0x2E22000C\n\t.word 0x14400016\n\t.word 0x3C0351EB\n\t.word 0x3463851F\n\t.word 0x2482FF87\n\t.word 0x00021300\n\t.word 0x00430018\n\t.word 0x000217C3\n\t.word 0x00004010\n\t.word 0x000818C3\n\t.word 0x00621823\n\t.word 0x24021000\n\t.word 0x00431023\n\t.word 0x00402821\n\t.word 0x3C02800E\n\t.word 0x24513D70\n\t.word 0x86300002\n\t.word 0x04A10002\n\t.word 0x00052143\n\t.word 0x24A50007\n\t.L801A76F0:\n\t.word 0x000528C3\n\t.word 0x0C069A9C\n\t.word 0x24A51000\n\t.word 0xA6300002\n\t.L801A7700:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF6F\n\t.word 0x2E220020\n\t.word 0x10400017\n\t.word 0x00000000\n\t.word 0x16200015\n\t.word 0x00000000\n\t.word 0x0C069844\n\t.word 0x00000000\n\t.word 0x3C05800E\n\t.word 0x2402017E\n\t.word 0xA4A23D78\n\t.word 0x24A53D78\n\t.word 0x2402FF64\n\t.word 0x3C04800E\n\t.word 0xA4A20002\n\t.word 0x2402F557\n\t.word 0xA4823D70\n\t.word 0x3C02801C\n\t.word 0x24843D70\n\t.word 0x94438C14\n\t.word 0x2402F67B\n\t.word 0xA4820002\n\t.word 0x2462FDD9\n\t.word 0x2463F494\n\t.word 0xA4A20004\n\t.word 0xA4830004\n\t.L801A7770:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF29\n\t.word 0x2E220010\n\t.word 0x10400018\n\t.word 0x26A40020\n\t.word 0x00002821\n\t.word 0x240600B0\n\t.word 0x3C02800E\n\t.word 0x24503D78\n\t.word 0x0C068DE6\n\t.word 0x02003821\n\t.word 0x1620000E\n\t.word 0x00002021\n\t.word 0x0C069837\n\t.word 0x00000000\n\t.word 0x3C03800E\n\t.word 0x3C02801C\n\t.word 0xAEA00078\n\t.word 0xA4603D70\n\t.word 0x24633D70\n\t.word 0x94428C1C\n\t.word 0x96040002\n\t.word 0x244207D0\n\t.word 0xA4640002\n\t.word 0xA4620004\n\t.word 0x00002021\n\t.L801A77DC:\n\t.word 0x0C069A9C\n\t.word 0x24050FA0\n\t.L801A77E4:\n\t.word 0x86A3000C\n\t.word 0x240200E7\n\t.word 0x1462000F\n\t.word 0x3C05800E\n\t.word 0xA4A03D78\n\t.word 0x24A53D78\n\t.word 0x2402FED4\n\t.word 0x3C04800E\n\t.word 0xA4A20002\n\t.word 0x3C02801C\n\t.word 0xA4803D70\n\t.word 0x24843D70\n\t.word 0x94428C1C\n\t.word 0x2403FDA8\n\t.word 0xA4830002\n\t.word 0xA4A20004\n\t.word 0x244207D0\n\t.word 0xA4820004\n\t.L801A782C:\n\t.word 0x86A2000C\n\t.word 0x00000000\n\t.word 0x2451FF09\n\t.word 0x2E22011B\n\t.word 0x10400010\n\t.word 0x001122C0\n\t.word 0x0C00FB59\n\t.word 0x00042102\n\t.word 0x000221C3\n\t.word 0x0C069A9C\n\t.word 0x24051036\n\t.word 0x3C04800E\n\t.word 0x24843D78\n\t.word 0x3C05800E\n\t.word 0x24A53D70\n\t.word 0x94820002\n\t.word 0x94A30002\n\t.word 0x2442FFCE\n\t.word 0x2463FFE2\n\t.word 0xA4820002\n\t.word 0xA4A30002\n\t.L801A7880:\n\t.word 0x86A3000C\n\t.word 0x24020117\n\t.word 0x14620004\n\t.word 0x00000000\n\t.word 0x8EA40010\n\t.word 0x0C00C22C\n\t.word 0x00000000\n\t.L801A789C:\n\t.word 0x96A2000C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA6A2000C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x2842011B\n\t.word 0x14400004\n\t.word 0x00001021\n\t.word 0x3C02801C\n\t.word 0xAC408C24\n\t.word 0x24020002\n\t.L801A78CC:\n\t.word 0x8FBF0080\n\t.word 0x8FB5007C\n\t.word 0x8FB40078\n\t.word 0x8FB30074\n\t.word 0x8FB20070\n\t.word 0x8FB1006C\n\t.word 0x8FB00068\n\t.word 0x27BD0088\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB90 */
 

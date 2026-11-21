@@ -21,351 +21,6 @@ extern u8 D_801D8804[];
 extern void *D_801D2E88;
 extern s32 D_801D8820;
 extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
-void func_801A0324(u32 value) {
-    u8 *ot = (u8 *)D_800FA5E8->frontOT;
-    u8 text[9];
-    s32 i;
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
-
-    for (i = 7; i >= 0; i--) {
-        text[i] = D_801D8804[value & 0xF];
-        value >>= 4;
-    }
-    text[8] = 0;
-    D_801D2E88 = func_8002C56C(ot, D_801D2E88, D_801D8818,
-                               D_801D881C, text, D_801D8820);
-    D_801D8818 += 0x48;
-}
-
 
 void func_801A0324(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
@@ -446,19 +101,6 @@ void func_801A05F0(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
-    rot->sin = rsin(angle);
-    rot->cos = rsin((angle + 0x400) & 0xFFF);
-    rot->m.m[0][0] = ONE;
-    rot->m.m[0][1] = 0;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = 0;
-    rot->m.m[1][1] = rot->cos;
-    rot->m.m[1][2] = -rot->sin;
-    rot->m.m[2][0] = 0;
-    rot->m.m[2][1] = rot->sin;
-    rot->m.m[2][2] = rot->cos;
-    gte_MulMatrix0(m, &rot->m, m);
-    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A0628(MATRIX *m, s32 angle) {
@@ -531,200 +173,13 @@ void func_801A0AF8(EffectEntity *entity) {
 void func_801A0C2C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x30, 8);
 }
 
 void func_801A0C5C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x38, 8);
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-    memcpy(arg1, p + 0x38, 8);
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-void func_801A0C2C(u8 *arg0, u8 *arg1) {
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-}
-
-void func_801A0C5C(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
 }
 
 void func_801A0C8C(u8 *arg0, u8 *arg1) {
@@ -797,181 +252,14 @@ s32 func_801A1124(u8 *arg0) {
         return d2 / 2;
     }
     return d3 / 2;
-    return diff / 2;
 }
-
-
-
-
-
-
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
 s16 func_801A11C8(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
     return diff / 2;
-    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
-    return slot->pos.vy + entity->unk014->boundsMax.vy;
-    return slot->pos.vy + entity->unk014->boundsMin.vy;
-    return slot->pos.vy + model->boundsMax.vy - offset / 2;
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s32 func_801A11F8(u8 *a0) {
     u8 *p = *(u8 **)(a0 + 0x14);
@@ -979,49 +267,19 @@ s32 func_801A11F8(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
-    return slot->pos.vy + entity->unk014->boundsMax.vy;
-    return slot->pos.vy + entity->unk014->boundsMin.vy;
-    return slot->pos.vy + model->boundsMax.vy - offset / 2;
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s16 func_801A1250(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
-    return slot->pos.vy + model->boundsMax.vy - offset / 2;
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s16 func_801A1274(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s16 func_801A12BC(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -1108,12 +366,6 @@ void func_801A33CC(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
-    sin = rsin(-angle);
-    cos = rcos(-angle);
-    m->m[2][0] = sin;
-    m->m[0][0] = cos;
-    m->m[1][1] = 4096;
-    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -1315,7 +567,13 @@ void func_801A4B20(EffectEntity *entity) {
     }
 }
 
-__asm__(".globl func_801A4B54\nfunc_801A4B54:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420014\n\t.word 0x14400015\n\t.word 0x00000000\n\t.word 0x9203002A\n\t.word 0x9205002B\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x8E03000C\n\t.word 0x00052040\n\t.word 0x8C630004\n\t.word 0x00852021\n\t.word 0x00431021\n\t.word 0x8C420008\n\t.word 0x000420C0\n\t.word 0x0C02FF87\n\t.word 0x00442021\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A4BC8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+void func_801A4B54(EffectEntity *entity) {
+    if (entity->unk024 >= 20) {
+        func_800BFE1C(&entity->animSet->anims[entity->unk02A].parts[entity->unk02B]);
+        entity->flags |= EFFECT_FLAG_STOP;
+        entity->pc++;
+    }
+}
 
 void func_801A4BDC(void) {
 }
@@ -1336,28 +594,6 @@ s32 func_801A4BE4(u8 *arg0) {
     func_801A0AF8((EffectEntity *)arg0);
     func_801A0E88(arg0);
     ((EHandler *)&t)[arg0[0x29]](arg0);
-void func_801A4CE8(UnkStruct28c *arg0) {
-    if (arg0->unk28 == 0) {
-        arg0->unk29 = arg0->unk29 + 1;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     if (*(s16 *)(arg0 + 0x24) == 0) {
         func_800C4764(&D_801A506C, 0, 0x80);
@@ -1391,25 +627,6 @@ typedef struct {
     u8 unk28;
     u8 unk29;
 } UnkStruct28c;
-void func_801A4CE8(UnkStruct28c *arg0) {
-    if (arg0->unk28 == 0) {
-        arg0->unk29 = arg0->unk29 + 1;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void func_801A4CE8(UnkStruct28c *arg0) {
     if (arg0->unk28 == 0) {
@@ -1428,7 +645,18 @@ void func_801A4D10(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A4D68\nfunc_801A4D68:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x14400013\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400009\n\t.word 0x24620001\n\t.word 0xA082002A\n\t.word 0x9082002E\n\t.word 0x90830029\n\t.word 0x24420001\n\t.word 0x2463FFFF\n\t.word 0xA082002E\n\t.word 0x08069370\n\t.word 0xA0830029\n\t.L801A4DB0:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A4DC0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+static void func_801A4D68(EffectEntity *entity) {
+    if (entity->unk063 != 0) {
+        return;
+    }
+    if (entity->unk02A < entity->unk058) {
+        entity->unk02A++;
+        entity->unk02E++;
+        entity->pc--;
+    } else {
+        entity->pc++;
+    }
+}
 
 void func_801A4DC8(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;

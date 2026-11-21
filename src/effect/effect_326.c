@@ -43,35 +43,6 @@ void func_80191EF4(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void func_80191F7C(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -245,7 +216,20 @@ void func_8019470C(u16 *a, u16 *b, u16 *out) {
     out[2] = a[0] * b[1] - b[0] * a[1];
 }
 
-__asm__(".globl func_801947A0\nfunc_801947A0:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0x94A20000\n\t.word 0x96030000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20010\n\t.word 0x94A20002\n\t.word 0x96030002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20012\n\t.word 0x94A20004\n\t.word 0x96030004\n\t.word 0x00E08821\n\t.word 0x00431023\n\t.word 0xA7A20014\n\t.word 0x94C20000\n\t.word 0x96030000\n\t.word 0x27A40010\n\t.word 0x00431023\n\t.word 0xA7A20018\n\t.word 0x94C20002\n\t.word 0x96030002\n\t.word 0x27A50018\n\t.word 0x00431023\n\t.word 0xA7A2001A\n\t.word 0x94C20004\n\t.word 0x96030004\n\t.word 0x02203021\n\t.word 0x00431023\n\t.word 0x0C0651C3\n\t.word 0xA7A2001C\n\t.word 0x02202021\n\t.word 0x0C00FD81\n\t.word 0x02202821\n\t.word 0x86230000\n\t.word 0x86020000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x86230002\n\t.word 0x00002812\n\t.word 0x86020002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x86230004\n\t.word 0x00002012\n\t.word 0x86020004\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00A41021\n\t.word 0x00001812\n\t.word 0x00431021\n\t.word 0x00021303\n\t.word 0x00021023\n\t.word 0xA6220006\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+void func_801947A0(s16 *arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
+    s16 a[3];
+    s16 b[3];
+
+    a[0] = arg1[0] - arg0[0];
+    a[1] = arg1[1] - arg0[1];
+    a[2] = arg1[2] - arg0[2];
+    b[0] = arg2[0] - arg0[0];
+    b[1] = arg2[1] - arg0[1];
+    b[2] = arg2[2] - arg0[2];
+    func_8019470C((u16 *)a, (u16 *)b, (u16 *)arg3);
+    VectorNormalSS((SVECTOR *)arg3, (SVECTOR *)arg3);
+    arg3[3] = (s16) -((s32) ((arg3[0] * (s16) arg0[0]) + (arg3[1] * (s16) arg0[1]) + (arg3[2] * (s16) arg0[2])) >> 0xC);
+}
 
 void func_801948A4(s16 *a, s16 *b) {
     b[3] = (s16) -((b[0] * a[0] + b[1] * a[1] + b[2] * a[2]) >> 12);
@@ -307,17 +291,6 @@ void func_80195D44(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     *(s32 *)(arg0 + 0x10) = *(s32 *)(arg1 + 0x7C);
     D_800FA5F0 = func_80195A9C(*(s32 *)(temp_s3 + 0x4), arg0, (u8 *)D_800FA5E8 + 0x44, 2, t1);
     func_800BC420(temp_s3);
-void func_80195E7C(u16 *arg0) {
-    u32 v = 0x1000;
-
-    REGALLOC_BARRIER(v);
-    *(u32 *)(arg0 + 6) = 0;
-    *(u32 *)(arg0 + 4) = 0;
-    *(u32 *)(arg0 + 2) = 0;
-    *(u32 *)(arg0 + 0) = 0;
-    arg0[8] = v;
-    arg0[4] = v;
-    arg0[0] = v;
 }
 
 extern u16 D_801A9F3C;
@@ -326,17 +299,6 @@ void func_80195E50(s32 arg) {
     u16 *p = func_800B2A84(&D_801A9F3C, arg);
     p[6] = 0;
     p[7] = 0;
-void func_80195E7C(u16 *arg0) {
-    u32 v = 0x1000;
-
-    REGALLOC_BARRIER(v);
-    *(u32 *)(arg0 + 6) = 0;
-    *(u32 *)(arg0 + 4) = 0;
-    *(u32 *)(arg0 + 2) = 0;
-    *(u32 *)(arg0 + 0) = 0;
-    arg0[8] = v;
-    arg0[4] = v;
-    arg0[0] = v;
 }
 
 void func_80195E7C(u16 *arg0) {
@@ -350,9 +312,6 @@ void func_80195E7C(u16 *arg0) {
     arg0[8] = v;
     arg0[4] = v;
     arg0[0] = v;
-    for (; i < 4; i++, p += 11) {
-        *p |= 0x200;
-    }
 }
 
 void func_80195EA0(void) {

@@ -48,6 +48,7 @@ extern void *D_801D50AC;
 
 void func_801A0414(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
     POLY_FT4 *poly = D_801D50AC;
+
     setPolyFT4(poly);
     setSemiTrans(poly, 1);
     setShadeTex(poly, 1);
@@ -64,85 +65,6 @@ void func_801A0414(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
     AddPrim(D_800FA5E8, poly);
     poly++;
     D_801D50AC = poly;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
-    POLY_FT4 *poly = D_801D50AC;
-
-    setPolyFT4(poly);
-    setSemiTrans(poly, 1);
-    setShadeTex(poly, 1);
-    poly->tpage = getTPage(1, abr, tx, ty);
-    poly->clut = getClut(clutX, clutY);
-    poly->u0 = poly->u2 = 0;
-    poly->u1 = poly->u3 = 0xFF;
-    poly->v0 = poly->v1 = 0;
-    poly->v2 = poly->v3 = 0xFF;
-    poly->x0 = poly->x2 = x;
-    poly->x1 = poly->x3 = x + 0x7F;
-    poly->x1 = poly->x3 = x + 0xFF;
-    poly->y0 = poly->y1 = y;
-    poly->y2 = poly->y3 = y + 0x7F;
-    poly->y2 = poly->y3 = y + 0xFF;
-    AddPrim(D_800FA5E8, poly);
-    poly++;
-    D_801D50AC = poly;
-    rot->sin = rsin(angle);
-    rot->cos = rsin((angle + 0x400) & 0xFFF);
-    rot->m.m[0][0] = ONE;
-    rot->m.m[0][0] = rot->cos;
-    rot->m.m[0][1] = 0;
-    rot->m.m[0][1] = -rot->sin;
-    rot->m.m[0][2] = 0;
-    rot->m.m[0][2] = rot->sin;
-    rot->m.m[1][0] = 0;
-    rot->m.m[1][0] = rot->sin;
-    rot->m.m[1][1] = rot->cos;
-    rot->m.m[1][2] = -rot->sin;
-    rot->m.m[2][0] = 0;
-    rot->m.m[2][1] = rot->sin;
-    rot->m.m[1][1] = ONE;
-    rot->m.m[1][2] = 0;
-    rot->m.m[2][0] = -rot->sin;
-    rot->m.m[2][0] = 0;
-    rot->m.m[2][1] = 0;
-    rot->m.m[2][2] = rot->cos;
-    rot->m.m[2][2] = ONE;
-    gte_MulMatrix0(m, &rot->m, m);
-    func_800B36B8(sizeof(EffectRotScratch));
-s32 func_801A0AEC(Heading59 *arg0) {
-    return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
 
@@ -165,21 +87,6 @@ void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
     AddPrim(D_800FA5E8, poly);
     poly++;
     D_801D50AC = poly;
-    rot->sin = rsin(angle);
-    rot->cos = rsin((angle + 0x400) & 0xFFF);
-    rot->m.m[0][0] = rot->cos;
-    rot->m.m[0][1] = 0;
-    rot->m.m[0][2] = rot->sin;
-    rot->m.m[1][0] = 0;
-    rot->m.m[1][1] = ONE;
-    rot->m.m[1][2] = 0;
-    rot->m.m[2][0] = -rot->sin;
-    rot->m.m[2][1] = 0;
-    rot->m.m[2][2] = rot->cos;
-    gte_MulMatrix0(m, &rot->m, m);
-    func_800B36B8(sizeof(EffectRotScratch));
-s32 func_801A0AEC(Heading59 *arg0) {
-    return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
 void func_801A060C(u16 *arg0) {
@@ -195,19 +102,6 @@ void func_801A060C(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
-    rot->sin = rsin(angle);
-    rot->cos = rsin((angle + 0x400) & 0xFFF);
-    rot->m.m[0][0] = rot->cos;
-    rot->m.m[0][1] = -rot->sin;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = rot->sin;
-    rot->m.m[1][1] = rot->cos;
-    rot->m.m[1][2] = 0;
-    rot->m.m[2][0] = 0;
-    rot->m.m[2][1] = 0;
-    rot->m.m[2][2] = ONE;
-    gte_MulMatrix0(m, &rot->m, m);
-    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A0644(MATRIX *m, s32 angle) {
@@ -238,16 +132,10 @@ void func_801A07D4(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
-    rot->m.m[0][1] = -rot->sin;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = rot->sin;
-    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
-    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
-    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -583,98 +471,6 @@ void func_801A33D4(EffectEntity *entity) {
 
 void func_801A3508(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
-    memcpy(arg1, p + 0x30, 8);
-}
 
     memcpy(arg1, p + 0x30, 8);
 }
@@ -683,881 +479,6 @@ void func_801A3538(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    memcpy(arg1, p + 0x38, 8);
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
-}
-
-void func_801A3568(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x14);
-
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A3568(u8 *arg0, u8 *arg1) {
@@ -1631,7 +552,6 @@ s32 func_801A3A00(void *arg0) {
         return y / 2;
     }
     return z / 2;
-    return diff / 2;
 }
 
 s16 func_801A3AA4(u8 *arg0) {
@@ -1639,7 +559,6 @@ s16 func_801A3AA4(u8 *arg0) {
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
-    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A3AD4(void *arg0) {
@@ -1655,15 +574,12 @@ s32 func_801A3AD4(void *arg0) {
         return (val_v1 + (s32) ((u32) (temp_v1 << 0x10) >> 0x1F)) >> 1;
     }
     return (val_a0 + (s32) ((u32) (temp_a0 << 0x10) >> 0x1F)) >> 1;
-    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A3B2C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A3B50(EffectEntity *entity) {
@@ -1745,7 +661,11 @@ s32 func_801A3E14(s32 arg0, s32 arg1) {
     return var_s1;
 }
 
-__asm__(".globl func_801A3EB8\nfunc_801A3EB8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x8E240000\n\t.word 0x8E450000\n\t.word 0x0C068F85\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E240004\n\t.word 0x8E450004\n\t.word 0x0C068F85\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E240008\n\t.word 0x8E450008\n\t.word 0x0C068F85\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A3EB8(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A3E14(arg1[0], arg2[0]);
+    arg0[1] = func_801A3E14(arg1[1], arg2[1]);
+    arg0[2] = func_801A3E14(arg1[2], arg2[2]);
+}
 
 void func_801A3F30(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1798,292 +718,6 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
     out[0] = func_801A3FFC(a[0], b[0]);
     out[1] = func_801A3FFC(a[1], b[1]);
     out[2] = func_801A3FFC(a[2], b[2]);
-    if (v >= 0) {
-        while (v >= 0x1000) {
-            v -= 0x1000;
-        }
-    } else {
-        while (v <= 0) {
-            v += 0x1000;
-        }
-    }
-    return v;
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
 }
 
 s32 func_801A4108(s16 arg0, s16 arg1) {
@@ -2244,7 +878,7 @@ check:
 }
 
 void func_801A5B98(u8* arg0, u8* arg1) {
-    extern void func_801A67F4(u8*, u8, u8);
+    extern s32 func_801A67F4(u8*, u8, u8);
     if (arg1[0x30] == 1) {
         func_801A67F4(arg0, arg1[0x31], arg0[0x1D9]);
     }
@@ -2353,7 +987,62 @@ void func_801A6614(u8 *arg0) {
 
 __asm__(".globl func_801A66D4\nfunc_801A66D4:\n\t.word 0x3C02801D\n\t.word 0x8C424894\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C53002C\n\t.word 0x00000000\n\t.word 0x12600033\n\t.word 0x00000000\n\t.L801A6708:\n\t.word 0x86640008\n\t.word 0x24020001\n\t.word 0x1482002B\n\t.word 0x3C02801D\n\t.word 0x8C434894\n\t.word 0x926201D6\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C540000\n\t.word 0x00000000\n\t.word 0x92820016\n\t.word 0x00000000\n\t.word 0x2C420003\n\t.word 0x1040001F\n\t.word 0x02608821\n\t.word 0x8E620170\n\t.word 0x00000000\n\t.word 0x1040001B\n\t.word 0x00000000\n\t.word 0x926201D8\n\t.word 0x00000000\n\t.word 0x14440005\n\t.word 0x02602021\n\t.word 0x0C069985\n\t.word 0x02802821\n\t.word 0x080699F0\n\t.word 0x00000000\n\t.L801A6778:\n\t.word 0x10400011\n\t.word 0x00009021\n\t.word 0x02608021\n\t.L801A6784:\n\t.word 0x8602019C\n\t.word 0x02202021\n\t.word 0xAE2200C0\n\t.word 0x8602019E\n\t.word 0x02802821\n\t.word 0xAE2200C4\n\t.word 0x860201A0\n\t.word 0x26520001\n\t.word 0x0C069985\n\t.word 0xAE2200C8\n\t.word 0x922201D8\n\t.word 0x00000000\n\t.word 0x0242102A\n\t.word 0x1440FFF2\n\t.word 0x26100008\n\t.L801A67C0:\n\t.word 0x8E730004\n\t.word 0x00000000\n\t.word 0x1660FFCF\n\t.word 0x00000000\n\t.L801A67D0:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
 
-__asm__(".globl func_801A67F4\nfunc_801A67F4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB10014\n\t.word 0x00008821\n\t.word 0x3C02801D\n\t.word 0xAFB00010\n\t.word 0x84504898\n\t.word 0x02202821\n\t.word 0xAFBF0024\n\t.word 0x001010C0\n\t.word 0x00501023\n\t.word 0x00021080\n\t.word 0x00501023\n\t.word 0x00022080\n\t.word 0x3C02801D\n\t.L801A6844:\n\t.word 0x8C42488C\n\t.word 0x00000000\n\t.word 0x00821821\n\t.word 0x90620069\n\t.word 0x00000000\n\t.word 0x14400014\n\t.word 0x00000000\n\t.word 0x00608821\n\t.word 0x00602021\n\t.word 0x0C068F56\n\t.word 0x2405006C\n\t.word 0x24020001\n\t.word 0xA2220069\n\t.word 0x3C02801D\n\t.word 0xA232006A\n\t.word 0xA233006B\n\t.word 0x8C434894\n\t.word 0x02202021\n\t.word 0xAE34005C\n\t.word 0x94620014\n\t.word 0x00002821\n\t.word 0x24420001\n\t.word 0x0C06A1B2\n\t.word 0xA4620014\n\t.word 0x08069A36\n\t.word 0x26100001\n\t.L801A68AC:\n\t.word 0x26100001\n\t.word 0x2A020027\n\t.word 0x14400003\n\t.word 0x2484006C\n\t.word 0x00002021\n\t.word 0x00808021\n\t.L801A68C4:\n\t.word 0x24A50001\n\t.word 0x28A20028\n\t.word 0x1440FFDD\n\t.word 0x3C02801D\n\t.word 0x26100001\n\t.L801A68D8:\n\t.word 0x2A020027\n\t.word 0x14400002\n\t.word 0x3C02801D\n\t.word 0x00008021\n\t.L801A68E8:\n\t.word 0xA4504898\n\t.word 0x02201021\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+
+typedef struct {
+    u8 unk00[0x5C];
+    s32 unk5C;
+    u8 unk60[9];
+    u8 unk69;
+    u8 unk6A;
+    u8 unk6B;
+} func_801A67F4_slot;
+
+extern s32 D_801D488C__b11e __asm__("D_801D488C");
+extern void *D_801D4894__b11e __asm__("D_801D4894");
+extern s16 D_801D4898__b11e __asm__("D_801D4898");
+extern void func_801A3D58__b11e(s32, s32) __asm__("func_801A3D58");
+extern void func_801A86C8__b11e(void *, s16) __asm__("func_801A86C8");
+
+s32 func_801A67F4(u8 *arg0, u8 arg1, u8 arg2) {
+    s32 var_s0;
+    s32 var_a0;
+    s32 var_a1;
+    func_801A67F4_slot *temp_v1;
+    func_801A67F4_slot *var_s1;
+
+    var_s1 = NULL;
+    var_s0 = D_801D4898__b11e;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x6C;
+    while (var_a1 < 0x28) {
+        temp_v1 = (func_801A67F4_slot *)((u32)var_a0 + (u32)D_801D488C__b11e);
+        if (temp_v1->unk69 == 0) {
+            var_s1 = temp_v1;
+            func_801A3D58__b11e((s32)temp_v1, 0x6C);
+            var_s1->unk69 = 1;
+            var_s1->unk6A = arg1;
+            var_s1->unk6B = arg2;
+            var_s1->unk5C = (s32)arg0;
+            *(u16 *)((u8 *)D_801D4894__b11e + 0x14) = *(u16 *)((u8 *)D_801D4894__b11e + 0x14) + 1;
+            func_801A86C8__b11e(var_s1, 0);
+            break;
+        }
+        var_s0++;
+        var_a0 += 0x6C;
+        if (var_s0 >= 0x27) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+    }
+    var_s0++;
+    if (var_s0 >= 0x27) {
+        var_s0 = 0;
+    }
+    D_801D4898__b11e = var_s0;
+    return (s32)var_s1;
+}
+
 
 void func_801A6914(u8* arg0) {
     extern void func_801A8704();
@@ -2484,13 +1173,14 @@ void func_801A8744(void) {
     extern SomeStruct *D_801D4894;
     D_801D4894->unk2C = 0;
     D_801D4894->unk30 = 0;
+}
 
 __asm__(".globl func_801A875C\nfunc_801A875C:\n\t.word 0x3C02801D\n\t.word 0x8C424894\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C50002C\n\t.word 0x00000000\n\t.word 0x12000013\n\t.word 0x24110001\n\t.L801A8784:\n\t.word 0x86020008\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x10510007\n\t.word 0x00000000\n\t.word 0x0806A1EF\n\t.word 0x00000000\n\t.L801A87A4:\n\t.word 0x0C069D46\n\t.word 0x02002021\n\t.word 0x0806A1EF\n\t.word 0x00000000\n\t.L801A87B4:\n\t.word 0x0C06971F\n\t.word 0x02002021\n\t.L801A87BC:\n\t.word 0x8E100004\n\t.word 0x00000000\n\t.word 0x1600FFEF\n\t.word 0x00000000\n\t.L801A87CC:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
 
 __asm__(".globl func_801A87E4\nfunc_801A87E4:\n\t.word 0x3C02801D\n\t.word 0x8C434894\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801B\n\t.word 0x2442A528\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C068183\n\t.word 0x2604002C\n\t.word 0x0806A262\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068183\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C634894\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x0806A25D\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068183\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C634894\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x0806A25D\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x0806A262\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068183\n\t.word 0x02202021\n\t.word 0x3C02801D\n\t.word 0x8C424894\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L801A8974:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C0681F5\n\t.word 0x00402821\n\t.L801A8988:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801B\n\t.word 0x2442A540\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C069D6E\n\t.word 0x02002021\n\t.word 0x0806A27C\n\t.word 0x00000000\n\t.word 0x0C069E10\n\t.word 0x02002021\n\t.word 0x0806A27C\n\t.word 0x00000000\n\t.word 0x0C069E92\n\t.word 0x02002021\n\t.word 0x0806A27C\n\t.word 0x00000000\n\t.word 0x0C069F16\n\t.word 0x02002021\n\t.L801A89F0:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
 
 void func_801A8A18(u8* arg0, u8* arg1) {
-    extern void func_801A67F4(u8*, u8, u8);
+    extern s32 func_801A67F4(u8*, u8, u8);
     if (arg1[0x28] == 1) func_801A67F4(arg0, arg1[0x2C], arg0[0x1D9]);
     if (arg1[0x29] == 1) func_801A67F4(arg0, arg1[0x2D], arg0[0x1D9]);
     if (arg1[0x2A] == 1) func_801A67F4(arg0, arg1[0x2E], arg0[0x1D9]);
@@ -2775,9 +1465,6 @@ void func_801AA244(u8* arg0) {
     if ((s16)temp <= 0) {
         func_801A3248(&D_801D487C, func_801A9CEC, 0x40, arg0);
         arg0[0x29]++;
-void func_801AA2AC(UnkStruct5E *arg0) {
-    if (arg0->unk5E == 0) {
-        arg0->unk29 = arg0->unk29 + 1;
     }
 }
 

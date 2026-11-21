@@ -97,19 +97,6 @@ void func_801A060C(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
-    rot->sin = rsin(angle);
-    rot->cos = rsin((angle + 0x400) & 0xFFF);
-    rot->m.m[0][0] = ONE;
-    rot->m.m[0][1] = 0;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = 0;
-    rot->m.m[1][1] = rot->cos;
-    rot->m.m[1][2] = -rot->sin;
-    rot->m.m[2][0] = 0;
-    rot->m.m[2][1] = rot->sin;
-    rot->m.m[2][2] = rot->cos;
-    gte_MulMatrix0(m, &rot->m, m);
-    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A0644(MATRIX *m, s32 angle) {
@@ -119,19 +106,13 @@ void func_801A0644(MATRIX *m, s32 angle) {
     rot->cos = rsin((angle + 0x400) & 0xFFF);
     rot->m.m[0][0] = ONE;
     rot->m.m[0][1] = 0;
-    rot->m.m[0][0] = rot->cos;
-    rot->m.m[0][1] = -rot->sin;
     rot->m.m[0][2] = 0;
     rot->m.m[1][0] = 0;
-    rot->m.m[1][0] = rot->sin;
     rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = -rot->sin;
-    rot->m.m[1][2] = 0;
     rot->m.m[2][0] = 0;
     rot->m.m[2][1] = rot->sin;
     rot->m.m[2][2] = rot->cos;
-    rot->m.m[2][1] = 0;
-    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -146,16 +127,10 @@ void func_801A07D4(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
-    rot->m.m[0][1] = -rot->sin;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = rot->sin;
-    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
-    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
-    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -493,157 +468,18 @@ void func_801A3508(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
-    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3538(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
 }
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
-
-void func_801A36D4(u8 *arg0, u8 *arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A3568(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
-    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A3598(EffectEntity *entity) {
@@ -711,7 +547,6 @@ s32 func_801A3A00(void *arg0) {
         return y / 2;
     }
     return z / 2;
-    return diff / 2;
 }
 
 s16 func_801A3AA4(u8 *arg0) {
@@ -719,7 +554,6 @@ s16 func_801A3AA4(u8 *arg0) {
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
-    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A3AD4(void *arg0) {
@@ -735,15 +569,12 @@ s32 func_801A3AD4(void *arg0) {
         return (val_v1 + (s32) ((u32) (temp_v1 << 0x10) >> 0x1F)) >> 1;
     }
     return (val_a0 + (s32) ((u32) (temp_a0 << 0x10) >> 0x1F)) >> 1;
-    return slot->pos.vy + entity->unk014->boundsMin.vy;
 }
 
 s16 func_801A3B2C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
 }
 
 s16 func_801A3B50(EffectEntity *entity) {
@@ -825,7 +656,11 @@ s32 func_801A3E14(s32 arg0, s32 arg1) {
     return var_s1;
 }
 
-__asm__(".globl func_801A3EB8\nfunc_801A3EB8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x8E240000\n\t.word 0x8E450000\n\t.word 0x0C068F85\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E240004\n\t.word 0x8E450004\n\t.word 0x0C068F85\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E240008\n\t.word 0x8E450008\n\t.word 0x0C068F85\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A3EB8(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A3E14(arg1[0], arg2[0]);
+    arg0[1] = func_801A3E14(arg1[1], arg2[1]);
+    arg0[2] = func_801A3E14(arg1[2], arg2[2]);
+}
 
 void func_801A3F30(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -878,262 +713,6 @@ void func_801A4090(s32 *out, s32 *a, s32 *b) {
     out[0] = func_801A3FFC(a[0], b[0]);
     out[1] = func_801A3FFC(a[1], b[1]);
     out[2] = func_801A3FFC(a[2], b[2]);
-    if (v >= 0) {
-        while (v >= 0x1000) {
-            v -= 0x1000;
-        }
-    } else {
-        while (v <= 0) {
-            v += 0x1000;
-        }
-    }
-    return v;
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
-}
-
-void func_801A4198(s16 *out, s16 *a, s16 *b) {
-    out[0] = func_801A4108(a[0], b[0]);
-    out[1] = func_801A4108(a[1], b[1]);
-    out[2] = func_801A4108(a[2], b[2]);
 }
 
 s32 func_801A4108(s16 arg0, s16 arg1) {
@@ -1288,235 +867,6 @@ loop_1:
 check:
     if (var_s0 >= 0x63) {
         var_s0 = 0;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A5044__b5(arg0, step);
-        if (func_801A5BCC__b5(arg0, step) == 0) {
-            func_801A483C__b5(arg0, step);
-            func_801A5138__b5(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801A8700__b5(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
-        return;
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
-    }
-    D_801D5082 = var_s0;
-    return result;
-}
-
-extern void *func_801A67F0(s32, s32, s32);
     }
     D_801D5082 = var_s0;
     return result;
@@ -1810,7 +1160,17 @@ __asm__(".globl func_801A9078\nfunc_801A9078:\n\t.word 0x3C03801D\n\t.word 0x8C6
 
 __asm__(".globl func_801A9340\nfunc_801A9340:\n\t.word 0x3C02801D\n\t.word 0x8C42507C\n\t.word 0x00003021\n\t.word 0x8C430224\n\t.L801A9350:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A9368:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801D\n\t.word 0x8C42507C\n\t.word 0x00003021\n\t.word 0x8C430228\n\t.L801A9388:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A93A0:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801D\n\t.word 0x8C42507C\n\t.word 0x00003021\n\t.word 0x8C43022C\n\t.L801A93C0:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A93D8:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801D\n\t.word 0x8C42507C\n\t.word 0x00003021\n\t.word 0x8C430230\n\t.L801A93F8:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A9410:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x00003021\n\t.L801A9424:\n\t.word 0x3C02801D\n\t.word 0x8C42507C\n\t.word 0x00000000\n\t.word 0x8C430224\n\t.word 0x00061080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x00000000\n\t.word 0x10A00061\n\t.word 0x00000000\n\t.word 0x8CA200C8\n\t.word 0x8CA300D0\n\t.word 0x00441021\n\t.word 0xACA200C8\n\t.word 0x8CA200CC\n\t.word 0x00641821\n\t.word 0xACA300D0\n\t.word 0x8CA300D8\n\t.word 0x00441021\n\t.word 0xACA200CC\n\t.word 0x8CA200D4\n\t.word 0x00641821\n\t.word 0xACA300D8\n\t.word 0x8CA300E0\n\t.word 0x00441021\n\t.word 0xACA200D4\n\t.word 0x8CA200DC\n\t.word 0x00641821\n\t.word 0xACA300E0\n\t.word 0x8CA300E8\n\t.word 0x00441021\n\t.word 0xACA200DC\n\t.word 0x8CA200E4\n\t.word 0x00641821\n\t.word 0xACA300E8\n\t.word 0x8CA300F0\n\t.word 0x00441021\n\t.word 0xACA200E4\n\t.word 0x8CA200EC\n\t.word 0x00641821\n\t.word 0xACA300F0\n\t.word 0x8CA300F8\n\t.word 0x00441021\n\t.word 0xACA200EC\n\t.word 0x8CA200F4\n\t.word 0x00641821\n\t.word 0xACA300F8\n\t.word 0x8CA30100\n\t.word 0x00441021\n\t.word 0xACA200F4\n\t.word 0x8CA200FC\n\t.word 0x00641821\n\t.word 0xACA30100\n\t.word 0x8CA30108\n\t.word 0x00441021\n\t.word 0xACA200FC\n\t.word 0x8CA20104\n\t.word 0x00641821\n\t.word 0x00441021\n\t.word 0xACA20104\n\t.word 0xACA30108\n\t.word 0x8CA2010C\n\t.word 0x8CA30114\n\t.word 0x00441021\n\t.word 0xACA2010C\n\t.word 0x8CA20110\n\t.word 0x00641821\n\t.word 0xACA30114\n\t.word 0x8CA3011C\n\t.word 0x00441021\n\t.word 0xACA20110\n\t.word 0x8CA20118\n\t.word 0x00641821\n\t.word 0xACA3011C\n\t.word 0x8CA30124\n\t.word 0x00441021\n\t.word 0xACA20118\n\t.word 0x8CA20120\n\t.word 0x00641821\n\t.word 0xACA30124\n\t.word 0x8CA3012C\n\t.word 0x00441021\n\t.word 0xACA20120\n\t.word 0x8CA20128\n\t.word 0x00641821\n\t.word 0xACA3012C\n\t.word 0x8CA30134\n\t.word 0x00441021\n\t.word 0xACA20128\n\t.word 0x8CA20130\n\t.word 0x00641821\n\t.word 0xACA30134\n\t.word 0x8CA3013C\n\t.word 0x00441021\n\t.word 0xACA20130\n\t.word 0x8CA20138\n\t.word 0x00641821\n\t.word 0xACA3013C\n\t.word 0x8CA30144\n\t.word 0x00441021\n\t.word 0xACA20138\n\t.word 0x8CA20140\n\t.word 0x00641821\n\t.word 0xACA30144\n\t.word 0x00441021\n\t.word 0xACA20140\n\t.L801A95CC:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FF93\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2A4 */
 
-__asm__(".globl func_801A95E4\nfunc_801A95E4:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00E09821\n\t.word 0x3C04801D\n\t.word 0x24845B24\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x240602A4\n\t.word 0xAFB00010\n\t.word 0x8FB0003C\n\t.word 0xAFBF0020\n\t.word 0x0C068C92\n\t.word 0x00403821\n\t.word 0xAC520030\n\t.word 0xA4530298\n\t.word 0xA450029C\n\t.word 0xA451029E\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 D_801D5B24;
+
+void func_801A95E4(u8* arg0, void* arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
+    extern u8* func_801A3248(void*, void*, s32, u8*);
+    extern u8 D_801D5B24;
+    u8* v = func_801A3248(&D_801D5B24, arg1, 0x2A4, arg0);
+    *(s32*)(v + 0x30) = arg2;
+    *(s16*)(v + 0x298) = arg3;
+    *(s16*)(v + 0x29C) = arg5;
+    *(s16*)(v + 0x29E) = arg4;
+}
 
 extern s32 D_801D5074;
 extern s32 D_801D5078;
@@ -1936,7 +1296,13 @@ void func_801A9EF4(EffectEntity *entity) {
     }
 }
 
-__asm__(".globl func_801A9F28\nfunc_801A9F28:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x2842002D\n\t.word 0x14400015\n\t.word 0x00000000\n\t.word 0x9203002A\n\t.word 0x9205002B\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x8E03000C\n\t.word 0x00052040\n\t.word 0x8C630004\n\t.word 0x00852021\n\t.word 0x00431021\n\t.word 0x8C420008\n\t.word 0x000420C0\n\t.word 0x0C02FF87\n\t.word 0x00442021\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A9F9C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+void func_801A9F28(EffectEntity *entity) {
+    if (entity->unk024 >= 45) {
+        func_800BFE1C(&entity->animSet->anims[entity->unk02A].parts[entity->unk02B]);
+        entity->flags |= EFFECT_FLAG_STOP;
+        entity->pc++;
+    }
+}
 
 void func_801A9FB0(void) {
 }
@@ -1966,497 +1332,12 @@ s32 func_801A9FB8(u8 *arg0) {
         }
     }
     return 0;
-void func_801AA0A8(UnkStruct29 *arg0) {
-    arg0->unk29 = arg0->unk29 + 1;
 }
 
 typedef struct {
     u8 pad[0x29];
     u8 unk29;
 } UnkStruct29;
-void func_801AA0BC(u8 *arg0) {
-    s32 v0;
-    BattleEffectSlot *slot;
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
-
-    if (arg0[0x28] != 0) return;
-    D_801D5074 = D_801D4DD4;
-    v0 = D_801D4DD4 + 0xEC4;
-    D_801D4DD4 = v0;
-    D_801D5078 = v0;
-    D_801D4DD4 = v0 + 0x10680;
-    func_801A9654();
-    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
-    slot = &D_800EF2D0[arg0[0x2C]];
-    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
-    func_800C2AB0((u8 *)slot, 1);
-    arg0[0x29]++;
-}
-
 
 void func_801AA094(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;

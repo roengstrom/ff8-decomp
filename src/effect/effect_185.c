@@ -159,7 +159,20 @@ void func_80191EFC(u16 *a, u16 *b, u16 *out) {
     out[2] = a[0] * b[1] - b[0] * a[1];
 }
 
-__asm__(".globl func_80191F90\nfunc_80191F90:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0x94A20000\n\t.word 0x96030000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20010\n\t.word 0x94A20002\n\t.word 0x96030002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20012\n\t.word 0x94A20004\n\t.word 0x96030004\n\t.word 0x00E08821\n\t.word 0x00431023\n\t.word 0xA7A20014\n\t.word 0x94C20000\n\t.word 0x96030000\n\t.word 0x27A40010\n\t.word 0x00431023\n\t.word 0xA7A20018\n\t.word 0x94C20002\n\t.word 0x96030002\n\t.word 0x27A50018\n\t.word 0x00431023\n\t.word 0xA7A2001A\n\t.word 0x94C20004\n\t.word 0x96030004\n\t.word 0x02203021\n\t.word 0x00431023\n\t.word 0x0C0647BF\n\t.word 0xA7A2001C\n\t.word 0x02202021\n\t.word 0x0C00FD81\n\t.word 0x02202821\n\t.word 0x86230000\n\t.word 0x86020000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x86230002\n\t.word 0x00002812\n\t.word 0x86020002\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x86230004\n\t.word 0x00002012\n\t.word 0x86020004\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00A41021\n\t.word 0x00001812\n\t.word 0x00431021\n\t.word 0x00021303\n\t.word 0x00021023\n\t.word 0xA6220006\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+void func_80191F90(s16 *arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
+    s16 a[3];
+    s16 b[3];
+
+    a[0] = arg1[0] - arg0[0];
+    a[1] = arg1[1] - arg0[1];
+    a[2] = arg1[2] - arg0[2];
+    b[0] = arg2[0] - arg0[0];
+    b[1] = arg2[1] - arg0[1];
+    b[2] = arg2[2] - arg0[2];
+    func_80191EFC((u16 *)a, (u16 *)b, (u16 *)arg3);
+    VectorNormalSS((SVECTOR *)arg3, (SVECTOR *)arg3);
+    arg3[3] = (s16) -((s32) ((arg3[0] * (s16) arg0[0]) + (arg3[1] * (s16) arg0[1]) + (arg3[2] * (s16) arg0[2])) >> 0xC);
+}
 
 void func_80192094(s16 *a, s16 *b) {
     b[3] = (s16) -((b[0] * a[0] + b[1] * a[1] + b[2] * a[2]) >> 12);

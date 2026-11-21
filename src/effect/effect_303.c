@@ -26,20 +26,6 @@ extern void *D_801A92A0;
 extern u8 D_801A92A8[];
 extern void func_801A5F90(void);
 
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
 #define EFFECT_EMIT_SEMITRANS 0x1
 #define EFFECT_EMIT_OPAQUE 0x4
 #define EFFECT_EMIT_TWO_SIDED 0x10
@@ -56,8 +42,6 @@ extern void func_801A5F90(void);
 #define EFFECT_EMIT_CLIP_Y 0xD9
 #define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
 
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -69,1165 +53,6 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-void *func_801A61D8();                                 /* extern */
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ s32 *stream;
-    /* 0x04 */ u32 *verts;
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 pad00B[0xC - 0xB];
-    /* 0x0C */ s32 depth;
-    /* 0x10 */ u16 tpage;
-    /* 0x12 */ u8 pad012[0x14 - 0x12];
-    /* 0x14 */ u16 clut;
-    /* 0x16 */ u8 pad016[0x18 - 0x16];
-    /* 0x18 */ s32 unk018;
-    /* 0x1C */ u32 flags;
-    /* 0x20 */ s32 *cursor;
-    /* 0x24 */ s32 nclip;
-    /* 0x28 */ u8 pad028[0x2C - 0x28];
-    /* 0x2C */ s32 otz;
-    /* 0x30 */ u32 gteFlag;
-    /* 0x34 */ u8 pad034[0x58 - 0x34];
-} EffectPrimBuild; /* 0x58 */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-} EffectEmitTri; /* 0xC */
-
-void *func_801A61D8();                                 /* extern */
-
-extern void func_800B2A00(void *, void *, s32, s32);
-extern void *func_800B2A84(void *, s32);
-extern void func_801A1EB4(s32 *, s32, s32);
-extern u8 D_801A906C[];
-extern u8 *D_801A91F0;
-extern BattleEffectSlot *D_801A91F4;
-extern BattleEffectSlot *D_801A91F8;
-extern u8 D_801A91FC[];
-extern u8 D_801A924C[];
-extern void *D_801A92A0;
-extern u8 D_801A92A8[];
-extern void func_801A5F90(void);
-#define EFFECT_EMIT_SEMITRANS 0x1
-#define EFFECT_EMIT_OPAQUE 0x4
-#define EFFECT_EMIT_TWO_SIDED 0x10
-#define EFFECT_EMIT_DEPTH_CUE 0x40
-#define EFFECT_CLIP_X0 0x1
-#define EFFECT_CLIP_X1 0x2
-#define EFFECT_CLIP_X2 0x4
-#define EFFECT_CLIP_TRI_X (EFFECT_CLIP_X0 | EFFECT_CLIP_X1 | EFFECT_CLIP_X2)
-#define EFFECT_CLIP_Y0 0x10
-#define EFFECT_CLIP_Y1 0x20
-#define EFFECT_CLIP_Y2 0x40
-#define EFFECT_CLIP_TRI_Y (EFFECT_CLIP_Y0 | EFFECT_CLIP_Y1 | EFFECT_CLIP_Y2)
-#define EFFECT_EMIT_CLIP_X 0x141
-#define EFFECT_EMIT_CLIP_Y 0xD9
-#define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
-
-/** @brief One flat quad: six words including the OT tag. */
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u16 x1;
-    /* 0x0E */ u16 y1;
-    /* 0x10 */ u16 x2;
-    /* 0x12 */ u16 y2;
-} EffectTri; /* 0x14 */
-
-/** @brief One UV pair and its page/CLUT id in the same word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} TexTriUV; /* 0x4 */
-
-/** @brief The textured triangle an emitter writes. */
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -1259,103 +84,13 @@ typedef struct {
 } EffectEmitTri; /* 0xC */
 
 EffectTri *func_801A0020(EffectPrimBuild *s, u32 *ot, s32 otShift,
-/** @brief A prim's UV pair and the id that shares its word. */
-typedef union {
-    u32 word;
-    struct {
-        u16 uv;
-        u16 id;
-    } h;
-} EffectPrimUV; /* 0x4 */
-
-/** @brief The textured quad an emitter writes; eleven words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ EffectPrimUV uv1;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-    /* 0x1C */ EffectPrimUV uv2;
-    /* 0x20 */ u16 x3;
-    /* 0x22 */ u16 y3;
-    /* 0x24 */ EffectPrimUV uv3;
-} EffectTexQuad; /* 0x28 */
-
-/** @brief One textured quad in the mesh stream; its last two UV pairs share a word. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
-typedef struct {
-    /* 0x00 */ u32 colour;
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u16 idx3;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 uv1;
-    /* 0x14 */ u32 uv23;
-} EffectEmitTexQuad; /* 0x18 */
-
-/** @brief The gouraud triangle an emitter writes; eight words including its tag. */
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ u32 rgb1;
-    /* 0x10 */ u16 x1;
-    /* 0x12 */ u16 y1;
-    /* 0x14 */ u32 rgb2;
-    /* 0x18 */ u16 x2;
-    /* 0x1A */ u16 y2;
-} EffectGouraudTri; /* 0x1C */
-
-/** @brief One gouraud triangle in the mesh stream: three corner colours. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
-    /* 0x04 */ u16 idx0;
-    /* 0x06 */ u16 idx1;
-    /* 0x08 */ u16 idx2;
-    /* 0x0A */ u8 pad00A[0xC - 0xA];
-    /* 0x0C */ u32 colour1;
-    /* 0x10 */ u32 colour2;
-} EffectEmitGouraudTri; /* 0x14 */
-EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
                          EffectTri *poly) {
     EffectEmitTri *tri;
     EffectTri *prim;
-    EffectEmitTexQuad *quad;
-    EffectTexQuad *prim;
     s32 *cursor;
     s32 *next;
     u32 *verts;
     u32 colour;
-    u32 uv;
     s32 count;
     s32 reject;
     s32 i;
@@ -1433,18 +168,9 @@ EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             tri++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)tri;
     return prim;
-    sin = rsin(-angle);
-    cos = rcos(-angle);
-    m->m[2][0] = sin;
-    m->m[0][0] = cos;
-    m->m[1][1] = 4096;
-    m->m[0][2] = -sin;
-    m->m[2][2] = cos;
 }
 
 #define EFFECT_CLIP_X3 0x8
@@ -1467,31 +193,8 @@ typedef struct {
 } EffectQuad; /* 0x18 */
 
 /** @brief One flat quad in the mesh stream: a colour and four vertex slots. */
-/** @brief The gouraud textured quad an emitter writes; fourteen words. */
 typedef struct {
     /* 0x00 */ u32 colour;
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb0;
-    /* 0x08 */ u16 x0;
-    /* 0x0A */ u16 y0;
-    /* 0x0C */ EffectPrimUV uv0;
-    /* 0x10 */ u32 rgb1;
-    /* 0x14 */ u16 x1;
-    /* 0x16 */ u16 y1;
-    /* 0x18 */ EffectPrimUV uv1;
-    /* 0x1C */ u32 rgb2;
-    /* 0x20 */ u16 x2;
-    /* 0x22 */ u16 y2;
-    /* 0x24 */ EffectPrimUV uv2;
-    /* 0x28 */ u32 rgb3;
-    /* 0x2C */ u16 x3;
-    /* 0x2E */ u16 y3;
-    /* 0x30 */ EffectPrimUV uv3;
-} EffectGouraudTexQuad; /* 0x34 */
-
-/** @brief One gouraud textured quad in the mesh stream. */
-typedef struct {
-    /* 0x00 */ u32 colour0;
     /* 0x04 */ u16 idx0;
     /* 0x06 */ u16 idx1;
     /* 0x08 */ u16 idx2;
@@ -1597,18 +300,9 @@ EffectQuad *func_801A0308(EffectPrimBuild *s, u32 *ot, s32 otShift,
             } while (0);
             quad++;
         } while (i < count);
-    for (i = 5; i != 0; i--) {
-        *p++ = 0;
     }
     s->cursor = (s32 *)quad;
     return prim;
-    sin = rsin(angle);
-    cos = rcos(angle);
-    m->m[0][0] = 4096;
-    m->m[1][1] = cos;
-    m->m[2][1] = -sin;
-    m->m[1][2] = sin;
-    m->m[2][2] = cos;
 }
 
 #define TEXTRI_TPAGE_SET 0x100
@@ -2710,33 +1404,6 @@ void func_801A40BC(void) {
 }
 
 extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
-}
-
-extern u8 * D_801A92A4;
 void func_801A418C(s16 arg0, s32 arg1, s16 arg2) {
     u8 *q = D_801A92A4;
     u8 idx = *(u8 *)(q + 3);
@@ -2756,14 +1423,26 @@ void func_801A41C4(void) {
     u8 i0;
     u8 i1;
     TElem *e;
+
     if (D_801A92A4[0] == 0) {
         if (D_801A92A4[4] < D_801A92A4[3]) {
             i1 = D_801A92A4[1];
             e = (TElem *)((D_801A92A4 + 8) + D_801A92A4[4] * 8);
+            if (i1 != 0) {
                 D_801A92A4[1] = i1 - 1;
+                return;
+            }
+            func_8009B5C4(e->unk2, e->unk4, 0, &func_801A40BC);
             D_801A92A4[0] = 1U;
+            return;
+        }
         i0 = D_801A92A4[1];
+        if (i0 != 0) {
             D_801A92A4[1] = i0 - 1;
+        }
+    }
+}
+
 
 
 __asm__(".globl func_801A4270\nfunc_801A4270:\n\t.word 0x3C05801B\n\t.word 0x8CA492A4\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90830003\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x1462000D\n\t.word 0x00000000\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x90820002\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x90820001\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00001021\n\t.L801A42C4:\n\t.word 0x0C069071\n\t.word 0x00000000\n\t.word 0x080690BA\n\t.word 0x24020001\n\t.L801A42D4:\n\t.word 0xA0800004\n\t.word 0xA0800003\n\t.word 0x8CA492A4\n\t.word 0x24030001\n\t.word 0xA0830002\n\t.L801A42E8:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
@@ -2794,27 +1473,6 @@ void func_801A559C(u8 *arg0, SVECTOR *arg1) {
     gte_stsv(arg1);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern u8 D_801A641C[];
 extern s32 D_801A9260;
 
@@ -2839,7 +1497,59 @@ s32 func_801A5690(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A5738\nfunc_801A5738:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x240400B4\n\t.word 0xAFBF0018\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x2624000C\n\t.word 0x24050C00\n\t.word 0x2406FD00\n\t.word 0x0C0325B9\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x3C02801A\n\t.word 0x2442630C\n\t.word 0x3C10801B\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230012\n\t.word 0x8C45A5E8\n\t.word 0x8E079260\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE029260\n\t.word 0x96220012\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA6220012\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x2842000A\n\t.word 0x1040001A\n\t.word 0x00001021\n\t.word 0x9623000C\n\t.word 0x96250014\n\t.word 0x9624000E\n\t.word 0x96260016\n\t.word 0x00651821\n\t.word 0xA623000C\n\t.word 0x96230010\n\t.word 0x96250018\n\t.word 0x00862021\n\t.word 0xA624000E\n\t.word 0x96240014\n\t.word 0x9626001C\n\t.word 0x00651821\n\t.word 0xA6230010\n\t.word 0x96230016\n\t.word 0x9625001E\n\t.word 0x00862021\n\t.word 0xA6240014\n\t.word 0x96240018\n\t.word 0x96260020\n\t.word 0x00651821\n\t.word 0x00862021\n\t.word 0xA6230016\n\t.word 0x0806960E\n\t.word 0xA6240018\n\t.L801A5834:\n\t.word 0x24020002\n\t.L801A5838:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x118 */
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ u16 unkC;
+    /* 0x0E */ u16 unkE;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ u16 unk14;
+    /* 0x16 */ u16 unk16;
+    /* 0x18 */ u16 unk18;
+    /* 0x1A */ u16 pad1A;
+    /* 0x1C */ u16 unk1C;
+    /* 0x1E */ u16 unk1E;
+    /* 0x20 */ u16 unk20;
+} func_801A5738_ent;
+
+extern u8 D_801A630C[];
+
+typedef struct {
+    /* 0x00 */ void *anim;
+    /* 0x04 */ u16 frame;
+    /* 0x06 */ u8 pad6[0x1E];
+    /* 0x24 */ u16 flags;
+} func_801A5738_prim;
+
+s32 func_801A5738(func_801A5738_ent *arg0) {
+    func_801A5738_prim *prim;
+    void **head = (void **)&D_801A9260;
+    u16 frame;
+    u16 next;
+
+    prim = func_800B3698(0xB4);
+    func_800C96E4((SVECTOR *)((u8 *)arg0 + 0xC), 0xC00, -0x300);
+    prim->anim = (BattleSpriteAnim *)&D_801A630C;
+    frame = arg0->unk12;
+    prim->frame = frame;
+    prim->flags = 0;
+    *head = func_800C9E10((BattleSpritePrim *)prim, D_800FA5E8->ot, 2, *head);
+    func_800B36B8(0xB4);
+    next = arg0->unk12 + 1;
+    arg0->unk12 = next;
+    if ((s16)next >= 0xA) {
+        return 2;
+    }
+    {
+        arg0->unkC = (u16)(arg0->unkC + arg0->unk14);
+        arg0->unkE = (u16)(arg0->unkE + arg0->unk16);
+        arg0->unk10 = (u16)(arg0->unk10 + arg0->unk18);
+        arg0->unk14 = (u16)(arg0->unk14 + arg0->unk1C);
+        arg0->unk16 = (u16)(arg0->unk16 + arg0->unk1E);
+        arg0->unk18 = (u16)(arg0->unk18 + arg0->unk20);
+    }
+    return 0;
+}
 
 __asm__(".globl func_801A5850\nfunc_801A5850:\n\t.word 0x27BDFFA0\n\t.word 0xAFB10054\n\t.word 0x00808821\n\t.word 0xAFBF005C\n\t.word 0xAFB20058\n\t.word 0xAFB00050\n\t.word 0x8622001E\n\t.word 0x00000000\n\t.word 0x1440001C\n\t.word 0x00000000\n\t.L801A5878:\n\t.word 0x8A220013\n\t.word 0x9A220010\n\t.word 0x8A230017\n\t.word 0x9A230014\n\t.word 0xABA20033\n\t.word 0xBBA20030\n\t.word 0xABA30037\n\t.word 0xBBA30034\n\t.word 0x26240020\n\t.word 0x3C05801A\n\t.word 0x24A52274\n\t.word 0x3C02801B\n\t.word 0x8C4292A0\n\t.word 0x27A60030\n\t.word 0xAFA00048\n\t.word 0x24423688\n\t.word 0xAFA2004C\n\t.word 0x86230016\n\t.word 0x24020001\n\t.word 0xAFA20044\n\t.word 0xAFA30040\n\t.word 0xAFA3003C\n\t.word 0x0C068ABD\n\t.word 0xAFA30038\n\t.word 0x2C420001\n\t.word 0x080696A3\n\t.word 0x00021040\n\t.L801A58E4:\n\t.word 0x0C02CDA6\n\t.word 0x24040058\n\t.word 0x3C12801B\n\t.word 0x8E4391F4\n\t.word 0x27A50010\n\t.word 0x9464000E\n\t.word 0x00408021\n\t.word 0x00042023\n\t.word 0x00042400\n\t.word 0x0C0687D5\n\t.word 0x00042403\n\t.word 0x3C04800F\n\t.word 0x86220010\n\t.word 0x248402C8\n\t.word 0xAFA20024\n\t.word 0x86220012\n\t.word 0x27A50010\n\t.word 0xAFA20028\n\t.word 0x86220014\n\t.word 0x00A03021\n\t.word 0x0C00FF09\n\t.word 0xAFA2002C\n\t.word 0x0C0101A9\n\t.word 0x27A40010\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x02002021\n\t.word 0x3C10801B\n\t.word 0x3C028010\n\t.word 0x8E23000C\n\t.word 0x8C45A5E8\n\t.word 0x8E079260\n\t.word 0x24060002\n\t.word 0xAC80001C\n\t.word 0x24A50044\n\t.word 0x0C032F1A\n\t.word 0xAC830000\n\t.word 0x24040058\n\t.word 0x0C02CDAE\n\t.word 0xAE029260\n\t.word 0x96220010\n\t.word 0x96230018\n\t.word 0x9624001C\n\t.word 0x9625001A\n\t.word 0x00431021\n\t.word 0xA6220010\n\t.word 0x96220014\n\t.word 0x96230012\n\t.word 0x00441021\n\t.word 0x00651821\n\t.word 0xA6220014\n\t.word 0x00A01021\n\t.word 0xA6230012\n\t.word 0x9623001E\n\t.word 0x2442000A\n\t.word 0xA622001A\n\t.word 0x2463FFFF\n\t.word 0xA623001E\n\t.word 0x00031C00\n\t.word 0x1C60002D\n\t.word 0x27A50010\n\t.word 0x8E4291F4\n\t.word 0x00000000\n\t.word 0x9444000E\n\t.word 0x00000000\n\t.word 0x00042023\n\t.word 0x00042400\n\t.word 0x0C0687D5\n\t.word 0x00042403\n\t.word 0x86220010\n\t.word 0x00000000\n\t.word 0xAFA20024\n\t.word 0x86220012\n\t.word 0x00000000\n\t.word 0xAFA20028\n\t.word 0x86220014\n\t.word 0x27A40010\n\t.word 0x0C0101A9\n\t.word 0xAFA2002C\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x0C02CDA6\n\t.word 0x24040058\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x3C02801B\n\t.word 0x8E23000C\n\t.word 0x8C4592A0\n\t.word 0x24020002\n\t.word 0xAE020008\n\t.word 0xAE030000\n\t.word 0x0C068E04\n\t.word 0xAE050004\n\t.word 0x96020034\n\t.word 0x00000000\n\t.word 0xA6220010\n\t.word 0x96020036\n\t.word 0x00000000\n\t.word 0xA6220012\n\t.word 0x96020038\n\t.word 0x24040058\n\t.word 0x0C02CDAE\n\t.word 0xA6220014\n\t.word 0x0806961E\n\t.word 0x00000000\n\t.L801A5A88:\n\t.word 0x00001021\n\t.L801A5A8C:\n\t.word 0x8FBF005C\n\t.word 0x8FB20058\n\t.word 0x8FB10054\n\t.word 0x8FB00050\n\t.word 0x27BD0060\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x258 */
 

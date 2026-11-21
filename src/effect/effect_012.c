@@ -97,7 +97,16 @@ void func_801A083C(s32 *arg0, s32 arg1, s32 arg2) {
 
 __asm__(".globl func_801A0860\nfunc_801A0860:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x86040002\n\t.word 0x0C00FB59\n\t.word 0x00A08821\n\t.word 0x86040002\n\t.word 0x0C00FB8D\n\t.word 0x00409021\n\t.word 0xA6220004\n\t.word 0x86040004\n\t.word 0x0C00FB59\n\t.word 0x00000000\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220002\n\t.word 0x86040004\n\t.word 0x0C00FB8D\n\t.word 0x00000000\n\t.word 0x00021023\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220000\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
 
-__asm__(".globl func_801A08EC\nfunc_801A08EC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB00010\n\t.word 0x00C08021\n\t.word 0xAFBF001C\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00028023\n\t.word 0x86230000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00002012\n\t.word 0x86230004\n\t.word 0x00000000\n\t.word 0x00700018\n\t.word 0x00001812\n\t.word 0x00831823\n\t.word 0x00031B03\n\t.word 0xA6430000\n\t.word 0x86230000\n\t.word 0x00000000\n\t.word 0x00700018\n\t.word 0x00002012\n\t.word 0x86230004\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001812\n\t.word 0x00831021\n\t.word 0x00021303\n\t.word 0xA6420004\n\t.word 0x96220002\n\t.word 0x00000000\n\t.word 0xA6420002\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB4 */
+extern s32 rsin(s32);
+extern s32 rcos(s32);
+typedef struct { s16 x; u16 unk2; s16 z; } func_801A08EC_V3;
+void func_801A08EC(func_801A08EC_V3 *arg0, func_801A08EC_V3 *arg1, s32 arg2) {
+    s32 s = -rsin(arg2);
+    s32 c = rcos(arg2);
+    arg1->x = (arg0->x * c - arg0->z * s) >> 12;
+    arg1->z = (arg0->x * s + arg0->z * c) >> 12;
+    arg1->unk2 = arg0->unk2;
+}
 
 void func_801A09A0(s16 angle, RotMatDecomp *m) {
     s16 sin;
@@ -139,55 +148,7 @@ void func_801A0A88(s16 *arg0, u8 *arg1) {
     RotMatrixZ__b8(arg0[2], arg1);
     func_801A09A0(arg0[1], &m);
     MulMatrix2(&m, arg1);
-    q = 0x1000 / arg1;
-    *(Unaligned8 *)(u8 *)(arg0 + 0x0) = *(Unaligned8 *)(u8 *)(arg0 + 0x8);
-    *(u16 *)(arg0 + 0xE) = 0;
-    *(u16 *)(arg0 + 0x16) = q;
 }
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
-
-#include "psxsdk/libgte.h"
 
 void func_801A0AE4(u8 *arg0, s32 arg1) {
     typedef struct { u32 x; u32 y; } __attribute__((packed)) Unaligned8;

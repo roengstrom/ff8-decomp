@@ -40,316 +40,8 @@ s32 func_801A0374(s16 arg0) {
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_801A0394(void) {
-/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
-void func_801A03C8(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
-
-    for (; i < 4; i++, p += 11) {
-        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
-    }
-}
-
 
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
@@ -573,19 +265,6 @@ void func_801A0C58(u16 *arg0) {
     arg0[2] = 0;
     arg0[5] = 0;
     arg0[8] = 0x1000;
-    rot->sin = rsin(angle);
-    rot->cos = rsin((angle + 0x400) & 0xFFF);
-    rot->m.m[0][0] = ONE;
-    rot->m.m[0][1] = 0;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = 0;
-    rot->m.m[1][1] = rot->cos;
-    rot->m.m[1][2] = -rot->sin;
-    rot->m.m[2][0] = 0;
-    rot->m.m[2][1] = rot->sin;
-    rot->m.m[2][2] = rot->cos;
-    gte_MulMatrix0(m, &rot->m, m);
-    func_800B36B8(sizeof(EffectRotScratch));
 }
 
 void func_801A0C84(MATRIX *m, s32 angle) {
@@ -595,19 +274,13 @@ void func_801A0C84(MATRIX *m, s32 angle) {
     rot->cos = rsin((angle + 0x400) & 0xFFF);
     rot->m.m[0][0] = ONE;
     rot->m.m[0][1] = 0;
-    rot->m.m[0][0] = rot->cos;
-    rot->m.m[0][1] = -rot->sin;
     rot->m.m[0][2] = 0;
     rot->m.m[1][0] = 0;
-    rot->m.m[1][0] = rot->sin;
     rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = -rot->sin;
-    rot->m.m[1][2] = 0;
     rot->m.m[2][0] = 0;
     rot->m.m[2][1] = rot->sin;
     rot->m.m[2][2] = rot->cos;
-    rot->m.m[2][1] = 0;
-    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -622,16 +295,10 @@ void func_801A0E14(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
-    rot->m.m[0][1] = -rot->sin;
-    rot->m.m[0][2] = 0;
-    rot->m.m[1][0] = rot->sin;
-    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
-    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
-    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -665,7 +332,27 @@ s32 func_801A112C(Heading59 *arg0) {
     return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
-__asm__(".globl func_801A115C\nfunc_801A115C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0x24040020\n\t.word 0xAFBF0020\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x8A420003\n\t.word 0x9A420000\n\t.word 0x8A430007\n\t.word 0x9A430004\n\t.word 0xAA020009\n\t.word 0xBA020006\n\t.word 0xAA03000D\n\t.word 0xBA03000A\n\t.word 0x96220000\n\t.word 0x00000000\n\t.word 0xA602000C\n\t.word 0x96220002\n\t.word 0x2603000C\n\t.word 0xA4620002\n\t.word 0x96220004\n\t.word 0x00000000\n\t.word 0xA4620004\n\t.word 0x26020006\n\t.word 0x844C0000\n\t.word 0x844D0002\n\t.word 0x48CC0000\n\t.word 0x844E0004\n\t.word 0x48CD1000\n\t.word 0x48CE2000\n\t.word 0x846C0000\n\t.word 0x846D0002\n\t.word 0x846E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B78000C\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA60C0000\n\t.word 0xA60D0002\n\t.word 0xA60E0004\n\t.word 0x02002021\n\t.word 0x0C00FC43\n\t.word 0x02002821\n\t.word 0x02002021\n\t.word 0x0C0103E9\n\t.word 0x02602821\n\t.word 0x0C02CDAE\n\t.word 0x24040020\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x10C */
+void func_801A115C(MATRIX *m, SVECTOR *dir, SVECTOR *up) {
+    MATRIX *basis = func_800B3698(sizeof(MATRIX));
+    SVECTOR *row1 = (SVECTOR *)basis->m[1];
+    SVECTOR *row2 = (SVECTOR *)basis->m[2];
+
+    /* A matrix row is 6 bytes, so the whole-vector store spills one halfword
+       into row 2 -- harmless, row 2 is written next. The width is load-bearing:
+       it is the unaligned 8-byte copy the target does here, where the
+       element-wise stores below are three halfwords. */
+    *row1 = *up;
+    row2->vx = dir->vx;
+    row2->vy = dir->vy;
+    row2->vz = dir->vz;
+    gte_ldopv1SV(row1);
+    gte_ldopv2SV(row2);
+    gte_op12();
+    gte_stsv(basis->m[0]);
+    MatrixNormal_2(basis, basis);
+    TransposeMatrix(basis, m);
+    func_800B36B8(sizeof(MATRIX));
+}
 
 __asm__(".globl func_801A1268\nfunc_801A1268:\n\t.word 0x27BDFFD8\n\t.word 0x24021000\n\t.word 0xAFBF0020\n\t.word 0xA7A00010\n\t.word 0xA7A20012\n\t.word 0xA7A00014\n\t.word 0x94C20000\n\t.word 0x94A30000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20018\n\t.word 0x94C20002\n\t.word 0x94A30002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A2001A\n\t.word 0x94A30004\n\t.word 0x27A50018\n\t.word 0x94C20004\n\t.word 0x27A60010\n\t.word 0x00431023\n\t.word 0x0C068457\n\t.word 0xA7A2001C\n\t.word 0x8FBF0020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
@@ -704,34 +391,18 @@ void func_801A15BC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x30, 8);
-    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A15EC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x38, 8);
-    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
-        return;
-    }
-    func_800B3960(slot, 0xF0, 0, &top);
-    func_800B3960(slot, 0xF1, 0, &bottom);
-    entity->unk040.vx = top.vx;
-    entity->unk040.vy = top.vy;
-    entity->unk040.vz = top.vz;
-    entity->unk038.vx = (top.vx + bottom.vx) / 2;
-    entity->unk038.vy = (top.vy + bottom.vy) / 2;
-    entity->unk038.vz = (top.vz + bottom.vz) / 2;
-    entity->unk030.vx = bottom.vx;
-    entity->unk030.vy = slot->unk024;
-    entity->unk030.vz = bottom.vz;
 }
 
 void func_801A161C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     memcpy(arg1, p + 0x40, 8);
-    memcpy(arg1, p + 0x38, 8);
 }
 
 void func_801A164C(EffectEntity *entity) {
@@ -798,301 +469,14 @@ s32 func_801A1AB4(u8 *arg0) {
         return d2 / 2;
     }
     return d3 / 2;
-    return diff / 2;
 }
-
-
-
-
-
-
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
-
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
 s16 func_801A1B58(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
     return diff / 2;
-    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
-    return slot->pos.vy + entity->unk014->boundsMax.vy;
-    return slot->pos.vy + entity->unk014->boundsMin.vy;
-    return slot->pos.vy + model->boundsMax.vy - offset / 2;
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s32 func_801A1B88(u8 *a0) {
     u8 *p = *(u8 **)(a0 + 0x14);
@@ -1100,49 +484,19 @@ s32 func_801A1B88(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
-    return slot->pos.vy + entity->unk014->boundsMax.vy;
-    return slot->pos.vy + entity->unk014->boundsMin.vy;
-    return slot->pos.vy + model->boundsMax.vy - offset / 2;
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s16 func_801A1BE0(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
-    return slot->pos.vy + model->boundsMax.vy - offset / 2;
-    return D_800EF2D0[arg0->unk02D].pos.vy +
-           (model->boundsMax.vy + model->boundsMin.vy) / 2;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s16 func_801A1C04(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
-}
-
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
-    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
-    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
-    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
-
 
 s16 func_801A1C4C(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
@@ -1175,14 +529,15 @@ void func_801A1DA0(u8 *arg0, u8 *arg1) {
 }
 
 void func_801A1E0C(s32 *arg0, s32 arg1) {
-void func_801A1E44(SVECTOR *out) {
-    s16 n = 0, maxZ = 0, minZ = 0, maxX = 0, minX = 0;
     s32 i;
     for (i = 0; i < arg1 / 4; i++, arg0++) {
         *arg0 = 0;
     }
 }
 
+void func_801A1E44(SVECTOR *out) {
+    s16 n = 0, maxZ = 0, minZ = 0, maxX = 0, minX = 0;
+    s32 i;
     /* The original reserved this stack slot and never read it; dropping it
        changes the frame and the final store schedule. */
     SVECTOR unused;
@@ -1250,7 +605,6 @@ void func_801A2074(SVECTOR *out) {
        changes the frame and the final store schedule. */
     SVECTOR unused;
 
-__asm__(".globl func_801A21A0\nfunc_801A21A0:\n\t.word 0x3C02801F\n\t.word 0x8C4289F4\n\t.word 0x00000000\n\t.word 0x1440000C\n\t.word 0x00000000\n\t.word 0x94820038\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4820038\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0xA4800038\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A21E0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
     for (i = 0; i < 3; i++) {
         BattleEffectSlot *slot = &D_800EF2D0[i];
         if (slot->flags & BATTLE_SLOT_FLAG_UNK02) {
@@ -1277,29 +631,18 @@ __asm__(".globl func_801A21A0\nfunc_801A21A0:\n\t.word 0x3C02801F\n\t.word 0x8C4
     out->vz = (minZ + maxZ) / 2;
 }
 
+extern s32 D_801E89F4;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void func_801A21A0(u8 *arg0) {
+    extern s32 D_801E89F4;
+    s16 v;
+    if (D_801E89F4) return;
+    v = *(s16 *)(arg0 + 0x38) - 1;
+    *(s16 *)(arg0 + 0x38) = v;
+    if ((s16)v > 0) return;
+    *(s16 *)(arg0 + 0x38) = 0;
+    arg0[0x29] = arg0[0x29] + 1;
+}
 
 __asm__(".globl func_801A21E8\nfunc_801A21E8:\n\t.word 0x27BDFFB0\n\t.word 0xAFBE0048\n\t.word 0x0080F021\n\t.word 0xAFBF004C\n\t.word 0xAFB70044\n\t.word 0xAFB60040\n\t.word 0xAFB5003C\n\t.word 0xAFB40038\n\t.word 0xAFB30034\n\t.word 0xAFB20030\n\t.word 0xAFB1002C\n\t.word 0xAFB00028\n\t.word 0x87C2003A\n\t.word 0x8FC70034\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xABA3001B\n\t.word 0xBBA30018\n\t.word 0x93A3001B\n\t.word 0x240200FF\n\t.word 0x14620006\n\t.word 0x24080001\n\t.word 0x97C20026\n\t.word 0x00004021\n\t.word 0x34420001\n\t.word 0x080688C3\n\t.word 0xA7C20026\n\t.L801A2260:\n\t.word 0x240200FE\n\t.word 0x1462001A\n\t.word 0x3C03801F\n\t.word 0x87C20024\n\t.word 0x93A3001A\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x14400024\n\t.word 0x24020001\n\t.word 0x3C02801F\n\t.word 0x8C4289F4\n\t.word 0x00000000\n\t.word 0x1440001F\n\t.word 0x24020001\n\t.word 0x97C2003A\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA7C2003A\n\t.word 0x00021400\n\t.word 0x00021383\n\t.word 0x00471021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xABC30033\n\t.word 0xBBC30030\n\t.word 0x080688C4\n\t.word 0x24020001\n\t.L801A22D0:\n\t.word 0x87C2003A\n\t.word 0x8C6389F4\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x88440003\n\t.word 0x98440000\n\t.word 0x00000000\n\t.word 0xABC40033\n\t.word 0xBBC40030\n\t.word 0x14600006\n\t.word 0x24020001\n\t.word 0x97C2003A\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA7C2003A\n\t.L801A230C:\n\t.word 0x24020001\n\t.L801A2310:\n\t.word 0x15020057\n\t.word 0x3C150078\n\t.word 0x36B500A0\n\t.word 0x3C090078\n\t.word 0x35290140\n\t.word 0x3C1700F0\n\t.word 0x36F700A0\n\t.word 0x3C028010\n\t.word 0xAFA90020\n\t.word 0x3C09801F\n\t.word 0x24130005\n\t.word 0x2414002A\n\t.word 0x241200A0\n\t.word 0x3C160078\n\t.word 0x8C51A5E8\n\t.word 0x8D309AA4\n\t.word 0x8FC20030\n\t.word 0x2631001C\n\t.word 0x02202021\n\t.word 0x02002821\n\t.word 0xAE020004\n\t.word 0xA2130003\n\t.word 0xA2140007\n\t.word 0xAE000008\n\t.word 0xAE12000C\n\t.word 0xAE160010\n\t.word 0x0C013561\n\t.word 0xAE150014\n\t.word 0x26100018\n\t.word 0x02202021\n\t.word 0x8FC30030\n\t.word 0x24020140\n\t.word 0xA2130003\n\t.word 0xAE120008\n\t.word 0xAE02000C\n\t.word 0xAE150010\n\t.word 0x8FA90020\n\t.word 0x02002821\n\t.word 0xAE090014\n\t.word 0xAE030004\n\t.word 0x0C013561\n\t.word 0xA2140007\n\t.word 0x26100018\n\t.word 0x02202021\n\t.word 0x02002821\n\t.word 0x8FC30030\n\t.word 0x3C0200F0\n\t.word 0xA2130003\n\t.word 0xAE160008\n\t.word 0xAE15000C\n\t.word 0xAE020010\n\t.word 0xAE170014\n\t.word 0xAE030004\n\t.word 0x0C013561\n\t.word 0xA2140007\n\t.word 0x26100018\n\t.word 0x3C0300F0\n\t.word 0x34630140\n\t.word 0x8FC20030\n\t.word 0x02202021\n\t.word 0xA2130003\n\t.word 0xAE150008\n\t.word 0x8FA90020\n\t.word 0x02002821\n\t.word 0xAE09000C\n\t.word 0xAE170010\n\t.word 0xAE030014\n\t.word 0xAE020004\n\t.word 0x0C013561\n\t.word 0xA2140007\n\t.word 0x26100018\n\t.word 0x00002021\n\t.word 0x24050001\n\t.word 0x24060280\n\t.word 0x0C013549\n\t.word 0x00803821\n\t.word 0x02002021\n\t.word 0x00002821\n\t.word 0x00A03021\n\t.word 0x3047FFFF\n\t.word 0x0C0126C9\n\t.word 0xAFA00010\n\t.word 0x02202021\n\t.word 0x0C013561\n\t.word 0x02002821\n\t.word 0x2610000C\n\t.word 0x3C09801F\n\t.word 0xAD309AA4\n\t.L801A2470:\n\t.word 0x8FBF004C\n\t.word 0x8FBE0048\n\t.word 0x8FB70044\n\t.word 0x8FB60040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2BC */
 
@@ -1353,7 +696,6 @@ void func_801A28A4(void) {
 
 __asm__(".section .rodata\n\t.globl D_801B5F18\n\tD_801B5F18:\n\t.word func_801A282C\n\t.word func_801A2884\n\t.word func_801A28A4\n\t.section .text\n");
 
-__asm__(".globl func_801A2970\nfunc_801A2970:\n\t.word 0x3C02801F\n\t.word 0x8C4289F4\n\t.word 0x00000000\n\t.word 0x1440000C\n\t.word 0x00000000\n\t.word 0x94820038\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4820038\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0xA4800038\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A29B0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
 typedef void (*OpFn3)(u8 *);
 typedef struct { OpFn3 f0, f1, f2; } OpTable3;
 extern OpTable3 D_801B5F18;
@@ -1375,744 +717,18 @@ s32 func_801A28AC(u8 *arg0) {
     return 0;
 }
 
+extern s32 D_801E89F4;
 
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
+void func_801A2970(u8 *arg0) {
+    extern s32 D_801E89F4;
+    s16 v;
+    if (D_801E89F4) return;
+    v = *(s16 *)(arg0 + 0x38) - 1;
+    *(s16 *)(arg0 + 0x38) = v;
+    if ((s16)v > 0) return;
+    *(s16 *)(arg0 + 0x38) = 0;
+    arg0[0x29] = arg0[0x29] + 1;
 }
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
-
-s32 func_801A28AC(u8 *arg0) {
-    OpTable3 t = D_801B5F18;
-
-    ((OpFn3 *)&t)[arg0[0x29]](arg0);
-    if (D_801E89F4 == 0) {
-        (*(u16 *)(arg0 + 0x3C))++;
-    }
-    (*(u16 *)(arg0 + 0x24))++;
-    if (*(u16 *)(arg0 + 0x26) & 1) {
-        if (arg0[0x28] == 0) {
-            func_801A12D4(arg0);
-            return 2;
-        }
-    }
-    return 0;
-}
-
 
 __asm__(".globl func_801A29B8\nfunc_801A29B8:\n\t.word 0x27BDFFB0\n\t.word 0xAFB60040\n\t.word 0x0080B021\n\t.word 0xAFBF004C\n\t.word 0xAFBE0048\n\t.word 0xAFB70044\n\t.word 0xAFB5003C\n\t.word 0xAFB40038\n\t.word 0xAFB30034\n\t.word 0xAFB20030\n\t.word 0xAFB1002C\n\t.word 0xAFB00028\n\t.word 0x86C2003A\n\t.word 0x8EC70034\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xABA3001B\n\t.word 0xBBA30018\n\t.word 0x93A3001B\n\t.word 0x240200FF\n\t.word 0x14620006\n\t.word 0x24080001\n\t.word 0x96C20026\n\t.word 0x00004021\n\t.word 0x34420001\n\t.word 0x08068AB7\n\t.word 0xA6C20026\n\t.L801A2A30:\n\t.word 0x240200FE\n\t.word 0x1462001A\n\t.word 0x3C03801F\n\t.word 0x86C2003C\n\t.word 0x93A3001A\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x14400024\n\t.word 0x24020001\n\t.word 0x3C02801F\n\t.word 0x8C4289F4\n\t.word 0x00000000\n\t.word 0x1440001F\n\t.word 0x24020001\n\t.word 0x96C2003A\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA6C2003A\n\t.word 0x00021400\n\t.word 0x00021383\n\t.word 0x00471021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xAAC30033\n\t.word 0xBAC30030\n\t.word 0x08068AB8\n\t.word 0x24020001\n\t.L801A2AA0:\n\t.word 0x86C2003A\n\t.word 0x8C6389F4\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x88440003\n\t.word 0x98440000\n\t.word 0x00000000\n\t.word 0xAAC40033\n\t.word 0xBAC40030\n\t.word 0x14600006\n\t.word 0x24020001\n\t.word 0x96C2003A\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA6C2003A\n\t.L801A2ADC:\n\t.word 0x24020001\n\t.L801A2AE0:\n\t.word 0x15020069\n\t.word 0x00002021\n\t.word 0x24050002\n\t.word 0x24060280\n\t.word 0x00803821\n\t.word 0x3C140078\n\t.word 0x369400A0\n\t.word 0x3C090078\n\t.word 0x35290140\n\t.word 0xAFA90020\n\t.word 0x3C0900F0\n\t.word 0x352900A0\n\t.word 0x3C028010\n\t.word 0xAFA90024\n\t.word 0x3C09801F\n\t.word 0x8C50A5E8\n\t.word 0x8D3E9AA4\n\t.word 0x0C013549\n\t.word 0x2610001C\n\t.word 0x03C02021\n\t.word 0x00002821\n\t.word 0x00A03021\n\t.word 0x3047FFFF\n\t.word 0x0C0126C9\n\t.word 0xAFA00010\n\t.word 0x02002021\n\t.word 0x0C013561\n\t.word 0x03C02821\n\t.word 0x27DE000C\n\t.word 0x02002021\n\t.word 0x03C02821\n\t.word 0x27D70018\n\t.word 0x24120005\n\t.word 0x241300A0\n\t.word 0x3C150078\n\t.word 0x8EC20030\n\t.word 0x2411002A\n\t.word 0xA3D20003\n\t.word 0xAFC00008\n\t.word 0xAFD3000C\n\t.word 0xAFD50010\n\t.word 0xAFD40014\n\t.word 0xAFC20004\n\t.word 0x0C013561\n\t.word 0xA3D10007\n\t.word 0x02E02821\n\t.word 0x8EC30030\n\t.word 0x24020140\n\t.word 0xA0B20003\n\t.word 0xACB30008\n\t.word 0xACA2000C\n\t.word 0xACB40010\n\t.word 0x8FA90020\n\t.word 0x02002021\n\t.word 0xACA90014\n\t.word 0xACA30004\n\t.word 0x0C013561\n\t.word 0xA0B10007\n\t.word 0x27D70030\n\t.word 0x02E02821\n\t.word 0x8EC30030\n\t.word 0x3C0200F0\n\t.word 0xA0B20003\n\t.word 0xACB50008\n\t.word 0xACB4000C\n\t.word 0xACA20010\n\t.word 0x8FA90024\n\t.word 0x02002021\n\t.word 0xACA90014\n\t.word 0xACA30004\n\t.word 0x0C013561\n\t.word 0xA0B10007\n\t.word 0x27D70048\n\t.word 0x3C0300F0\n\t.word 0x8EC20030\n\t.word 0x02E02821\n\t.word 0xA0B20003\n\t.word 0xACB40008\n\t.word 0x8FA90020\n\t.word 0x34630140\n\t.word 0xACA9000C\n\t.word 0x8FA90024\n\t.word 0x02002021\n\t.word 0xACA90010\n\t.word 0xACA30014\n\t.word 0xACA20004\n\t.word 0x0C013561\n\t.word 0xA0B10007\n\t.word 0x27D70060\n\t.word 0x00002021\n\t.word 0x24050002\n\t.word 0x24060280\n\t.word 0x0C013549\n\t.word 0x00803821\n\t.word 0x02E02021\n\t.word 0x00002821\n\t.word 0x00A03021\n\t.word 0x3047FFFF\n\t.word 0x0C0126C9\n\t.word 0xAFA00010\n\t.word 0x02002021\n\t.word 0x0C013561\n\t.word 0x02E02821\n\t.word 0x26FE000C\n\t.word 0x3C09801F\n\t.word 0xAD3E9AA4\n\t.L801A2C88:\n\t.word 0x8FBF004C\n\t.word 0x8FBE0048\n\t.word 0x8FB70044\n\t.word 0x8FB60040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x304 */
 
@@ -2505,7 +1121,11 @@ s32 func_801A6F2C(s32 lo, s32 hi) {
     return r;
 }
 
-__asm__(".globl func_801A6FD0\nfunc_801A6FD0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x8E240000\n\t.word 0x8E450000\n\t.word 0x0C069BCB\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E240004\n\t.word 0x8E450004\n\t.word 0x0C069BCB\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E240008\n\t.word 0x8E450008\n\t.word 0x0C069BCB\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A6FD0(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A6F2C(arg1[0], arg2[0]);
+    arg0[1] = func_801A6F2C(arg1[1], arg2[1]);
+    arg0[2] = func_801A6F2C(arg1[2], arg2[2]);
+}
 
 void func_801A7048(s32 *arg0, void *arg1) {
     s16 v[3];
@@ -2521,11 +1141,19 @@ void func_801A7048(s32 *arg0, void *arg1) {
 
 __asm__(".globl func_801A7114\nfunc_801A7114:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x000517C2\n\t.word 0x00451021\n\t.word 0x00021043\n\t.word 0x00022023\n\t.word 0xAFBF0014\n\t.word 0x0C069BCB\n\t.word 0x00402821\n\t.word 0x00501821\n\t.word 0x0460000E\n\t.word 0x3C020FFF\n\t.word 0x3442FFFF\n\t.word 0x0043102A\n\t.word 0x1040000F\n\t.word 0x3C05F000\n\t.word 0x3C040FFF\n\t.word 0x3484FFFF\n\t.word 0x00651821\n\t.L801A7164:\n\t.word 0x0083102A\n\t.word 0x1440FFFE\n\t.word 0x00651821\n\t.word 0x00651823\n\t.word 0x08069C65\n\t.word 0x00601021\n\t.L801A717C:\n\t.word 0x3C021000\n\t.word 0x00621821\n\t.L801A7184:\n\t.word 0x1860FFFF\n\t.word 0x00621821\n\t.word 0x00621823\n\t.L801A7190:\n\t.word 0x00601021\n\t.L801A7194:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
-__asm__(".globl func_801A71A8\nfunc_801A71A8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x8E240000\n\t.word 0x8E450000\n\t.word 0x0C069C45\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8E240004\n\t.word 0x8E450004\n\t.word 0x0C069C45\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E240008\n\t.word 0x8E450008\n\t.word 0x0C069C45\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A71A8(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A7114(arg1[0], arg2[0]);
+    arg0[1] = func_801A7114(arg1[1], arg2[1]);
+    arg0[2] = func_801A7114(arg1[2], arg2[2]);
+}
 
 __asm__(".globl func_801A7220\nfunc_801A7220:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x00051400\n\t.word 0x00022C03\n\t.word 0x000217C2\n\t.word 0x00A22821\n\t.word 0x00052843\n\t.word 0xAFBF0014\n\t.word 0x0C069BAA\n\t.word 0x00052023\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x00501821\n\t.word 0x0460000C\n\t.word 0x24631000\n\t.word 0x2463F000\n\t.word 0x28621000\n\t.word 0x1440000C\n\t.word 0x00601021\n\t.word 0x2463F000\n\t.L801A7274:\n\t.word 0x28621000\n\t.word 0x1040FFFE\n\t.word 0x2463F000\n\t.word 0x24631000\n\t.word 0x08069CA7\n\t.word 0x00601021\n\t.L801A728C:\n\t.word 0x1860FFFF\n\t.word 0x24631000\n\t.word 0x2463F000\n\t.word 0x00601021\n\t.L801A729C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
 
-__asm__(".globl func_801A72B0\nfunc_801A72B0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF001C\n\t.word 0x86240000\n\t.word 0x86450000\n\t.word 0x0C069C88\n\t.word 0x00000000\n\t.word 0xA6020000\n\t.word 0x86240002\n\t.word 0x86450002\n\t.word 0x0C069C88\n\t.word 0x00000000\n\t.word 0xA6020002\n\t.word 0x86240004\n\t.word 0x86450004\n\t.word 0x0C069C88\n\t.word 0x00000000\n\t.word 0xA6020004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A72B0(s16 *arg0, s16 *arg1, s16 *arg2) {
+    arg0[0] = func_801A7220(arg1[0], arg2[0]);
+    arg0[1] = func_801A7220(arg1[1], arg2[1]);
+    arg0[2] = func_801A7220(arg1[2], arg2[2]);
+}
 
 void func_801A7328(s32 *arg0, s32 *arg1) {
     volatile s32 unused[4];
@@ -2683,69 +1311,10 @@ check:
     return result;
 }
 
-
-    var_s0 = D_801E8FF2;
-    var_a1 = 0;
-    var_a0 = var_s0 * 0x2A0;
-loop_1:
-    p = (u8 *)(var_a0 + D_801E8FE8);
-    if (*(u8 *)(p + 0x1D7) == 0) {
-        result = p;
-        func_801A1E0C((s32 *)p, 0x2A0);
-        do {
-            *(u8 *)(p + 0x1D7) = 1;
-            *(s8 *)(p + 0x1D6) = arg1;
-            *(s32 *)(p + 0x1BC) = (s32)arg0;
-            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
-            (*(u16 *)((u8 *)D_801E8FEC + 0x16))++;
-            func_801AD590(p, 1);
-        } while (0);
-        var_s0++;
-        goto check;
-    } else {
-        var_s0++;
-        var_a0 += 0x2A0;
-        if (var_s0 >= 0x45) {
-            var_a0 = 0;
-            var_s0 = 0;
-        }
-        var_a1++;
-        if (var_a1 >= 0x46) {
-            var_s0++;
-        } else {
-            goto loop_1;
-    mode = *(s16 *)(arg0 + 0x1CC);
-    step = *(u8 **)((*(u8 **)(D_801E8FEC + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
-    switch (mode) {
-    case 0:
-        func_801A9F10(arg0, step);
-        if (func_801AAA98(arg0, step) == 0) {
-            func_801A9708(arg0, step);
-            func_801AA004(arg0, step);
-            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
-            return;
-        }
-    }
-check:
-    if (var_s0 >= 0x45) {
-        var_s0 = 0;
-        *(u32 *)(arg0 + 0x170) = 0;
-        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
-        return;
-    case 1:
-        func_801AD5CC(arg0);
-        *(u8 *)(arg0 + 0x1D7) = 0;
-        *(u16 *)(D_801E8FEC + 0x16) = *(u16 *)(D_801E8FEC + 0x16) - 1;
-        return;
-    }
-    D_801E8FF2 = var_s0;
-    return result;
-}
-
-extern void func_801AB6BC(u8 *, u8, u8);
+extern void *func_801AB6BC(s32, s32, s32);
 void func_801AAA60(u8 *arg0, u8 *arg1) {
     if (arg1[0x30] == 1) {
-        func_801AB6BC(arg0, arg1[0x31], arg0[0x1D9]);
+        func_801AB6BC((s32)arg0, arg1[0x31], arg0[0x1D9]);
     }
 }
 
@@ -3089,7 +1658,17 @@ __asm__(".globl func_801ADFE8\nfunc_801ADFE8:\n\t.word 0x3C06801F\n\t.word 0x8CC
 
 __asm__(".globl func_801AE354\nfunc_801AE354:\n\t.word 0x3C02801F\n\t.word 0x8C428FEC\n\t.word 0x00003021\n\t.word 0x8C430224\n\t.L801AE364:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801AE37C:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801F\n\t.word 0x8C428FEC\n\t.word 0x00003021\n\t.word 0x8C430228\n\t.L801AE39C:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801AE3B4:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801F\n\t.word 0x8C428FEC\n\t.word 0x00003021\n\t.word 0x8C43022C\n\t.L801AE3D4:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801AE3EC:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801F\n\t.word 0x8C428FEC\n\t.word 0x00003021\n\t.word 0x8C430230\n\t.L801AE40C:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801AE424:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x00003021\n\t.L801AE438:\n\t.word 0x3C02801F\n\t.word 0x8C428FEC\n\t.word 0x00000000\n\t.word 0x8C430224\n\t.word 0x00061080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x00000000\n\t.word 0x10A00061\n\t.word 0x00000000\n\t.word 0x8CA200C8\n\t.word 0x8CA300D0\n\t.word 0x00441021\n\t.word 0xACA200C8\n\t.word 0x8CA200CC\n\t.word 0x00641821\n\t.word 0xACA300D0\n\t.word 0x8CA300D8\n\t.word 0x00441021\n\t.word 0xACA200CC\n\t.word 0x8CA200D4\n\t.word 0x00641821\n\t.word 0xACA300D8\n\t.word 0x8CA300E0\n\t.word 0x00441021\n\t.word 0xACA200D4\n\t.word 0x8CA200DC\n\t.word 0x00641821\n\t.word 0xACA300E0\n\t.word 0x8CA300E8\n\t.word 0x00441021\n\t.word 0xACA200DC\n\t.word 0x8CA200E4\n\t.word 0x00641821\n\t.word 0xACA300E8\n\t.word 0x8CA300F0\n\t.word 0x00441021\n\t.word 0xACA200E4\n\t.word 0x8CA200EC\n\t.word 0x00641821\n\t.word 0xACA300F0\n\t.word 0x8CA300F8\n\t.word 0x00441021\n\t.word 0xACA200EC\n\t.word 0x8CA200F4\n\t.word 0x00641821\n\t.word 0xACA300F8\n\t.word 0x8CA30100\n\t.word 0x00441021\n\t.word 0xACA200F4\n\t.word 0x8CA200FC\n\t.word 0x00641821\n\t.word 0xACA30100\n\t.word 0x8CA30108\n\t.word 0x00441021\n\t.word 0xACA200FC\n\t.word 0x8CA20104\n\t.word 0x00641821\n\t.word 0x00441021\n\t.word 0xACA20104\n\t.word 0xACA30108\n\t.word 0x8CA2010C\n\t.word 0x8CA30114\n\t.word 0x00441021\n\t.word 0xACA2010C\n\t.word 0x8CA20110\n\t.word 0x00641821\n\t.word 0xACA30114\n\t.word 0x8CA3011C\n\t.word 0x00441021\n\t.word 0xACA20110\n\t.word 0x8CA20118\n\t.word 0x00641821\n\t.word 0xACA3011C\n\t.word 0x8CA30124\n\t.word 0x00441021\n\t.word 0xACA20118\n\t.word 0x8CA20120\n\t.word 0x00641821\n\t.word 0xACA30124\n\t.word 0x8CA3012C\n\t.word 0x00441021\n\t.word 0xACA20120\n\t.word 0x8CA20128\n\t.word 0x00641821\n\t.word 0xACA3012C\n\t.word 0x8CA30134\n\t.word 0x00441021\n\t.word 0xACA20128\n\t.word 0x8CA20130\n\t.word 0x00641821\n\t.word 0xACA30134\n\t.word 0x8CA3013C\n\t.word 0x00441021\n\t.word 0xACA20130\n\t.word 0x8CA20138\n\t.word 0x00641821\n\t.word 0xACA3013C\n\t.word 0x8CA30144\n\t.word 0x00441021\n\t.word 0xACA20138\n\t.word 0x8CA20140\n\t.word 0x00641821\n\t.word 0xACA30144\n\t.word 0x00441021\n\t.word 0xACA20140\n\t.L801AE5E0:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FF93\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2A4 */
 
-__asm__(".globl func_801AE5F8\nfunc_801AE5F8:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00E09821\n\t.word 0x3C04801F\n\t.word 0x24849A94\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x240602A4\n\t.word 0xAFB00010\n\t.word 0x8FB0003C\n\t.word 0xAFBF0020\n\t.word 0x0C0684BF\n\t.word 0x00403821\n\t.word 0xAC520030\n\t.word 0xA4530298\n\t.word 0xA450029C\n\t.word 0xA451029E\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 D_801E9A94;
+
+void func_801AE5F8(u8* arg0, void* arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
+    extern u8* func_801A12FC(void*, void*, s32, u8*);
+    extern u8 D_801E9A94;
+    u8* v = func_801A12FC(&D_801E9A94, arg1, 0x2A4, arg0);
+    *(s32*)(v + 0x30) = arg2;
+    *(s16*)(v + 0x298) = arg3;
+    *(s16*)(v + 0x29C) = arg5;
+    *(s16*)(v + 0x29E) = arg4;
+}
 
 
 extern s32 D_801E8FE4;
@@ -3144,12 +1723,6 @@ void func_801AEB44(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
-    sin = rsin(-angle);
-    cos = rcos(-angle);
-    m->m[2][0] = sin;
-    m->m[0][0] = cos;
-    m->m[1][1] = 4096;
-    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -3254,8 +1827,61 @@ __asm__(".globl func_801AF668\nfunc_801AF668:\n\t.word 0x27BDFF88\n\t.word 0xAFB
 
 __asm__(".globl func_801AFC88\nfunc_801AFC88:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB00010\n\t.word 0x00E08021\n\t.word 0x3C04801F\n\t.word 0x2484FFE4\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x24060474\n\t.word 0xAFB20018\n\t.word 0x8FB2003C\n\t.word 0xAFBF0020\n\t.word 0x0C0684BF\n\t.word 0x00403821\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0xAC530074\n\t.word 0xAC500078\n\t.word 0xA4510080\n\t.word 0xA4520082\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
-__asm__(".globl func_801AFD00\nfunc_801AFD00:\n\t.word 0x27BDFF88\n\t.word 0xAFB00070\n\t.word 0x00808021\n\t.word 0xAFBF0074\n\t.word 0x0C068308\n\t.word 0x27A40010\n\t.word 0x86050062\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C068385\n\t.word 0x27A40010\n\t.L801AFD30:\n\t.word 0x86050060\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0x00000000\n\t.word 0x0C068321\n\t.word 0x27A40010\n\t.L801AFD48:\n\t.word 0x86050064\n\t.word 0x00000000\n\t.word 0x10A00004\n\t.word 0x27A40010\n\t.word 0x0C0683E8\n\t.word 0x27A40010\n\t.word 0x27A40010\n\t.L801AFD64:\n\t.word 0x0C010159\n\t.word 0x26050050\n\t.word 0x3C04800F\n\t.word 0x8602001C\n\t.word 0x248402C8\n\t.word 0xAFA20024\n\t.word 0x8602001E\n\t.word 0x27A50010\n\t.word 0xAFA20028\n\t.word 0x86020020\n\t.word 0x00A03021\n\t.word 0x0C00FF09\n\t.word 0xAFA2002C\n\t.word 0x3C02801F\n\t.word 0x24429D14\n\t.word 0xAFA20058\n\t.word 0x96020086\n\t.word 0x00000000\n\t.word 0xA7A20064\n\t.word 0x8E02007C\n\t.word 0x00000000\n\t.word 0xAFA20054\n\t.word 0x8A020073\n\t.word 0x9A020070\n\t.word 0x00000000\n\t.word 0xABA2004B\n\t.word 0xBBA20048\n\t.word 0x9602008C\n\t.word 0x00000000\n\t.word 0xA7A2005C\n\t.word 0x9602008E\n\t.word 0x00000000\n\t.word 0xA7A2005E\n\t.word 0x96020090\n\t.word 0x27A60010\n\t.word 0xA7A20060\n\t.word 0x96020092\n\t.word 0x26040094\n\t.word 0xA7A20062\n\t.word 0x96020080\n\t.word 0x3C05801B\n\t.word 0xA7A20066\n\t.word 0x96020088\n\t.word 0x24A5EE50\n\t.word 0x0C06BD9A\n\t.word 0xA7A20068\n\t.word 0x8FBF0074\n\t.word 0x8FB00070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x130 */
+typedef struct {
+    MATRIX m;
+    u8 pad20[0x18];
+    s32 unk38;
+    u8 pad3C[0x8];
+    s32 unk44;
+    s32 *dispatch;
+    u16 unk4C;
+    u16 unk4E;
+    u16 unk50;
+    u16 unk52;
+    u16 unk54;
+    u16 unk56;
+    u16 unk58;
+    u8 pad58[6]; // frame space needed for the original stack layout
+} DrawWork;
 
+extern s32 func_801AF668(void *, s32 *, s32 *);
+extern s32 func_801AEE50;
+extern s32 D_801E9D14;
+
+s32 func_801AFD00(u8 *arg0) {
+    DrawWork work;
+    s16 rot;
+
+    func_801A0C20((u16 *)&work.m);
+    rot = *(s16 *)(arg0 + 0x62);
+    if (rot != 0) {
+        func_801A0E14(&work.m, rot);
+    }
+    rot = *(s16 *)(arg0 + 0x60);
+    if (rot != 0) {
+        func_801A0C84(&work.m, rot);
+    }
+    rot = *(s16 *)(arg0 + 0x64);
+    if (rot != 0) {
+        func_801A0FA0(&work.m, rot);
+    }
+    ScaleMatrix(&work.m, (VECTOR *)(arg0 + 0x50));
+    work.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    work.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    work.m.t[2] = *(s16 *)(arg0 + 0x20);
+    CompMatrix(&D_800F02C8, &work.m, &work.m);
+    work.dispatch = &D_801E9D14;
+    work.unk54 = *(u16 *)(arg0 + 0x86);
+    work.unk44 = *(s32 *)(arg0 + 0x7C);
+    memcpy(&work.unk38, arg0 + 0x70, 4);
+    work.unk4C = *(u16 *)(arg0 + 0x8C);
+    work.unk4E = *(u16 *)(arg0 + 0x8E);
+    work.unk50 = *(u16 *)(arg0 + 0x90);
+    work.unk52 = *(u16 *)(arg0 + 0x92);
+    work.unk56 = *(u16 *)(arg0 + 0x80);
+    work.unk58 = *(u16 *)(arg0 + 0x88);
+    func_801AF668(arg0 + 0x94, &func_801AEE50, (s32 *)&work);
+}
 extern void *memcpy(void *, const void *, unsigned int);
 
 typedef struct {
@@ -3339,7 +1965,7 @@ __asm__(".globl func_801AFF5C\nfunc_801AFF5C:\n\t.word 0x27BDFF88\n\t.word 0xAFB
 __asm__(".globl func_801AFFC0\nfunc_801AFFC0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x8E110458\n\t.word 0x0C06BC83\n\t.word 0x26050094\n\t.word 0x02202021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2607001C\n\t.word 0x02002021\n\t.word 0x24021000\n\t.word 0xA600001E\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C06BF40\n\t.word 0xAE020050\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
 
 void func_801B0040(u8 *a) {
-    extern s32 func_801AFD00(void);
+    extern s32 func_801AFD00();
     if (!func_801AFD00()) {
         *(u16 *)(a + 0x26) |= 1;
         *(u8 *)(a + 0x29) += 1;
@@ -3432,57 +2058,6 @@ typedef struct {
     s16 unk166;
 } UnkStruct;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern u8 * D_801E8B84;
 extern UnkStruct * D_801E8B80;
 void func_801B0380(void) {
@@ -3509,181 +2084,28 @@ void func_801B0424(void) {
 }
 
 extern UnkStruct *D_801E8B80;
+
 void func_801B0458(void) {
     D_801E8B80->unk164 = 0;
 }
+
 void func_801B0468(void) {
     D_801E8B80->unk164 = 0;
 }
+
 void func_801B0478(void) {
     D_801E8B80->unk164 = 0;
 }
+
 void func_801B0488(void) {
     D_801E8B80->unk164 = 0;
 }
+
 void func_801B0498(void) {
     D_801E8B80->unk164 = 0;
 }
+
 void func_801B04A8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-
-void func_801B04B8(void) {
-    D_801E8B80->unk164 = 0;
-}
-
-void func_801B04B8(void) {
     D_801E8B80->unk164 = 0;
 }
 
@@ -3707,90 +2129,6 @@ s32 func_801B04D8(s32 arg0) {
 extern s32 D_801E0570;
 extern s32 D_801E8A04;
 extern s32 D_801E8A14;
-void func_801B052C(void) {
-    D_801E8B84 = (u8 *)&D_801E0570;
-    D_801E8B80 = (UnkStruct *)&D_801E8A14;
-    func_801A1E0C(&D_801E8A14, 0x16C);
-    D_801E8B80->unk100 = D_801E8A04;
-    D_801E8A04 += 0xA000;
-    D_801E8B80->unk114 = 0x801F2000;
-    D_801E8B80->unk118 = 0x801F2000;
-    D_801E8B80->unk11C = 0x801F2000;
-    D_801E8B80->unk120 = 0x801F2000;
-    D_801E8B80->unk104 = 0x801F2000;
-    D_801E8B80->unk108 = 0x801F2000;
-    D_801E8B80->unk10C = 0x801F2000;
-    D_801E8B80->unk110 = 0x801F2000;
-    D_801E8B80->unk124 = 0x801F2000;
-    D_801E8B80->unk128 = 0x801F8A74;
-    D_801E8B80->unk12C = 0x801F2000;
-    D_801E8B80->unk130 = 0x801F2000;
-    D_801E8B80->unk134 = 0x801F2000;
-    D_801E8B80->unk138 = 0x801F2000;
-    D_801E8B80->unk13C = 0x801F2000;
-    D_801E8B80->unk140 = 0x801F2000;
-    D_801E8B80->unk144 = 0x801F40A4;
-    D_801E8B80->unk148 = 0x801F6B44;
-    D_801E8B80->unk14C = 0x801F2000;
-    D_801E8B80->unk150 = 0x801F2000;
-    D_801E8B80->unk154 = 0x801F2000;
-    D_801E8B80->unk158 = 0x801F2000;
-    D_801E8B80->unk15C = 0x801F2000;
-    D_801E8B80->unk160 = 0x801F2000;
-    D_801E8B80->unk164 = 0;
-    D_801E8B80->unk166 = 0;
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
-}
-
 
 void func_801B052C(void) {
     D_801E8B84 = (u8 *)&D_801E0570;
@@ -4376,38 +2714,6 @@ extern func_801B3340_OpTable D_801B5FBC;
 
 s32 func_801B3340(u8 *arg0) {
     func_801B3340_OpTable t = D_801B5FBC;
-    entity->pos.vx = 0;
-    for (i = 0; i < 4; i++) {
-        tint->level = entity->pos.vx;
-        tint->b = 0;
-        tint->g = 0;
-        tint->r = 0;
-        tint++;
-    }
-    entity->pc++;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     t.f[arg0[0x29]](arg0);
     (*(u16 *)(arg0 + 0x24))++;
@@ -4435,35 +2741,6 @@ void func_801B33FC(EffectEntity *entity) {
     }
     entity->pc++;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void func_801B3448(EffectEntity *arg0) {
     BattleTint *tint = D_800EF738;
@@ -4550,1182 +2827,6 @@ typedef struct {
 } HandlerTable088;
 
 extern HandlerTable088 D_801B6010;
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
-
-void func_801A588C(EffectEntity *entity);
-
-s32 func_801B36E4(u8 *arg0) {
-    EffectEntity *entity = (EffectEntity *)arg0;
-    HandlerTable088 handlers = D_801B6010;
-    SVECTOR top;
-
-    ((EffectHandler *)&handlers)[entity->pc](entity);
-    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
-    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
-    *(s32 *)(arg0 + 0x34) = -top.vy;
-    func_801A588C(entity);
-    entity->unk024++;
-    if (entity->flags & EFFECT_FLAG_STOP) {
-        if (entity->wait != 0) {
-            return 0;
-        }
-        func_801A12D4(arg0);
-        return 2;
-    }
-    return 0;
-}
-
 
 void func_801A588C(EffectEntity *entity);
 
@@ -6000,7 +3101,48 @@ extern FT801B46A8 D_801B605C;
 extern u8 D_801F0104;
 extern void *func_801B250C(u8 *, s32, void *);
 
-__asm__(".globl func_801B4798\nfunc_801B4798:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x3C05801F\n\t.word 0x24A50B04\n\t.word 0xAFB20018\n\t.word 0x26320030\n\t.word 0x3C06801E\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x9222002C\n\t.word 0x24C66D9C\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x02028021\n\t.word 0x3C02801B\n\t.word 0x8C42614C\n\t.word 0x02002021\n\t.word 0x0C02CED5\n\t.word 0xAC510018\n\t.word 0x02002021\n\t.word 0x0C030AAC\n\t.word 0x24050001\n\t.word 0x8A02001F\n\t.word 0x9A02001C\n\t.word 0x8A030023\n\t.word 0x9A030020\n\t.word 0xAA22004F\n\t.word 0xBA22004C\n\t.word 0xAA230053\n\t.word 0xBA230050\n\t.word 0x02202021\n\t.word 0x96420020\n\t.word 0x00002821\n\t.word 0x24421200\n\t.word 0x0C06C8F7\n\t.word 0xA6420020\n\t.word 0x92230029\n\t.word 0x2402FF00\n\t.word 0xA6220128\n\t.word 0x24021000\n\t.word 0xAE22011C\n\t.word 0xAE220118\n\t.word 0xAE220114\n\t.word 0x24630001\n\t.word 0xA2230029\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE8 */
+s32 func_801B46A8(u8 *arg0) {
+    FT801B46A8 table;
+
+    table = D_801B605C;
+    table.f[arg0[0x29]](arg0);
+    if (!(*(u16 *)(arg0 + 0x26) & 4)) {
+        D_801E9AA4 = func_801B250C(arg0, (s32)&D_801F0104, D_801E9AA4);
+    }
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A12D4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
+extern void func_800B3B54(void *a, void *b, void *c);
+extern void func_800C2AB0(BattleEffectSlot *, s32);
+extern void func_801B23DC(u8 *a, s16 b);
+extern void *D_801B614C;
+extern u8 D_801F0B04[];
+extern u8 D_801E6D9C[];
+
+void func_801B4798(u8 *arg0) {
+    BattleEffectSlot *slot = &D_800EF2D0[arg0[0x2C]];
+    u8 *sub = arg0 + 0x30;
+
+    *(u8 **)((u8 *)D_801B614C + 0x18) = arg0;
+    func_800B3B54(slot, D_801F0B04, D_801E6D9C);
+    func_800C2AB0(slot, 1);
+    *(SVECTOR *)(arg0 + 0x4C) = slot->pos;
+    *(u16 *)(sub + 0x20) += 0x1200;
+    func_801B23DC(arg0, 0);
+    *(s16 *)(arg0 + 0x128) = -0x100;
+    *(u32 *)(arg0 + 0x11C) = 0x1000;
+    *(u32 *)(arg0 + 0x118) = 0x1000;
+    *(u32 *)(arg0 + 0x114) = 0x1000;
+    arg0[0x29]++;
+}
 
 __asm__(".globl func_801B4880\nfunc_801B4880:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9223002C\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x0C06C92B\n\t.word 0x00438021\n\t.word 0x86220024\n\t.word 0x00000000\n\t.word 0x2842000B\n\t.word 0x14400007\n\t.word 0x02002021\n\t.word 0x0C030AAC\n\t.word 0x24050002\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L801B48EC:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
@@ -6087,414 +3229,6 @@ void func_801B4D70(u8 *arg0) {
     }
 }
 
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
-
-    if (func_801A0354(5) != 0) {
-        *(u16 *)(arg0 + 0x13A) = 0;
-        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
-        func_801B2264(arg0, 0);
-        func_801B23DC(arg0, 5);
-        func_800C2AB0(slot, 4);
-        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
-        arg0[0x29]++;
-    }
-}
-
 func_801B4E30(u8 *arg0) {
     if (func_801B24AC(arg0) == 1) {
         func_801B23DC(arg0, 6);
@@ -6545,57 +3279,6 @@ extern s32 func_801A028C(s32);
 void func_801B52A8(u8 *a) {
     if (func_801A028C(2)) {
         a[0x29] += 0x1;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }
 
@@ -6782,7 +3465,18 @@ void func_801B5B08(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801B5B60\nfunc_801B5B60:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x14400013\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400009\n\t.word 0x24620001\n\t.word 0xA082002A\n\t.word 0x9082002E\n\t.word 0x90830029\n\t.word 0x24420001\n\t.word 0x2463FFFF\n\t.word 0xA082002E\n\t.word 0x0806D6EE\n\t.word 0xA0830029\n\t.L801B5BA8:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801B5BB8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+static void func_801B5B60(EffectEntity *entity) {
+    if (entity->unk063 != 0) {
+        return;
+    }
+    if (entity->unk02A < entity->unk058) {
+        entity->unk02A++;
+        entity->unk02E++;
+        entity->pc--;
+    } else {
+        entity->pc++;
+    }
+}
 
 void func_801B5BC0(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
@@ -6805,12 +3499,6 @@ void func_801B5BFC(s32 a) {
     extern u8 D_801B7148[];
     func_800B2FF8(D_801B7148, a + 0x62);
     *(u8 *)(a + 0x29) += 1;
-}
-
-void func_801B5C40(UnkStruct62 *arg0) {
-    if (arg0->unk62 != 0) {
-        arg0->unk29 = arg0->unk29 + 1;
-    }
 }
 
 typedef struct {
