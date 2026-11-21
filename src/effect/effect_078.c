@@ -963,6 +963,12 @@ void func_801A4198(s16 *out, s16 *a, s16 *b) {
     out[2] = func_801A4108(a[2], b[2]);
 }
 
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
+}
+
 s32 func_801A4108(s16 arg0, s16 arg1) {
     s32 half = arg1 / 2;
     s32 v = func_801A3D90(-half, half) + arg0;
@@ -1131,9 +1137,42 @@ check:
     return result;
 }
 
+    }
+    D_801D3542 = var_s0;
+    return result;
+}
+
 void func_801A5BA8(u8 *arg0, u8 *arg1) {
     if (arg1[0x30] == 1) {
         func_801A6804(arg0, arg1[0x31], *(u8 *)(arg0 + 0x1D9));
+void func_801A5C8C(u8 *arg0) {
+    extern u8 *D_801D353C;
+    extern void func_801A483C(u8 *, u8 *);
+    extern void func_801A5044(u8 *, u8 *);
+    extern void func_801A5138(u8 *, u8 *);
+    extern void func_801A876C(u8 *);
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D353C + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A5044(arg0, step);
+        if (func_801A5BE0(arg0, step) == 0) {
+            func_801A483C(arg0, step);
+            func_801A5138(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A876C(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D353C + 0x16) = *(u16 *)(D_801D353C + 0x16) - 1;
+        return;
     }
 }
 

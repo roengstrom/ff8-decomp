@@ -199,6 +199,30 @@ typedef struct { s16 unk0; s16 unk2; s16 unk4; } Vec3s_B7;
 extern Vec3s_B7 D_800E3D70;
 extern Vec3s_B7 D_800E3D78;
 
+typedef struct {
+    /* 0x00 */ u8 unk0[6];
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ u8 unk8[8];
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s8 unk14;
+    /* 0x15 */ s8 unk15;
+    /* 0x16 */ s8 unk16;
+    /* 0x17 */ u8 unk17;
+} func_801952B0_entry;
+
+typedef struct {
+    /* 0x000 */ u8 unk0[0x42C];
+    /* 0x42C */ func_801952B0_entry entries[127];
+    /* 0x1014 */ u8 unk1014[0x18];
+    /* 0x102C */ func_801952B0_entry *unk102C;
+} func_801952B0_arg0;
+extern s32 rsin(s32);
+extern s32 rcos(s32);
+typedef struct { s16 unk0; s16 unk2; s16 unk4; } Vec3s_B7;
+extern Vec3s_B7 D_800E3D70;
+extern Vec3s_B7 D_800E3D78;
+
 typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;

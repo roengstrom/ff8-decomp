@@ -107,12 +107,38 @@ void func_801A2730(Unk *arg0) {
     }
 }
 
-__asm__(".globl func_801A27DC\nfunc_801A27DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFBF0024\n\t.word 0xAFB3001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8E900004\n\t.word 0x00008821\n\t.word 0x8E130000\n\t.word 0x00000000\n\t.word 0x1A600024\n\t.word 0x26100004\n\t.L801A2818:\n\t.word 0x8E030000\n\t.word 0x26100004\n\t.word 0x8E820004\n\t.word 0x00002821\n\t.word 0x00432021\n\t.word 0x84860000\n\t.word 0x00000000\n\t.word 0x18C0000B\n\t.word 0x24840002\n\t.L801A283C:\n\t.word 0x24840002\n\t.word 0x84820000\n\t.word 0x24840002\n\t.word 0x24A50001\n\t.word 0x00021840\n\t.word 0x00621821\n\t.word 0x00031840\n\t.word 0x00A6102A\n\t.word 0x1440FFF7\n\t.word 0x00832021\n\t.L801A2864:\n\t.word 0x24830003\n\t.word 0x2402FFFC\n\t.word 0x00622024\n\t.word 0x94820000\n\t.word 0x24840002\n\t.word 0x26310001\n\t.word 0xA6420004\n\t.word 0x94820000\n\t.word 0x2484000A\n\t.word 0xAE440000\n\t.word 0x02402021\n\t.word 0x0C0689CC\n\t.word 0xA6420006\n\t.word 0x0233102A\n\t.word 0x1440FFDE\n\t.word 0x00000000\n\t.L801A28A4:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+void func_801A27DC(s32 *arg0, Unk *arg1) {
+    s32 *p = *(s32 **)((u8 *)arg0 + 4);
+    s32 count = *p++;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < count; i++) {
+        u16 *src = (u16 *)((u8 *)*(s32 **)((u8 *)arg0 + 4) + *p++);
+        s32 n = *(s16 *)src++;
+        s32 v;
+
+        for (j = 0; j < n; j++) {
+            s32 val;
+            src++;
+            val = *(s16 *)src++;
+            src += val * 3;
+        }
+
+        src = (u16 *)(((u32)src + 3) & ~3);
+        arg1->unk4 = *src++;
+        v = *src;
+        src += 5;
+        arg1->unk6 = v;
+        arg1->unk0 = (u8 *)src;
+        func_801A2730(arg1);
+    }
+}
 
 void func_801A28C8(u8 *arg0) {
     extern s32 func_800B3698(s32);
     extern void func_800B36B8(s32);
-    extern s32 func_801A27DC(s32, s32);
+    extern void func_801A27DC(s32 *, Unk *);
     u8 *p = arg0 + 0x60;
     s32 v = func_800B3698(8);
     func_801A27DC(*(u32 *)(p + 4), v);

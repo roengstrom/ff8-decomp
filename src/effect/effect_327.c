@@ -60,6 +60,7 @@ void func_80190294(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_8019031C(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -72,6 +73,7 @@ void func_8019034C(s32 arg0) {
         func_800BCF6C(s1, s2, *(u8 *)s2);
     }
 }
+
 
 
 
@@ -595,6 +597,22 @@ s32 func_80196B88(FrameAdvanceEnt *e) {
     e->frame++;
     return ((s16)e->frame >= e->limit) << 1;
 }
+
+s32 func_80196C38(FrameAdvanceEnt *e) {
+    s32 q = e->value / e->limit;
+
+    func_800C6DB4(e->value - q * e->frame, 0);
+    if (D_800EEC5C & 0x201) {
+        return 0;
+    }
+    e->frame++;
+    if ((s16)e->frame < e->limit) {
+        return 0;
+    }
+    func_800C6DB4(0, 0);
+    return 2;
+}
+
 
 s32 func_80196C38(FrameAdvanceEnt *e) {
     s32 q = e->value / e->limit;
