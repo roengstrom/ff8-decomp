@@ -254,6 +254,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1313,6 +1319,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A66E4(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1487,6 +1495,11 @@ check:
     }
     D_801D8B0E = var_s0;
     return result;
+}
+
+s32 func_801A8F54(s32, u8, u8);
+extern void func_801AAE28(void *, u16);
+
 }
 
 s32 func_801A8F54(s32, u8, u8);
@@ -2653,7 +2666,6 @@ s32 func_801AD498(u8 *arg0) {
 extern void func_801ACE64(void *, void *, void *);
 extern s32 func_801AC6E8;
 extern s32 D_801D92F0;
-
 s32 func_801AD498(u8 *arg0) {
     Work sp10;
 
@@ -3078,6 +3090,8 @@ s32 func_801AE6F4(u8 *arg0) {
         }
     }
     return 0;
+}
+
 }
 
 }

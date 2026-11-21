@@ -675,6 +675,16 @@ void func_801A12AC(u8 *arg0, u8 *arg1, u8 *arg2) {
 
 
 
+    return diff / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
+
 s32 func_801A12FC(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 a = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
@@ -1029,6 +1039,39 @@ check:
     return result;
 }
 
+    }
+    D_801D26BE = var_s0;
+    return result;
+}
+
+void func_801A5328(u8 *arg0) {
+    extern u8 *D_801D26B8;
+    extern void func_801A3EEC(u8 *, u8 *);
+    extern void func_801A46F4(u8 *, u8 *);
+    extern void func_801A47E8(u8 *, u8 *);
+    extern void func_801A7DB0(u8 *);
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D26B8 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A46F4(arg0, step);
+        if (func_801A527C(arg0, step) == 0) {
+            func_801A3EEC(arg0, step);
+            func_801A47E8(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A7DB0(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D26B8 + 0x16) = *(u16 *)(D_801D26B8 + 0x16) - 1;
+        return;
     }
     D_801D26BE = var_s0;
     return result;

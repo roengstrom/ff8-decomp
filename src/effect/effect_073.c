@@ -624,6 +624,9 @@ void func_801A36D4(u8 *arg0, u8 *arg1) {
 void func_801A36D4(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A36D4(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A3568(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
@@ -1091,6 +1094,12 @@ void func_801A4198(s16 *out, s16 *a, s16 *b) {
     out[2] = func_801A4108(a[2], b[2]);
 }
 
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
+}
+
 s32 func_801A4108(s16 arg0, s16 arg1) {
     s32 half = arg1 / 2;
     s32 v = func_801A3D90(-half, half) + arg0;
@@ -1261,6 +1270,31 @@ extern void *func_801A67F0(s32, s32, s32);
 }
 
 extern void *func_801A67F0(s32, s32, s32);
+    }
+    D_801D5082 = var_s0;
+    return result;
+}
+
+extern void *func_801A67F0(s32, s32, s32);
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D507C__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A5044__b5(arg0, step);
+        if (func_801A5BCC__b5(arg0, step) == 0) {
+            func_801A483C__b5(arg0, step);
+            func_801A5138__b5(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A8700__b5(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D507C__b5 + 0x16) = *(u16 *)(D_801D507C__b5 + 0x16) - 1;
+        return;
     }
     D_801D5082 = var_s0;
     return result;
@@ -1807,6 +1841,21 @@ typedef struct {
 void func_801AA0BC(u8 *arg0) {
     s32 v0;
     BattleEffectSlot *slot;
+
+    if (arg0[0x28] != 0) return;
+    D_801D5074 = D_801D4DD4;
+    v0 = D_801D4DD4 + 0xEC4;
+    D_801D4DD4 = v0;
+    D_801D5078 = v0;
+    D_801D4DD4 = v0 + 0x10680;
+    func_801A9654();
+    func_801A3248(D_801D5064, func_801A9B94, 0x40, arg0);
+    slot = &D_800EF2D0[arg0[0x2C]];
+    func_800B3B54((u8 *)slot, D_801D5B34, D_801AA6D8);
+    func_800C2AB0((u8 *)slot, 1);
+    arg0[0x29]++;
+}
+
 
     if (arg0[0x28] != 0) return;
     D_801D5074 = D_801D4DD4;
