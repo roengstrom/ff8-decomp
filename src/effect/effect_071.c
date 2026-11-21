@@ -284,6 +284,8 @@ void func_801A1118(u8 *arg0, u8 *arg1) {
 }
     memcpy(arg1, p + 0x40, 8);
 }
+    memcpy(arg1, p + 0x40, 8);
+}
 
     memcpy(arg1, p + 0x40, 8);
 }
@@ -446,6 +448,8 @@ __asm__(".globl func_801A1A68\nfunc_801A1A68:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
         r = arg0 - r;
     }
     return r;
+}
+
 }
 
 }

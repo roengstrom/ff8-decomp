@@ -214,6 +214,10 @@ void func_801A2C90(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
 void func_801A2C60(u8 *arg0, u8 *arg1) {
+void func_801A2C90(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
+void func_801A2C60(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x38, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
@@ -895,6 +899,7 @@ void func_801A48A8(u8 *arg0) {
 
 
 
+
     temp_v0 = *(u16 *)(arg0 + 0x50) - 0x200;
     *(u16 *)(arg0 + 0x50) = temp_v0;
     if ((temp_v0 << 0x10) <= 0) {
@@ -941,6 +946,7 @@ void func_801A4A14(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x50) = 0;
+
 
 
 
@@ -1066,6 +1072,7 @@ void func_801A53B4(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x46) = 0;
+
 
 
 
@@ -1265,7 +1272,41 @@ __asm__(".globl func_801A63F0\nfunc_801A63F0:\n\t.word 0x00805821\n\t.word 0xA56
 
 __asm__(".globl func_801A64BC\nfunc_801A64BC:\n\t.word 0x3C03800F\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400006\n\t.word 0x2465F738\n\t.word 0x90820029\n\t.word 0x24031000\n\t.word 0xA483001C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A64F8:\n\t.word 0x24060003\n\t.L801A64FC:\n\t.word 0x9482001C\n\t.word 0x24C6FFFF\n\t.word 0xA4A20002\n\t.word 0x04C1FFFC\n\t.word 0x24A5002C\n\t.word 0x00003021\n\t.word 0x3C09800E\n\t.word 0x25283D10\n\t.word 0x3C02801E\n\t.word 0x2447E328\n\t.word 0x3C02800F\n\t.word 0x2445F2D0\n\t.L801A652C:\n\t.word 0x8CE20000\n\t.word 0x00000000\n\t.word 0x14400022\n\t.word 0x00000000\n\t.word 0x91233D10\n\t.word 0x8482001C\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A655C:\n\t.word 0x00021303\n\t.word 0x00621023\n\t.word 0xA0A20028\n\t.word 0x91030001\n\t.word 0x8482001C\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A6588:\n\t.word 0x00021303\n\t.word 0x00621023\n\t.word 0xA0A20029\n\t.word 0x91030002\n\t.word 0x8482001C\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A65B4:\n\t.word 0x00021303\n\t.word 0x00621023\n\t.word 0xA0A2002A\n\t.L801A65C0:\n\t.word 0x24E70004\n\t.word 0x24C60001\n\t.word 0x28C20007\n\t.word 0x1440FFD7\n\t.word 0x24A5009C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
 
-__asm__(".globl func_801A65DC\nfunc_801A65DC:\n\t.word 0x3C02800F\n\t.word 0x2443F738\n\t.word 0x00002821\n\t.word 0x2406FDFF\n\t.L801A65EC:\n\t.word 0x8C620000\n\t.word 0x24A50001\n\t.word 0x00461024\n\t.word 0xAC620000\n\t.word 0x28A20004\n\t.word 0x1440FFFA\n\t.word 0x2463002C\n\t.word 0x00002821\n\t.word 0x24080001\n\t.word 0x24070080\n\t.word 0x3C02800F\n\t.word 0x2443F2D0\n\t.word 0x3C02801E\n\t.word 0x2446E328\n\t.L801A6624:\n\t.word 0x8CC20000\n\t.word 0x00000000\n\t.word 0x14480008\n\t.word 0x00000000\n\t.word 0x94620000\n\t.word 0xA067002A\n\t.word 0xA0670029\n\t.word 0xA0670028\n\t.word 0xA060002B\n\t.word 0x08069997\n\t.word 0x34420020\n\t.L801A6650:\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x34420024\n\t.L801A665C:\n\t.word 0xA4620000\n\t.word 0x2463009C\n\t.word 0x24A50001\n\t.word 0x28A20007\n\t.word 0x1440FFED\n\t.word 0x24C60004\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0xB4 */
+extern u32 D_801DE328[];
+
+typedef struct { u8 pad[0x26]; u16 unk26; u8 pad2[0x29 - 0x28]; u8 unk29; } func_801A65DC_entity;
+
+void func_801A65DC(func_801A65DC_entity *arg0) {
+    u32 *p;
+    s32 i;
+    s32 mask;
+    BattleEffectSlot *slots;
+    u32 *q;
+    u8 val;
+    s32 one;
+    for (p = (u32 *)D_800EF738, i = 0, mask = ~0x200; i < 4; i++, p += 11) *p &= mask;
+    i = 0;
+    one = 1;
+    val = 0x80;
+    slots = D_800EF2D0;
+    q = D_801DE328;
+    for (i = 0; i < 7; i++, q++) {
+        u16 v;
+        if (*q == one) {
+            v = slots->flags | 0x20;
+            *((volatile u8 *)&slots->unk028 + 2) = val;
+            *((volatile u8 *)&slots->unk028 + 1) = val;
+            *((volatile u8 *)&slots->unk028 + 0) = val;
+            *((volatile u8 *)&slots->unk028 + 3) = 0;
+        } else {
+            v = slots->flags | 0x24;
+        }
+        slots->flags = v;
+        slots++;
+    }
+    arg0->unk26 |= 1;
+    arg0->unk29++;
+}
 
 void func_801A6690(void) {
 }

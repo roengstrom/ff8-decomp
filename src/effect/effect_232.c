@@ -131,6 +131,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801D99D8;
     extern s32 D_801D99F4;
@@ -400,6 +401,11 @@ extern u8 *D_801D99D4;
 s32 func_801A2194(s16, s16, s16, s16);
 s32 func_801A247C(u8 *, s32);
 s32 ApplyMatrixLV(s32, s16 *, u8 *);
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801D99D4;
+    s32 temp_v0;
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
     s32 a2v = arg2;
@@ -1596,6 +1602,7 @@ void func_801A7EBC(void) {
 
 
 
+
 extern s32 D_801D99F4;
 
 void func_801A7EFC(void) {
@@ -1702,6 +1709,7 @@ void func_801A80DC(void) {
     }
     D_801D99F4__w3alias += 2;
 }
+
 
 
 
@@ -1999,6 +2007,23 @@ void func_801AA14C(void) {
     D_801D99F4 += 2;
 }
 
+
+void func_801AA19C(void) {
+    s32 new_var2;
+    func_801AA19C_State *src = (func_801AA19C_State *)func_801A11DC(*(s16 *)(D_801D99F4 + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801D99F4;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801AA19C_State *)D_801D99F0)->unk5C;
+    ((func_801AA19C_State *)D_801D99F0)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801AA19C_State *)D_801D99F0)->unk60;
+    ((func_801AA19C_State *)D_801D99F0)->unk78 = new_var2 / divisor;
+    ((func_801AA19C_State *)D_801D99F0)->unk7C = (new_var2 = src->unk64 - ((func_801AA19C_State *)D_801D99F0)->unk64) / divisor;
+    script += 6;
+    D_801D99F4 = (s32)script;
+}
 
 typedef struct {
     u8 pad0[0x5C];

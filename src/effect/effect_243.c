@@ -1962,6 +1962,23 @@ void func_801A9418(void) {
     s16 div;
     u8 *dst;
     s32 diff;
+void func_801A9528(void) {
+    s32 new_var2;
+    func_801A9528_State *src = (func_801A9528_State *)func_801A11DC__c1(*(u16 *)((u8 *)D_801CCF78__c1 + 0x14));
+    s32 new_var;
+    u8 *script = (u8 *)D_801CCF7C__c1;
+    s16 divisor = *(s16 *)(script + 2);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801A9528_State *)D_801CCF78__c1)->unk5C;
+    ((func_801A9528_State *)D_801CCF78__c1)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801A9528_State *)D_801CCF78__c1)->unk60;
+    ((func_801A9528_State *)D_801CCF78__c1)->unk78 = new_var2 / divisor;
+    ((func_801A9528_State *)D_801CCF78__c1)->unk7C = (new_var2 = src->unk64 - ((func_801A9528_State *)D_801CCF78__c1)->unk64) / divisor;
+    script += 4;
+    D_801CCF7C__c1 = (s32)script;
+}
+
 
     ret = (u8 *)func_801A11DC(*(s16 *)((u8 *)D_801CCF7C + 2));
     div = *(s16 *)((u8 *)D_801CCF7C + 4);
@@ -2381,6 +2398,7 @@ void func_801AB0F0(void) {
     func_801A114C(*(u8 *)(*(u32 *)0x801CCF60 + 0x42));
     D_801CCF7C += 2;
 }
+
 
 
 

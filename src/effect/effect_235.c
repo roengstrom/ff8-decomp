@@ -122,6 +122,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801E4F70;
     extern s32 D_801E4F8C;
@@ -220,6 +221,7 @@ check:
     i++;
     goto loop;
 }
+
 
 
 
@@ -468,6 +470,11 @@ s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s32 a2v = arg2;
     u8 **pp = &D_801E4F6C;
     s32 temp_v0;
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801E4F6C;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -593,6 +600,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801E4F6C + 0xE0);
     SetTransMatrix(D_801E4F6C + 0xE0);
 }
+
 
 
 
@@ -1623,6 +1631,7 @@ void func_801A8230(void) {
 
 
 
+
 extern s32 D_801E4F8C;
 
 void func_801A8270(void) {
@@ -1715,6 +1724,18 @@ extern u8 *D_801E4F8C__b3w7 __asm__("D_801E4F8C");
 
 void func_801A8450(void) {
     u16 flags = *(u16 *)(D_801E4F70__b3w7 + 0x4A);
+
+    if (flags & 0x8000) {
+        *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801E4F74__b3w7 + 0xC0));
+    } else if (flags & 0x1000) {
+        *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(D_801E4F8C__b3w7 + 2);
+        D_801E4F8C__b3w7 += 2;
+    } else {
+        *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(D_801E4F7C__b3w7 + 0x48);
+    }
+    D_801E4F8C__b3w7 += 2;
+}
+
 
     if (flags & 0x8000) {
         *(u8 *)(D_801E4F88__b3w7 + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801E4F74__b3w7 + 0xC0));
@@ -2296,6 +2317,23 @@ void func_801AA4C0(void) {
 }
 
 
+void func_801AA510(void) {
+    s32 new_var2;
+    func_801AA510_State *src = (func_801AA510_State *)func_801A11DC(*(s16 *)(D_801E4F8C + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801E4F8C;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801AA510_State *)D_801E4F88)->unk5C;
+    ((func_801AA510_State *)D_801E4F88)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801AA510_State *)D_801E4F88)->unk60;
+    ((func_801AA510_State *)D_801E4F88)->unk78 = new_var2 / divisor;
+    ((func_801AA510_State *)D_801E4F88)->unk7C = (new_var2 = src->unk64 - ((func_801AA510_State *)D_801E4F88)->unk64) / divisor;
+    script += 6;
+    D_801E4F8C = (s32)script;
+}
+
 typedef struct {
     u8 pad0[0x5C];
     s32 unk5C;
@@ -2678,6 +2716,7 @@ void func_801AC078(void) {
     *(u8 *)((u8 *)D_801E4F88 + 0xDE) = b & ~(v >> 9);
     D_801E4F8C += 2;
 }
+
 
 
 
