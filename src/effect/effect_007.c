@@ -642,6 +642,9 @@ void func_801A34FC(u8 *arg0, u8 *arg1) {
 void func_801A34FC(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A34FC(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     memcpy(arg1, p + 0x40, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -761,6 +764,12 @@ s32 func_801A39F4(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1281,11 +1290,27 @@ void func_801A5B80(u8 *arg0, u8 *arg1) {
 
 s32 func_801A5BB8(u8 *particle, u8 *step) {
     switch (*(u8 *)(step + 0x1E)) {
+void func_801A5C64(u8 *arg0) {
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D7C9C__b6007 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
     case 0:
         if (*(u8 *)(particle + 0x1D2) != 1) {
             return 0;
+        func_801A5030__b6007(arg0, step);
+        if (func_801A5BB8__b6007(arg0, step) == 0) {
+            func_801A4828__b6007(arg0, step);
+            func_801A5124__b6007(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
         }
         break;
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
     case 1:
         (*(s16 *)(particle + 0x1C8))--;
         if (*(s16 *)(particle + 0x1C8) >= 0) {
@@ -1304,6 +1329,10 @@ s32 func_801A5BB8(u8 *particle, u8 *step) {
         break;
     default:
         return 0;
+        func_801A86EC__b6007(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D7C9C__b6007 + 0x16) = *(u16 *)(D_801D7C9C__b6007 + 0x16) - 1;
+        return;
     }
     func_801A5B80(particle, step);
     return 1;

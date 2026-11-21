@@ -337,6 +337,9 @@ void func_801A10D0(u8 *arg0, u8 *arg1) {
 void func_801A10D0(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A10D0(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x38, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
         return;
@@ -434,6 +437,12 @@ s32 func_801A1598(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -911,11 +920,23 @@ typedef struct { u8 pad[0x1E]; u8 kind; } EffectPoseStep;
 
 static s32 func_801A5518(EffectParticle *particle, EffectPoseStep *step) {
     switch (step->kind) {
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801DAAA4__mode + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
     case 0:
         if (particle->unk1D2 != 1) {
             return 0;
+        func_801A4990(arg0, step);
+        if (func_801A5518((EffectParticle *)arg0, (EffectPoseStep *)step) == 0) {
+            func_801A4188(arg0, step);
+            func_801A4A84(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
         }
         break;
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
     case 1:
         particle->unk1C8--;
         if (particle->unk1C8 >= 0) {
@@ -934,6 +955,10 @@ static s32 func_801A5518(EffectParticle *particle, EffectPoseStep *step) {
         break;
     default:
         return 0;
+        func_801A804C(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801DAAA4__mode + 0x16) = *(u16 *)(D_801DAAA4__mode + 0x16) - 1;
+        return;
     }
     func_801A54E0(particle, step);
     return 1;
@@ -1366,6 +1391,7 @@ void func_801A9778(u8 *arg0, u8 *arg1) {
         *counter = 0;
     }
 }
+
 
 
 

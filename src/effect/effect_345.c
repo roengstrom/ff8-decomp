@@ -198,6 +198,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -757,6 +763,15 @@ void func_801A169C(u8 *arg0, u8 *arg1) {
 void func_801A1868(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A169C(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
+}
+
+void func_801A1868(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
     memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x40, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -877,6 +892,12 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -2270,6 +2291,35 @@ s32 func_801A6ECC(s32 arg0, s32 arg1) {
 }
 
 
+void func_801A6E54(s32 *arg0, s32 *arg1, s32 *arg2) {
+    arg0[0] = func_801A6DC0(arg1[0], arg2[0]);
+    arg0[1] = func_801A6DC0(arg1[1], arg2[1]);
+    arg0[2] = func_801A6DC0(arg1[2], arg2[2]);
+void func_801A6F5C(s16 *arg0, s16 *arg1, s16 *arg2) {
+    arg0[0] = func_801A6ECC(arg1[0], arg2[0]);
+    arg0[1] = func_801A6ECC(arg1[1], arg2[1]);
+    arg0[2] = func_801A6ECC(arg1[2], arg2[2]);
+}
+
+extern s32 func_801A6B54(s32, s32);
+
+s32 func_801A6ECC(s32 arg0, s32 arg1) {
+    s32 half = (s16)arg1 / 2;
+    s32 v = func_801A6B54(-half, half) + (s16)arg0;
+
+    if (v >= 0) {
+        while (v >= 0x1000) {
+            v -= 0x1000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x1000;
+        }
+    }
+    return v;
+}
+
+
     if (v >= 0) {
         while (v >= 0x10000000) {
             v -= 0x10000000;
@@ -2927,6 +2977,49 @@ check:
     return result;
 }
 
+extern s32 func_801A9564(u8 *, u8, u8);
+
+    var_s0 = D_801DE3D2;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D_801DE3C8);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        func_801A1EBC((s32)p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D_801DE3CC__l1 + 0x16))++;
+            func_801AB438(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x3B) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x3C) {
+            var_s0++;
+        } else {
+            goto loop_1;
+        }
+    }
+check:
+    if (var_s0 >= 0x3B) {
+        var_s0 = 0;
+    }
+    D_801DE3D2 = var_s0;
+    return result;
+}
+
 extern void func_801A9564(u8 *, u8, u8);
 
 void func_801A8908(u8 *arg0, u8 *arg1) {
@@ -2937,7 +3030,54 @@ void func_801A8908(u8 *arg0, u8 *arg1) {
 
 __asm__(".globl func_801A8940\nfunc_801A8940:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x0806A277\n\t.word 0x00000000\n\t.L801A8970:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x0806A277\n\t.word 0x00000000\n\t.L801A8980:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x0806A274\n\t.word 0x00000000\n\t.L801A89A4:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801A89C0:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801A89D0:\n\t.word 0x0C06A242\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801A89DC:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
 
-__asm__(".globl func_801A89EC\nfunc_801A89EC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E42E3CC\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x0806A2AF\n\t.word 0x00000000\n\t.L801A8A3C:\n\t.word 0x02202021\n\t.word 0x0C069F6E\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06A250\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C069D6C\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C069FAB\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806A2AF\n\t.word 0xA62201CA\n\t.L801A8A84:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x0806A2AF\n\t.word 0xA62201CC\n\t.L801A8A98:\n\t.word 0x0C06AD1D\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E43E3CC\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A8ABC:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+typedef struct {
+    u8 pad000[0x16];
+    u16 unk16;
+    u8 pad018[0x224 - 0x18];
+    void **steps;
+} func_801A89EC_bank;
+
+typedef struct {
+    u8 pad000[0x170];
+    void *stream;
+    u8 pad174[0x1CA - 0x174];
+    s16 unk1CA;
+    s16 unk1CC;
+    u8 pad1CE[0x1D6 - 0x1CE];
+    u8 unk1D6;
+    u8 inUse;
+} func_801A89EC_arg0;
+
+extern func_801A89EC_bank *D_801DE3CC__u12a __asm__("D_801DE3CC");
+extern void func_801A7DB8__u12a(func_801A89EC_arg0 *, void *) __asm__("func_801A7DB8");
+extern s32 func_801A8940__u12a(func_801A89EC_arg0 *, void *) __asm__("func_801A8940");
+extern void func_801A75B0__u12a(func_801A89EC_arg0 *, void *) __asm__("func_801A75B0");
+extern void func_801A7EAC__u12a(func_801A89EC_arg0 *, void *) __asm__("func_801A7EAC");
+extern void func_801AB474__u12a(func_801A89EC_arg0 *) __asm__("func_801AB474");
+
+void func_801A89EC(func_801A89EC_arg0 *p) {
+    s16 phase = p->unk1CC;
+    void *step = D_801DE3CC__u12a->steps[p->unk1D6];
+
+    switch (phase) {
+    case 0:
+        func_801A7DB8__u12a(p, step);
+        if (func_801A8940__u12a(p, step) == 0) {
+            func_801A75B0__u12a(p, step);
+            func_801A7EAC__u12a(p, step);
+            p->unk1CA++;
+        } else {
+            p->stream = 0;
+            p->unk1CC++;
+        }
+        break;
+    case 1:
+        func_801AB474__u12a(p);
+        p->inUse = 0;
+        D_801DE3CC__u12a->unk16--;
+        break;
+    }
+}
 
 typedef struct {
     u8 pad[8];

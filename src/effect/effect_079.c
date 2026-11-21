@@ -310,6 +310,12 @@ void func_801A03D4(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1590,7 +1596,54 @@ s32 func_801A8384(u8 *particle, u8 *step) {
 }
 
 
-__asm__(".globl func_801A8430\nfunc_801A8430:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E42E744\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x0806A140\n\t.word 0x00000000\n\t.L801A8480:\n\t.word 0x02202021\n\t.word 0x0C069DFF\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06A0E1\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C069BFD\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C069E3C\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806A140\n\t.word 0xA62201CA\n\t.L801A84C8:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x0806A140\n\t.word 0xA62201CC\n\t.L801A84DC:\n\t.word 0x0C06ABD9\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E43E744\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A8500:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+typedef struct {
+    u8 pad000[0x16];
+    u16 unk16;
+    u8 pad018[0x224 - 0x18];
+    void **steps;
+} func_801A8430_bank;
+
+typedef struct {
+    u8 pad000[0x170];
+    void *stream;
+    u8 pad174[0x1CA - 0x174];
+    s16 unk1CA;
+    s16 unk1CC;
+    u8 pad1CE[0x1D6 - 0x1CE];
+    u8 unk1D6;
+    u8 inUse;
+} func_801A8430_arg0;
+
+extern func_801A8430_bank *D_801DE744__u12d __asm__("D_801DE744");
+extern void func_801A77FC__u12d(func_801A8430_arg0 *, void *) __asm__("func_801A77FC");
+extern s32 func_801A8384__u12d(func_801A8430_arg0 *, void *) __asm__("func_801A8384");
+extern void func_801A6FF4__u12d(func_801A8430_arg0 *, void *) __asm__("func_801A6FF4");
+extern void func_801A78F0__u12d(func_801A8430_arg0 *, void *) __asm__("func_801A78F0");
+extern void func_801AAF64__u12d(func_801A8430_arg0 *) __asm__("func_801AAF64");
+
+void func_801A8430(func_801A8430_arg0 *p) {
+    s16 phase = p->unk1CC;
+    void *step = D_801DE744__u12d->steps[p->unk1D6];
+
+    switch (phase) {
+    case 0:
+        func_801A77FC__u12d(p, step);
+        if (func_801A8384__u12d(p, step) == 0) {
+            func_801A6FF4__u12d(p, step);
+            func_801A78F0__u12d(p, step);
+            p->unk1CA++;
+        } else {
+            p->stream = 0;
+            p->unk1CC++;
+        }
+        break;
+    case 1:
+        func_801AAF64__u12d(p);
+        p->inUse = 0;
+        D_801DE744__u12d->unk16--;
+        break;
+    }
+}
 
 typedef struct {
     u8 pad[8];
@@ -2248,6 +2301,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801DE2DC;
 extern UnkStruct * D_801DE2D8;
 void func_801AE0A0(void) {
@@ -2292,6 +2346,9 @@ void func_801AE1B8(void) {
     D_801DE2D8->unk164 = 0;
 }
 void func_801AE1C8(void) {
+    D_801DE2D8->unk164 = 0;
+}
+void func_801AE1D8(void) {
     D_801DE2D8->unk164 = 0;
 }
 void func_801AE1D8(void) {
@@ -2517,6 +2574,8 @@ void func_801AE24C(void) {
 
 }
 
+}
+
 
 void func_801AE24C(void) {
     D_801DE2DC = (u8 *)&D_801DE0D8;
@@ -2630,6 +2689,19 @@ extern void func_801A0810(void);
 void func_801AEA4C(void) {
     s32 count;
     s32 i;
+
+    func_801A0810();
+    count = *(s16 *)((u8 *)D_801DE2D8 + 0x168);
+    if (count >= 0x11) {
+        count = 0x10;
+    }
+    for (i = 0; i < count; i++) {
+        func_801A0960(*(u32 *)((u8 *)D_801DE2D8 + i * 4));
+        func_801A0960(*(u32 *)((u8 *)D_801DE2D8 + i * 4 + 0x80));
+        func_801A0A0C();
+    }
+}
+
 
     func_801A0810();
     count = *(s16 *)((u8 *)D_801DE2D8 + 0x168);
@@ -3431,6 +3503,88 @@ void func_801AF71C(SVECTOR *a0) {
     p->y1 = sp.xy[1] + eight;
     AddPrim((void *)ot, p);
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
+
+
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+void func_801AF8E4(s32 arg0) {
+    s32 buttons = GetPressedButtons(0, 0);
+
+    if (buttons & 0x1000) {
+        D_801DE148 += 1;
+        if ((s16)D_801DE148 >= 0x3F) {
+            D_801DE148 = 0x3E;
+        }
+    }
+    if (buttons & 0x4000) {
+        D_801DE148 -= 1;
+        if ((s16)D_801DE148 < 0) {
+            D_801DE148 = 0;
+        }
+    }
+    if (buttons & 0x2000) {
+        *(u16 *)((u8 *)&D_801DE148 + 2) += 0x100;
+        if ((s16)*(u16 *)((u8 *)&D_801DE148 + 2) >= 0x1001) {
+            *(u16 *)((u8 *)&D_801DE148 + 2) = 0x1000;
+        }
+    }
+    if (buttons & 0x8000) {
+        *(u16 *)((u8 *)&D_801DE148 + 2) -= 0x100;
+        if ((s16)*(u16 *)((u8 *)&D_801DE148 + 2) < 0) {
+            *(u16 *)((u8 *)&D_801DE148 + 2) = 0;
+        }
+    }
+    func_801AF8AC(arg0, *(s16 *)&D_801DE148, *(s16 *)((u8 *)&D_801DE148_alias + 2));
+}
+
+extern MATRIX D_800F1A30;
+
+void func_801AF9F8(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1EF4(D_801B34CC, 0x54);
+    *(SVECTOR *)((u8 *)D_801B34CC + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((View079 *)D_801B34CC)->unk0 = 0;
+    ((View079 *)D_801B34CC)->unk2 = 0;
+    ((View079 *)D_801B34CC)->unk4 = 0;
+    sp.vx = ((View079 *)D_801B34CC)->unk8 - ((View079 *)D_801B34CC)->unk0;
+    sp.vz = ((View079 *)D_801B34CC)->unkC - ((View079 *)D_801B34CC)->unk4;
+    ((View079 *)D_801B34CC)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+    func_801A0C2C((u16 *)&D_800F1A30);
+    func_801A0DF4(&D_800F1A30, ((View079 *)D_801B34CC)->unk4A);
 }
 
 

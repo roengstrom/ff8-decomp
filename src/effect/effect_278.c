@@ -1954,6 +1954,21 @@ void func_801A32FC(void) {
 }
 
 
+    if (e->unk0 < 3) {
+        func_800BB084(e->unk4);
+        D_801B8C44[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B8C44[2] = 0;
+        func_800C49A8(e->unk4, D_801B8C44 + 2);
+        D_801B8C44[1] = *(u8 *)e - 3;
+    } else {
+        D_801B8C44[1] = 0;
+    }
+    D_801B8C44[4]++;
+    D_801B8C44[0] = 0;
+}
+
+
 typedef struct { s16 unk0; s16 unk2; s32 unk4; } TElemC;
 extern void func_800BB084(s32);
 extern void func_800C49A8(s32, s32);

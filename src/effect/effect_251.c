@@ -409,13 +409,26 @@ void func_801A5420(void) {
     D_801B6D20__b5[0] = 0;
 }
 
+extern u8 *D_801B6D20__b12 __asm__("D_801B6D20");
+
+    if (e->unk0 < 3) {
+        func_800BB084__b5(e->unk4);
+        D_801B6D20__b5[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B6D20__b5[2] = 0;
+        func_800C49A8__b5(e->unk4, D_801B6D20__b5 + 2);
+        D_801B6D20__b5[1] = *(u8 *)e - 3;
+    } else {
+        D_801B6D20__b5[1] = 0;
+    D_801B6D20__b5[4]++;
+    D_801B6D20__b5[0] = 0;
+
     p = (u8 *)D_801B6D20;
     p[4] = 0;
     p[3] = 0;
     *(u8 *)((u8 *)D_801B6D20 + 2) = 1;
     D_801A7274 = 0;
 }
-
 extern u8 *D_801B6D20__b5 __asm__("D_801B6D20");
 extern void func_800BB084__b5(s32) __asm__("func_800BB084");
 extern void func_800C49A8__b5(s32, s32) __asm__("func_800C49A8");

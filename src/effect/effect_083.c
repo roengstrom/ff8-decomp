@@ -212,6 +212,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -647,6 +653,8 @@ s16 func_801A1B00(u8 *arg0) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 }
 
 }
@@ -1439,11 +1447,23 @@ extern void func_801A8110(u8 *, u8 *);
 
 s32 func_801A8148(u8 *particle, u8 *step) {
     switch (*(u8 *)(step + 0x1E)) {
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801DAD6C__mode + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
     case 0:
         if (*(u8 *)(particle + 0x1D2) != 1) {
             return 0;
+        func_801A75C0(arg0, step);
+        if (func_801A8148(arg0, step) == 0) {
+            func_801A6DB8(arg0, step);
+            func_801A76B4(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
         }
         break;
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
     case 1:
         (*(s16 *)(particle + 0x1C8))--;
         if (*(s16 *)(particle + 0x1C8) >= 0) {
@@ -1462,6 +1482,10 @@ s32 func_801A8148(u8 *particle, u8 *step) {
         break;
     default:
         return 0;
+        func_801AAC7C__mode(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801DAD6C__mode + 0x16) = *(u16 *)(D_801DAD6C__mode + 0x16) - 1;
+        return;
     }
     func_801A8110(particle, step);
     return 1;

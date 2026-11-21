@@ -54,6 +54,12 @@ void func_801A0044(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -62,6 +68,20 @@ void func_801A00C0(s16 angle, RotMatDecomp *m) {
     s32 i;
     s16 sin;
     s16 cos;
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
+    }
+    sin = rsin(angle);
+    cos = rcos(angle);
+    m->m[1][0] = -sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = cos;
+    m->m[0][1] = sin;
+    m->m[2][2] = 4096;
+}
+
+typedef struct { s16 vx, vy, vz; } Family2Vector;
+extern void MulMatrix0(RotMatDecomp *m0, RotMatDecomp *m1, RotMatDecomp *m2);
 
     for (i = 5; i != 0; i--) {
         *p++ = 0;

@@ -281,6 +281,23 @@ void func_801A3B5C(void) {
     D_801B1C78[0] = 0;
 }
 
+
+    p = D_801B1C78 + ((D_801B1C78[4] << 3) + 8);
+    a = *(s16 *)(p + 0);
+    if (a < 3) {
+        func_800BB084((u8 *)*(s32 *)(p + 4));
+        D_801B1C78[1] = *p;
+    } else if (a < 5) {
+        D_801B1C78[2] = 0;
+        func_800C49A8(*(s32 *)(p + 4), D_801B1C78 + 2);
+        D_801B1C78[1] = *p - 3;
+    } else {
+        D_801B1C78[1] = 0;
+    }
+    D_801B1C78[4] = D_801B1C78[4] + 1;
+    D_801B1C78[0] = 0;
+}
+
 #include "common.h"
 
 extern u8 * D_801B1C78;
@@ -409,6 +426,19 @@ void func_801A442C(void) {
     }
 }
 
+
+
+    var_a1 = 0;
+    var_a0 = (u16 *)D_800EF2D0;
+    do {
+        temp_v1 = *var_a0;
+        if (temp_v1 & 2) {
+            *var_a0 = temp_v1 | 4;
+        }
+        var_a1 += 1;
+        var_a0 += 0x4E;
+    } while (var_a1 < 7);
+}
 
 
     var_a1 = 0;
@@ -1113,6 +1143,21 @@ extern void *D_801AAF3C;
 
 void func_801A766C(s32 arg0, s16 arg1) {
     Work sp10;
+
+    func_801A2804__b12(0, (Mat20 *)&sp10);
+    sp10.f18 = 0;
+    sp10.f14 = D_801B1AD4[0];
+    sp10.f1C = D_801B1AD4[2];
+    CompMatrix__b12(&D_800F02C8__b12, &sp10, &sp10);
+    sp10.f20 = &D_801AAF3C;
+    sp10.f28 = 0;
+    sp10.f2A = arg1 << 5;
+    sp10.f2C = D_801B1C74__b12 + 0x6CB8;
+    sp10.f24 = D_801B1AD0;
+    func_801A34BC(arg0 + 0x48, &func_801A2BB4, &sp10);
+    D_801B1AD0 = sp10.f24;
+}
+
 
     func_801A2804__b12(0, (Mat20 *)&sp10);
     sp10.f18 = 0;

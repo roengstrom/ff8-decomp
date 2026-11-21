@@ -449,6 +449,8 @@ __asm__(".globl func_801A17A8\nfunc_801A17A8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A1820(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -644,6 +646,9 @@ check:
     }
     D_801D8512 = var_s0;
     return result;
+}
+
+extern s32 func_801A5E94(void *, s16, s16);
 }
 
 extern s32 func_801A5E94(void *, s16, s16);

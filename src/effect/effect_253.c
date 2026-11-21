@@ -553,6 +553,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 
 
+
 extern u8 *func_801A11DC__b12(void) __asm__("func_801A11DC");
 extern u8 *func_801A13B4__b12(u16) __asm__("func_801A13B4");
 
@@ -1584,6 +1585,7 @@ void func_801A8A90(void) {
 
 
 
+
 extern s32 D_801D419C;
 
 void func_801A8AD0(void) {
@@ -2468,6 +2470,7 @@ void func_801AC8D8(void) {
 
 
 
+
 void func_801AC918(void) {
 
     register u32 h asm("v0");
@@ -2741,7 +2744,26 @@ void func_801AD904(void) {
     D_801D419C += 4;
 }
 
-__asm__(".globl func_801AD9D8\nfunc_801AD9D8:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x3C03801D\n\t.word 0x3C11801D\n\t.word 0x00408021\n\t.word 0x8C634180\n\t.word 0x8E244198\n\t.word 0x9465004A\n\t.word 0x2484008C\n\t.word 0x0C068510\n\t.word 0x00052B02\n\t.word 0x3C04801D\n\t.word 0x24844328\n\t.word 0x00402821\n\t.word 0x0C00FEC5\n\t.word 0x02003021\n\t.word 0x8E234198\n\t.word 0x00000000\n\t.word 0x84620094\n\t.word 0x00000000\n\t.word 0xAE020014\n\t.word 0x84620096\n\t.word 0x00000000\n\t.word 0xAE020018\n\t.word 0x84620098\n\t.word 0x00000000\n\t.word 0xAE02001C\n\t.word 0x3C02801D\n\t.word 0x8C424184\n\t.word 0x00000000\n\t.word 0x94420002\n\t.word 0x3C03801D\n\t.word 0xA6020012\n\t.word 0x8C62419C\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC62419C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
+void func_801AD9D8(void) {
+    extern u8 *func_801A1324(void);
+    extern void *func_801A1440(void *, s32);
+    extern void MulMatrix0(void *, void *, void *);
+    extern u8 *D_801D4180;
+    extern u8 *D_801D4198;
+    extern u8 *D_801D4184__801ad9d8 __asm__("D_801D4184");
+    extern u8 D_801D4328[];
+    extern s32 D_801D419C;
+    u8 *s0 = func_801A1324();
+    s32 mode = *(u16 *)(D_801D4180 + 0x4A) >> 12;
+    u8 *v0 = func_801A1440(D_801D4198 + 0x8C, mode);
+
+    MulMatrix0(D_801D4328, v0, s0);
+    *(s32 *)(s0 + 0x14) = *(s16 *)(D_801D4198 + 0x94);
+    *(s32 *)(s0 + 0x18) = *(s16 *)(D_801D4198 + 0x96);
+    *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801D4198 + 0x98);
+    *(s16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801D4184__801ad9d8 + 0x2);
+    D_801D419C += 4;
+}
 
 void func_801ADA90(void) {
     extern u8 *func_801A1324(void);

@@ -263,6 +263,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     extern u8 D_801D7510[];
     s32 i;
@@ -557,6 +558,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801D7464 + 0xE0);
     SetTransMatrix(D_801D7464 + 0xE0);
 }
+
 
 
 
@@ -1812,6 +1814,7 @@ void func_801A9328(void) {
 
 
 
+
 extern s32 D_801D7484;
 
 void func_801A9368(void) {
@@ -1912,6 +1915,7 @@ void func_801A9548(void) {
     }
     D_801D7484 += 2;
 }
+
 
 
 
@@ -2708,6 +2712,7 @@ void func_801AD170(void) {
 
 
 
+
 void func_801AD1B0(void) {
 
     register u32 h asm("v0");
@@ -2982,7 +2987,26 @@ void func_801AE19C(void) {
     D_801D7484__recon += 4;
 }
 
-__asm__(".globl func_801AE270\nfunc_801AE270:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x0C0684C9\n\t.word 0xAFB00010\n\t.word 0x3C03801D\n\t.word 0x3C11801D\n\t.word 0x00408021\n\t.word 0x8C637468\n\t.word 0x8E247480\n\t.word 0x9465004A\n\t.word 0x2484008C\n\t.word 0x0C068510\n\t.word 0x00052B02\n\t.word 0x3C04801D\n\t.word 0x24847610\n\t.word 0x00402821\n\t.word 0x0C00FEC5\n\t.word 0x02003021\n\t.word 0x8E237480\n\t.word 0x00000000\n\t.word 0x84620094\n\t.word 0x00000000\n\t.word 0xAE020014\n\t.word 0x84620096\n\t.word 0x00000000\n\t.word 0xAE020018\n\t.word 0x84620098\n\t.word 0x00000000\n\t.word 0xAE02001C\n\t.word 0x3C02801D\n\t.word 0x8C42746C\n\t.word 0x00000000\n\t.word 0x94420002\n\t.word 0x3C03801D\n\t.word 0xA6020012\n\t.word 0x8C627484\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC627484\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
+void func_801AE270(void) {
+    extern u8 *func_801A1324(void);
+    extern void *func_801A1440(void *, s32);
+    extern u8 *D_801D7468;
+    extern u8 *D_801D7480;
+    extern s16 *D_801D746C;
+    extern s32 D_801D7484;
+    extern u8 D_801D7610[];
+    void MulMatrix0(void *, void *, void *);
+    u8 *s0 = func_801A1324();
+    s32 mode = *(u16 *)(D_801D7468 + 0x4A) >> 12;
+    void *v0 = func_801A1440(D_801D7480 + 0x8C, mode);
+
+    MulMatrix0(D_801D7610, v0, s0);
+    *(s32 *)(s0 + 0x14) = *(s16 *)(D_801D7480 + 0x94);
+    *(s32 *)(s0 + 0x18) = *(s16 *)(D_801D7480 + 0x96);
+    *(s32 *)(s0 + 0x1C) = *(s16 *)(D_801D7480 + 0x98);
+    *(s16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801D746C + 2);
+    D_801D7484 += 4;
+}
 
 void func_801AE328(void) {
     extern u8 *func_801A1324(void);
