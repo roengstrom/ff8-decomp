@@ -346,6 +346,12 @@ void func_801A03D4(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1666,6 +1672,31 @@ void func_801A8760(void *arg0) {
     return result;
 }
 
+void func_801A8760(void *arg0) {
+    s32 v = *(s32 *)(*(u8 **)(func_801A8760__g + 0x224) + *(u8 *)((u8 *)arg0 + 0x1D6) * 4);
+
+    switch (*(s16 *)((u8 *)arg0 + 0x1CC)) {
+    case 0:
+        func_801A8760__c1(arg0, v);
+        if (func_801A8760__c2(arg0, v) == 0) {
+            func_801A8760__c3(arg0, v);
+            func_801A8760__c4(arg0, v);
+            *(s16 *)((u8 *)arg0 + 0x1CA) = *(s16 *)((u8 *)arg0 + 0x1CA) + 1;
+        } else {
+            *(s32 *)((u8 *)arg0 + 0x170) = 0;
+            *(s16 *)((u8 *)arg0 + 0x1CC) = *(s16 *)((u8 *)arg0 + 0x1CC) + 1;
+        }
+        break;
+    case 1:
+        func_801A8760__c5(arg0);
+        *(u8 *)((u8 *)arg0 + 0x1D7) = 0;
+        *(s16 *)(func_801A8760__g + 0x16) = *(s16 *)(func_801A8760__g + 0x16) - 1;
+        break;
+    }
+    D_801E2CFA = var_s0;
+    return result;
+}
+
     }
     D_801E2CFA = var_s0;
     return result;
@@ -2337,6 +2368,8 @@ void func_801ADB30(s32 key, s32 *table, s32 *out) {
     s32 v = *table;
 void func_801ADB30(s32 key, s32 *table, s32 *out) {
     s32 v = *table;
+void func_801ADB30(s32 key, s32 *table, s32 *out) {
+    s32 v = *table;
     if (v < key) {
         do {
             if (v == -1) {
@@ -2433,6 +2466,7 @@ void func_801AE8D0(u8 *arg0) {
     func_801AE43C(arg0);
     func_801AD124();
 }
+
 
 
 
@@ -2576,6 +2610,7 @@ typedef struct {
     s16 unk164;
     s16 unk166;
 } UnkStruct;
+
 
 
 
@@ -2775,6 +2810,8 @@ void func_801AEFFC(void) {
 
 }
 
+}
+
 
 void func_801AEFFC(void) {
     D_801E288C = (s32)&D_801DE6AC;
@@ -2874,6 +2911,25 @@ void func_801AF7F8(void) {
     s32 temp_a0;
     s32 temp_s0;
     s32 var_s1;
+
+    func_801A0810();
+    var_s2 = *(s16 *)((u8 *)D_801E2888 + 0x168);
+    if (var_s2 >= 0x11) {
+        var_s2 = 0x10;
+    }
+    var_s1 = 0;
+    if (var_s2 > 0) {
+        do {
+            temp_s0 = var_s1 * 4;
+            temp_a0 = *(s32 *)((s32)temp_s0 + (s32)D_801E2888);
+            var_s1 += 1;
+            func_801A0960(temp_a0);
+            func_801A0960(*(s32 *)(temp_s0 + 0x80 + (u8 *)D_801E2888));
+            func_801A0A0C();
+        } while (var_s1 < var_s2);
+    }
+}
+
 
     func_801A0810();
     var_s2 = *(s16 *)((u8 *)D_801E2888 + 0x168);
@@ -3257,7 +3313,47 @@ void func_801B0280(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_801B0390\nfunc_801B0390:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L801B03D8:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x0806C118\n\t.word 0xAC800110\n\t.L801B0424:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L801B0450:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C06C0A0\n\t.word 0x24840030\n\t.L801B0460:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad[0x110];
+    u16 *unk110;
+    u8 pad2[0x18];
+    u16 unk12C;
+    u16 unk12E;
+    u16 unk130;
+    u16 unk132;
+} func_801B0390_arg0;
+
+void func_801B0390(func_801B0390_arg0 *arg0) {
+    u16 *ptr = arg0->unk110;
+    u16 next;
+
+    // The loop stops gcc from moving the marker check into the load delay slot.
+    do {
+        if (ptr == NULL) {
+            return;
+        }
+        if ((s16)arg0->unk132 != 0) {
+            next = arg0->unk132 - 1;
+            arg0->unk132 = next;
+            if ((s16)next > 0) {
+                return;
+            }
+            arg0->unk12C = arg0->unk12C + 1;
+        }
+        arg0->unk130 = ptr[arg0->unk12C * 2];
+        arg0->unk132 = ptr[arg0->unk12C * 2 + 1];
+    } while (0);
+    if (arg0->unk130 == 0xFF) {
+        arg0->unk110 = NULL;
+        return;
+    }
+    if (arg0->unk130 == 0xFE) {
+        arg0->unk12C = 0;
+        arg0->unk130 = ptr[arg0->unk12C * 2];
+        arg0->unk132 = ptr[arg0->unk12C * 2 + 1];
+    }
+    func_801B0280((u8 *)arg0 + 0x30, arg0->unk12E, arg0->unk130);
+}
 
 extern u8 D_801E660C[];
 extern u8 *func_801A13E4(u8 *, void *, int, u8 *);
@@ -3280,6 +3376,43 @@ void func_801B04C8(SVECTOR *a0) {
     TilePrim *p;
     s32 cursor, code, semi, green;
     s32 eight = 8;
+
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
+
 
     gte_SetTransMatrix(&D_800F02C8);
     gte_SetRotMatrix(&D_800F02C8);
@@ -5427,6 +5560,7 @@ void func_801B2608(u8 *a) {
 
 
 
+
 }
 
 void func_801B2640(u8 *a) {
@@ -5567,6 +5701,7 @@ void func_801B2A48(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
 
 
 

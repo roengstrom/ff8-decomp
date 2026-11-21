@@ -70,6 +70,9 @@ extern u8 *D_801CFD50;
 extern u8 *D_801CFD50;
 #include "effect/lib/emit_texquad.h"
 
+extern u8 *D_801CFD50;
+#include "effect/lib/emit_texquad.h"
+
 typedef struct {
     u8 unk000;
     u8 pad[7];

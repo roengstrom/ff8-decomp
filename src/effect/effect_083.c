@@ -236,6 +236,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -671,6 +677,8 @@ s16 func_801A1B00(u8 *arg0) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 }
 
 }
@@ -2077,7 +2085,47 @@ void func_801ACBAC(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_801ACCBC\nfunc_801ACCBC:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L801ACD04:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x0806B363\n\t.word 0xAC800110\n\t.L801ACD50:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L801ACD7C:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C06B2EB\n\t.word 0x24840030\n\t.L801ACD8C:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad[0x110];
+    u16 *unk110;
+    u8 pad2[0x18];
+    u16 unk12C;
+    u16 unk12E;
+    u16 unk130;
+    s16 unk132;
+} func_801ACCBC_arg0;
+
+void func_801ACCBC(void *arg0) {
+    u16 *table;
+    s16 var;
+
+    table = ((func_801ACCBC_arg0 *)arg0)->unk110;
+    if (table == NULL) {
+        return;
+    }
+    if (((func_801ACCBC_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_801ACCBC_arg0 *)arg0)->unk132 - 1;
+        ((func_801ACCBC_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_801ACCBC_arg0 *)arg0)->unk12C = ((func_801ACCBC_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
+    ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_801ACCBC_arg0 *)arg0)->unk110 = NULL;
+        return;
+    }
+    if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_801ACCBC_arg0 *)arg0)->unk12C = 0;
+        ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
+        ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    }
+    func_801ACBAC((u8 *)arg0 + 0x30, ((func_801ACCBC_arg0 *)arg0)->unk12E, ((func_801ACCBC_arg0 *)arg0)->unk130);
+}
 
 void func_801ACD9C(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     extern u8 D_801DC134__b3alias[] __asm__("D_801DC134");

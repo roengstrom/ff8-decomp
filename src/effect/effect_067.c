@@ -94,6 +94,7 @@ void func_801A0414(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) 
 
 
 
+
 void func_801A0510(s16 x, s16 y, s16 tx, s16 ty, u32 clutX, s32 clutY, s32 abr) {
     POLY_FT4 *poly = D_801D50AC;
 
@@ -1114,6 +1115,12 @@ void func_801A4198(s16 *out, s16 *a, s16 *b) {
     out[2] = func_801A4108(a[2], b[2]);
 }
 
+void func_801A4198(s16 *out, s16 *a, s16 *b) {
+    out[0] = func_801A4108(a[0], b[0]);
+    out[1] = func_801A4108(a[1], b[1]);
+    out[2] = func_801A4108(a[2], b[2]);
+}
+
 s32 func_801A4108(s16 arg0, s16 arg1) {
     s32 half = arg1 / 2;
     s32 v = func_801A3D90(-half, half) + arg0;
@@ -1278,7 +1285,40 @@ void func_801A5B98(u8* arg0, u8* arg1) {
     }
 }
 
-__asm__(".globl func_801A5BD0\nfunc_801A5BD0:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x0806971B\n\t.word 0x00000000\n\t.L801A5C00:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x0806971B\n\t.word 0x00000000\n\t.L801A5C10:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x08069718\n\t.word 0x00000000\n\t.L801A5C34:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801A5C50:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801A5C60:\n\t.word 0x0C0696E6\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801A5C6C:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+typedef struct { u8 pad[0x1C8]; s16 unk1C8; u8 pad2[8]; u8 unk1D2; } func_801A5BD0_Particle;
+typedef struct { u8 pad[0x1E]; u8 kind; } func_801A5BD0_Step;
+
+extern void func_801A5B98__b5(u8 *, u8 *) __asm__("func_801A5B98");
+
+s32 func_801A5BD0(func_801A5BD0_Particle *particle, func_801A5BD0_Step *step) {
+    switch (step->kind) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801A5B98__b5((u8 *)particle, (u8 *)step);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+    }
+    func_801A5B98__b5((u8 *)particle, (u8 *)step);
+    return 1;
+}
 
 void func_801A5C7C(u8 *arg0) {
     extern u8 *D_801D4894__b5 __asm__("D_801D4894");

@@ -260,6 +260,7 @@ check:
 
 
 
+
 extern u8 D_801B8B40[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -547,6 +548,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B8A94 + 0xE0);
     SetTransMatrix(D_801B8A94 + 0xE0);
 }
+
 
 
 
@@ -1562,6 +1564,7 @@ void func_801A7490(void) {
 
 
 
+
 extern s32 D_801B8AB4;
 
 void func_801A74D0(void) {
@@ -1663,6 +1666,7 @@ void func_801A76B0(void) {
     }
     D_801B8AB4 += 2;
 }
+
 
 
 
@@ -2013,6 +2017,27 @@ void func_801A9720(void) {
     D_801B8AB4 += 2;
 }
 
+
+extern u8 *D_801B8AB0__a770 __asm__("D_801B8AB0");
+extern s32 D_801B8AB4;
+extern func_801A9770_State *func_801A11DC__a770(s16) __asm__("func_801A11DC");
+
+void func_801A9770(void) {
+    s32 new_var2;
+    func_801A9770_State *src = func_801A11DC__a770(*(s16 *)(D_801B8AB4 + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801B8AB4;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801A9770_State *)D_801B8AB0__a770)->unk5C;
+    ((func_801A9770_State *)D_801B8AB0__a770)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801A9770_State *)D_801B8AB0__a770)->unk60;
+    ((func_801A9770_State *)D_801B8AB0__a770)->unk78 = new_var2 / divisor;
+    ((func_801A9770_State *)D_801B8AB0__a770)->unk7C = (new_var2 = src->unk64 - ((func_801A9770_State *)D_801B8AB0__a770)->unk64) / divisor;
+    script += 6;
+    D_801B8AB4 = (s32)script;
+}
 
 typedef struct {
     u8 pad0[0x5C];
@@ -2879,6 +2904,21 @@ void func_801AAE98(void) {
 }
 
 
+    i = 0;
+    if (n > 0) {
+        do {
+            n--;
+            func_801AAC48();
+            *(u8 *)(*(u8 **)(D_801B8A94 + 0xFC) + 0x1B) =
+                *(u8 *)(D_801B8AA4 + i + 0x48);
+            i++;
+            D_801B8AB4 -= 4;
+        } while (n > 0);
+    }
+    D_801B8AB4 += 4;
+}
+
+
 void func_801AAE98(void) {
     s32 i;
     s32 n = *(s8 *)(D_801B8AA4 + 0x41);
@@ -3029,6 +3069,7 @@ void func_801AB2D8(void) {
     *(u8 *)(D_801B8AB0 + 0xDE) = b & ~(v >> 9);
     D_801B8AB4 += 2;
 }
+
 
 
 

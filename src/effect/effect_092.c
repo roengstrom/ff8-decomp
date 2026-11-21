@@ -276,6 +276,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -741,6 +747,9 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
@@ -2049,6 +2058,39 @@ extern s32 func_801A6B2C;
 extern s32 D_801D9330;
 s32 func_801A78DC(u8 *arg0) {
     Work sp10;
+    func_801A0BF4((u16 *)&sp10.m);
+    if (*(s16 *)(arg0 + 0x62) != 0) {
+        func_801A0DBC(&sp10.m, *(s16 *)(arg0 + 0x62));
+    }
+    if (*(s16 *)(arg0 + 0x60) != 0) {
+        func_801A0C2C(&sp10.m, *(s16 *)(arg0 + 0x60));
+    }
+    if (*(s16 *)(arg0 + 0x64) != 0) {
+        func_801A0F48(&sp10.m, *(s16 *)(arg0 + 0x64));
+    }
+    ScaleMatrix(&sp10.m, (VECTOR *)(arg0 + 0x50));
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    CompMatrix(&D_800F02C8, &sp10.m, &sp10.m);
+    sp10.dispatch = &D_801D9330;
+    sp10.unk54 = *(u16 *)(arg0 + 0x86);
+    sp10.unk44 = *(s32 *)(arg0 + 0x7C);
+    memcpy(&sp10.unk38, arg0 + 0x70, 4);
+    sp10.unk4C = *(u16 *)(arg0 + 0x8C);
+    sp10.unk4E = *(u16 *)(arg0 + 0x8E);
+    sp10.unk50 = *(u16 *)(arg0 + 0x90);
+    sp10.unk52 = *(u16 *)(arg0 + 0x92);
+    sp10.unk56 = *(u16 *)(arg0 + 0x80);
+    sp10.unk58 = *(u16 *)(arg0 + 0x88);
+    func_801A72A8(arg0 + 0x94, &func_801A6B2C, &sp10);
+}
+extern void func_801A72A8(void *, void *, void *);
+extern s32 func_801A6B2C;
+extern s32 D_801D9330;
+
+s32 func_801A78DC(u8 *arg0) {
+    Work sp10;
 
     func_801A0BF4((u16 *)&sp10.m);
     if (*(s16 *)(arg0 + 0x62) != 0) {
@@ -2303,7 +2345,47 @@ void func_801A85A4(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_801A86B4\nfunc_801A86B4:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L801A86FC:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x0806A1E1\n\t.word 0xAC800110\n\t.L801A8748:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L801A8774:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C06A169\n\t.word 0x24840030\n\t.L801A8784:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad[0x110];
+    u16 *unk110;
+    u8 pad2[0x18];
+    u16 unk12C;
+    u16 unk12E;
+    u16 unk130;
+    s16 unk132;
+} func_801A86B4_arg0;
+
+void func_801A86B4(void *arg0) {
+    u16 *table;
+    s16 var;
+
+    table = ((func_801A86B4_arg0 *)arg0)->unk110;
+    if (table == NULL) {
+        return;
+    }
+    if (((func_801A86B4_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_801A86B4_arg0 *)arg0)->unk132 - 1;
+        ((func_801A86B4_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_801A86B4_arg0 *)arg0)->unk12C = ((func_801A86B4_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_801A86B4_arg0 *)arg0)->unk130 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2];
+    ((func_801A86B4_arg0 *)arg0)->unk132 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_801A86B4_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_801A86B4_arg0 *)arg0)->unk110 = NULL;
+        return;
+    }
+    if (((func_801A86B4_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_801A86B4_arg0 *)arg0)->unk12C = 0;
+        ((func_801A86B4_arg0 *)arg0)->unk130 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2];
+        ((func_801A86B4_arg0 *)arg0)->unk132 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2 + 1];
+    }
+    func_801A85A4((u8 *)arg0 + 0x30, ((func_801A86B4_arg0 *)arg0)->unk12E, ((func_801A86B4_arg0 *)arg0)->unk130);
+}
 
 extern u8 D_801DD180[];
 void func_801A8794(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
@@ -2593,6 +2675,7 @@ void func_801A9CF0(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 

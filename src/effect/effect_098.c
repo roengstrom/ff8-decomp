@@ -528,7 +528,40 @@ void func_80191A2C(u16 *out) {
     }
 }
 
-__asm__(".globl func_80191B2C\nfunc_80191B2C:\n\t.word 0x27BDFFF8\n\t.word 0x00006021\n\t.word 0x01804821\n\t.word 0x01205021\n\t.word 0x01201821\n\t.word 0x00604021\n\t.word 0x00005821\n\t.word 0x3C02800F\n\t.word 0x2447F2D0\n\t.L80191B50:\n\t.word 0x94E20000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400024\n\t.word 0x000C1400\n\t.word 0x14400006\n\t.word 0x00081400\n\t.word 0x94E3001C\n\t.word 0x94E90020\n\t.word 0x00604021\n\t.word 0x080646FB\n\t.word 0x01205021\n\t.L80191B80:\n\t.word 0x00021403\n\t.word 0x84E6001C\n\t.word 0x94E5001C\n\t.word 0x00C2102A\n\t.word 0x10400003\n\t.word 0x00031400\n\t.word 0x080646ED\n\t.word 0x00A04021\n\t.L80191BA0:\n\t.word 0x00021403\n\t.word 0x0046102A\n\t.word 0x10400003\n\t.word 0x000A1400\n\t.word 0x00A01821\n\t.L80191BB4:\n\t.word 0x000A1400\n\t.L80191BB8:\n\t.word 0x00021403\n\t.word 0x84E60020\n\t.word 0x94E50020\n\t.word 0x00C2102A\n\t.word 0x10400003\n\t.word 0x00091400\n\t.word 0x080646FB\n\t.word 0x00A05021\n\t.L80191BD8:\n\t.word 0x00021403\n\t.word 0x0046102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00A04821\n\t.L80191BEC:\n\t.word 0x258C0001\n\t.L80191BF0:\n\t.word 0x256B0001\n\t.word 0x29620003\n\t.word 0x1440FFD5\n\t.word 0x24E7009C\n\t.word 0x00081400\n\t.word 0x00021403\n\t.word 0x00031C00\n\t.word 0x00031C03\n\t.word 0x00431021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4820000\n\t.word 0x000A1400\n\t.word 0x00021403\n\t.word 0x00091C00\n\t.word 0x00031C03\n\t.word 0x00431021\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4800002\n\t.word 0xA4820004\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x12C */
+typedef struct { s16 vx, vy, vz; } func_80191B2C_Vec;
+
+void func_80191B2C(u16 *arg0) {
+    s32 i;
+    u16 count = 0;
+    func_80191B2C_Vec sp;
+    u16 maxZ = 0, minZ = 0, maxX = 0, minX = 0;
+
+    for (i = 0; i < 3; i++) {
+        u8 *p = (u8 *)D_800EF2D0 + i * 0x9C;
+        if (!(*(u16 *)p & 2)) continue;
+        if ((count << 0x10) == 0) {
+            maxX = *(u16 *)(p + 0x1C);
+            maxZ = *(u16 *)(p + 0x20);
+            minX = maxX;
+            minZ = maxZ;
+        } else {
+            if (*(s16 *)(p + 0x1C) < (s16)minX) {
+                minX = *(u16 *)(p + 0x1C);
+            } else if ((s16)maxX < *(s16 *)(p + 0x1C)) {
+                maxX = *(u16 *)(p + 0x1C);
+            }
+            if (*(s16 *)(p + 0x20) < (s16)minZ) {
+                minZ = *(u16 *)(p + 0x20);
+            } else if ((s16)maxZ < *(s16 *)(p + 0x20)) {
+                maxZ = *(u16 *)(p + 0x20);
+            }
+        }
+        count++;
+    }
+    arg0[0] = (s16)(((s16)minX + (s16)maxX) / 2);
+    arg0[1] = 0;
+    arg0[2] = (s16)(((s16)minZ + (s16)maxZ) / 2);
+}
 
 DEFINE_COUNT6_COMP6(func_80191C58);
 
@@ -588,6 +621,8 @@ __asm__(".globl func_80192BA8\nfunc_80192BA8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
         r = arg0 - r;
     }
     return r;
+}
+
 }
 
 }
@@ -848,6 +883,34 @@ check:
     return result;
 }
 
+    }
+    D_801CA73A = var_s0;
+    return result;
+}
+
+void func_8019671C(u8 *arg0) {
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801CA734__b6098 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_80195AE8__b6098(arg0, step);
+        if (func_80196670__b6098(arg0, step) == 0) {
+            func_801952E0__b6098(arg0, step);
+            func_80195BDC__b6098(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801991A4__b6098(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801CA734__b6098 + 0x16) = *(u16 *)(D_801CA734__b6098 + 0x16) - 1;
+        return;
     }
     D_801CA73A = var_s0;
     return result;
@@ -2217,6 +2280,33 @@ void func_8019C3F8(u8 *arg0) {
     register s32 tmp asm("v1");
     register s32 v asm("a1");
 
+    ((Handler *)&t)[arg0[0x29]](arg0);
+
+    hdr = *(u8 **)(arg0 + 0x74);
+    n = *(s32 *)(hdr + 0x10);
+    if (n < 0) {
+        n += 3;
+    }
+    func_80191C58((s32 *)(hdr + ((n >> 2) * 4)), 18);
+
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_80190D8C(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
+void func_8019C3F8(u8 *arg0) {
+    extern u8 D_801A0D68[];
+    extern void func_8019B944__b15(u8 *, s32) __asm__("func_8019B944");
+    u8 *ptr;
+    register u8 *callarg asm("a0");
+    register s32 tmp asm("v1");
+    register s32 v asm("a1");
+
     func_8019AE50(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
     ptr = D_801A0A44;
     asm volatile("");
@@ -2278,6 +2368,7 @@ typedef struct {
     u8 pad[0x164];
     u16 unk164;
 } UnkStruct;
+
 
 
 
@@ -2499,6 +2590,9 @@ void func_8019C9AC(void) {
 void func_8019C9AC(void) {
     D_801CA558->unk164 = 0;
 }
+void func_8019C9AC(void) {
+    D_801CA558->unk164 = 0;
+}
 
 void func_8019C9AC(void) {
     D_801CA558->unk164 = 0;
@@ -2532,6 +2626,42 @@ void func_8019C9BC(void) {
     D_801CA558->unk164 = 0;
 }
 
+
+
+    D_801CA55C = (u8 *)&D_801CA0D8;
+    D_801CA558 = (UnkStruct *)&D_801CA3EC;
+    func_801918C4(&D_801CA3EC, 0x16C);
+    p = (s32 *)D_801CA558;
+    d = D_801CA3DC;
+    p[0x100 / 4] = d;
+    D_801CA3DC = d + 0xA000;
+    p[0x114 / 4] = 0x801E1000;
+    p[0x118 / 4] = 0x801E1000;
+    p[0x11C / 4] = 0x801E1000;
+    p[0x120 / 4] = 0x801E1000;
+    p[0x104 / 4] = 0x801E1000;
+    p[0x108 / 4] = 0x801E5EE0;
+    p[0x10C / 4] = 0x801E1000;
+    p[0x110 / 4] = 0x801E1000;
+    p[0x124 / 4] = 0x801E1000;
+    p[0x128 / 4] = 0x801E1000;
+    p[0x12C / 4] = 0x801E7864;
+    p[0x130 / 4] = 0x801EB56C;
+    p[0x134 / 4] = 0x801EEE58;
+    p[0x138 / 4] = 0x801E1000;
+    p[0x13C / 4] = 0x801E1000;
+    p[0x140 / 4] = 0x801E1000;
+    p[0x144 / 4] = 0x801E1000;
+    p[0x148 / 4] = 0x801E1000;
+    p[0x14C / 4] = 0x801E1000;
+    p[0x150 / 4] = 0x801E1000;
+    p[0x154 / 4] = 0x801E1000;
+    p[0x158 / 4] = 0x801E1000;
+    p[0x15C / 4] = 0x801E1000;
+    p[0x160 / 4] = 0x801E1000;
+    *(u16 *)((u8 *)p + 0x164) = 0;
+    *(u16 *)((u8 *)p + 0x166) = 0;
+}
 
 
     D_801CA55C = (u8 *)&D_801CA0D8;
@@ -3751,7 +3881,47 @@ void func_8019E8E4(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_8019E9F4\nfunc_8019E9F4:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L8019EA3C:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x08067AB1\n\t.word 0xAC800110\n\t.L8019EA88:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L8019EAB4:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C067A39\n\t.word 0x24840030\n\t.L8019EAC4:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad[0x110];
+    u16 *unk110;
+    u8 pad2[0x18];
+    u16 unk12C;
+    u16 unk12E;
+    u16 unk130;
+    s16 unk132;
+} func_8019E9F4_arg0;
+
+void func_8019E9F4(void *arg0) {
+    u16 *table;
+    s16 var;
+
+    table = ((func_8019E9F4_arg0 *)arg0)->unk110;
+    if (table == NULL) {
+        return;
+    }
+    if (((func_8019E9F4_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_8019E9F4_arg0 *)arg0)->unk132 - 1;
+        ((func_8019E9F4_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_8019E9F4_arg0 *)arg0)->unk12C = ((func_8019E9F4_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_8019E9F4_arg0 *)arg0)->unk130 = table[((func_8019E9F4_arg0 *)arg0)->unk12C * 2];
+    ((func_8019E9F4_arg0 *)arg0)->unk132 = table[((func_8019E9F4_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_8019E9F4_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_8019E9F4_arg0 *)arg0)->unk110 = NULL;
+        return;
+    }
+    if (((func_8019E9F4_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_8019E9F4_arg0 *)arg0)->unk12C = 0;
+        ((func_8019E9F4_arg0 *)arg0)->unk130 = table[((func_8019E9F4_arg0 *)arg0)->unk12C * 2];
+        ((func_8019E9F4_arg0 *)arg0)->unk132 = table[((func_8019E9F4_arg0 *)arg0)->unk12C * 2 + 1];
+    }
+    func_8019E8E4((u8 *)arg0 + 0x30, ((func_8019E9F4_arg0 *)arg0)->unk12E, ((func_8019E9F4_arg0 *)arg0)->unk130);
+}
 
 extern u8 D_801CF03C[];
 extern u8 *func_80190DB4(u8 *, void *, int, u8 *);
@@ -4142,6 +4312,7 @@ void func_8019FF28(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

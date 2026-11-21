@@ -681,6 +681,23 @@ void func_801A03B8(void) {
 }
 
 
+s32 func_801A0364(s16 arg0) {
+    return ((*(s16 *)((s8 *)(D_801ADEFC) + (0x42))) < arg0) ^ 1;
+}
+
+/** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
+void func_801A0384(void) {
+/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
+void func_801A03B8(void) {
+    u32 *p = (u32 *)D_800EF738;
+    s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
@@ -796,6 +813,16 @@ void func_801A0944(u32 arg0) {
     s32 ot = (s32)D_800FA5E8 + 0x14;
     s32 i;
     u32 v = arg0;
+
+    for (i = 7; i >= 0; i--) {
+        buf[i] = D_801E9254[v & 0xF];
+        v >>= 4;
+    }
+    buf[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801E9268, D_801E926C, buf, D_801E9270);
+    D_801E9268 += 0x48;
+}
+
 
     for (i = 7; i >= 0; i--) {
         buf[i] = D_801E9254[v & 0xF];
@@ -1406,6 +1433,44 @@ void func_801A0C10(u16 *arg0) {
     func_800B36B8(sizeof(EffectRotScratch));
 }
 
+void func_801A0C10(u16 *arg0) {
+    arg0[0] = 0x1000;
+    arg0[3] = 0;
+    arg0[6] = 0;
+    arg0[1] = 0;
+    arg0[4] = 0x1000;
+    arg0[7] = 0;
+    arg0[2] = 0;
+    arg0[5] = 0;
+    arg0[8] = 0x1000;
+    *(u32 *)((u8 *)arg0 + 0x14) = 0;
+    *(u32 *)((u8 *)arg0 + 0x18) = 0;
+    *(u32 *)((u8 *)arg0 + 0x1C) = 0;
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][0] = rot->cos;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[0][2] = rot->sin;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[1][1] = ONE;
+    rot->m.m[1][2] = 0;
+    rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = 0;
+    rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
+}
+
 void func_801A0B14(s16 arg0, s16 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6) {
     POLY_FT4 *p = (POLY_FT4 *)D_801E2C84;
     s32 tpageShift = (arg2 & 0x3FF) >> 6;
@@ -1662,6 +1727,8 @@ void func_801A13A0(u8 *arg0) {
         p[0x28]--;
     if (p != NULL) {
         p[0x28]--;
+    if (p != NULL) {
+        p[0x28]--;
 
     if (p != NULL) {
         p[0x28]--;
@@ -1694,6 +1761,9 @@ void func_801A1554(EffectEntity *entity) {
 void func_801A1688(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x30, 8);
 }
+
+void func_801A16B8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
 
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
@@ -2838,6 +2908,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801E2824;
 extern UnkStruct * D_801E2820;
 void func_801A8BD8(void) {
@@ -2882,6 +2953,9 @@ void func_801A8CF0(void) {
     D_801E2820->unk164 = 0;
 }
 void func_801A8D00(void) {
+    D_801E2820->unk164 = 0;
+}
+void func_801A8D10(void) {
     D_801E2820->unk164 = 0;
 }
 void func_801A8D10(void) {
@@ -3054,6 +3128,8 @@ void func_801A8D84(void) {
     D_801E2820->unk160 = 0x801D4000;
     D_801E2820->unk164 = 0;
     D_801E2820->unk166 = 0;
+}
+
 }
 
 }
@@ -3496,7 +3572,47 @@ void func_801AAEC8(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_801AAFD8\nfunc_801AAFD8:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L801AB020:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x0806AC2A\n\t.word 0xAC800110\n\t.L801AB06C:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L801AB098:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C06ABB2\n\t.word 0x24840030\n\t.L801AB0A8:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad[0x110];
+    u16 *unk110;
+    u8 pad2[0x18];
+    u16 unk12C;
+    u16 unk12E;
+    u16 unk130;
+    s16 unk132;
+} func_801AAFD8_arg0;
+
+void func_801AAFD8(void *arg0) {
+    u16 *table;
+    s16 var;
+
+    table = ((func_801AAFD8_arg0 *)arg0)->unk110;
+    if (table == NULL) {
+        return;
+    }
+    if (((func_801AAFD8_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_801AAFD8_arg0 *)arg0)->unk132 - 1;
+        ((func_801AAFD8_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_801AAFD8_arg0 *)arg0)->unk12C = ((func_801AAFD8_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_801AAFD8_arg0 *)arg0)->unk130 = table[((func_801AAFD8_arg0 *)arg0)->unk12C * 2];
+    ((func_801AAFD8_arg0 *)arg0)->unk132 = table[((func_801AAFD8_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_801AAFD8_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_801AAFD8_arg0 *)arg0)->unk110 = NULL;
+        return;
+    }
+    if (((func_801AAFD8_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_801AAFD8_arg0 *)arg0)->unk12C = 0;
+        ((func_801AAFD8_arg0 *)arg0)->unk130 = table[((func_801AAFD8_arg0 *)arg0)->unk12C * 2];
+        ((func_801AAFD8_arg0 *)arg0)->unk132 = table[((func_801AAFD8_arg0 *)arg0)->unk12C * 2 + 1];
+    }
+    func_801AAEC8((u8 *)arg0 + 0x30, ((func_801AAFD8_arg0 *)arg0)->unk12E, ((func_801AAFD8_arg0 *)arg0)->unk130);
+}
 
 extern u8 D_801E7854[];
 extern u8 *func_801A13C8(u8 *, void *, int, u8 *);
@@ -3661,6 +3777,7 @@ extern u8 D_801E07FC[];
 
 
 
+
 }
 
 extern void func_801A9F04(void);
@@ -3792,6 +3909,22 @@ typedef struct {
     u8 unk28;
     u8 unk29;
 } func_801AB848_arg0;
+
+s32 func_801AB848(func_801AB848_arg0 *arg0) {
+    u32 sp10[0xC];
+
+    memcpy((u8 *)sp10, (u8 *)D_801ADDDC, 0x30);
+    ((void (*)(func_801AB848_arg0 *))sp10[arg0->unk29])(arg0);
+    arg0->unk24 = (u16)(arg0->unk24 + 1);
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            func_801A13A0((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801AB848(func_801AB848_arg0 *arg0) {
     u32 sp10[0xC];
@@ -4687,6 +4820,19 @@ s32 func_801ABE68(u8 *arg0) {
 }
 
 
+    ((Fn *)&t)[arg0[0x29]](arg0);
+    func_801A5AC0(arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A13A0(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
+
 s32 func_801ABE68(u8 *arg0) {
     FT t = D_801ADE24;
 
@@ -4712,7 +4858,48 @@ void func_801ABF10(u8 *arg0) {
     *(u8 *)(arg0 + 0x29) = v + 1;
 }
 
-__asm__(".globl func_801ABF3C\nfunc_801ABF3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C069BF9\n\t.word 0x00808021\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801ABF70:\n\t.word 0x9602007A\n\t.word 0x96030082\n\t.word 0x86040078\n\t.word 0x00431021\n\t.word 0x96030078\n\t.word 0x04810002\n\t.word 0xA602007A\n\t.word 0x24840007\n\t.L801ABF90:\n\t.word 0x000410C3\n\t.word 0x8605007C\n\t.word 0x9604007C\n\t.word 0x00621023\n\t.word 0x04A10002\n\t.word 0xA6020078\n\t.word 0x24A50007\n\t.L801ABFAC:\n\t.word 0x000510C3\n\t.word 0x86030078\n\t.word 0x00821023\n\t.word 0x04610002\n\t.word 0xA602007C\n\t.word 0x2463000F\n\t.L801ABFC4:\n\t.word 0x00031903\n\t.word 0x9602001C\n\t.word 0x8605007A\n\t.word 0x00431021\n\t.word 0x04A10002\n\t.word 0xA602001C\n\t.word 0x24A5000F\n\t.L801ABFE0:\n\t.word 0x00051903\n\t.word 0x9602001E\n\t.word 0x8604007C\n\t.word 0x00431021\n\t.word 0x04810002\n\t.word 0xA602001E\n\t.word 0x2484000F\n\t.L801ABFFC:\n\t.word 0x96020020\n\t.word 0x00041903\n\t.word 0x00431021\n\t.word 0xA6020020\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE4 */
+extern s32 func_801A6FE4(u8 *arg0);
+
+void func_801ABF3C(u8 *arg0) {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 e;
+    u16 u78;
+
+    if (func_801A6FE4(arg0) != 0) {
+        *(u16 *)(arg0 + 0x26) |= 5;
+        arg0[0x29]++;
+    }
+    a = *(s16 *)(arg0 + 0x78);
+    u78 = *(u16 *)(arg0 + 0x78);
+    *(u16 *)(arg0 + 0x7A) += *(u16 *)(arg0 + 0x82);
+    if (a < 0) {
+        a += 7;
+    }
+    *(u16 *)(arg0 + 0x78) = u78 - (a >> 3);
+    b = *(s16 *)(arg0 + 0x7C);
+    if (b < 0) {
+        b += 7;
+    }
+    *(u16 *)(arg0 + 0x7C) = *(u16 *)(arg0 + 0x7C) - (b >> 3);
+    c = *(s16 *)(arg0 + 0x78);
+    if (c < 0) {
+        c += 0xF;
+    }
+    d = *(s16 *)(arg0 + 0x7A);
+    *(u16 *)(arg0 + 0x1C) += c >> 4;
+    if (d < 0) {
+        d += 0xF;
+    }
+    e = *(s16 *)(arg0 + 0x7C);
+    *(u16 *)(arg0 + 0x1E) += d >> 4;
+    if (e < 0) {
+        e += 0xF;
+    }
+    *(u16 *)(arg0 + 0x20) += e >> 4;
+}
 
 void func_801AC020(void) {
 }
@@ -4914,6 +5101,9 @@ void func_801AD394(u8 *a) {
         a[0x29] += 0x1;
     }
 }
+
+
+
 
 
 

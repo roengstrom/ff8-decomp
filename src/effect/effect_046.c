@@ -386,6 +386,9 @@ void func_801A1034(u8 *arg0, u8 *arg1) {
 void func_801A1034(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A1034(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
 }
@@ -1233,7 +1236,25 @@ void func_801A7A90(u16 arg0, u16 arg1, u16 arg2, u16 arg3, s16 arg4, s16 arg5, s
     }
 }
 
-__asm__(".globl func_801A7B3C\nfunc_801A7B3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C011F3D\n\t.word 0x00808021\n\t.word 0x3C035555\n\t.word 0x34635556\n\t.word 0x00430018\n\t.word 0x000227C3\n\t.word 0x00002810\n\t.word 0x00A42023\n\t.word 0x00041840\n\t.word 0x00641821\n\t.word 0x00431823\n\t.word 0x24020001\n\t.word 0x1062000F\n\t.word 0x3C02801B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x10600008\n\t.word 0x3C02801B\n\t.word 0x08069EF2\n\t.word 0x00000000\n\t.L801A7B9C:\n\t.word 0x24020002\n\t.word 0x10620007\n\t.word 0x3C02801B\n\t.word 0x08069EF2\n\t.word 0x00000000\n\t.L801A7BB0:\n\t.word 0x08069EF1\n\t.word 0x24428E6C\n\t.L801A7BB8:\n\t.word 0x08069EF1\n\t.word 0x24429000\n\t.L801A7BC0:\n\t.word 0x2442976C\n\t.L801A7BC4:\n\t.word 0xAE02004C\n\t.L801A7BC8:\n\t.word 0x92020029\n\t.word 0x2403000E\n\t.word 0xA6030052\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB4 */
+extern u8 D_801A8E6C[];
+extern u8 D_801A9000[];
+extern u8 D_801A976C[];
+
+void func_801A7B3C(u8 *arg0) {
+    switch (rand() % 3) {
+    case 0:
+        *(u32 *)(arg0 + 0x4C) = (u32)&D_801A8E6C;
+        break;
+    case 1:
+        *(u32 *)(arg0 + 0x4C) = (u32)&D_801A9000;
+        break;
+    case 2:
+        *(u32 *)(arg0 + 0x4C) = (u32)&D_801A976C;
+        break;
+    }
+    *(s16 *)(arg0 + 0x52) = 0xE;
+    arg0[0x29]++;
+}
 
 void func_801A7BF0(u8 *arg0) {
     *(u16 *)(arg0 + 0x7A) += *(u16 *)(arg0 + 0x82);

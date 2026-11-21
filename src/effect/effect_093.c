@@ -572,6 +572,15 @@ void func_801A16E8(u8 *arg0, u8 *arg1) {
 void func_801A1884(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A16E8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
+}
+
+void func_801A1884(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
@@ -1278,6 +1287,8 @@ __asm__(".globl func_801A66A4\nfunc_801A66A4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A671C(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1928,6 +1939,7 @@ check:
     return result;
 }
 
+extern s32 func_801A8F8C(u8 *, u8, u8);
 
     var_s0 = D_801DD636;
     var_a1 = 0;
@@ -1971,7 +1983,85 @@ check:
 }
 
 
-__asm__(".globl func_801A8368\nfunc_801A8368:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x0806A101\n\t.word 0x00000000\n\t.L801A8398:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x0806A101\n\t.word 0x00000000\n\t.L801A83A8:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x0806A0FE\n\t.word 0x00000000\n\t.L801A83CC:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801A83E8:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801A83F8:\n\t.word 0x0C06A0CC\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801A8404:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+    var_s0 = D_801DD636;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D_801DD62C);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        func_801A1ED8((s32 *)p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D_801DD630__l1 + 0x16))++;
+            func_801AAE60(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x45) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x46) {
+            var_s0++;
+        } else {
+            goto loop_1;
+        }
+    }
+check:
+    if (var_s0 >= 0x45) {
+        var_s0 = 0;
+    }
+    D_801DD636 = var_s0;
+    return result;
+}
+
+
+typedef struct { u8 pad[0x1C8]; s16 unk1C8; u8 pad2[8]; u8 unk1D2; } func_801A8368_Particle;
+typedef struct { u8 pad[0x1E]; u8 kind; } func_801A8368_Step;
+
+extern void func_801A8330__u12c(u8 *, u8 *) __asm__("func_801A8330");
+
+s32 func_801A8368(u8 *arg0, u8 *arg1) {
+    func_801A8368_Particle *particle = (func_801A8368_Particle *)arg0;
+    func_801A8368_Step *step = (func_801A8368_Step *)arg1;
+
+    switch (step->kind) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801A8330__u12c(arg0, arg1);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+    }
+    func_801A8330__u12c(arg0, arg1);
+    return 1;
+}
 
 void func_801A8414(u8 *arg0) {
     extern u8 *D_801DD630__mode __asm__("D_801DD630");
@@ -2725,7 +2815,47 @@ void func_801AE384(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_801AE494\nfunc_801AE494:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L801AE4DC:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x0806B959\n\t.word 0xAC800110\n\t.L801AE528:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L801AE554:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C06B8E1\n\t.word 0x24840030\n\t.L801AE564:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct {
+    u8 pad[0x110];
+    u16 *unk110;
+    u8 pad2[0x18];
+    u16 unk12C;
+    u16 unk12E;
+    u16 unk130;
+    u16 unk132;
+} func_801AE494_arg0;
+
+void func_801AE494(func_801AE494_arg0 *arg0) {
+    u16 *ptr = arg0->unk110;
+    u16 next;
+
+    // The loop stops gcc from moving the marker check into the load delay slot.
+    do {
+        if (ptr == NULL) {
+            return;
+        }
+        if ((s16)arg0->unk132 != 0) {
+            next = arg0->unk132 - 1;
+            arg0->unk132 = next;
+            if ((s16)next > 0) {
+                return;
+            }
+            arg0->unk12C = arg0->unk12C + 1;
+        }
+        arg0->unk130 = ptr[arg0->unk12C * 2];
+        arg0->unk132 = ptr[arg0->unk12C * 2 + 1];
+    } while (0);
+    if (arg0->unk130 == 0xFF) {
+        arg0->unk110 = NULL;
+        return;
+    }
+    if (arg0->unk130 == 0xFE) {
+        arg0->unk12C = 0;
+        arg0->unk130 = ptr[arg0->unk12C * 2];
+        arg0->unk132 = ptr[arg0->unk12C * 2 + 1];
+    }
+    func_801AE384((u8 *)arg0 + 0x30, arg0->unk12E, arg0->unk130);
+}
 
 void func_801AE574(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     extern u8 D_801DF758__b3alias[] __asm__("D_801DF758");
@@ -2940,6 +3070,7 @@ void func_801AEDBC(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 

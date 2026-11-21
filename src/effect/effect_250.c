@@ -261,6 +261,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     s32 i;
     u8 *base, *p;
@@ -544,6 +545,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B85E8 + 0xE0);
     SetTransMatrix(D_801B85E8 + 0xE0);
 }
+
 
 
 
@@ -1602,6 +1604,7 @@ void func_801A9184(void) {
 
 
 
+
 void func_801A91C4(void) {
     D_801B8608 += 4;
 }
@@ -2011,6 +2014,27 @@ void func_801AB414(void) {
     D_801B8608 += 2;
 }
 
+
+extern u8 *D_801B8604__b464 __asm__("D_801B8604");
+extern s32 D_801B8608;
+extern func_801AB464_State *func_801A11DC__b464(s16) __asm__("func_801A11DC");
+
+void func_801AB464(void) {
+    s32 new_var2;
+    func_801AB464_State *src = func_801A11DC__b464(*(s16 *)(D_801B8608 + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801B8608;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801AB464_State *)D_801B8604__b464)->unk5C;
+    ((func_801AB464_State *)D_801B8604__b464)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801AB464_State *)D_801B8604__b464)->unk60;
+    ((func_801AB464_State *)D_801B8604__b464)->unk78 = new_var2 / divisor;
+    ((func_801AB464_State *)D_801B8604__b464)->unk7C = (new_var2 = src->unk64 - ((func_801AB464_State *)D_801B8604__b464)->unk64) / divisor;
+    script += 6;
+    D_801B8608 = (s32)script;
+}
 
 typedef struct {
     u8 pad0[0x5C];
@@ -2455,6 +2479,7 @@ void func_801ACFCC(void) {
     *(u8 *)((u8 *)D_801B8604 + 0xDE) = b & ~(v >> 9);
     D_801B8608 += 2;
 }
+
 
 
 

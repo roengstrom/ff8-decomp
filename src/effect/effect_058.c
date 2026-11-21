@@ -332,8 +332,6 @@ void func_801A1024(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x40, 8);
-}
-
     memcpy(arg1, p + 0x40, 8);
 }
 
@@ -428,6 +426,8 @@ __asm__(".globl func_801A17A8\nfunc_801A17A8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
         r = arg0 - r;
     }
     return r;
+}
+
 }
 
 }
@@ -719,8 +719,42 @@ extern s32 func_801A5E94(void *, s16, s16);
 }
 
 extern s32 func_801A5E94(void *, s16, s16);
+}
 
-__asm__(".globl func_801A5270\nfunc_801A5270:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x080694C3\n\t.word 0x00000000\n\t.L801A52A0:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x080694C3\n\t.word 0x00000000\n\t.L801A52B0:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x080694C0\n\t.word 0x00000000\n\t.L801A52D4:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801A52F0:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801A5300:\n\t.word 0x0C06948E\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801A530C:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+extern s32 func_801A5E94(void *, s16, s16);
+
+typedef struct { u8 pad[0x1C8]; s16 unk1C8; u8 pad2[8]; u8 unk1D2; } func_801A5270_arg0;
+typedef struct { u8 pad[0x1E]; u8 kind; } func_801A5270_arg1;
+
+s32 func_801A5270(func_801A5270_arg0 *particle, func_801A5270_arg1 *step) {
+    switch (step->kind) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801A5238((u8 *)particle, (u8 *)step);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+    }
+    func_801A5238((u8 *)particle, (u8 *)step);
+    return 1;
+}
 
 extern u8 *func_801A531C__g __asm__("D_801D850C");
 extern void func_801A531C__c1(void *, s32) __asm__("func_801A46E8");

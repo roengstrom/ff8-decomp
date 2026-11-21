@@ -251,6 +251,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1337,6 +1343,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A66E4(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1581,6 +1589,10 @@ extern void func_801AAE28(void *, u16);
 s32 func_801A8F54(s32, u8, u8);
 extern void func_801AAE28(void *, u16);
 
+}
+
+s32 func_801A8F54(s32, u8, u8);
+extern void func_801AAE28(void *, u16);
 
 
 
@@ -1603,7 +1615,41 @@ extern void func_801AAE28(void *, u16);
 
 
 
-__asm__(".globl func_801A8330\nfunc_801A8330:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x0806A0F3\n\t.word 0x00000000\n\t.L801A8360:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x0806A0F3\n\t.word 0x00000000\n\t.L801A8370:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x0806A0F0\n\t.word 0x00000000\n\t.L801A8394:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801A83B0:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801A83C0:\n\t.word 0x0C06A0BE\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801A83CC:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+
+typedef struct { u8 pad[0x1C8]; s16 unk1C8; u8 pad2[8]; u8 unk1D2; } func_801A8330_Particle;
+typedef struct { u8 pad[0x1E]; u8 kind; } func_801A8330_Step;
+
+extern void func_801A82F8__b4(u8 *, u8 *) __asm__("func_801A82F8");
+
+s32 func_801A8330(func_801A8330_Particle *particle, func_801A8330_Step *step) {
+    switch (step->kind) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801A82F8__b4((u8 *)particle, (u8 *)step);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+    }
+    func_801A82F8__b4((u8 *)particle, (u8 *)step);
+    return 1;
+}
 
 typedef struct {
     u8 pad000[0x16];
@@ -2377,6 +2423,17 @@ void func_801AE37C(s32 arg0) {
     func_801AE344(arg0, D_801D8760, D_801D8762);
 void func_801AE490(u8 *arg0) {
     SVECTOR sp;
+
+    func_801A1EA0((s32 *)D_801AF5F0, 0x54);
+    *(SVECTOR *)((u8 *)D_801AF5F0 + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((func_801AE490_View *)D_801AF5F0)->unk0 = 0;
+    ((func_801AE490_View *)D_801AF5F0)->unk2 = 0;
+    ((func_801AE490_View *)D_801AF5F0)->unk4 = 0;
+    sp.vx = ((func_801AE490_View *)D_801AF5F0)->unk8 - ((func_801AE490_View *)D_801AF5F0)->unk0;
+    sp.vz = ((func_801AE490_View *)D_801AF5F0)->unkC - ((func_801AE490_View *)D_801AF5F0)->unk4;
+    ((func_801AE490_View *)D_801AF5F0)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
+
 
     func_801A1EA0((s32 *)D_801AF5F0, 0x54);
     *(SVECTOR *)((u8 *)D_801AF5F0 + 8) = D_800EF2D0[arg0[0x2D]].pos;
