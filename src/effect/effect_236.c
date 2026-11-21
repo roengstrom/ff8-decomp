@@ -1643,7 +1643,53 @@ s32 func_801A8574(void) {
     return *(s32 *)(q + 0x74) = *(s32 *)(q + 0x70) + delta;
 }
 
-__asm__(".globl func_801A85A4\nfunc_801A85A4:\n\t.word 0x3C02801F\n\t.word 0x3C03801F\n\t.word 0x8C424D4C\n\t.word 0x8C634D30\n\t.word 0x94460002\n\t.word 0x94420004\n\t.word 0x9463004A\n\t.word 0x00021400\n\t.word 0x00C23025\n\t.word 0x30628000\n\t.word 0x10400007\n\t.word 0x27BDFFF8\n\t.word 0x3C02801F\n\t.word 0x8C4547CC\n\t.word 0x00000000\n\t.word 0x8CA2001C\n\t.word 0x0806A17D\n\t.word 0x00A22821\n\t.L801A85EC:\n\t.word 0x3C02801A\n\t.word 0x24450000\n\t.L801A85F4:\n\t.word 0x30627000\n\t.word 0x00021B03\n\t.word 0x24020001\n\t.word 0x10620005\n\t.word 0x24020002\n\t.word 0x10620008\n\t.word 0x3C02801F\n\t.word 0x0806A19D\n\t.word 0x00000000\n\t.L801A8618:\n\t.word 0x3C02801F\n\t.word 0x8C434D34\n\t.word 0x00C51021\n\t.word 0x0806A1A1\n\t.word 0xAC6200B8\n\t.L801A862C:\n\t.word 0x8C444D34\n\t.word 0x00C51021\n\t.word 0xAC8200D4\n\t.word 0x3C02801F\n\t.word 0x8C424D4C\n\t.word 0x3C03801F\n\t.word 0x84420006\n\t.word 0x8C634D30\n\t.word 0x000231C0\n\t.word 0xAC8600DC\n\t.word 0x80620041\n\t.word 0x00000000\n\t.word 0x00460018\n\t.word 0x8C8200D4\n\t.word 0x00003812\n\t.word 0x00471021\n\t.word 0x0806A1A1\n\t.word 0xAC8200D8\n\t.L801A8674:\n\t.word 0x8C434D34\n\t.word 0x00C51021\n\t.word 0xAC620074\n\t.word 0xAC620070\n\t.L801A8684:\n\t.word 0x3C03801F\n\t.word 0x8C624D4C\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAC624D4C\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x100 */
+extern u8 *D_801F4D4C__85a4 __asm__("D_801F4D4C");
+extern u8 *D_801F4D30__85a4 __asm__("D_801F4D30");
+extern u8 *D_801F4D34__85a4 __asm__("D_801F4D34");
+extern u8 *D_801F47CC__85a4 __asm__("D_801F47CC");
+extern u8 D_801A0000__85a4[] __asm__("func_801A0000");
+
+#define EFFECT_FLAG_8000 0x8000
+#define EFFECT_MODE_MASK 0x7000
+
+void func_801A85A4(void) {
+    volatile unsigned long pad; // keeps the original stack frame
+    u8 *script;
+    u8 *params;
+    u8 *base;
+    u8 *factorPtr;
+    s32 offset;
+    s32 flags;
+
+    script = D_801F4D4C__85a4;
+    params = D_801F4D30__85a4;
+    offset = *(u16 *)(script + 2);
+    offset |= *(u16 *)(script + 4) << 16;
+    flags = *(u16 *)(params + 0x4A);
+    if (flags & EFFECT_FLAG_8000) {
+        base = D_801F47CC__85a4;
+        base += *(s32 *)(base + 0x1C);
+    } else {
+        base = D_801A0000__85a4;
+    }
+    switch ((flags & EFFECT_MODE_MASK) >> 12) {
+    case 1:
+        *(u32 *)(D_801F4D34__85a4 + 0xB8) = offset + (s32)base;
+        break;
+    case 2:
+        *(u32 *)(D_801F4D34__85a4 + 0xD4) = offset + (s32)base;
+        factorPtr = D_801F4D30__85a4 + 0x41;
+        offset = *(s16 *)(D_801F4D4C__85a4 + 6) << 7;
+        *(u32 *)(D_801F4D34__85a4 + 0xDC) = offset;
+        *(u32 *)(D_801F4D34__85a4 + 0xD8) = *(u32 *)(D_801F4D34__85a4 + 0xD4) + *(s8 *)factorPtr * offset;
+        break;
+    default:
+        *(u32 *)(D_801F4D34__85a4 + 0x74) = offset + (s32)base;
+        *(u32 *)(D_801F4D34__85a4 + 0x70) = offset + (s32)base;
+        break;
+    }
+    D_801F4D4C__85a4 += 8;
+}
 
 extern u8 *D_801F4D30;
 extern u8 *D_801F4D48;
