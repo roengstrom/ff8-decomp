@@ -99,7 +99,29 @@ void func_801ADEF4(EffectEntity *arg0) {
 void func_801ADFD8(void) {
 }
 
-__asm__(".globl func_801ADFE0\nfunc_801ADFE0:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x2446E56C\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C06837D\n\t.word 0x02002021\n\t.word 0x0C068461\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x86030024\n\t.word 0x24020011\n\t.word 0x14620005\n\t.word 0x3C04801B\n\t.word 0x2484E5A8\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801AE06C:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068310\n\t.word 0x02002021\n\t.word 0x0806B82A\n\t.word 0x24020002\n\t.L801AE0A4:\n\t.word 0x00001021\n\t.L801AE0A8:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef void (*OpFn_801ADFE0)(u8 *);
+typedef struct { OpFn_801ADFE0 f0, f1, f2, f3; } OpTable_801ADFE0;
+extern OpTable_801ADFE0 D_801AE56C;
+extern u8 D_801AE5A8[];
+
+s32 func_801ADFE0(u8 *arg0) {
+    OpTable_801ADFE0 t = D_801AE56C;
+
+    effectCacheSlotAnchors((EffectEntity *)arg0);
+    effectUpdateModelBounds((EffectEntity *)arg0);
+    ((OpFn_801ADFE0 *)&t)[arg0[0x29]](arg0);
+    if (*(s16 *)(arg0 + 0x24) == 0x11) {
+        func_800C4764(D_801AE5A8, 0, 0x80);
+    }
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            effectReleaseWait((EffectEntity *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 typedef struct {
     u8 pad[0x29];

@@ -447,7 +447,29 @@ void func_801A2438(u8 *a) {
 void func_801A2480(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A2A20:\n\t.word func_801A2424\n\t.word func_801A2438\n\t.word func_801A2480\n\t.section .text\n\t.globl func_801A2488\n\tfunc_801A2488:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x24462A20\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96050068\n\t.word 0x9602006A\n\t.word 0x02002021\n\t.word 0x00A22821\n\t.word 0xA6050068\n\t.word 0x00052C00\n\t.word 0x0C068619\n\t.word 0x00052C03\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068161\n\t.word 0x02002021\n\t.word 0x0806894D\n\t.word 0x24020002\n\t.L801A2530:\n\t.word 0x00001021\n\t.L801A2534:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 + table */
+__asm__(".section .rodata\n\tD_801A2A20:\n\t.word func_801A2424\n\t.word func_801A2438\n\t.word func_801A2480\n\t.section .text\n");
+
+extern Handlers3 D_801A2A20;
+
+s32 func_801A2488(u8 *arg0) {
+    Handlers3 t = D_801A2A20;
+    s16 v;
+
+    ((Handler *)&t)[arg0[0x29]](arg0);
+
+    v = *(u16 *)(arg0 + 0x68) + *(u16 *)(arg0 + 0x6A);
+    *(u16 *)(arg0 + 0x68) = v;
+    func_801A1864(arg0, v);
+
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0584(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 __asm__(".globl func_801A2548\nfunc_801A2548:\n\t.word 0x24020001\n\t.word 0xA482005C\n\t.word 0x24020100\n\t.word 0xA482005E\n\t.word 0x24021000\n\t.word 0xA4820060\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0xA4800058\n\t.word 0xA480005A\n\t.word 0xA4800062\n\t.word 0x34420002\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x40 */
 

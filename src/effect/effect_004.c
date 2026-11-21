@@ -376,6 +376,12 @@ void func_801A0E70(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x38, 8);
 }
 
+void func_801A0E70(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
+    memcpy(arg1, p + 0x38, 8);
+}
+
 void func_801A0D04(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
     SVECTOR top;
@@ -448,6 +454,12 @@ s32 func_801A116C(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1004,7 +1016,34 @@ __asm__(".globl func_801A42B0\nfunc_801A42B0:\n\t.word 0x94820050\n\t.word 0x000
 void func_801A42FC(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A58AC:\n\t.word func_801A426C\n\t.word func_801A42B0\n\t.word func_801A42FC\n\t.section .text\n\t.globl func_801A4304\n\tfunc_801A4304:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x244658AC\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x0C068DD8\n\t.word 0x02002021\n\t.word 0x96020026\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x02002021\n\t.word 0x0C068FD0\n\t.word 0x00002821\n\t.word 0x0C068F6C\n\t.word 0x02002021\n\t.L801A4384:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068263\n\t.word 0x02002021\n\t.word 0x080690F0\n\t.word 0x24020002\n\t.L801A43BC:\n\t.word 0x00001021\n\t.L801A43C0:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC + table */
+__asm__(".section .rodata\n\tD_801A58AC:\n\t.word func_801A426C\n\t.word func_801A42B0\n\t.word func_801A42FC\n\t.section .text\n");
+
+typedef void (*UpdateHandler)(u8 *);
+typedef struct { UpdateHandler f0, f1, f2; } UpdateHandlers3;
+
+extern UpdateHandlers3 D_801A58AC;
+extern void func_801A3F40(u8 *, s32);
+
+s32 func_801A4304(u8 *arg0) {
+    UpdateHandlers3 t = D_801A58AC;
+
+    ((UpdateHandler *)&t)[arg0[0x29]](arg0);
+    func_801A3760((EffectEntity *)arg0);
+
+    if (*(u16 *)(arg0 + 0x26) & 2) {
+        func_801A3F40(arg0, 0);
+        func_801A3DB0(arg0);
+    }
+
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A098C(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 __asm__(".globl func_801A43D4\nfunc_801A43D4:\n\t.word 0x94830068\n\t.word 0x94820050\n\t.word 0x24630200\n\t.word 0x24420200\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400009\n\t.word 0xA4830068\n\t.word 0x24021000\n\t.word 0xA4820050\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A441C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 
@@ -1105,6 +1144,7 @@ typedef struct {
 void func_801A4E14(UnkStruct *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
+
 
 
 
@@ -1743,6 +1783,21 @@ s32 func_801A5354(u8 *arg0) {
     return 0;
 }
 
+
+s32 func_801A5354(u8 *arg0) {
+    OpTable6 t = D_801A5938;
+
+    ((OpFn *)&t)[arg0[0x29]](arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A098C(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 extern u8 D_801CA4D4[];
 func_801A540C(u8 *a0) {
     func_801A09B4(D_801CA4D4, func_801A5354, 0x40, a0);
@@ -1766,7 +1821,46 @@ __asm__(".globl func_801A54B0\nfunc_801A54B0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 void func_801A5514(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5950:\n\t.word func_801A540C\n\t.word func_801A545C\n\t.word func_801A54B0\n\t.word func_801A5514\n\t.section .text\n\t.globl func_801A551C\n\tfunc_801A551C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x24465950\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C0682D0\n\t.word 0x02002021\n\t.word 0x0C0683B4\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x14400005\n\t.word 0x3C04801A\n\t.word 0x24845974\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801A55A8:\n\t.word 0x86030058\n\t.word 0x24020001\n\t.word 0x10620007\n\t.word 0x28620002\n\t.word 0x14400012\n\t.word 0x24020002\n\t.word 0x1062000F\n\t.word 0x00000000\n\t.word 0x08069581\n\t.word 0x00000000\n\t.L801A55D0:\n\t.word 0x00002021\n\t.word 0x24050001\n\t.word 0x24060002\n\t.word 0x0C031B4F\n\t.word 0x24070080\n\t.word 0x0C068F10\n\t.word 0x02002021\n\t.word 0x96020058\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x08069581\n\t.word 0xA6020058\n\t.L801A5600:\n\t.word 0xA6000058\n\t.L801A5604:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068263\n\t.word 0x02002021\n\t.word 0x08069590\n\t.word 0x24020002\n\t.L801A563C:\n\t.word 0x00001021\n\t.L801A5640:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 + table */
+__asm__(".section .rodata\n\tD_801A5950:\n\t.word func_801A540C\n\t.word func_801A545C\n\t.word func_801A54B0\n\t.word func_801A5514\n\t.section .text\n");
+
+typedef struct { Handler f0, f1, f2, f3; } Handlers4;
+extern Handlers4 D_801A5950;
+extern void func_801A0ED0(u8 *);
+extern void func_800C4764(u8 *, s32, s32);
+extern u8 D_801A5974[];
+extern void func_800C6D3C(s32, s32, s32, s32);
+extern void func_801A3C40(u8 *);
+
+s32 func_801A551C(u8 *arg0) {
+    Handlers4 t = D_801A5950;
+
+    func_801A0B40((EffectEntity *)arg0);
+    func_801A0ED0(arg0);
+    ((Handler *)&t)[arg0[0x29]](arg0);
+    if (*(s16 *)(arg0 + 0x24) == 0) {
+        func_800C4764(D_801A5974, 0, 0x80);
+    }
+    switch (*(s16 *)(arg0 + 0x58)) {
+    case 0:
+        break;
+    case 1:
+        func_800C6D3C(0, 1, 2, 0x80);
+        func_801A3C40(arg0);
+        (*(u16 *)(arg0 + 0x58))++;
+        break;
+    case 2:
+        *(u16 *)(arg0 + 0x58) = 0;
+        break;
+    }
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A098C(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_801A5654(UnkStruct *arg0) {
     arg0->unk29 = arg0->unk29 + 1;

@@ -185,6 +185,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -614,6 +620,9 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 s32 func_801A1B64(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 d1 = *(u16 *)(p + 0x50) - *(u16 *)(p + 0x48);
@@ -786,7 +795,28 @@ void func_801A2934(void) {
 void func_801A2954(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA6E0:\n\t.word func_801A28DC\n\t.word func_801A2934\n\t.word func_801A2954\n\t.section .text\n\t.globl func_801A295C\n\tfunc_801A295C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x2446A6E0\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x3C02801E\n\t.word 0x8C429330\n\t.word 0x00000000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x9602003C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA602003C\n\t.L801A29D0:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0684E1\n\t.word 0x02002021\n\t.word 0x08068A83\n\t.word 0x24020002\n\t.L801A2A08:\n\t.word 0x00001021\n\t.L801A2A0C:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 + table */
+__asm__(".section .rodata\n\tD_801AA6E0:\n\t.word func_801A28DC\n\t.word func_801A2934\n\t.word func_801A2954\n\t.section .text\n");
+
+typedef void (*func_801A295C_Handler)(u8 *);
+typedef struct { func_801A295C_Handler f0, f1, f2; } func_801A295C_Table;
+extern func_801A295C_Table D_801AA6E0;
+
+s32 func_801A295C(u8 *arg0) {
+    func_801A295C_Table t = D_801AA6E0;
+
+    ((func_801A295C_Handler *)&t)[arg0[0x29]](arg0);
+    if (D_801D9330 == 0) {
+        (*(u16 *)(arg0 + 0x3C))++;
+    }
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A1384(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 #define UVB_EMIT_TRI func_801A2A20
 #define UVB_EMIT_QUAD func_801A2D08
@@ -1600,7 +1630,6 @@ s32 func_801A78DC(u8 *arg0) {
 extern void func_801A72A8(void *, void *, void *);
 extern s32 func_801A6B2C;
 extern s32 D_801D9330;
-
 s32 func_801A78DC(u8 *arg0) {
     Work sp10;
 
@@ -1914,6 +1943,31 @@ void func_801A87EC(SVECTOR *a0) {
     p->y1 = sp.xy[1] + eight;
     AddPrim((void *)ot, p);
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
+void func_801A89B4(s32 arg0) {
+    s32 buttons = GetPressedButtons(0, 0);
+    s16 v;
+
+    if (buttons & 0x1000) {
+        v = D_801D37F4 + 1;
+        D_801D37F4 = v;
+        if (v >= 0x3F) D_801D37F4 = 0x3E;
+    }
+    if (buttons & 0x4000) {
+        v = D_801D37F4 - 1;
+        D_801D37F4 = v;
+        if (v < 0) D_801D37F4 = 0;
+    }
+    if (buttons & 0x2000) {
+        v = D_801D37F6 + 0x100;
+        D_801D37F6 = v;
+        if (v > 0x1000) D_801D37F6 = 0x1000;
+    }
+    if (buttons & 0x8000) {
+        v = D_801D37F6 - 0x100;
+        D_801D37F6 = v;
+        if (v < 0) D_801D37F6 = 0;
+    }
+    func_801A897C(arg0, (s16)D_801D37F4, (s16)D_801D37F6);
 }
 
 void func_801A897C(s32 arg0, s32 arg1, s32 arg2) {
@@ -2122,6 +2176,7 @@ void func_801A9CF0(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 

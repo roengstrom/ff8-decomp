@@ -3,9 +3,19 @@
  * @brief Meteor Barret (Zell's Finisher)
  */
 #include "common.h"
+#include "psxsdk/inline_c.h"
+#define gte_stsv(r0) __asm__ volatile ( \
+    "mfc2   $12, $9;"                   \
+    "mfc2   $13, $10;"                  \
+    "mfc2   $14, $11;"                  \
+    "sh     $12, 0( %0 );"              \
+    "sh     $13, 2( %0 );"              \
+    "sh     $14, 4( %0 )"               \
+    : : "r"(r0) : "$12", "$13", "$14", "memory")
+typedef struct { s16 vx, vy, vz, pad; } SVECTOR;
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
-extern s32 rsin(s32);
-extern s32 rcos(s32);
+extern s16 D_801ECD7C;
+extern s16 D_801ECD7E;
 
 
 s32 func_801A3248();                                  /* extern */
@@ -271,7 +281,26 @@ s32 func_801A14C4(func_801A14C4_ent *arg0) {
     return ((next < arg0->unkE) ^ 1) * 2;
 }
 
-__asm__(".globl func_801A15AC\nfunc_801A15AC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB3001C\n\t.word 0x24930008\n\t.word 0x00063400\n\t.word 0xAFB40020\n\t.word 0x0006A403\n\t.word 0xAFB00010\n\t.word 0x26300004\n\t.word 0xAFBF0024\n\t.word 0xAFB20018\n\t.word 0x8C920004\n\t.L801A15E0:\n\t.word 0xCA600000\n\t.word 0xCA610004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA62C0000\n\t.word 0xA62D0002\n\t.word 0xA62E0004\n\t.word 0x3C02801F\n\t.word 0x8444CD7C\n\t.word 0x8602FFFE\n\t.word 0x00000000\n\t.word 0x00822023\n\t.word 0x3C02801F\n\t.word 0x8442CD7E\n\t.word 0x00042280\n\t.word 0x0082001A\n\t.word 0x00002012\n\t.word 0x0C00FB59\n\t.word 0x2484FC00\n\t.word 0x0C00FB59\n\t.word 0x00022083\n\t.word 0x24421000\n\t.word 0x00540018\n\t.word 0x26730008\n\t.word 0x2652FFFF\n\t.word 0x26310008\n\t.word 0x96020000\n\t.word 0x00003812\n\t.word 0x00071B03\n\t.word 0x00431023\n\t.word 0xA6020000\n\t.word 0x1640FFDC\n\t.word 0x26100008\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+void func_801A15AC(u8 *arg0, SVECTOR *arg1, s16 arg2) {
+    s32 n;
+    s32 scale;
+    u8 *src;
+    s32 value;
+
+    src = arg0 + 8;
+    scale = arg2;
+    n = *(s32 *)(arg0 + 4);
+    do {
+        gte_ldv0(src);
+        gte_rt();
+        gte_stsv(arg1);
+        value = rsin(rsin((((D_801ECD7C - arg1->vy) << 10) / D_801ECD7E) - 0x400) >> 2);
+        value += 0x1000;
+        arg1->vz = (u16)(arg1->vz - ((value * scale) >> 12));
+        src += 8;
+        arg1 += 1;
+    } while (--n);
+}
 
 s32 func_801A1698(u8 *arg0) {
 

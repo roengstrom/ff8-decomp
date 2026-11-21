@@ -25,6 +25,9 @@ extern u8 *D_801CFD50;
 extern u8 *D_801CFD50;
 #include "effect/lib/emit_texquad.h"
 
+extern u8 *D_801CFD50;
+#include "effect/lib/emit_texquad.h"
+
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0x00804021\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x2610EF20\n\t.word 0x02002021\n\t.word 0x3C05801C\n\t.word 0x24A5EF10\n\t.word 0x24060010\n\t.word 0xAFBF0014\n\t.word 0x8D020004\n\t.word 0x24070001\n\t.word 0x8C430008\n\t.word 0x3C02801C\n\t.word 0xAC48EF00\n\t.word 0x90630000\n\t.word 0x3C02801C\n\t.word 0xAC43EF04\n\t.word 0x91030000\n\t.word 0x3C02801C\n\t.word 0x0C02CA80\n\t.word 0xAC43EF08\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A5352C\n\t.word 0x3C10801C\n\t.word 0x2610FD40\n\t.word 0x02002021\n\t.word 0x3C05801C\n\t.word 0x24A5EF30\n\t.word 0x24060024\n\t.word 0x24070064\n\t.word 0x0C02CA80\n\t.word 0xA440000C\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A531AC\n\t.word 0x24040063\n\t.word 0x3C03801D\n\t.word 0x2463FF40\n\t.word 0x24630948\n\t.word 0xA440000C\n\t.L801A00B0:\n\t.word 0xAC600000\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2463FFE8\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x248435B0\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x24843804\n\t.word 0x3C02801C\n\t.word 0x2442EF20\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF4 */
 
 void func_801A00F4(u16 *a, u16 *b, u16 *out) {
