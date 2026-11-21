@@ -1561,6 +1561,12 @@ void func_8019B7EC(void) {
 }
 
 
+
+void func_8019B7EC(void) {
+    D_801A75A4 += 4;
+}
+
+
 void func_8019B7D4(void) {
 
 void func_8019B7EC(void) {
@@ -1659,6 +1665,7 @@ void func_8019B9B4(void) {
     }
     D_801A75A4 += 2;
 }
+
 
 
 
@@ -2271,6 +2278,8 @@ void func_8019F19C(void) {
 
 }
 
+}
+
 
     n = *(s8 *)(D_801A7594 + 0x41);
     i = 0;
@@ -2395,6 +2404,7 @@ void func_8019F5DC(void) {
     *(u8 *)((u8 *)D_801A75A0 + 0xDE) = b & ~(v >> 9);
     D_801A75A4 += 2;
 }
+
 
 
 
@@ -2633,6 +2643,7 @@ __asm__(".globl func_801A082C\nfunc_801A082C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     *(u16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801A758C + 0x02);
     D_801A75A4 += 4;
 }
+
 
 
 

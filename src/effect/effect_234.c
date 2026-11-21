@@ -255,6 +255,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     extern u8 D_801C6708[];
     s32 i;
@@ -513,6 +514,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801C665C + 0xE0);
     SetTransMatrix(D_801C665C + 0xE0);
 }
+
 
 
 
@@ -1355,6 +1357,22 @@ void func_801A67D4(void) {
     MulMatrix2(temp_s0, temp_s1);
     ScaleMatrix(temp_s1, temp_s2 + 0xD0);
     SetRotMatrix(temp_s1);
+void func_801A6890(void) {
+    u8 *base = D_801C665C;
+    u8 *m = base + 0x20;
+    void *rot = func_801A13B4(*(u16 *)(D_801C6678 + 0x9C));
+    void *v;
+
+    *(s32 *)(m + 0x10) = *(s16 *)(D_801C6678 + 0x8C) * 0x10;
+    *(s32 *)(m + 0x14) = *(s16 *)(D_801C6678 + 0x8C) * 0x10;
+    *(s32 *)(m + 0x18) = 0x1000;
+    *(u16 *)(base + 0x20) = 0;
+    *(u16 *)(m + 0x2) = *(u16 *)(D_801C6678 + 0x8E);
+    *(u16 *)(m + 0x4) = *(u16 *)(D_801C6678 + 0x90);
+    v = func_801A1440__a6890(m, 1);
+    MulMatrix2__a6890(rot, v);
+    ScaleMatrix(v, base + 0x30);
+    SetRotMatrix(v);
 }
 
 extern u8 *D_801C6678;
@@ -1713,6 +1731,7 @@ void func_801A85CC(void) {
 
 
 
+
 extern s32 D_801C667C;
 
 void func_801A860C(void) {
@@ -1810,6 +1829,19 @@ extern u8 *B3I101_801C667C __asm__("D_801C667C");
 
 void func_801A87EC(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(B3I101_801C6660 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(B3I101_801C6678 + 0x1B) = **(u8 **)(B3I101_801C6664 + 0xC0);
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(B3I101_801C6678 + 0x1B) = *(u8 *)(B3I101_801C667C + 0x2);
+        B3I101_801C667C += 2;
+    } else {
+        *(u8 *)(B3I101_801C6678 + 0x1B) = *(u8 *)(B3I101_801C666C + 0x48);
+    }
+    B3I101_801C667C += 2;
+}
+
 
     temp_v1 = *(u16 *)(B3I101_801C6660 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -2868,6 +2900,7 @@ void func_801AC414(void) {
     *(u8 *)(D_801C6678 + 0xDE) = v & ~(*(u16 *)(D_801C6660 + 0x4A) >> 9);
     D_801C667C += 2;
 }
+
 
 
 

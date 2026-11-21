@@ -26,6 +26,20 @@ extern void *D_801A92A0;
 extern u8 D_801A92A8[];
 extern void func_801A5F90(void);
 
+void *func_801A61D8();                                 /* extern */
+
+extern void func_800B2A00(void *, void *, s32, s32);
+extern void *func_800B2A84(void *, s32);
+extern void func_801A1EB4(s32 *, s32, s32);
+extern u8 D_801A906C[];
+extern u8 *D_801A91F0;
+extern BattleEffectSlot *D_801A91F4;
+extern BattleEffectSlot *D_801A91F8;
+extern u8 D_801A91FC[];
+extern u8 D_801A924C[];
+extern void *D_801A92A0;
+extern u8 D_801A92A8[];
+extern void func_801A5F90(void);
 #define EFFECT_EMIT_SEMITRANS 0x1
 #define EFFECT_EMIT_OPAQUE 0x4
 #define EFFECT_EMIT_TWO_SIDED 0x10
@@ -43,6 +57,7 @@ extern void func_801A5F90(void);
 #define EFFECT_GTE_OUT_OF_RANGE ((1 << 18) | (1 << 17))
 
 void *func_801A61D8();                                 /* extern */
+/** @brief One flat quad: six words including the OT tag. */
 typedef struct {
     /* 0x00 */ u32 tag;
     /* 0x04 */ u32 rgb;
@@ -54,6 +69,16 @@ typedef struct {
     /* 0x12 */ u16 y2;
 } EffectTri; /* 0x14 */
 
+/** @brief One UV pair and its page/CLUT id in the same word. */
+typedef union {
+    u32 word;
+    struct {
+        u16 uv;
+        u16 id;
+    } h;
+} TexTriUV; /* 0x4 */
+
+/** @brief The textured triangle an emitter writes. */
 typedef struct {
     /* 0x00 */ s32 *stream;
     /* 0x04 */ u32 *verts;
@@ -2146,6 +2171,7 @@ void func_801A559C(u8 *arg0, SVECTOR *arg1) {
     gte_mvmva(1, 0, 0, 0, 0);
     gte_stsv(arg1);
 }
+
 
 
 
