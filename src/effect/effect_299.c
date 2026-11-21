@@ -1636,6 +1636,10 @@ s32 func_801A309C(u8 *arg0, s32 arg1, u8 *arg2) {
     u8 *p;
     void *tmp;
     s32 idx;
+s32 func_801A318C(func_801A318C_arg0 *arg0) {
+    func_801A318C_prim *prim;
+    void *head;
+    s16 frame;
 
     tmp = func_800B3698__309C(0x14);
     base = **(u8 ***)(arg0 + 0x64);
@@ -1655,6 +1659,23 @@ s32 func_801A309C(u8 *arg0, s32 arg1, u8 *arg2) {
     *(u16 *)(arg2 + 4) = *(u16 *)((u8 *)tmp + 8) + *(u16 *)(arg0 + 0x5C);
     func_800B36B8__309C(0x14);
     return 0;
+    func_800C96E4__318C((void *)((u8 *)arg0 + 0xC), 0x400, -0x100);
+    prim = func_800B3698__318C(0xB4);
+    prim->unk0 = D_801A5A80;
+    prim->unk4 = arg0->unk12;
+    prim->unk24 = 0;
+    head = D_801AB2E8__318C;
+    D_801AB2E8__318C = func_800C9E10__318C(prim, (u8 *)D_800FA5E8__318C + 0x44, 2, head);
+    func_800B36B8__318C(0xB4);
+    frame = arg0->unk12 + 1;
+    arg0->unkC = arg0->unkC + arg0->unk14;
+    arg0->unkE = arg0->unkE + arg0->unk16;
+    arg0->unk10 = arg0->unk10 + arg0->unk18;
+    arg0->unk12 = frame;
+    arg0->unk14 = arg0->unk14 + arg0->unk1C;
+    arg0->unk16 = arg0->unk16 + arg0->unk1E;
+    arg0->unk18 = arg0->unk18 + arg0->unk20;
+    return (frame > 0xB) * 2;
 }
 
 typedef struct {

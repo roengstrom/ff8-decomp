@@ -257,6 +257,7 @@ check:
 
 
 
+
 extern u8 D_801C3C80[];
 void func_8019114C(s32 arg0) {
     s32 i;
@@ -538,6 +539,7 @@ void func_80192F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801C3BD4 + 0xE0);
     SetTransMatrix(D_801C3BD4 + 0xE0);
 }
+
 
 
 
@@ -1138,7 +1140,30 @@ void func_80197F6C(void) {
 void func_80197F74(void) {
 }
 
-__asm__(".globl func_80197F7C\nfunc_80197F7C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0xAFB20018\n\t.word 0x24121000\n\t.word 0x8E233BD4\n\t.word 0x3C021000\n\t.word 0xAFBF001C\n\t.word 0x246400E0\n\t.word 0xAC7200E0\n\t.word 0xAC6200E4\n\t.word 0xAC6000E8\n\t.word 0xAC7200EC\n\t.word 0x0C0101B5\n\t.word 0xAC6000F0\n\t.word 0x320200FF\n\t.word 0x8E233BD4\n\t.word 0x00021140\n\t.word 0x246400E0\n\t.word 0xAC6200E0\n\t.word 0x3202FF00\n\t.word 0x00021340\n\t.word 0x001082C2\n\t.word 0x32101FE0\n\t.word 0xAC6200E4\n\t.word 0x0C0101C1\n\t.word 0xAC7000EC\n\t.word 0x00002021\n\t.word 0x00802821\n\t.word 0x0C010221\n\t.word 0x00803021\n\t.word 0x3C031000\n\t.word 0x8E223BD4\n\t.word 0x34631000\n\t.word 0xAC4300E0\n\t.word 0xAC5200E4\n\t.word 0x244200E0\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
+void func_80197F7C(s32 arg0) {
+    extern u8 *D_801C3BD4;
+    extern void SetLightMatrix(void *);
+    extern void SetColorMatrix(void *);
+    extern void SetBackColor(s32, s32, s32);
+
+    *(s32 *)(D_801C3BD4 + 0xE0) = 0x1000;
+    *(s32 *)(D_801C3BD4 + 0xE4) = 0x10000000;
+    *(s32 *)(D_801C3BD4 + 0xE8) = 0;
+    *(s32 *)(D_801C3BD4 + 0xEC) = 0x1000;
+    *(s32 *)(D_801C3BD4 + 0xF0) = 0;
+    SetLightMatrix(D_801C3BD4 + 0xE0);
+
+    *(s32 *)(D_801C3BD4 + 0xE0) = (arg0 & 0xFF) << 5;
+    *(s32 *)(D_801C3BD4 + 0xE4) = (arg0 & 0xFF00) << 13;
+    *(s32 *)(D_801C3BD4 + 0xEC) = ((u32)arg0 >> 11) & 0x1FE0;
+    SetColorMatrix(D_801C3BD4 + 0xE0);
+
+    SetBackColor(0, 0, 0);
+
+    *(s32 *)(D_801C3BD4 + 0xE0) = 0x10001000;
+    *(s32 *)(D_801C3BD4 + 0xE4) = 0x1000;
+    gte_ldv0(D_801C3BD4 + 0xE0);
+}
 
 void func_8019803C(void) {
 }
@@ -1249,14 +1274,27 @@ void func_80198634(void) {
     *(s32 *)(temp_a0 + 0x10) = *(s16 *)(D_801C3BF0 + 0x8C) * 0x10;
     *(s32 *)(temp_a0 + 0x14) = *(s16 *)(D_801C3BF0 + 0x8E) * 0x10;
     temp_s1 = new_var + 0xE0;
+    temp_s1 = D_801C3BD4;
+    temp_v0 = func_801913B4(*(u16 *)(D_801C3BF0 + 0x9C));
+    temp_a0 = temp_s1 + 0x20;
+    v1 = *(s16 *)(D_801C3BF0 + 0x8C) * 0x10;
+    *(s32 *)(temp_a0 + 0x10) = v1;
+    v3 = *(s16 *)(D_801C3BF0 + 0x8C) * 0x10;
     *(s32 *)(temp_a0 + 0x18) = 0x1000;
     *(u16 *)(temp_s2 + 0xC0) = 0x400;
     *(u16 *)(temp_a0 + 0x2) = 0;
+    *(s32 *)(temp_a0 + 0x14) = v3;
+    *(u16 *)(temp_s1 + 0x20) = 0;
+    *(u16 *)(temp_a0 + 0x2) = *(u16 *)(D_801C3BF0 + 0x8E);
     *(u16 *)(temp_a0 + 0x4) = *(u16 *)(D_801C3BF0 + 0x90);
     RotMatrix(temp_a0, temp_s1, D_801C3BF0);
     MulMatrix2(temp_s0, temp_s1);
     ScaleMatrix(temp_s1, temp_s2 + 0xD0);
     SetRotMatrix(temp_s1);
+    temp_v0_2 = func_80191440(temp_a0, 1, D_801C3BF0);
+    MulMatrix2(temp_v0, temp_v0_2);
+    ScaleMatrix(temp_v0_2, temp_s1 + 0x30);
+    SetRotMatrix(temp_v0_2);
 }
 
 void func_801986F0(void) {
@@ -1594,6 +1632,7 @@ void func_8019A42C(void) {
 
 
 
+
 extern s32 D_801C3BF4;
 
 void func_8019A46C(void) {
@@ -1708,6 +1747,7 @@ void func_8019A64C(void) {
     }
     D_801C3BF4__w3alias += 2;
 }
+
 
 
 
@@ -2323,6 +2363,8 @@ void func_8019DE34(void) {
 
 }
 
+}
+
 
     n = *(s8 *)(D_801C3BE4 + 0x41);
     i = 0;
@@ -2466,6 +2508,7 @@ void func_8019E274(void) {
     *(u8 *)(D_801C3BF0 + 0xDE) = v & ~(*(u16 *)(D_801C3BD8 + 0x4A) >> 9);
     D_801C3BF4 += 2;
 }
+
 
 
 
@@ -2870,6 +2913,7 @@ __asm__(".globl func_8019F604\nfunc_8019F604:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     *(volatile u16 *)((u8 *)temp_s1 + 0x12) = 0;
     D_801C3BF4__p += 6;
 }
+
 
 
 
