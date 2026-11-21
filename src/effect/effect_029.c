@@ -444,6 +444,17 @@ void func_801A0324(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801D1EEC[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801D1C7C = func_8002C56C(ot, D_801D1C7C, D_801D1F00,
+                               D_801D1F04, text, D_801D1F08);
+    D_801D1F00 += 0x48;
+}
+
+
 void func_801A0324(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -792,6 +803,9 @@ void func_801A0FE4(u8 *arg0, u8 *arg1) {
 void func_801A0FE4(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A0FE4(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
 }
@@ -926,6 +940,8 @@ __asm__(".globl func_801A1798\nfunc_801A1798:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
         r = arg0 - r;
     }
     return r;
+}
+
 }
 
 }
@@ -1163,6 +1179,74 @@ loop_1:
 check:
     if (var_s0 >= 0x4F) {
         var_s0 = 0;
+    }
+    D146E_f3F5C = var_s0;
+    return result;
+}
+
+    var_s0 = D146E_f3F5C;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D1464_f3F5C);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        FA1638_f3F5C(p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D1468_f3F5C + 0x16))++;
+            FA6BA8_f3F5C(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x4F) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x50) {
+            var_s0++;
+        } else {
+            goto loop_1;
+void func_801A415C(u8 *arg0) {
+    extern u8 *D_801D1468;
+    extern void func_801A2D20(u8 *, u8 *);
+    extern void func_801A3528(u8 *, u8 *);
+    extern void func_801A361C(u8 *, u8 *);
+    extern void func_801A6BE4(u8 *);
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D1468 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A3528(arg0, step);
+        if (func_801A40B0(arg0, step) == 0) {
+            func_801A2D20(arg0, step);
+            func_801A361C(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+    }
+check:
+    if (var_s0 >= 0x4F) {
+        var_s0 = 0;
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A6BE4(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D1468 + 0x16) = *(u16 *)(D_801D1468 + 0x16) - 1;
+        return;
     }
     D146E_f3F5C = var_s0;
     return result;

@@ -169,6 +169,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801F4D30;
     extern s32 D_801F4D4C;
@@ -268,6 +269,7 @@ check:
     i++;
     goto loop;
 }
+
 
 
 
@@ -604,6 +606,11 @@ s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s32 a2v = arg2;
     u8 **pp = &D_801F4D2C;
     s32 temp_v0;
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801F4D2C;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -704,6 +711,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801F4D2C + 0xE0);
     SetTransMatrix(D_801F4D2C + 0xE0);
 }
+
 
 
 
@@ -1685,6 +1693,7 @@ void func_801A7F2C(void) {
 
 
 
+
 extern s32 D_801F4D4C;
 
 void func_801A7F6C(void) {
@@ -1783,6 +1792,7 @@ void func_801A814C(void) {
     }
     D_801F4D4C += 2;
 }
+
 
 
 

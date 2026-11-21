@@ -510,6 +510,17 @@ void func_801A0358(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801DF704[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DD464 = func_8002C56C(ot, D_801DD464, D_801DF718,
+                               D_801DF71C, text, D_801DF720);
+    D_801DF718 += 0x48;
+}
+
+
 void func_801A0358(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -833,6 +844,8 @@ void func_801A1018(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 void func_801A1018(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+void func_801A1018(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
     memcpy(arg1, p + 0x40, 8);
 void func_801A0EAC(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
@@ -865,6 +878,9 @@ void func_801A1018(u8 *arg0, u8 *arg1) {
 
 void func_801A1048(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+
+    memcpy(arg1, p + 0x40, 8);
+}
 
     memcpy(arg1, p + 0x40, 8);
 }
@@ -1034,6 +1050,12 @@ s32 func_801A1314(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1666,7 +1688,36 @@ s32 func_801A52A8(Particle__B12_61 *particle, Step *step) {
 }
 
 
-__asm__(".globl func_801A5354\nfunc_801A5354:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E42CC4C\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x08069509\n\t.word 0x00000000\n\t.L801A53A4:\n\t.word 0x02202021\n\t.word 0x0C0691C3\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C0694AA\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C068FC1\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C069200\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x08069509\n\t.word 0xA62201CA\n\t.L801A53EC:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x08069509\n\t.word 0xA62201CC\n\t.L801A5400:\n\t.word 0x0C069F8D\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E43CC4C\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A5424:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+void func_801A5354(u8 *arg0) {
+    extern u8 *D_801DCC4C__mode __asm__("D_801DCC4C");
+    extern void func_801A470C(u8 *, u8 *);
+    extern void func_801A3F04(u8 *, u8 *);
+    extern void func_801A4800(u8 *, u8 *);
+    extern void func_801A7E34(u8 *);
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801DCC4C__mode + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A470C(arg0, step);
+        if (func_801A52A8((Particle__B12_61 *)arg0, (Step *)step) == 0) {
+            func_801A3F04(arg0, step);
+            func_801A4800(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A7E34(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801DCC4C__mode + 0x16) = *(u16 *)(D_801DCC4C__mode + 0x16) - 1;
+        return;
+    }
+}
 
 typedef struct {
     u8 pad[8];

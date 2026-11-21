@@ -503,7 +503,53 @@ s32 func_801A58E4(func_801A58E4_Ent *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A59F4\nfunc_801A59F4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0x2644000C\n\t.word 0x3C02801B\n\t.word 0xAFB00010\n\t.word 0x245099BC\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x96460012\n\t.word 0x945199BC\n\t.word 0x00063400\n\t.word 0x00062C03\n\t.word 0x00063483\n\t.word 0x0C0325B9\n\t.word 0x00063023\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x2610FFF8\n\t.word 0x3C028010\n\t.word 0xAC900000\n\t.word 0x3C10801D\n\t.word 0x92430017\n\t.word 0x8C45A5E8\n\t.word 0x8E073728\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x00031E00\n\t.word 0x00031E03\n\t.word 0x24A50044\n\t.word 0x02238823\n\t.word 0x0C032784\n\t.word 0xA4910004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE023728\n\t.word 0x92420017\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA2420017\n\t.word 0x00021600\n\t.word 0x10400014\n\t.word 0x00001021\n\t.word 0x92440014\n\t.word 0x9643000C\n\t.word 0x92450015\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0x00641821\n\t.word 0x00052E00\n\t.word 0x00052D83\n\t.word 0xA643000C\n\t.word 0x9643000E\n\t.word 0x92440016\n\t.word 0x00651821\n\t.word 0x00042600\n\t.word 0xA643000E\n\t.word 0x96430010\n\t.word 0x00042583\n\t.word 0x00641821\n\t.word 0x080696BD\n\t.word 0xA6430010\n\t.L801A5AF0:\n\t.word 0x24020002\n\t.L801A5AF4:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x11C */
+typedef struct {
+    u8 pad0[0xC];
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
+    u8 unk14;
+    u8 unk15;
+    u8 unk16;
+    u8 unk17;
+} func_801A59F4_arg0;
+typedef struct {
+    void *unk0;
+    u16 unk4;
+    u8 pad6[0x1E];
+    u16 unk24;
+} func_801A59F4_prim;
+
+extern u16 D_801A99BC;
+extern void *D_801D3728;
+extern void *D_800FA5E8;
+extern void func_800C96E4(void *, s32, s32);
+extern void *func_800C9E10(void *, void *, s32, void *);
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+
+s32 func_801A59F4(func_801A59F4_arg0 *arg0) {
+    func_801A59F4_prim *prim;
+    u16 *p99 = &D_801A99BC;
+    u16 v99 = *p99;
+
+    func_800C96E4((u8 *)arg0 + 0xC, (s16)arg0->unk12, -((s16)arg0->unk12 >> 2));
+    prim = func_800B3698(0xB4);
+    prim->unk0 = (void *)((u8 *)p99 - 8);
+    prim->unk4 = v99 - (s8)arg0->unk17;
+    prim->unk24 = 0;
+    D_801D3728 = func_800C9E10(prim, (u8 *)D_800FA5E8 + 0x44, 2, D_801D3728);
+    func_800B36B8(0xB4);
+    arg0->unk17 = arg0->unk17 - 1;
+    if ((s8)arg0->unk17 == 0) {
+        return 2;
+    }
+    arg0->unkC += (s8)arg0->unk14 << 2;
+    arg0->unkE += (s8)arg0->unk15 << 2;
+    arg0->unk10 += (s8)arg0->unk16 << 2;
+    return 0;
+}
 
 typedef struct {
     u8 pad0[0xC];
@@ -524,12 +570,6 @@ typedef struct {
 } func_801A5B10_prim;
 
 extern u8 D_801A9850[];
-extern void *D_801D3728;
-extern void *D_800FA5E8;
-extern void func_800C96E4(void *, s32, s32);
-extern void *func_800C9E10(void *, void *, s32, void *);
-extern void *func_800B3698(s32);
-extern void func_800B36B8(s32);
 
 s32 func_801A5B10(func_801A5B10_arg0 *arg0) {
     u8 *d = D_801A9850;

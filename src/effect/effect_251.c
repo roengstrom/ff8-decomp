@@ -394,6 +394,21 @@ void func_801A5420(void) {
     D_801B6D20__b5[0] = 0;
 }
 
+
+    if (e->unk0 < 3) {
+        func_800BB084__b5(e->unk4);
+        D_801B6D20__b5[1] = *(u8 *)e;
+    } else if (e->unk0 < 5) {
+        D_801B6D20__b5[2] = 0;
+        func_800C49A8__b5(e->unk4, D_801B6D20__b5 + 2);
+        D_801B6D20__b5[1] = *(u8 *)e - 3;
+    } else {
+        D_801B6D20__b5[1] = 0;
+    }
+    D_801B6D20__b5[4]++;
+    D_801B6D20__b5[0] = 0;
+}
+
     p = (u8 *)D_801B6D20;
     p[4] = 0;
     p[3] = 0;
@@ -433,14 +448,12 @@ void func_801A54F0(s16 arg0, s32 arg1, s16 arg2) {
     *(u16 *)(p + 0) = arg2;
     *(u16 *)(p + 2) = arg0;
     *(u32 *)(p + 4) = arg1;
-}
 typedef struct { u8 unk0; u8 unk1; u8 pad[1]; u8 unk3; u8 unk4; u8 pad2[3]; } T38;
 typedef struct { u8 pad[2]; s16 unk2; s32 unk4; } TElem;
 extern void func_8009B5C4(s16, s32, s32, void *);
 extern void func_801A5420(void);
 
 extern u8 *D_801B6D20__b12 __asm__("D_801B6D20");
-
 
 
     if (D_801B6D20__b12[0] == 0) {

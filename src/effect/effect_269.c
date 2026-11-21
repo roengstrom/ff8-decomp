@@ -155,6 +155,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DBC50;
     extern s32 D_801DBC6C;
@@ -558,6 +559,11 @@ s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s32 a2v = arg2;
     u8 **pp = &D_801DBC4C;
     s32 temp_v0;
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801DBC4C;
+    s32 temp_v0;
 
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
@@ -693,6 +699,7 @@ void func_801A3844(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801DBC4C + 0xE0);
     SetTransMatrix(D_801DBC4C + 0xE0);
 }
+
 
 
 
@@ -1563,6 +1570,9 @@ extern u8 D_801DC7B8;
 extern void SetRotMatrix(void *);
 extern u8 D_801DC7B8;
 
+extern void SetRotMatrix(void *);
+extern u8 D_801DC7B8;
+
 extern void ScaleMatrix(void *, void *);
 extern void SetRotMatrix(void *);
 extern u8 D_801DC7B8;
@@ -2208,6 +2218,14 @@ void func_801ACB34(void) {
     D_801DBC6C += 4;
 }
 
+
+    v1 = *(u16 *)((u8 *)D_801DBC50 + 0x4A);
+    a0 = *(s16 *)((u8 *)D_801DBC6C + 0x2);
+    v0 = D_801DBC68;
+    *(u8 *)(v0 + (v1 >> 14) + 0x20) = (s8) a0;
+    D_801DBC6C += 4;
+}
+
 extern s32 D_801DBC6C;
 
 void func_801ACB74(void) {
@@ -2300,6 +2318,19 @@ extern u8 *B3I185_801DBC6C __asm__("D_801DBC6C");
 
 void func_801ACD54(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(B3I185_801DBC50 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(B3I185_801DBC68 + 0x1B) = **(u8 **)(B3I185_801DBC54 + 0xC0);
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(B3I185_801DBC68 + 0x1B) = *(u8 *)(B3I185_801DBC6C + 0x2);
+        B3I185_801DBC6C += 2;
+    } else {
+        *(u8 *)(B3I185_801DBC68 + 0x1B) = *(u8 *)(B3I185_801DBC5C + 0x48);
+    }
+    B3I185_801DBC6C += 2;
+}
+
 
     temp_v1 = *(u16 *)(B3I185_801DBC50 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -3995,7 +4026,32 @@ void func_801B2C00(void) {
 
 __asm__(".globl func_801B2C2C\nfunc_801B2C2C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x3C03801E\n\t.word 0x8E02BC6C\n\t.word 0x8E24BC68\n\t.word 0x8C63BC50\n\t.word 0xAFBF0018\n\t.word 0x84420002\n\t.word 0x00000000\n\t.word 0xAC8200B8\n\t.word 0x90640042\n\t.word 0x0C068453\n\t.word 0x00000000\n\t.word 0x8E24BC68\n\t.word 0x2402000B\n\t.word 0xA082001C\n\t.word 0x8E02BC6C\n\t.word 0x3C034000\n\t.word 0xAC8300CC\n\t.word 0x24420004\n\t.word 0xAE02BC6C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
-__asm__(".globl func_801B2CA4\nfunc_801B2CA4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E42BC6C\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x84440002\n\t.word 0x8E22BC68\n\t.word 0x0C068477\n\t.word 0xAC4400B8\n\t.word 0x3C03801E\n\t.word 0x8C63BC50\n\t.word 0x00000000\n\t.word 0x90640042\n\t.word 0x0C068453\n\t.word 0x00408021\n\t.word 0x8E24BC68\n\t.word 0x24020004\n\t.word 0xA082001C\n\t.word 0x8C8200CC\n\t.word 0x3C030200\n\t.word 0x00431024\n\t.word 0x3C032000\n\t.word 0x00431025\n\t.word 0xAC8200CC\n\t.word 0x8610008E\n\t.word 0x0C06859D\n\t.word 0x02002021\n\t.word 0x8E23BC68\n\t.word 0x02002021\n\t.word 0x0C06859D\n\t.word 0xAC6200BC\n\t.word 0x8E23BC68\n\t.word 0x02002021\n\t.word 0x0C06859D\n\t.word 0xAC6200C0\n\t.word 0x8E43BC6C\n\t.word 0x8E24BC68\n\t.word 0x24630004\n\t.word 0xAC8200C4\n\t.word 0xAE43BC6C\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 */
+void func_801B2CA4(void) {
+    extern s32 D_801DBC6C;
+    extern u8 *D_801DBC68;
+    extern u8 *D_801DBC50;
+    extern s32 func_801A11DC(s16);
+    extern void func_801A114C(s32);
+    extern s32 func_801A1674(s32);
+    u8 *ret;
+    u8 *p;
+    s16 val;
+    s32 t3;
+    s32 newp;
+
+    ret = (u8 *)func_801A11DC(*(s32 *)(D_801DBC68 + 0xB8) = *(s16 *)(D_801DBC6C + 2));
+    func_801A114C(D_801DBC50[0x42]);
+    p = D_801DBC68;
+    p[0x1C] = 4;
+    *(u32 *)(p + 0xCC) = (*(u32 *)(p + 0xCC) & 0x02000000) | 0x20000000;
+    val = *(s16 *)(ret + 0x8E);
+    *(s32 *)(D_801DBC68 + 0xBC) = func_801A1674(val);
+    *(s32 *)(D_801DBC68 + 0xC0) = func_801A1674(val);
+    t3 = func_801A1674(val);
+    newp = D_801DBC6C + 4;
+    *(s32 *)(D_801DBC68 + 0xC4) = t3;
+    D_801DBC6C = newp;
+}
 
 void func_801B2D6C(void) {
     typedef struct { u8 pad[0xC0]; s32 unkC0; } func_801B2D6C_C0;

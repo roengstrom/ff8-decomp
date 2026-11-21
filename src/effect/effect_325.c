@@ -297,6 +297,8 @@ void func_80196884(void) {
 
 }
 
+}
+
 void func_80196954(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p = D_801A3E38;
     u32 i = *(p + 3);
@@ -305,6 +307,27 @@ void func_80196954(s16 arg0, s32 arg1, s16 arg2) {
     *(u16 *)(p + 0) = arg2;
     *(u16 *)(p + 2) = arg0;
     *(u32 *)(p + 4) = arg1;
+void func_8019698C(void) {
+    u8 i0;
+    u8 i1;
+    TElem *e;
+    if (D_801A3E38[0] == 0) {
+        if (D_801A3E38[4] < D_801A3E38[3]) {
+            i1 = D_801A3E38[1];
+            e = (TElem *)((D_801A3E38 + 8) + D_801A3E38[4] * 8);
+            if (i1 != 0) {
+                D_801A3E38[1] = i1 - 1;
+                return;
+            }
+            func_8009B5C4(e->unk2, e->unk4, 0, &func_80196884);
+            D_801A3E38[0] = 1U;
+            return;
+        }
+        i0 = D_801A3E38[1];
+        if (i0 != 0) {
+            D_801A3E38[1] = i0 - 1;
+        }
+    }
 }
 
 typedef struct { u8 unk0; u8 unk1; u8 pad[1]; u8 unk3; u8 unk4; u8 pad2[3]; } T38;
