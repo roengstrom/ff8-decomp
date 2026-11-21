@@ -461,6 +461,8 @@ __asm__(".globl func_801A17A8\nfunc_801A17A8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A1820(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -687,6 +689,52 @@ s32 func_801A5270(func_801A5270_arg0 *particle, func_801A5270_arg1 *step) {
         if (particle->unk1D2 != 1) {
             return 0;
         }
+        break;
+    default:
+        return 0;
+    }
+    func_801A5238((u8 *)particle, (u8 *)step);
+    return 1;
+}
+
+extern s32 func_801A5E94(void *, s16, s16);
+s32 func_801A5270(func_801A5270_arg0 *particle, func_801A5270_arg1 *step) {
+    switch (step->kind) {
+void func_801A531C(void *arg0) {
+    s32 v = *(s32 *)(*(u8 **)(func_801A531C__g + 0x224) + *(u8 *)((u8 *)arg0 + 0x1D6) * 4);
+
+    switch (*(s16 *)((u8 *)arg0 + 0x1CC)) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        func_801A531C__c1(arg0, v);
+        if (func_801A531C__c2(arg0, v) == 0) {
+            func_801A531C__c3(arg0, v);
+            func_801A531C__c4(arg0, v);
+            *(s16 *)((u8 *)arg0 + 0x1CA) = *(s16 *)((u8 *)arg0 + 0x1CA) + 1;
+        } else {
+            *(s32 *)((u8 *)arg0 + 0x170) = 0;
+            *(s16 *)((u8 *)arg0 + 0x1CC) = *(s16 *)((u8 *)arg0 + 0x1CC) + 1;
+        }
+        break;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801A5238((u8 *)particle, (u8 *)step);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        func_801A531C__c5(arg0);
+        *(u8 *)((u8 *)arg0 + 0x1D7) = 0;
+        *(s16 *)(func_801A531C__g + 0x16) = *(s16 *)(func_801A531C__g + 0x16) - 1;
         break;
     default:
         return 0;

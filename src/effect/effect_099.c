@@ -343,6 +343,12 @@ void func_801903C4(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -889,6 +895,9 @@ void func_8019154C(u8 *arg0, u8 *arg1) {
 void func_8019154C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_8019154C(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x40, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -1038,6 +1047,7 @@ void func_80191D00(u8 *arg0, u8 *arg1) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+
 
 }
 
@@ -1612,6 +1622,32 @@ check:
 
 }
 
+}
+
+void func_801976B8(u8 *arg0) {
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801CE1C0__b6099 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_80196A84__b6099(arg0, step);
+        if (func_8019760C__b6099(arg0, step) == 0) {
+            func_8019627C__b6099(arg0, step);
+            func_80196B78__b6099(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_8019A140__b6099(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801CE1C0__b6099 + 0x16) = *(u16 *)(D_801CE1C0__b6099 + 0x16) - 1;
+        return;
+    }
 }
 
 void func_801976B8(u8 *arg0) {
@@ -2698,6 +2734,8 @@ s32 func_8019D6C4(u8 *arg0) {
 
 }
 
+}
+
 void func_8019D774(u8 *a) {
     func_8019BDEC(*(void **)(a + 0x74), a + 0x94, *(void **)(a + 0x78));
     *(u16 *)(a + 0x1C) = 0;
@@ -2950,6 +2988,9 @@ void func_8019DD84(void) {
 void func_8019DD84(void) {
     D_801CDD54->unk164 = 0;
 }
+void func_8019DD84(void) {
+    D_801CDD54->unk164 = 0;
+}
 
 void func_8019DD84(void) {
     D_801CDD54->unk164 = 0;
@@ -2983,6 +3024,46 @@ void func_8019DD94(void) {
     D_801CDD54->unk164 = 0;
 }
 
+
+
+extern s32 D_801CD758;
+extern s32 D_801CDBD8;
+extern s32 D_801CDBE8;
+extern InitStruct *D_801CDD54_INIT __asm__("D_801CDD54");
+
+void func_8019DDF8(void) {
+    D_801CDD58 = (u8 *)&D_801CD758;
+    D_801CDD54_INIT = (InitStruct *)&D_801CDBE8;
+    func_80191D6C(&D_801CDBE8, 0x16C);
+    D_801CDD54_INIT->unk100 = D_801CDBD8;
+    D_801CDBD8 += 0xA000;
+    D_801CDD54_INIT->unk114 = 0x801D8000;
+    D_801CDD54_INIT->unk118 = 0x801D8000;
+    D_801CDD54_INIT->unk11C = 0x801D8000;
+    D_801CDD54_INIT->unk120 = 0x801D8000;
+    D_801CDD54_INIT->unk104 = 0x801D8000;
+    D_801CDD54_INIT->unk108 = 0x801D8000;
+    D_801CDD54_INIT->unk10C = 0x801D8000;
+    D_801CDD54_INIT->unk110 = 0x801D8000;
+    D_801CDD54_INIT->unk124 = 0x801D8000;
+    D_801CDD54_INIT->unk128 = 0x801E8000;
+    D_801CDD54_INIT->unk12C = 0x801F0000;
+    D_801CDD54_INIT->unk130 = 0x801F3D08;
+    D_801CDD54_INIT->unk134 = 0x801F5F28;
+    D_801CDD54_INIT->unk138 = 0x801E4368;
+    D_801CDD54_INIT->unk13C = 0x801E703C;
+    D_801CDD54_INIT->unk140 = 0x801E9760;
+    D_801CDD54_INIT->unk144 = 0x801E22B8;
+    D_801CDD54_INIT->unk148 = 0x801E34F8;
+    D_801CDD54_INIT->unk14C = 0x801D8000;
+    D_801CDD54_INIT->unk150 = 0x801D8000;
+    D_801CDD54_INIT->unk154 = 0x801D8000;
+    D_801CDD54_INIT->unk158 = 0x801D8000;
+    D_801CDD54_INIT->unk15C = 0x801D8000;
+    D_801CDD54_INIT->unk160 = 0x801D8000;
+    D_801CDD54_INIT->unk164 = 0;
+    D_801CDD54_INIT->unk166 = 0;
+}
 
 
 extern s32 D_801CD758;
@@ -4337,12 +4418,31 @@ void func_8019FCE0(u8 *arg0, u16 arg1, u16 arg2) {
 
     data = *(u8 **)(arg0 + 0x84);
     table = *(u8 **)(data + 0x30);
+void func_8019FDF0(void *arg0) {
+    u16 *table;
+    s16 var;
+
+    table = ((func_8019FDF0_arg0 *)arg0)->unk110;
     if (table == NULL) {
         return;
     }
     return result;
     entry = table + arg1;
     if (*entry == 0) {
+    if (((func_8019FDF0_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_8019FDF0_arg0 *)arg0)->unk132 - 1;
+        ((func_8019FDF0_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_8019FDF0_arg0 *)arg0)->unk12C = ((func_8019FDF0_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_8019FDF0_arg0 *)arg0)->unk130 = table[((func_8019FDF0_arg0 *)arg0)->unk12C * 2];
+    ((func_8019FDF0_arg0 *)arg0)->unk132 = table[((func_8019FDF0_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_8019FDF0_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_8019FDF0_arg0 *)arg0)->unk110 = NULL;
         return;
     }
     i = 0;
@@ -4358,6 +4458,10 @@ void func_8019FCE0(u8 *arg0, u16 arg1, u16 arg2) {
                 break;
             }
         }
+    if (((func_8019FDF0_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_8019FDF0_arg0 *)arg0)->unk12C = 0;
+        ((func_8019FDF0_arg0 *)arg0)->unk130 = table[((func_8019FDF0_arg0 *)arg0)->unk12C * 2];
+        ((func_8019FDF0_arg0 *)arg0)->unk132 = table[((func_8019FDF0_arg0 *)arg0)->unk12C * 2 + 1];
     }
     base = 0x340 - ((value / 2) << 6);
     sp[0] = *dst + base;
@@ -4647,6 +4751,19 @@ extern OpTable_801A0828 D_801A35F4;
 
 s32 func_801A0828(u8 *arg0) {
     OpTable_801A0828 t = D_801A35F4;
+
+    ((OpFn_801A0828 *)&t)[arg0[0x29]](arg0);
+    func_801936DC(arg0, 0x1800);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_80191234(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
     ((OpFn_801A0828 *)&t)[arg0[0x29]](arg0);
     func_801936DC(arg0, 0x1800);
@@ -5284,6 +5401,7 @@ void func_801A21E8(u8 *a) {
 
 
 
+
 void func_801A221C(u8 *arg0) {
     extern s32 func_80190288();
     extern void func_8019DB98();
@@ -5423,6 +5541,8 @@ void func_801A2840(s32 a) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
+
 
 
 

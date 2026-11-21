@@ -559,6 +559,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 
 
+
 extern u8 *func_801A11DC__b12(void) __asm__("func_801A11DC");
 extern u8 *func_801A13B4__b12(u16) __asm__("func_801A13B4");
 
@@ -1621,6 +1622,7 @@ void func_801A8A90(void) {
 
 
 
+
 extern s32 D_801D419C;
 
 void func_801A8AD0(void) {
@@ -2461,6 +2463,7 @@ void func_801AC8D8(void) {
     *(u8 *)((u8 *)D_801D4198 + 0xDE) = b & ~(v >> 9);
     D_801D419C += 2;
 }
+
 
 
 

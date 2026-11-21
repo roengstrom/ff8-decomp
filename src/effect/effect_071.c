@@ -330,6 +330,8 @@ void func_801A1118(u8 *arg0, u8 *arg1) {
 }
     memcpy(arg1, p + 0x40, 8);
 }
+    memcpy(arg1, p + 0x40, 8);
+}
 
     memcpy(arg1, p + 0x40, 8);
 }
@@ -492,6 +494,8 @@ __asm__(".globl func_801A1A68\nfunc_801A1A68:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
         r = arg0 - r;
     }
     return r;
+}
+
 }
 
 }
@@ -781,6 +785,52 @@ s32 func_801A5530(func_801A5530_arg0 *particle, func_801A5530_arg1 *step) {
         break;
     default:
         return 0;
+    }
+    func_801A54F8((u8 *)particle, (u8 *)step);
+    return 1;
+}
+
+s32 func_801A5530(func_801A5530_arg0 *particle, func_801A5530_arg1 *step) {
+    switch (step->kind) {
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801D6C30__b5 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        func_801A49A8__b5(arg0, step);
+        if (func_801A5530__b5(arg0, step) == 0) {
+            func_801A41A0__b5(arg0, step);
+            func_801A4A9C__b5(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        break;
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801A54F8((u8 *)particle, (u8 *)step);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+        func_801A8064__b5(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801D6C30__b5 + 0x16) = *(u16 *)(D_801D6C30__b5 + 0x16) - 1;
+        return;
     }
     func_801A54F8((u8 *)particle, (u8 *)step);
     return 1;

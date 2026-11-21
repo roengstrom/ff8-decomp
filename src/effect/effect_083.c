@@ -248,6 +248,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -683,6 +689,8 @@ s16 func_801A1B00(u8 *arg0) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 }
 
 }
@@ -2092,6 +2100,77 @@ void func_801ACCBC(void *arg0) {
     func_801ACBAC((u8 *)arg0 + 0x30, ((func_801ACCBC_arg0 *)arg0)->unk12E, ((func_801ACCBC_arg0 *)arg0)->unk130);
 }
 
+
+    table = ((func_801ACCBC_arg0 *)arg0)->unk110;
+    if (table == NULL) {
+        return;
+    }
+    if (((func_801ACCBC_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_801ACCBC_arg0 *)arg0)->unk132 - 1;
+        ((func_801ACCBC_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_801ACCBC_arg0 *)arg0)->unk12C = ((func_801ACCBC_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
+    ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_801ACCBC_arg0 *)arg0)->unk110 = NULL;
+        return;
+    }
+    if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_801ACCBC_arg0 *)arg0)->unk12C = 0;
+        ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
+        ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    }
+    func_801ACBAC((u8 *)arg0 + 0x30, ((func_801ACCBC_arg0 *)arg0)->unk12E, ((func_801ACCBC_arg0 *)arg0)->unk130);
+}
+
+void func_801ACDF4(SVECTOR *a0) {
+    struct { u8 pad[0x20]; u16 xy[2]; } sp;
+    s32 ot = (s32)D_800FA5E8 + 0x44;
+    TilePrim *p;
+    s32 cursor, code, semi, green;
+    s32 eight = 8;
+
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
 
     data = *(u8 **)(arg0 + 0x84);
     table = *(u8 **)(data + 0x30);

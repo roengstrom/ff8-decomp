@@ -481,6 +481,12 @@ s16 func_801A1600(u8 *arg0) {
 }
 
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
@@ -613,6 +619,22 @@ typedef struct {
 } func_801A1E50_arg0;
 
 extern void func_801A18EC(s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+void func_801A1D90(func_801A1E50_arg0 *arg0) {
+    func_801A18EC(0, 0, 0x180, 0x100, 0x80, 0xD8, 0, 0, 0x140, 0xF0, arg0->unk50, 0);
+    func_801A18EC(0x80, 0, 0x1C0, 0x100, 0xC0, 0xD8, 0, 0, 0x140, 0xF0, arg0->unk50, 0);
+}
+
+void func_801A1E50(func_801A1E50_arg0 *arg0) {
+    s16 base;
+
+    base = arg0->unk1C;
+    base += 0x60;
+    func_801A18EC(base, 0x10, 0x180, 0x100, 0x100, 0x28, 0, 0xD8, 0x140, 0xF1, arg0->unk50, 1);
+    base += 0x100;
+    func_801A18EC(base, 0x10, 0x200, 0x100, 0xC0, 0x28, 0, 0xD8, 0x140, 0xF1, arg0->unk50, 1);
+}
+
 
 void func_801A1D90(func_801A1E50_arg0 *arg0) {
     func_801A18EC(0, 0, 0x180, 0x100, 0x80, 0xD8, 0, 0, 0x140, 0xF0, arg0->unk50, 0);
@@ -1496,6 +1518,23 @@ s32 func_801A205C(B4UpdateEntity *arg0) {
     return 0;
 }
 
+
+s32 func_801A205C(B4UpdateEntity *arg0) {
+    B4UpdateHandler handlers[4] = {
+        func_801A1F44, func_801A1F74, func_801A1FD8, (B4UpdateHandler)func_801A2054
+    };
+
+    handlers[arg0->unk29]((u8 *)arg0);
+    arg0->unk24 = (u16)(arg0->unk24 + 1);
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            func_801A0D7C((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 typedef struct { u16 flags; u8 pad[0x9A]; } Slot_b1_238;
 void func_801A2108(u8 *arg0) {
     Slot_b1_238 *slots = D_800EF2D0;
@@ -1749,6 +1788,7 @@ void func_801A2AE0(UnkStruct28c *arg0) {
         arg0->unk29 = arg0->unk29 + 1;
     }
 }
+
 
 
 

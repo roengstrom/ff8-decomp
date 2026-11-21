@@ -281,6 +281,12 @@ void func_801A0364(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -826,6 +832,7 @@ s16 func_801A1CC4(EffectEntity *entity) {
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 
 
@@ -1739,6 +1746,41 @@ s32 func_801AA118(func_801AA118_Particle *particle, func_801AA118_Step *step) {
 s32 func_801AAD3C(s32, u8, u8);
 extern void func_801ACC10(void *, u16);
 
+extern void func_801AA0E0__u12c(u8 *, u8 *) __asm__("func_801AA0E0");
+
+s32 func_801AA118(func_801AA118_Particle *particle, func_801AA118_Step *step) {
+    switch (step->kind) {
+    case 0:
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    case 1:
+        particle->unk1C8--;
+        if (particle->unk1C8 >= 0) {
+            return 0;
+        }
+        func_801AA0E0__u12c((u8 *)particle, (u8 *)step);
+        return 1;
+    case 2:
+        particle->unk1C8--;
+        if (particle->unk1C8 < 0) {
+            break;
+        }
+        if (particle->unk1D2 != 1) {
+            return 0;
+        }
+        break;
+    default:
+        return 0;
+    }
+    func_801AA0E0__u12c((u8 *)particle, (u8 *)step);
+    return 1;
+}
+
+s32 func_801AAD3C(s32, u8, u8);
+extern void func_801ACC10(void *, u16);
+
 }
 
 s32 func_801AAD3C(s32, u8, u8);
@@ -2508,6 +2550,7 @@ void func_801AE8CC(EffectEntity *arg0) {
         arg0->pc++;
     }
 }
+
 
 
 

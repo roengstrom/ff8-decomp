@@ -404,6 +404,8 @@ void func_801A6FB4(void) {
 
 }
 
+}
+
 extern u8 * D_801C3C48;
 void func_801A7084(s16 arg0, s32 arg1, s16 arg2) {
     u8 *p = D_801C3C48;
@@ -434,6 +436,30 @@ void func_801A70BC(void) {
             D_801C3C48[1] = i0 - 1;
     func_801A70BC_TElem *e;
 
+    if (D_801C3C48[0] == 0) {
+        if (D_801C3C48[4] < D_801C3C48[3]) {
+            i1 = D_801C3C48[1];
+            e = (func_801A70BC_TElem *)((D_801C3C48 + 8) + D_801C3C48[4] * 8);
+            if (i1 != 0) {
+                D_801C3C48[1] = i1 - 1;
+                return;
+            }
+            func_8009B5C4(e->unk2, e->unk4, 0, &func_801A6FB4);
+            D_801C3C48[0] = 1U;
+            return;
+        }
+        i0 = D_801C3C48[1];
+        if (i0 != 0) {
+            D_801C3C48[1] = i0 - 1;
+        }
+    }
+}
+
+
+void func_801A70BC(void) {
+    u8 i0;
+    u8 i1;
+    func_801A70BC_TElem *e;
     if (D_801C3C48[0] == 0) {
         if (D_801C3C48[4] < D_801C3C48[3]) {
             i1 = D_801C3C48[1];
