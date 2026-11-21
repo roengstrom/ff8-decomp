@@ -213,6 +213,7 @@ check:
 
 
 
+
 extern u8 D_801B1904[];
 void func_8019114C(s32 arg0) {
     s32 i;
@@ -1392,6 +1393,7 @@ void func_801983E8(void) {
 
 
 
+
 extern s32 D_801B1878;
 
 void func_80198428(void) {
@@ -1493,6 +1495,7 @@ void func_80198608(void) {
     }
     D_801B1878 += 2;
 }
+
 
 
 
@@ -2116,6 +2119,8 @@ void func_8019BDF8(void) {
 
 }
 
+}
+
 
     n = *(s8 *)(D_801B1868 + 0x41);
     i = 0;
@@ -2218,6 +2223,7 @@ void func_8019C238(void) {
     *(u8 *)((u8 *)D_801B1874 + 0xDE) = b & ~(v >> 9);
     D_801B1878 += 2;
 }
+
 
 
 
@@ -2474,6 +2480,7 @@ __asm__(".globl func_8019D338\nfunc_8019D338:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     *(u16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801B1860 + 0x02);
     D_801B1878 += 4;
 }
+
 
 
 

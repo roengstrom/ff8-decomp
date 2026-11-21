@@ -140,6 +140,15 @@ void func_801A3024(s32 *arg0, s32 arg1, s32 arg2) {
             var_a0++;
         } while (var_v0 != -1);
     }
+    *(u16 *)(arg1 + 0x4) = sin;
+    *(u16 *)(arg1 + 0x2) = 0;
+    *(u16 *)(arg1 + 0x6) = 0;
+    *(u16 *)(arg1 + 0x8) = arg3;
+    *(u16 *)(arg1 + 0xA) = 0;
+    *(u16 *)(arg1 + 0xC) = -sin;
+    *(u16 *)(arg1 + 0xE) = 0;
+    *(u16 *)(arg1 + 0x0) = cos;
+    *(u16 *)(arg1 + 0x10) = cos;
 }
 
 void func_801A3048(s16 arg0, u8 *arg1, s16 arg2, s16 arg3) {

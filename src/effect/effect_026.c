@@ -359,6 +359,12 @@ s32 func_801A12D4(EffectEntity *arg0) {
 }
 
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
 s16 func_801A1378(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
@@ -578,6 +584,24 @@ __asm__(".section .rodata\n\tD_801A5E00:\n\t.word func_801A3A10\n\t.word func_80
 typedef void (*OpFn)(u8 *);
 typedef struct { OpFn f0, f1, f2, f3, f4, f5; } OpTable6;
 extern OpTable6 D_801A5E00;
+
+
+s32 func_801A3F18(u8 *arg0) {
+    OpTable6 t = D_801A5E00;
+
+    ((OpFn *)&t)[arg0[0x29]](arg0);
+    func_801A3834(arg0);
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
+extern u8 D_801A6D8C[];
 
 extern void func_801A3834(u8 *arg0);
 
@@ -1031,6 +1055,26 @@ s32 func_801A409C(u8 *arg0) {
     return 0;
 }
 
+
+__asm__(".section .rodata\n\tD_801A5E18:\n\t.word func_801A3FD8\n\t.word func_801A4004\n\t.word func_801A4094\n\t.section .text");
+
+s32 func_801A409C(u8 *arg0) {
+    UnkFuncTable table;
+
+    table = D_801A5E18;
+    ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);
+    func_801A3834(arg0);
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 extern void func_801A0DDC(u8 *, u8 *);
 void func_801A4144(u8 *arg0) {
     func_801A0DDC(arg0, arg0 + 0x1C);
@@ -1216,6 +1260,21 @@ s32 func_801A4230(u8 *arg0) {
     return 0;
 }
 
+
+    table = D_801A5E24;
+    ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);
+    func_801A3834(arg0);
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 extern u8 D_801A636C;
 void func_801A42D8(u8 *arg0) {
     *(u8 **)(arg0 + 0x4C) = &D_801A636C;
@@ -1235,6 +1294,21 @@ __asm__(".section .rodata\n\tD_801A5E30:\n\t.word func_801A42D8\n\t.word func_80
 
 s32 func_801A437C(u8 *arg0) {
     UnkFuncTable table;
+
+    table = D_801A5E30;
+    ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);
+    func_801A3834(arg0);
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0AF4(arg0);
+            return 2;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 
     table = D_801A5E30;
     ((void (**)(u8 *))&table)[*(u8 *)(arg0 + 0x29)](arg0);

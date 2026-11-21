@@ -225,6 +225,7 @@ check:
 
 
 
+
 extern u8 D_801C5BCC[];
 void func_801911AC(s32 arg0) {
     s32 i;
@@ -476,6 +477,7 @@ void func_80192F80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801C5B20 + 0xE0);
     SetTransMatrix(D_801C5B20 + 0xE0);
 }
+
 
 
 
@@ -1481,6 +1483,7 @@ void func_801A0CE8(void) {
 
 
 
+
 extern s32 D_801C5B40;
 
 void func_801A0D28(void) {
@@ -1583,6 +1586,7 @@ void func_801A0F08(void) {
     }
     D_801C5B40 += 2;
 }
+
 
 
 
@@ -2324,6 +2328,21 @@ void func_801A4794(void) {
 }
 
 
+    i = 0;
+    if (n > 0) {
+        do {
+            n--;
+            func_801A4544();
+            *(u8 *)(*(u8 **)(D_801C5B20 + 0xFC) + 0x1B) =
+                *(u8 *)(D_801C5B30 + i + 0x48);
+            i++;
+            D_801C5B40 -= 4;
+        } while (n > 0);
+    }
+    D_801C5B40 += 4;
+}
+
+
 void func_801A4794(void) {
     s32 i;
     s32 n = *(s8 *)(D_801C5B30 + 0x41);
@@ -2475,6 +2494,7 @@ void func_801A4D90(void) {
     *(u8 *)((u8 *)D_801C5B3C + 0xDE) = b & ~(v >> 9);
     D_801C5B40 += 2;
 }
+
 
 
 

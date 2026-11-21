@@ -62,7 +62,41 @@ s32 func_801A0320(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A03CC\nfunc_801A03CC:\n\t.word 0x27BDFFB8\n\t.word 0x00063300\n\t.word 0xAFB3003C\n\t.word 0x00C7001A\n\t.word 0x00009812\n\t.word 0xAFB10034\n\t.word 0x00808821\n\t.word 0xAFB00030\n\t.word 0x00A08021\n\t.word 0xAFB40040\n\t.word 0x8FB40060\n\t.word 0x24040058\n\t.word 0xAFBF0044\n\t.word 0x0C02CDA6\n\t.word 0xAFB20038\n\t.word 0x00409021\n\t.word 0x0C00FB59\n\t.word 0x00132083\n\t.word 0x00108400\n\t.word 0x00102403\n\t.word 0x27A50010\n\t.word 0x00021400\n\t.word 0x0C068011\n\t.word 0x00023403\n\t.word 0x3C04800F\n\t.word 0x86220000\n\t.word 0x248402C8\n\t.word 0xAFA20024\n\t.word 0x86220002\n\t.word 0x27A50010\n\t.word 0xAFA20028\n\t.word 0x86220004\n\t.word 0x00A03021\n\t.word 0x0C00FF09\n\t.word 0xAFA2002C\n\t.word 0x0C0101A9\n\t.word 0x27A40010\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x3C02801D\n\t.word 0x2442B8F4\n\t.word 0xAE420000\n\t.word 0x2A620400\n\t.word 0xA240000A\n\t.word 0xA2400009\n\t.word 0x10400003\n\t.word 0xA2400008\n\t.word 0x0806812E\n\t.word 0xAE40000C\n\t.L801A0490:\n\t.word 0x3C035555\n\t.word 0x34635556\n\t.word 0x2662FC00\n\t.word 0x00430018\n\t.word 0x000217C3\n\t.word 0x00004010\n\t.word 0x01021023\n\t.word 0x2442FC00\n\t.word 0x02621021\n\t.word 0xAE42000C\n\t.L801A04B8:\n\t.word 0x240200F3\n\t.word 0x02402021\n\t.word 0xAE42001C\n\t.word 0x8FA50058\n\t.word 0x8FA6005C\n\t.word 0x0C032F1A\n\t.word 0x02803821\n\t.word 0x0040A021\n\t.word 0x0C02CDAE\n\t.word 0x24040058\n\t.word 0x02801021\n\t.word 0x8FBF0044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x13C */
+extern void func_801A0044(s16, MATRIX *, s16);
+extern u32 D_801CB8F4;
+
+s32 func_801A03CC(u8 *arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    MATRIX m;
+    BattleEffectPrim *prim;
+    s32 q;
+    s32 v6;
+    s32 depth;
+
+    v6 = arg6;
+    q = (arg2 << 12) / arg3;
+    prim = func_800B3698(0x58);
+    func_801A0044(arg1, &m, rsin(q >> 2));
+    m.t[0] = *(s16 *)(arg0 + 0x0);
+    m.t[1] = *(s16 *)(arg0 + 0x2);
+    m.t[2] = *(s16 *)(arg0 + 0x4);
+    CompMatrix(&D_800F02C8, &m, &m);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    *(u32 *)prim = (u32)&D_801CB8F4;
+    ((u8 *)prim)[0xA] = 0;
+    ((u8 *)prim)[9] = 0;
+    ((u8 *)prim)[8] = 0;
+    if (q < 0x400) {
+        *(s32 *)((u8 *)prim + 0xC) = 0;
+    } else {
+        depth = (q - 0x400) / 3 - 0x400;
+        *(s32 *)((u8 *)prim + 0xC) = q + depth;
+    }
+    *(u32 *)((u8 *)prim + 0x1C) = 0xF3;
+    v6 = func_800CBC68(prim, (u32 *)arg4, arg5, v6);
+    func_800B36B8(0x58);
+    return v6;
+}
 
 extern u8 D_801CBFDC;
 extern s32 rsin(s32);

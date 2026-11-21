@@ -329,6 +329,9 @@ void func_801A1034(u8 *arg0, u8 *arg1) {
 void func_801A1034(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A1034(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
 }
@@ -877,7 +880,33 @@ s32 func_801A78A4(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A78EC\nfunc_801A78EC:\n\t.word 0x27BDFFC8\n\t.word 0xAFB00030\n\t.word 0x00808021\n\t.word 0xAFBF0034\n\t.word 0x96020026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x1440003B\n\t.word 0x00000000\n\t.word 0x0C068190\n\t.word 0x27A40010\n\t.word 0x86050046\n\t.word 0x0C068202\n\t.word 0x27A40010\n\t.word 0x86050044\n\t.word 0x0C06819E\n\t.word 0x27A40010\n\t.word 0x86050048\n\t.word 0x0C068265\n\t.word 0x27A40010\n\t.word 0x8602001C\n\t.word 0x00000000\n\t.word 0xAFA20024\n\t.word 0x8602001E\n\t.word 0x27A40010\n\t.word 0xAFA20028\n\t.word 0x86020020\n\t.word 0x26050030\n\t.word 0x0C010159\n\t.word 0xAFA2002C\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x0C00FF09\n\t.word 0x00A03021\n\t.word 0x0C0101A9\n\t.word 0x27A40010\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x0C02CDA6\n\t.word 0x24040058\n\t.word 0x00402021\n\t.word 0x8E02004C\n\t.word 0x00000000\n\t.word 0xAC820000\n\t.word 0x8A020043\n\t.word 0x9A020040\n\t.word 0x00000000\n\t.word 0xA882000B\n\t.word 0xB8820008\n\t.word 0x24020030\n\t.word 0xAC82001C\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x86020050\n\t.word 0x3C10801E\n\t.word 0x8E07F61C\n\t.word 0x24060002\n\t.word 0xAC82000C\n\t.word 0x8C82001C\n\t.word 0x24A50044\n\t.word 0x344200C0\n\t.word 0x0C032F1A\n\t.word 0xAC82001C\n\t.word 0x24040058\n\t.word 0x0C02CDAE\n\t.word 0xAE02F61C\n\t.L801A79F8:\n\t.word 0x8FBF0034\n\t.word 0x8FB00030\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+void func_801A78EC(u8 *arg0) {
+    MATRIX m;
+    BattleEffectPrim *prim;
+
+    if (*(u16 *)(arg0 + 0x26) & 4) {
+        return;
+    }
+    func_801A0640((u16 *)&m);
+    func_801A0808(&m, *(s16 *)(arg0 + 0x46));
+    func_801A0678(&m, *(s16 *)(arg0 + 0x44));
+    func_801A0994(&m, *(s16 *)(arg0 + 0x48));
+    m.t[0] = *(s16 *)(arg0 + 0x1C);
+    m.t[1] = *(s16 *)(arg0 + 0x1E);
+    m.t[2] = *(s16 *)(arg0 + 0x20);
+    ScaleMatrix(&m, (VECTOR *)(arg0 + 0x30));
+    CompMatrix(&D_800F02C8, &m, &m);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    prim = func_800B3698(0x58);
+    prim->dispatch = *(s32 **)(arg0 + 0x4C);
+    memcpy((u8 *)prim + 0x8, arg0 + 0x40, 4);
+    prim->flags = 0x30;
+    prim->depth = *(s16 *)(arg0 + 0x50);
+    prim->flags |= 0xC0;
+    D_801DF61C = func_800CBC68(prim, D_800FA5E8->ot, 2, D_801DF61C);
+    func_800B36B8(0x58);
+}
 
 __asm__(".globl func_801A7A0C\nfunc_801A7A0C:\n\t.word 0x8C820000\n\t.word 0x00000000\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A7A20:\n\t.word 0x00021083\n\t.word 0x00021080\n\t.word 0x00822021\n\t.word 0x2484001C\n\t.word 0x8C870000\n\t.word 0x24840004\n\t.word 0x18E00013\n\t.word 0x00003021\n\t.word 0x24830020\n\t.L801A7A44:\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0x24C60001\n\t.word 0xAC820000\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0x24840024\n\t.word 0xAC62FFF8\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0xAC62FFFC\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0xAC620000\n\t.word 0x00C7102A\n\t.word 0x1440FFF0\n\t.word 0x24630024\n\t.L801A7A88:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 

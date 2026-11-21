@@ -209,6 +209,7 @@ check:
 
 
 
+
 extern u8 D_801B35D4[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -443,6 +444,7 @@ void func_801A3174(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B3528 + 0xE0);
     SetTransMatrix(D_801B3528 + 0xE0);
 }
+
 
 
 
@@ -1313,6 +1315,7 @@ void func_801A848C(void) {
 
 
 
+
 extern s32 D_801B3548;
 
 void func_801A84CC(void) {
@@ -1415,6 +1418,7 @@ void func_801A86AC(void) {
     }
     D_801B3548 += 2;
 }
+
 
 
 
@@ -2089,6 +2093,7 @@ void func_801AC2D4(void) {
 
 
 
+
 void func_801AC314(void) {
 
     register u32 h asm("v0");
@@ -2345,6 +2350,25 @@ void func_801AD3E4(void) {
     extern u8 D_801B36D4[];
     u8 *temp_s0 = func_801A1324();
     u8 *base = D_801B36D4;
+    SetRotMatrix(base);
+    SetTransMatrix(base);
+    RotTrans((s16 *)((u8 *)D_801B3544 + 0x94), temp_s0 + 0x14, (s32 *)((u8 *)D_801B3528 + 0xF0));
+    *(s32 *)(temp_s0 + 0x00) = *(s32 *)(base + 0x00);
+    *(s32 *)(temp_s0 + 0x04) = *(s32 *)(base + 0x04);
+    *(s32 *)(temp_s0 + 0x08) = *(s32 *)(base + 0x08);
+    *(s32 *)(temp_s0 + 0x0C) = *(s32 *)(base + 0x0C);
+    *(s32 *)(temp_s0 + 0x10) = *(s32 *)(base + 0x10);
+    *(u16 *)(temp_s0 + 0x12) = *(u16 *)((u8 *)D_801B3530 + 0x02);
+    D_801B3548 += 4;
+}
+    extern u8 *D_801B3544;
+    extern u8 *D_801B3528;
+    extern s16 *D_801B3530;
+    extern s32 D_801B3548;
+    extern u8 D_801B36D4[];
+    u8 *temp_s0 = func_801A1324();
+    u8 *base = D_801B36D4;
+
     SetRotMatrix(base);
     SetTransMatrix(base);
     RotTrans((s16 *)((u8 *)D_801B3544 + 0x94), temp_s0 + 0x14, (s32 *)((u8 *)D_801B3528 + 0xF0));

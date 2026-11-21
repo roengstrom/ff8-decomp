@@ -443,6 +443,34 @@ void func_801A592C(void) {
     for (; i < 4; i++, p += 11) {
         *p |= 0x200;
     }
+extern u8 D_800F02C8;
+extern u8 D_801B27D4;
+extern MATRIX *CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+extern s32 func_801A4D80(void *, void *, void *);
+extern void func_801A4410(void);
+
+s32 func_801A595C(u8 *arg0) {
+    func_801A595C_Local s;
+    s32 result;
+
+    s.m.m[2][2] = ONE;
+    s.m.m[1][1] = ONE;
+    s.m.m[0][0] = ONE;
+    s.m.m[2][1] = 0;
+    s.m.m[2][0] = 0;
+    s.m.m[1][2] = 0;
+    s.m.m[1][0] = 0;
+    s.m.m[0][2] = 0;
+    s.m.m[0][1] = 0;
+    s.m.t[0] = *(s16 *)(arg0 + 0xC);
+    s.m.t[1] = *(s16 *)(arg0 + 0xE);
+    s.m.t[2] = *(s16 *)(arg0 + 0x10);
+    CompMatrix((MATRIX *)&D_800F02C8, &s.m, &s.m);
+    s.val34 = -0x80;
+    s.ptr = &D_801B27D4;
+    s.val44 = (s32)D_801B6CFC + 0xA880;
+    result = func_801A4D80(arg0 + 0x14, &func_801A4410, &s.m) == 0;
+    return result * 2;
 }
 
 typedef struct {

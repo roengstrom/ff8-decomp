@@ -139,7 +139,13 @@ void func_801A0A88(s16 *arg0, u8 *arg1) {
     RotMatrixZ__b8(arg0[2], arg1);
     func_801A09A0(arg0[1], &m);
     MulMatrix2(&m, arg1);
+    q = 0x1000 / arg1;
+    *(Unaligned8 *)(u8 *)(arg0 + 0x0) = *(Unaligned8 *)(u8 *)(arg0 + 0x8);
+    *(u16 *)(arg0 + 0xE) = 0;
+    *(u16 *)(arg0 + 0x16) = q;
 }
+
+#include "psxsdk/libgte.h"
 
 void func_801A0AE4(u8 *arg0, s32 arg1) {
     typedef struct { u32 x; u32 y; } __attribute__((packed)) Unaligned8;
