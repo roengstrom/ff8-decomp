@@ -169,6 +169,12 @@ void func_801A0360(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -282,6 +288,17 @@ void func_801A08EC(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
     s32 i;
+
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801E2320[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_800FA5F0 = func_8002C56C(ot, D_800FA5F0, D_801E2334,
+                               D_801E2338, text, D_801E233C);
+    D_801E2334 += 0x48;
+}
+
 
     for (i = 7; i >= 0; i--) {
         text[i] = D_801E2320[value & 0xF];
@@ -765,6 +782,12 @@ s16 func_801A194C(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1747,9 +1770,51 @@ void func_801AC2CC(SVECTOR *a0) {
     p->y1 = sp.xy[1] + eight;
     AddPrim((void *)ot, p);
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
+void func_801AC494(void *arg0) {
+    s32 pad;
+    u16 v;
+
+    pad = GetPressedButtons(0, 0);
+    if (pad & 0x1000) {
+        v = (u16)D_801D8834 + 1;
+        D_801D8834 = v;
+        if ((s16)v >= 0x3F) {
+            D_801D8834 = 0x3E;
+        }
+    }
+    if (pad & 0x4000) {
+        v = (u16)D_801D8834 - 1;
+        D_801D8834 = v;
+        if ((s16)v < 0) {
+            D_801D8834 = 0;
+        }
+    }
+    if (pad & 0x2000) {
+        v = (u16)D_801D8836 + 0x100;
+        D_801D8836 = v;
+        if ((s16)v >= 0x1001) {
+            D_801D8836 = 0x1000;
+        }
+    }
+    if (pad & 0x8000) {
+        v = (u16)D_801D8836 - 0x100;
+        D_801D8836 = v;
+        if ((s16)v < 0) {
+            D_801D8836 = 0;
+        }
+    }
+    func_801AC45C(arg0, D_801D8834, D_801D8836);
 }
 
 typedef struct { s16 x, y, z; s16 pad; } B5S_func_801AC45C_SV;
+    func_801A1C00(D_801AF23C, 0x54);
+    *(SVECTOR *)((u8 *)D_801AF23C + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    *(SVECTOR *)D_801AF23C = D_800EF2D0[arg0[0x2C]].pos;
+    sp.vx = ((View *)D_801AF23C)->unk8 - ((View *)D_801AF23C)->unk0;
+    sp.vz = ((View *)D_801AF23C)->unkC - ((View *)D_801AF23C)->unk4;
+    ((View *)D_801AF23C)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
+
 
 void func_801AC45C(void *arg0, s16 arg1, s16 arg2) {
     B5S_func_801AC45C_SV sp;
@@ -1935,6 +2000,14 @@ extern void func_801ACF1C(void *, void *, void *, void *, void *, s32);
 
 void func_801ADFA4(EffectEntity *arg0) {
     BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02C];
+
+    func_801ACF1C(&D_801E2340, &D_801DD500, &D_801DB590, &D_801DB5C0, slot, arg0->unk02C);
+    memcpy(D_801E2340.unkB0, &slot->pos, 8);
+    memcpy(D_801E2340.unkB8, &slot->unkC, 8);
+    slot->facing = *(u16 *)((u8 *)D_801AF23C + 0x4A);
+    arg0->pc++;
+}
+
 
     func_801ACF1C(&D_801E2340, &D_801DD500, &D_801DB590, &D_801DB5C0, slot, arg0->unk02C);
     memcpy(D_801E2340.unkB0, &slot->pos, 8);

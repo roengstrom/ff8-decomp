@@ -133,6 +133,12 @@ void func_801A0380(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -922,6 +928,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A66E4(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1050,6 +1058,7 @@ __asm__(".globl func_801A81DC\nfunc_801A81DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 __asm__(".globl func_801A82F8\nfunc_801A82F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A30030\n\t.word 0x24020001\n\t.word 0x14620005\n\t.word 0x00000000\n\t.word 0x90A50031\n\t.word 0x908601D9\n\t.word 0x0C06A3D5\n\t.word 0x00000000\n\t.L801A8320:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 s32 func_801A8F54(s32, u8, u8);
 extern void func_801AAE28(void *, u16);
+
 
 
 
@@ -1632,7 +1641,6 @@ s32 func_801AD498(u8 *arg0) {
 extern void func_801ACE64(void *, void *, void *);
 extern s32 func_801AC6E8;
 extern s32 D_801D92F0;
-
 s32 func_801AD498(u8 *arg0) {
     Work sp10;
 
@@ -1937,6 +1945,12 @@ void func_801AE37C(s32 arg0) {
         }
     }
     func_801AE344(arg0, D_801D86FC, D_801D86FE);
+    func_801A1EA0(D_801AF71C, 0x54);
+    *(SVECTOR *)((u8 *)D_801AF71C + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    *(SVECTOR *)D_801AF71C = D_800EF2D0[arg0[0x2C]].pos;
+    sp.vx = ((View *)D_801AF71C)->unk8 - ((View *)D_801AF71C)->unk0;
+    sp.vz = ((View *)D_801AF71C)->unkC - ((View *)D_801AF71C)->unk4;
+    ((View *)D_801AF71C)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
 }
 
 void func_801AE490(u8 *arg0) {
@@ -1959,6 +1973,15 @@ void func_801AE490(u8 *arg0) {
     sp.vx = ((View *)D_801AF71C)->unk8 - ((View *)D_801AF71C)->unk0;
     sp.vz = ((View *)D_801AF71C)->unkC - ((View *)D_801AF71C)->unk4;
     ((View *)D_801AF71C)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+    arg0->pos.vx += 0x100;
+    if (arg0->pos.vx >= 0x600) {
+        arg0->pos.vx = 0x600;
+        arg0->pc++;
+    }
+    for (i = 3; i >= 0; i--) {
+        tint->level = arg0->pos.vx;
+        tint++;
+    }
 }
 
 void func_801AE5A8(u8 *arg0) {
@@ -2042,6 +2065,8 @@ s32 func_801AE6F4(u8 *arg0) {
         }
     }
     return 0;
+}
+
 }
 
 }

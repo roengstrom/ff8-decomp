@@ -82,6 +82,12 @@ void func_80195224(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -101,6 +107,11 @@ void func_801952A0(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = 4096;
     m->m[0][2] = -sin;
     m->m[2][2] = cos;
+    func_80195320(angles->vz, (RotMatDecomp *)&a);
+    func_80195224(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801952A0(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
 }
 
 void func_80195320(s16 angle, RotMatDecomp *m) {

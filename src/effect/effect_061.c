@@ -136,6 +136,12 @@ void func_801A0364(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -553,6 +559,7 @@ s16 func_801A1CC4(EffectEntity *entity) {
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 
 
@@ -1224,6 +1231,7 @@ extern void func_801ACC10(void *, u16);
 
 
 
+
 __asm__(".globl func_801AA118\nfunc_801AA118:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A3001E\n\t.word 0x24060001\n\t.word 0x1066000B\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600017\n\t.word 0x00001021\n\t.word 0x0806A86D\n\t.word 0x00000000\n\t.L801AA148:\n\t.word 0x1062000C\n\t.word 0x00001021\n\t.word 0x0806A86D\n\t.word 0x00000000\n\t.L801AA158:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04410011\n\t.word 0x00001021\n\t.word 0x0806A86A\n\t.word 0x00000000\n\t.L801AA17C:\n\t.word 0x948201C8\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA48201C8\n\t.word 0x00021400\n\t.word 0x04400005\n\t.word 0x00000000\n\t.L801AA198:\n\t.word 0x908201D2\n\t.word 0x00000000\n\t.word 0x14460004\n\t.word 0x00001021\n\t.L801AA1A8:\n\t.word 0x0C06A838\n\t.word 0x00000000\n\t.word 0x24020001\n\t.L801AA1B4:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
 
 __asm__(".globl func_801AA1C4\nfunc_801AA1C4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E428DC4\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x0806A8A5\n\t.word 0x00000000\n\t.L801AA214:\n\t.word 0x02202021\n\t.word 0x0C06A564\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06A846\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C06A362\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06A5A1\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806A8A5\n\t.word 0xA62201CA\n\t.L801AA25C:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x0806A8A5\n\t.word 0xA62201CC\n\t.L801AA270:\n\t.word 0x0C06B313\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E438DC4\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801AA294:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
@@ -1479,6 +1487,40 @@ void func_801AE2F0(SVECTOR *a0) {
     p->y1 = sp.xy[1] + eight;
     AddPrim((void *)ot, p);
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
+void func_801AE4B8(void *arg0) {
+    s32 pad;
+    u16 v;
+
+    pad = GetPressedButtons(0, 0);
+    if (pad & 0x1000) {
+        v = (u16)D_801D89B8 + 1;
+        D_801D89B8 = v;
+        if ((s16)v >= 0x3F) {
+            D_801D89B8 = 0x3E;
+        }
+    }
+    if (pad & 0x4000) {
+        v = (u16)D_801D89B8 - 1;
+        D_801D89B8 = v;
+        if ((s16)v < 0) {
+            D_801D89B8 = 0;
+        }
+    }
+    if (pad & 0x2000) {
+        v = (u16)D_801D89BA + 0x100;
+        D_801D89BA = v;
+        if ((s16)v >= 0x1001) {
+            D_801D89BA = 0x1000;
+        }
+    }
+    if (pad & 0x8000) {
+        v = (u16)D_801D89BA - 0x100;
+        D_801D89BA = v;
+        if ((s16)v < 0) {
+            D_801D89BA = 0;
+        }
+    }
+    func_801AE480(arg0, D_801D89B8, D_801D89BA);
 }
 
 typedef struct { s16 x, y, z; s16 pad; } B5S_func_801AE480_SV;
@@ -1487,6 +1529,15 @@ void func_801AE480(void *arg0, s16 arg1, s16 arg2) {
     B5S_func_801AE480_SV sp;
     func_800B3960(arg0, arg1, arg2, &sp);
     func_801AE2F0(&sp);
+    entity->pos.vx = 0;
+    for (i = 0; i < 4; i++) {
+        tint->level = entity->pos.vx;
+        tint->b = 0;
+        tint->g = 0;
+        tint->r = 0;
+        tint++;
+    }
+    entity->pc++;
 }
 
 extern s16 D_801D89B8;
@@ -1623,6 +1674,7 @@ void func_801AE8CC(EffectEntity *arg0) {
         arg0->pc++;
     }
 }
+
 
 
 

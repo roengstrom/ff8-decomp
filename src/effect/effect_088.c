@@ -202,6 +202,12 @@ void func_801A03C8(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -772,6 +778,12 @@ s32 func_801A1AB4(u8 *arg0) {
 }
 
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
 s16 func_801A1B58(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
@@ -945,6 +957,24 @@ __asm__(".globl func_801A2970\nfunc_801A2970:\n\t.word 0x3C02801F\n\t.word 0x8C4
 typedef void (*OpFn3)(u8 *);
 typedef struct { OpFn3 f0, f1, f2; } OpTable3;
 extern OpTable3 D_801B5F18;
+
+s32 func_801A28AC(u8 *arg0) {
+    OpTable3 t = D_801B5F18;
+
+    ((OpFn3 *)&t)[arg0[0x29]](arg0);
+    if (D_801E89F4 == 0) {
+        (*(u16 *)(arg0 + 0x3C))++;
+    }
+    (*(u16 *)(arg0 + 0x24))++;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_801A12D4(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801A28AC(u8 *arg0) {
     OpTable3 t = D_801B5F18;
@@ -2328,6 +2358,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801E8B84;
 extern UnkStruct * D_801E8B80;
 void func_801B0380(void) {
@@ -2370,6 +2401,9 @@ void func_801B0498(void) {
     D_801E8B80->unk164 = 0;
 }
 void func_801B04A8(void) {
+    D_801E8B80->unk164 = 0;
+}
+void func_801B04B8(void) {
     D_801E8B80->unk164 = 0;
 }
 void func_801B04B8(void) {
@@ -2509,6 +2543,8 @@ void func_801B052C(void) {
     D_801E8B80->unk160 = 0x801F2000;
     D_801E8B80->unk164 = 0;
     D_801E8B80->unk166 = 0;
+}
+
 }
 
 
@@ -3069,6 +3105,7 @@ void func_801B33FC(EffectEntity *entity) {
 
 
 
+
 void func_801B3448(EffectEntity *arg0) {
     BattleTint *tint = D_800EF738;
     s32 i;
@@ -3154,6 +3191,30 @@ typedef struct {
 } HandlerTable088;
 
 extern HandlerTable088 D_801B6010;
+
+void func_801A588C(EffectEntity *entity);
+
+s32 func_801B36E4(u8 *arg0) {
+    EffectEntity *entity = (EffectEntity *)arg0;
+    HandlerTable088 handlers = D_801B6010;
+    SVECTOR top;
+
+    ((EffectHandler *)&handlers)[entity->pc](entity);
+    *(u16 *)(arg0 + 0x46) = (*(u16 *)(arg0 + 0x46) + 0x100) & 0xFFF;
+    func_800B3960(*(void **)(arg0 + 0x8C), 0x1D, 0, &top);
+    *(s32 *)(arg0 + 0x34) = -top.vy;
+    func_801A588C(entity);
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        func_801A12D4(arg0);
+        return 2;
+    }
+    return 0;
+}
+
 
 void func_801A588C(EffectEntity *entity);
 
@@ -4115,6 +4176,18 @@ void func_801B4D70(u8 *arg0) {
     }
 }
 
+
+    if (func_801A0354(5) != 0) {
+        *(u16 *)(arg0 + 0x13A) = 0;
+        *(u16 *)(arg0 + 0x26) &= 0xFFFB;
+        func_801B2264(arg0, 0);
+        func_801B23DC(arg0, 5);
+        func_800C2AB0(slot, 4);
+        *(TwoU4_4D70 *)(arg0 + 0x4C) = *(TwoU4_4D70 *)((u8 *)slot + 0x1C);
+        arg0[0x29]++;
+    }
+}
+
 func_801B4E30(u8 *arg0) {
     if (func_801B24AC(arg0) == 1) {
         func_801B23DC(arg0, 6);
@@ -4165,6 +4238,7 @@ extern s32 func_801A028C(s32);
 void func_801B52A8(u8 *a) {
     if (func_801A028C(2)) {
         a[0x29] += 0x1;
+
 
 
 
