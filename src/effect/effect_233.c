@@ -257,6 +257,7 @@ check:
 
 
 
+
 extern u8 D_801B35D4[];
 void func_801A114C(s32 arg0) {
     s32 i;
@@ -542,6 +543,7 @@ void func_801A3174(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B3528 + 0xE0);
     SetTransMatrix(D_801B3528 + 0xE0);
 }
+
 
 
 
@@ -1580,6 +1582,7 @@ void func_801A848C(void) {
 
 
 
+
 extern s32 D_801B3548;
 
 void func_801A84CC(void) {
@@ -1682,6 +1685,7 @@ void func_801A86AC(void) {
     }
     D_801B3548 += 2;
 }
+
 
 
 
@@ -2021,6 +2025,25 @@ void func_801AA71C(void) {
     D_801B3548 += 2;
 }
 
+
+extern void *func_801A11DC__aa76c(s16) __asm__("func_801A11DC");
+
+void func_801AA76C(void) {
+    s32 new_var2;
+    func_801AA76C_State *src = (func_801AA76C_State *)func_801A11DC__aa76c(*(s16 *)(D_801B3548 + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801B3548;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801AA76C_State *)D_801B3544)->unk5C;
+    ((func_801AA76C_State *)D_801B3544)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801AA76C_State *)D_801B3544)->unk60;
+    ((func_801AA76C_State *)D_801B3544)->unk78 = new_var2 / divisor;
+    ((func_801AA76C_State *)D_801B3544)->unk7C = (new_var2 = src->unk64 - ((func_801AA76C_State *)D_801B3544)->unk64) / divisor;
+    script += 6;
+    D_801B3548 = (s32)script;
+}
 
 typedef struct {
     u8 pad0[0x5C];
@@ -2519,6 +2542,7 @@ void func_801AC2D4(void) {
     *(u8 *)(D_801B3544 + 0xDE) = v & ~(*(u16 *)(D_801B352C + 0x4A) >> 9);
     D_801B3548 += 2;
 }
+
 
 
 
@@ -3088,6 +3112,25 @@ extern u8 *D_801B3530__u4 __asm__("D_801B3530");
 extern u8 *D_801B3544__u4 __asm__("D_801B3544");
 extern s32 D_801B3548__u4 __asm__("D_801B3548");
 extern u8 D_801B36D4__u4[] __asm__("D_801B36D4");
+    SetRotMatrix(base);
+    SetTransMatrix(base);
+    RotTrans((s16 *)((u8 *)D_801B3544 + 0x94), temp_s0 + 0x14, (s32 *)((u8 *)D_801B3528 + 0xF0));
+    *(s32 *)(temp_s0 + 0x00) = *(s32 *)(base + 0x00);
+    *(s32 *)(temp_s0 + 0x04) = *(s32 *)(base + 0x04);
+    *(s32 *)(temp_s0 + 0x08) = *(s32 *)(base + 0x08);
+    *(s32 *)(temp_s0 + 0x0C) = *(s32 *)(base + 0x0C);
+    *(s32 *)(temp_s0 + 0x10) = *(s32 *)(base + 0x10);
+    *(u16 *)(temp_s0 + 0x12) = *(u16 *)((u8 *)D_801B3530 + 0x02);
+    D_801B3548 += 4;
+}
+extern u8 *func_801A1324__u4(void) __asm__("func_801A1324");
+extern void *func_801A1440__u4(void *, s32) __asm__("func_801A1440");
+extern void MulMatrix0__u4(void *, void *, void *) __asm__("MulMatrix0");
+extern u8 *D_801B352C__u4 __asm__("D_801B352C");
+extern u8 *D_801B3530__u4 __asm__("D_801B3530");
+extern u8 *D_801B3544__u4 __asm__("D_801B3544");
+extern s32 D_801B3548__u4 __asm__("D_801B3548");
+extern u8 D_801B36D4__u4[] __asm__("D_801B36D4");
 
     SetRotMatrix(base);
     SetTransMatrix(base);
@@ -3239,6 +3282,7 @@ __asm__(".globl func_801AD6F8\nfunc_801AD6F8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     *(volatile u16 *)((u8 *)temp_s1 + 0x12) = 0;
     D_801B3548__p += 6;
 }
+
 
 
 

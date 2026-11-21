@@ -252,6 +252,8 @@ void func_801A411C(void) {
 
 }
 
+}
+
 extern u8 * D_801C156C;
 void func_801A41E8(s16 arg0, u32 arg1, s16 arg2) {
     u8 *p = D_801C156C;
@@ -263,16 +265,19 @@ void func_801A41E8(s16 arg0, u32 arg1, s16 arg2) {
     *(u32 *)(p + 4) = arg1;
 }
 
+extern void func_8009B5C4(s16, s32, s32, void *);
 
 void func_801A4220(void) {
     u8 i0;
     u8 i1;
     TElem *e;
+    func_801A4220_TElem *e;
 
     if (D_801C156C[0] == 0) {
         if (D_801C156C[4] < D_801C156C[3]) {
             i1 = D_801C156C[1];
             e = (TElem *)((D_801C156C + 8) + D_801C156C[4] * 8);
+            e = (func_801A4220_TElem *)((D_801C156C + 8) + D_801C156C[4] * 8);
             if (i1 != 0) {
                 D_801C156C[1] = i1 - 1;
                 return;

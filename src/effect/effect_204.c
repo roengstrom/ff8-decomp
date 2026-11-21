@@ -329,6 +329,10 @@ void func_80190F70(s32 arg0) {
     SystemError(0x6F, arg0);
     while (1) {
         ((u32 *)D_801B4960)[4]++;
+
+    SystemError(0x6F, arg0);
+    while (1) {
+        ((u32 *)D_801B4960)[4]++;
     }
 }
 
@@ -677,6 +681,7 @@ void func_80192F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B4960 + 0xE0);
     SetTransMatrix(D_801B4960 + 0xE0);
 }
+
 
 
 
@@ -2322,6 +2327,18 @@ void func_8019AB00(void) {
     D_801B4980 += 2;
 }
 
+
+    if (flags & 0x8000) {
+        *(u8 *)(D_801B497C + 0x1B) = *(u8 *)(*(u8 **)((u8 *)D_801B4968 + 0xC0));
+    } else if (flags & 0x1000) {
+        *(u8 *)(D_801B497C + 0x1B) = *(u8 *)(D_801B4980 + 2);
+        D_801B4980 += 2;
+    } else {
+        *(u8 *)(D_801B497C + 0x1B) = *(u8 *)(D_801B4970 + 0x48);
+    }
+    D_801B4980 += 2;
+}
+
 extern s32 D_801B4980;
 
 void func_8019ABA8(void) {
@@ -2638,6 +2655,25 @@ void func_8019CB70(void) {
     D_801B4980 += 2;
 }
 
+
+extern void *func_801911DC__cbc0(s16) __asm__("func_801911DC");
+
+void func_8019CBC0(void) {
+    s32 new_var2;
+    func_8019CBC0_State *src = (func_8019CBC0_State *)func_801911DC__cbc0(*(s16 *)(D_801B4980 + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801B4980;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_8019CBC0_State *)D_801B497C)->unk5C;
+    ((func_8019CBC0_State *)D_801B497C)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_8019CBC0_State *)D_801B497C)->unk60;
+    ((func_8019CBC0_State *)D_801B497C)->unk78 = new_var2 / divisor;
+    ((func_8019CBC0_State *)D_801B497C)->unk7C = (new_var2 = src->unk64 - ((func_8019CBC0_State *)D_801B497C)->unk64) / divisor;
+    script += 6;
+    D_801B4980 = (s32)script;
+}
 
 typedef struct {
     u8 pad0[0x5C];
@@ -3072,6 +3108,8 @@ void func_8019E2E8(void) {
 
 }
 
+}
+
 void func_8019E398(void) {
     extern u8 *D_801B4960;
     extern void func_8019E098(void);
@@ -3190,6 +3228,7 @@ void func_8019E728(void) {
     *(u8 *)((u8 *)D_801B497C + 0xDE) = b & ~(v >> 9);
     D_801B4980 += 2;
 }
+
 
 
 
@@ -3523,6 +3562,7 @@ __asm__(".globl func_8019F828\nfunc_8019F828:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
     *(u16 *)(s0 + 0x12) = *(u16 *)((u8 *)D_801B4968 + 0x02);
     D_801B4980 += 4;
 }
+
 
 
 

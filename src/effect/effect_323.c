@@ -327,6 +327,17 @@ EffectTri *func_801A09D4(EffectPrimBuild *s, u32 *ot, s32 otShift,
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
     m->m[2][2] = cos;
+void func_801A2170(SVECTOR *angles, MATRIX *out) {
+    MATRIX a;
+    MATRIX b;
+    MATRIX c;
+    MATRIX d;
+
+    func_801A1F54(angles->vy, (RotMatDecomp *)&a);
+    func_801A1ED8(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801A1FD4(angles->vz, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
 }
 
 #define EFFECT_CLIP_X3 0x8
