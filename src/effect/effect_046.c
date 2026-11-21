@@ -326,6 +326,9 @@ void func_801A1034(u8 *arg0, u8 *arg1) {
 void func_801A1034(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A1034(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
     memcpy(arg1, p + 0x40, 8);
     memcpy(arg1, p + 0x38, 8);
 }

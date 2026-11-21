@@ -330,6 +330,17 @@ void func_801A0378(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801E3988[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DBC78 = func_8002C56C(ot, D_801DBC78, D_801E399C,
+                               D_801E39A0, text, D_801E39A4);
+    D_801E399C += 0x48;
+}
+
+
 void func_801A0378(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -493,7 +504,32 @@ s32 func_801A0C9C(Heading59 *arg0) {
     return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
-__asm__(".globl func_801A0CCC\nfunc_801A0CCC:\n\t.word 0x27BDFFA8\n\t.word 0xAFB00048\n\t.word 0x00808021\n\t.word 0xAFB1004C\n\t.word 0x00A08821\n\t.word 0x00052C00\n\t.word 0x14A00002\n\t.word 0xAFBF0050\n\t.word 0x24110001\n\t.L801A0CF0:\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA7A20032\n\t.word 0x27A40010\n\t.word 0x30420FFF\n\t.word 0x0C068191\n\t.word 0xA7A20030\n\t.word 0x87A50032\n\t.word 0x0C068203\n\t.word 0x27A40010\n\t.word 0x87A50030\n\t.word 0x0C06819F\n\t.word 0x27A40010\n\t.word 0xA7A00038\n\t.word 0x0C011F3D\n\t.word 0xA7A0003A\n\t.word 0x00111C00\n\t.word 0x00031C03\n\t.word 0x0043001A\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A0D50:\n\t.word 0x2401FFFF\n\t.word 0x14610004\n\t.word 0x3C018000\n\t.word 0x14410002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A0D68:\n\t.word 0x00001810\n\t.word 0x27A40010\n\t.word 0x27A50038\n\t.word 0x27A60040\n\t.word 0x0C010135\n\t.word 0xA7A3003C\n\t.word 0x87A20040\n\t.word 0x9603001C\n\t.word 0x00021040\n\t.word 0x00621821\n\t.word 0x9602001E\n\t.word 0xA603001C\n\t.word 0x97A30042\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA602001E\n\t.word 0x87A20044\n\t.word 0x96030020\n\t.word 0x00021040\n\t.word 0x00621821\n\t.word 0xA6030020\n\t.word 0x8FBF0050\n\t.word 0x8FB1004C\n\t.word 0x8FB00048\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x108 */
+void func_801A0CCC(s32 arg0, s32 arg1) {
+    EffectEntity *entity = (EffectEntity *)arg0;
+    MATRIX sp10;
+    s16 ang[2];
+    SVECTOR sp38;
+    SVECTOR sp40;
+    s16 count;
+    s16 a1 = (s16)arg1;
+
+    count = a1;
+    if (a1 << 16 == 0) {
+        count = 1;
+    }
+    ang[1] = rand() & 0xFFF;
+    ang[0] = rand() & 0xFFF;
+    func_801A0644((u16 *)&sp10);
+    func_801A080C(&sp10, ang[1]);
+    func_801A067C(&sp10, ang[0]);
+    sp38.vx = 0;
+    sp38.vy = 0;
+    sp38.vz = rand() % count;
+    ApplyMatrixSV(&sp10, &sp38, &sp40);
+    entity->pos.vx += sp40.vx * 2;
+    entity->pos.vy += sp40.vy;
+    entity->pos.vz += sp40.vz * 2;
+}
 
 void func_801A0DD4(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x18);
@@ -632,6 +668,12 @@ s32 func_801A15B4(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1655,6 +1697,29 @@ extern void func_801A0DD4(u8 *arg0);
 
 s32 func_801ACAB4(u8 *arg0) {
     s32 dispatch[10];
+
+    memcpy(dispatch, D_801AE70C, 0x18);
+    ((void (*)(u8 *))dispatch[*(u8 *)(arg0 + 0x29)])(arg0);
+    if ((*(u16 *)(arg0 + 0x26) & 4) == 0) {
+        u16 val58 = (*(u16 *)(arg0 + 0x58) - 0xA0) & 0xFFF;
+
+        *(u16 *)(arg0 + 0x54) = (*(u16 *)(arg0 + 0x54) + 0xA0) & 0xFFF;
+        *(u16 *)(arg0 + 0x58) = val58;
+        func_801AC578((s32 *)&D_801B0BC0, *(s32 **)(arg0 + 0x4C), *(s16 *)(arg0 + 0x54), val58);
+        *(u16 *)(arg0 + 0x5E) = (*(u16 *)(arg0 + 0x5E) + 8) & 0x7F;
+        func_801ABF3C(arg0);
+        func_801ABE28(*(s32 **)(arg0 + 0x4C), (u8 *)&dispatch[6]);
+    }
+    *(u16 *)(arg0 + 0x24) += 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (*(u8 *)(arg0 + 0x28) == 0) {
+            func_801A0DD4(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
     memcpy(dispatch, D_801AE70C, 0x18);
     ((void (*)(u8 *))dispatch[*(u8 *)(arg0 + 0x29)])(arg0);

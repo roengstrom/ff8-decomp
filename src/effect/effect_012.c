@@ -53,7 +53,32 @@ s32 func_801A06D0(func_801A06D0_ent *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var;
 }
 
-__asm__(".globl func_801A078C\nfunc_801A078C:\n\t.word 0x24A50008\n\t.word 0x8C820000\n\t.word 0x00000000\n\t.word 0x24440008\n\t.word 0x8C430004\n\t.word 0x24021000\n\t.word 0x00474023\n\t.word 0x2402FFFF\n\t.word 0x2463FFFF\n\t.word 0x10620020\n\t.word 0x24C60008\n\t.L801A07B8:\n\t.word 0x48884000\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48874000\n\t.word 0x94CC0000\n\t.word 0x94CD0002\n\t.word 0x94CE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA48C0000\n\t.word 0xA48D0002\n\t.word 0xA48E0004\n\t.word 0x24840008\n\t.word 0x24A50008\n\t.word 0x2463FFFF\n\t.word 0x1462FFE2\n\t.word 0x24C60008\n\t.L801A0834:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB0 */
+#include "psxsdk/libgte.h"
+#include "psxsdk/inline_c.h"
+
+void func_801A078C(s32 **arg0, s16 *arg1, s16 *arg2, s32 arg3) {
+    s32 *p = *arg0;
+    s16 *out = (s16 *)(p + 2);
+    s16 *p1 = arg1 + 4;
+    s16 *p2 = arg2 + 4;
+    s32 s = ONE - arg3;
+    u32 i;
+    u32 count = *(u32 *)((u8 *)p + 4);
+
+    i = count;
+    while (i-- != 0) {
+        gte_lddp(s);
+        gte_ldsv((SVECTOR *)p1);
+        gte_gpf1();
+        gte_lddp(arg3);
+        gte_ldsv((SVECTOR *)p2);
+        gte_gpl1();
+        gte_stsv((SVECTOR *)out);
+        out += 4;
+        p1 += 4;
+        p2 += 4;
+    }
+}
 
 void func_801A083C(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;
@@ -107,11 +132,11 @@ void func_801A0A14(s16 arg0, u8 *arg1) {
 }
 
 void func_801A0A88(s16 *arg0, u8 *arg1) {
-    extern s32 RotMatrixZ(s32, void *);
+    extern s32 RotMatrixZ__b8(s32, void *) __asm__("RotMatrixZ");
     extern void *MulMatrix2(void *, void *);
     RotMatDecomp m;
     func_801A0A14(arg0[0], arg1);
-    RotMatrixZ(arg0[2], arg1);
+    RotMatrixZ__b8(arg0[2], arg1);
     func_801A09A0(arg0[1], &m);
     MulMatrix2(&m, arg1);
 }

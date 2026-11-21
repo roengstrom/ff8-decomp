@@ -226,6 +226,10 @@ void func_801A0F70(s32 arg0) {
     SystemError(0x6F, arg0);
     while (1) {
         ((u32 *)D_801C7074)[4]++;
+
+    SystemError(0x6F, arg0);
+    while (1) {
+        ((u32 *)D_801C7074)[4]++;
     }
 }
 
@@ -512,6 +516,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801C7074 + 0xE0);
     SetTransMatrix(D_801C7074 + 0xE0);
 }
+
 
 
 
@@ -1357,6 +1362,7 @@ void func_801A8968(void) {
 
 
 
+
 extern s32 D_801C7094;
 
 void func_801A89A8(void) {
@@ -1454,6 +1460,19 @@ extern u8 *D_801C7094_b3 __asm__("D_801C7094");
 
 void func_801A8B88(void) {
     u16 temp_v1;
+
+    temp_v1 = *(u16 *)(D_801C7078_b3 + 0x4A);
+    if (temp_v1 & 0x8000) {
+        *(u8 *)(D_801C7090_b3 + 0x1B) = *(u8 *)(*(u8 **)(D_801C707C_b3 + 0xC0));
+    } else if (temp_v1 & 0x1000) {
+        *(u8 *)(D_801C7090_b3 + 0x1B) = *(u8 *)(D_801C7094_b3 + 2);
+        D_801C7094_b3 += 2;
+    } else {
+        *(u8 *)(D_801C7090_b3 + 0x1B) = *(u8 *)(D_801C7084_b3 + 0x48);
+    }
+    D_801C7094_b3 += 2;
+}
+
 
     temp_v1 = *(u16 *)(D_801C7078_b3 + 0x4A);
     if (temp_v1 & 0x8000) {
@@ -2280,6 +2299,7 @@ void func_801AC7B0(void) {
     *(u8 *)((u8 *)D_801C7090 + 0xDE) = b & ~(v >> 9);
     D_801C7094 += 2;
 }
+
 
 
 

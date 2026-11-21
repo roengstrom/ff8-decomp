@@ -349,6 +349,12 @@ s16 func_801A1600(u8 *arg0) {
 
 
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
+
     return diff / 2;
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
     return slot->pos.vy + entity->unk014->boundsMax.vy;
@@ -474,7 +480,24 @@ __asm__(".globl func_801A1CF8\nfunc_801A1CF8:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801A1D90\nfunc_801A1D90:\n\t.word 0x27BDFFB8\n\t.word 0xAFB3003C\n\t.word 0x00809821\n\t.word 0x00002021\n\t.word 0x00802821\n\t.word 0x24060180\n\t.word 0x24020080\n\t.word 0xAFB20038\n\t.word 0x241200D8\n\t.word 0xAFB10034\n\t.word 0x24110140\n\t.word 0xAFB00030\n\t.word 0x241000F0\n\t.word 0xAFBF0040\n\t.word 0xAFA20010\n\t.word 0xAFB20014\n\t.word 0xAFA00018\n\t.word 0xAFA0001C\n\t.word 0xAFB10020\n\t.word 0xAFB00024\n\t.word 0x86620050\n\t.word 0x24070100\n\t.word 0xAFA0002C\n\t.word 0x0C06863B\n\t.word 0xAFA20028\n\t.word 0x24040080\n\t.word 0x00002821\n\t.word 0x240601C0\n\t.word 0x240200C0\n\t.word 0xAFA20010\n\t.word 0xAFB20014\n\t.word 0xAFA00018\n\t.word 0xAFA0001C\n\t.word 0xAFB10020\n\t.word 0xAFB00024\n\t.word 0x86620050\n\t.word 0x24070100\n\t.word 0xAFA0002C\n\t.word 0x0C06863B\n\t.word 0xAFA20028\n\t.word 0x8FBF0040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
 
-__asm__(".globl func_801A1E50\nfunc_801A1E50:\n\t.word 0x27BDFFB0\n\t.word 0xAFB10034\n\t.word 0x00808821\n\t.word 0x24050010\n\t.word 0x24060180\n\t.word 0x24070100\n\t.word 0x00E01021\n\t.word 0xAFB60048\n\t.word 0x24160028\n\t.word 0xAFB50044\n\t.word 0x241500D8\n\t.word 0xAFB40040\n\t.word 0x24140140\n\t.word 0xAFBF004C\n\t.word 0xAFB3003C\n\t.word 0xAFB20038\n\t.word 0xAFB00030\n\t.word 0x9630001C\n\t.word 0x241200F1\n\t.word 0xAFA20010\n\t.word 0xAFB60014\n\t.word 0xAFA00018\n\t.word 0xAFB5001C\n\t.word 0xAFB40020\n\t.word 0xAFB20024\n\t.word 0x86220050\n\t.word 0x24130001\n\t.word 0xAFB3002C\n\t.word 0x26100060\n\t.word 0x00102400\n\t.word 0x00042403\n\t.word 0x0C06863B\n\t.word 0xAFA20028\n\t.word 0x26100100\n\t.word 0x00108400\n\t.word 0x00102403\n\t.word 0x24050010\n\t.word 0x24060200\n\t.word 0x240200C0\n\t.word 0xAFA20010\n\t.word 0xAFB60014\n\t.word 0xAFA00018\n\t.word 0xAFB5001C\n\t.word 0xAFB40020\n\t.word 0xAFB20024\n\t.word 0x86220050\n\t.word 0x24070100\n\t.word 0xAFB3002C\n\t.word 0x0C06863B\n\t.word 0xAFA20028\n\t.word 0x8FBF004C\n\t.word 0x8FB60048\n\t.word 0x8FB50044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF4 */
+typedef struct {
+    u8 pad[0x1C];
+    u16 unk1C;
+    u8 pad2[0x32];
+    s16 unk50;
+} func_801A1E50_arg0;
+
+extern void func_801A18EC(s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+void func_801A1E50(func_801A1E50_arg0 *arg0) {
+    s16 base;
+
+    base = arg0->unk1C;
+    base += 0x60;
+    func_801A18EC(base, 0x10, 0x180, 0x100, 0x100, 0x28, 0, 0xD8, 0x140, 0xF1, arg0->unk50, 1);
+    base += 0x100;
+    func_801A18EC(base, 0x10, 0x200, 0x100, 0xC0, 0x28, 0, 0xD8, 0x140, 0xF1, arg0->unk50, 1);
+}
 
 void func_801A1F44(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= 15) {
@@ -502,6 +525,23 @@ typedef struct {
 
 extern void func_801A1F74();
 extern void func_801A1FD8();
+
+s32 func_801A205C(B4UpdateEntity *arg0) {
+    B4UpdateHandler handlers[4] = {
+        func_801A1F44, func_801A1F74, func_801A1FD8, (B4UpdateHandler)func_801A2054
+    };
+
+    handlers[arg0->unk29]((u8 *)arg0);
+    arg0->unk24 = (u16)(arg0->unk24 + 1);
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            func_801A0D7C((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
 
 s32 func_801A205C(B4UpdateEntity *arg0) {
     B4UpdateHandler handlers[4] = {
@@ -896,6 +936,7 @@ void func_801A2AE0(UnkStruct28c *arg0) {
         arg0->unk29 = arg0->unk29 + 1;
     }
 }
+
 
 
 
