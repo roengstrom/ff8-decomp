@@ -2374,7 +2374,33 @@ void func_801B0790(s32 arg0) {
     func_801B0758(arg0, *(s16 *)&D_801DB97C, *(s16 *)((u8 *)&D_801DB97C_alias + 2));
 }
 
-__asm__(".globl func_801B08A4\nfunc_801B08A4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0x3C11801B\n\t.word 0x8E242454\n\t.word 0xAFBF0020\n\t.word 0x0C0687B6\n\t.word 0x24050054\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x9202002D\n\t.word 0x8E272454\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00822021\n\t.word 0x0C02CE58\n\t.word 0x24E70008\n\t.word 0x8E232454\n\t.word 0x00000000\n\t.word 0x8462000A\n\t.word 0x00000000\n\t.word 0x2842FD01\n\t.word 0x14400002\n\t.word 0x2402FD00\n\t.word 0xA462000A\n\t.L801B0920:\n\t.word 0x8E222454\n\t.word 0x00000000\n\t.word 0x94440008\n\t.word 0xA4400000\n\t.word 0x94430000\n\t.word 0xA4400002\n\t.word 0xA4400004\n\t.word 0x00832023\n\t.word 0xA7A40010\n\t.word 0x00042400\n\t.word 0x9443000C\n\t.word 0x94420004\n\t.word 0x00042403\n\t.word 0x00621823\n\t.word 0x00032C00\n\t.word 0x00052C03\n\t.word 0x0C0107A1\n\t.word 0xA7A30014\n\t.word 0x24420800\n\t.word 0x8E232454\n\t.word 0x30420FFF\n\t.word 0xA462004A\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    s16 unkA;
+    u16 unkC;
+    u8 padE[0x3C];
+    u16 unk4A;
+} View08A4;
+
+void func_801B08A4(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1ED8((s32 *)D_801B2454, 0x54);
+    func_800B3960(&D_800EF2D0[arg0[0x2D]], 0xF1, 0, (SVECTOR *)((u8 *)D_801B2454 + 8));
+    if (((View08A4 *)D_801B2454)->unkA >= -767) {
+        ((View08A4 *)D_801B2454)->unkA = -768;
+    }
+    ((View08A4 *)D_801B2454)->unk0 = 0;
+    ((View08A4 *)D_801B2454)->unk2 = 0;
+    ((View08A4 *)D_801B2454)->unk4 = 0;
+    sp.vx = ((View08A4 *)D_801B2454)->unk8 - ((View08A4 *)D_801B2454)->unk0;
+    sp.vz = ((View08A4 *)D_801B2454)->unkC - ((View08A4 *)D_801B2454)->unk4;
+    ((View08A4 *)D_801B2454)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
 
 extern void *D_801B2700;
 void func_801B0990(u8 *arg0) {

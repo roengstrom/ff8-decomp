@@ -1989,7 +1989,64 @@ void func_801ACE7C(void) {
 
 __asm__(".globl func_801ACE84\nfunc_801ACE84:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x3C02801B\n\t.word 0x2442CB20\n\t.word 0xAFA20010\n\t.word 0x3C02801B\n\t.word 0x2442CE7C\n\t.word 0xAFA20014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068432\n\t.word 0x02002021\n\t.word 0x0806B3C2\n\t.word 0x24020002\n\t.L801ACF04:\n\t.word 0x00001021\n\t.L801ACF08:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
 
-__asm__(".globl func_801ACF1C\nfunc_801ACF1C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB50024\n\t.word 0x00E0A821\n\t.word 0xAFB3001C\n\t.word 0x8FB30040\n\t.word 0xAFB40020\n\t.word 0x8FB40044\n\t.word 0xAFBF0028\n\t.word 0x0C068700\n\t.word 0x240500C4\n\t.word 0x3C028010\n\t.word 0x2442A5F0\n\t.word 0xAE02006C\n\t.word 0xAE020070\n\t.word 0x24020140\n\t.word 0xAE120060\n\t.word 0xAE110064\n\t.word 0xAE130068\n\t.word 0xA61400AC\n\t.word 0xA6220018\n\t.word 0x24020080\n\t.word 0xA222001C\n\t.word 0xA222001D\n\t.word 0xA222001E\n\t.word 0x2402FFFF\n\t.word 0xAE350004\n\t.word 0xA6200014\n\t.word 0xA6200016\n\t.word 0xA620001A\n\t.word 0xAE220020\n\t.word 0xA6200024\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
+typedef struct {
+    u8 pad[0x60];
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+    u8 pad2[0x18];
+    u32 unk8C;
+    u32 unk90;
+    s16 unk94;
+    s16 unk96;
+    s16 unk98;
+    u8 pad3[4];
+    s16 unk9E;
+    u8 pad4[0xC];
+    s16 unkAC;
+    s16 unkAE;
+    s16 unkB0;
+} func_801ACF1C_arg0;
+
+typedef struct {
+    u8 pad0[4];
+    s32 unk4;
+    u8 pad8[0xC];
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 pad1F;
+    s32 unk20;
+    s16 unk24;
+} func_801ACF1C_arg2;
+
+void func_801ACF1C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
+    func_801ACF1C_arg0 *dst = arg0;
+
+    func_801A1C00((s32 *)dst, 196);
+    dst->unk60 = (s32)arg1;
+    dst->unk64 = (s32)arg2;
+    dst->unk68 = (s32)arg4;
+    dst->unkAC = arg5;
+    dst->unk6C = (s32)&D_800FA5F0;
+    dst->unk70 = (s32)&D_800FA5F0;
+    ((func_801ACF1C_arg2 *)arg2)->unk18 = 320;
+    ((func_801ACF1C_arg2 *)arg2)->unk1C = 128;
+    ((func_801ACF1C_arg2 *)arg2)->unk1D = 128;
+    ((func_801ACF1C_arg2 *)arg2)->unk1E = 128;
+    ((func_801ACF1C_arg2 *)arg2)->unk4 = (s32)arg3;
+    ((func_801ACF1C_arg2 *)arg2)->unk14 = 0;
+    ((func_801ACF1C_arg2 *)arg2)->unk16 = 0;
+    ((func_801ACF1C_arg2 *)arg2)->unk1A = 0;
+    ((func_801ACF1C_arg2 *)arg2)->unk20 = -1;
+    ((func_801ACF1C_arg2 *)arg2)->unk24 = 0;
+}
 
 s32 func_801ACFD8(s32 a) {
   register s32 cur asm("a1");
@@ -2031,7 +2088,6 @@ extern Unk2340 D_801E2340;
 extern u8 D_801DD500[];
 extern u8 D_801DB590[];
 extern u8 D_801DB5C0[];
-extern void func_801ACF1C(void *, void *, void *, void *, void *, s32);
 
 void func_801ADFA4(EffectEntity *arg0) {
     BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02C];

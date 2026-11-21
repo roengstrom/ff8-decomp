@@ -2450,7 +2450,31 @@ void func_801AFF70(void) {
     func_801AF760();
 }
 
-__asm__(".globl func_801AFF98\nfunc_801AFF98:\n\t.word 0x27BDFFD8\n\t.word 0x00803021\n\t.word 0x24050054\n\t.word 0xAFB20020\n\t.word 0x3C12801B\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0xAFBF0024\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x90C2002D\n\t.word 0x8E443164\n\t.word 0x00028880\n\t.word 0x02228821\n\t.word 0x001188C0\n\t.word 0x02228823\n\t.word 0x00118880\n\t.word 0x90C2002C\n\t.word 0x02238821\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x0C0687A9\n\t.word 0x02038021\n\t.word 0x8E423164\n\t.word 0x00000000\n\t.word 0xAC51001C\n\t.word 0x8A23001F\n\t.word 0x9A23001C\n\t.word 0x8A240023\n\t.word 0x9A240020\n\t.word 0xA843000B\n\t.word 0xB8430008\n\t.word 0xA844000F\n\t.word 0xB844000C\n\t.word 0x8E423164\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x8A04001F\n\t.word 0x9A04001C\n\t.word 0x8A050023\n\t.word 0x9A050020\n\t.word 0xA8440003\n\t.word 0xB8440000\n\t.word 0xA8450007\n\t.word 0xB8450004\n\t.word 0x94640008\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x00822023\n\t.word 0xA7A40010\n\t.word 0x00042400\n\t.word 0x9462000C\n\t.word 0x94630004\n\t.word 0x00042403\n\t.word 0x00431023\n\t.word 0x00022C00\n\t.word 0x00052C03\n\t.word 0x0C0107A1\n\t.word 0xA7A20014\n\t.word 0x24420800\n\t.word 0x8E433164\n\t.word 0x30420FFF\n\t.word 0xA462004A\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x124 */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u8 padE[0x3C];
+    u16 unk4A;
+} ViewFF98;
+
+void func_801AFF98(u8 *arg0) {
+    SVECTOR sp;
+    BattleEffectSlot *slotA = &D_800EF2D0[arg0[0x2D]];
+    BattleEffectSlot *slotB = &D_800EF2D0[arg0[0x2C]];
+
+    func_801A1EA4((s32 *)D_801B3164, 0x54);
+    *(u32 *)((u8 *)D_801B3164 + 0x1C) = (u32)slotA;
+    *(SVECTOR *)((u8 *)D_801B3164 + 8) = slotA->pos;
+    *(SVECTOR *)(D_801B3164) = slotB->pos;
+    sp.vx = ((ViewFF98 *)D_801B3164)->unk8 - ((ViewFF98 *)D_801B3164)->unk0;
+    sp.vz = ((ViewFF98 *)D_801B3164)->unkC - ((ViewFF98 *)D_801B3164)->unk4;
+    ((ViewFF98 *)D_801B3164)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
 
 extern u8 D_801B36E0[];
 void func_801B00BC(u8 *arg0) {

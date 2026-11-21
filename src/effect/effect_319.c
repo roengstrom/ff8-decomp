@@ -1490,7 +1490,50 @@ s32 func_801A3410(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A34B8\nfunc_801A34B8:\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0x94820010\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4820010\n\t.word 0x00021400\n\t.word 0x1C400021\n\t.word 0x00000000\n\t.word 0x94820012\n\t.word 0x94830014\n\t.word 0xA4800010\n\t.word 0x00431021\n\t.word 0xA4820012\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421001\n\t.word 0x14400002\n\t.word 0x24021000\n\t.word 0xA4820012\n\t.L801A3508:\n\t.word 0x94820016\n\t.word 0x94830018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA4820016\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421001\n\t.word 0x14400002\n\t.word 0x24021000\n\t.word 0xA4820016\n\t.L801A3534:\n\t.word 0x84820016\n\t.word 0x00000000\n\t.word 0x28421000\n\t.word 0x14400006\n\t.word 0x00000000\n\t.word 0x84820012\n\t.word 0x00000000\n\t.word 0x28421000\n\t.word 0x1040000D\n\t.word 0x24020002\n\t.L801A355C:\n\t.word 0x84820016\n\t.word 0x00000000\n\t.word 0xAFA20014\n\t.word 0xAFA20010\n\t.word 0x84820012\n\t.word 0x00000000\n\t.word 0xAFA20018\n\t.word 0x8C84000C\n\t.word 0x27A50010\n\t.word 0x0C010159\n\t.word 0x24840010\n\t.word 0x00001021\n\t.L801A358C:\n\t.word 0x8FBF0020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE4 */
+typedef struct {
+    u8 pad00[0xC];
+    void *ptr0C;
+    u16 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u16 unk18;
+} Effect319State;
+
+extern void ScaleMatrix319(void *, void *) __asm__("ScaleMatrix");
+
+s32 func_801A34B8(Effect319State *arg0) {
+    u16 v;
+    s32 s[3];
+
+    v = arg0->unk10 - 1;
+    arg0->unk10 = v;
+    if ((s16)v > 0) {
+        goto do_scale;
+    }
+    arg0->unk10 = 0;
+    v = arg0->unk12 + arg0->unk14;
+    arg0->unk12 = v;
+    if ((s16)v >= 0x1001) {
+        arg0->unk12 = 0x1000;
+    }
+    v = arg0->unk16 + arg0->unk18;
+    arg0->unk16 = v;
+    if ((s16)v >= 0x1001) {
+        arg0->unk16 = 0x1000;
+    }
+    if ((s16)arg0->unk16 >= 0x1000 && (s16)arg0->unk12 >= 0x1000) {
+        return 2;
+    }
+do_scale: {
+    s16 v16 = arg0->unk16;
+    s[1] = v16;
+    s[0] = v16;
+    s[2] = (s16)arg0->unk12;
+    ScaleMatrix319((u8 *)arg0->ptr0C + 0x10, s);
+    return 0;
+}
+}
 
 __asm__(".globl func_801A359C\nfunc_801A359C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB20018\n\t.word 0x00E09021\n\t.word 0x3C04801B\n\t.word 0x3C05801A\n\t.word 0x2484A3F8\n\t.word 0xAFBF0020\n\t.word 0x0C02CAA1\n\t.word 0x24A534B8\n\t.word 0x3C03801B\n\t.word 0x8C63A3E4\n\t.word 0x00000000\n\t.word 0x8C630064\n\t.word 0x00000000\n\t.word 0x8C640000\n\t.word 0x00131840\n\t.word 0x00731821\n\t.word 0x00031900\n\t.word 0x24630010\n\t.word 0xA4500010\n\t.word 0xA4510018\n\t.word 0xA4520014\n\t.word 0xA4400012\n\t.word 0xA4400016\n\t.word 0x00832021\n\t.word 0xAC44000C\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
 

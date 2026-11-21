@@ -1351,7 +1351,30 @@ void func_801A6F30(void) {
 
 __asm__(".section .rodata\n\tD_801A7B0C:\n\t.word func_801A6E38\n\t.word func_801A6EE8\n\t.word func_801A6F30\n\t.section .text\n\t.globl func_801A6F38\n\tfunc_801A6F38:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0024\n\t.word 0x24467B0C\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068475\n\t.word 0x02002021\n\t.word 0x08069BF1\n\t.word 0x24020002\n\t.L801A6FC0:\n\t.word 0x00001021\n\t.L801A6FC4:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 + table */
 
-__asm__(".globl func_801A6FD8\nfunc_801A6FD8:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0x3C11801A\n\t.word 0x8E247B80\n\t.word 0xAFBF0020\n\t.word 0x0C068743\n\t.word 0x24050054\n\t.word 0x3C04800F\n\t.word 0x9203002D\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8E247B80\n\t.word 0x00000000\n\t.word 0x00801821\n\t.word 0x8845001F\n\t.word 0x9845001C\n\t.word 0x88460023\n\t.word 0x98460020\n\t.word 0xA885000B\n\t.word 0xB8850008\n\t.word 0xA886000F\n\t.word 0xB886000C\n\t.word 0x94640008\n\t.word 0xA4600000\n\t.word 0x94620000\n\t.word 0xA4600002\n\t.word 0xA4600004\n\t.word 0x00822023\n\t.word 0xA7A40010\n\t.word 0x00042400\n\t.word 0x9462000C\n\t.word 0x94630004\n\t.word 0x00042403\n\t.word 0x00431023\n\t.word 0x00022C00\n\t.word 0x00052C03\n\t.word 0x0C0107A1\n\t.word 0xA7A20014\n\t.word 0x24420800\n\t.word 0x8E237B80\n\t.word 0x30420FFF\n\t.word 0xA462004A\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u8 padE[0x3C];
+    u16 unk4A;
+} View6FD8;
+
+void func_801A6FD8(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1D0C((s32 *)D_801A7B80, 0x54);
+    *(SVECTOR *)((u8 *)D_801A7B80 + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((View6FD8 *)D_801A7B80)->unk0 = 0;
+    ((View6FD8 *)D_801A7B80)->unk2 = 0;
+    ((View6FD8 *)D_801A7B80)->unk4 = 0;
+    sp.vx = ((View6FD8 *)D_801A7B80)->unk8 - ((View6FD8 *)D_801A7B80)->unk0;
+    sp.vz = ((View6FD8 *)D_801A7B80)->unkC - ((View6FD8 *)D_801A7B80)->unk4;
+    ((View6FD8 *)D_801A7B80)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
 
 /** @brief Opcode handler: clear the screen tint. */
 void func_801A70B4(EffectEntity *entity) {

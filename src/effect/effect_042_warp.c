@@ -549,10 +549,63 @@ void func_801AC33C(UnkStruct29b *arg0) {
 void func_801AC37C(void) {
 }
 
-__asm__(".globl func_801AC384\nfunc_801AC384:\n\t.word 0x27BDFFB0\n\t.word 0xAFB00040\n\t.word 0x00808021\n\t.word 0x27A70010\n\t.word 0x3C02801B\n\t.word 0x2446E524\n\t.word 0x24C80030\n\t.word 0xAFBF0048\n\t.word 0xAFB10044\n\t.L801AC3A8:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x3C03801F\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x24719BC0\n\t.word 0x96020026\n\t.word 0x00000000\n\t.word 0x30420008\n\t.word 0x10400019\n\t.word 0x02202021\n\t.word 0x3C05800F\n\t.word 0x9482007C\n\t.word 0x94830074\n\t.word 0x24A5F36C\n\t.word 0x00431023\n\t.word 0xA4A2001C\n\t.word 0x00021400\n\t.word 0x9483007E\n\t.word 0x94860076\n\t.word 0x00021403\n\t.word 0xACA20054\n\t.word 0x00661823\n\t.word 0xA4A3001E\n\t.word 0x00031C00\n\t.word 0x94820080\n\t.word 0x94860078\n\t.word 0x00031C03\n\t.word 0xACA30058\n\t.word 0x00461023\n\t.word 0xA4A20020\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0C06A908\n\t.word 0xACA2005C\n\t.L801AC46C:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068310\n\t.word 0x02002021\n\t.word 0x0806B12A\n\t.word 0x24020002\n\t.L801AC4A4:\n\t.word 0x00001021\n\t.L801AC4A8:\n\t.word 0x8FBF0048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x13C */
+typedef struct { s32 a, b, c, d; } func_801AC384_block;
+
+extern void (*D_801AE524[16])(u8 *);
+extern u8 D_801E9BC0[];
+extern void func_801AA420(u8 *, u8 *, u16);
+
+s32 func_801AC384(u8 *arg0) {
+    register u8 *a0 asm("s0") = arg0;
+    void (*table[12])(u8 *);
+    func_801AC384_block *srcb;
+    func_801AC384_block *dstb;
+    u8 *warp;
+    register u8 *out asm("a1");
+    register s16 x asm("v0");
+    register s16 y asm("v1");
+    register s16 z asm("a2");
+
+    dstb = (func_801AC384_block *)table;
+    srcb = (func_801AC384_block *)D_801AE524;
+    do {
+        *dstb = *srcb;
+        srcb++;
+        dstb++;
+    } while (srcb != &((func_801AC384_block *)D_801AE524)[3]);
+    warp = D_801E9BC0;
+    table[a0[0x29]](a0);
+    if (*(u16 *)(a0 + 0x26) & 8) {
+        register u8 *p asm("a0") = warp;
+        out = (u8 *)D_800EF2D0 + 0x9C;
+        x = *(u16 *)(p + 0x7C);
+        y = *(u16 *)(p + 0x74);
+        x = x - y;
+        *(u16 *)(out + 0x1C) = x;
+        y = *(u16 *)(p + 0x7E);
+        z = *(u16 *)(p + 0x76);
+        *(s32 *)(out + 0x54) = x;
+        y = y - z;
+        *(u16 *)(out + 0x1E) = y;
+        x = *(u16 *)(p + 0x80);
+        z = *(u16 *)(p + 0x78);
+        *(s32 *)(out + 0x58) = y;
+        x = x - z;
+        *(u16 *)(out + 0x20) = x;
+        *(s32 *)(out + 0x5C) = x;
+        func_801AA420(p, out, z);
+    }
+    *(u16 *)(a0 + 0x24) = *(u16 *)(a0 + 0x24) + 1;
+    if (*(u16 *)(a0 + 0x26) & 1) {
+        if (a0[0x28] == 0) {
+            effectReleaseWait((EffectEntity *)a0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_801AC4C0(u8 *arg0) {
-    extern void func_801AC384(void);
     extern u8 D_801E2300[];
     extern void effectSpawnTask();
 

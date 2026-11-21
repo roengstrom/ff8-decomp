@@ -322,13 +322,41 @@ void func_801A1E54(func_801A1E54_arg0 *arg0) {
     arg0->unk8 = dst;
 }
 
-__asm__(".globl func_801A1F2C\nfunc_801A1F2C:\n\t.word 0x27BDFFC8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFBF0034\n\t.word 0xAFBE0030\n\t.word 0xAFB7002C\n\t.word 0xAFB60028\n\t.word 0xAFB50024\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8CB60004\n\t.word 0x00009821\n\t.word 0x8ED20004\n\t.word 0x8EC20000\n\t.word 0x8E5E0000\n\t.word 0x26520004\n\t.word 0x1BC00024\n\t.word 0x24570010\n\t.L801A1F7C:\n\t.word 0x8EC20004\n\t.word 0x8E430000\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAE820004\n\t.word 0x84510000\n\t.word 0x24420002\n\t.word 0xAE820004\n\t.word 0x2402FFFF\n\t.word 0x2631FFFF\n\t.word 0x12220014\n\t.word 0x26520004\n\t.word 0x0040A821\n\t.L801A1FB0:\n\t.word 0x8E820004\n\t.word 0x2631FFFF\n\t.word 0x84430000\n\t.word 0x24420002\n\t.word 0xAE820004\n\t.word 0x00038040\n\t.word 0x02038021\n\t.word 0x00108100\n\t.word 0x02F08021\n\t.word 0x26100010\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x0C068795\n\t.word 0x02802021\n\t.word 0x1635FFEF\n\t.word 0x00000000\n\t.L801A1FF8:\n\t.word 0x26730001\n\t.word 0x027E102A\n\t.word 0x1440FFDE\n\t.word 0x00000000\n\t.L801A2008:\n\t.word 0x8FBF0034\n\t.word 0x8FBE0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
+extern void SetRotMatrix__1f2c(RotMatDecomp *) __asm__("SetRotMatrix");
+extern void SetTransMatrix__1f2c(RotMatDecomp *) __asm__("SetTransMatrix");
+extern void func_801A1E54__1f2c(void *) __asm__("func_801A1E54");
+
+typedef struct { u8 pad[4]; s16 *cursor; } func_801A1F2C_Prim;
+typedef struct { u8 *base; s32 *table; } func_801A1F2C_Data;
+typedef struct { u8 pad[4]; func_801A1F2C_Data *data; } func_801A1F2C_Src;
+
+void func_801A1F2C(func_801A1F2C_Prim *prim, void *src_arg) {
+    func_801A1F2C_Src *src = src_arg;
+    func_801A1F2C_Data *d = src->data;
+    s32 *p = d->table;
+    s32 count = *p++;
+    u8 *base = (u8 *)d->base + 16;
+    s32 i;
+    s32 n;
+
+    for (i = 0; i < count; i++) {
+        prim->cursor = (s16 *)((u8 *)d->table + *p++);
+        n = *prim->cursor++;
+        while (--n != -1) {
+            s32 idx = *prim->cursor++;
+            RotMatDecomp *m = (RotMatDecomp *)((u8 *)(base + idx * 48) + 16);
+
+            SetRotMatrix__1f2c(m);
+            SetTransMatrix__1f2c(m);
+            func_801A1E54__1f2c(prim);
+        }
+    }
+}
 
 extern void *func_800B3698(s32);
 extern void func_800B36B8(s32);
 extern void func_800BD1B4(void *, void *);
 extern void func_800BC420(u8 *);
-extern void func_801A1F2C(void *, void *);
 extern u8 *D_801D34E8;
 
 void func_801A203C(u8 *arg0) {

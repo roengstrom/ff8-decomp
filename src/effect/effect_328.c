@@ -292,7 +292,34 @@ __asm__(".globl func_80191E20\nfunc_80191E20:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
 
 __asm__(".globl func_801920DC\nfunc_801920DC:\n\t.word 0x27BDFFC8\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0xAFB1001C\n\t.word 0x26510060\n\t.word 0xAFBF0030\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB00018\n\t.word 0x96420000\n\t.word 0x00000000\n\t.word 0x30420020\n\t.word 0x1440000A\n\t.word 0x267400C8\n\t.word 0x02402021\n\t.word 0x24060010\n\t.word 0x3C028010\n\t.word 0x3C108010\n\t.word 0x8C45A5E8\n\t.word 0x8E07A5F0\n\t.word 0x0C02F018\n\t.word 0x24A54064\n\t.word 0xAE02A5F0\n\t.L80192140:\n\t.word 0x8E420040\n\t.word 0x8E430044\n\t.word 0x8E440048\n\t.word 0x8E45004C\n\t.word 0xAE6200C8\n\t.word 0xAE6300CC\n\t.word 0xAE6400D0\n\t.word 0xAE6500D4\n\t.word 0x8E420050\n\t.word 0x8E430054\n\t.word 0x8E440058\n\t.word 0x8E45005C\n\t.word 0xAE6200D8\n\t.word 0xAE6300DC\n\t.word 0xAE6400E0\n\t.word 0xAE6500E4\n\t.word 0x02202021\n\t.word 0x02802821\n\t.word 0x3C03801B\n\t.word 0x3C02800F\n\t.word 0x244202C8\n\t.word 0x0C02F46D\n\t.word 0xAC62BCF8\n\t.word 0x3C02800F\n\t.word 0x02602821\n\t.word 0x8C42085C\n\t.word 0x3C108010\n\t.word 0xAE620004\n\t.word 0x8E420028\n\t.word 0x3C158010\n\t.word 0xAE620010\n\t.word 0x8E42007C\n\t.word 0x8E03A5F0\n\t.word 0x8EA6A5E8\n\t.word 0x24070002\n\t.word 0xAE620014\n\t.word 0xAFA30010\n\t.word 0x8E240004\n\t.word 0x0C064788\n\t.word 0x24C60044\n\t.word 0x02202021\n\t.word 0x0C02F108\n\t.word 0xAE02A5F0\n\t.word 0x8E440078\n\t.word 0x00000000\n\t.word 0x1080001B\n\t.word 0x00000000\n\t.word 0x96420000\n\t.word 0x00000000\n\t.word 0x30420200\n\t.word 0x14400016\n\t.word 0x00808821\n\t.word 0x02802021\n\t.word 0x2402FFFF\n\t.word 0xAE620014\n\t.word 0x8E450078\n\t.word 0x02803021\n\t.word 0x0C00FF09\n\t.word 0x24A50024\n\t.word 0x02202021\n\t.word 0x0C02F46D\n\t.word 0x02802821\n\t.word 0x02602821\n\t.word 0x8E02A5F0\n\t.word 0x8EA6A5E8\n\t.word 0x24070002\n\t.word 0xAFA20010\n\t.word 0x8E240004\n\t.word 0x0C064788\n\t.word 0x24C60044\n\t.word 0x02202021\n\t.word 0x0C02F108\n\t.word 0xAE02A5F0\n\t.L80192264:\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1B0 */
 
-__asm__(".globl func_8019228C\nfunc_8019228C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB20020\n\t.word 0x00809021\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB30024\n\t.word 0x00C09821\n\t.word 0xAFB1001C\n\t.word 0x26110060\n\t.word 0x02202021\n\t.word 0xAFBF0028\n\t.word 0x0C02F46D\n\t.word 0x26050040\n\t.word 0x02402821\n\t.word 0x8E020028\n\t.word 0x3C128010\n\t.word 0xA4A00018\n\t.word 0xACA20010\n\t.word 0x3C02801B\n\t.word 0xAC53BCF8\n\t.word 0x3C028010\n\t.word 0x8E03007C\n\t.word 0x8E44A5F0\n\t.word 0x8C46A5E8\n\t.word 0x24070002\n\t.word 0xACA30014\n\t.word 0xAFA40010\n\t.word 0x8E240004\n\t.word 0x0C064788\n\t.word 0x24C60044\n\t.word 0x02202021\n\t.word 0x0C02F108\n\t.word 0xAE42A5F0\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA4 */
+extern s32 func_800BD1B4(void *, void *);
+extern s32 func_80191E20(s32, void *, void *, s32, s32);
+extern s32 func_800BC420(void *);
+extern u8 *D_800FA5E8;
+extern s32 D_800FA5F0;
+extern s32 D_801ABCF8;
+
+typedef struct {
+    u8 pad[0x28];
+    s32 unk28;
+    u8 pad2[0x50];
+    s32 unk7C;
+} func_8019228C_arg1;
+
+void func_8019228C(u32 *arg0, func_8019228C_arg1 *arg1, s32 arg2) {
+    u8 *primAddr;
+    s32 wordIndex; // Keeps the index live for the register allocation.
+    u8 *s1 = (u8 *)arg1 + 0x60;
+
+    func_800BD1B4(s1, (u8 *)arg1 + 0x40);
+    arg0[wordIndex = 4] = arg1->unk28;
+    *((u16 *)&arg0[6]) = 0;
+    arg0[5] = arg1->unk7C;
+    D_801ABCF8 = arg2;
+    primAddr = D_800FA5E8 + 0x44;
+    D_800FA5F0 = func_80191E20(*((s32 *)((u8 *)s1 + 4)), arg0, primAddr, 2, D_800FA5F0);
+    func_800BC420(s1);
+}
 
 s16 func_80192330(s16 **arg0) {
     extern s16 D_801ABD02;

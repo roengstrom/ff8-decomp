@@ -271,7 +271,77 @@ void func_801A3BFC(s32 arg0) {
     }
 }
 
-__asm__(".globl func_801A3C5C\nfunc_801A3C5C:\n\t.word 0x27BDFFC8\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB5002C\n\t.word 0x00C0A821\n\t.word 0xAFB40028\n\t.word 0x00E0A021\n\t.word 0x2404004C\n\t.word 0xAFBF0030\n\t.word 0xAFB20020\n\t.word 0x0C02CDA6\n\t.word 0xAFB00018\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x26250040\n\t.word 0x00408021\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x26320060\n\t.word 0x02402021\n\t.word 0x0C02F46D\n\t.word 0x02002821\n\t.word 0x24020140\n\t.word 0xA6020038\n\t.word 0x240200D8\n\t.word 0xAE130024\n\t.word 0xA6000034\n\t.word 0xA6000036\n\t.word 0xA602003A\n\t.word 0x8E220028\n\t.word 0x26050020\n\t.word 0xAE000048\n\t.word 0xA6000044\n\t.word 0xAE02003C\n\t.word 0x3C028010\n\t.word 0x8E23007C\n\t.word 0x8C46A5E8\n\t.word 0x24070004\n\t.word 0xAE140030\n\t.word 0xAE030040\n\t.word 0xAFB50010\n\t.word 0x8E440004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x0040A821\n\t.word 0x0C02F108\n\t.word 0x02402021\n\t.word 0x0C02CDAE\n\t.word 0x2404004C\n\t.word 0x02A01021\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF8 */
+typedef struct {
+    u8 pad00[0x24];
+    s32 unk24;
+    u8 pad28[8];
+    s32 unk30;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s32 unk3C;
+    s32 unk40;
+    s16 unk44;
+    u8 pad46[2];
+    s32 unk48;
+} func_801A3C5C_Prim;
+
+typedef struct {
+    u8 pad00[0x28];
+    s32 unk28;
+    u8 pad2C[0x14];
+    MATRIX mtx;
+    u8 pad60[0x1C];
+    volatile s32 unk7C;
+} func_801A3C5C_Arg;
+
+typedef struct {
+    u8 pad00[4];
+    s32 unk04;
+} func_801A3C5C_Slot;
+
+typedef struct {
+    u8 pad[0x44];
+    s32 ot[1];
+} func_801A3C5C_Gfx;
+
+extern MATRIX D_800F02C8;
+extern func_801A3C5C_Gfx *volatile D_800FA5E8__801A3C5C __asm__("D_800FA5E8");
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
+extern void func_800BC420(void *);
+extern s32 func_800BD1B4(void *, void *);
+
+s32 func_801A3C5C(func_801A3C5C_Arg *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_801A3C5C_Slot *slot;
+    func_801A3C5C_Prim *prim;
+    s32 var;
+    func_801A3C5C_Prim *new_var;
+
+    prim = func_800B3698(0x4C);
+    slot = (func_801A3C5C_Slot *)((u8 *)arg0 + 0x60);
+    CompMatrix(&D_800F02C8, &arg0->mtx, (MATRIX *)prim);
+    func_800BD1B4((void *)slot, (void *)prim);
+    prim->unk38 = 0x140;
+    prim->unk24 = arg1;
+    prim->unk34 = 0;
+    prim->unk36 = 0;
+    prim->unk3A = 0xD8;
+    new_var = prim;
+    new_var->unk3C = arg0->unk28;
+    new_var->unk48 = 0;
+    prim->unk44 = 0;
+    var = arg0->unk7C;
+    prim->unk40 = var;
+    new_var->unk30 = arg3;
+    arg2 = func_800BB1B4(slot->unk04, (u8 *)new_var + 0x20, D_800FA5E8__801A3C5C->ot, 4, arg2);
+    do { } while (0); // needed to keep the original instruction scheduling
+    func_800BC420((void *)slot);
+    func_800B36B8(0x4C);
+    return arg2;
+}
 
 extern u8 D_800EF2D0[];
 extern s32 D_801C8594[];

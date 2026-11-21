@@ -330,3 +330,5 @@ D_801D4044 = 0x801D4044; // type:u32
 D_801D4028 = 0x801D4028; // type:u32 size:0x4
 D_801D4034 = 0x801D4034; // type:u32 size:0x4
 D_801D4040 = 0x801D4040; // type:u32 size:0x4
+D_801D4050 = 0x801D4050; // type:u8 size:0x80
+D_801D49D0 = 0x801D49D0; // type:s16 size:0x80

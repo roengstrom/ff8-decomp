@@ -336,8 +336,8 @@ extern void *func_800B3698(s32);
 extern void func_800B36B8(s32);
 extern void func_800C96E4(void *, s16, s32);
 extern void *func_800C9E10(void *, void *, s32, void *);
-extern void *D_800FA5E8;
 extern s32 D_801B17D8;
+extern void *D_800FA5E8;
 
 s32 func_801A3E70(Arg *arg0) {
     Prim *prim;
@@ -362,7 +362,67 @@ s32 func_801A3E70(Arg *arg0) {
     return ((next < arg0->unk22) ^ 1) * 2;
 }
 
-__asm__(".globl func_801A3F50\nfunc_801A3F50:\n\t.word 0x27BDFFC0\n\t.word 0xAFB10034\n\t.word 0x00808821\n\t.word 0x24040058\n\t.word 0xAFBF0038\n\t.word 0x0C02CDA6\n\t.word 0xAFB00030\n\t.word 0x26240018\n\t.word 0x27A50010\n\t.word 0x0C0103F9\n\t.word 0x00408021\n\t.word 0x3C04800F\n\t.word 0x86220010\n\t.word 0x248402C8\n\t.word 0xAFA20024\n\t.word 0x86220012\n\t.word 0x27A50010\n\t.word 0xAFA20028\n\t.word 0x86220014\n\t.word 0x00A03021\n\t.word 0x0C00FF09\n\t.word 0xAFA2002C\n\t.word 0x0C0101A9\n\t.word 0x27A40010\n\t.word 0x0C0101CD\n\t.word 0x27A40010\n\t.word 0x02002021\n\t.word 0x3C02801A\n\t.word 0x24425E98\n\t.word 0x3C10801B\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x8E0717D8\n\t.word 0x24060002\n\t.word 0xAC80001C\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0x24040058\n\t.word 0x0C02CDAE\n\t.word 0xAE0217D8\n\t.word 0x96220018\n\t.word 0x9624001E\n\t.word 0x96230014\n\t.word 0x00441021\n\t.word 0xA6220018\n\t.word 0x96220016\n\t.word 0x24630190\n\t.word 0xA6230014\n\t.word 0x96230012\n\t.word 0x2442000A\n\t.word 0x00621821\n\t.word 0xA6230012\n\t.word 0x00031C00\n\t.word 0x18600003\n\t.word 0xA6220016\n\t.word 0x00021023\n\t.word 0xA6220016\n\t.L801A4038:\n\t.word 0x9623000C\n\t.word 0x3C040009\n\t.word 0x24630001\n\t.word 0x00031400\n\t.word 0x0082102A\n\t.word 0x00021040\n\t.word 0xA623000C\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x11C */
+typedef struct {
+    s32 *dispatch;
+    u8 pad04[0x18];
+    s32 flags;
+    u8 pad20[0x38];
+} func_801A3F50_Prim;
+
+extern MATRIX D_800F02C8__287 __asm__("D_800F02C8");
+extern s32 func_800CBC68(void *, u32 *, s32, s32);
+typedef struct {
+    u8 pad0[0xC];
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+} func_801A3F50_State;
+
+extern s32 D_801A5E98;
+
+s32 func_801A3F50(func_801A3F50_State *arg0) {
+    MATRIX m;
+    func_801A3F50_Prim *prim;
+    s16 a18;
+    s16 a1E;
+    s16 a14;
+    s16 v12;
+    register s16 sum asm("$3"); // v1, holds the summed angle
+    s16 val16;
+    s32 *head = &D_801B17D8;
+
+    prim = func_800B3698(0x58);
+    RotMatrix((SVECTOR *)((u8 *)arg0 + 0x18), &m);
+    m.t[0] = arg0->unk10;
+    m.t[1] = arg0->unk12;
+    m.t[2] = arg0->unk14;
+    CompMatrix(&D_800F02C8__287, &m, &m);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    prim->dispatch = &D_801A5E98;
+    prim->flags = 0;
+    *head = func_800CBC68(prim, (u32 *)((u8 *)D_800FA5E8 + 0x44), 2, *head);
+    func_800B36B8(0x58);
+    a18 = arg0->unk18;
+    a1E = arg0->unk1E;
+    a14 = arg0->unk14;
+    arg0->unk18 = (s16)(a18 + a1E);
+    arg0->unk14 = (s16)((u16)a14 + 0x190);
+    val16 = (u16)arg0->unk16 + 0xA;
+    sum = (s16)(arg0->unk12 + val16);
+    arg0->unk12 = sum;
+    arg0->unk16 = sum > 0 ? -val16 : val16;
+    v12 = (u16)arg0->unkC + 1;
+    arg0->unkC = v12;
+    return (v12 > 9) * 2;
+}
 
 __asm__(".globl func_801A406C\nfunc_801A406C:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0xAFBF003C\n\t.word 0x0C068AE8\n\t.word 0x27A50010\n\t.word 0x3C04800F\n\t.word 0x8602000C\n\t.word 0x248402C8\n\t.word 0xAFA20024\n\t.word 0x8602000E\n\t.word 0x27A50010\n\t.word 0xAFA20028\n\t.word 0x86020010\n\t.word 0x00A03021\n\t.word 0x0C00FF09\n\t.word 0xAFA2002C\n\t.word 0x26040014\n\t.word 0x3C05801A\n\t.word 0x24A52E30\n\t.word 0x27A60010\n\t.word 0x3C02801B\n\t.word 0x8C431928\n\t.word 0x2402FF80\n\t.word 0xA7A20030\n\t.word 0xA3A00033\n\t.word 0x24631A18\n\t.word 0x0C068DA6\n\t.word 0xAFA30034\n\t.word 0x2C420001\n\t.word 0x00021040\n\t.word 0x8FBF003C\n\t.word 0x8FB00038\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 

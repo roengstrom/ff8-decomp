@@ -536,7 +536,23 @@ void func_801A4520(P5B5_Entity *a) {
     func_801A3EEC((void *)&a->unk94, &func_801A36D8, (s32 *)&s);
 }
 
-__asm__(".globl func_801A45E8\nfunc_801A45E8:\n\t.word 0x27BDFF88\n\t.word 0x00803021\n\t.word 0xAFBF0070\n\t.word 0x88C2001F\n\t.word 0x98C2001C\n\t.word 0x88C30023\n\t.word 0x98C30020\n\t.word 0xABA20033\n\t.word 0xBBA20030\n\t.word 0xABA30037\n\t.word 0xBBA30034\n\t.word 0x3C02801D\n\t.word 0x244230F4\n\t.word 0xAFA20058\n\t.word 0x84C30082\n\t.word 0x24020001\n\t.word 0x14620002\n\t.word 0x00000000\n\t.word 0xAFA30050\n\t.L801A4634:\n\t.word 0x94C20086\n\t.word 0x00000000\n\t.word 0xA7A20064\n\t.word 0x8CC2007C\n\t.word 0x00000000\n\t.word 0xAFA20054\n\t.word 0x88C20073\n\t.word 0x98C20070\n\t.word 0x00000000\n\t.word 0xABA2004B\n\t.word 0xBBA20048\n\t.word 0x94C2008C\n\t.word 0x00000000\n\t.word 0xA7A2005C\n\t.word 0x94C2008E\n\t.word 0x3C05801A\n\t.word 0xA7A2005E\n\t.word 0x94C20090\n\t.word 0x24C40094\n\t.word 0xA7A20060\n\t.word 0x94C20092\n\t.word 0x24A536D8\n\t.word 0xA7A20062\n\t.word 0x94C20080\n\t.word 0x27A60010\n\t.word 0x0C068FBB\n\t.word 0xA7A20066\n\t.word 0x8FBF0070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC8 */
+void func_801A45E8(P5B5_Entity *a) {
+    P5B5_Draw s;
+    memcpy((u8 *)&s + 0x20, (u8 *)a + 0x1C, 8);
+    s.f48 = &D_801D30F4;
+    if (a->unk82 == 1) {
+        s.f40 = a->unk82;
+    }
+    s.f54 = a->unk86;
+    s.f44 = ((u32 *)&a->unk7C)[0];
+    memcpy(s.f38, a->unk70, 4);
+    s.f4C = a->unk8C;
+    s.f4E = a->unk8E;
+    s.f50 = a->unk90;
+    s.f52 = a->unk92;
+    s.f56 = a->unk80;
+    func_801A3EEC((void *)&a->unk94, &func_801A36D8, (s32 *)&s);
+}
 
 __asm__(".globl func_801A46B0\nfunc_801A46B0:\n\t.word 0x27BDFF88\n\t.word 0x00803021\n\t.word 0xAFBF0070\n\t.word 0x88C2001F\n\t.word 0x98C2001C\n\t.word 0x88C30023\n\t.word 0x98C30020\n\t.word 0xABA20033\n\t.word 0xBBA20030\n\t.word 0xABA30037\n\t.word 0xBBA30034\n\t.word 0x3C02801D\n\t.word 0x244230F4\n\t.word 0xAFA20058\n\t.word 0x84C30082\n\t.word 0x24020001\n\t.word 0x14620002\n\t.word 0x3C05801A\n\t.word 0xAFA30050\n\t.L801A46FC:\n\t.word 0x24C40094\n\t.word 0x24A536D8\n\t.word 0x0C068FBB\n\t.word 0x27A60010\n\t.word 0x8FBF0070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
