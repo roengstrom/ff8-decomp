@@ -2,6 +2,7 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+#include "input/gamepad.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -40,6 +41,12 @@ void func_801A034C(void) {
 void func_801A0380(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
@@ -913,6 +920,8 @@ __asm__(".globl func_801A666C\nfunc_801A666C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A66E4(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1041,6 +1050,7 @@ __asm__(".globl func_801A81DC\nfunc_801A81DC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 __asm__(".globl func_801A82F8\nfunc_801A82F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90A30030\n\t.word 0x24020001\n\t.word 0x14620005\n\t.word 0x00000000\n\t.word 0x90A50031\n\t.word 0x908601D9\n\t.word 0x0C06A3D5\n\t.word 0x00000000\n\t.L801A8320:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 s32 func_801A8F54(s32, u8, u8);
 extern void func_801AAE28(void *, u16);
+
 
 
 
@@ -1592,6 +1602,39 @@ extern s32 func_801AC6E8;
 extern s32 D_801D92F0;
 s32 func_801AD498(u8 *arg0) {
     Work sp10;
+    func_801A0BD8((u16 *)&sp10.m);
+    if (*(s16 *)(arg0 + 0x62) != 0) {
+        func_801A0DA0(&sp10.m, *(s16 *)(arg0 + 0x62));
+    }
+    if (*(s16 *)(arg0 + 0x60) != 0) {
+        func_801A0C10(&sp10.m, *(s16 *)(arg0 + 0x60));
+    }
+    if (*(s16 *)(arg0 + 0x64) != 0) {
+        func_801A0F2C(&sp10.m, *(s16 *)(arg0 + 0x64));
+    }
+    ScaleMatrix(&sp10.m, (VECTOR *)(arg0 + 0x50));
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    CompMatrix(&D_800F02C8, &sp10.m, &sp10.m);
+    sp10.dispatch = &D_801D92F0;
+    sp10.unk54 = *(u16 *)(arg0 + 0x86);
+    sp10.unk44 = *(s32 *)(arg0 + 0x7C);
+    memcpy(&sp10.unk38, arg0 + 0x70, 4);
+    sp10.unk4C = *(u16 *)(arg0 + 0x8C);
+    sp10.unk4E = *(u16 *)(arg0 + 0x8E);
+    sp10.unk50 = *(u16 *)(arg0 + 0x90);
+    sp10.unk52 = *(u16 *)(arg0 + 0x92);
+    sp10.unk56 = *(u16 *)(arg0 + 0x80);
+    sp10.unk58 = *(u16 *)(arg0 + 0x88);
+    func_801ACE64(arg0 + 0x94, &func_801AC6E8, &sp10);
+}
+extern void func_801ACE64(void *, void *, void *);
+extern s32 func_801AC6E8;
+extern s32 D_801D92F0;
+
+s32 func_801AD498(u8 *arg0) {
+    Work sp10;
 
     func_801A0BD8((u16 *)&sp10.m);
     if (*(s16 *)(arg0 + 0x62) != 0) {
@@ -1857,7 +1900,44 @@ void func_801AE1B4(SVECTOR *a0) {
 
 __asm__(".globl func_801AE344\nfunc_801AE344:\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0x00052C00\n\t.word 0x00063400\n\t.word 0x00052C03\n\t.word 0x00063403\n\t.word 0x0C02CE58\n\t.word 0x27A70010\n\t.word 0x0C06B86D\n\t.word 0x27A40010\n\t.word 0x8FBF0018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 
-__asm__(".globl func_801AE37C\nfunc_801AE37C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0xAFBF0014\n\t.word 0x0C009E57\n\t.word 0x00802821\n\t.word 0x00402021\n\t.word 0x30821000\n\t.word 0x1040000C\n\t.word 0x3C03801E\n\t.word 0x946286FC\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA46286FC\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x2842003F\n\t.word 0x14400004\n\t.word 0x30824000\n\t.word 0x2402003E\n\t.word 0xA46286FC\n\t.L801AE3D4:\n\t.word 0x30824000\n\t.L801AE3D8:\n\t.word 0x10400009\n\t.word 0x3C03801E\n\t.word 0x946286FC\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA46286FC\n\t.word 0x00021400\n\t.word 0x04410003\n\t.word 0x30822000\n\t.word 0xA46086FC\n\t.L801AE400:\n\t.word 0x30822000\n\t.L801AE404:\n\t.word 0x1040000C\n\t.word 0x3C03801E\n\t.word 0x946286FE\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA46286FE\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421001\n\t.word 0x14400004\n\t.word 0x30828000\n\t.word 0x24021000\n\t.word 0xA46286FE\n\t.L801AE438:\n\t.word 0x30828000\n\t.L801AE43C:\n\t.word 0x10400009\n\t.word 0x3C03801E\n\t.word 0x946286FE\n\t.word 0x00000000\n\t.word 0x2442FF00\n\t.word 0xA46286FE\n\t.word 0x00021400\n\t.word 0x04410003\n\t.word 0x3C02801E\n\t.word 0xA46086FE\n\t.L801AE464:\n\t.word 0x3C02801E\n\t.L801AE468:\n\t.word 0x844586FC\n\t.word 0x3C02801E\n\t.word 0x844686FE\n\t.word 0x0C06B8D1\n\t.word 0x02002021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x114 */
+extern s16 D_801D86FC;
+extern s16 D_801D86FE __asm__("D_801D86FC+2");
+
+void func_801AE37C(s32 arg0) {
+    s32 pad;
+    u16 v;
+
+    pad = GetPressedButtons(0, 0);
+    if (pad & 0x1000) {
+        v = (u16)D_801D86FC + 1;
+        D_801D86FC = v;
+        if ((s16)v >= 0x3F) {
+            D_801D86FC = 0x3E;
+        }
+    }
+    if (pad & 0x4000) {
+        v = (u16)D_801D86FC - 1;
+        D_801D86FC = v;
+        if ((s16)v < 0) {
+            D_801D86FC = 0;
+        }
+    }
+    if (pad & 0x2000) {
+        v = (u16)D_801D86FE + 0x100;
+        D_801D86FE = v;
+        if ((s16)v >= 0x1001) {
+            D_801D86FE = 0x1000;
+        }
+    }
+    if (pad & 0x8000) {
+        v = (u16)D_801D86FE - 0x100;
+        D_801D86FE = v;
+        if ((s16)v < 0) {
+            D_801D86FE = 0;
+        }
+    }
+    func_801AE344(arg0, D_801D86FC, D_801D86FE);
+}
 
 void func_801AE490(u8 *arg0) {
     typedef struct {
@@ -1962,6 +2042,8 @@ s32 func_801AE6F4(u8 *arg0) {
         }
     }
     return 0;
+}
+
 }
 
 }

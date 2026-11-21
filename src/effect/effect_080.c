@@ -196,6 +196,12 @@ void func_801A048C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -564,6 +570,8 @@ void func_801A1654(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 void func_801A1654(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
+void func_801A1654(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x40, 8);
     if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
@@ -677,6 +685,12 @@ s32 func_801A1B4C(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -2948,6 +2962,43 @@ void func_801AE908(SVECTOR *a0) {
 }
 
 
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
+
+
 void func_801AE908(SVECTOR *a0) {
     struct { u8 pad[0x20]; u16 xy[2]; } sp;
     s32 ot = (s32)D_800FA5E8 + 0x44;
@@ -2997,7 +3048,35 @@ void func_801AEA98(s32 arg0, s16 arg1, s16 arg2) {
     func_801AE908(buf);
 }
 
-__asm__(".globl func_801AEAD0\nfunc_801AEAD0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0xAFBF0014\n\t.word 0x0C009E57\n\t.word 0x00802821\n\t.word 0x00402021\n\t.word 0x30821000\n\t.word 0x1040000C\n\t.word 0x3C03801D\n\t.word 0x94625688\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA4625688\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x2842003F\n\t.word 0x14400004\n\t.word 0x30824000\n\t.word 0x2402003E\n\t.word 0xA4625688\n\t.L801AEB28:\n\t.word 0x30824000\n\t.L801AEB2C:\n\t.word 0x10400009\n\t.word 0x3C03801D\n\t.word 0x94625688\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4625688\n\t.word 0x00021400\n\t.word 0x04410003\n\t.word 0x30822000\n\t.word 0xA4605688\n\t.L801AEB54:\n\t.word 0x30822000\n\t.L801AEB58:\n\t.word 0x1040000C\n\t.word 0x3C03801D\n\t.word 0x9462568A\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA462568A\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421001\n\t.word 0x14400004\n\t.word 0x30828000\n\t.word 0x24021000\n\t.word 0xA462568A\n\t.L801AEB8C:\n\t.word 0x30828000\n\t.L801AEB90:\n\t.word 0x10400009\n\t.word 0x3C03801D\n\t.word 0x9462568A\n\t.word 0x00000000\n\t.word 0x2442FF00\n\t.word 0xA462568A\n\t.word 0x00021400\n\t.word 0x04410003\n\t.word 0x3C02801D\n\t.word 0xA460568A\n\t.L801AEBB8:\n\t.word 0x3C02801D\n\t.L801AEBBC:\n\t.word 0x84455688\n\t.word 0x3C02801D\n\t.word 0x8446568A\n\t.word 0x0C06BAA6\n\t.word 0x02002021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x114 */
+extern u16 D_801D5688;
+extern u16 D_801D568A __asm__("D_801D5688+2");
+
+void func_801AEAD0(s32 arg0) {
+    s32 buttons = GetPressedButtons(0, 0);
+    s16 v;
+
+    if (buttons & 0x1000) {
+        v = D_801D5688 + 1;
+        D_801D5688 = v;
+        if (v >= 0x3F) D_801D5688 = 0x3E;
+    }
+    if (buttons & 0x4000) {
+        v = D_801D5688 - 1;
+        D_801D5688 = v;
+        if (v < 0) D_801D5688 = 0;
+    }
+    if (buttons & 0x2000) {
+        v = D_801D568A + 0x100;
+        D_801D568A = v;
+        if (v > 0x1000) D_801D568A = 0x1000;
+    }
+    if (buttons & 0x8000) {
+        v = D_801D568A - 0x100;
+        D_801D568A = v;
+        if (v < 0) D_801D568A = 0;
+    }
+    func_801AEA98(arg0, (s16)D_801D5688, (s16)D_801D568A);
+}
 
 __asm__(".globl func_801AEBE4\nfunc_801AEBE4:\n\t.word 0x24080200\n\t.word 0x2409FFFF\n\t.word 0x3C03801E\n\t.word 0x2402000F\n\t.word 0x00441023\n\t.word 0x3C07801E\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0xA462A698\n\t.word 0x24020001\n\t.word 0x00821004\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA4E2A69A\n\t.word 0x3C02801E\n\t.word 0xA445A69C\n\t.word 0x3C02801E\n\t.word 0xA446A69E\n\t.word 0x3C02801E\n\t.word 0x8C43A6A0\n\t.word 0x3C02801E\n\t.word 0xA040A68E\n\t.word 0x3C02801E\n\t.word 0xAC43A690\n\t.L801AEC48:\n\t.word 0xA4690006\n\t.word 0x2508FFFF\n\t.word 0x1500FFFD\n\t.word 0x24630018\n\t.word 0x3C02801E\n\t.word 0x8C42A6A0\n\t.word 0x24080040\n\t.word 0x24423000\n\t.word 0x00401821\n\t.word 0x3C02801E\n\t.word 0xAC43A694\n\t.L801AEC74:\n\t.word 0xAC600000\n\t.word 0x2508FFFF\n\t.word 0x1500FFFD\n\t.word 0x24630030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
 

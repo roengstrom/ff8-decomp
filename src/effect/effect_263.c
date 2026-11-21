@@ -121,6 +121,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801EAA90;
     extern s32 D_801EAAAC;
@@ -1291,6 +1292,14 @@ void func_801A7CD8(void) {
 }
 
 
+
+extern u8 * D_801EAA9C;
+void func_801A7D48(void) {
+    s16 a = *(s16 *)((u8 *)D_801EAAAC + 2);
+    s32 b = *(s16 *)((u8 *)D_801EAAAC + 4);
+    *(u8 *)((u8 *)D_801EAA9C + a + 0x14) = b;
+    D_801EAAAC += 6;
+}
 
 extern u8 * D_801EAA9C;
 void func_801A7D48(void) {

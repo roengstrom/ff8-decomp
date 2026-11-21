@@ -620,6 +620,7 @@ void func_801A48A8(u8 *arg0) {
 
 
 
+
     temp_v0 = *(u16 *)(arg0 + 0x50) - 0x200;
     *(u16 *)(arg0 + 0x50) = temp_v0;
     if ((temp_v0 << 0x10) <= 0) {
@@ -663,6 +664,7 @@ void func_801A4A14(u8 *a) {
         *(u16 *)(a + 0x50) = 0;
     }
 }
+
 
 
 
@@ -792,6 +794,7 @@ void func_801A53B4(u8 *a) {
     if ((s16)v <= 0) {
         a[0x29]++;
         *(u16 *)(a + 0x46) = 0;
+
 
 
 
@@ -1193,6 +1196,9 @@ void func_801A8DD8(u8 *arg0) {
     }
 }
 
+    }
+}
+
 void func_801A8E80(EffectEntity *arg0) {
     BattleEffectSlot *slot;
     u8 *ret;
@@ -1358,8 +1364,11 @@ void func_801A9518(u8 *arg0) {
     p = *(u8 **)(p + 8);
     if (!(p[arg0[0x2A] * 0x18 + 2] & 2)) {
         func_801A2970(&D_801DB868, &func_801A8FCC, 0x78, arg0);
+    if (!(*(u8 *)(*(u32 *)(*(u32 *)(*(u32 *)(arg0 + 0xC) + 4) + 8) + arg0[0x2A] * 3 * 8 + 2) & 2)) {
+        func_801A2970(D_801DB868, (void *)func_801A8FCC, 0x78, arg0);
     } else {
         func_801A2970(&D_801DB868, &func_801A9454, 0x78, arg0);
+        func_801A2970(D_801DB868, (void *)func_801A9454, 0x78, arg0);
     }
     arg0[0x29]++;
 }

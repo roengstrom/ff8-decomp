@@ -123,6 +123,7 @@ void func_801A09DC(void) {
 
 
 
+
 void func_801A0A20(void) {
     extern u8 *D_801DA39C;
     extern s32 D_801DA3B8;
@@ -388,6 +389,11 @@ extern u8 *D_801DA398;
 s32 func_801A2194(s16, s16, s16, s16);
 s32 func_801A247C(u8 *, s32);
 s32 ApplyMatrixLV(s32, s16 *, u8 *);
+s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
+    s16 *a0v = arg1;
+    s32 a2v = arg2;
+    u8 **pp = &D_801DA398;
+    s32 temp_v0;
 s32 func_801A2628(s16 *arg0, s16 *arg1, s32 arg2) {
     s16 *a0v = arg1;
     s32 a2v = arg2;
@@ -1373,6 +1379,14 @@ void func_801A8B14(void) {
 }
 
 
+
+extern u8 * D_801DA3A8;
+void func_801A8B84(void) {
+    s16 a = *(s16 *)((u8 *)D_801DA3B8 + 2);
+    s32 b = *(s16 *)((u8 *)D_801DA3B8 + 4);
+    *(u8 *)((u8 *)((s16 *)D_801DA3A8) + a + 0x14) = b;
+    D_801DA3B8 += 6;
+}
 
 extern u8 * D_801DA3A8;
 void func_801A8B84(void) {

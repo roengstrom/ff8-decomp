@@ -162,6 +162,12 @@ void func_801A03AC(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -789,6 +795,29 @@ void func_801A1878(u8 *arg0, u8 *arg1) {
 void func_801A1878(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x40, 8);
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
+    }
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
+    memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
+}
+
+void func_801A1878(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A167C(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
@@ -934,6 +963,12 @@ s32 func_801A1B74(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -2187,6 +2222,7 @@ void func_801AFE5C(u8 *arg0) {
 
 
 
+
 void func_801AFF14(u8 *arg0) {
     extern s32 func_801A0338();
     extern void func_801A03AC();
@@ -2470,7 +2506,39 @@ void func_801B1DE0(void *arg0, s16 arg1, s16 arg2) {
     func_801B1C50(&sp);
 }
 
-__asm__(".globl func_801B1E18\nfunc_801B1E18:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0xAFBF0014\n\t.word 0x0C009E57\n\t.word 0x00802821\n\t.word 0x00402021\n\t.word 0x30821000\n\t.word 0x1040000C\n\t.word 0x3C03801E\n\t.word 0x9462E1D0\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA462E1D0\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x2842003F\n\t.word 0x14400004\n\t.word 0x30824000\n\t.word 0x2402003E\n\t.word 0xA462E1D0\n\t.L801B1E70:\n\t.word 0x30824000\n\t.L801B1E74:\n\t.word 0x10400009\n\t.word 0x3C03801E\n\t.word 0x9462E1D0\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA462E1D0\n\t.word 0x00021400\n\t.word 0x04410003\n\t.word 0x30822000\n\t.word 0xA460E1D0\n\t.L801B1E9C:\n\t.word 0x30822000\n\t.L801B1EA0:\n\t.word 0x1040000C\n\t.word 0x3C03801E\n\t.word 0x9462E1D2\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA462E1D2\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421001\n\t.word 0x14400004\n\t.word 0x30828000\n\t.word 0x24021000\n\t.word 0xA462E1D2\n\t.L801B1ED4:\n\t.word 0x30828000\n\t.L801B1ED8:\n\t.word 0x10400009\n\t.word 0x3C03801E\n\t.word 0x9462E1D2\n\t.word 0x00000000\n\t.word 0x2442FF00\n\t.word 0xA462E1D2\n\t.word 0x00021400\n\t.word 0x04410003\n\t.word 0x3C02801E\n\t.word 0xA460E1D2\n\t.L801B1F00:\n\t.word 0x3C02801E\n\t.L801B1F04:\n\t.word 0x8445E1D0\n\t.word 0x3C02801E\n\t.word 0x8446E1D2\n\t.word 0x0C06C778\n\t.word 0x02002021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x114 */
+extern s32 GetPressedButtons(s32, s32);
+extern u16 D_801DE1D0;
+extern u16 D_801DE1D0_alias __asm__("D_801DE1D0");
+
+void func_801B1E18(s32 arg0) {
+    s32 buttons = GetPressedButtons(0, 0);
+
+    if (buttons & 0x1000) {
+        D_801DE1D0 += 1;
+        if ((s16)D_801DE1D0 >= 0x3F) {
+            D_801DE1D0 = 0x3E;
+        }
+    }
+    if (buttons & 0x4000) {
+        D_801DE1D0 -= 1;
+        if ((s16)D_801DE1D0 < 0) {
+            D_801DE1D0 = 0;
+        }
+    }
+    if (buttons & 0x2000) {
+        *(u16 *)((u8 *)&D_801DE1D0 + 2) += 0x100;
+        if ((s16)*(u16 *)((u8 *)&D_801DE1D0 + 2) >= 0x1001) {
+            *(u16 *)((u8 *)&D_801DE1D0 + 2) = 0x1000;
+        }
+    }
+    if (buttons & 0x8000) {
+        *(u16 *)((u8 *)&D_801DE1D0 + 2) -= 0x100;
+        if ((s16)*(u16 *)((u8 *)&D_801DE1D0 + 2) < 0) {
+            *(u16 *)((u8 *)&D_801DE1D0 + 2) = 0;
+        }
+    }
+    func_801B1DE0((void *)arg0, *(s16 *)&D_801DE1D0, *(s16 *)((u8 *)&D_801DE1D0_alias + 2));
+}
 
 typedef struct {
     u16 unk0;
@@ -2486,6 +2554,15 @@ typedef struct {
 
 void func_801B1F2C(u8 *arg0) {
     SVECTOR sp;
+
+    func_801A1ECC(D_801B4E68, 0x54);
+    *(SVECTOR *)((u8 *)D_801B4E68 + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    *(SVECTOR *)D_801B4E68 = D_800EF2D0[arg0[0x2C]].pos;
+    sp.vx = ((B4E68View *)D_801B4E68)->unk8 - ((B4E68View *)D_801B4E68)->unk0;
+    sp.vz = ((B4E68View *)D_801B4E68)->unkC - ((B4E68View *)D_801B4E68)->unk4;
+    ((B4E68View *)D_801B4E68)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+}
+
 
     func_801A1ECC(D_801B4E68, 0x54);
     *(SVECTOR *)((u8 *)D_801B4E68 + 8) = D_800EF2D0[arg0[0x2D]].pos;
@@ -2940,6 +3017,7 @@ void func_801B3E64(u8 *a) {
         *(u16 *)(a + 0x50) = 0;
     }
 }
+
 
 
 

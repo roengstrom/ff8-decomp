@@ -6,6 +6,7 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+#include "input/gamepad.h"
 #include "battle/bc_object16.h"
 #include "effect/lib/count6_comp3.h"
 
