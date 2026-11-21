@@ -1326,7 +1326,51 @@ __asm__(".globl func_801A886C\nfunc_801A886C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801A8AD4\nfunc_801A8AD4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x8E05884C\n\t.word 0x248200AC\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x24A3FF4C\n\t.word 0xAE03884C\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x3C118010\n\t.word 0x8C820170\n\t.word 0x8E27A5F0\n\t.word 0xACA2FF4C\n\t.word 0x908201D0\n\t.word 0x24060002\n\t.word 0xA4620004\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x00602021\n\t.word 0xA4600024\n\t.word 0x0C06A21B\n\t.word 0x24A50044\n\t.word 0x8E03884C\n\t.word 0xAE22A5F0\n\t.word 0x246300B4\n\t.word 0xAE03884C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
 
-__asm__(".globl func_801A8B94\nfunc_801A8B94:\n\t.word 0x3C02801E\n\t.word 0x8C428C48\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C53002C\n\t.word 0x00000000\n\t.word 0x12600033\n\t.word 0x00000000\n\t.L801A8BC8:\n\t.word 0x86640008\n\t.word 0x24020001\n\t.word 0x1482002B\n\t.word 0x3C02801E\n\t.word 0x8C438C48\n\t.word 0x926201D6\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C540000\n\t.word 0x00000000\n\t.word 0x92820016\n\t.word 0x00000000\n\t.word 0x2C420003\n\t.word 0x1040001F\n\t.word 0x02608821\n\t.word 0x8E620170\n\t.word 0x00000000\n\t.word 0x1040001B\n\t.word 0x00000000\n\t.word 0x926201D8\n\t.word 0x00000000\n\t.word 0x14440005\n\t.word 0x02602021\n\t.word 0x0C06A2B5\n\t.word 0x02802821\n\t.word 0x0806A320\n\t.word 0x00000000\n\t.L801A8C38:\n\t.word 0x10400011\n\t.word 0x00009021\n\t.word 0x02608021\n\t.L801A8C44:\n\t.word 0x8602019C\n\t.word 0x02202021\n\t.word 0xAE2200C0\n\t.word 0x8602019E\n\t.word 0x02802821\n\t.word 0xAE2200C4\n\t.word 0x860201A0\n\t.word 0x26520001\n\t.word 0x0C06A2B5\n\t.word 0xAE2200C8\n\t.word 0x922201D8\n\t.word 0x00000000\n\t.word 0x0242102A\n\t.word 0x1440FFF2\n\t.word 0x26100008\n\t.L801A8C80:\n\t.word 0x8E730004\n\t.word 0x00000000\n\t.word 0x1660FFCF\n\t.word 0x00000000\n\t.L801A8C90:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+extern u8 *func_801A8B94__g __asm__("D_801D8C48");
+extern void func_801A8B94__callee(u8 *, u8 *) __asm__("func_801A8AD4");
+
+void func_801A8B94(void) {
+    u8 *q;
+    u8 *p;
+    u8 *item;
+    u8 *new_var;
+    s16 kind;
+    s32 i;
+    u8 count;
+
+    p = *(u8 **)(func_801A8B94__g + 0x2C);
+    if (p != NULL) {
+        do {
+            kind = *(s16 *)(p + 8);
+            if (kind == 1) {
+                item = *(u8 **)(*(u32 *)(func_801A8B94__g + 0x224) + *(u8 *)(p + 0x1D6) * 4);
+                q = p;
+                if (*(u8 *)(item + 0x16) < 3 && *(u32 *)(p + 0x170) != 0) {
+                    count = *(u8 *)(p + 0x1D8);
+                    if ((u16)(count == kind)) {
+                        func_801A8B94__callee(q, item);
+                    } else {
+                        // Keep the initialisation in one block: gcc schedules it differently otherwise.
+                        do {
+                            i = 0;
+                            new_var = p;
+                            if (count != 0) {
+                                do {
+                                    *(s32 *)(q + 0xC0) = *(s16 *)((new_var + i * 8) + 0x19C);
+                                    *(s32 *)(q + 0xC4) = *(s16 *)((new_var + i * 8) + 0x19E);
+                                    *(s32 *)(q + 0xC8) = *(s16 *)((new_var + i * 8) + 0x1A0);
+                                    func_801A8B94__callee(q, item);
+                                    i++;
+                                } while (i < *(u8 *)(q + 0x1D8));
+                            }
+                        } while (0);
+                    }
+                }
+            }
+            p = *(u8 **)(p + 4);
+        } while (p != NULL);
+    }
+}
 
 extern s32 D_801D8C40;
 extern s16 D_801D8C4C;

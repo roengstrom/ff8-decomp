@@ -643,7 +643,36 @@ s32 func_8019C104(func_8019C104_ent *e) {
     return 2;
 }
 
-__asm__(".globl func_8019C1B4\nfunc_8019C1B4:\n\t.word 0x3C03801A\n\t.word 0x8C622AC4\n\t.word 0x27BDFFD0\n\t.word 0xAFBF0028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C420004\n\t.word 0x0080A821\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x10400028\n\t.word 0x00008821\n\t.word 0x00609821\n\t.word 0x3C02800F\n\t.word 0x2454F2D0\n\t.word 0x02209021\n\t.L8019C204:\n\t.word 0x3C04801A\n\t.word 0x8E622AC4\n\t.word 0x3C05801A\n\t.word 0x8C420004\n\t.word 0x24843914\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x02421021\n\t.word 0x90500000\n\t.word 0x0C02CAA1\n\t.word 0x24A5C104\n\t.word 0xA440000C\n\t.word 0xA455000E\n\t.word 0x00102080\n\t.word 0x00902021\n\t.word 0x000420C0\n\t.word 0x00902023\n\t.word 0x00042080\n\t.word 0x00942021\n\t.word 0xA4500018\n\t.word 0x94830000\n\t.word 0x00000000\n\t.word 0x30630008\n\t.word 0xA443001A\n\t.word 0x94820000\n\t.word 0x8E632AC4\n\t.word 0x34420008\n\t.word 0xA4820000\n\t.word 0x8C620004\n\t.word 0x26310001\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x0222102A\n\t.word 0x1440FFDE\n\t.word 0x26520018\n\t.L8019C290:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+typedef struct {
+    u8 pad[8];
+    u8 *unk8;
+    u8 padC[4];
+    u8 unk10;
+} func_8019C1B4_Inner;
+typedef struct {
+    u8 pad[4];
+    func_8019C1B4_Inner *unk4;
+} func_8019C1B4_Outer;
+
+extern func_8019C1B4_Outer *D_801A2AC4;
+
+void func_8019C1B4(s32 arg0) {
+    s32 i;
+    s32 index;
+    func_8019C104_ent *child;
+    func_8019C104_slot *slot;
+
+    for (i = 0; i < D_801A2AC4->unk4->unk10; i++) {
+        index = *(u8 *)(D_801A2AC4->unk4->unk8 + i * 0x18);
+        child = func_800B2A84(&D_801A3914, (s32)func_8019C104);
+        slot = &D_800EF2D0[index];
+        child->frame = 0;
+        child->limit = arg0;
+        child->unk18 = index;
+        child->unk1A = slot->flags & 8;
+        slot->flags |= 8;
+    }
+}
 
 __asm__(".globl func_8019C2B8\nfunc_8019C2B8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8603000C\n\t.word 0x24020001\n\t.word 0x14620007\n\t.word 0x3C02801A\n\t.word 0x3C040001\n\t.word 0x8C423924\n\t.word 0x34844000\n\t.word 0x2605000E\n\t.word 0x0C02CBFE\n\t.word 0x00442021\n\t.L8019C2F0:\n\t.word 0x9603000C\n\t.word 0x8602000E\n\t.word 0x24630001\n\t.word 0x0002102B\n\t.word 0x00021040\n\t.word 0xA603000C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
 

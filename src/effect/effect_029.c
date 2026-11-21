@@ -655,7 +655,50 @@ void func_801A4AF4(u8 *arg0) {
     D_alloc_4AF4 = D_alloc_4AF4 + 1;
 }
 
-__asm__(".globl func_801A4BB4\nfunc_801A4BB4:\n\t.word 0x3C02801D\n\t.word 0x8C421468\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C53002C\n\t.word 0x00000000\n\t.word 0x12600033\n\t.word 0x00000000\n\t.L801A4BE8:\n\t.word 0x86640008\n\t.word 0x24020001\n\t.word 0x1482002B\n\t.word 0x3C02801D\n\t.word 0x8C431468\n\t.word 0x926201D6\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C540000\n\t.word 0x00000000\n\t.word 0x92820016\n\t.word 0x00000000\n\t.word 0x2C420003\n\t.word 0x1040001F\n\t.word 0x02608821\n\t.word 0x8E620170\n\t.word 0x00000000\n\t.word 0x1040001B\n\t.word 0x00000000\n\t.word 0x926201D8\n\t.word 0x00000000\n\t.word 0x14440005\n\t.word 0x02602021\n\t.word 0x0C0692BD\n\t.word 0x02802821\n\t.word 0x08069328\n\t.word 0x00000000\n\t.L801A4C58:\n\t.word 0x10400011\n\t.word 0x00009021\n\t.word 0x02608021\n\t.L801A4C64:\n\t.word 0x8602019C\n\t.word 0x02202021\n\t.word 0xAE2200C0\n\t.word 0x8602019E\n\t.word 0x02802821\n\t.word 0xAE2200C4\n\t.word 0x860201A0\n\t.word 0x26520001\n\t.word 0x0C0692BD\n\t.word 0xAE2200C8\n\t.word 0x922201D8\n\t.word 0x00000000\n\t.word 0x0242102A\n\t.word 0x1440FFF2\n\t.word 0x26100008\n\t.L801A4CA0:\n\t.word 0x8E730004\n\t.word 0x00000000\n\t.word 0x1660FFCF\n\t.word 0x00000000\n\t.L801A4CB0:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x120 */
+void func_801A4BB4(void) {
+    extern u8 *D_801D1468;
+    extern void func_801A4AF4__b2(u8 *, u8 *) __asm__("func_801A4AF4");
+    u8 *q;
+    u8 *p;
+    u8 *item;
+    u8 *new_var;
+    s16 kind;
+    s32 i;
+    u8 count;
+
+    p = *(u8 **)(D_801D1468 + 0x2C);
+    if (p != NULL) {
+        do {
+            kind = *(s16 *)(p + 8);
+            if (kind == 1) {
+                item = *(u8 **)(*(u32 *)(D_801D1468 + 0x224) + *(u8 *)(p + 0x1D6) * 4);
+                q = p;
+                if (*(u8 *)(item + 0x16) < 3 && *(u32 *)(p + 0x170) != 0) {
+                    count = *(u8 *)(p + 0x1D8);
+                    if (count == kind) {
+                        func_801A4AF4__b2(q, item);
+                    } else {
+                        // Keep the initialisation in one block: gcc schedules it differently otherwise.
+                        do {
+                            i = 0;
+                            new_var = p;
+                            if (count != 0) {
+                                do {
+                                    *(s32 *)(q + 0xC0) = *(s16 *)((new_var + i * 8) + 0x19C);
+                                    *(s32 *)(q + 0xC4) = *(s16 *)((new_var + i * 8) + 0x19E);
+                                    *(s32 *)(q + 0xC8) = *(s16 *)((new_var + i * 8) + 0x1A0);
+                                    func_801A4AF4__b2(q, item);
+                                    i++;
+                                } while (i < *(u8 *)(q + 0x1D8));
+                            }
+                        } while (0);
+                    }
+                }
+            }
+            p = *(u8 **)(p + 4);
+        } while (p != NULL);
+    }
+}
 
 typedef struct {
     u8 unk00[0x5C];
