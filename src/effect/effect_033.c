@@ -433,6 +433,17 @@ void func_801A0358(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801DF704[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DD464 = func_8002C56C(ot, D_801DD464, D_801DF718,
+                               D_801DF71C, text, D_801DF720);
+    D_801DF718 += 0x48;
+}
+
+
 void func_801A0358(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -742,6 +753,8 @@ void func_801A1018(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 void func_801A1018(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+void func_801A1018(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
     memcpy(arg1, p + 0x40, 8);
 void func_801A0EAC(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->animSet->slot];
@@ -774,6 +787,9 @@ void func_801A1018(u8 *arg0, u8 *arg1) {
 
 void func_801A1048(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
+
+    memcpy(arg1, p + 0x40, 8);
+}
 
     memcpy(arg1, p + 0x40, 8);
 }
@@ -922,6 +938,12 @@ s32 func_801A1314(u8 *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
@@ -1386,6 +1408,48 @@ void *func_801A5154(void *arg0, s32 arg1) {
     s32 var_a1;
     u8 *p;
     void *result = 0;
+
+    var_s0 = D_801DCC52;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D_801DCC48);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        func_801A166C((s32)p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D_801DCC4C__l1 + 0x16))++;
+            func_801A7DF8(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x31) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x32) {
+            var_s0++;
+        } else {
+            goto loop_1;
+        }
+    }
+check:
+    if (var_s0 >= 0x31) {
+        var_s0 = 0;
+    }
+    D_801DCC52 = var_s0;
+    return result;
+}
+
 
     var_s0 = D_801DCC52;
     var_a1 = 0;

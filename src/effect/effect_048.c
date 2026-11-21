@@ -259,6 +259,9 @@ void func_801A0E68(u8 *arg0, u8 *arg1) {
 void func_801A0E68(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
+void func_801A0E68(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+
     memcpy(arg1, p + 0x30, 8);
     memcpy(arg1, p + 0x38, 8);
     memcpy(arg1, p + 0x40, 8);
@@ -599,6 +602,48 @@ void *func_801A5A84(void *arg0, s32 arg1) {
     s32 var_a1;
     u8 *p;
     void *result = 0;
+
+    var_s0 = D_801DFE1E;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D_801DFE14);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        func_801A1688((s32 *)p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D_801DFE18__l1 + 0x16))++;
+            func_801A86D0(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x63) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x64) {
+            var_s0++;
+        } else {
+            goto loop_1;
+        }
+    }
+check:
+    if (var_s0 >= 0x63) {
+        var_s0 = 0;
+    }
+    D_801DFE1E = var_s0;
+    return result;
+}
+
 
     var_s0 = D_801DFE1E;
     var_a1 = 0;

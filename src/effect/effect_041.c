@@ -363,6 +363,17 @@ void func_801A033C(u32 value) {
 }
 
 
+    for (i = 7; i >= 0; i--) {
+        text[i] = D_801E2BAC[value & 0xF];
+        value >>= 4;
+    }
+    text[8] = 0;
+    D_801DAA6C = func_8002C56C(ot, D_801DAA6C, D_801E2BC0,
+                               D_801E2BC4, text, D_801E2BC8);
+    D_801E2BC0 += 0x48;
+}
+
+
 void func_801A033C(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;
     u8 text[9];
@@ -434,10 +445,16 @@ void func_801A07D0(MATRIX *m, s32 angle) {
     rot->m.m[0][2] = rot->sin;
     rot->m.m[1][0] = 0;
     rot->m.m[1][1] = ONE;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
     rot->m.m[1][2] = 0;
     rot->m.m[2][0] = -rot->sin;
+    rot->m.m[2][0] = 0;
     rot->m.m[2][1] = 0;
     rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -458,6 +475,8 @@ void func_801A095C(MATRIX *m, s32 angle) {
     rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
+s32 func_801A0BF4(Heading59 *arg0) {
+    return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
 }
 
 typedef struct { u16 x, y, z; } BasisDir;
@@ -636,6 +655,12 @@ s32 func_801A1404(EffectEntity *arg0) {
 
 
 
+
+
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
 
 
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;

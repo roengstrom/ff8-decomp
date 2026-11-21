@@ -159,6 +159,8 @@ void func_801A0A88(s16 *arg0, u8 *arg1) {
 
 #include "psxsdk/libgte.h"
 
+#include "psxsdk/libgte.h"
+
 void func_801A0AE4(u8 *arg0, s32 arg1) {
     typedef struct { u32 x; u32 y; } __attribute__((packed)) Unaligned8;
     register s32 q asm("v0");

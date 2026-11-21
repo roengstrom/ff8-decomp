@@ -262,6 +262,12 @@ void func_801A03D4(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -1461,6 +1467,48 @@ check:
     return result;
 }
 
+
+    var_s0 = D_801DE74A;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D_801DE740);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        func_801A1EF4((s32 *)p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D_801DE744__l1 + 0x16))++;
+            func_801AAF28(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x3B) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x3C) {
+            var_s0++;
+        } else {
+            goto loop_1;
+        }
+    }
+check:
+    if (var_s0 >= 0x3B) {
+        var_s0 = 0;
+    }
+    D_801DE74A = var_s0;
+    return result;
+}
+
 extern void func_801A8FA8(u8 *, u8, u8);
 void func_801A834C(u8 *arg0, u8 *arg1) {
     if (arg1[0x30] == 1) {
@@ -2031,6 +2079,7 @@ typedef struct {
 
 
 
+
 extern u8 * D_801DE2DC;
 extern UnkStruct * D_801DE2D8;
 void func_801AE0A0(void) {
@@ -2075,6 +2124,9 @@ void func_801AE1B8(void) {
     D_801DE2D8->unk164 = 0;
 }
 void func_801AE1C8(void) {
+    D_801DE2D8->unk164 = 0;
+}
+void func_801AE1D8(void) {
     D_801DE2D8->unk164 = 0;
 }
 void func_801AE1D8(void) {
@@ -2260,6 +2312,8 @@ void func_801AE24C(void) {
 
 }
 
+}
+
 
 void func_801AE24C(void) {
     D_801DE2DC = (u8 *)&D_801DE0D8;
@@ -2373,6 +2427,19 @@ extern void func_801A0810(void);
 void func_801AEA4C(void) {
     s32 count;
     s32 i;
+
+    func_801A0810();
+    count = *(s16 *)((u8 *)D_801DE2D8 + 0x168);
+    if (count >= 0x11) {
+        count = 0x10;
+    }
+    for (i = 0; i < count; i++) {
+        func_801A0960(*(u32 *)((u8 *)D_801DE2D8 + i * 4));
+        func_801A0960(*(u32 *)((u8 *)D_801DE2D8 + i * 4 + 0x80));
+        func_801A0A0C();
+    }
+}
+
 
     func_801A0810();
     count = *(s16 *)((u8 *)D_801DE2D8 + 0x168);
@@ -3070,6 +3137,88 @@ void func_801AF71C(SVECTOR *a0) {
     p->y1 = sp.xy[1] + eight;
     AddPrim((void *)ot, p);
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
+}
+
+
+    gte_SetTransMatrix(&D_800F02C8);
+    gte_SetRotMatrix(&D_800F02C8);
+    gte_ldv0(a0);
+    gte_rtps();
+    gte_stsxy(&sp.xy);
+
+    cursor = D_800FA5F0;
+    code = 3;
+    semi = 0x40;
+    green = 0xFF;
+    p = (TilePrim *)cursor;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] - eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] + eight;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    p = (TilePrim *)((u8 *)p + 0x10);
+    cursor = eight;
+    p->code = code;
+    p->semi = semi;
+    p->r = 0;
+    p->g = green;
+    p->b = 0;
+    p->x0 = sp.xy[0] + eight;
+    p->y0 = sp.xy[1] - eight;
+    p->x1 = sp.xy[0] - cursor;
+    p->y1 = sp.xy[1] + eight;
+    AddPrim((void *)ot, p);
+    D_800FA5F0 = (s32)((u8 *)p + 0x10);
+void func_801AF8E4(s32 arg0) {
+    s32 buttons = GetPressedButtons(0, 0);
+
+    if (buttons & 0x1000) {
+        D_801DE148 += 1;
+        if ((s16)D_801DE148 >= 0x3F) {
+            D_801DE148 = 0x3E;
+        }
+    }
+    if (buttons & 0x4000) {
+        D_801DE148 -= 1;
+        if ((s16)D_801DE148 < 0) {
+            D_801DE148 = 0;
+        }
+    }
+    if (buttons & 0x2000) {
+        *(u16 *)((u8 *)&D_801DE148 + 2) += 0x100;
+        if ((s16)*(u16 *)((u8 *)&D_801DE148 + 2) >= 0x1001) {
+            *(u16 *)((u8 *)&D_801DE148 + 2) = 0x1000;
+        }
+    }
+    if (buttons & 0x8000) {
+        *(u16 *)((u8 *)&D_801DE148 + 2) -= 0x100;
+        if ((s16)*(u16 *)((u8 *)&D_801DE148 + 2) < 0) {
+            *(u16 *)((u8 *)&D_801DE148 + 2) = 0;
+        }
+    }
+    func_801AF8AC(arg0, *(s16 *)&D_801DE148, *(s16 *)((u8 *)&D_801DE148_alias + 2));
+}
+
+extern MATRIX D_800F1A30;
+
+void func_801AF9F8(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1EF4(D_801B34CC, 0x54);
+    *(SVECTOR *)((u8 *)D_801B34CC + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((View079 *)D_801B34CC)->unk0 = 0;
+    ((View079 *)D_801B34CC)->unk2 = 0;
+    ((View079 *)D_801B34CC)->unk4 = 0;
+    sp.vx = ((View079 *)D_801B34CC)->unk8 - ((View079 *)D_801B34CC)->unk0;
+    sp.vz = ((View079 *)D_801B34CC)->unkC - ((View079 *)D_801B34CC)->unk4;
+    ((View079 *)D_801B34CC)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+    func_801A0C2C((u16 *)&D_800F1A30);
+    func_801A0DF4(&D_800F1A30, ((View079 *)D_801B34CC)->unk4A);
 }
 
 

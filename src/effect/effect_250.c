@@ -249,6 +249,7 @@ check:
 
 
 
+
 void func_801A114C(s32 arg0) {
     s32 i;
     u8 *base, *p;
@@ -503,6 +504,7 @@ void func_801A2F20(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SetRotMatrix(D_801B85E8 + 0xE0);
     SetTransMatrix(D_801B85E8 + 0xE0);
 }
+
 
 
 
@@ -1391,6 +1393,7 @@ void func_801A9184(void) {
 
 
 
+
 void func_801A91C4(void) {
     D_801B8608 += 4;
 }
@@ -2129,6 +2132,7 @@ void func_801ACFCC(void) {
     *(u8 *)((u8 *)D_801B8604 + 0xDE) = b & ~(v >> 9);
     D_801B8608 += 2;
 }
+
 
 
 

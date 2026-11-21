@@ -230,6 +230,8 @@ void func_801A411C(void) {
 
 }
 
+}
+
 extern u8 * D_801C156C;
 void func_801A41E8(s16 arg0, u32 arg1, s16 arg2) {
     u8 *p = D_801C156C;
