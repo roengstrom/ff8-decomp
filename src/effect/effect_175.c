@@ -105,7 +105,37 @@ void func_801A33E0(s16 arg0) {
     }
 }
 
-__asm__(".globl func_801A34DC\nfunc_801A34DC:\n\t.word 0x3C02801D\n\t.word 0x8C422B1C\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFBF0024\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x28420003\n\t.word 0x14400004\n\t.word 0xAFB00010\n\t.word 0x00001021\n\t.word 0x08068D48\n\t.word 0x24130003\n\t.L801A3518:\n\t.word 0x24020003\n\t.word 0x24130007\n\t.L801A3520:\n\t.word 0x00408021\n\t.word 0x0213102A\n\t.word 0x10400029\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00101080\n\t.word 0x00501021\n\t.word 0x000210C0\n\t.word 0x00501023\n\t.word 0x00021080\n\t.word 0x00439021\n\t.word 0x3C03801F\n\t.word 0x246326C4\n\t.word 0x00101040\n\t.word 0x00501021\n\t.word 0x000210C0\n\t.word 0x00438821\n\t.L801A3564:\n\t.word 0x96430000\n\t.word 0x00000000\n\t.word 0x30620002\n\t.word 0x10400003\n\t.word 0x30620004\n\t.word 0x10400003\n\t.word 0x24020001\n\t.L801A3580:\n\t.word 0x08068D6F\n\t.word 0xAE200000\n\t.L801A3588:\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x24843964\n\t.word 0x24A5314C\n\t.word 0x0C02CAA1\n\t.word 0xAE220000\n\t.word 0xA440000C\n\t.word 0xA450000E\n\t.word 0xA4540018\n\t.word 0x96430000\n\t.word 0x00000000\n\t.word 0x30630800\n\t.word 0xA443001A\n\t.L801A35BC:\n\t.word 0x2652009C\n\t.word 0x26100001\n\t.word 0x0213102A\n\t.word 0x1440FFE6\n\t.word 0x26310018\n\t.L801A35D0:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x118 */
+void func_801A34DC(s32 arg0) {
+    extern s32 D_801D2B1C;
+    extern u8 D_801D3964[];
+    extern func_801A33E0_table D_801F26C4[];
+    extern void func_801A314C(void);
+    s32 i;
+    s32 end;
+    s32 start;
+    u8 *v;
+
+    if (D_801D2B1C >= 3) {
+        start = 0;
+        end = 3;
+    } else {
+        start = 3;
+        end = 7;
+    }
+    i = start;
+    for (; i < end; i++) {
+        if (!(D_800EF2D0[i].flags & 2) || (D_800EF2D0[i].flags & 4)) {
+            D_801F26C4[i].unk0 = 0;
+        } else {
+            D_801F26C4[i].unk0 = 1;
+            v = func_800B2A84(&D_801D3964, (s32)func_801A314C);
+            *(s16 *)(v + 0xC) = 0;
+            *(s16 *)(v + 0xE) = i;
+            *(s16 *)(v + 0x18) = arg0;
+            *(s16 *)(v + 0x1A) = D_800EF2D0[i].flags & 0x800;
+        }
+    }
+}
 
 extern s32 D_801F26B4;
 extern u8 D_800E3F78;
