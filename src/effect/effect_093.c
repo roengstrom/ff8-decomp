@@ -581,6 +581,15 @@ void func_801A16E8(u8 *arg0, u8 *arg1) {
 void func_801A1884(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x10);
 
+void func_801A16E8(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x14);
+    memcpy(arg1, p + 0x30, 8);
+    memcpy(arg1, p + 0x38, 8);
+}
+
+void func_801A1884(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
+
 void func_801A16B8(u8 *arg0, u8 *arg1) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     memcpy(arg1, p + 0x30, 8);
@@ -1289,6 +1298,8 @@ __asm__(".globl func_801A66A4\nfunc_801A66A4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_801A671C(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -1504,6 +1515,67 @@ loop_1:
 check:
     if (var_s0 >= 0x45) {
         var_s0 = 0;
+    }
+    D_801DD636 = var_s0;
+    return result;
+}
+
+extern s32 func_801A8F8C(u8 *, u8, u8);
+
+    var_s0 = D_801DD636;
+    var_a1 = 0;
+    var_a0 = var_s0 * 0x2A0;
+loop_1:
+    p = (u8 *)(var_a0 + D_801DD62C);
+    if (*(u8 *)(p + 0x1D7) == 0) {
+        result = p;
+        func_801A1ED8((s32 *)p, 0x2A0);
+        // Keep these stores in one block: gcc schedules them differently otherwise.
+        do {
+            *(u8 *)(p + 0x1D7) = 1;
+            *(s8 *)(p + 0x1D6) = arg1;
+            *(s32 *)(p + 0x1BC) = (s32)arg0;
+            *(u8 *)(p + 0x1D9) = *(u8 *)((u8 *)arg0 + 0x6B);
+            (*(u16 *)((u8 *)D_801DD630__l1 + 0x16))++;
+            func_801AAE60(p, 1);
+        } while (0);
+        var_s0++;
+        goto check;
+    } else {
+        var_s0++;
+        var_a0 += 0x2A0;
+        if (var_s0 >= 0x45) {
+            var_a0 = 0;
+            var_s0 = 0;
+        }
+        var_a1++;
+        if (var_a1 >= 0x46) {
+            var_s0++;
+        } else {
+            goto loop_1;
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801DD630__mode + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_801A77E0(arg0, step);
+        if (func_801A8368(arg0, step) == 0) {
+            func_801A6FD8(arg0, step);
+            func_801A78D4(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+    }
+check:
+    if (var_s0 >= 0x45) {
+        var_s0 = 0;
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801AAE9C__mode(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801DD630__mode + 0x16) = *(u16 *)(D_801DD630__mode + 0x16) - 1;
+        return;
     }
     D_801DD636 = var_s0;
     return result;
@@ -2782,6 +2854,38 @@ void func_801AE384(u8 *arg0, u16 arg1, u16 arg2) {
     s32 flags;
     s32 base;
     s32 step;
+void func_801AE494(func_801AE494_arg0 *arg0) {
+    u16 *ptr = arg0->unk110;
+    u16 next;
+
+    // The loop stops gcc from moving the marker check into the load delay slot.
+    do {
+        if (ptr == NULL) {
+            return;
+        }
+        if ((s16)arg0->unk132 != 0) {
+            next = arg0->unk132 - 1;
+            arg0->unk132 = next;
+            if ((s16)next > 0) {
+                return;
+            }
+            arg0->unk12C = arg0->unk12C + 1;
+        }
+        arg0->unk130 = ptr[arg0->unk12C * 2];
+        arg0->unk132 = ptr[arg0->unk12C * 2 + 1];
+    } while (0);
+    if (arg0->unk130 == 0xFF) {
+        arg0->unk110 = NULL;
+        return;
+    }
+    if (arg0->unk130 == 0xFE) {
+        arg0->unk12C = 0;
+        arg0->unk130 = ptr[arg0->unk12C * 2];
+        arg0->unk132 = ptr[arg0->unk12C * 2 + 1];
+    }
+    func_801AE384((u8 *)arg0 + 0x30, arg0->unk12E, arg0->unk130);
+}
+
 
     data = *(u8 **)(arg0 + 0x84);
     table = *(u8 **)(data + 0x30);
@@ -3070,6 +3174,7 @@ void func_801AEDBC(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 

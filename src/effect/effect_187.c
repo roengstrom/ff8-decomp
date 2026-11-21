@@ -67,6 +67,7 @@ void func_80191BE8(u8* arg0, u8* arg1, u8* arg2, s16 arg3) {
 
 
 
+
 void func_80191C70(s32 arg0, s16 arg1) {
     func_800BCF6C(arg0 + 0x60, arg0 + 0x6C, arg1);
 }
@@ -281,6 +282,11 @@ __asm__(".globl func_801948F4\nfunc_801948F4:\n\t.word 0x8C88002C\n\t.word 0xC8A
 #define gte_stsxy3(r0, r1, r2) __asm__ volatile ("swc2 $12, 0(%0); swc2 $13, 0(%1); swc2 $14, 0(%2)" : : "r"(r0), "r"(r1), "r"(r2) : "memory")
 #define gte_avsz3() __asm__ volatile ("nop; nop; .word 0x4B58002D" : : )
 #define gte_stotz(r0) __asm__ volatile ("swc2 $7, 0(%0)" : : "r"(r0) : "memory")
+
+
+void func_80194A24(u8 *arg0) {
+    u8 *prim = *(u8 **)(arg0 + 0x2C);
+    s32 mask = 0x24000000;
 
 
 void func_80194A24(u8 *arg0) {

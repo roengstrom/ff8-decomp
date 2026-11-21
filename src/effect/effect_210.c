@@ -413,6 +413,29 @@ void func_801A5EA0(void) {
     }
 }
 
+void func_801A5EA0(void) {
+    u8 i0;
+    u8 i1;
+    TElem *e;
+    if (D_801BD0F4[0] == 0) {
+        if (D_801BD0F4[4] < D_801BD0F4[3]) {
+            i1 = D_801BD0F4[1];
+            e = (TElem *)((D_801BD0F4 + 8) + D_801BD0F4[4] * 8);
+            if (i1 != 0) {
+                D_801BD0F4[1] = i1 - 1;
+                return;
+            }
+            func_8009B5C4(e->unk2, e->unk4, 0, &func_801A5D98);
+            D_801BD0F4[0] = 1U;
+            return;
+        }
+        i0 = D_801BD0F4[1];
+        if (i0 != 0) {
+            D_801BD0F4[1] = i0 - 1;
+        }
+    }
+}
+
 }
 
 }

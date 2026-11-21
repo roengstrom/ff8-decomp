@@ -677,6 +677,8 @@ __asm__(".globl func_80192BA8\nfunc_80192BA8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 }
 
+}
+
 
 void func_80192C20(s32 *arg0, MATRIX *m) {
     s16 rot[3];
@@ -883,6 +885,34 @@ check:
     return result;
 }
 
+    }
+    D_801CA73A = var_s0;
+    return result;
+}
+
+void func_8019671C(u8 *arg0) {
+    s16 mode;
+    u8 *step;
+
+    mode = *(s16 *)(arg0 + 0x1CC);
+    step = *(u8 **)((*(u8 **)(D_801CA734__b6098 + 0x224)) + (*(u8 *)(arg0 + 0x1D6) * 4));
+    switch (mode) {
+    case 0:
+        func_80195AE8__b6098(arg0, step);
+        if (func_80196670__b6098(arg0, step) == 0) {
+            func_801952E0__b6098(arg0, step);
+            func_80195BDC__b6098(arg0, step);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801991A4__b6098(arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801CA734__b6098 + 0x16) = *(u16 *)(D_801CA734__b6098 + 0x16) - 1;
+        return;
     }
     D_801CA73A = var_s0;
     return result;
@@ -2307,6 +2337,33 @@ void func_8019C3F8(u8 *arg0) {
     register s32 tmp asm("v1");
     register s32 v asm("a1");
 
+    ((Handler *)&t)[arg0[0x29]](arg0);
+
+    hdr = *(u8 **)(arg0 + 0x74);
+    n = *(s32 *)(hdr + 0x10);
+    if (n < 0) {
+        n += 3;
+    }
+    func_80191C58((s32 *)(hdr + ((n >> 2) * 4)), 18);
+
+    *(u16 *)(arg0 + 0x24) = *(u16 *)(arg0 + 0x24) + 1;
+    if (*(u16 *)(arg0 + 0x26) & 1) {
+        if (arg0[0x28] == 0) {
+            func_80190D8C(arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
+
+void func_8019C3F8(u8 *arg0) {
+    extern u8 D_801A0D68[];
+    extern void func_8019B944__b15(u8 *, s32) __asm__("func_8019B944");
+    u8 *ptr;
+    register u8 *callarg asm("a0");
+    register s32 tmp asm("v1");
+    register s32 v asm("a1");
+
     func_8019AE50(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
     ptr = D_801A0A44;
     asm volatile("");
@@ -2368,6 +2425,7 @@ typedef struct {
     u8 pad[0x164];
     u16 unk164;
 } UnkStruct;
+
 
 
 
@@ -2593,6 +2651,9 @@ void func_8019C9AC(void) {
 void func_8019C9AC(void) {
     D_801CA558->unk164 = 0;
 }
+void func_8019C9AC(void) {
+    D_801CA558->unk164 = 0;
+}
 
 void func_8019C9AC(void) {
     D_801CA558->unk164 = 0;
@@ -2626,6 +2687,42 @@ void func_8019C9BC(void) {
     D_801CA558->unk164 = 0;
 }
 
+
+
+    D_801CA55C = (u8 *)&D_801CA0D8;
+    D_801CA558 = (UnkStruct *)&D_801CA3EC;
+    func_801918C4(&D_801CA3EC, 0x16C);
+    p = (s32 *)D_801CA558;
+    d = D_801CA3DC;
+    p[0x100 / 4] = d;
+    D_801CA3DC = d + 0xA000;
+    p[0x114 / 4] = 0x801E1000;
+    p[0x118 / 4] = 0x801E1000;
+    p[0x11C / 4] = 0x801E1000;
+    p[0x120 / 4] = 0x801E1000;
+    p[0x104 / 4] = 0x801E1000;
+    p[0x108 / 4] = 0x801E5EE0;
+    p[0x10C / 4] = 0x801E1000;
+    p[0x110 / 4] = 0x801E1000;
+    p[0x124 / 4] = 0x801E1000;
+    p[0x128 / 4] = 0x801E1000;
+    p[0x12C / 4] = 0x801E7864;
+    p[0x130 / 4] = 0x801EB56C;
+    p[0x134 / 4] = 0x801EEE58;
+    p[0x138 / 4] = 0x801E1000;
+    p[0x13C / 4] = 0x801E1000;
+    p[0x140 / 4] = 0x801E1000;
+    p[0x144 / 4] = 0x801E1000;
+    p[0x148 / 4] = 0x801E1000;
+    p[0x14C / 4] = 0x801E1000;
+    p[0x150 / 4] = 0x801E1000;
+    p[0x154 / 4] = 0x801E1000;
+    p[0x158 / 4] = 0x801E1000;
+    p[0x15C / 4] = 0x801E1000;
+    p[0x160 / 4] = 0x801E1000;
+    *(u16 *)((u8 *)p + 0x164) = 0;
+    *(u16 *)((u8 *)p + 0x166) = 0;
+}
 
 
     D_801CA55C = (u8 *)&D_801CA0D8;
@@ -3810,8 +3907,50 @@ s32 func_8019E5C8(u8 *arg0) {
     if (func_800BCA3C(arg0 + 0x90, arg0 + 0x9C) == 1) {
         *(u16 *)(arg0 + 0x138) = 0;
         result = 1;
+void func_8019E8E4(u8 *arg0, u16 arg1, u16 arg2) {
+    s16 sp[4];
+    u8 *data;
+    u8 *table;
+    u8 *entry;
+    u8 *anim;
+    u8 *dst;
+    s32 value;
+    s32 i;
+    s32 flags;
+    s32 base;
+    s32 step;
+
+    data = *(u8 **)(arg0 + 0x84);
+    table = *(u8 **)(data + 0x30);
+    if (table == NULL) {
+        return;
     }
     return result;
+    entry = table + arg1;
+    if (*entry == 0) {
+        return;
+    }
+    i = 0;
+    flags = *(u16 *)(data + 2);
+    anim = table + *entry;
+    dst = anim + (arg2 * 2 + 5);
+    value = *anim;
+    for (i = 0; i < 12; i++) {
+        if (((flags >> i) & 1) != 0) {
+            value--;
+            if (value == -1) {
+                value = i;
+                break;
+            }
+        }
+    }
+    base = 0x340 - ((value / 2) << 6);
+    sp[0] = *dst + base;
+    step = (value & 1) << 7;
+    sp[1] = *(dst + 1) + step + 0x100;
+    sp[2] = *(anim + 3);
+    sp[3] = *(anim + 4);
+    func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
 DEFINE_ROTQUAD_EMIT(func_8019E628)
@@ -4312,6 +4451,7 @@ void func_8019FF28(u8 *arg0) {
         (*(u8 *)(arg0 + 0x29))++;
     }
 }
+
 
 
 

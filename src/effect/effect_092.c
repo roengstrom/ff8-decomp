@@ -282,6 +282,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -747,6 +753,9 @@ void func_801A1B14(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
 
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
@@ -2088,7 +2097,6 @@ s32 func_801A78DC(u8 *arg0) {
 extern void func_801A72A8(void *, void *, void *);
 extern s32 func_801A6B2C;
 extern s32 D_801D9330;
-
 s32 func_801A78DC(u8 *arg0) {
     Work sp10;
 
@@ -2354,6 +2362,12 @@ typedef struct {
     u16 unk130;
     s16 unk132;
 } func_801A86B4_arg0;
+void func_801A87EC(SVECTOR *a0) {
+    struct { u8 pad[0x20]; u16 xy[2]; } sp;
+    s32 ot = (s32)D_800FA5E8 + 0x44;
+    TilePrim *p;
+    s32 cursor, code, semi, green;
+    s32 eight = 8;
 
 void func_801A86B4(void *arg0) {
     u16 *table;
@@ -2362,6 +2376,14 @@ void func_801A86B4(void *arg0) {
     table = ((func_801A86B4_arg0 *)arg0)->unk110;
     if (table == NULL) {
         return;
+void func_801A89B4(s32 arg0) {
+    s32 buttons = GetPressedButtons(0, 0);
+    s16 v;
+
+    if (buttons & 0x1000) {
+        v = D_801D37F4 + 1;
+        D_801D37F4 = v;
+        if (v >= 0x3F) D_801D37F4 = 0x3E;
     }
     if (((func_801A86B4_arg0 *)arg0)->unk132 != 0) {
         var = ((func_801A86B4_arg0 *)arg0)->unk132 - 1;
@@ -2370,6 +2392,10 @@ void func_801A86B4(void *arg0) {
             return;
         }
         ((func_801A86B4_arg0 *)arg0)->unk12C = ((func_801A86B4_arg0 *)arg0)->unk12C + 1;
+    if (buttons & 0x4000) {
+        v = D_801D37F4 - 1;
+        D_801D37F4 = v;
+        if (v < 0) D_801D37F4 = 0;
     }
     ((func_801A86B4_arg0 *)arg0)->unk130 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2];
     ((func_801A86B4_arg0 *)arg0)->unk132 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2 + 1];
@@ -2378,13 +2404,22 @@ void func_801A86B4(void *arg0) {
     if (((func_801A86B4_arg0 *)arg0)->unk130 == 0xFF) {
         ((func_801A86B4_arg0 *)arg0)->unk110 = NULL;
         return;
+    if (buttons & 0x2000) {
+        v = D_801D37F6 + 0x100;
+        D_801D37F6 = v;
+        if (v > 0x1000) D_801D37F6 = 0x1000;
     }
     if (((func_801A86B4_arg0 *)arg0)->unk130 == 0xFE) {
         ((func_801A86B4_arg0 *)arg0)->unk12C = 0;
         ((func_801A86B4_arg0 *)arg0)->unk130 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2];
         ((func_801A86B4_arg0 *)arg0)->unk132 = table[((func_801A86B4_arg0 *)arg0)->unk12C * 2 + 1];
+    if (buttons & 0x8000) {
+        v = D_801D37F6 - 0x100;
+        D_801D37F6 = v;
+        if (v < 0) D_801D37F6 = 0;
     }
     func_801A85A4((u8 *)arg0 + 0x30, ((func_801A86B4_arg0 *)arg0)->unk12E, ((func_801A86B4_arg0 *)arg0)->unk130);
+    func_801A897C(arg0, (s16)D_801D37F4, (s16)D_801D37F6);
 }
 
 extern u8 D_801DD180[];
@@ -2675,6 +2710,7 @@ void func_801A9CF0(EffectEntity *arg0) {
         tint++;
     }
 }
+
 
 
 

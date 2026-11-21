@@ -242,6 +242,12 @@ void func_801A039C(void) {
 
 
     for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
+
+    for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
     }
 }
@@ -677,6 +683,8 @@ s16 func_801A1B00(u8 *arg0) {
     *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
     *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
     *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
+}
+
 }
 
 }
@@ -2052,6 +2060,38 @@ void func_801ACBAC(u8 *arg0, u16 arg1, u16 arg2) {
     s32 flags;
     s32 base;
     s32 step;
+void func_801ACCBC(void *arg0) {
+    u16 *table;
+    s16 var;
+
+    table = ((func_801ACCBC_arg0 *)arg0)->unk110;
+    if (table == NULL) {
+        return;
+    }
+    if (((func_801ACCBC_arg0 *)arg0)->unk132 != 0) {
+        var = ((func_801ACCBC_arg0 *)arg0)->unk132 - 1;
+        ((func_801ACCBC_arg0 *)arg0)->unk132 = var;
+        if (var > 0) {
+            return;
+        }
+        ((func_801ACCBC_arg0 *)arg0)->unk12C = ((func_801ACCBC_arg0 *)arg0)->unk12C + 1;
+    }
+    ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
+    ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    // Keeps gcc from filling the table load's delay slot with the next load.
+    do {} while (0);
+    if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFF) {
+        ((func_801ACCBC_arg0 *)arg0)->unk110 = NULL;
+        return;
+    }
+    if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFE) {
+        ((func_801ACCBC_arg0 *)arg0)->unk12C = 0;
+        ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
+        ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    }
+    func_801ACBAC((u8 *)arg0 + 0x30, ((func_801ACCBC_arg0 *)arg0)->unk12E, ((func_801ACCBC_arg0 *)arg0)->unk130);
+}
+
 
     data = *(u8 **)(arg0 + 0x84);
     table = *(u8 **)(data + 0x30);
@@ -2094,6 +2134,12 @@ typedef struct {
     u16 unk130;
     s16 unk132;
 } func_801ACCBC_arg0;
+void func_801ACDF4(SVECTOR *a0) {
+    struct { u8 pad[0x20]; u16 xy[2]; } sp;
+    s32 ot = (s32)D_800FA5E8 + 0x44;
+    TilePrim *p;
+    s32 cursor, code, semi, green;
+    s32 eight = 8;
 
 void func_801ACCBC(void *arg0) {
     u16 *table;
@@ -2102,12 +2148,28 @@ void func_801ACCBC(void *arg0) {
     table = ((func_801ACCBC_arg0 *)arg0)->unk110;
     if (table == NULL) {
         return;
+void func_801ACFBC(s32 arg0) {
+    s32 pad;
+    u16 v;
+
+    pad = GetPressedButtons(0, 0);
+    if (pad & 0x1000) {
+        v = (u16)D_801D8154 + 1;
+        D_801D8154 = v;
+        if ((s16)v >= 0x3F) {
+            D_801D8154 = 0x3E;
+        }
     }
     if (((func_801ACCBC_arg0 *)arg0)->unk132 != 0) {
         var = ((func_801ACCBC_arg0 *)arg0)->unk132 - 1;
         ((func_801ACCBC_arg0 *)arg0)->unk132 = var;
         if (var > 0) {
             return;
+    if (pad & 0x4000) {
+        v = (u16)D_801D8154 - 1;
+        D_801D8154 = v;
+        if ((s16)v < 0) {
+            D_801D8154 = 0;
         }
         ((func_801ACCBC_arg0 *)arg0)->unk12C = ((func_801ACCBC_arg0 *)arg0)->unk12C + 1;
     }
@@ -2118,13 +2180,26 @@ void func_801ACCBC(void *arg0) {
     if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFF) {
         ((func_801ACCBC_arg0 *)arg0)->unk110 = NULL;
         return;
+    if (pad & 0x2000) {
+        v = (u16)D_801D8156 + 0x100;
+        D_801D8156 = v;
+        if ((s16)v >= 0x1001) {
+            D_801D8156 = 0x1000;
+        }
     }
     if (((func_801ACCBC_arg0 *)arg0)->unk130 == 0xFE) {
         ((func_801ACCBC_arg0 *)arg0)->unk12C = 0;
         ((func_801ACCBC_arg0 *)arg0)->unk130 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2];
         ((func_801ACCBC_arg0 *)arg0)->unk132 = table[((func_801ACCBC_arg0 *)arg0)->unk12C * 2 + 1];
+    if (pad & 0x8000) {
+        v = (u16)D_801D8156 - 0x100;
+        D_801D8156 = v;
+        if ((s16)v < 0) {
+            D_801D8156 = 0;
+        }
     }
     func_801ACBAC((u8 *)arg0 + 0x30, ((func_801ACCBC_arg0 *)arg0)->unk12E, ((func_801ACCBC_arg0 *)arg0)->unk130);
+    func_801ACF84(arg0, D_801D8154, D_801D8156);
 }
 
 void func_801ACD9C(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
@@ -2133,6 +2208,17 @@ void func_801ACD9C(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     extern void func_801AC700__b3alias(u8 *, u8 *, u16) __asm__("func_801AC700");
     u8 *v0 = func_801A12A4__b3alias(D_801DC134__b3alias, arg1, 0x140, arg0);
     func_801AC700__b3alias(v0, arg2, arg3);
+    func_801A1DB4(D_801AF7C8, 0x54);
+    func_800B3960(slot, 0xF1, 0, (SVECTOR *)((u8 *)D_801AF7C8 + 8));
+    ((View *)D_801AF7C8)->unk0 = 0;
+    ((View *)D_801AF7C8)->unkA = 0;
+    ((View *)D_801AF7C8)->unk2 = 0;
+    ((View *)D_801AF7C8)->unk4 = 0;
+    sp.vx = ((View *)D_801AF7C8)->unk8 - ((View *)D_801AF7C8)->unk0;
+    sp.vz = ((View *)D_801AF7C8)->unkC - ((View *)D_801AF7C8)->unk4;
+    ((View *)D_801AF7C8)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
+    func_801A0BF4(D_800F1A30);
+    func_801A0DBC((MATRIX *)D_800F1A30, ((View *)D_801AF7C8)->unk4A);
 }
 
 
