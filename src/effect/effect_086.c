@@ -2291,7 +2291,66 @@ void func_801ABCE0(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801ABD38\nfunc_801ABD38:\n\t.word 0x94820048\n\t.word 0x8483001E\n\t.word 0x24420040\n\t.word 0x04600002\n\t.word 0xA4820048\n\t.word 0xA480001E\n\t.L801ABD50:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x2842000A\n\t.word 0x14400012\n\t.word 0x00000000\n\t.word 0x8C820038\n\t.word 0x00000000\n\t.word 0x2442FC00\n\t.word 0x1C400009\n\t.word 0xAC820038\n\t.word 0x24020010\n\t.word 0xAC820038\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801ABD98:\n\t.word 0x8C820038\n\t.word 0x00000000\n\t.word 0xAC820034\n\t.word 0xAC820030\n\t.L801ABDA8:\n\t.word 0x9482007E\n\t.word 0x8483007C\n\t.word 0x9485007C\n\t.word 0x24420080\n\t.word 0x04610002\n\t.word 0xA482007E\n\t.word 0x2463000F\n\t.L801ABDC4:\n\t.word 0x00031103\n\t.word 0x8486007E\n\t.word 0x9483007E\n\t.word 0x00A21023\n\t.word 0x04C10002\n\t.word 0xA482007C\n\t.word 0x24C6000F\n\t.L801ABDE0:\n\t.word 0x00061103\n\t.word 0x84850080\n\t.word 0x94860080\n\t.word 0x00621023\n\t.word 0x04A10002\n\t.word 0xA482007E\n\t.word 0x24A5000F\n\t.L801ABDFC:\n\t.word 0x00051103\n\t.word 0x8483007C\n\t.word 0x00C21023\n\t.word 0x04610002\n\t.word 0xA4820080\n\t.word 0x2463000F\n\t.L801ABE14:\n\t.word 0x00031903\n\t.word 0x9482001C\n\t.word 0x8486007E\n\t.word 0x00431021\n\t.word 0x04C10002\n\t.word 0xA482001C\n\t.word 0x24C6000F\n\t.L801ABE30:\n\t.word 0x00061903\n\t.word 0x9482001E\n\t.word 0x84850080\n\t.word 0x00431021\n\t.word 0x04A10002\n\t.word 0xA482001E\n\t.word 0x24A5000F\n\t.L801ABE4C:\n\t.word 0x94820020\n\t.word 0x00051903\n\t.word 0x00431021\n\t.word 0x03E00008\n\t.word 0xA4820020"); /* 0x128 */
+void func_801ABD38(u8 *arg0) {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 temp;
+    u16 u7E;
+
+    *(u16 *)(arg0 + 0x48) += 0x40;
+    if (*(s16 *)(arg0 + 0x1E) >= 0) {
+        *(u16 *)(arg0 + 0x1E) = 0;
+    }
+    if (*(s16 *)(arg0 + 0x24) >= 0xA) {
+        temp = *(s32 *)(arg0 + 0x38) - 0x400;
+        *(s32 *)(arg0 + 0x38) = temp;
+        if (temp <= 0) {
+            *(s32 *)(arg0 + 0x38) = 0x10;
+            *(u16 *)(arg0 + 0x26) |= 1;
+            arg0[0x29]++;
+        }
+        temp = *(s32 *)(arg0 + 0x38);
+        *(s32 *)(arg0 + 0x34) = temp;
+        *(s32 *)(arg0 + 0x30) = temp;
+    }
+    u7E = *(u16 *)(arg0 + 0x7E);
+    __asm__ volatile ("" : : : "memory"); // keeps this load ahead of the branch condition load
+    a = *(s16 *)(arg0 + 0x7C);
+    b = *(u16 *)(arg0 + 0x7C);
+    *(u16 *)(arg0 + 0x7E) = u7E + 0x80;
+    if (a < 0) {
+        a += 0xF;
+    }
+    *(u16 *)(arg0 + 0x7C) = b - (a >> 4);
+    c = *(s16 *)(arg0 + 0x7E);
+    a = *(u16 *)(arg0 + 0x7E);
+    if (c < 0) {
+        c += 0xF;
+    }
+    *(u16 *)(arg0 + 0x7E) = a - (c >> 4);
+    b = *(s16 *)(arg0 + 0x80);
+    c = *(u16 *)(arg0 + 0x80);
+    if (b < 0) {
+        b += 0xF;
+    }
+    *(u16 *)(arg0 + 0x80) = c - (b >> 4);
+    a = *(s16 *)(arg0 + 0x7C);
+    if (a < 0) {
+        a += 0xF;
+    }
+    *(u16 *)(arg0 + 0x1C) += a >> 4;
+    c = *(s16 *)(arg0 + 0x7E);
+    if (c < 0) {
+        c += 0xF;
+    }
+    *(u16 *)(arg0 + 0x1E) += c >> 4;
+    b = *(s16 *)(arg0 + 0x80);
+    if (b < 0) {
+        b += 0xF;
+    }
+    *(u16 *)(arg0 + 0x20) += b >> 4;
+}
 
 void func_801ABE60(void) {
 }
