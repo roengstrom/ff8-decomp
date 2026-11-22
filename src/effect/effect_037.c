@@ -1715,7 +1715,43 @@ void func_801AC8A8(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801AC8C4\nfunc_801AC8C4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x86220024\n\t.word 0x00000000\n\t.word 0x2842000F\n\t.word 0x14400020\n\t.word 0x3C02801B\n\t.word 0x2442E8A0\n\t.word 0xAE22004C\n\t.word 0x24021400\n\t.word 0xAE220030\n\t.word 0xAE220034\n\t.word 0x96220026\n\t.word 0x9223002C\n\t.word 0x3042FFFB\n\t.word 0x00038080\n\t.word 0x02038021\n\t.word 0x001080C0\n\t.word 0x02038023\n\t.word 0x00108080\n\t.word 0xA6220026\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C068651\n\t.word 0x02028021\n\t.word 0x2624001C\n\t.word 0xAE220038\n\t.word 0x9603000E\n\t.word 0x9225002C\n\t.word 0x24020F00\n\t.word 0xA6220044\n\t.word 0x0C06B1E1\n\t.word 0xA6230046\n\t.word 0x92220029\n\t.word 0x24031000\n\t.word 0xA6230050\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L801AC968:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
+typedef struct { u8 pad[0xE]; s16 facing; } func_801AC8C4_slot;
+
+extern u8 D_801AE8A0[];
+extern s32 func_801A1944(void);
+extern void func_801AC784(SVECTOR *, s16);
+
+void func_801AC8C4(u8 *arg0) {
+    func_801AC8C4_slot *slot;
+    u8 *pos;
+    u8 idx;
+    s16 facing;
+    s32 res;
+    u16 v;
+    s16 constant;
+
+    if (*(s16 *)(arg0 + 0x24) >= 0xF) {
+        *(u8 **)(arg0 + 0x4C) = D_801AE8A0;
+        *(u32 *)(arg0 + 0x30) = 0x1400;
+        *(u32 *)(arg0 + 0x34) = 0x1400;
+        v = *(u16 *)(arg0 + 0x26) & 0xFFFB;
+        slot = (func_801AC8C4_slot *)((u8 *)&D_800EF2D0 + arg0[0x2C] * 0x9C);
+        *(u16 *)(arg0 + 0x26) = v;
+        res = func_801A1944();
+        *(u32 *)(arg0 + 0x38) = res;
+        facing = slot->facing;
+        pos = arg0 + 0x1C;
+        // Hold pos across the load of idx for the original instruction order.
+        __asm__ volatile("" : : "r"(pos));
+        idx = arg0[0x2C];
+        constant = 0xF00;
+        *(u16 *)(arg0 + 0x44) = constant;
+        *(u16 *)(arg0 + 0x46) = facing;
+        func_801AC784((SVECTOR *)pos, idx);
+        *(u16 *)(arg0 + 0x50) = 0x1000;
+        arg0[0x29]++;
+    }
+}
 
 void func_801AC980(u8 *arg0) {
     extern void func_801AC784();
