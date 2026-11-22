@@ -1738,7 +1738,16 @@ s32 func_801A9A98(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A9AE0\nfunc_801A9AE0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0x244249F8\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x24020006\n\t.word 0x0C011F3D\n\t.word 0xA6020052\n\t.word 0x304203FF\n\t.word 0x2442FE00\n\t.word 0x0C011F3D\n\t.word 0xA6020058\n\t.word 0x304203FF\n\t.word 0x2442FE00\n\t.word 0x0C011F3D\n\t.word 0xA602005A\n\t.word 0x304203FF\n\t.word 0x92030029\n\t.word 0x2442FE00\n\t.word 0xA602005C\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern BattleSpriteAnim D_801D49F8;
+
+void func_801A9AE0(EffectEntity *entity) {
+    entity->unk04C = &D_801D49F8;
+    entity->unk052 = 6;
+    entity->unk058 = (rand() & 0x3FF) - 0x200;
+    entity->unk05A = (rand() & 0x3FF) - 0x200;
+    entity->unk05C = (rand() & 0x3FF) - 0x200;
+    entity->pc++;
+}
 
 void func_801A9B54(u8 *arg0) {
     s32 a;

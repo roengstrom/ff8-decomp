@@ -2099,7 +2099,24 @@ __asm__(".globl func_801ACB20\nfunc_801ACB20:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 void func_801ACE7C(void) {
 }
 
-__asm__(".globl func_801ACE84\nfunc_801ACE84:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x3C02801B\n\t.word 0x2442CB20\n\t.word 0xAFA20010\n\t.word 0x3C02801B\n\t.word 0x2442CE7C\n\t.word 0xAFA20014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068432\n\t.word 0x02002021\n\t.word 0x0806B3C2\n\t.word 0x24020002\n\t.L801ACF04:\n\t.word 0x00001021\n\t.L801ACF08:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+extern void func_801ACB20(EffectEntity *entity);
+extern void func_801ACE7C__clone(EffectEntity *entity) __asm__("func_801ACE7C");
+extern void func_801A10C8(u8 *arg0);
+
+s32 func_801ACE84(EffectEntity *entity) {
+    EffectHandler handlers[2] = { func_801ACB20, func_801ACE7C__clone };
+
+    handlers[entity->pc](entity);
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        func_801A10C8((u8 *)entity);
+        return 2;
+    }
+    return 0;
+}
 
 typedef struct {
     u8 pad[0x60];
