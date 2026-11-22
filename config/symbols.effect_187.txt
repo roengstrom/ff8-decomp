@@ -80,3 +80,4 @@ func_8019C2B8 = 0x8019C2B8; // type:func
 func_8019C31C = 0x8019C31C; // type:func
 func_8019C990 = 0x8019C990; // type:func
 func_8019CF28 = 0x8019CF28; // type:func
+D_801A2870 = 0x801A2870; // size:0x18

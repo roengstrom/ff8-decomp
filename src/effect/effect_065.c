@@ -345,7 +345,30 @@ u8 *func_801A4204(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     return prim + 0x18;
 }
 
-__asm__(".globl func_801A42C0\nfunc_801A42C0:\n\t.word 0x27BDFFE0\n\t.word 0x8FA30030\n\t.word 0x8FA80038\n\t.word 0x00E04821\n\t.word 0xAFBF001C\n\t.word 0x0083102A\n\t.word 0x1040000C\n\t.word 0xAFB00018\n\t.word 0x24870001\n\t.word 0x00073B00\n\t.word 0x00E3001A\n\t.word 0x00003812\n\t.word 0x00A02021\n\t.word 0x00C02821\n\t.word 0x3C108010\n\t.word 0x8E02A5F0\n\t.word 0x01203021\n\t.word 0x080690DC\n\t.word 0xAFA20010\n\t.L801A430C:\n\t.word 0x8FA20034\n\t.word 0x00000000\n\t.word 0x00433821\n\t.word 0x0087102A\n\t.word 0x10400008\n\t.word 0x3C108010\n\t.word 0x00A02021\n\t.word 0x00C02821\n\t.word 0x01203021\n\t.word 0x8E02A5F0\n\t.word 0x24071000\n\t.word 0x080690DC\n\t.word 0xAFA20010\n\t.L801A4340:\n\t.word 0x24E7FFFF\n\t.word 0x00873823\n\t.word 0x00073B00\n\t.word 0x00E8001A\n\t.word 0x00003812\n\t.word 0x00A02021\n\t.word 0x00C02821\n\t.word 0x8E02A5F0\n\t.word 0x01203021\n\t.word 0xAFA20010\n\t.word 0x24021000\n\t.word 0x00473823\n\t.L801A4370:\n\t.word 0x0C069081\n\t.word 0x00000000\n\t.word 0xAE02A5F0\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+extern u8 *D_800FA5F0__e65 __asm__("D_800FA5F0");
+
+void func_801A42C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    register s32 a4 asm("$3") = arg4; // v1 is needed by both divisions
+    register s32 a6 asm("$8") = arg6; // t0 holds the divisor in the last branch
+    register s32 a3v asm("$9") = arg3; // t1 preserves arg3 while a3 holds the scale
+    register s32 scale asm("$7"); // a3 is the scale argument at the call
+    s32 end;
+
+    if (arg0 < a4) {
+        scale = ((arg0 + 1) << 12) / a4;
+        D_800FA5F0__e65 = func_801A4204(arg1, arg2, a3v, scale, D_800FA5F0__e65);
+    } else {
+        end = arg5 + a4;
+        if (arg0 < end) {
+            scale = 0x1000;
+            D_800FA5F0__e65 = func_801A4204(arg1, arg2, a3v, scale, D_800FA5F0__e65);
+        } else {
+            scale = 1; // keep the end offset in a3 for the subtraction
+            scale = ((arg0 - (end - scale)) << 12) / a6;
+            D_800FA5F0__e65 = func_801A4204(arg1, arg2, a3v, 0x1000 - scale, D_800FA5F0__e65);
+        }
+    }
+}
 
 __asm__(".globl func_801A4390\nfunc_801A4390:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0xAFBF001C\n\t.word 0x0C00FB59\n\t.word 0x00C09021\n\t.word 0x00510018\n\t.word 0x02002021\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0x0C00FB8D\n\t.word 0xA6420000\n\t.word 0x00510018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6420004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 

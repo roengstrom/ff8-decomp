@@ -1822,7 +1822,26 @@ s32 func_801ABF5C(u8 *arg0) {
 
 __asm__(".globl func_801AC084\nfunc_801AC084:\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x000318C0\n\t.word 0x00641823\n\t.word 0x00031880\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00621821\n\t.word 0x9462003C\n\t.word 0x94630036\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x00021840\n\t.word 0x00621821\n\t.word 0x00602021\n\t.word 0x00031C00\n\t.word 0x00031C03\n\t.word 0x28624001\n\t.word 0x14400003\n\t.word 0x28620400\n\t.word 0x0806B03E\n\t.word 0x24044000\n\t.L801AC0EC:\n\t.word 0x10400003\n\t.word 0x3C02801E\n\t.word 0x24040400\n\t.L801AC0F8:\n\t.word 0x3C02801E\n\t.L801AC0FC:\n\t.word 0x00041C00\n\t.word 0x8C428C48\n\t.word 0x00031C03\n\t.word 0xAC43021C\n\t.word 0xAC430218\n\t.word 0x03E00008\n\t.word 0xAC430214"); /* 0x94 */
 
-__asm__(".globl func_801AC118\nfunc_801AC118:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x86020024\n\t.word 0x86030298\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x14400023\n\t.word 0x3C05800F\n\t.word 0x9203002C\n\t.word 0x24A5F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x8843001F\n\t.word 0x9843001C\n\t.word 0x88450023\n\t.word 0x98450020\n\t.word 0xABA30013\n\t.word 0xBBA30010\n\t.word 0xABA50017\n\t.word 0xBBA50014\n\t.word 0x2402FD00\n\t.word 0xA7A20012\n\t.word 0x8BA20013\n\t.word 0x9BA20010\n\t.word 0x8BA30017\n\t.word 0x9BA30014\n\t.word 0xAA020293\n\t.word 0xBA020290\n\t.word 0xAA030297\n\t.word 0xBA030294\n\t.word 0x0C06AF2D\n\t.word 0x00000000\n\t.word 0x0C06AFD7\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AC1C8:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC4 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8;
+typedef struct { s16 pad, b; } Unaligned8View;
+extern void func_801ABCB4(u8 *);
+
+void func_801AC118(u8 *arg0) {
+    Unaligned8 sp;
+    u8 *base;
+    u8 *slot;
+
+    if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {
+        base = (u8 *)D_800EF2D0;
+        slot = base + arg0[0x2C] * 0x9C;
+        sp = *(Unaligned8 *)(slot + 0x1C);
+        ((Unaligned8View *)&sp)->b = -0x300;
+        *(Unaligned8 *)(arg0 + 0x290) = sp;
+        func_801ABCB4(arg0);
+        func_801ABF5C(arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801AC1DC(u8 *a) {
     extern s32 func_801ABF5C(u8 *arg0);
