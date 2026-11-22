@@ -825,7 +825,41 @@ void func_80193758(void) {
 void func_80193760(void) {
 }
 
-__asm__(".globl func_80193768\nfunc_80193768:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801B\n\t.word 0x8E221874\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C5000A0\n\t.word 0x00000000\n\t.word 0x86040000\n\t.word 0x0C064477\n\t.word 0x00000000\n\t.word 0x86040002\n\t.word 0x0C064477\n\t.word 0x00408021\n\t.word 0x00403021\n\t.word 0x84C40094\n\t.word 0x8E251874\n\t.word 0x86020094\n\t.word 0x84A30052\n\t.word 0x00822023\n\t.word 0x00830018\n\t.word 0x96020094\n\t.word 0x00002012\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x248400FF\n\t.L801937D0:\n\t.word 0x00042203\n\t.word 0x84A3005E\n\t.word 0x00441021\n\t.word 0x00431021\n\t.word 0xA4A20094\n\t.word 0x84C40096\n\t.word 0x86020096\n\t.word 0x84A30056\n\t.word 0x00822023\n\t.word 0x00830018\n\t.word 0x96020096\n\t.word 0x00002012\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x248400FF\n\t.L8019380C:\n\t.word 0x00042203\n\t.word 0x84A30062\n\t.word 0x00441021\n\t.word 0x00431021\n\t.word 0xA4A20096\n\t.word 0x84C40098\n\t.word 0x86020098\n\t.word 0x84A3005A\n\t.word 0x00822023\n\t.word 0x00830018\n\t.word 0x96020098\n\t.word 0x00002012\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x248400FF\n\t.L80193848:\n\t.word 0x00042203\n\t.word 0x84A30066\n\t.word 0x00441021\n\t.word 0x00431021\n\t.word 0xA4A20098\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x10C */
+extern u8 *func_801911DC__3768_201(s16) __asm__("func_801911DC");
+
+void func_80193768(void) {
+    u8 *slot;
+    u8 *p;
+    u8 *q;
+    s32 a;
+    s32 d;
+    s32 extra;
+
+    slot = *(u8 **)(D_801B1874 + 0xA0);
+    p = func_801911DC__3768_201(*(s16 *)(slot + 0));
+    q = func_801911DC__3768_201(*(s16 *)(slot + 2));
+
+    d = *(s16 *)(q + 0x94) - *(s16 *)(p + 0x94);
+    a = d * *(s16 *)(D_801B1874 + 0x52);
+    if (a < 0) a += 0xFF;
+    a >>= 8;
+    extra = *(s16 *)(D_801B1874 + 0x5e);
+    *(u16 *)(D_801B1874 + 0x94) = *(u16 *)(p + 0x94) + a + extra;
+
+    d = *(s16 *)(q + 0x96) - *(s16 *)(p + 0x96);
+    a = d * *(s16 *)(D_801B1874 + 0x56);
+    if (a < 0) a += 0xFF;
+    a >>= 8;
+    extra = *(s16 *)(D_801B1874 + 0x62);
+    *(u16 *)(D_801B1874 + 0x96) = *(u16 *)(p + 0x96) + a + extra;
+
+    d = *(s16 *)(q + 0x98) - *(s16 *)(p + 0x98);
+    a = d * *(s16 *)(D_801B1874 + 0x5a);
+    if (a < 0) a += 0xFF;
+    a >>= 8;
+    extra = *(s16 *)(D_801B1874 + 0x66);
+    *(u16 *)(D_801B1874 + 0x98) = *(u16 *)(p + 0x98) + a + extra;
+}
 
 void func_80193874(void) {
 }
