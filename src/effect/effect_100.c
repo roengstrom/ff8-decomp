@@ -1788,7 +1788,24 @@ s32 func_8019E240(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019E310\nfunc_8019E310:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C067412\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C4244D0\n\t.word 0x02002021\n\t.word 0x8843000B\n\t.word 0x98430008\n\t.word 0x8845000F\n\t.word 0x9845000C\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x9603001C\n\t.word 0x24020480\n\t.word 0xA6020060\n\t.word 0x24021000\n\t.word 0xAE020050\n\t.word 0xAE020054\n\t.word 0x24022800\n\t.word 0xAE020058\n\t.word 0x2402F000\n\t.word 0xA6020086\n\t.word 0x9602001E\n\t.word 0x96030020\n\t.word 0x2442A800\n\t.word 0x24630400\n\t.word 0xA602001E\n\t.word 0x0C0676CF\n\t.word 0xA6030020\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB4 */
+void func_8019E310(u8 *arg0) {
+    extern void func_8019D048(s32, void *, s32);
+    register u16 unused __asm__("v1"); /* Pinned for the match. */
+
+    func_8019D048(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
+    __builtin_memcpy(arg0 + 0x1C, (u8 *)D_801A44D0 + 8, 8);
+    unused = *(volatile u16 *)(arg0 + 0x1C);
+    (void)unused;
+    *(s16 *)(arg0 + 0x60) = 0x480;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x58) = 0x2800;
+    *(s16 *)(arg0 + 0x86) = -0x1000;
+    *(u16 *)(arg0 + 0x1E) = *(u16 *)(arg0 + 0x1E) - 0x5800;
+    *(u16 *)(arg0 + 0x20) = *(u16 *)(arg0 + 0x20) + 0x400;
+    func_8019DB3C(arg0);
+    arg0[0x29]++;
+}
 
 void func_8019E3C4(u8 *arg0) {
     if (func_80190350(9)) {

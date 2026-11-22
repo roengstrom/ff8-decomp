@@ -2218,7 +2218,34 @@ void func_8019E470(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_8019E580\nfunc_8019E580:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L8019E5C8:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x08067994\n\t.word 0xAC800110\n\t.L8019E614:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L8019E640:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C06791C\n\t.word 0x24840030\n\t.L8019E650:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+void func_8019E580(u8 *arg0) {
+    u16 *table = (u16 *)(*(s32 *)(arg0 + 0x110));
+    s16 v0;
+    u16 v1;
+
+    if (table == 0) return;
+    v0 = *(s16 *)(arg0 + 0x132);
+    v1 = *(u16 *)(arg0 + 0x132);
+    if (v0 == 0) goto block_4;
+    *(s16 *)(arg0 + 0x132) = v1 - 1;
+    if ((s16)(v1 - 1) > 0) return;
+    *(u16 *)(arg0 + 0x12C) = *(u16 *)(arg0 + 0x12C) + 1;
+block_4:
+    *(u16 *)(arg0 + 0x130) = table[*(u16 *)(arg0 + 0x12C) * 2];
+    *(s16 *)(arg0 + 0x132) = table[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+    __asm__ volatile("" : : : "memory");
+    v1 = *(u16 *)(arg0 + 0x130);
+    if (v1 == 0xFF) {
+        *(s32 *)(arg0 + 0x110) = 0;
+        return;
+    }
+    if (v1 == 0xFE) {
+        *(u16 *)(arg0 + 0x12C) = 0;
+        *(u16 *)(arg0 + 0x130) = table[0];
+        *(s16 *)(arg0 + 0x132) = table[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+    }
+    func_8019E470(arg0 + 0x30, *(u16 *)(arg0 + 0x12E), *(u16 *)(arg0 + 0x130));
+}
 
 extern u8 D_801CEC2C[];
 extern u8 *func_80190DB4(u8 *, void *, int, u8 *);
@@ -2500,7 +2527,7 @@ typedef void (*func_8019F3B8_OpFn)(u8 *);
 typedef struct { func_8019F3B8_OpFn f[10]; } func_8019F3B8_OpTable;
 extern func_8019F3B8_OpTable D_801A048C;
 extern s32 func_8019E1B4(RotQuadArg *, s32, s32);
-extern void func_8019E580(void *);
+extern void func_8019E580(u8 *);
 extern void func_80190D8C(u8 *);
 
 s32 func_8019F3B8(u8 *arg0) {
