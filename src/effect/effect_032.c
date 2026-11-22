@@ -7,6 +7,10 @@
 #include "battle.h"
 #include "psxsdk/libc.h"
 #include "game.h"
+#include "psxsdk/libgpu.h"
+#include "effect/lib/common.h"
+#include "effect/lib/entity.h"
+#include "effect/lib/tint.h"
 
 typedef void (*Fn)(u8 *);
 typedef struct { Fn f0, f1, f2; } FT;
@@ -373,7 +377,113 @@ void func_801A165C(s32 *arg0, s32 arg1) {
     }
 }
 
-__asm__(".globl func_801A1694\nfunc_801A1694:\n\t.word 0x27BDFFB0\n\t.word 0xAFBE0048\n\t.word 0x0080F021\n\t.word 0xAFBF004C\n\t.word 0xAFB70044\n\t.word 0xAFB60040\n\t.word 0xAFB5003C\n\t.word 0xAFB40038\n\t.word 0xAFB30034\n\t.word 0xAFB20030\n\t.word 0xAFB1002C\n\t.word 0xAFB00028\n\t.word 0x87C20038\n\t.word 0x8FC30030\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xABA3001B\n\t.word 0xBBA30018\n\t.word 0x93A3001B\n\t.word 0x240200FF\n\t.word 0x14620006\n\t.word 0x24070001\n\t.word 0x97C20026\n\t.word 0x00003821\n\t.word 0x34420001\n\t.word 0x080685E7\n\t.word 0xA7C20026\n\t.L801A170C:\n\t.word 0x240200FE\n\t.word 0x14620015\n\t.word 0x00000000\n\t.word 0x87C20024\n\t.word 0x93A3001A\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x1440001D\n\t.word 0x24020001\n\t.word 0x97C20038\n\t.word 0x8FC30030\n\t.word 0x24420001\n\t.word 0xA7C20038\n\t.word 0x00021400\n\t.word 0x00021383\n\t.word 0x00431021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xABC30037\n\t.word 0xBBC30034\n\t.word 0x080685E8\n\t.word 0x24020001\n\t.L801A1768:\n\t.word 0x87C20038\n\t.word 0x8FC30030\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x00000000\n\t.word 0xABC30037\n\t.word 0xBBC30034\n\t.word 0x97C20038\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA7C20038\n\t.L801A179C:\n\t.word 0x24020001\n\t.L801A17A0:\n\t.word 0x14E20057\n\t.word 0x3C150078\n\t.word 0x36B500A0\n\t.word 0x3C080078\n\t.word 0x35080140\n\t.word 0x3C1700F0\n\t.word 0x36F700A0\n\t.word 0x3C028010\n\t.word 0xAFA80020\n\t.word 0x3C08801D\n\t.word 0x24130005\n\t.word 0x2414002A\n\t.word 0x241200A0\n\t.word 0x3C160078\n\t.word 0x8C51A5E8\n\t.word 0x8D1024F0\n\t.word 0x8FC20034\n\t.word 0x2631001C\n\t.word 0x02202021\n\t.word 0x02002821\n\t.word 0xAE020004\n\t.word 0xA2130003\n\t.word 0xA2140007\n\t.word 0xAE000008\n\t.word 0xAE12000C\n\t.word 0xAE160010\n\t.word 0x0C013561\n\t.word 0xAE150014\n\t.word 0x26100018\n\t.word 0x02202021\n\t.word 0x8FC30034\n\t.word 0x24020140\n\t.word 0xA2130003\n\t.word 0xAE120008\n\t.word 0xAE02000C\n\t.word 0xAE150010\n\t.word 0x8FA80020\n\t.word 0x02002821\n\t.word 0xAE080014\n\t.word 0xAE030004\n\t.word 0x0C013561\n\t.word 0xA2140007\n\t.word 0x26100018\n\t.word 0x02202021\n\t.word 0x02002821\n\t.word 0x8FC30034\n\t.word 0x3C0200F0\n\t.word 0xA2130003\n\t.word 0xAE160008\n\t.word 0xAE15000C\n\t.word 0xAE020010\n\t.word 0xAE170014\n\t.word 0xAE030004\n\t.word 0x0C013561\n\t.word 0xA2140007\n\t.word 0x26100018\n\t.word 0x3C0300F0\n\t.word 0x34630140\n\t.word 0x8FC20034\n\t.word 0x02202021\n\t.word 0xA2130003\n\t.word 0xAE150008\n\t.word 0x8FA80020\n\t.word 0x02002821\n\t.word 0xAE08000C\n\t.word 0xAE170010\n\t.word 0xAE030014\n\t.word 0xAE020004\n\t.word 0x0C013561\n\t.word 0xA2140007\n\t.word 0x26100018\n\t.word 0x00002021\n\t.word 0x24050001\n\t.word 0x24060280\n\t.word 0x0C013549\n\t.word 0x00803821\n\t.word 0x02002021\n\t.word 0x00002821\n\t.word 0x00A03021\n\t.word 0x3047FFFF\n\t.word 0x0C0126C9\n\t.word 0xAFA00010\n\t.word 0x02202021\n\t.word 0x0C013561\n\t.word 0x02002821\n\t.word 0x2610000C\n\t.word 0x3C08801D\n\t.word 0xAD1024F0\n\t.L801A1900:\n\t.word 0x97C20024\n\t.word 0x97C30026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA7C20024\n\t.word 0x93C20028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682C9\n\t.word 0x03C02021\n\t.word 0x0806864F\n\t.word 0x24020002\n\t.L801A1938:\n\t.word 0x00001021\n\t.L801A193C:\n\t.word 0x8FBF004C\n\t.word 0x8FBE0048\n\t.word 0x8FB70044\n\t.word 0x8FB60040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2DC */
+extern void *D_801D24F0__ar1 __asm__("D_801D24F0");
+extern void effectReleaseWait__ar1(EffectEntity *) __asm__("func_801A0B24");
+
+/** @brief Pack a screen corner the way the tint quads carry them. */
+#define EFFECT_TINT_XY(x, y) ((x) | ((y) << 16))
+
+/** @brief Prim code of a tint quad: a semi-transparent flat quad. */
+#define EFFECT_TINT_CODE 0x2A
+
+/**
+ * @name Script records
+ *
+ * @ref effectSpawnTask hands back as many bytes as the script asks for, with an
+ * @ref EffectEntity at the front of them, so a script owns everything the
+ * engine leaves alone. These two lay their own state over the pose fields.
+ * @{
+ */
+
+/** @brief The full-screen quad the tint script draws, four to a frame. */
+typedef struct {
+    /* 0x00 */ u32 tag;
+    /* 0x04 */ u32 rgb;  /**< The step's colour; its top byte is the prim code. */
+    /* 0x08 */ u32 xy0;  /**< X in the low half, Y in the high. */
+    /* 0x0C */ u32 xy1;
+    /* 0x10 */ u32 xy2;
+    /* 0x14 */ u32 xy3;
+} EffectTintQuad; /* 0x18 */
+
+/** @} */
+
+/**
+ * @brief Play one step of the screen tint and lay four quads over the frame.
+ *
+ * @return 2 once the script has stopped and its children have drained.
+ */
+s32 func_801A1694(EffectTintScript *script) {
+    EffectTintStep step = script->steps[script->step];
+    s32 draw = 1;
+
+    if (step.op == 0xFF) {
+        script->flags |= EFFECT_FLAG_STOP;
+        draw = 0;
+    } else if (step.op == 0xFE) {
+        if (script->frame >= step.b) {
+            script->step++;
+            script->tint = script->steps[script->step];
+        }
+    } else {
+        script->tint = script->steps[script->step];
+        script->step++;
+    }
+    if (draw == 1) {
+        /* The step's four bytes are the quad's colour word, code byte and all. */
+        u32 *ot = &D_800FA5E8->frontOT[2];
+        EffectTintQuad *quad = D_801D24F0__ar1;
+        DR_MODE *mode;
+
+        quad->rgb = *(u32 *)&script->tint;
+        setlen(quad, 5);
+        setcode(quad, EFFECT_TINT_CODE);
+        quad->xy0 = EFFECT_TINT_XY(0, 0);
+        quad->xy1 = EFFECT_TINT_XY(0xA0, 0);
+        quad->xy2 = EFFECT_TINT_XY(0, 0x78);
+        quad->xy3 = EFFECT_TINT_XY(0xA0, 0x78);
+        AddPrim(ot, quad);
+        quad++;
+        quad->rgb = *(u32 *)&script->tint;
+        setlen(quad, 5);
+        setcode(quad, EFFECT_TINT_CODE);
+        quad->xy0 = EFFECT_TINT_XY(0xA0, 0);
+        quad->xy1 = EFFECT_TINT_XY(0x140, 0);
+        quad->xy2 = EFFECT_TINT_XY(0xA0, 0x78);
+        quad->xy3 = EFFECT_TINT_XY(0x140, 0x78);
+        AddPrim(ot, quad);
+        quad++;
+        quad->rgb = *(u32 *)&script->tint;
+        setlen(quad, 5);
+        setcode(quad, EFFECT_TINT_CODE);
+        quad->xy0 = EFFECT_TINT_XY(0, 0x78);
+        quad->xy1 = EFFECT_TINT_XY(0xA0, 0x78);
+        quad->xy2 = EFFECT_TINT_XY(0, 0xF0);
+        quad->xy3 = EFFECT_TINT_XY(0xA0, 0xF0);
+        AddPrim(ot, quad);
+        quad++;
+        quad->rgb = *(u32 *)&script->tint;
+        setlen(quad, 5);
+        setcode(quad, EFFECT_TINT_CODE);
+        quad->xy0 = EFFECT_TINT_XY(0xA0, 0x78);
+        quad->xy1 = EFFECT_TINT_XY(0x140, 0x78);
+        quad->xy2 = EFFECT_TINT_XY(0xA0, 0xF0);
+        quad->xy3 = EFFECT_TINT_XY(0x140, 0xF0);
+        AddPrim(ot, quad);
+        quad++;
+        mode = (DR_MODE *)quad;
+        SetDrawMode(mode, 0, 0, GetTPage(0, 1, 0x280, 0), NULL);
+        AddPrim(ot, mode);
+        D_801D24F0__ar1 = mode + 1;
+    }
+    script->frame++;
+    if (script->flags & EFFECT_FLAG_STOP) {
+        if (script->wait == 0) {
+            effectReleaseWait__ar1((EffectEntity *)script);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_801A1970(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;
@@ -912,7 +1022,6 @@ extern Handlers4 D_801A3E24;
 extern void func_801A1068(u8 *);
 extern void func_800C4764(u8 *, s32, s32);
 extern s32 func_801A0B4C(u8 *, void *, s32, u8 *);
-extern void func_801A1694(void);
 extern u8 D_801A3E6C[];
 extern u8 D_801A3E60[];
 extern u8 D_801D2820[];
