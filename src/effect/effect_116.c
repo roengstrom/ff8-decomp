@@ -1697,9 +1697,55 @@ __asm__(".globl func_80196C80\nfunc_80196C80:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 __asm__(".globl func_80196ED4\nfunc_80196ED4:\n\t.word 0x3C02801A\n\t.word 0x8C42B3C8\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0x14400064\n\t.word 0xAFB00010\n\t.word 0x24120004\n\t.word 0x2413FFFF\n\t.L80196F04:\n\t.word 0x8E220014\n\t.word 0x00000000\n\t.word 0x10400049\n\t.word 0x00000000\n\t.L80196F14:\n\t.word 0x8E240014\n\t.word 0x00000000\n\t.word 0x94820000\n\t.word 0x24840002\n\t.word 0x00021400\n\t.word 0x00028403\n\t.word 0x0601000A\n\t.word 0xAE240014\n\t.word 0x8625000E\n\t.word 0x0C065C57\n\t.word 0x00000000\n\t.word 0x00101040\n\t.word 0x8E230014\n\t.word 0x24420002\n\t.word 0x00621823\n\t.word 0x08065BC5\n\t.word 0xAE230014\n\t.L80196F58:\n\t.word 0x8E240014\n\t.word 0x00000000\n\t.word 0x84830000\n\t.word 0x94820000\n\t.word 0x04610006\n\t.word 0x00021400\n\t.word 0x00031040\n\t.word 0x00821023\n\t.word 0x94420000\n\t.word 0x00000000\n\t.word 0x00021400\n\t.L80196F84:\n\t.word 0x00021403\n\t.word 0x24037FFF\n\t.word 0x14430007\n\t.word 0x00000000\n\t.word 0x8622000C\n\t.word 0x00000000\n\t.word 0x28420004\n\t.word 0x14400011\n\t.word 0x3C02801B\n\t.word 0xAE200014\n\t.L80196FAC:\n\t.word 0x0C065DE2\n\t.word 0x00000000\n\t.word 0x8623000E\n\t.word 0x00000000\n\t.word 0x00430018\n\t.word 0x02002021\n\t.word 0x86260010\n\t.word 0x86270012\n\t.word 0x00004012\n\t.word 0x00082BC3\n\t.word 0x0C065A7C\n\t.word 0x00652821\n\t.word 0x00402021\n\t.word 0x1480000D\n\t.word 0x3C02801B\n\t.L80196FE8:\n\t.word 0x3C030004\n\t.word 0x8C423648\n\t.word 0x8E240018\n\t.word 0x00431021\n\t.word 0xAC443A00\n\t.L80196FFC:\n\t.word 0xA4930000\n\t.word 0x8C840018\n\t.word 0x00000000\n\t.word 0x1480FFFC\n\t.word 0x24020002\n\t.word 0x08065C4F\n\t.word 0x00000000\n\t.L80197018:\n\t.word 0x8E22001C\n\t.word 0x00000000\n\t.word 0xAC440018\n\t.word 0x9622000C\n\t.word 0xAE24001C\n\t.word 0x24420001\n\t.word 0xA622000C\n\t.L80197034:\n\t.word 0x2652FFFF\n\t.word 0x1640FFB2\n\t.word 0x00000000\n\t.word 0x8E240018\n\t.L80197044:\n\t.word 0x00000000\n\t.word 0x84820014\n\t.word 0x94830014\n\t.word 0x18400009\n\t.word 0x00000000\n\t.word 0x94820016\n\t.word 0x00000000\n\t.word 0x00621021\n\t.word 0xA4820014\n\t.word 0x00021400\n\t.word 0x1C400002\n\t.word 0x00000000\n\t.word 0xA4800014\n\t.L80197078:\n\t.word 0x8C840018\n\t.word 0x00000000\n\t.word 0x1480FFF0\n\t.word 0x00000000\n\t.L80197088:\n\t.word 0x8625000C\n\t.word 0x00000000\n\t.word 0x28A20002\n\t.word 0x14400005\n\t.word 0x3C02801A\n\t.word 0x8E240018\n\t.word 0x0C065B20\n\t.word 0x00000000\n\t.word 0x3C02801A\n\t.L801970AC:\n\t.word 0x8C42B3C8\n\t.word 0x00000000\n\t.word 0x14400021\n\t.word 0x00001021\n\t.L801970BC:\n\t.word 0x8E240018\n\t.word 0x00000000\n\t.word 0x84820014\n\t.word 0x00000000\n\t.word 0x28420021\n\t.word 0x1040001A\n\t.word 0x00001021\n\t.word 0x8C820018\n\t.word 0x00000000\n\t.word 0x84420014\n\t.word 0x00000000\n\t.word 0x28420021\n\t.word 0x10400012\n\t.word 0x3C02801B\n\t.word 0x8C423648\n\t.word 0x3C030004\n\t.word 0x00431021\n\t.word 0xAC443A00\n\t.word 0x2402FFFF\n\t.word 0xA4820000\n\t.word 0x9622000C\n\t.word 0x8C830018\n\t.word 0x2442FFFF\n\t.word 0xA622000C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420002\n\t.word 0x1040FFE4\n\t.word 0xAE230018\n\t.word 0x08065C4F\n\t.word 0x24020002\n\t.L80197138:\n\t.word 0x00001021\n\t.L8019713C:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x288 */
 
-__asm__(".globl func_8019715C\nfunc_8019715C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB50024\n\t.word 0x00A0A821\n\t.word 0xAFBF0028\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB10014\n\t.word 0x0C065DE2\n\t.word 0xAFB00010\n\t.word 0x0C065DE2\n\t.word 0x00408021\n\t.word 0x96440000\n\t.word 0x26520002\n\t.word 0x02A02821\n\t.word 0x321003FF\n\t.word 0x304201FF\n\t.word 0x02028021\n\t.word 0x26140100\n\t.word 0x00141400\n\t.word 0x00023402\n\t.word 0x000214C3\n\t.word 0x00029823\n\t.word 0x02603821\n\t.word 0x00042400\n\t.word 0x0C065A7C\n\t.word 0x00042403\n\t.word 0x00408821\n\t.word 0x12200013\n\t.word 0x3C04801B\n\t.word 0x24841798\n\t.word 0x3C058019\n\t.word 0x0C02CAA1\n\t.word 0x24A56ED4\n\t.word 0x00408021\n\t.word 0x1200000C\n\t.word 0x2604000C\n\t.word 0x00002821\n\t.word 0x0C064BB1\n\t.word 0x24060005\n\t.word 0x24020001\n\t.word 0xAE11001C\n\t.word 0xAE110018\n\t.word 0xA6140010\n\t.word 0xA6130012\n\t.word 0xAE120014\n\t.word 0xA615000E\n\t.word 0xA602000C\n\t.L80197220:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+typedef struct {
+    u8 pad0[0xC];
+    u16 unkC;
+    s16 unkE;
+    u16 unk10;
+    s16 unk12;
+    u8 *unk14;
+    s32 unk18;
+    s32 unk1C;
+} func_8019715C_entity;
 
-extern void func_8019715C(u8 *, s32);
+extern void func_80196ED4(void);
+extern s32 func_80197788__715c(void) __asm__("func_80197788");
+extern s32 func_801969F0(s16, s32, u32, s32);
+extern func_8019715C_entity *func_800B2A84__715c(void *, void *) __asm__("func_800B2A84");
+extern void func_80192EC4__715c(void *, s32, s32) __asm__("func_80192EC4");
+extern u16 D_801B1798;
+
+void func_8019715C(u8 *arg0, s32 arg1) {
+    s32 sum;
+    s32 first;
+    s32 neg;
+    func_8019715C_entity *entity;
+    s32 ret;
+    u32 scaled;
+    u16 value;
+
+    first = func_80197788__715c();
+    sum = (first & 0x3FF) + (func_80197788__715c() & 0x1FF) + 0x100;
+    value = *(u16 *)arg0;
+    arg0 += 2;
+    scaled = sum << 16;
+    neg = -((s32)scaled >> 19);
+    ret = func_801969F0(value, arg1, scaled >> 16, neg);
+    if (ret != 0) {
+        entity = func_800B2A84__715c(&D_801B1798, func_80196ED4);
+        if (entity != NULL) {
+            func_80192EC4__715c(&entity->unkC, 0, 5);
+            entity->unk1C = ret;
+            entity->unk18 = ret;
+            entity->unk10 = sum;
+            entity->unk12 = neg;
+            entity->unk14 = arg0;
+            entity->unkE = arg1;
+            entity->unkC = 1;
+        }
+    }
+}
+
 void func_80197248(u8 *arg0, s32 arg1) {
     func_8019715C(arg0 + *(s16 *)(arg0 + arg1 * 2 + 2) * 2, 0x104);
 }
