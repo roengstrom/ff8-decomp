@@ -513,7 +513,31 @@ __asm__(".globl func_80194ACC\nfunc_80194ACC:\n\t.word 0x3C02801B\n\t.word 0x8C4
 
 __asm__(".globl func_80194B8C\nfunc_80194B8C:\n\t.word 0x3C02801B\n\t.word 0x8C4328C0\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x0082102A\n\t.word 0x10400009\n\t.word 0x00008021\n\t.word 0x90620002\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801B\n\t.word 0x90620001\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.L80194BD4:\n\t.word 0x3C02801B\n\t.L80194BD8:\n\t.word 0x8C4228C0\n\t.word 0x00000000\n\t.word 0x90430004\n\t.word 0x24820001\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.L80194BF4:\n\t.word 0x24100001\n\t.L80194BF8:\n\t.word 0x16000004\n\t.word 0x02001021\n\t.word 0x0C06525A\n\t.word 0x00000000\n\t.word 0x02001021\n\t.L80194C0C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
-__asm__(".globl func_80194C20\nfunc_80194C20:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB20018\n\t.word 0x3C12800F\n\t.word 0xAFB10014\n\t.word 0x265102C8\n\t.word 0x26050014\n\t.word 0x02202021\n\t.word 0xAFBF001C\n\t.word 0x0C00FF61\n\t.word 0x00A03021\n\t.word 0x8E020014\n\t.word 0x8E230014\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAE020014\n\t.word 0x8E020018\n\t.word 0x8E230018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAE020018\n\t.word 0x8E4202C8\n\t.word 0x8E24001C\n\t.word 0xAE020000\n\t.word 0x8E220004\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8E220008\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x8E02001C\n\t.word 0x8E23000C\n\t.word 0x00441021\n\t.word 0xAE02001C\n\t.word 0xAE03000C\n\t.word 0x96220010\n\t.word 0x00000000\n\t.word 0xA6020010\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
+typedef struct {
+    s32 m[4];
+    s16 unk10;
+    s16 unk12;
+    s32 t[3];
+} func_80194C20_view;
+
+extern MATRIX D_800F02C8;
+
+void func_80194C20(func_80194C20_view *arg0) {
+    func_80194C20_view *matrix = (func_80194C20_view *)&D_800F02C8;
+    s32 t2, m3;
+
+    ApplyMatrixLV(&D_800F02C8, (VECTOR *)&arg0->t[0], (VECTOR *)&arg0->t[0]);
+    arg0->t[0] += D_800F02C8.t[0];
+    arg0->t[1] += D_800F02C8.t[1];
+    t2 = D_800F02C8.t[2];
+    arg0->m[0] = matrix->m[0];
+    arg0->m[1] = matrix->m[1];
+    arg0->m[2] = matrix->m[2];
+    m3 = matrix->m[3];
+    arg0->t[2] += t2;
+    arg0->m[3] = m3;
+    arg0->unk10 = matrix->unk10;
+}
 
 extern void *func_800B3698(s32);
 extern void func_800B36B8(s32);
