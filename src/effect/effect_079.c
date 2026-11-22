@@ -3109,7 +3109,29 @@ void func_801B1D04(u8 *arg0) {
     arg0[0x29] = (u8)(arg0[0x29] + 1);
 }
 
-__asm__(".globl func_801B1E00\nfunc_801B1E00:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9243002C\n\t.word 0x24040002\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00438821\n\t.word 0x3C02801F\n\t.word 0x0C0680D8\n\t.word 0x2450A26C\n\t.word 0x10400027\n\t.word 0x2402D000\n\t.word 0xA6020092\n\t.word 0x2402E000\n\t.word 0xA6020094\n\t.word 0x24020200\n\t.word 0xA60200C6\n\t.word 0x96420026\n\t.word 0x02402021\n\t.word 0x34420008\n\t.word 0xA6420026\n\t.word 0x96220000\n\t.word 0x02002821\n\t.word 0x34420004\n\t.word 0x0C06C688\n\t.word 0xA6220000\n\t.word 0x02002021\n\t.word 0x240201F6\n\t.word 0xA60200A4\n\t.word 0xA60200A6\n\t.word 0x0C06830B\n\t.word 0xA60200A2\n\t.word 0x8A22001F\n\t.word 0x9A22001C\n\t.word 0x8A230023\n\t.word 0x9A230020\n\t.word 0xAA02007B\n\t.word 0xBA020078\n\t.word 0xAA03007F\n\t.word 0xBA03007C\n\t.word 0x9602007A\n\t.word 0x96030072\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA602007A\n\t.word 0x92420029\n\t.word 0x24030010\n\t.word 0xA64300B0\n\t.word 0x24420001\n\t.word 0xA2420029\n\t.L801B1EEC:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x108 */
+extern void func_801B1A20(u8 *, void *);
+
+void func_801B1E00(u8 *arg0) {
+    u8 *base = (u8 *)&D_800EF2D0 + arg0[0x2C] * 0x9C;
+    u8 *dst = (u8 *)&D_801EA26C;
+
+    if (func_801A0360(2) != 0) {
+        *(s16 *)(dst + 0x92) = -0x3000;
+        *(s16 *)(dst + 0x94) = -0x2000;
+        *(s16 *)(dst + 0xC6) = 0x200;
+        *(u16 *)(arg0 + 0x26) |= 8;
+        *(u16 *)base |= 4;
+        func_801B1A20(arg0, dst);
+        *(u16 *)(dst + 0xA4) = 0x1F6;
+        *(u16 *)(dst + 0xA6) = 0x1F6;
+        *(u16 *)(dst + 0xA2) = 0x1F6;
+        func_801A0C2C((u16 *)dst);
+        memcpy(dst + 0x78, base + 0x1C, 8);
+        *(u16 *)(dst + 0x7A) += *(u16 *)(dst + 0x72);
+        *(u16 *)(arg0 + 0xB0) = 0x10;
+        arg0[0x29]++;
+    }
+}
 
 extern void func_801AD5F8(u8 *, void *, s32, s32, s32, s32);
 extern void func_801ADF4C(void);
