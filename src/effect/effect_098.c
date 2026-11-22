@@ -2082,11 +2082,13 @@ s32 func_8019BA68(P5B9_Entity *a) {
 __asm__(".globl func_8019BB88\nfunc_8019BB88:\n\t.word 0x27BDFF88\n\t.word 0xAFB00070\n\t.word 0x00808021\n\t.word 0xAFBF0074\n\t.word 0x0C0641DD\n\t.word 0x27A40010\n\t.word 0x26040094\n\t.word 0x3C05801A\n\t.word 0x8602001C\n\t.word 0x24A5AABC\n\t.word 0xAFA20024\n\t.word 0x8602001E\n\t.word 0x27A60010\n\t.word 0xAFA20028\n\t.word 0x3C02801D\n\t.word 0x86030020\n\t.word 0x2442B1BC\n\t.word 0xAFA20058\n\t.word 0x0C066CAB\n\t.word 0xAFA3002C\n\t.word 0x8FBF0074\n\t.word 0x8FB00070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
 
 typedef struct {
-    u8 pad[0x26];
+    u8 pad[0x24];
+    u16 unk24;
     u16 unk26;
-    u8 pad2[1];
+    u8 unk28;
     u8 unk29;
 } UnkStruct29b;
+typedef void (*UnkStruct29bHandler)(UnkStruct29b *);
 
 void func_8019BBEC(UnkStruct29b *arg0) {
     arg0->unk26 |= 1;
@@ -2096,7 +2098,23 @@ void func_8019BBEC(UnkStruct29b *arg0) {
 void func_8019BC08(void) {
 }
 
-__asm__(".globl func_8019BC10\nfunc_8019BC10:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x3C02801A\n\t.word 0x2442BBEC\n\t.word 0xAFA20010\n\t.word 0x3C02801A\n\t.word 0x2442BC08\n\t.word 0xAFA20014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C064363\n\t.word 0x02002021\n\t.word 0x08066F25\n\t.word 0x24020002\n\t.L8019BC90:\n\t.word 0x00001021\n\t.L8019BC94:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+extern void func_8019BC08__clone(UnkStruct29b *arg0) __asm__("func_8019BC08");
+extern void func_80190D8C(u8 *arg0);
+
+s32 func_8019BC10(UnkStruct29b *arg0) {
+    UnkStruct29bHandler handlers[2] = { func_8019BBEC, func_8019BC08__clone };
+
+    handlers[arg0->unk29](arg0);
+    arg0->unk24++;
+    if (arg0->unk26 & EFFECT_FLAG_STOP) {
+        if (arg0->unk28 != 0) {
+            return 0;
+        }
+        func_80190D8C((u8 *)arg0);
+        return 2;
+    }
+    return 0;
+}
 
 void func_8019BCA8(UnkStruct29b *arg0) {
     arg0->unk26 |= 1;
