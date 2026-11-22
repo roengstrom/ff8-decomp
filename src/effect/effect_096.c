@@ -2672,7 +2672,40 @@ void func_8019FDB4(UnkStruct29b *arg0) {
 void func_8019FDD0(void) {
 }
 
-__asm__(".globl func_8019FDD8\nfunc_8019FDD8:\n\t.word 0x27BDFFA0\n\t.word 0xAFB20058\n\t.word 0x00809021\n\t.word 0x27A70010\n\t.word 0x3C02801A\n\t.word 0x24460810\n\t.word 0x24C80030\n\t.word 0xAFBF005C\n\t.word 0xAFB10054\n\t.word 0xAFB00050\n\t.L8019FE00:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0x0C0640AC\n\t.word 0x02402021\n\t.word 0x92420029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02402021\n\t.word 0x3C03E100\n\t.word 0x34630020\n\t.word 0x3C118010\n\t.word 0x3C028010\n\t.word 0x8C44A5E8\n\t.word 0x24020002\n\t.word 0x8E30A5F0\n\t.word 0x24844484\n\t.word 0x02002821\n\t.word 0xAE020000\n\t.word 0xAE030004\n\t.word 0x0C013561\n\t.word 0xAE000008\n\t.word 0x96420024\n\t.word 0x96430026\n\t.word 0x2610000C\n\t.word 0xAE30A5F0\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6420024\n\t.word 0x92420028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C064486\n\t.word 0x02402021\n\t.word 0x08067FB9\n\t.word 0x24020002\n\t.L8019FEE0:\n\t.word 0x00001021\n\t.L8019FEE4:\n\t.word 0x8FBF005C\n\t.word 0x8FB20058\n\t.word 0x8FB10054\n\t.word 0x8FB00050\n\t.word 0x27BD0060\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x128 */
+extern u32 D_801A0810[];
+extern s32 func_801902B0(EffectEntity *arg0);
+
+typedef struct {
+    u32 tag;
+    u32 code[2];
+} DrTpage;
+
+s32 func_8019FDD8(EffectEntity *arg0) {
+    u32 sp10[15];
+    u8 *ot;
+    DrTpage *p;
+    u32 tag;
+
+    tag = 2;
+    memcpy(sp10, D_801A0810, 0x3C);
+    func_801902B0(arg0);
+    ((EffectHandler *)sp10)[arg0->pc](arg0);
+    p = (DrTpage *)D_800FA5F0;
+    ot = (u8 *)D_800FA5E8 + 0x4484;
+    p->tag = tag;
+    p->code[0] = 0xE1000020;
+    p->code[1] = 0;
+    AddPrim(ot, p);
+    D_800FA5F0 = (s32)(p + 1);
+    arg0->unk024 = (s16)(arg0->unk024 + 1);
+    if (arg0->flags & 1) {
+        if (arg0->wait == 0) {
+            func_80191218((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 void func_8019FF00(void) {
 }

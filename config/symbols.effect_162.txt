@@ -30,3 +30,4 @@ func_801B5440 = 0x801B5440; // type:func
 func_801B5550 = 0x801B5550; // type:func
 func_801B556C = 0x801B556C; // type:func
 func_801B61C8 = 0x801B61C8; // type:func
+D_801EA238 = 0x801EA238; // size:0x8

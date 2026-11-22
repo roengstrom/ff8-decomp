@@ -305,13 +305,53 @@ void func_801A1D60(func_801A1D60_arg0 *arg0) {
     arg0->unk8 = dst;
 }
 
-__asm__(".globl func_801A1E38\nfunc_801A1E38:\n\t.word 0x27BDFFC8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFBF0034\n\t.word 0xAFBE0030\n\t.word 0xAFB7002C\n\t.word 0xAFB60028\n\t.word 0xAFB50024\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8CB60004\n\t.word 0x00009821\n\t.word 0x8ED20004\n\t.word 0x8EC20000\n\t.word 0x8E5E0000\n\t.word 0x26520004\n\t.word 0x1BC00024\n\t.word 0x24570010\n\t.L801A1E88:\n\t.word 0x8EC20004\n\t.word 0x8E430000\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAE820004\n\t.word 0x84510000\n\t.word 0x24420002\n\t.word 0xAE820004\n\t.word 0x2402FFFF\n\t.word 0x2631FFFF\n\t.word 0x12220014\n\t.word 0x26520004\n\t.word 0x0040A821\n\t.L801A1EBC:\n\t.word 0x8E820004\n\t.word 0x2631FFFF\n\t.word 0x84430000\n\t.word 0x24420002\n\t.word 0xAE820004\n\t.word 0x00038040\n\t.word 0x02038021\n\t.word 0x00108100\n\t.word 0x02F08021\n\t.word 0x26100010\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x0C068758\n\t.word 0x02802021\n\t.word 0x1635FFEF\n\t.word 0x00000000\n\t.L801A1F04:\n\t.word 0x26730001\n\t.word 0x027E102A\n\t.word 0x1440FFDE\n\t.word 0x00000000\n\t.L801A1F14:\n\t.word 0x8FBF0034\n\t.word 0x8FBE0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
+typedef struct {
+    /* 0x00 */ u8 *unk0;
+    /* 0x04 */ s32 *unk4;
+} func_801A1E38_Src;
+
+typedef struct {
+    /* 0x00 */ u8 pad00[4];
+    /* 0x04 */ func_801A1E38_Src *unk4;
+} func_801A1E38_Outer;
+
+
+void func_801A1E38(func_801A1D60_arg0 *arg0, func_801A1E38_Outer *arg1) {
+    func_801A1E38_Src *src = arg1->unk4;
+    s32 *offsets = src->unk4;
+    u8 *base = src->unk0 + 0x10;
+    s32 nGroups = *offsets++;
+    s32 i;
+    s32 n;
+    MATRIX *matrix;
+
+    for (i = 0; i < nGroups; i++) {
+        arg0->unk4 = (s16 *)((u8 *)src->unk4 + *offsets);
+        offsets++;
+        n = *arg0->unk4;
+        n--;
+        arg0->unk4++;
+        if (n != -1) {
+            s32 limit = -1;
+            do {
+                s32 index;
+
+                n--;
+                index = *arg0->unk4;
+                arg0->unk4++;
+                matrix = (MATRIX *)(base + index * 0x30 + 0x10);
+                SetRotMatrix(matrix);
+                SetTransMatrix(matrix);
+                func_801A1D60(arg0);
+            } while (n != limit);
+        }
+    }
+}
 
 extern void *func_800B3698(s32);
 extern void func_800B36B8(s32);
 extern void func_800BD1B4(void *, void *);
 extern void func_800BC420(u8 *);
-extern void func_801A1E38(void *, void *);
 extern u8 *D_801D16D0;
 
 void func_801A1F48(u8 *arg0) {
@@ -322,12 +362,12 @@ void func_801A1F48(u8 *arg0) {
 
     *(u8 **)((u8 *)prim + 8) = D_801D16D0 + 0x3EE8;
     func_800BD1B4(sp, mp);
-    func_801A1E38(prim, sp);
+    func_801A1E38(prim, (func_801A1E38_Outer *)sp);
     func_800BC420(sp);
     child = *(u8 **)(arg0 + 0x78);
     if (child != NULL) {
         func_800BD1B4(child, mp);
-        func_801A1E38(prim, child);
+        func_801A1E38(prim, (func_801A1E38_Outer *)child);
         func_800BC420(child);
     }
     func_800B36B8(0xC);

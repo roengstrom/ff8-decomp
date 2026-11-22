@@ -8,6 +8,8 @@
 #include "psxsdk/inline_c.h"
 #include "effect/lib/common.h"
 #include "psxsdk/libc.h"
+#include "battle.h"
+extern void effectZeroWords(void *dst, s32 size);
 extern void effectDrawSprite(EffectEntity *);
 extern void effectReleaseWait(EffectEntity *);
 
@@ -72,10 +74,55 @@ typedef struct {
     /* 0xA6 */ s16 unk0A6;
 } ShootWarpScratch; /* 0xA8 */
 
+typedef struct {
+    u8 pad000[0x60];
+    u32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    u32 unk70;
+    u8 pad074[0xD0 - 0x74];
+    s16 unkD0;
+} func_801A97F0_arg0;
+
+typedef struct {
+    u8 pad0[4];
+    s32 unk4;
+    u8 pad8[0xC];
+    s16 unk14;
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 pad1F;
+    s32 unk20;
+    s16 unk24;
+} func_801A97F0_arg2;
+
 static void func_801A990C(EffectMesh *mesh, u32 *ot, s32 otShift,
                         ShootWarpRender *render);
 
-__asm__(".globl func_801A97F0\nfunc_801A97F0:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB50024\n\t.word 0x00E0A821\n\t.word 0xAFB3001C\n\t.word 0x8FB30040\n\t.word 0xAFB40020\n\t.word 0x8FB40044\n\t.word 0xAFBF0028\n\t.word 0x0C0685DE\n\t.word 0x240500E0\n\t.word 0x3C028010\n\t.word 0x2442A5F0\n\t.word 0xAE02006C\n\t.word 0xAE020070\n\t.word 0x24020140\n\t.word 0xAE120060\n\t.word 0xAE110064\n\t.word 0xAE130068\n\t.word 0xA61400D0\n\t.word 0xA6220018\n\t.word 0x24020080\n\t.word 0xA222001C\n\t.word 0xA222001D\n\t.word 0xA222001E\n\t.word 0x2402FFFF\n\t.word 0xAE350004\n\t.word 0xA6200014\n\t.word 0xA6200016\n\t.word 0xA620001A\n\t.word 0xAE220020\n\t.word 0xA6200024\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xBC */
+void func_801A97F0(func_801A97F0_arg0 *arg0, u8 *arg1, func_801A97F0_arg2 *arg2, s32 arg3, void *arg4, s32 arg5) {
+    effectZeroWords(arg0, 224);
+    arg0->unk60 = (s32)arg1;
+    arg0->unk6C = (s32)&D_800FA5F0;
+    arg0->unk70 = (s32)&D_800FA5F0;
+    arg0->unk64 = (s32)arg2;
+    arg0->unk68 = (s32)arg4;
+    arg0->unkD0 = arg5;
+    arg2->unk18 = 320;
+    arg2->unk1C = 128;
+    arg2->unk1D = 128;
+    arg2->unk1E = 128;
+    arg2->unk4 = arg3;
+    arg2->unk14 = 0;
+    arg2->unk16 = 0;
+    arg2->unk1A = 0;
+    arg2->unk20 = -1;
+    arg2->unk24 = 0;
+}
 
 s32 func_801A98AC(s32 a) {
   register s32 cur asm("a1");

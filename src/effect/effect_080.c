@@ -2528,7 +2528,33 @@ s32 func_801B0138(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801B0220\nfunc_801B0220:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x2667001C\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9262002D\n\t.word 0x24140001\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C02CE58\n\t.word 0x00822021\n\t.word 0x3C04801E\n\t.L801B0280:\n\t.word 0x2484E1F8\n\t.word 0x3C05801B\n\t.word 0x24A50138\n\t.word 0x240600A0\n\t.word 0x0C0684E5\n\t.word 0x02603821\n\t.word 0x00008821\n\t.word 0x00408021\n\t.L801B02A0:\n\t.word 0x8A62001F\n\t.word 0x9A62001C\n\t.word 0x8A630023\n\t.word 0x9A630020\n\t.word 0xAA02005F\n\t.word 0xBA02005C\n\t.word 0xAA030063\n\t.word 0xBA030060\n\t.word 0x0C011F3D\n\t.word 0x26310001\n\t.word 0x9603005C\n\t.word 0x304207FF\n\t.word 0x2463FC00\n\t.word 0x00621821\n\t.word 0x0C011F3D\n\t.word 0xA603005C\n\t.word 0x9603005E\n\t.word 0x304207FF\n\t.word 0x2463FC00\n\t.word 0x00621821\n\t.word 0x0C011F3D\n\t.word 0xA603005E\n\t.word 0x96030060\n\t.word 0x304201FF\n\t.word 0x2463FF00\n\t.word 0x00621821\n\t.word 0xA6030060\n\t.word 0x1A20FFE4\n\t.word 0x26100008\n\t.word 0x26520001\n\t.word 0x0254102A\n\t.word 0x1440FFD8\n\t.word 0x3C04801E\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x128 */
+extern u8 *func_801A1394__b220(u8 *, void *, s32, u8 *) __asm__("func_801A1394");
+extern u8 D_801DE1F8[];
+
+void func_801B0220(u8 *arg0) {
+    s32 var_s1;
+    s32 var_s2;
+    s32 limit;
+    u8 *var_s0;
+    u8 *var_q;
+    u16 var_v1; // holds the biased offset before the random adjustment
+
+    func_800B3960(&D_800EF2D0[arg0[0x2D]], 0xF1, 0, (SVECTOR *)(arg0 + 0x1C));
+    var_s2 = 0;
+    limit = 1;
+    for (; var_s2 < limit; var_s2++) {
+        var_s0 = func_801A1394__b220(D_801DE1F8, func_801B0138, 0xA0, arg0);
+        var_s1 = 0;
+        do {
+            var_q = var_s0 + var_s1 * 8;
+            *(BlobUnaligned8 *)(var_q + 0x5C) = *(BlobUnaligned8 *)(arg0 + 0x1C);
+            *(u16 *)(var_q + 0x5C) = (var_v1 = *(u16 *)(var_q + 0x5C) - 0x400) + (rand() & 0x7FF);
+            *(u16 *)(var_q + 0x5E) = (var_v1 = *(u16 *)(var_q + 0x5E) - 0x400) + (rand() & 0x7FF);
+            *(u16 *)(var_q + 0x60) = (var_v1 = *(u16 *)(var_q + 0x60) - 0x100) + (rand() & 0x1FF);
+            var_s1++;
+        } while (var_s1 <= 0);
+    }
+}
 
 void func_801B0348(void *arg0) {
     (*(s16 *)((s8 *)(arg0) + (0x9C))) = 0x26;
@@ -2574,8 +2600,6 @@ typedef struct {
     u8 unk29;
 } func_801B0678_arg0;
 
-extern void func_801A1394(u8 *, void *, s32, u8 *);
-extern u8 D_801DE1F8[];
 extern void func_801B052C(void);
 
 void func_801B0678(func_801B0678_arg0 *arg0) {
