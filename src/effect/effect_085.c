@@ -3258,7 +3258,23 @@ void func_801B234C(u8 *arg0) {
 void func_801B2484(void) {
 }
 
-__asm__(".globl func_801B248C\nfunc_801B248C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x3C02801B\n\t.word 0x2442234C\n\t.word 0xAFA20010\n\t.word 0x3C02801B\n\t.word 0x24422484\n\t.word 0xAFA20014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0684E8\n\t.word 0x02002021\n\t.word 0x0806C944\n\t.word 0x24020002\n\t.L801B250C:\n\t.word 0x00001021\n\t.L801B2510:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+extern void func_801B234C__clone(EffectEntity *entity) __asm__("func_801B234C");
+extern void func_801B2484__clone(EffectEntity *entity) __asm__("func_801B2484");
+
+s32 func_801B248C(EffectEntity *entity) {
+    EffectHandler handlers[2] = { func_801B234C__clone, func_801B2484__clone };
+
+    handlers[entity->pc](entity);
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        func_801A13A0((u8 *)entity);
+        return 2;
+    }
+    return 0;
+}
 
 typedef struct {
     u8 pad0[3];
@@ -3456,7 +3472,15 @@ void func_801B28E4(u8 *arg0) {
 
 __asm__(".globl func_801B2910\nfunc_801B2910:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680D1\n\t.word 0x24040006\n\t.word 0x10400005\n\t.word 0x24030004\n\t.word 0x92020029\n\t.word 0xA603005C\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B2940:\n\t.word 0x8605001E\n\t.word 0x0C06C9F7\n\t.word 0x02002021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 
-__asm__(".globl func_801B2960\nfunc_801B2960:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x9482005C\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA482005C\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801B2994:\n\t.word 0x8485001E\n\t.word 0x0C06C9F7\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801B2960(u8 *arg0) {
+    s16 v = *(u16 *)(arg0 + 0x5C) - 1;
+
+    *(u16 *)(arg0 + 0x5C) = v;
+    if (v <= 0) {
+        arg0[0x29]++;
+    }
+    func_801B27DC(arg0, *(u16 *)(arg0 + 0x1E));
+}
 
 void func_801B29B0(u8 *a0) {
     extern void func_801B27DC(u8 *, s16);

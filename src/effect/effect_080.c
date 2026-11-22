@@ -2866,7 +2866,23 @@ void func_801B0678(func_801B0678_arg0 *arg0) {
 void func_801B0724(void) {
 }
 
-__asm__(".globl func_801B072C\nfunc_801B072C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x3C02801B\n\t.word 0x24420678\n\t.word 0xAFA20010\n\t.word 0x3C02801B\n\t.word 0x24420724\n\t.word 0xAFA20014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0684DB\n\t.word 0x02002021\n\t.word 0x0806C1EC\n\t.word 0x24020002\n\t.L801B07AC:\n\t.word 0x00001021\n\t.L801B07B0:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+extern void func_801B0678__clone(EffectEntity *entity) __asm__("func_801B0678");
+extern void func_801B0724__clone(EffectEntity *entity) __asm__("func_801B0724");
+
+s32 func_801B072C(EffectEntity *entity) {
+    EffectHandler handlers[2] = { func_801B0678__clone, func_801B0724__clone };
+
+    handlers[entity->pc](entity);
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        func_801A136C((u8 *)entity);
+        return 2;
+    }
+    return 0;
+}
 
 /** @brief Opcode handler: clear the screen tint. */
 void func_801B07C4(EffectEntity *entity) {
@@ -3146,7 +3162,7 @@ extern u8 D_801DE1F8[];
 extern u8 D_801F0004[];
 extern void func_801B2254(void);
 extern void func_801B0880(void);
-extern void func_801B072C(void);
+extern s32 func_801B072C(EffectEntity *entity);
 extern void func_801B03C4(void);
 extern void func_801B09B0(void);
 extern s32 func_801ADA58(u8 *);
