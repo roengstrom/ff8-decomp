@@ -2029,7 +2029,77 @@ void func_801A972C(void) {
 void func_801A9734(void) {
 }
 
-__asm__(".globl func_801A973C\nfunc_801A973C:\n\t.word 0x3C02801D\n\t.word 0x3C03801D\n\t.word 0x8C42746C\n\t.word 0x8C637480\n\t.word 0x8C4200CC\n\t.word 0x9066001B\n\t.word 0x90430010\n\t.word 0x8C440008\n\t.word 0x18600008\n\t.word 0x3C02801D\n\t.L801A9764:\n\t.word 0x90850000\n\t.word 0x00000000\n\t.word 0x10A60003\n\t.word 0x2463FFFF\n\t.word 0x1C60FFFB\n\t.word 0x24840018\n\t.L801A977C:\n\t.word 0x3C02801D\n\t.L801A9780:\n\t.word 0x8C427468\n\t.word 0x90860003\n\t.word 0x9442004A\n\t.word 0x90850002\n\t.word 0x00021A42\n\t.word 0x24020002\n\t.word 0x10620023\n\t.word 0x28620003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10620024\n\t.word 0x30C20004\n\t.word 0x0806A613\n\t.word 0x00000000\n\t.L801A97B8:\n\t.word 0x24020003\n\t.word 0x10620015\n\t.word 0x24020004\n\t.word 0x14620021\n\t.word 0x30C20004\n\t.word 0x3C02801D\n\t.word 0x8C427480\n\t.word 0x3C04800F\n\t.word 0x9043001B\n\t.word 0x2484D148\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x00441021\n\t.word 0x8C42001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400013\n\t.word 0x3C03801D\n\t.word 0x0806A61A\n\t.word 0x00000000\n\t.L801A9814:\n\t.word 0x30C20002\n\t.word 0x1440000E\n\t.word 0x3C03801D\n\t.word 0x0806A61A\n\t.word 0x00000000\n\t.L801A9828:\n\t.word 0x30A20008\n\t.word 0x14400009\n\t.word 0x3C03801D\n\t.word 0x0806A61A\n\t.word 0x00000000\n\t.L801A983C:\n\t.word 0x14400005\n\t.word 0x3C03801D\n\t.word 0x0806A61A\n\t.word 0x00000000\n\t.L801A984C:\n\t.word 0x14400006\n\t.word 0x3C03801D\n\t.L801A9854:\n\t.word 0x8C627484\n\t.word 0x00000000\n\t.word 0x84460002\n\t.word 0x0806A61D\n\t.word 0x00461021\n\t.L801A9868:\n\t.word 0x8C627484\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801A9874:\n\t.word 0x03E00008\n\t.word 0xAC627484"); /* 0x140 */
+typedef struct {
+    u8 pad[0x1C];
+    s32 field1C;
+    u8 rest[0xD0 - 0x20];
+} EntityStub973C;
+extern EntityStub973C D_800ED148__973C[] __asm__("D_800ED148");
+
+void func_801A973C(void) {
+    extern u8 *D_801D7468__973C __asm__("D_801D7468");
+    extern u8 *D_801D746C__973C __asm__("D_801D746C");
+    extern u8 *D_801D7480__973C __asm__("D_801D7480");
+    extern s32 D_801D7484__973C __asm__("D_801D7484");
+    u8 *block = *(u8 **)(D_801D746C__973C + 0xCC);
+    /* Register pins preserve the original branch-delay scheduling. */
+    register s32 key asm("$6") = *(u8 *)(D_801D7480__973C + 0x1B);
+    register s32 n asm("$3") = *(u8 *)(block + 0x10);
+    register u8 *rec asm("$4") = *(u8 **)(block + 8);
+    register s32 cur asm("$5");
+    register s32 a asm("$5");
+    register s32 b asm("$6");
+    register s32 mode asm("$3");
+    register s32 p asm("$2");
+    register s32 delta asm("$6");
+    register u32 modeWord asm("$2");
+
+    while (n > 0) {
+        cur = *rec;
+        if (cur == key) break;
+        n--;
+        rec += 0x18;
+    }
+    b = rec[3];
+    modeWord = *(u16 *)(D_801D7468__973C + 0x4A);
+    a = rec[2];
+    mode = modeWord >> 9;
+    switch (mode) {
+    case 4:
+        if (D_800ED148__973C[D_801D7480__973C[0x1B]].field1C & 0x2000) goto advance;
+        goto skip;
+    case 3: {
+        register s32 t asm("$2") = b & 2;
+        if (t) goto advance;
+        goto skip;
+    }
+    case 2: {
+        register s32 t asm("$2") = a & 8;
+        if (t) goto advance;
+        goto skip;
+    }
+    case 1: {
+        register s32 t asm("$2") = b & 4;
+        if (t) goto advance;
+        goto skip;
+    }
+    default: {
+        register s32 t asm("$2") = b & 4;
+        if (t) goto skip;
+        goto advance;
+    }
+    }
+advance:
+    p = D_801D7484__973C;
+    delta = *(s16 *)(p + 2);
+    D_801D7484__973C = p + delta;
+    goto end;
+skip:
+    p = D_801D7484__973C;
+    D_801D7484__973C = p + 4;
+end:
+    ;
+}
 
 void func_801A987C(void) {
     extern u8 *D_801D7468;
