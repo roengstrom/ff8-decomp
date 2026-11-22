@@ -1708,7 +1708,30 @@ void func_801A8F64(void *arg0) {
 void func_801A8F94(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA23C:\n\t.word func_801A8B84\n\t.word func_801A8C3C\n\t.word func_801A8CA8\n\t.word func_801A8D14\n\t.word func_801A8D4C\n\t.word func_801A8DA8\n\t.word func_801A8E50\n\t.word func_801A8F64\n\t.word func_801A8F94\n\t.section .text\n\t.globl func_801A8F9C\n\tfunc_801A8F9C:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0x27A70010\n\t.word 0x3C02801B\n\t.word 0x2446A23C\n\t.word 0x24C80020\n\t.word 0xAFBF003C\n\t.L801A8FBC:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x8CC20000\n\t.word 0x00000000\n\t.word 0xACE20000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068A52\n\t.word 0x02002021\n\t.word 0x0806A414\n\t.word 0x24020002\n\t.L801A904C:\n\t.word 0x00001021\n\t.L801A9050:\n\t.word 0x8FBF003C\n\t.word 0x8FB00038\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD4 + table */
+__asm__(".section .rodata\n\tD_801AA23C:\n\t.word func_801A8B84\n\t.word func_801A8C3C\n\t.word func_801A8CA8\n\t.word func_801A8D14\n\t.word func_801A8D4C\n\t.word func_801A8DA8\n\t.word func_801A8E50\n\t.word func_801A8F64\n\t.word func_801A8F94\n\t.section .text\n");
+
+typedef struct {
+    u8 pad000[0x24];
+    u16 unk24, unk26;
+    u8 unk28, unk29;
+} func_801A8F9C_arg0;
+
+extern s32 D_801AA23C[];
+
+s32 func_801A8F9C(func_801A8F9C_arg0 *arg0) {
+    s32 dispatch[9];
+
+    memcpy(dispatch, D_801AA23C, 0x24);
+    ((void (*)(func_801A8F9C_arg0 *))dispatch[arg0->unk29])(arg0);
+    arg0->unk24 += 1;
+    if (arg0->unk26 & 1) {
+        if (arg0->unk28 == 0) {
+            func_801A2948((u8 *)arg0);
+            return 2;
+        }
+    }
+    return 0;
+}
 
 extern void func_801A2970(u8 *, void *, s32, u8 *);
 extern u8 *func_801A2970__ret(u8 *, void *, s32, u8 *) __asm__("func_801A2970");

@@ -958,7 +958,9 @@ typedef struct { u32 unk0, unk4; } __attribute__((packed)) func_8019AB20_Pair;
 typedef struct {
     /* 0x00 */ u32 unk0;
     /* 0x04 */ u32 unk4;
-    /* 0x08 */ u8 pad8[0xC];
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ void *unk1C;
@@ -999,7 +1001,36 @@ s32 func_8019AB20(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019ABFC\nfunc_8019ABFC:\n\t.word 0x27BDFFB8\n\t.word 0xAFBF0044\n\t.word 0xAFB00040\n\t.word 0x8882000F\n\t.word 0x9882000C\n\t.word 0x88830013\n\t.word 0x98830010\n\t.word 0xABA20013\n\t.word 0xBBA20010\n\t.word 0xABA30017\n\t.word 0xBBA30014\n\t.word 0x24020001\n\t.word 0x3C05801A\n\t.word 0xAFA20024\n\t.word 0x3C02801A\n\t.word 0x2442DEF0\n\t.word 0x3C108010\n\t.word 0x8C830014\n\t.word 0x8CA53E14\n\t.word 0x27A60010\n\t.word 0xAFA2002C\n\t.word 0xAFA20030\n\t.word 0x8E02A5F0\n\t.word 0x24A50D94\n\t.word 0xAFA5003C\n\t.word 0x3C058019\n\t.word 0xAFA30020\n\t.word 0xAFA3001C\n\t.word 0xAFA30018\n\t.word 0x94830012\n\t.word 0x24840018\n\t.word 0x24A556E4\n\t.word 0xA7A00038\n\t.word 0xAFA20028\n\t.word 0x0C065879\n\t.word 0xA7A30034\n\t.word 0x8FA30028\n\t.word 0x10400004\n\t.word 0xAE03A5F0\n\t.word 0x3C02801A\n\t.word 0x08066B2A\n\t.word 0x00001021\n\t.L8019ACA4:\n\t.word 0x24020002\n\t.L8019ACA8:\n\t.word 0x8FBF0044\n\t.word 0x8FB00040\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
+s32 func_8019ABFC(u8 *arg0) {
+    func_8019AB20_Work sp10;
+    s32 result;
+    register s32 *gp asm("a1");
+    register s32 v asm("v1");
+
+    *(func_8019AB20_Pair *)&sp10.unk0 = *(func_8019AB20_Pair *)(arg0 + 0xC);
+    sp10.unk14 = 1;
+    v = *(s32 *)(arg0 + 0x14);
+    gp = (s32 *)&D_801A3E14;
+    sp10.unk2C = *gp + 0xD94;
+    sp10.unk1C = &D_8019DEF0;
+    sp10.unk20 = &D_8019DEF0;
+    sp10.unk10 = v;
+    sp10.unkC = v;
+    sp10.unk8 = v;
+    sp10.unk24 = *(u16 *)(arg0 + 0x12);
+    sp10.unk28 = 0;
+    sp10.unk18 = D_800FA5F0;
+
+    result = func_801961E4(arg0 + 0x18, &func_801956E4, &sp10);
+    D_800FA5F0 = sp10.unk18;
+    if (result) {
+        __asm__("lui $v0,0x801A"); // dead value emitted by the original compiler
+        result = 0;
+    } else {
+        result = 2;
+    }
+    return result;
+}
 
 __asm__(".globl func_8019ACBC\nfunc_8019ACBC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00E09821\n\t.word 0x3C04801A\n\t.word 0x24843D4C\n\t.word 0x3C05801A\n\t.word 0xAFBF0020\n\t.word 0x0C02CAA1\n\t.word 0x24A5AB20\n\t.word 0x10400008\n\t.word 0x24450018\n\t.word 0x8FA40038\n\t.word 0x240600D0\n\t.word 0xA450000C\n\t.word 0xA451000E\n\t.word 0xA4520010\n\t.word 0x0C065762\n\t.word 0xA4530012\n\t.L8019AD1C:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
 

@@ -1975,7 +1975,43 @@ void func_8019BBA0(void) {
 
 __asm__(".globl func_8019BBA8\nfunc_8019BBA8:\n\t.word 0x3C02801A\n\t.word 0x3C03801A\n\t.word 0x8C42758C\n\t.word 0x8C6375A0\n\t.word 0x8C4200CC\n\t.word 0x9066001B\n\t.word 0x90430010\n\t.word 0x8C440008\n\t.word 0x18600008\n\t.word 0x3C02801A\n\t.L8019BBD0:\n\t.word 0x90850000\n\t.word 0x00000000\n\t.word 0x10A60003\n\t.word 0x2463FFFF\n\t.word 0x1C60FFFB\n\t.word 0x24840018\n\t.L8019BBE8:\n\t.word 0x3C02801A\n\t.L8019BBEC:\n\t.word 0x8C427588\n\t.word 0x90860003\n\t.word 0x9442004A\n\t.word 0x90850002\n\t.word 0x00021A42\n\t.word 0x24020002\n\t.word 0x10620023\n\t.word 0x28620003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10620024\n\t.word 0x30C20004\n\t.word 0x08066F2E\n\t.word 0x00000000\n\t.L8019BC24:\n\t.word 0x24020003\n\t.word 0x10620015\n\t.word 0x24020004\n\t.word 0x14620021\n\t.word 0x30C20004\n\t.word 0x3C02801A\n\t.word 0x8C4275A0\n\t.word 0x3C04800F\n\t.word 0x9043001B\n\t.word 0x2484D148\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x00441021\n\t.word 0x8C42001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400013\n\t.word 0x3C03801A\n\t.word 0x08066F35\n\t.word 0x00000000\n\t.L8019BC80:\n\t.word 0x30C20002\n\t.word 0x1440000E\n\t.word 0x3C03801A\n\t.word 0x08066F35\n\t.word 0x00000000\n\t.L8019BC94:\n\t.word 0x30A20008\n\t.word 0x14400009\n\t.word 0x3C03801A\n\t.word 0x08066F35\n\t.word 0x00000000\n\t.L8019BCA8:\n\t.word 0x14400005\n\t.word 0x3C03801A\n\t.word 0x08066F35\n\t.word 0x00000000\n\t.L8019BCB8:\n\t.word 0x14400006\n\t.word 0x3C03801A\n\t.L8019BCC0:\n\t.word 0x8C6275A4\n\t.word 0x00000000\n\t.word 0x84460002\n\t.word 0x08066F38\n\t.word 0x00461021\n\t.L8019BCD4:\n\t.word 0x8C6275A4\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L8019BCE0:\n\t.word 0x03E00008\n\t.word 0xAC6275A4"); /* 0x140 */
 
-__asm__(".globl func_8019BCE8\nfunc_8019BCE8:\n\t.word 0x3C02801A\n\t.word 0x3C03801A\n\t.word 0x8C427588\n\t.word 0x8C63758C\n\t.word 0x9442004A\n\t.word 0x8C6500C0\n\t.word 0x00022242\n\t.word 0x24020002\n\t.word 0x10820013\n\t.word 0x28820003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10820018\n\t.word 0x3C02801A\n\t.word 0x08066F66\n\t.word 0x00000000\n\t.L8019BD28:\n\t.word 0x24020003\n\t.word 0x1482001A\n\t.word 0x3C02801A\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400020\n\t.word 0x30620002\n\t.word 0x14400019\n\t.word 0x3C03801A\n\t.word 0x08066F72\n\t.word 0x00000000\n\t.L8019BD58:\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400017\n\t.word 0x30620002\n\t.word 0x14400016\n\t.word 0x3C03801A\n\t.word 0x08066F6C\n\t.word 0x00000000\n\t.L8019BD7C:\n\t.word 0x906400D0\n\t.word 0x906200D1\n\t.word 0x00000000\n\t.word 0x1082000E\n\t.word 0x3C03801A\n\t.word 0x08066F6C\n\t.word 0x00000000\n\t.L8019BD98:\n\t.word 0x8C42758C\n\t.word 0x00000000\n\t.word 0x904200D0\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C03801A\n\t.L8019BDB0:\n\t.word 0x8C6275A4\n\t.word 0x00000000\n\t.word 0x84440002\n\t.word 0x08066F75\n\t.word 0x00441021\n\t.L8019BDC4:\n\t.word 0x3C03801A\n\t.L8019BDC8:\n\t.word 0x8C6275A4\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L8019BDD4:\n\t.word 0x03E00008\n\t.word 0xAC6275A4"); /* 0xF4 */
+extern u8 *D_801A7588__bce8 __asm__("D_801A7588");
+extern u8 *D_801A758C__bce8 __asm__("D_801A758C");
+extern s32 D_801A75A4__bce8 __asm__("D_801A75A4");
+
+void func_8019BCE8(void) {
+    register u8 *p64 asm("$3") = D_801A758C__bce8;
+    u8 *a1 = *(u8 **)(p64 + 0xC0);
+    register s32 p asm("$2");
+    u8 b;
+
+    switch (*(u16 *)(D_801A7588__bce8 + 0x4A) >> 9) {
+    case 3:
+        b = a1[1];
+        if ((b & 3) && (b & 2)) goto advance;
+        goto skip;
+    case 2:
+        b = a1[1];
+        if (!(b & 3)) goto skip;
+        if (b & 2) goto skip;
+        goto advance;
+    case 1:
+        if (p64[0xD0] == p64[0xD1]) goto skip;
+        goto advance;
+    default:
+        if (*(u8 *)(D_801A758C__bce8 + 0xD0) == 0) goto skip;
+        goto advance;
+    }
+advance:
+    p = D_801A75A4__bce8;
+    D_801A75A4__bce8 = p + *(s16 *)(p + 2);
+    goto end;
+skip:
+    p = D_801A75A4__bce8;
+    D_801A75A4__bce8 = p + 4;
+end:
+    ;
+}
 
 s32 func_8019BDDC(void) {
     s32 p, delta, q;
