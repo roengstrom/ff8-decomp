@@ -1355,7 +1355,59 @@ void func_801A8628(s32 arg0, s32 arg1) {
     func_801A81C8(arg0, arg1, 0);
 }
 
-__asm__(".globl func_801A868C\nfunc_801A868C:\n\t.word 0x27BDFFC8\n\t.word 0x3C038010\n\t.word 0x8C63A5E8\n\t.word 0x3C028010\n\t.word 0xAFB20018\n\t.word 0x8C52A5F0\n\t.word 0xAFB10014\n\t.word 0x00008821\n\t.word 0xAFB7002C\n\t.word 0x24170003\n\t.word 0xAFB60028\n\t.word 0x24160040\n\t.word 0xAFB50024\n\t.word 0x241500FF\n\t.word 0xAFB40020\n\t.word 0x241400F0\n\t.word 0xAFBF0030\n\t.word 0xAFB3001C\n\t.word 0xAFB00010\n\t.word 0x2473001C\n\t.word 0x2650000E\n\t.L801A86E0:\n\t.word 0x02602021\n\t.word 0x02402821\n\t.word 0xA217FFF5\n\t.word 0xA216FFF9\n\t.word 0xA215FFF6\n\t.word 0xA200FFF7\n\t.word 0xA200FFF8\n\t.word 0xA611FFFA\n\t.word 0xA600FFFC\n\t.word 0xA611FFFE\n\t.word 0x0C013561\n\t.word 0xA6140000\n\t.word 0x26100010\n\t.word 0x26310010\n\t.word 0x2A220140\n\t.word 0x1440FFF0\n\t.word 0x26520010\n\t.word 0x00008821\n\t.word 0x24170003\n\t.word 0x24160040\n\t.word 0x241500FF\n\t.word 0x24140140\n\t.word 0x2650000E\n\t.L801A873C:\n\t.word 0x02602021\n\t.word 0x02402821\n\t.word 0xA217FFF5\n\t.word 0xA216FFF9\n\t.word 0xA215FFF6\n\t.word 0xA200FFF7\n\t.word 0xA200FFF8\n\t.word 0xA600FFFA\n\t.word 0xA611FFFC\n\t.word 0xA614FFFE\n\t.word 0x0C013561\n\t.word 0xA6110000\n\t.word 0x26100010\n\t.word 0x26310010\n\t.word 0x2A2200F0\n\t.word 0x1440FFF0\n\t.word 0x26520010\n\t.word 0x3C028010\n\t.word 0xAC52A5F0\n\t.word 0x8FBF0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x12C */
+typedef struct {
+    /* 0x00 */ u8 pad00[3];
+    /* 0x03 */ u8 code;
+    /* 0x04 */ u8 r, g, b, semi;
+    /* 0x08 */ s16 x0, y0, x1, y1;
+} func_801A868C_Prim;
+
+void func_801A868C(void) {
+    func_801A868C_Prim *prim = (func_801A868C_Prim *)D_800FA5F0;
+    u32 *ot = &D_800FA5E8->frontOT[2];
+    s32 i = 0;
+    // The prim colours stay in registers across both loops in the original build.
+    register s32 code asm("$23") = 3;
+    register s32 semi asm("$22") = 0x40;
+    register s32 red asm("$21") = 0xFF;
+    register s32 edge asm("$20") = 0xF0;
+
+    do {
+        prim->code = code;
+        prim->semi = semi;
+        prim->r = red;
+        prim->g = 0;
+        prim->b = 0;
+        prim->x0 = i;
+        prim->y0 = 0;
+        prim->x1 = i;
+        prim->y1 = edge;
+        AddPrim(ot, prim);
+        prim++;
+        i += 0x10;
+    } while (i < 0x140);
+
+    i = 0;
+    code = 3;
+    semi = 0x40;
+    red = 0xFF;
+    edge = 0x140;
+    do {
+        prim->code = code;
+        prim->semi = semi;
+        prim->r = red;
+        prim->g = 0;
+        prim->b = 0;
+        prim->x0 = 0;
+        prim->y0 = i;
+        prim->x1 = edge;
+        prim->y1 = i;
+        AddPrim(ot, prim);
+        prim++;
+        i += 0x10;
+    } while (i < 0xF0);
+    D_800FA5F0 = (s32)prim;
+}
 
 __asm__(".globl func_801A87B8\nfunc_801A87B8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420020\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x0C069F7E\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A87F4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
 

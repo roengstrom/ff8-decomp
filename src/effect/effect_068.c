@@ -1055,7 +1055,26 @@ __asm__(".globl func_801A59B4\nfunc_801A59B4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801A5A1C\nfunc_801A5A1C:\n\t.word 0x27BDFFC8\n\t.word 0xAFB1002C\n\t.word 0x00808821\n\t.word 0x24050030\n\t.word 0x24060600\n\t.word 0xAFBF0030\n\t.word 0xAFB00028\n\t.word 0x86270066\n\t.word 0x27B00018\n\t.word 0x0C06900E\n\t.word 0xAFB00010\n\t.word 0x02002021\n\t.word 0x27A50020\n\t.word 0x97A20018\n\t.word 0x97A3001A\n\t.word 0x24420018\n\t.word 0x24630018\n\t.word 0xA7A20020\n\t.word 0x0C068FE9\n\t.word 0xA7A30022\n\t.word 0x3C04801E\n\t.word 0x2484DA68\n\t.word 0x3C05801A\n\t.word 0x24A53D54\n\t.word 0x24060058\n\t.word 0x0C068A5C\n\t.word 0x02203821\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
-__asm__(".globl func_801A5AB0\nfunc_801A5AB0:\n\t.word 0x27BDFFC0\n\t.word 0xAFB10034\n\t.word 0x00808821\n\t.word 0x24050030\n\t.word 0xAFB00030\n\t.word 0x27B00018\n\t.word 0xAFBF0038\n\t.word 0x86270066\n\t.word 0x24060600\n\t.word 0x0C06900E\n\t.word 0xAFB00010\n\t.word 0x02002021\n\t.word 0x27B00020\n\t.word 0x02002821\n\t.word 0x97A20018\n\t.word 0x97A3001A\n\t.word 0x24420018\n\t.word 0x24630018\n\t.word 0xA7A20020\n\t.word 0x0C068FE9\n\t.word 0xA7A30022\n\t.word 0x02002021\n\t.word 0x27A50028\n\t.word 0x97A20020\n\t.word 0x97A30022\n\t.word 0x24420058\n\t.word 0xA7A20028\n\t.word 0x0C068FE9\n\t.word 0xA7A3002A\n\t.word 0x3C02801E\n\t.word 0x8442AC08\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x96220026\n\t.word 0x92230029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6220026\n\t.word 0xA2230029\n\t.L801A5B50:\n\t.word 0x8FBF0038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
+extern void func_801A3FA4(u16 *, u16 *);
+extern void func_801A4038_a5ab0(u8 *, s32, s32, s16, u16 *) __asm__("func_801A4038");
+
+void func_801A5AB0(u8 *arg0) {
+    u16 sp18[2];
+    u16 sp20[2];
+    u16 sp28[2];
+
+    func_801A4038_a5ab0(arg0, 0x30, 0x600, *(s16 *)(arg0 + 0x66), sp18);
+    sp20[0] = sp18[0] + 0x18;
+    sp20[1] = sp18[1] + 0x18;
+    func_801A3FA4(sp18, sp20);
+    sp28[0] = sp20[0] + 0x58;
+    sp28[1] = sp20[1];
+    func_801A3FA4(sp20, sp28);
+    if (D_801DAC08 == 0) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        *(u8 *)(arg0 + 0x29) += 1;
+    }
+}
 
 void func_801A5B68(void) {
 }
