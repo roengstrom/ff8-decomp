@@ -508,7 +508,43 @@ void func_801A4510(void) {
 
 __asm__(".globl func_801A4568\nfunc_801A4568:\n\t.word 0x8FA90014\n\t.word 0x8FA80010\n\t.word 0x2522FFFF\n\t.word 0x00081B00\n\t.word 0x0062001A\n\t.word 0x00001812\n\t.word 0x00E63823\n\t.word 0x00000000\n\t.word 0x00E80018\n\t.word 0x00003812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00E2001A\n\t.word 0x00001012\n\t.word 0x00604821\n\t.word 0x3C03800F\n\t.word 0x00461021\n\t.word 0xA46202A0\n\t.word 0x24021000\n\t.word 0x00491023\n\t.word 0x48824000\n\t.word 0x948C0000\n\t.word 0x948D0002\n\t.word 0x948E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48894000\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x3C0A800E\n\t.word 0x254A3D78\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA54C0000\n\t.word 0xA54D0002\n\t.word 0xA54E0004\n\t.word 0x48824000\n\t.word 0x24840006\n\t.word 0x948C0000\n\t.word 0x948D0002\n\t.word 0x948E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48894000\n\t.word 0x24A50006\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x3C0A800E\n\t.word 0x254A3D70\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA54C0000\n\t.word 0xA54D0002\n\t.word 0xA54E0004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x140 */
 
-__asm__(".globl func_801A46A8\nfunc_801A46A8:\n\t.word 0x8FA80010\n\t.word 0x00E63823\n\t.word 0x00E80018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A46C4:\n\t.word 0x00021303\n\t.word 0x00461021\n\t.word 0x3C03800F\n\t.word 0xA46202A0\n\t.word 0x24021000\n\t.word 0x00481023\n\t.word 0x48824000\n\t.word 0x948C0000\n\t.word 0x948D0002\n\t.word 0x948E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48884000\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x3C09800E\n\t.word 0x25293D78\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA52C0000\n\t.word 0xA52D0002\n\t.word 0xA52E0004\n\t.word 0x48824000\n\t.word 0x24820006\n\t.word 0x944C0000\n\t.word 0x944D0002\n\t.word 0x944E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48884000\n\t.word 0x24A20006\n\t.word 0x944C0000\n\t.word 0x944D0002\n\t.word 0x944E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x3C09800E\n\t.word 0x25293D70\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA52C0000\n\t.word 0xA52D0002\n\t.word 0xA52E0004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x124 */
+#include "psxsdk/libgte.h"
+#include "psxsdk/inline_c.h"
+
+extern s16 D_800F02A0;
+extern SVECTOR D_800E3D70;
+extern SVECTOR D_800E3D78;
+
+void func_801A46A8(s16 *arg0, s16 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 v = (arg3 - arg2) * arg4;
+    register SVECTOR *out asm("$9");
+    s16 *dst = &D_800F02A0;
+    s32 inv;
+
+    if (v < 0) {
+        v += 0xFFF;
+    }
+    *dst = (v >> 12) + arg2;
+    inv = ONE - arg4;
+
+    gte_lddp(inv);
+    gte_ldsv((SVECTOR *)arg0);
+    gte_gpf1();
+    gte_lddp(arg4);
+    gte_ldsv((SVECTOR *)arg1);
+    gte_gpl1();
+    out = &D_800E3D78;
+    gte_stsv(out);
+
+    gte_lddp(inv);
+    gte_ldsv((SVECTOR *)(arg0 + 3));
+    gte_gpf1();
+    gte_lddp(arg4);
+    gte_ldsv((SVECTOR *)(arg1 + 3));
+    gte_gpl1();
+    out = &D_800E3D70;
+    gte_stsv(out);
+}
 
 extern u8 *D_801B1A60;
 extern void func_800BC420(void *);
