@@ -6,6 +6,7 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+#include "game.h"
 #include "input/gamepad.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
@@ -147,10 +148,45 @@ __asm__(".globl func_801A06E0\nfunc_801A06E0:\n\t.word 0x00002821\n\t.word 0x000
 
 __asm__(".globl func_801A0750\nfunc_801A0750:\n\t.word 0x00003021\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0x3C02800F\n\t.word 0x2445F2D0\n\t.word 0x3C02801B\n\t.word 0x8C47F5F0\n\t.L801A076C:\n\t.word 0x10C4000C\n\t.word 0x00000000\n\t.word 0x94A30000\n\t.word 0x00000000\n\t.word 0x30620002\n\t.word 0x10400007\n\t.word 0x3063FFFB\n\t.word 0xA4A30000\n\t.word 0x94E20020\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x00621825\n\t.word 0xA4A30000\n\t.L801A07A0:\n\t.word 0x24A5009C\n\t.word 0x24C60001\n\t.word 0x28C20003\n\t.word 0x1440FFEF\n\t.word 0x24E70004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
-__asm__(".globl func_801A07BC\nfunc_801A07BC:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801E\n\t.word 0xA202BAA4\n\t.word 0x0C0083E1\n\t.word 0x2610BAA4\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801E\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC62BAB8\n\t.word 0x3C03801E\n\t.word 0x24020014\n\t.word 0xAC62BABC\n\t.word 0x3C03801E\n\t.word 0x24020003\n\t.word 0xAC62BAC0\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
+typedef struct {
+    u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, bA, bB, bC, bD, bE, bF, b10;
+} func_801A07BC_Fields;
+typedef union {
+    u8 bytes[0x11];
+    func_801A07BC_Fields f;
+} func_801A07BC_Buf;
+extern func_801A07BC_Buf D_801DBAA4;
+extern s32 D_801DBAB8;
+extern s32 D_801DBABC;
+extern s32 D_801DBAC0;
 
-extern u8 D_801DBAA4[];
-extern s32 D_800FA5F0, D_801DBAB8, D_801DBABC, D_801DBAC0;
+void func_801A07BC(void) {
+    u8 v;
+
+    D_801DBAA4.f.b0 = getMenuString(0xB)[0x01];
+    D_801DBAA4.f.b1 = getMenuString(0xB)[0x02];
+    D_801DBAA4.f.b2 = getMenuString(0xB)[0x03];
+    D_801DBAA4.f.b3 = getMenuString(0xB)[0x04];
+    D_801DBAA4.f.b4 = getMenuString(0xB)[0x05];
+    D_801DBAA4.f.b5 = getMenuString(0xB)[0x06];
+    D_801DBAA4.f.b6 = getMenuString(0xB)[0x07];
+    D_801DBAA4.f.b7 = getMenuString(0xB)[0x08];
+    D_801DBAA4.f.b8 = getMenuString(0xB)[0x09];
+    D_801DBAA4.f.b9 = getMenuString(0xB)[0x0A];
+    D_801DBAA4.f.bA = getMenuString(0xB)[0x0B];
+    D_801DBAA4.f.bB = getMenuString(0xB)[0x0C];
+    D_801DBAA4.f.bC = getMenuString(0xB)[0x0D];
+    D_801DBAA4.f.bD = getMenuString(0xB)[0x0E];
+    D_801DBAA4.f.bE = getMenuString(0xB)[0x0F];
+    v = getMenuString(0xB)[0x10];
+    D_801DBAA4.f.b10 = 0;
+    D_801DBAB8 = 0xA;
+    D_801DBABC = 0x14;
+    D_801DBAC0 = 3;
+    D_801DBAA4.f.bF = v;
+}
+
+extern s32 D_800FA5F0;
 extern s32 func_8002C56C(s32, s32, s32, s32, u8 *, s32);
 
 void func_801A090C(u32 arg0) {
@@ -161,7 +197,7 @@ void func_801A090C(u32 arg0) {
     u32 v = arg0;
 
     for (i = 7; i >= 0; i--) {
-        buf[i] = D_801DBAA4[v & 0xF];
+        buf[i] = D_801DBAA4.bytes[v & 0xF];
         v >>= 4;
     }
     buf[8] = 0;
