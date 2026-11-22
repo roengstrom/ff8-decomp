@@ -1821,7 +1821,38 @@ void func_8019AA14(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_8019AB24\nfunc_8019AB24:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L8019AB6C:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x08066AFD\n\t.word 0xAC800110\n\t.L8019ABB8:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L8019ABE4:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C066A85\n\t.word 0x24840030\n\t.L8019ABF4:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+void func_8019AB24(u8 *arg0) {
+    u16 *table = *(u16 **)(arg0 + 0x110);
+
+    if (0 != table) {
+        if (*(s16 *)(arg0 + 0x132) != 0) {
+            s16 value = *(s16 *)(arg0 + 0x132) - 1;
+            *(s16 *)(arg0 + 0x132) = value;
+            if (value >= 1) {
+                return;
+            }
+            *(u16 *)(arg0 + 0x12C) = *(u16 *)(arg0 + 0x12C) + 1;
+        }
+        // Identical branches preserve the original load/store scheduling.
+        if (arg0) {
+            *(u16 *)(arg0 + 0x130) = table[*(u16 *)(arg0 + 0x12C) * 2];
+            *(u16 *)(arg0 + 0x132) = table[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+        } else {
+            *(u16 *)(arg0 + 0x130) = table[*(u16 *)(arg0 + 0x12C) * 2];
+            *(u16 *)(arg0 + 0x132) = table[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+        }
+        if (*(u16 *)(arg0 + 0x130) == 0xFF) {
+            *(u32 *)(arg0 + 0x110) = 0;
+            return;
+        }
+        if (*(u16 *)(arg0 + 0x130) == 0xFE) {
+            *(u16 *)(arg0 + 0x12C) = 0;
+            *(u16 *)(arg0 + 0x130) = table[0];
+            *(u16 *)(arg0 + 0x132) = table[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+        }
+        func_8019AA14(arg0 + 0x30, *(u16 *)(arg0 + 0x12E), *(u16 *)(arg0 + 0x130));
+    }
+}
 
 void func_8019AC04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 D_801AB048[];
