@@ -7,13 +7,13 @@
 #include "battle.h"
 #include "psxsdk/libc.h"
 #include "psxsdk/libgte.h"
+#include "game.h"
 
 extern void func_801A4078(u8 *, u8 *);
 
 
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0xAFB10014\n\t.word 0x24511D6C\n\t.word 0x02202021\n\t.word 0x3C05801D\n\t.word 0x24A51C9C\n\t.word 0x24060064\n\t.word 0x24070002\n\t.word 0x3C02801D\n\t.word 0xAC40144C\n\t.word 0x3C02801D\n\t.word 0xAFBF0018\n\t.word 0x0C02CA80\n\t.word 0xAC401450\n\t.word 0x02202021\n\t.word 0x3C05801B\n\t.word 0x24A5856C\n\t.word 0x24060064\n\t.word 0x0C0682CA\n\t.word 0x00003821\n\t.word 0x00402821\n\t.word 0x90A3002A\n\t.word 0x90A4002A\n\t.word 0xACB0000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x8E030004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x90420000\n\t.word 0x00031880\n\t.word 0xA0A2002C\n\t.word 0x02001021\n\t.word 0x8C420004\n\t.word 0x90A4002B\n\t.word 0x00621821\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x8C630008\n\t.word 0x000210C0\n\t.word 0x00431021\n\t.word 0x90420000\n\t.word 0xA0A00029\n\t.word 0xA0A2002D\n\t.word 0x8E020004\n\t.word 0x00000000\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0xA4A2005A\n\t.word 0x8E030004\n\t.word 0x90A2005A\n\t.word 0x90630011\n\t.word 0x2442FFFF\n\t.word 0xA0A2002F\n\t.word 0x90A2002F\n\t.word 0xA4A30058\n\t.word 0x84A30058\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x90A20058\n\t.word 0x00000000\n\t.word 0xA0A2002F\n\t.L801A0114:\n\t.word 0x92020001\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400006\n\t.word 0x3C04801B\n\t.word 0x0C030EF8\n\t.word 0x24848918\n\t.word 0x3C04801B\n\t.word 0x0C02EC21\n\t.word 0x24848A2C\n\t.L801A013C:\n\t.word 0x3C04801D\n\t.word 0x24841EDC\n\t.word 0x3C05801D\n\t.word 0x24A51D7C\n\t.word 0x24060058\n\t.word 0x24070004\n\t.word 0x3C08801D\n\t.word 0x3C02801B\n\t.word 0x24428A2C\n\t.word 0x3C03801D\n\t.word 0x34098000\n\t.word 0xAD02145C\n\t.word 0xAC621C84\n\t.word 0x00491021\n\t.word 0x3C03801D\n\t.word 0xAC621C8C\n\t.word 0x3C03801D\n\t.word 0xAD02145C\n\t.word 0xAC621C88\n\t.word 0x00491021\n\t.word 0x3C03801D\n\t.word 0xAD02145C\n\t.word 0x0C02CA80\n\t.word 0xAC621C90\n\t.word 0x3C04801D\n\t.word 0x24841C6C\n\t.word 0x3C05801D\n\t.word 0x24A5147C\n\t.word 0x240602A4\n\t.word 0x0C02CA80\n\t.word 0x24070003\n\t.word 0x02201021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1D4 */
 
-__asm__(".globl func_801A01D4\nfunc_801A01D4:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801D\n\t.word 0xA2021EEC\n\t.word 0x0C0083E1\n\t.word 0x26101EEC\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801D\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC621F00\n\t.word 0x3C03801D\n\t.word 0x24020014\n\t.word 0xAC621F04\n\t.word 0x3C03801D\n\t.word 0x24020003\n\t.word 0xAC621F08\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
 
 extern s32 D_801D1F00;
 extern s32 D_801D1F04;
@@ -21,6 +21,33 @@ extern u8 D_801D1EEC[];
 extern void *D_801D1C7C;
 extern s32 D_801D1F08;
 extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
+
+/** @brief Cache the hex digit glyphs and reset the debug text cursor. */
+void func_801A01D4(void) {
+    u8 last;
+
+    D_801D1EEC[0] = getMenuString(11)[1];
+    D_801D1EEC[1] = getMenuString(11)[2];
+    D_801D1EEC[2] = getMenuString(11)[3];
+    D_801D1EEC[3] = getMenuString(11)[4];
+    D_801D1EEC[4] = getMenuString(11)[5];
+    D_801D1EEC[5] = getMenuString(11)[6];
+    D_801D1EEC[6] = getMenuString(11)[7];
+    D_801D1EEC[7] = getMenuString(11)[8];
+    D_801D1EEC[8] = getMenuString(11)[9];
+    D_801D1EEC[9] = getMenuString(11)[10];
+    D_801D1EEC[10] = getMenuString(11)[11];
+    D_801D1EEC[11] = getMenuString(11)[12];
+    D_801D1EEC[12] = getMenuString(11)[13];
+    D_801D1EEC[13] = getMenuString(11)[14];
+    D_801D1EEC[14] = getMenuString(11)[15];
+    last = getMenuString(11)[16];
+    D_801D1EEC[16] = 0;
+    D_801D1F00 = 10;
+    D_801D1F04 = 20;
+    D_801D1F08 = 3;
+    D_801D1EEC[15] = last;
+}
 
 void func_801A0324(u32 value) {
     u8 *ot = (u8 *)D_800FA5E8->frontOT;

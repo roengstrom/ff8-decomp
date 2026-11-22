@@ -6,6 +6,7 @@
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
+#include "game.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -13,7 +14,6 @@ extern s32 rcos(s32);
 
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801F\n\t.word 0xAFB10014\n\t.word 0x2451BCF0\n\t.word 0x02202021\n\t.word 0x3C05801F\n\t.word 0x24A5BC20\n\t.word 0x24060064\n\t.word 0x24070002\n\t.word 0x3C02801F\n\t.word 0xAC40B130\n\t.word 0x3C02801F\n\t.word 0xAFBF0018\n\t.word 0x0C02CA80\n\t.word 0xAC40B134\n\t.word 0x02202021\n\t.word 0x3C05801B\n\t.word 0x24A5CF18\n\t.word 0x24060064\n\t.word 0x0C068328\n\t.word 0x00003821\n\t.word 0x00402821\n\t.word 0x90A3002A\n\t.word 0x90A4002A\n\t.word 0xACB0000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x8E030004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x90420000\n\t.word 0x00031880\n\t.word 0xA0A2002C\n\t.word 0x02001021\n\t.word 0x8C420004\n\t.word 0x90A4002B\n\t.word 0x00621821\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x8C630008\n\t.word 0x000210C0\n\t.word 0x00431021\n\t.word 0x90420000\n\t.word 0xA0A00029\n\t.word 0xA0A2002D\n\t.word 0x8E020004\n\t.word 0x00000000\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0xA4A2005A\n\t.word 0x8E030004\n\t.word 0x90A2005A\n\t.word 0x90630011\n\t.word 0x2442FFFF\n\t.word 0xA0A2002F\n\t.word 0x90A2002F\n\t.word 0xA4A30058\n\t.word 0x84A30058\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x90A20058\n\t.word 0x00000000\n\t.word 0xA0A2002F\n\t.L801A0114:\n\t.word 0x92020001\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400006\n\t.word 0x3C04801C\n\t.word 0x0C030EF8\n\t.word 0x248425B8\n\t.word 0x3C04801C\n\t.word 0x0C02EC21\n\t.word 0x248426E0\n\t.L801A013C:\n\t.word 0x3C04801F\n\t.word 0x2484BE60\n\t.word 0x3C05801F\n\t.word 0x24A5BD00\n\t.word 0x24060058\n\t.word 0x24070004\n\t.word 0x3C08801F\n\t.word 0x3C02801C\n\t.word 0x244226E0\n\t.word 0x3C03801F\n\t.word 0x3409D000\n\t.word 0xAD02B140\n\t.word 0xAC62BC08\n\t.word 0x00491021\n\t.word 0x3C03801F\n\t.word 0xAC62BC10\n\t.word 0x3C03801F\n\t.word 0xAD02B140\n\t.word 0xAC62BC0C\n\t.word 0x00491021\n\t.word 0x3C03801F\n\t.word 0xAD02B140\n\t.word 0x0C02CA80\n\t.word 0xAC62BC14\n\t.word 0x3C04801F\n\t.word 0x2484BF30\n\t.word 0x3C05801F\n\t.word 0x24A5BE70\n\t.word 0x2406003C\n\t.word 0x0C02CA80\n\t.word 0x24070003\n\t.word 0x3C04801F\n\t.word 0x2484BBF0\n\t.word 0x3C05801F\n\t.word 0x24A5B400\n\t.word 0x240602A4\n\t.word 0x0C02CA80\n\t.word 0x24070003\n\t.word 0x3C04801F\n\t.word 0x24840840\n\t.word 0x3C05801F\n\t.word 0x24A5F760\n\t.word 0x240601B0\n\t.word 0x0C02CA80\n\t.word 0x2407000A\n\t.word 0x3C04801F\n\t.word 0x2484F750\n\t.word 0x3C05801F\n\t.word 0x24A5C550\n\t.word 0x24060080\n\t.word 0x0C02CA80\n\t.word 0x24070064\n\t.word 0x3C04801F\n\t.word 0x2484B3D0\n\t.word 0x3C05801F\n\t.word 0x24A5B150\n\t.word 0x24060040\n\t.word 0x0C02CA80\n\t.word 0x2407000A\n\t.word 0x02201021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x244 */
 
-__asm__(".globl func_801A0244\nfunc_801A0244:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801F\n\t.word 0xA2020850\n\t.word 0x0C0083E1\n\t.word 0x26100850\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801F\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC620864\n\t.word 0x3C03801F\n\t.word 0x24020014\n\t.word 0xAC620868\n\t.word 0x3C03801F\n\t.word 0x24020003\n\t.word 0xAC62086C\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
 
 extern u8 D_801F0850[];
 extern s32 D_801EBC00;
@@ -21,6 +21,33 @@ extern s32 D_801F0864;
 extern s32 D_801F0868;
 extern s32 D_801F086C;
 extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
+
+/** @brief Cache the hex digit glyphs and reset the debug text cursor. */
+void func_801A0244(void) {
+    u8 last;
+
+    D_801F0850[0] = getMenuString(11)[1];
+    D_801F0850[1] = getMenuString(11)[2];
+    D_801F0850[2] = getMenuString(11)[3];
+    D_801F0850[3] = getMenuString(11)[4];
+    D_801F0850[4] = getMenuString(11)[5];
+    D_801F0850[5] = getMenuString(11)[6];
+    D_801F0850[6] = getMenuString(11)[7];
+    D_801F0850[7] = getMenuString(11)[8];
+    D_801F0850[8] = getMenuString(11)[9];
+    D_801F0850[9] = getMenuString(11)[10];
+    D_801F0850[10] = getMenuString(11)[11];
+    D_801F0850[11] = getMenuString(11)[12];
+    D_801F0850[12] = getMenuString(11)[13];
+    D_801F0850[13] = getMenuString(11)[14];
+    D_801F0850[14] = getMenuString(11)[15];
+    last = getMenuString(11)[16];
+    D_801F0850[16] = 0;
+    D_801F0864 = 10;
+    D_801F0868 = 20;
+    D_801F086C = 3;
+    D_801F0850[15] = last;
+}
 
 
 void func_801A0394(u32 arg0) {
