@@ -3492,7 +3492,39 @@ void func_801B2CA4(void) {
     D_801E849C += 4;
 }
 
-__asm__(".globl func_801B2D6C\nfunc_801B2D6C:\n\t.word 0x27BDFFE8\n\t.word 0x3C07801F\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E04849C\n\t.word 0x8CE58498\n\t.word 0xAFBF0014\n\t.word 0x84820002\n\t.word 0x00000000\n\t.word 0xACA200B8\n\t.word 0x84880004\n\t.word 0x84820006\n\t.word 0x84830008\n\t.word 0x00021200\n\t.word 0x00033400\n\t.word 0x01021025\n\t.word 0x00461025\n\t.word 0xACA200BC\n\t.word 0x3C020200\n\t.word 0x8488000A\n\t.word 0x8CA300CC\n\t.word 0x8486000C\n\t.word 0x8484000E\n\t.word 0x00621824\n\t.word 0x3C023800\n\t.word 0x00621825\n\t.word 0x2402001A\n\t.word 0xA0A2001C\n\t.word 0x00061200\n\t.word 0x00043400\n\t.word 0x01021025\n\t.word 0xACA300CC\n\t.word 0x8CE38498\n\t.word 0x00461025\n\t.word 0xACA200C0\n\t.word 0x3C02801F\n\t.word 0xA0600018\n\t.word 0x8C428480\n\t.word 0x00000000\n\t.word 0x90440042\n\t.word 0x0C068453\n\t.word 0x00000000\n\t.word 0x8E02849C\n\t.word 0x00000000\n\t.word 0x24420010\n\t.word 0xAE02849C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+void func_801B2D6C(void) {
+    typedef struct { u8 pad[0xC0]; s32 unkC0; } func_801B2D6C_C0;
+    s32 t0;
+    s32 t1;
+    s32 v0;
+    s32 cc;
+    u8 *new_var;
+    extern s32 D_801E849C;
+    extern u8 *D_801E8498__p __asm__("D_801E8498");
+    extern u8 *D_801E8480__p __asm__("D_801E8480");
+    extern void func_801A114C(s32);
+    u8 *dst = D_801E8498__p;
+    u8 *src = (u8 *)D_801E849C;
+
+    *((s32 *) (dst + 0xB8)) = *((s16 *) (src + 2));
+    t0 = *((s16 *) (src + 4));
+    v0 = (*((s16 *) (src + 6))) << 8;
+    new_var = src;
+    t1 = (*((s16 *) (src + 8))) << 16;
+    *((s32 *) (dst + 0xBC)) = (t0 | v0) | t1;
+    t0 = *((s16 *) (src + 0xA));
+    cc = ((*((s32 *) (dst + 0xCC))) & 0x02000000) | 0x38000000;
+    v0 = (*((s16 *) (new_var + 0xC))) << 8;
+    t1 = (*((s16 *) (src + 0xE))) << 16;
+    *((s32 *) (dst + 0xCC)) = cc;
+    { s32 tmp = v0; v0 = t0 | tmp; }
+    *((u8 *) (dst + 0x1C)) = 0x1A;
+    *((s32 *) (dst + 0xCC)) = cc;
+    ((func_801B2D6C_C0 *) dst)->unkC0 = v0 | t1;
+    D_801E8498__p[0x18] = 0;
+    func_801A114C(*((u8 *) (D_801E8480__p + 0x42)));
+    D_801E849C = D_801E849C + 0x10;
+}
 
 void func_801B2E38(void) {
 }
