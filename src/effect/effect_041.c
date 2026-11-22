@@ -1430,7 +1430,24 @@ void func_801AB37C(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801AB3D4\nfunc_801AB3D4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9243002D\n\t.word 0x3C04801E\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00438021\n\t.word 0x96020000\n\t.word 0x24912BCC\n\t.word 0xAE2200A4\n\t.word 0x96020000\n\t.word 0x8E030074\n\t.word 0x34421000\n\t.word 0xA6020000\n\t.word 0x90630000\n\t.word 0x24020006\n\t.word 0x10620022\n\t.word 0x02002021\n\t.word 0x0C030AAC\n\t.word 0x2405001A\n\t.word 0x9602000E\n\t.word 0x3C046666\n\t.word 0x24420800\n\t.word 0x30420FFF\n\t.word 0xA602000E\n\t.word 0x8623008C\n\t.word 0x8602001C\n\t.word 0x34846667\n\t.word 0x00621823\n\t.word 0x00640018\n\t.word 0x00031FC3\n\t.word 0x00003010\n\t.word 0x00061083\n\t.word 0x00431023\n\t.word 0x86230090\n\t.word 0xA6220094\n\t.word 0x86020020\n\t.word 0x00000000\n\t.word 0x00621823\n\t.word 0x00640018\n\t.word 0x2402000A\n\t.word 0x00031FC3\n\t.word 0xA62200B2\n\t.word 0x00003010\n\t.word 0x00061083\n\t.word 0x00431023\n\t.word 0xA6220098\n\t.word 0x92420029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2420029\n\t.L801AB4C4:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x10C */
+extern u8 D_800EF2D0__b3d4[] __asm__("D_800EF2D0");
+extern u8 D_801E2BCC__b3d4[] __asm__("D_801E2BCC");
+
+void func_801AB3D4(u8 *arg0) {
+    u8 *g = D_801E2BCC__b3d4;
+    u8 *slot = &D_800EF2D0__b3d4[arg0[0x2D] * 0x9C];
+
+    *(u32 *)(g + 0xA4) = *(u16 *)slot;
+    *(u16 *)slot |= 0x1000;
+    if (**(u8 **)(slot + 0x74) != 6) {
+        func_800C2AB0(slot, 0x1A);
+        *(u16 *)(slot + 0xE) = (*(u16 *)(slot + 0xE) + 0x800) & 0xFFF;
+        *(s16 *)(g + 0x94) = (*(s16 *)(g + 0x8C) - *(s16 *)(slot + 0x1C)) / 10;
+        *(s16 *)(g + 0x98) = (*(s16 *)(g + 0x90) - *(s16 *)(slot + 0x20)) / 10;
+        *(u16 *)(g + 0xB2) = 10;
+        arg0[0x29] = arg0[0x29] + 1;
+    }
+}
 
 typedef struct {
     u8 pad[0x8C];
