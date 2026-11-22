@@ -1377,7 +1377,54 @@ s32 func_801A8940(func_801A8940_Particle *particle, func_801A8940_Step *step) {
     return 1;
 }
 
-__asm__(".globl func_801A89EC\nfunc_801A89EC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E42F168\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x0806A2AF\n\t.word 0x00000000\n\t.L801A8A3C:\n\t.word 0x02202021\n\t.word 0x0C069F6E\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C06A250\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C069D6C\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C069FAB\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806A2AF\n\t.word 0xA62201CA\n\t.L801A8A84:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x0806A2AF\n\t.word 0xA62201CC\n\t.L801A8A98:\n\t.word 0x0C06AD1D\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E43F168\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A8ABC:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+typedef struct {
+    u8 pad000[0x16];
+    u16 unk16;
+    u8 pad018[0x224 - 0x18];
+    void **steps;
+} func_801A89EC_bank;
+
+typedef struct {
+    u8 pad000[0x170];
+    void *stream;
+    u8 pad174[0x1CA - 0x174];
+    s16 unk1CA;
+    s16 unk1CC;
+    u8 pad1CE[0x1D6 - 0x1CE];
+    u8 unk1D6;
+    u8 inUse;
+} func_801A89EC_arg0;
+
+extern func_801A89EC_bank *D_801DF168__u12b __asm__("D_801DF168");
+extern void func_801A7DB8__u12b(func_801A89EC_arg0 *, void *) __asm__("func_801A7DB8");
+extern s32 func_801A8940__u12b(func_801A89EC_arg0 *, void *) __asm__("func_801A8940");
+extern void func_801A75B0__u12b(func_801A89EC_arg0 *, void *) __asm__("func_801A75B0");
+extern void func_801A7EAC__u12b(func_801A89EC_arg0 *, void *) __asm__("func_801A7EAC");
+extern void func_801AB474__u12b(func_801A89EC_arg0 *) __asm__("func_801AB474");
+
+void func_801A89EC(func_801A89EC_arg0 *p) {
+    s16 phase = p->unk1CC;
+    void *step = D_801DF168__u12b->steps[p->unk1D6];
+
+    switch (phase) {
+    case 0:
+        func_801A7DB8__u12b(p, step);
+        if (func_801A8940__u12b(p, step) == 0) {
+            func_801A75B0__u12b(p, step);
+            func_801A7EAC__u12b(p, step);
+            p->unk1CA++;
+        } else {
+            p->stream = NULL;
+            p->unk1CC++;
+        }
+        break;
+    case 1:
+        func_801AB474__u12b(p);
+        p->inUse = 0;
+        D_801DF168__u12b->unk16--;
+        break;
+    }
+}
 
 typedef struct {
     u8 pad[8];

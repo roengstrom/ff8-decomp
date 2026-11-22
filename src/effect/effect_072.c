@@ -1547,6 +1547,17 @@ void func_801A8884(u8 *arg0) {
 ; /* 0x54 */
 
 
+void func_801A88D8(EffectEntity *arg0) {
+    s32 i;
+
+    if (*(s16 *)((u8 *)D_801A8F68 + 0x48) == 1) {
+        for (i = 0; i < arg0->animSet->anims[arg0->unk02A].unk010; i++) {
+            func_800BFE1C(&arg0->animSet->anims[arg0->unk02A].parts[i]);
+        }
+        arg0->pc++;
+    }
+}
+
 void func_801A89B4(u8 *arg0) {
     extern void *D_801A8F68;
 
