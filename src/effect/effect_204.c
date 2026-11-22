@@ -865,7 +865,48 @@ void func_80193768(void) {
 void func_80193874(void) {
 }
 
-__asm__(".globl func_8019387C\nfunc_8019387C:\n\t.word 0x3C02801B\n\t.word 0x3C03801B\n\t.word 0x8C44497C\n\t.word 0x8C634970\n\t.word 0x9082001B\n\t.word 0x8485005E\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420060\n\t.word 0x8C8300A0\n\t.word 0x8C420064\n\t.word 0x84660000\n\t.word 0x8C430000\n\t.word 0x30C21000\n\t.word 0x84670002\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x84620008\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x244200FF\n\t.L801938DC:\n\t.word 0x00021203\n\t.word 0x00A21021\n\t.word 0x08064E3C\n\t.word 0xA4820094\n\t.L801938EC:\n\t.word 0xA4850094\n\t.L801938F0:\n\t.word 0x84850062\n\t.word 0x30C20800\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x8462000A\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x244200FF\n\t.L8019391C:\n\t.word 0x00021203\n\t.word 0x00A21021\n\t.word 0x08064E4C\n\t.word 0xA4820096\n\t.L8019392C:\n\t.word 0xA4850096\n\t.L80193930:\n\t.word 0x84850066\n\t.word 0x30C20400\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x8462000C\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x244200FF\n\t.L8019395C:\n\t.word 0x00021203\n\t.word 0x00A21021\n\t.word 0x08064E5C\n\t.word 0xA4820098\n\t.L8019396C:\n\t.word 0xA4850098\n\t.L80193970:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xFC */
+void func_8019387C(void) {
+    s32 temp_a1;
+    s32 temp_a2;
+    s32 temp_a3;
+    s32 temp_v1;
+    s32 var_v0;
+    u8 *p = D_801B497C;
+
+    temp_a1 = *(s16 *)(p + 0x5E);
+    temp_a2 = *(s16 *)(*(u32 *)(p + 0xA0));
+    temp_v1 = *(u32 *)(*(u32 *)(*(u32 *)((*(u8 *)(p + 0x1B) << 2) + 0x60 + D_801B4970) + 0x64));
+    temp_a3 = *(s16 *)(temp_v1 + 2);
+    if (temp_a2 & 0x1000) {
+        var_v0 = *(s16 *)(temp_v1 + 8) * temp_a3;
+        if (var_v0 < 0) {
+            var_v0 += 0xFF;
+        }
+        *(s16 *)(p + 0x94) = temp_a1 + (var_v0 >> 8);
+    } else {
+        *(s16 *)(p + 0x94) = temp_a1;
+    }
+    temp_a1 = *(s16 *)(p + 0x62);
+    if (temp_a2 & 0x800) {
+        var_v0 = *(s16 *)(temp_v1 + 0xA) * temp_a3;
+        if (var_v0 < 0) {
+            var_v0 += 0xFF;
+        }
+        *(s16 *)(p + 0x96) = temp_a1 + (var_v0 >> 8);
+    } else {
+        *(s16 *)(p + 0x96) = temp_a1;
+    }
+    temp_a1 = *(s16 *)(p + 0x66);
+    if (temp_a2 & 0x400) {
+        var_v0 = *(s16 *)(temp_v1 + 0xC) * temp_a3;
+        if (var_v0 < 0) {
+            var_v0 += 0xFF;
+        }
+        *(s16 *)(p + 0x98) = temp_a1 + (var_v0 >> 8);
+    } else {
+        *(s16 *)(p + 0x98) = temp_a1;
+    }
+}
 
 void func_80193978(void) {
     s16 *p = *(s16 **)0x801B497C;
