@@ -530,7 +530,27 @@ void func_801A8194(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     }
 }
 
-__asm__(".globl func_801A8240\nfunc_801A8240:\n\t.word 0x27BDFFC8\n\t.word 0xAFB40020\n\t.word 0x00A0A021\n\t.word 0xAFB60028\n\t.word 0x00C0B021\n\t.word 0xAFB7002C\n\t.word 0x00E0B821\n\t.word 0xAFB3001C\n\t.word 0x24930008\n\t.word 0xAFB20018\n\t.word 0x26920004\n\t.word 0xAFB10014\n\t.word 0x2491000C\n\t.word 0xAFBF0030\n\t.word 0xAFB50024\n\t.word 0xAFB00010\n\t.word 0x8C950004\n\t.L801A8284:\n\t.word 0x9630FFFE\n\t.word 0x00000000\n\t.word 0x00108400\n\t.word 0x00108483\n\t.word 0x02178021\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x0C00FB8D\n\t.word 0x00408021\n\t.word 0x8623FFFE\n\t.word 0x00000000\n\t.word 0x00760018\n\t.word 0x00004812\n\t.word 0x86630000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001812\n\t.word 0x00092303\n\t.word 0x00000000\n\t.word 0x00900018\n\t.word 0x00004812\n\t.word 0x00691823\n\t.word 0x00031B03\n\t.word 0xA6830000\n\t.word 0x86630000\n\t.word 0x00000000\n\t.word 0x00700018\n\t.word 0x00001812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00820018\n\t.word 0x26B5FFFF\n\t.word 0x26730008\n\t.word 0x26940008\n\t.word 0x00004812\n\t.word 0x00691021\n\t.word 0x00021303\n\t.word 0xA642FFFE\n\t.word 0x96220000\n\t.word 0x26310008\n\t.word 0xA6420000\n\t.word 0x16A0FFD5\n\t.word 0x26520008\n\t.word 0x8FBF0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x124 */
+typedef struct { s16 x; u16 angle; u16 unk4; s16 pad; } func_801A8240_Src;
+typedef struct { s16 x; s16 y; u16 unk4; s16 pad; } func_801A8240_Dst;
+
+void func_801A8240(u8 *arg0, func_801A8240_Dst *arg1, s32 arg2, s32 arg3) {
+    func_801A8240_Src *src = (func_801A8240_Src *)(arg0 + 8);
+    s32 n = *(s32 *)(arg0 + 4);
+
+    do {
+        s32 a = ((s32)(s16)src->angle >> 2) + arg3;
+        s32 sin = rsin(a);
+        s32 cos = rcos(a);
+        s32 len = (s32)(s16)src->angle * arg2 >> 12;
+
+        arg1->x = (src->x * cos - len * sin) >> 12;
+        arg1->y = (src->x * sin + len * cos) >> 12;
+        arg1->unk4 = src->unk4;
+        src++;
+        arg1++;
+        n--;
+    } while (n != 0);
+}
 
 extern s16 D_800E3D70[];
 extern s16 D_800E3D78[];

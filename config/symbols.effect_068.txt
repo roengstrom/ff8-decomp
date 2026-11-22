@@ -190,3 +190,7 @@ func_801AA00C = 0x801AA00C; // type:func
 func_801AA040 = 0x801AA040; // type:func
 func_801AA054 = 0x801AA054; // type:func
 func_801AA084 = 0x801AA084; // type:func
+D_801D6CA8 = 0x801D6CA8; // type:u16 size:0x22
+D_801D6CCC = 0x801D6CCC; // type:u16 size:0x22
+D_801D6CF0 = 0x801D6CF0; // type:u16 size:0x44
+D_801D6D38 = 0x801D6D38; // type:s16 size:0x44
