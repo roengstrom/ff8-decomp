@@ -2239,7 +2239,36 @@ void func_801A9E60(void) {
 }
 
 
-__asm__(".globl func_801A9EB0\nfunc_801A9EB0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x8E027024\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C068477\n\t.word 0x00000000\n\t.word 0x3C03801B\n\t.word 0x8E077024\n\t.word 0x8C667020\n\t.word 0x8C45005C\n\t.word 0x8CC3005C\n\t.word 0x84E40004\n\t.word 0x00A31823\n\t.word 0x0064001A\n\t.word 0x14800002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A9EFC:\n\t.word 0x2401FFFF\n\t.word 0x14810004\n\t.word 0x3C018000\n\t.word 0x14610002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A9F14:\n\t.word 0x00001812\n\t.word 0x00000000\n\t.word 0xACC30074\n\t.word 0x8C450060\n\t.word 0x8CC30060\n\t.word 0x00000000\n\t.word 0x00A31823\n\t.word 0x0064001A\n\t.word 0x14800002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A9F40:\n\t.word 0x2401FFFF\n\t.word 0x14810004\n\t.word 0x3C018000\n\t.word 0x14610002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A9F58:\n\t.word 0x00001812\n\t.word 0x00000000\n\t.word 0xACC30078\n\t.word 0x8C430064\n\t.word 0x8CC20064\n\t.word 0x00000000\n\t.word 0x00621823\n\t.word 0x0064001A\n\t.word 0x14800002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A9F84:\n\t.word 0x2401FFFF\n\t.word 0x14810004\n\t.word 0x3C018000\n\t.word 0x14610002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A9F9C:\n\t.word 0x00002012\n\t.word 0x24E70006\n\t.word 0xAE077024\n\t.word 0xACC4007C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
+typedef struct {
+    u8 pad0[0x5C];
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    u8 pad1[0x74 - 0x68];
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+} func_801A9EB0_State;
+
+extern s32 func_801A11DC__9EB0(s16) __asm__("func_801A11DC");
+extern u8 *D_801B7020__9EB0 __asm__("D_801B7020");
+extern s32 D_801B7024__9EB0 __asm__("D_801B7024");
+
+void func_801A9EB0(void) {
+    s32 new_var2;
+    func_801A9EB0_State *src = (func_801A9EB0_State *)func_801A11DC__9EB0(*(s16 *)(D_801B7024__9EB0 + 2));
+    s32 new_var;
+    u8 *script = (u8 *)D_801B7024__9EB0;
+    s16 divisor = *(s16 *)(script + 4);
+
+    new_var = src->unk5C;
+    new_var2 = new_var - ((func_801A9EB0_State *)D_801B7020__9EB0)->unk5C;
+    ((func_801A9EB0_State *)D_801B7020__9EB0)->unk74 = new_var2 / divisor;
+    new_var2 = src->unk60 - ((func_801A9EB0_State *)D_801B7020__9EB0)->unk60;
+    ((func_801A9EB0_State *)D_801B7020__9EB0)->unk78 = new_var2 / divisor;
+    D_801B7024__9EB0 += 6;
+    ((func_801A9EB0_State *)D_801B7020__9EB0)->unk7C = (new_var2 = src->unk64 - ((func_801A9EB0_State *)D_801B7020__9EB0)->unk64) / divisor;
+}
 
 typedef struct {
     u8 pad0[0x5C];

@@ -2457,7 +2457,33 @@ s32 func_801AECFC(u8 *arg0) {
 void func_801AEDBC(void) {
 }
 
-__asm__(".globl func_801AEDC4\nfunc_801AEDC4:\n\t.word 0x3C02801B\n\t.word 0x8C42F5F0\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0xAFBF0020\n\t.word 0xAFB1001C\n\t.word 0x84510040\n\t.word 0x24020001\n\t.word 0x16220029\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A5E114\n\t.word 0x3C06801E\n\t.word 0x24C6BAC4\n\t.word 0x00003821\n\t.word 0x24020028\n\t.word 0xAFA20010\n\t.word 0x24020004\n\t.word 0x0C06AFA4\n\t.word 0xAFA20014\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A5DFA0\n\t.word 0x3C06801E\n\t.word 0x24C6F828\n\t.word 0x240700D8\n\t.word 0xAFA00010\n\t.word 0x0C06B52C\n\t.word 0xAFA00014\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A5DDC4\n\t.word 0x3C06801E\n\t.word 0x24C61784\n\t.word 0x24070058\n\t.word 0xAFB10010\n\t.word 0x0C06B52C\n\t.word 0xAFA00014\n\t.word 0x3C04801E\n\t.word 0x24848B64\n\t.word 0x3C05801A\n\t.word 0x24A52540\n\t.word 0x24060040\n\t.word 0x0C0684E4\n\t.word 0x02003821\n\t.word 0x3C03801E\n\t.word 0x24638764\n\t.word 0xAC430034\n\t.word 0x24030027\n\t.word 0xA4430038\n\t.L801AEE8C:\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+extern u8 *D_801AF5F0__EDC4 __asm__("D_801AF5F0");
+extern void func_801ABE90__EDC4(u8 *, void *, void *, s16, s16, s16) __asm__("func_801ABE90");
+extern void func_801AD4B0__EDC4(u8 *, void *, void *, s16, s16, s16) __asm__("func_801AD4B0");
+extern void *func_801A1390__EDC4(void *, void *, s32, u8 *) __asm__("func_801A1390");
+extern void func_801AE114__EDC4(void) __asm__("func_801AE114");
+extern void func_801ADFA0__EDC4(void) __asm__("func_801ADFA0");
+extern void func_801ADDC4__EDC4(void) __asm__("func_801ADDC4");
+extern void func_801A2540__EDC4(void) __asm__("func_801A2540");
+extern u8 D_801DBAC4__EDC4[] __asm__("D_801DBAC4");
+extern u8 D_801DF828__EDC4[] __asm__("D_801DF828");
+extern u8 D_801E1784__EDC4[] __asm__("D_801E1784");
+extern u8 D_801D8B64__EDC4[] __asm__("D_801D8B64");
+extern u8 D_801D8764__EDC4[] __asm__("D_801D8764");
+
+void func_801AEDC4(u8 *arg0) {
+    s16 v = *(s16 *)(D_801AF5F0__EDC4 + 0x40);
+    void *p;
+
+    if (v == 1) {
+        func_801ABE90__EDC4(arg0, &func_801AE114__EDC4, &D_801DBAC4__EDC4, 0, 0x28, 4);
+        func_801AD4B0__EDC4(arg0, &func_801ADFA0__EDC4, &D_801DF828__EDC4, 0xD8, 0, 0);
+        func_801AD4B0__EDC4(arg0, &func_801ADDC4__EDC4, &D_801E1784__EDC4, 0x58, v, 0);
+        p = func_801A1390__EDC4(&D_801D8B64__EDC4, &func_801A2540__EDC4, 0x40, arg0);
+        *(u32 *)((u8 *)p + 0x34) = (u32)&D_801D8764__EDC4;
+        *(u16 *)((u8 *)p + 0x38) = 0x27;
+    }
+}
 
 extern void func_801AE490(u8*);
 extern s32 func_801AECFC(u8 *);
