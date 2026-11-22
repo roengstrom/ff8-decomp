@@ -3,6 +3,7 @@
  * @brief Quezacotl Summon (Thunder Storm)
  */
 #include "common.h"
+#include "psxsdk/libgte.h"
 #include "effect/lib/count6_comp8.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
@@ -1453,7 +1454,43 @@ void func_80194930(s32 arg0) {
     }
 }
 
-__asm__(".globl func_80194990\nfunc_80194990:\n\t.word 0x27BDFFC8\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB5002C\n\t.word 0x00C0A821\n\t.word 0xAFB40028\n\t.word 0x00E0A021\n\t.word 0x2404004C\n\t.word 0xAFBF0030\n\t.word 0xAFB20020\n\t.word 0x0C02CDA6\n\t.word 0xAFB00018\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x26250040\n\t.word 0x00408021\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x26320060\n\t.word 0x02402021\n\t.word 0x0C02F46D\n\t.word 0x02002821\n\t.word 0x24020140\n\t.word 0xA6020038\n\t.word 0x240200D8\n\t.word 0xAE130024\n\t.word 0xA6000034\n\t.word 0xA6000036\n\t.word 0xA602003A\n\t.word 0x8E220028\n\t.word 0x26050020\n\t.word 0xAE000048\n\t.word 0xA6000044\n\t.word 0xAE02003C\n\t.word 0x3C028010\n\t.word 0x8E23007C\n\t.word 0x8C46A5E8\n\t.word 0x24070004\n\t.word 0xAE140030\n\t.word 0xAE030040\n\t.word 0xAFB50010\n\t.word 0x8E440004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x0040A821\n\t.word 0x0C02F108\n\t.word 0x02402021\n\t.word 0x0C02CDAE\n\t.word 0x2404004C\n\t.word 0x02A01021\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF8 */
+extern MATRIX D_800F02C8;
+extern void *D_800FA5E8;
+extern void func_800BD1B4(s32 *, void *);
+extern s32 func_800BB1B4(s32, void *, void *, s32, s32);
+extern void *func_800B3698(s32);
+extern void func_800B36B8(s32);
+extern void func_800BC420(u8 *);
+
+s32 func_80194990(u8 *arg0, s32 arg1, s32 head, s32 val30) {
+    u8 *prim = func_800B3698(0x4C);
+    u8 *p = arg0 + 0x60;
+    s32 v28;
+    register s32 result asm("$21"); /* head stays in s5 */
+    register s32 v7c asm("$3"); /* pin the OT colour word to v1 */
+    u8 *ot;
+    CompMatrix(&D_800F02C8, (MATRIX *)(arg0 + 0x40), (MATRIX *)prim);
+    func_800BD1B4((s32 *)p, (MATRIX *)prim);
+    *(s16 *)(prim + 0x38) = 0x140;
+    *(s32 *)(prim + 0x24) = arg1;
+    *(s16 *)(prim + 0x34) = 0;
+    *(s16 *)(prim + 0x36) = 0;
+    *(s16 *)(prim + 0x3A) = 0xD8;
+    v28 = *(s32 *)(arg0 + 0x28);
+    *(s32 *)(prim + 0x48) = 0;
+    *(s16 *)(prim + 0x44) = 0;
+    *(s32 *)(prim + 0x3C) = v28;
+    v7c = *(s32 *)(arg0 + 0x7C);
+    ot = (u8 *)D_800FA5E8 + 0x44;
+    *(s32 *)(prim + 0x30) = val30;
+    *(s32 *)(prim + 0x40) = v7c;
+    result = func_800BB1B4(*(s32 *)(p + 4), prim + 0x20, ot, 4, head);
+    head = result;
+    REGALLOC_BARRIER(result);
+    func_800BC420(p);
+    func_800B36B8(0x4C);
+    return result;
+}
 
 typedef struct {
     s32 unk0;

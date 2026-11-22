@@ -3,6 +3,7 @@
  * @brief Diablos Summon (Dark Messenger)
  */
 #include "common.h"
+#include "psxsdk/inline_c.h"
 #include "effect/lib/emit34.h"
 #include "effect/lib/count6_comp8.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
@@ -658,7 +659,63 @@ void func_80199C9C(func_80199C9C_ent *arg0) {
     D_801A3DAC = 3;
 }
 
-__asm__(".globl func_80199D58\nfunc_80199D58:\n\t.word 0x24880008\n\t.word 0x24A50008\n\t.word 0x48864000\n\t.word 0x8C830004\n\t.word 0x2402FFFF\n\t.word 0x2463FFFF\n\t.word 0x10620025\n\t.word 0x00000000\n\t.L80199D78:\n\t.word 0x94AC0000\n\t.word 0x950D0000\n\t.word 0x00000000\n\t.word 0x018D6022\n\t.word 0x488C4800\n\t.word 0x94AC0002\n\t.word 0x950E0002\n\t.word 0x00000000\n\t.word 0x018E6022\n\t.word 0x488C5000\n\t.word 0x94AC0004\n\t.word 0x950F0004\n\t.word 0x00000000\n\t.word 0x018F6022\n\t.word 0x488C5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x25080008\n\t.word 0x24A50008\n\t.word 0x480C4800\n\t.word 0x00000000\n\t.word 0x018D6020\n\t.word 0xA4EC0000\n\t.word 0x480C5000\n\t.word 0x00000000\n\t.word 0x018E6020\n\t.word 0xA4EC0002\n\t.word 0x480C5800\n\t.word 0x00000000\n\t.word 0x018F6020\n\t.word 0xA4EC0004\n\t.word 0x24E70008\n\t.word 0x2463FFFF\n\t.word 0x1462FFDD\n\t.word 0x00000000\n\t.L80199E08:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
+typedef struct { s32 pad; s32 count; } Head325;
+
+void func_80199D58(Head325 *arg0, u16 *arg1, s32 arg2, u16 *arg3) {
+    register s32 n asm("$3");
+    register s32 minusOne asm("$2");
+    register u16 *src asm("$5");
+    register u16 *dst asm("$8");
+    register u16 *out asm("$7") = arg3;
+    register s32 d asm("$12");
+    register s32 t5 asm("$13");
+    register s32 t6 asm("$14");
+    register s32 t7 asm("$15");
+
+    dst = (u16 *)((u8 *)arg0 + 8);
+    src = arg1 + 4;
+    __asm__ volatile ("mtc2 %0, $8" : : "r"(arg2));
+    n = arg0->count;
+    minusOne = -1;
+    n = n - 1;
+    if (n == minusOne) return;
+    do {
+        d = src[0];
+        t5 = dst[0];
+        __asm__ volatile ("nop; sub %0, %0, %1" : "+r"(d) : "r"(t5));
+        __asm__ volatile ("mtc2 %0, $9" : : "r"(d) : "memory");
+
+        d = src[1];
+        t6 = dst[1];
+        __asm__ volatile ("nop; sub %0, %0, %1" : "+r"(d) : "r"(t6));
+        __asm__ volatile ("mtc2 %0, $10" : : "r"(d) : "memory");
+
+        d = src[2];
+        t7 = dst[2];
+        __asm__ volatile ("nop; sub %0, %0, %1" : "+r"(d) : "r"(t7));
+        __asm__ volatile ("mtc2 %0, $11" : : "r"(d) : "memory");
+
+        gte_gpf1();
+        dst += 4;
+        src += 4;
+
+        __asm__ volatile ("mfc2 %0, $9; nop" : "=r"(d) : : "memory");
+        __asm__ volatile ("add %0, %0, %1" : "+r"(d) : "r"(t5));
+        __asm__ volatile ("sh %0, 0(%1)" : : "r"(d), "r"(out) : "memory");
+
+        __asm__ volatile ("mfc2 %0, $10; nop" : "=r"(d) : : "memory");
+        __asm__ volatile ("add %0, %0, %1" : "+r"(d) : "r"(t6));
+        __asm__ volatile ("sh %0, 2(%1)" : : "r"(d), "r"(out) : "memory");
+
+        __asm__ volatile ("mfc2 %0, $11; nop" : "=r"(d) : : "memory");
+        __asm__ volatile ("add %0, %0, %1" : "+r"(d) : "r"(t7));
+        __asm__ volatile ("sh %0, 4(%1)" : : "r"(d), "r"(out) : "memory");
+
+        out += 4;
+        __asm__ volatile ("" : : : "memory");
+        n = n - 1;
+    } while (n != minusOne);
+}
 
 typedef struct {
     u8 r;

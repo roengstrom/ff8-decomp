@@ -440,9 +440,37 @@ void func_801A385C(u8 *arg0, s16 arg1) {
     func_800B36B8(0xB4);
 }
 
-__asm__(".globl func_801A3940\nfunc_801A3940:\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x000210C0\n\t.word 0x00441023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00432021\n\t.word 0x90850004\n\t.word 0x00000000\n\t.word 0x24A2FFDC\n\t.word 0x2C420002\n\t.word 0x10400007\n\t.word 0x2402FFFF\n\t.word 0x8C83007C\n\t.word 0x00000000\n\t.word 0x1462002F\n\t.word 0x00000000\n\t.word 0x08068E92\n\t.word 0x240500A0\n\t.L801A3998:\n\t.word 0x00A01821\n\t.word 0x2402002B\n\t.word 0x14620009\n\t.word 0x24020077\n\t.word 0x8C820074\n\t.word 0x00000000\n\t.word 0x90430000\n\t.word 0x24020001\n\t.word 0x10620023\n\t.word 0x00000000\n\t.word 0x08068E92\n\t.word 0x240500A1\n\t.L801A39C8:\n\t.word 0x14620009\n\t.word 0x2402003B\n\t.word 0x8C820074\n\t.word 0x00000000\n\t.word 0x90430000\n\t.word 0x24020001\n\t.word 0x10620019\n\t.word 0x00000000\n\t.word 0x08068E92\n\t.word 0x240500A2\n\t.L801A39F0:\n\t.word 0x1462000C\n\t.word 0x2402004B\n\t.word 0x8483009A\n\t.word 0x24021800\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x08068E92\n\t.word 0x240500A3\n\t.L801A3A10:\n\t.word 0x24022000\n\t.word 0x1462000C\n\t.word 0x00000000\n\t.word 0x08068E92\n\t.word 0x240500A4\n\t.L801A3A24:\n\t.word 0x14620008\n\t.word 0x00000000\n\t.word 0x8C820074\n\t.word 0x00000000\n\t.word 0x90430000\n\t.word 0x24020001\n\t.word 0x10620002\n\t.word 0x00000000\n\t.word 0x240500A5\n\t.L801A3A48:\n\t.word 0x03E00008\n\t.word 0x00A01021"); /* 0x110 */
+typedef struct {
+    u8 pad[4]; u8 unk4; u8 pad5[0x6F]; u8 *unk74; u8 pad78[4]; s32 unk7C;
+    u8 pad80[0x1A]; s16 unk9A;
+} Slot3940;
 
-extern s32 func_801A3940(u8);
+extern Slot3940 D_800EF2D0_3940[] __asm__("D_800EF2D0");
+
+s32 func_801A3940(s16 arg0) {
+    Slot3940 *p = &D_800EF2D0_3940[arg0];
+    register s32 ret asm("$5");
+    /* Pin the byte load to a1; a plain local adds a move in this build. */
+    __asm__("lbu %0, 4(%1)" : "=r"(ret) : "r"(p));
+    if (ret == 0x24 || ret == 0x25) {
+        if (p->unk7C == -1) ret = 0xA0;
+    } else {
+        s32 v = (s32)ret;
+        if (v == 0x2B) {
+            if (*p->unk74 != 1) ret = 0xA1;
+        } else if (v == 0x77) {
+            if (*p->unk74 != 1) ret = 0xA2;
+        } else if (v == 0x3B) {
+            if (p->unk9A == 0x1800) ret = 0xA3;
+            else if (p->unk9A == 0x2000) ret = 0xA4;
+        } else if (v == 0x4B) {
+            if (*p->unk74 != 1) ret = 0xA5;
+        }
+    }
+    return ret;
+}
+
+extern s32 func_801A3940(s16);
 extern u8 *D_801AA320;
 extern u8 D_801D62B8[];
 s32 func_801A3A50(u8 *a) {
