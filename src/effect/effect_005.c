@@ -380,7 +380,36 @@ void func_801A1DD0(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A1EC0\nfunc_801A1EC0:\n\t.word 0x27BDFFE8\n\t.word 0x00803821\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x94E20024\n\t.word 0x00000000\n\t.word 0x2442FFEB\n\t.word 0x2C420010\n\t.word 0x10400033\n\t.word 0x3C04801D\n\t.word 0x2484FBE8\n\t.word 0x3C05801A\n\t.word 0x24A5216C\n\t.word 0x0C068160\n\t.word 0x24060070\n\t.word 0x00408021\n\t.word 0x3C02801A\n\t.word 0x24423088\n\t.word 0xAE02004C\n\t.word 0x24020009\n\t.word 0xA6020052\n\t.word 0x24021000\n\t.word 0x0C011F3D\n\t.word 0xA6020068\n\t.word 0x02002021\n\t.word 0x2605001C\n\t.word 0x30420FFF\n\t.word 0x0C068210\n\t.word 0xA6020042\n\t.word 0x86040042\n\t.word 0x0C00FB59\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630007\n\t.L801A1F50:\n\t.word 0x000318C3\n\t.word 0x9602001C\n\t.word 0x86040042\n\t.word 0x00431021\n\t.word 0x0C00FB8D\n\t.word 0xA602001C\n\t.word 0x00401821\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630007\n\t.L801A1F78:\n\t.word 0x96020020\n\t.word 0x000318C3\n\t.word 0x00431021\n\t.word 0x0C011F3D\n\t.word 0xA6020020\n\t.word 0x9603001E\n\t.word 0x304201FF\n\t.word 0x2463FF80\n\t.word 0x00621823\n\t.word 0x0C011F3D\n\t.word 0xA603001E\n\t.word 0x3042000F\n\t.word 0x24420010\n\t.word 0xA602005A\n\t.L801A1FB0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
+extern void *func_801A0580(void *, void *, s32, void *);
+extern void func_801A0840(u8 *, u8 *);
+extern void *D_801A3088;
+extern s32 func_801A216C(u8 *);
+
+void func_801A1EC0(u8 *arg0) {
+    u8 *prim;
+    s32 v;
+
+    if ((u16)(*(u16 *)(arg0 + 0x24) - 0x15) < 0x10) {
+        prim = func_801A0580(&D_801CFBE8, &func_801A216C, 0x70, arg0);
+        *(void **)(prim + 0x4C) = &D_801A3088;
+        *(s16 *)(prim + 0x52) = 9;
+        *(s16 *)(prim + 0x68) = 0x1000;
+        *(s16 *)(prim + 0x42) = rand() & 0xFFF;
+        func_801A0840(prim, prim + 0x1C);
+        v = rsin(*(s16 *)(prim + 0x42));
+        if (v < 0) {
+            v += 7;
+        }
+        *(s16 *)(prim + 0x1C) = *(u16 *)(prim + 0x1C) + (v >> 3);
+        v = rcos(*(s16 *)(prim + 0x42));
+        if (v < 0) {
+            v += 7;
+        }
+        *(s16 *)(prim + 0x20) = *(u16 *)(prim + 0x20) + (v >> 3);
+        *(s16 *)(prim + 0x1E) = *(u16 *)(prim + 0x1E) - 0x80 - (rand() & 0x1FF);
+        *(s16 *)(prim + 0x5A) = (rand() & 0xF) + 0x10;
+    }
+}
 
 extern u8 D_801D1FE8[];
 extern void func_801A10C8(u8 *);

@@ -188,7 +188,46 @@ void func_801A739C(u16 *arg0) {
     arg0[0] = v;
 }
 
-__asm__(".globl func_801A73C0\nfunc_801A73C0:\n\t.word 0x27BDFFE8\n\t.word 0x00803021\n\t.word 0xAFBF0010\n\t.word 0x84C4000C\n\t.word 0x84C30010\n\t.word 0x84C5001C\n\t.word 0x0083102A\n\t.word 0x10400012\n\t.word 0x00000000\n\t.word 0x00A3001A\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A73F4:\n\t.word 0x2401FFFF\n\t.word 0x14610004\n\t.word 0x3C018000\n\t.word 0x14A10002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A740C:\n\t.word 0x00001012\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00440018\n\t.word 0x00002012\n\t.word 0x08069D2A\n\t.word 0x3C02800F\n\t.L801A7428:\n\t.word 0x00832023\n\t.word 0x84C30012\n\t.word 0x00000000\n\t.word 0x0083102A\n\t.word 0x10400003\n\t.word 0x00832023\n\t.word 0x08069D29\n\t.word 0x00A02021\n\t.L801A7448:\n\t.word 0x84C30014\n\t.word 0x00000000\n\t.word 0x0083102A\n\t.word 0x10400012\n\t.word 0x00000000\n\t.word 0x00A3001A\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A746C:\n\t.word 0x2401FFFF\n\t.word 0x14610004\n\t.word 0x3C018000\n\t.word 0x14A10002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A7484:\n\t.word 0x00001012\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00440018\n\t.word 0x00003812\n\t.word 0x08069D29\n\t.word 0x00A72023\n\t.L801A74A0:\n\t.word 0x2404FFFF\n\t.L801A74A4:\n\t.word 0x3C02800F\n\t.L801A74A8:\n\t.word 0x8C42EC5C\n\t.word 0x00000000\n\t.word 0x30420201\n\t.word 0x1440000C\n\t.word 0x00001021\n\t.word 0x94C2000C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x04810003\n\t.word 0xA4C2000C\n\t.word 0x08069D3A\n\t.word 0x24020002\n\t.L801A74D8:\n\t.word 0x00802821\n\t.word 0x0C031ACE\n\t.word 0x00803021\n\t.word 0x00001021\n\t.L801A74E8:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x138 */
+extern s32 D_800EEC5C;
+extern void func_800C6B38_73c0(s32, s32, s32) __asm__("func_800C6B38");
+
+s32 func_801A73C0(u8 *arg0) {
+    // The register pins keep the original allocation of the frame, limit and quotient.
+    register s32 frame asm("$4") = *(s16 *)(arg0 + 0xC);
+    register s32 max asm("$5") = *(s16 *)(arg0 + 0x1C);
+    register s32 q asm("$2");
+    s32 dur = *(s16 *)(arg0 + 0x10);
+    s32 value;
+
+    if (frame < dur) {
+        q = max / dur;
+        value = q * frame;
+    } else {
+        frame = frame - dur;
+        dur = *(s16 *)(arg0 + 0x12);
+        if (frame < dur) {
+            value = max;
+        } else {
+            frame = frame - dur;
+            dur = *(s16 *)(arg0 + 0x14);
+            if (frame < dur) {
+                q = max / dur;
+                value = max - q * frame;
+            } else {
+                value = -1;
+            }
+        }
+    }
+    if (!(D_800EEC5C & 0x201)) {
+        *(u16 *)(arg0 + 0xC) = *(u16 *)(arg0 + 0xC) + 1;
+        if (value < 0) {
+            return 2;
+        }
+        func_800C6B38_73c0(value, value, value);
+        return 0;
+    }
+    return 0;
+}
 
 __asm__(".globl func_801A74F8\nfunc_801A74F8:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00E09821\n\t.word 0x3C04801B\n\t.word 0x3C05801A\n\t.word 0x248445C4\n\t.word 0xAFBF0020\n\t.word 0x0C02CAA1\n\t.word 0x24A573C0\n\t.word 0xA440000C\n\t.word 0xA4500010\n\t.word 0xA4510012\n\t.word 0xA4520014\n\t.word 0xA453001C\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
