@@ -1455,13 +1455,73 @@ void func_80194930(s32 arg0) {
 
 __asm__(".globl func_80194990\nfunc_80194990:\n\t.word 0x27BDFFC8\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB5002C\n\t.word 0x00C0A821\n\t.word 0xAFB40028\n\t.word 0x00E0A021\n\t.word 0x2404004C\n\t.word 0xAFBF0030\n\t.word 0xAFB20020\n\t.word 0x0C02CDA6\n\t.word 0xAFB00018\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x26250040\n\t.word 0x00408021\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x26320060\n\t.word 0x02402021\n\t.word 0x0C02F46D\n\t.word 0x02002821\n\t.word 0x24020140\n\t.word 0xA6020038\n\t.word 0x240200D8\n\t.word 0xAE130024\n\t.word 0xA6000034\n\t.word 0xA6000036\n\t.word 0xA602003A\n\t.word 0x8E220028\n\t.word 0x26050020\n\t.word 0xAE000048\n\t.word 0xA6000044\n\t.word 0xAE02003C\n\t.word 0x3C028010\n\t.word 0x8E23007C\n\t.word 0x8C46A5E8\n\t.word 0x24070004\n\t.word 0xAE140030\n\t.word 0xAE030040\n\t.word 0xAFB50010\n\t.word 0x8E440004\n\t.word 0x0C02EC6D\n\t.word 0x24C60044\n\t.word 0x0040A821\n\t.word 0x0C02F108\n\t.word 0x02402021\n\t.word 0x0C02CDAE\n\t.word 0x2404004C\n\t.word 0x02A01021\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF8 */
 
-__asm__(".globl func_80194A88\nfunc_80194A88:\n\t.word 0x00803821\n\t.word 0x84E2000C\n\t.word 0x8CA40004\n\t.word 0x00021080\n\t.word 0x8C830004\n\t.word 0x24420004\n\t.word 0x00621821\n\t.word 0x8C820004\n\t.word 0x8C630000\n\t.word 0x8C840000\n\t.word 0x00431021\n\t.word 0xACE20004\n\t.word 0x84480000\n\t.word 0x24420002\n\t.word 0xACE20004\n\t.word 0x2402FFFF\n\t.word 0x2508FFFF\n\t.word 0x11020023\n\t.word 0x24890010\n\t.word 0x00405021\n\t.L80194AD8:\n\t.word 0x8CE30004\n\t.word 0x94E5000E\n\t.word 0x84640000\n\t.word 0x24630002\n\t.word 0xACE30004\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x01221021\n\t.word 0x24420010\n\t.word 0xACE20008\n\t.word 0x84660000\n\t.word 0x84E4000E\n\t.word 0x24630002\n\t.word 0x0086102A\n\t.word 0x10400007\n\t.word 0xACE30004\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021040\n\t.word 0x00621021\n\t.word 0x080652D7\n\t.word 0xACE20004\n\t.L80194B34:\n\t.word 0x2508FFFF\n\t.word 0x00A61023\n\t.word 0xA4E2000E\n\t.word 0x00061040\n\t.word 0x00461021\n\t.word 0x8CE30004\n\t.word 0x00021040\n\t.word 0x00621821\n\t.word 0x150AFFE0\n\t.word 0xACE30004\n\t.L80194B5C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+typedef struct {
+    s32 unk0;
+    s16 *stream;
+    u8 *unk8;
+    s16 unkC;
+    u16 unkE;
+} FamilyE_A_116;
+
+typedef struct {
+    s32 unk0;
+    s32 **table;
+} FamilyE_B_116;
+
+void func_80194A88(FamilyE_A_116 *arg0, FamilyE_B_116 *arg1) {
+    register FamilyE_A_116 *a3 asm("$7") = arg0;
+    register FamilyE_B_116 *a1 asm("$5") = arg1;
+    register s32 **a0 asm("$4");
+    register s32 v0 asm("$2");
+    register s16 *v1 asm("$3");
+    register s32 cnt asm("$8");
+    register u8 *base asm("$9");
+    register s32 end asm("$10");
+    int len;
+    s32 limit;
+    int idx;
+    s32 srem;
+
+    a0 = a1->table;
+    v1 = (s16 *)*(s32 **)((u8 *)a0 + 4);
+    v0 = a3->unkC * 4 + 4;
+    v1 = (s16 *)((u8 *)v1 + v0);
+    v0 = (s32)*(s32 **)((u8 *)a0 + 4);
+    v1 = (s16 *)*(u32 *)v1;
+    a0 = (s32 **)*(u32 **)a0;
+    base = (u8 *)a0 + 16;
+    a3->stream = (s16 *)((u8 *)v0 + (s32)v1);
+    cnt = *a3->stream;
+    cnt--;
+    a3->stream = a3->stream + 1;
+    limit = -1;
+    if (cnt == limit) return;
+    end = limit;
+    do {
+        v1 = a3->stream;
+        a1 = (FamilyE_B_116 *)(u32)(u16)a3->unkE;
+        idx = *v1++;
+        a3->stream = v1;
+        a3->unk8 = base + idx * 3 * 16 + 16;
+        len = *v1++;
+        a3->stream = v1;
+        srem = (s16)a3->unkE;
+        if (srem < len) {
+            v0 = (s32)v1 + srem * 6;
+            a3->stream = (s16 *)v0;
+            return;
+        }
+        cnt--;
+        v0 = (s32)a1 - len;
+        a3->unkE = (u16)v0;
+        a3->stream = (s16 *)((u8 *)a3->stream + len * 6);
+    } while (cnt != end);
+}
 
 extern void *func_800B3698(s32);              /* extern */
 extern void func_800B36B8(s32);               /* extern */
 extern void func_800BD1B4(s32 *, void *);     /* extern */
 extern void func_800BC420(u8 *);              /* extern */
-extern void func_80194A88(void *, void *);    /* extern */
 
 void func_80194B64(s32 arg0, s16 arg1, s16 arg2, void *out) {
     void *prim = func_800B3698(0x10);
