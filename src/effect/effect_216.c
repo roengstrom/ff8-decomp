@@ -506,7 +506,23 @@ void func_801A7B28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } while (--i != end);
 }
 
-__asm__(".globl func_801A7C64\nfunc_801A7C64:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0x02401821\n\t.word 0x24020005\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.L801A7C8C:\n\t.word 0xAC600000\n\t.word 0x2442FFFF\n\t.word 0x1440FFFD\n\t.word 0x24630004\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0x00108023\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x00138C00\n\t.word 0x00118C03\n\t.word 0x00510018\n\t.word 0x02002021\n\t.word 0x00003812\n\t.word 0x0C00FB8D\n\t.word 0x00078303\n\t.word 0x00510018\n\t.word 0xA650000C\n\t.word 0x00108023\n\t.word 0xA6530008\n\t.word 0xA6500004\n\t.word 0x00003812\n\t.word 0x00071303\n\t.word 0xA6420000\n\t.word 0xA6420010\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xAC */
+void func_801A7C64(s16 arg0, s16 arg1, void *arg2) {
+    s32 *p = arg2;
+    s32 i;
+    s16 sin;
+    s16 cos;
+
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
+    }
+    sin = rsin(-arg0) * arg1 >> 12;
+    cos = rcos(-arg0) * arg1 >> 12;
+    ((RotMatDecomp *)arg2)->m[2][0] = sin;
+    ((RotMatDecomp *)arg2)->m[0][0] = cos;
+    ((RotMatDecomp *)arg2)->m[1][1] = arg1;
+    ((RotMatDecomp *)arg2)->m[0][2] = -sin;
+    ((RotMatDecomp *)arg2)->m[2][2] = cos;
+}
 
 __asm__(".globl func_801A7D10\nfunc_801A7D10:\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0x24040098\n\t.word 0xAFBF0024\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x00408821\n\t.word 0x26320078\n\t.word 0x02403021\n\t.word 0x9284001D\n\t.word 0x86850020\n\t.word 0x00042600\n\t.word 0x0C069F19\n\t.word 0x00042503\n\t.word 0x26300058\n\t.word 0x9284001C\n\t.word 0x02002821\n\t.word 0x00042600\n\t.word 0x0C0696C7\n\t.word 0x00042503\n\t.word 0x02002021\n\t.word 0x0C010099\n\t.word 0x02402821\n\t.word 0x3C04800F\n\t.word 0x8682000C\n\t.word 0x248402C8\n\t.word 0xAE22006C\n\t.word 0x8682000E\n\t.word 0x02002821\n\t.word 0xAE220070\n\t.word 0x86820010\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0xAE220074\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x02202021\n\t.word 0x3C10801C\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x8E073B8C\n\t.word 0x24060002\n\t.word 0xAC930000\n\t.word 0xAC80001C\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0x24040098\n\t.word 0x0C02CDAE\n\t.word 0xAE023B8C\n\t.word 0x9282001B\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA282001B\n\t.word 0x00021600\n\t.word 0x10400028\n\t.word 0x00001021\n\t.word 0x92870018\n\t.word 0x92890019\n\t.word 0x9288001A\n\t.word 0x9283001C\n\t.word 0x9285001E\n\t.word 0x9284001D\n\t.word 0x9286001F\n\t.word 0x00073E00\n\t.word 0x00073E03\n\t.word 0x00094E00\n\t.word 0x00094E03\n\t.word 0x00084600\n\t.word 0x00084603\n\t.word 0x00651821\n\t.word 0xA283001C\n\t.word 0x9683000C\n\t.word 0x96850012\n\t.word 0x00862021\n\t.word 0xA284001D\n\t.word 0x9684000E\n\t.word 0x96860014\n\t.word 0x00651821\n\t.word 0xA683000C\n\t.word 0x96830010\n\t.word 0x96850016\n\t.word 0x00862021\n\t.word 0xA684000E\n\t.word 0x96840012\n\t.word 0x00651821\n\t.word 0x00872021\n\t.word 0xA6830010\n\t.word 0x00C01821\n\t.word 0xA6840012\n\t.word 0x00A02021\n\t.word 0x00691821\n\t.word 0x00882021\n\t.word 0xA6830014\n\t.word 0x08069FAB\n\t.word 0xA6840016\n\t.L801A7EA8:\n\t.word 0x24020002\n\t.L801A7EAC:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1C0 */
 
@@ -518,7 +534,7 @@ __asm__(".globl func_801A7F18\nfunc_801A7F18:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
 
 #include "battle.h"
 
-extern void func_801A7C64(s16, s16, void *);
+
 extern s32 func_801A69C0(void *, void *, void *);
 extern void func_801A5FDC(void);
 extern u8 D_801AAAD8;
