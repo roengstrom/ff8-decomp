@@ -1224,7 +1224,61 @@ s32 func_801A3D58(Unk801A3D58Ctx *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-__asm__(".globl func_801A3E08\nfunc_801A3E08:\n\t.word 0x8FA80010\n\t.word 0x24021000\n\t.word 0x14A00003\n\t.word 0x00474823\n\t.word 0x08068F8F\n\t.word 0x2485000C\n\t.L801A3E20:\n\t.word 0x8C820004\n\t.word 0x00000000\n\t.word 0x00A20018\n\t.word 0x00005012\n\t.word 0x000A10C0\n\t.word 0x2442000C\n\t.word 0x00822821\n\t.L801A3E3C:\n\t.word 0x10C00008\n\t.word 0x2483000C\n\t.word 0x8C820004\n\t.word 0x00000000\n\t.word 0x00C20018\n\t.word 0x00005012\n\t.word 0x000A10C0\n\t.word 0x2442000C\n\t.word 0x00821821\n\t.L801A3E60:\n\t.word 0x8C840004\n\t.word 0x2402FFFF\n\t.word 0x2484FFFF\n\t.word 0x10820020\n\t.word 0x00000000\n\t.L801A3E74:\n\t.word 0x48894000\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x94AE0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x48874000\n\t.word 0x946C0000\n\t.word 0x946D0002\n\t.word 0x946E0004\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4BA8003E\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA50C0000\n\t.word 0xA50D0002\n\t.word 0xA50E0004\n\t.word 0x25080008\n\t.word 0x24A50008\n\t.word 0x2484FFFF\n\t.word 0x1482FFE2\n\t.word 0x24630008\n\t.L801A3EF0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF0 */
+typedef struct {
+    s32 pad0;
+    s32 count;
+} GpfBlendHead;
+
+void func_801A3E08(GpfBlendHead *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *outArg) {
+    // Registers are pinned to the GTE data-transfer sequence.
+    register s16 *out asm("$8") = outArg;
+    register u16 *a asm("$5");
+    register u16 *b asm("$3");
+    register s32 n asm("$4");
+    register s32 off asm("$2");
+    register s32 weight asm("$9");
+    register s32 d asm("$12");
+    register s32 t5 asm("$13");
+    register s32 t6 asm("$14");
+
+    off = 0x1000;
+    weight = off - arg3;
+    if (arg1 == 0) {
+        a = (u16 *)((u8 *)arg0 + 0xC);
+    } else {
+        off = arg1 * arg0->count * 8 + 0xC;
+        a = (u16 *)((u8 *)arg0 + off);
+    }
+    if (arg2 != 0) {
+        off = arg2 * arg0->count * 8 + 0xC;
+        b = (u16 *)((u8 *)arg0 + off);
+    } else {
+        b = (u16 *)((u8 *)arg0 + 0xC);
+    }
+    off = 0xFFFFFFFFu;
+    for (n = (u32)arg0->count - 1; n != off; n--, b += 4) {
+        __asm__ volatile ("mtc2 %0, $8" : : "r"(weight));
+        d = a[0];
+        t5 = a[1];
+        t6 = a[2];
+        __asm__ volatile ("mtc2 %0, $9; mtc2 %1, $10; mtc2 %2, $11"
+                          : : "r"(d), "r"(t5), "r"(t6) : "memory");
+        gte_gpf1();
+        __asm__ volatile ("mtc2 %0, $8" : : "r"(arg3));
+        d = b[0];
+        t5 = b[1];
+        t6 = b[2];
+        __asm__ volatile ("mtc2 %0, $9; mtc2 %1, $10; mtc2 %2, $11"
+                          : : "r"(d), "r"(t5), "r"(t6) : "memory");
+        gte_gpl1();
+        __asm__ volatile ("mfc2 $12, $9; mfc2 $13, $10; mfc2 $14, $11; "
+                          "sh $12, 0($8); sh $13, 2($8); sh $14, 4($8)"
+                          : : "r"(out) : "memory");
+        out += 4;
+        a += 4;
+        __asm__ volatile ("" : : : "memory");
+    }
+}
 
 typedef struct {
     /* 0x00 */ u8 pad0[0xC];
