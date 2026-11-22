@@ -1956,7 +1956,53 @@ s32 func_801A8AD4(void) {
     return *(s32 *)(q + 0x74) = *(s32 *)(q + 0x70) + delta;
 }
 
-__asm__(".globl func_801A8B04\nfunc_801A8B04:\n\t.word 0x3C02801B\n\t.word 0x3C03801B\n\t.word 0x8C423548\n\t.word 0x8C63352C\n\t.word 0x94460002\n\t.word 0x94420004\n\t.word 0x9463004A\n\t.word 0x00021400\n\t.word 0x00C23025\n\t.word 0x30628000\n\t.word 0x10400007\n\t.word 0x27BDFFF8\n\t.word 0x3C02801B\n\t.word 0x8C452FC8\n\t.word 0x00000000\n\t.word 0x8CA2001C\n\t.word 0x0806A2D5\n\t.word 0x00A22821\n\t.L801A8B4C:\n\t.word 0x3C02801A\n\t.word 0x24450000\n\t.L801A8B54:\n\t.word 0x30627000\n\t.word 0x00021B03\n\t.word 0x24020001\n\t.word 0x10620005\n\t.word 0x24020002\n\t.word 0x10620008\n\t.word 0x3C02801B\n\t.word 0x0806A2F5\n\t.word 0x00000000\n\t.L801A8B78:\n\t.word 0x3C02801B\n\t.word 0x8C433530\n\t.word 0x00C51021\n\t.word 0x0806A2F9\n\t.word 0xAC6200B8\n\t.L801A8B8C:\n\t.word 0x8C443530\n\t.word 0x00C51021\n\t.word 0xAC8200D4\n\t.word 0x3C02801B\n\t.word 0x8C423548\n\t.word 0x3C03801B\n\t.word 0x84420006\n\t.word 0x8C63352C\n\t.word 0x000231C0\n\t.word 0xAC8600DC\n\t.word 0x80620041\n\t.word 0x00000000\n\t.word 0x00460018\n\t.word 0x8C8200D4\n\t.word 0x00003812\n\t.word 0x00471021\n\t.word 0x0806A2F9\n\t.word 0xAC8200D8\n\t.L801A8BD4:\n\t.word 0x8C433530\n\t.word 0x00C51021\n\t.word 0xAC620074\n\t.word 0xAC620070\n\t.L801A8BE4:\n\t.word 0x3C03801B\n\t.word 0x8C623548\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAC623548\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x100 */
+extern u8 *D_801B3548__801A8B04 __asm__("D_801B3548");
+extern u8 *D_801B352C__801A8B04 __asm__("D_801B352C");
+extern u8 *D_801B3530__801A8B04 __asm__("D_801B3530");
+extern u8 *D_801B2FC8__801A8B04 __asm__("D_801B2FC8");
+extern u8 func_801A0000[];
+
+#define EFFECT_FLAG_8000 0x8000
+#define EFFECT_MODE_MASK 0x7000
+
+void func_801A8B04(void) {
+    u8 *script;
+    u8 *params;
+    u8 *base;
+    s32 offset;
+    s32 flags;
+    u8 *factorPtr;
+    volatile unsigned long pad; // unused, but the compiled code needs the stack frame
+
+    script = D_801B3548__801A8B04;
+    params = D_801B352C__801A8B04;
+    offset = *(u16 *)(script + 2);
+    offset |= *(u16 *)(script + 4) << 16;
+    flags = *(u16 *)(params + 0x4A);
+    if (flags & EFFECT_FLAG_8000) {
+        base = D_801B2FC8__801A8B04;
+        base += *(s32 *)(base + 0x1C);
+    } else {
+        base = func_801A0000;
+    }
+    switch ((flags & EFFECT_MODE_MASK) >> 12) {
+    case 1:
+        *(u32 *)(D_801B3530__801A8B04 + 0xB8) = offset + (s32)base;
+        break;
+    case 2:
+        *(u32 *)(D_801B3530__801A8B04 + 0xD4) = offset + (s32)base;
+        factorPtr = D_801B352C__801A8B04 + 0x41;
+        offset = *(s16 *)(D_801B3548__801A8B04 + 6) << 7;
+        *(u32 *)(D_801B3530__801A8B04 + 0xDC) = offset;
+        *(u32 *)(D_801B3530__801A8B04 + 0xD8) = *(u32 *)(D_801B3530__801A8B04 + 0xD4) + *(s8 *)factorPtr * offset;
+        break;
+    default:
+        *(u32 *)(D_801B3530__801A8B04 + 0x74) = offset + (s32)base;
+        *(u32 *)(D_801B3530__801A8B04 + 0x70) = offset + (s32)base;
+        break;
+    }
+    D_801B3548__801A8B04 += 8;
+}
 
 extern void func_800C00D8(u8 *, s32);
 extern void func_800BFE1C(void *);

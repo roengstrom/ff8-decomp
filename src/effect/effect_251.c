@@ -223,7 +223,79 @@ s32 func_801A3CA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 
 __asm__(".globl func_801A3D78\nfunc_801A3D78:\n\t.word 0x2486000C\n\t.word 0x84C70002\n\t.word 0x8C850004\n\t.word 0x00E04021\n\t.word 0x24A5FFFF\n\t.L801A3D8C:\n\t.word 0x84C30002\n\t.word 0x00000000\n\t.word 0x0067102A\n\t.word 0x10400003\n\t.word 0x0103102A\n\t.word 0x08068F6D\n\t.word 0x00603821\n\t.L801A3DA8:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00604021\n\t.L801A3DB4:\n\t.word 0x24A5FFFF\n\t.word 0x14A0FFF4\n\t.word 0x24C60008\n\t.word 0x01073823\n\t.word 0x8C850004\n\t.word 0x24840012\n\t.L801A3DCC:\n\t.word 0x8482FFFC\n\t.word 0x00000000\n\t.word 0x00481023\n\t.word 0x00021300\n\t.word 0x0047001A\n\t.word 0x00001012\n\t.word 0x24A5FFFF\n\t.word 0xA4820000\n\t.word 0x14A0FFF7\n\t.word 0x24840008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
-__asm__(".globl func_801A3DFC\nfunc_801A3DFC:\n\t.word 0x27BDFFF8\n\t.word 0x0080C021\n\t.word 0x00A07821\n\t.word 0x3C02801B\n\t.word 0x244D2CFC\n\t.word 0x3C02801B\n\t.word 0x8C436CFC\n\t.word 0x3402A880\n\t.word 0xAFB00000\n\t.word 0x8F040000\n\t.word 0x8FAE0018\n\t.word 0x248C000C\n\t.word 0x00625021\n\t.word 0x25490002\n\t.word 0x2488000E\n\t.word 0x8C8B0004\n\t.L801A3E3C:\n\t.word 0x95030004\n\t.word 0x00000000\n\t.word 0x30620FFE\n\t.word 0x00021040\n\t.word 0x004D1021\n\t.word 0x84420000\n\t.word 0x00000000\n\t.word 0x00460018\n\t.word 0x00031C00\n\t.word 0x00031C03\n\t.word 0x006F1821\n\t.word 0x30630FFF\n\t.word 0x00031880\n\t.word 0x006D1821\n\t.word 0x00008012\n\t.word 0x84620000\n\t.word 0x00102B03\n\t.word 0x00450018\n\t.word 0x85840000\n\t.word 0x00001012\n\t.word 0x00021100\n\t.word 0x00021403\n\t.word 0x00822021\n\t.word 0x00870018\n\t.word 0x00002012\n\t.word 0x84620002\n\t.word 0x00000000\n\t.word 0x00450018\n\t.word 0x00041303\n\t.word 0xA5420000\n\t.word 0x00001812\n\t.word 0x00031100\n\t.word 0x85030002\n\t.word 0x00021403\n\t.word 0x00621821\n\t.word 0x00670018\n\t.word 0x00001012\n\t.word 0x00021303\n\t.word 0xA5220002\n\t.word 0x85020000\n\t.word 0x00000000\n\t.word 0x004E0018\n\t.word 0x258C0008\n\t.word 0x256BFFFF\n\t.word 0x254A0008\n\t.word 0x25080008\n\t.word 0x00001012\n\t.word 0x00021303\n\t.word 0xA5220000\n\t.word 0x1560FFCE\n\t.word 0x25290008\n\t.word 0x3C02801B\n\t.word 0x8C426CFC\n\t.word 0x3403A880\n\t.word 0x00431021\n\t.word 0xAF020004\n\t.word 0x8FB00000\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x130 */
+extern s16 D_801B2CFC[];
+
+void func_801A3DFC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    register u8 *p asm("$4");
+    register u8 *p0 asm("$8");
+    register u8 *p1 asm("$12");
+    u8 *new_var2;
+    u8 *out;
+    u8 *out2;
+    s32 new_var;
+    register u8 *baseptr asm("$3");
+    s16 *p2;
+    register u8 *arg0_ asm("$24") = arg0;
+    register s32 arg1_ asm("$15") = arg1;
+    register s32 arg4_ asm("$14");
+    register s32 n asm("$11");
+    u16 raw;
+    s32 idx1;
+    s32 idx2;
+    s32 prod;
+    register s32 scale asm("$5");
+    register s32 xp asm("$4");
+    s32 x;
+    s32 y;
+    register s32 yload asm("$3");
+    s32 z;
+    s32 dy;
+
+    asm("" : "+r"(arg0_));
+    baseptr = D_801B6CFC;
+    arg4_ = arg4;
+    p = *((u8 **)arg0_);
+    p1 = p + 0xC;
+    out = (u8 *)(baseptr + 0xA880);
+    n = *((s32 *)(p + 4));
+    out2 = out + 2;
+    p0 = p + 0xE;
+    do {
+        raw = *((u16 *)(p0 + 4));
+        idx1 = (raw & 0xFFE) * 2;
+        prod = (*((s16 *)((u32)idx1 + (u32)D_801B2CFC))) * arg2;
+        new_var = prod >> 12;
+        scale = new_var;
+        idx2 = ((((s16)raw) + arg1_) & 0xFFF) * 4;
+        p2 = (s16 *)((u32)idx2 + (u32)D_801B2CFC);
+        x = *((s16 *)p1);
+        x += ((((s32)p2[0]) * scale) * 0x10) >> 16;
+        xp = x * arg3;
+        z = p2[1];
+        *((s16 *)out) = xp >> 12;
+        { register s32 t asm("$3") = z * scale; dy = (t << 4) >> 16; }
+        yload = *((s16 *)(p0 + 2));
+        y = yload + dy;
+        *((s16 *)(out2 + 2)) = (y * arg3) >> 12;
+        asm("" : "+r"(idx2));
+        z = (*((s16 *)p0)) * arg4_;
+        if (1) {
+            p1 += 8;
+        }
+        n--;
+        out += 8;
+        p0 += 8;
+        *((s16 *)out2) = z >> 12;
+        out2 += 8;
+    } while (n != 0);
+    if (out || p) {
+        new_var2 = arg0_ + 4;
+        *((u8 **)new_var2) = (u8 *)(D_801B6CFC + 0xA880);
+    } else {
+        new_var2 = arg0_ + 4;
+        *((u8 **)new_var2) = (u8 *)(D_801B6CFC + 0xA880);
+    }
+}
 
 void func_801A3F2C(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;
