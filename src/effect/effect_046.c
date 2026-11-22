@@ -602,7 +602,38 @@ s32 func_801A3500(u8 *particle, u8 *step) {
 }
 
 
-__asm__(".globl func_801A35AC\nfunc_801A35AC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x3C12801E\n\t.word 0x8E42EE04\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF001C\n\t.word 0xAFB00010\n\t.word 0x922301D6\n\t.word 0x862401CC\n\t.word 0x8C420224\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C700000\n\t.word 0x10800005\n\t.word 0x24020001\n\t.word 0x1082001A\n\t.word 0x00000000\n\t.word 0x08068D9F\n\t.word 0x00000000\n\t.L801A35FC:\n\t.word 0x02202021\n\t.word 0x0C068A5E\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C068D40\n\t.word 0x02002821\n\t.word 0x1440000B\n\t.word 0x02202021\n\t.word 0x0C06885C\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x0C068A9B\n\t.word 0x02002821\n\t.word 0x962201CA\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x08068D9F\n\t.word 0xA62201CA\n\t.L801A3644:\n\t.word 0x962201CC\n\t.word 0xAE200170\n\t.word 0x24420001\n\t.word 0x08068D9F\n\t.word 0xA62201CC\n\t.L801A3658:\n\t.word 0x0C06980D\n\t.word 0x02202021\n\t.word 0xA22001D7\n\t.word 0x8E43EE04\n\t.word 0x00000000\n\t.word 0x94620016\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4620016\n\t.L801A367C:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xEC */
+extern u8 *D_801A35AC_bank __asm__("D_801DEE04");
+extern void func_801A2978(u8 *, u8 *);
+extern s32 func_801A3500(u8 *, u8 *);
+extern void func_801A2170(u8 *, u8 *);
+extern void func_801A2A6C(u8 *, u8 *);
+extern void func_801A6034(void **);
+
+void func_801A35AC(u8 *arg0) {
+    s16 step;
+    u8 *item;
+
+    step = *(s16 *)(arg0 + 0x1CC);
+    item = *(u8 **)(*(u32 *)(D_801A35AC_bank + 0x224) + *(u8 *)(arg0 + 0x1D6) * 4);
+    switch (step) {
+    case 0:
+        func_801A2978(arg0, item);
+        if (func_801A3500(arg0, item) == 0) {
+            func_801A2170(arg0, item);
+            func_801A2A6C(arg0, item);
+            *(u16 *)(arg0 + 0x1CA) = *(u16 *)(arg0 + 0x1CA) + 1;
+            return;
+        }
+        *(u32 *)(arg0 + 0x170) = 0;
+        *(u16 *)(arg0 + 0x1CC) = *(u16 *)(arg0 + 0x1CC) + 1;
+        return;
+    case 1:
+        func_801A6034((void **)arg0);
+        *(u8 *)(arg0 + 0x1D7) = 0;
+        *(u16 *)(D_801A35AC_bank + 0x16) = *(u16 *)(D_801A35AC_bank + 0x16) - 1;
+        return;
+    }
+}
 
 typedef struct {
     u8 pad[8];
