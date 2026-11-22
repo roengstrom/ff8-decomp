@@ -12,7 +12,11 @@ typedef double f64;
 typedef struct { u16 field0; u16 field2; } Pair_b1_3;
 
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C069CB0\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x20 */
+void func_801A0000(void) {
+    extern void func_801A72C0__e215(void) __asm__("func_801A72C0");
+
+    func_801A72C0__e215();
+}
 
 extern u8 D_800EF2D0[];
 extern u32 D_801C1550[];

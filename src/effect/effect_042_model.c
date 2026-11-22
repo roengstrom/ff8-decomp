@@ -62,9 +62,33 @@ void func_801AC704(s16 angle, RotMatDecomp *m) {
     m->m[2][2] = 4096;
 }
 
-__asm__(".globl func_801AC780\nfunc_801AC780:\n\t.word 0x27BDFF58\n\t.word 0xAFB10094\n\t.word 0x00808821\n\t.word 0xAFB3009C\n\t.word 0x00A09821\n\t.word 0xAFBF00A0\n\t.word 0xAFB20098\n\t.word 0xAFB00090\n\t.word 0x86240004\n\t.word 0x0C06B1C1\n\t.word 0x27A50010\n\t.word 0x27B00030\n\t.word 0x86240000\n\t.word 0x0C06B182\n\t.word 0x02002821\n\t.word 0x27A40010\n\t.word 0x02002821\n\t.word 0x27B20070\n\t.word 0x0C00FEC5\n\t.word 0x02403021\n\t.word 0x27B00050\n\t.word 0x86240002\n\t.word 0x0C06B1A1\n\t.word 0x02002821\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x0C00FEC5\n\t.word 0x02603021\n\t.word 0x8FBF00A0\n\t.word 0x8FB3009C\n\t.word 0x8FB20098\n\t.word 0x8FB10094\n\t.word 0x8FB00090\n\t.word 0x27BD00A8\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+void func_801AC780(u8 *angles, u8 *out) {
+    extern void MulMatrix0__c042(void *, void *, void *) __asm__("MulMatrix0");
+    u8 a[0x20];
+    u8 b[0x20];
+    u8 c[0x20];
+    u8 d[0x20];
 
-__asm__(".globl func_801AC810\nfunc_801AC810:\n\t.word 0x27BDFF58\n\t.word 0xAFB10094\n\t.word 0x00808821\n\t.word 0xAFB3009C\n\t.word 0x00A09821\n\t.word 0xAFBF00A0\n\t.word 0xAFB20098\n\t.word 0xAFB00090\n\t.word 0x86240004\n\t.word 0x0C06B1C1\n\t.word 0x27A50010\n\t.word 0x27B00030\n\t.word 0x86240002\n\t.word 0x0C06B1A1\n\t.word 0x02002821\n\t.word 0x27A40010\n\t.word 0x02002821\n\t.word 0x27B20070\n\t.word 0x0C00FEC5\n\t.word 0x02403021\n\t.word 0x27B00050\n\t.word 0x86240000\n\t.word 0x0C06B182\n\t.word 0x02002821\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x0C00FEC5\n\t.word 0x02603021\n\t.word 0x8FBF00A0\n\t.word 0x8FB3009C\n\t.word 0x8FB20098\n\t.word 0x8FB10094\n\t.word 0x8FB00090\n\t.word 0x27BD00A8\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+    func_801AC704(*(s16 *)(angles + 4), (RotMatDecomp *)a);
+    func_801AC608(*(s16 *)(angles + 0), (RotMatDecomp *)b);
+    MulMatrix0__c042(a, b, d);
+    func_801AC684(*(s16 *)(angles + 2), (RotMatDecomp *)c);
+    MulMatrix0__c042(d, c, out);
+}
+
+void func_801AC810(u8 *angles, u8 *out) {
+    extern void MulMatrix0__c042b(void *, void *, void *) __asm__("MulMatrix0");
+    u8 a[0x20];
+    u8 b[0x20];
+    u8 c[0x20];
+    u8 d[0x20];
+
+    func_801AC704(*(s16 *)(angles + 4), (RotMatDecomp *)a);
+    func_801AC684(*(s16 *)(angles + 2), (RotMatDecomp *)b);
+    MulMatrix0__c042b(a, b, d);
+    func_801AC608(*(s16 *)(angles + 0), (RotMatDecomp *)c);
+    MulMatrix0__c042b(d, c, out);
+}
 
 __asm__(".globl func_801AC8A0\nfunc_801AC8A0:\n\t.word 0x8FA80010\n\t.word 0x14A00003\n\t.word 0x00000000\n\t.word 0x0806B234\n\t.word 0x2485000C\n\t.L801AC8B4:\n\t.word 0x8C820004\n\t.word 0x00000000\n\t.word 0x00A20018\n\t.word 0x00004812\n\t.word 0x000910C0\n\t.word 0x2442000C\n\t.word 0x00822821\n\t.L801AC8D0:\n\t.word 0x10C00008\n\t.word 0x2483000C\n\t.word 0x8C820004\n\t.word 0x00000000\n\t.word 0x00C20018\n\t.word 0x00004812\n\t.word 0x000910C0\n\t.word 0x2442000C\n\t.word 0x00821821\n\t.L801AC8F4:\n\t.word 0x48874000\n\t.word 0x8C840004\n\t.word 0x2402FFFF\n\t.word 0x2484FFFF\n\t.word 0x10820025\n\t.word 0x00000000\n\t.L801AC90C:\n\t.word 0x946C0000\n\t.word 0x94AD0000\n\t.word 0x00000000\n\t.word 0x018D6022\n\t.word 0x488C4800\n\t.word 0x946C0002\n\t.word 0x94AE0002\n\t.word 0x00000000\n\t.word 0x018E6022\n\t.word 0x488C5000\n\t.word 0x946C0004\n\t.word 0x94AF0004\n\t.word 0x00000000\n\t.word 0x018F6022\n\t.word 0x488C5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x24A50008\n\t.word 0x24630008\n\t.word 0x480C4800\n\t.word 0x00000000\n\t.word 0x018D6020\n\t.word 0xA50C0000\n\t.word 0x480C5000\n\t.word 0x00000000\n\t.word 0x018E6020\n\t.word 0xA50C0002\n\t.word 0x480C5800\n\t.word 0x00000000\n\t.word 0x018F6020\n\t.word 0xA50C0004\n\t.word 0x25080008\n\t.word 0x2484FFFF\n\t.word 0x1482FFDD\n\t.word 0x00000000\n\t.L801AC99C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x104 */
 

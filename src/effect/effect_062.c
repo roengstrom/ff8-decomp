@@ -176,7 +176,19 @@ void func_801A0ACC(MATRIX *m, SVECTOR *dir, SVECTOR *up) {
     func_800B36B8(sizeof(MATRIX));
 }
 
-__asm__(".globl func_801A0BD8\nfunc_801A0BD8:\n\t.word 0x27BDFFD8\n\t.word 0x24021000\n\t.word 0xAFBF0020\n\t.word 0xA7A00010\n\t.word 0xA7A20012\n\t.word 0xA7A00014\n\t.word 0x94C20000\n\t.word 0x94A30000\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A20018\n\t.word 0x94C20002\n\t.word 0x94A30002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xA7A2001A\n\t.word 0x94A30004\n\t.word 0x27A50018\n\t.word 0x94C20004\n\t.word 0x27A60010\n\t.word 0x00431023\n\t.word 0x0C0682B3\n\t.word 0xA7A2001C\n\t.word 0x8FBF0020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_801A0BD8(void *arg0, s16 *arg1, s16 *arg2) {
+    extern void func_801A0ACC__c062(void *, s16 *, s16 *) __asm__("func_801A0ACC");
+    s16 a[3];
+    s16 b[3];
+
+    a[0] = 0;
+    a[1] = 0x1000;
+    a[2] = 0;
+    b[0] = arg2[0] - arg1[0];
+    b[1] = arg2[1] - arg1[1];
+    b[2] = arg2[2] - arg1[2];
+    func_801A0ACC__c062(arg0, b, a);
+}
 
 typedef struct {
     u8 pad[4];
