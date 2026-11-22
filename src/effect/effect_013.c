@@ -238,7 +238,43 @@ void func_801A0DAC(s32 *arg0) {
     }
 }
 
-__asm__(".globl func_801A0DEC\nfunc_801A0DEC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x24040070\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x96230068\n\t.word 0x00408021\n\t.word 0xA6030068\n\t.word 0x9622006C\n\t.word 0x00000000\n\t.word 0xA602006A\n\t.word 0x96220070\n\t.word 0x00000000\n\t.word 0xA602006C\n\t.word 0x86020068\n\t.word 0x862300DC\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00420018\n\t.word 0xAE020000\n\t.word 0x8602006A\n\t.word 0x862300DE\n\t.word 0x00002812\n\t.word 0x00431023\n\t.word 0x00000000\n\t.word 0x00420018\n\t.word 0xAE020004\n\t.word 0x862300E0\n\t.word 0x8602006C\n\t.word 0x00002012\n\t.word 0x00431023\n\t.word 0x00000000\n\t.word 0x00420018\n\t.word 0xAE020008\n\t.word 0x00A42021\n\t.word 0x00001812\n\t.word 0x00832021\n\t.word 0x0C00FD29\n\t.word 0xAE040060\n\t.word 0x02002021\n\t.word 0x26120018\n\t.word 0x02402821\n\t.word 0xAE020064\n\t.word 0x24021000\n\t.word 0xA6000010\n\t.word 0xA6020012\n\t.word 0x0C00FD70\n\t.word 0xA6000014\n\t.word 0x26130020\n\t.word 0x02602021\n\t.word 0x02402821\n\t.word 0x0C068291\n\t.word 0x26060010\n\t.word 0x02602021\n\t.word 0x26120040\n\t.word 0x0C0103E9\n\t.word 0x02402821\n\t.word 0xAE000054\n\t.word 0xAE000058\n\t.word 0x8E2200C8\n\t.word 0x00000000\n\t.word 0xAE02005C\n\t.word 0x8E220014\n\t.word 0x8E230018\n\t.word 0x8E24001C\n\t.word 0x8E250020\n\t.word 0xAE020020\n\t.word 0xAE030024\n\t.word 0xAE040028\n\t.word 0xAE05002C\n\t.word 0x8E220024\n\t.word 0x8E230028\n\t.word 0x8E24002C\n\t.word 0x8E250030\n\t.word 0xAE020030\n\t.word 0xAE030034\n\t.word 0xAE040038\n\t.word 0xAE05003C\n\t.word 0x8E220028\n\t.word 0x8E230068\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAE020034\n\t.word 0x8E22002C\n\t.word 0x8E23006C\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAE020038\n\t.word 0x8E220030\n\t.word 0x8E230070\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAE02003C\n\t.word 0x8E4C0000\n\t.word 0x8E4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8E4C0008\n\t.word 0x8E4D000C\n\t.word 0x8E4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x966C0000\n\t.word 0x966D0006\n\t.word 0x966E000C\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A49E012\n\t.word 0x26220074\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA44C0000\n\t.word 0xA44D0006\n\t.word 0xA44E000C\n\t.word 0x26020022\n\t.word 0x944C0000\n\t.word 0x944D0006\n\t.word 0x944E000C\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A49E012\n\t.word 0x26220076\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA44C0000\n\t.word 0xA44D0006\n\t.word 0xA44E000C\n\t.word 0x26020024\n\t.word 0x944C0000\n\t.word 0x944D0006\n\t.word 0x944E000C\n\t.word 0x488C4800\n\t.word 0x488D5000\n\t.word 0x488E5800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A49E012\n\t.word 0x26220078\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA44C0000\n\t.word 0xA44D0006\n\t.word 0xA44E000C\n\t.word 0x8E4C0014\n\t.word 0x8E4D0018\n\t.word 0x48CC2800\n\t.word 0x8E4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x26100034\n\t.word 0x960D0004\n\t.word 0x960C0000\n\t.word 0x000D6C00\n\t.word 0x018D6025\n\t.word 0x488C0000\n\t.word 0xCA010008\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x26310088\n\t.word 0xEA390000\n\t.word 0xEA3A0004\n\t.word 0xEA3B0008\n\t.word 0x0C02CDAE\n\t.word 0x24040070\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2EC */
+void func_801A0DEC(EffectRender *arg0) {
+    EffectAimScratch *a = func_800B3698(sizeof(EffectAimScratch));
+    s32 dx;
+    s32 dy;
+    s32 dz;
+
+    a->pos.vx = arg0->unk054.t[0];
+    a->pos.vy = arg0->unk054.t[1];
+    a->pos.vz = arg0->unk054.t[2];
+    dx = a->pos.vx - arg0->unk0DC;
+    a->delta.vx = dx;
+    dy = a->pos.vy - arg0->unk0DE;
+    a->delta.vy = dy;
+    dz = a->pos.vz - arg0->unk0E0;
+    a->delta.vz = dz;
+    a->distSq = dx * dx + dy * dy + dz * dz;
+    a->dist = SquareRoot0(a->distSq);
+    a->up.vx = 0;
+    a->up.vy = ONE;
+    a->up.vz = 0;
+    VectorNormalS(&a->delta, &a->dir);
+    func_801A0A44(&a->rot, &a->dir, &a->up);
+    TransposeMatrix(&a->rot, &a->out);
+    a->out.t[0] = 0;
+    a->out.t[1] = 0;
+    a->out.t[2] = arg0->scale;
+    a->rot = arg0->unk014;
+    a->rot.t[0] = arg0->unk014.t[0] - arg0->unk054.t[0];
+    a->rot.t[1] = arg0->unk014.t[1] - arg0->unk054.t[1];
+    a->rot.t[2] = arg0->unk014.t[2] - arg0->unk054.t[2];
+    gte_MulMatrix0(&a->out, &a->rot, &arg0->unk074);
+    gte_SetTransMatrix(&a->out);
+    gte_ldlv0(a->rot.t);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(arg0->unk074.t);
+    func_800B36B8(sizeof(EffectAimScratch));
+}
 
 s32 func_801A10D8(void * arg0, void * arg1, void * arg2, void * arg3, u16 * arg4, s32 arg5) {
     __asm__ __volatile__("lui $v0, %hi(D_800FA5F0)\n\taddiu $v0, $v0, %lo(D_800FA5F0)\n\tsw $v0, 0xC($a0)\n\tlui $v0, %hi(D_801D3734)\n\taddiu $v0, $v0, %lo(D_801D3734)\n\taddiu $v1, $zero, 0x80\n\tsw $a1, 0x0($a0)\n\tsw $a2, 0x4($a0)\n\tsw $v0, 0x10($a0)\n\tsh $zero, 0xB4($a0)\n\tsh $zero, 0xB6($a0)\n\tsh $zero, 0xB8($a0)\n\tlw $a1, 0x10($sp)\n\tlw $t0, 0x14($sp)\n\taddiu $v0, $zero, 0x2000\n\tsw $v0, 0xC8($a0)\n\taddiu $v0, $zero, 0x1\n\tsh $v0, 0xD2($a0)\n\taddiu $v0, $zero, 0x140\n\tsb $v1, 0xC4($a0)\n\tsb $v1, 0xC5($a0)\n\tsb $v1, 0xC6($a0)\n\tsh $zero, 0xCE($a0)\n\tsh $zero, 0xF2($a0)\n\tsh $zero, 0xA4($a0)\n\tsh $zero, 0xA6($a0)\n\tsh $zero, 0xA8($a0)\n\tsh $zero, 0xAC($a0)\n\tsh $zero, 0xAE($a0)\n\tsh $zero, 0xB0($a0)\n\tsh $zero, 0xBC($a0)\n\tsh $zero, 0xBE($a0)\n\tsh $zero, 0xC0($a0)\n\tsw $a1, 0x8($a0)\n\tsh $t0, 0xDA($a0)\n\tsh $v0, 0x18($a2)\n\taddiu $v0, $zero, -0x1\n\tsw $a3, 0x4($a2)\n\tsh $zero, 0x14($a2)\n\tsh $zero, 0x16($a2)\n\tsh $zero, 0x1A($a2)\n\tsb $v1, 0x1C($a2)\n\tsb $v1, 0x1D($a2)\n\tsb $v1, 0x1E($a2)\n\tsw $v0, 0x20($a2)");
@@ -273,7 +309,7 @@ typedef struct {
 } Func801A19D0Render;
 
 extern void func_801A0BBC(Func801A19D0Arg *, Func801A19D0Render *);
-extern void func_801A0DEC(Func801A19D0Arg *);
+extern void func_801A0DEC(EffectRender *);
 extern void func_801A125C(s32, u8 *, s32, Func801A19D0Arg *);
 
 void func_801A19D0(Func801A19D0Arg *arg0) {
