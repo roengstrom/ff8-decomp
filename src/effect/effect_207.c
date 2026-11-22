@@ -351,17 +351,62 @@ void func_801A8274(s32 *arg0) {
     func_801A8008((u8 *)arg0);
 }
 
-__asm__(".globl func_801A82CC\nfunc_801A82CC:\n\t.word 0x27BDFFF8\n\t.word 0x24890008\n\t.word 0x8C880004\n\t.word 0x240DFFFE\n\t.word 0x240C001F\n\t.word 0x240B0018\n\t.word 0x3C02801B\n\t.word 0x244AF9D4\n\t.word 0x2484000E\n\t.L801A82F0:\n\t.word 0x85220000\n\t.word 0x00000000\n\t.word 0x00420018\n\t.word 0x00001812\n\t.word 0x8482FFFC\n\t.word 0x00000000\n\t.word 0x00420018\n\t.word 0x00001012\n\t.word 0x00622821\n\t.word 0x14A00003\n\t.word 0x00000000\n\t.word 0x0806A0E0\n\t.word 0xAC80FFFE\n\t.L801A8324:\n\t.word 0x4885F000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0xEBBF0000\n\t.word 0x8FA20000\n\t.word 0x00000000\n\t.word 0x004D1824\n\t.word 0x2466FFE8\n\t.word 0x01831023\n\t.word 0x00023843\n\t.word 0x1CC00004\n\t.word 0xAFA30000\n\t.word 0x01631023\n\t.word 0x0806A0D9\n\t.word 0x00453007\n\t.L801A8360:\n\t.word 0x00C53004\n\t.L801A8364:\n\t.word 0x00061040\n\t.word 0x004A1021\n\t.word 0x94420000\n\t.word 0x00000000\n\t.word 0x00E22804\n\t.word 0x00051443\n\t.word 0xA4820000\n\t.L801A8380:\n\t.word 0x24840008\n\t.word 0x2508FFFF\n\t.word 0x1500FFD9\n\t.word 0x25290008\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+extern u16 D_801AF9D4[];
 
-s32 *func_800B3698(s32);                              /* extern */
+typedef struct {
+    s16 x, y, z, w;
+} NormalizePair;
+
+void func_801A82CC(u8 *arg0) {
+    s32 sum;
+    s32 lz;
+    s32 v;
+    s32 b;
+    s32 a;
+    s32 t;
+    NormalizePair *e = (NormalizePair *)((u8 *)arg0 + 8);
+    s32 n = *(s32 *)((u8 *)arg0 + 4);
+
+    do {
+        sum = e->x * e->x + e->y * e->y;
+        if (sum == 0) {
+            /* Folded test: keeps b live across this path for exact regalloc. */
+            if (b) {
+                *(s32 *)&e->z = 0;
+            } else {
+                *(s32 *)&e->z = 0;
+            }
+        } else {
+            /* GTE square-root fragment: mtc2/sqrt/swc2, then read back. */
+            __asm__ volatile ("mtc2 %0, $30\n\tnop\n\tnop\n\tswc2 $31, 0(%1)"
+                             : : "r"(sum), "r"(&lz) : "memory");
+            lz &= ~1;
+            v = lz;
+            b = v - 24;
+            a = (31 - v) >> 1;
+            if (b <= 0) {
+                b = sum >> (24 - v);
+            } else {
+                b = sum << b;
+            }
+            t = D_801AF9D4[b];
+            sum = t << a;
+            e->w = (s16)(sum >> 17);
+        }
+        e++;
+        n--;
+    } while (n != 0);
+}
+
+s32 *func_800B3698(s32);                               /* extern */
 s32 func_800B36B8(s32);                                 /* extern */
 void func_801A8274(s32 *);                             /* extern */
-s32 func_801A82CC();                                  /* extern */
+void func_801A82CC(u8 *arg0);                          /* extern */
 
 void func_801A839C(s32 arg0) {
     s32 *temp_v0;
 
-    func_801A82CC();
+    func_801A82CC((u8 *)arg0);
     temp_v0 = func_800B3698(0x58);
     *temp_v0 = arg0;
     func_801A8274(temp_v0);
