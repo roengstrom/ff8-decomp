@@ -1099,7 +1099,25 @@ s32 func_801A5B70(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A5C20\nfunc_801A5C20:\n\t.word 0x27BDFFC8\n\t.word 0x00801821\n\t.word 0x27A40010\n\t.word 0xAFB10024\n\t.word 0x27B10018\n\t.word 0x02202821\n\t.word 0xAFBF0030\n\t.word 0xAFB3002C\n\t.word 0xAFB20028\n\t.word 0xAFB00020\n\t.word 0x9462001C\n\t.word 0x24130010\n\t.word 0x244200A0\n\t.word 0xA7A20010\n\t.word 0x9462001E\n\t.word 0x2410000C\n\t.word 0xA7B30018\n\t.word 0xA7B0001A\n\t.word 0x2442006C\n\t.word 0x0C068FE9\n\t.word 0xA7A20012\n\t.word 0x27A40010\n\t.word 0x02202821\n\t.word 0x24120130\n\t.word 0xA7B20018\n\t.word 0x0C068FE9\n\t.word 0xA7B0001A\n\t.word 0x27A40010\n\t.word 0x02202821\n\t.word 0x241000CC\n\t.word 0xA7B30018\n\t.word 0x0C068FE9\n\t.word 0xA7B0001A\n\t.word 0x27A40010\n\t.word 0x02202821\n\t.word 0xA7B20018\n\t.word 0x0C068FE9\n\t.word 0xA7B0001A\n\t.word 0x8FBF0030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xB8 */
+void func_801A5C20(u8 *arg0) {
+    u16 sp10[2];
+    u16 sp18[2];
+
+    sp10[0] = *(u16 *)(arg0 + 0x1C) + 0xA0;
+    sp10[1] = *(u16 *)(arg0 + 0x1E) + 0x6C;
+    sp18[0] = 0x10;
+    sp18[1] = 0xC;
+    func_801A3FA4(sp10, sp18);
+    sp18[0] = 0x130;
+    sp18[1] = 0xC;
+    func_801A3FA4(sp10, sp18);
+    sp18[0] = 0x10;
+    sp18[1] = 0xCC;
+    func_801A3FA4(sp10, sp18);
+    sp18[0] = 0x130;
+    sp18[1] = 0xCC;
+    func_801A3FA4(sp10, sp18);
+}
 
 typedef struct { u16 unk0, unk2; } func_801A5CD8_TableEntry;
 typedef struct { u8 pad[0x74]; s16 unk74; } func_801A5CD8_Spawn;
