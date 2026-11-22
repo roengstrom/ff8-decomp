@@ -65,7 +65,71 @@ void func_801A0098(void) {
     }
 }
 
-__asm__(".globl func_801A00F8\nfunc_801A00F8:\n\t.word 0x8C8B0004\n\t.word 0x00000000\n\t.word 0x00CB0018\n\t.word 0x00A03821\n\t.word 0x2488000C\n\t.word 0x00004821\n\t.word 0x00006812\n\t.word 0x1960003F\n\t.word 0x000D5303\n\t.word 0x240C4000\n\t.word 0x0149102A\n\t.L801A0124:\n\t.word 0x10400006\n\t.word 0x25220040\n\t.word 0xACE00000\n\t.word 0xA4EC0004\n\t.word 0x24E70008\n\t.word 0x08068081\n\t.word 0x25080008\n\t.L801A0140:\n\t.word 0x004A3023\n\t.word 0x2CC20040\n\t.word 0x10400024\n\t.word 0x00063180\n\t.word 0x24051000\n\t.word 0x31230007\n\t.word 0x000318C0\n\t.word 0x01031823\n\t.word 0x85020000\n\t.word 0x84640010\n\t.word 0x00A62823\n\t.word 0x00441023\n\t.word 0x00450018\n\t.word 0x24640010\n\t.word 0x94630010\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A018C:\n\t.word 0x00021303\n\t.word 0x00621021\n\t.word 0xA4E20000\n\t.word 0x85020002\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00450018\n\t.word 0x94830002\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A01C0:\n\t.word 0x00021303\n\t.word 0x00621021\n\t.word 0xA4E20002\n\t.word 0x95020004\n\t.word 0x25080008\n\t.word 0x08068080\n\t.word 0xA4E20004\n\t.L801A01DC:\n\t.word 0x890D0003\n\t.word 0x990D0000\n\t.word 0x890E0007\n\t.word 0x990E0004\n\t.word 0xA8ED0003\n\t.word 0xB8ED0000\n\t.word 0xA8EE0007\n\t.word 0xB8EE0004\n\t.word 0x25080008\n\t.L801A0200:\n\t.word 0x24E70008\n\t.L801A0204:\n\t.word 0x25290001\n\t.word 0x012B102A\n\t.word 0x1440FFC5\n\t.word 0x0149102A\n\t.L801A0214:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x124 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8;
+
+void func_801A00F8(u8 *arg0, u8 *arg1, s32 arg2) {
+    /* Pins reproduce the exact register allocation of the original code. */
+    register s32 n asm("t3");
+    register u8 *out asm("a3");
+    register u8 *src asm("t0");
+    register s32 i asm("t1");
+    register s32 scale asm("t2");
+    register u32 c4000 asm("t4");
+    register s32 tmp asm("a2");
+    register s32 factor asm("a1");
+    register s32 cond asm("v0");
+    register u8 *base asm("v1");
+    register u8 *base2 asm("a0");
+    s32 prod;
+
+    n = *(s32 *)(arg0 + 4);
+    out = arg1;
+    src = arg0 + 0xC;
+    i = 0;
+    prod = arg2 * n;
+    scale = prod >> 12;
+
+    if (n > 0) {
+        c4000 = 0x4000;
+        do {
+            register s32 plus64 asm("v0");
+            s32 v;
+            cond = scale < i;
+            if (cond) {
+                *(u32 *)out = 0;
+                *(u16 *)(out + 4) = c4000;
+                out += 8;
+                src += 8;
+            } else {
+                plus64 = i + 64;
+                tmp = plus64 - scale;
+                if ((u32)tmp < 64) {
+                    factor = 0x1000 - (tmp << 6);
+                    base = src - ((i & 7) << 3);
+                    base2 = base + 16;
+                    v = (*(s16 *)src - *(s16 *)(base + 16)) * factor;
+                    if (v < 0) {
+                        v += 0xFFF;
+                    }
+                    *(u16 *)out = *(u16 *)(base + 16) + (v >> 12);
+                    v = (*(s16 *)(src + 2) - *(s16 *)(base2 + 2)) * factor;
+                    if (v < 0) {
+                        v += 0xFFF;
+                    }
+                    *(u16 *)(out + 2) = *(u16 *)(base2 + 2) + (v >> 12);
+                    *(u16 *)(out + 4) = *(u16 *)(src + 4);
+                    src += 8;
+                } else {
+                    *(Unaligned8 *)out = *(Unaligned8 *)src;
+                    src += 8;
+                }
+                out += 8;
+            }
+            i += 1;
+            cond = i < n;
+        } while (cond);
+    }
+}
 
 DEFINE_FLAT_TRI_34(func_801A021C)
 
