@@ -872,7 +872,18 @@ s32 func_801A53EC(EffectEntity *entity) {
     return 0;
 }
 
-__asm__(".globl func_801A5494\nfunc_801A5494:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0x24427118\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x24020009\n\t.word 0x2605001C\n\t.word 0xA6020052\n\t.word 0x0C068F3A\n\t.word 0xA6000054\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x9602001C\n\t.word 0x00602021\n\t.word 0x04610002\n\t.word 0x2445FF00\n\t.word 0x246401FF\n\t.L801A54E4:\n\t.word 0x00041243\n\t.word 0x00021240\n\t.word 0x00621023\n\t.word 0x00A21021\n\t.word 0x0C011F3D\n\t.word 0xA602001C\n\t.word 0x00401821\n\t.word 0x96020020\n\t.word 0x00602021\n\t.word 0x04610002\n\t.word 0x2445FF00\n\t.word 0x246401FF\n\t.L801A5514:\n\t.word 0x00041243\n\t.word 0x00021240\n\t.word 0x00621023\n\t.word 0x00A21021\n\t.word 0x0C011F3D\n\t.word 0xA6020020\n\t.word 0x00401821\n\t.word 0x9602001E\n\t.word 0x00602021\n\t.word 0x04610002\n\t.word 0x2445FD00\n\t.word 0x246401FF\n\t.L801A5544:\n\t.word 0x00041243\n\t.word 0x00021240\n\t.word 0x00621023\n\t.word 0x92030029\n\t.word 0x00A21021\n\t.word 0xA602001E\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE4 */
+extern u8 D_801A7118[];
+
+void func_801A5494(EffectEntity *arg0) {
+    ((func_801A5294_Arg *)arg0)->unk4C = &D_801A7118;
+    ((func_801A5294_Arg *)arg0)->unk52 = 9;
+    ((func_801A5294_Arg *)arg0)->unk54 = 0;
+    func_801A3CE8((u8 *)arg0, (u8 *)&((func_801A5294_Arg *)arg0)->unk1C);
+    ((func_801A5294_Arg *)arg0)->unk1C = (s16)(((func_801A5294_Arg *)arg0)->unk1C + (rand() % 512 - 0x100));
+    ((func_801A5294_Arg *)arg0)->unk20 = (s16)(((func_801A5294_Arg *)arg0)->unk20 + (rand() % 512 - 0x100));
+    ((func_801A5294_Arg *)arg0)->unk1E = (s16)(((func_801A5294_Arg *)arg0)->unk1E + (rand() % 512 - 0x300));
+    ((func_801A5294_Arg *)arg0)->unk29++;
+}
 
 __asm__(".globl func_801A5578\nfunc_801A5578:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C0692A3\n\t.word 0x00808021\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A55AC:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
 

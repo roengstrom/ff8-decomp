@@ -2147,7 +2147,28 @@ s32 func_801ADDC4(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801ADE70\nfunc_801ADE70:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420023\n\t.word 0x1440002B\n\t.word 0x00000000\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C06B2AD\n\t.word 0x26050094\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0xAE020050\n\t.word 0x3C02801E\n\t.word 0x8C438754\n\t.word 0x00000000\n\t.word 0x00601021\n\t.word 0x8C650000\n\t.word 0x8C660004\n\t.word 0x8C670008\n\t.word 0x8C68000C\n\t.word 0xAE050030\n\t.word 0xAE060034\n\t.word 0xAE070038\n\t.word 0xAE08003C\n\t.word 0x8C650010\n\t.word 0x8C660014\n\t.word 0x8C670018\n\t.word 0x8C68001C\n\t.word 0xAE050040\n\t.word 0xAE060044\n\t.word 0xAE070048\n\t.word 0xAE08004C\n\t.word 0x8843002B\n\t.word 0x98430028\n\t.word 0x8845002F\n\t.word 0x9845002C\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x0C06B596\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801ADF3C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+typedef struct { s32 w[4]; } Copy4_801ADE70;
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8_801ADE70;
+
+void func_801ADE70(u8 *arg0) {
+    u8 *p;
+    // The unaligned copy below needs its own v0 copy of the source pointer.
+    register u8 *q asm("$2");
+
+    if (*(s16 *)(arg0 + 0x24) >= 0x23) {
+        func_801ACAB4(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
+        *(s32 *)(arg0 + 0x58) = 0x1000;
+        *(s32 *)(arg0 + 0x54) = 0x1000;
+        *(s32 *)(arg0 + 0x50) = 0x1000;
+        p = D_801D8754;
+        *(Copy4_801ADE70 *)(arg0 + 0x30) = *(Copy4_801ADE70 *)p;
+        *(Copy4_801ADE70 *)(arg0 + 0x40) = *(Copy4_801ADE70 *)(p + 0x10);
+        q = D_801D8754;
+        *(Unaligned8_801ADE70 *)(arg0 + 0x1C) = *(Unaligned8_801ADE70 *)(q + 0x28);
+        func_801AD658(arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801ADF50(u8 *a) {
     extern s32 func_801AD658(u8 *);

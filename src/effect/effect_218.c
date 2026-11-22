@@ -268,7 +268,32 @@ void func_80195C8C(void) {
 
 __asm__(".globl func_80195CC0\nfunc_80195CC0:\n\t.word 0x308400FF\n\t.word 0x30A500FF\n\t.word 0x00052A00\n\t.word 0x00852025\n\t.word 0x30C600FF\n\t.word 0x00063400\n\t.word 0x00862025\n\t.word 0x3C026200\n\t.word 0x00827825\n\t.word 0x00005021\n\t.word 0x3C0E0008\n\t.word 0x35CE00A0\n\t.word 0x3C028010\n\t.word 0x8C48A5F0\n\t.word 0x01406021\n\t.word 0x24190003\n\t.word 0x3C188010\n\t.word 0x00076880\n\t.word 0x3C0900FF\n\t.word 0x3529FFFF\n\t.word 0x3C0BFF00\n\t.word 0x2506000C\n\t.L80195D18:\n\t.word 0xA0D9FFF7\n\t.word 0xACCFFFF8\n\t.word 0xACCAFFFC\n\t.word 0xACCE0000\n\t.word 0x24C60010\n\t.word 0x354500A0\n\t.word 0x3C020008\n\t.word 0x01425021\n\t.word 0x258C0001\n\t.word 0x8F04A5E8\n\t.word 0x8D030000\n\t.word 0x01A42021\n\t.word 0x8C820044\n\t.word 0x006B1824\n\t.word 0x00491024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x01091824\n\t.word 0x8C820044\n\t.word 0x25080010\n\t.word 0x004B1024\n\t.word 0x00431025\n\t.word 0xAC820044\n\t.word 0xA0D9FFF7\n\t.word 0xACCFFFF8\n\t.word 0xACC5FFFC\n\t.word 0xACCE0000\n\t.word 0x24C60010\n\t.word 0x8F04A5E8\n\t.word 0x8D030000\n\t.word 0x01A42021\n\t.word 0x8C820044\n\t.word 0x006B1824\n\t.word 0x00491024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x01091824\n\t.word 0x8C820044\n\t.word 0x00000000\n\t.word 0x004B1024\n\t.word 0x00431025\n\t.word 0xAC820044\n\t.word 0x2982001B\n\t.word 0x1440FFD4\n\t.word 0x25080010\n\t.word 0x3C03E100\n\t.word 0x34630220\n\t.word 0x3C0600FF\n\t.word 0x34C6FFFF\n\t.word 0x3C020100\n\t.word 0xAD020000\n\t.word 0x3C028010\n\t.word 0x00072080\n\t.word 0x3C07FF00\n\t.word 0x8C42A5E8\n\t.word 0x25050008\n\t.word 0xAD030004\n\t.word 0x8D030000\n\t.word 0x00822021\n\t.word 0x8C820044\n\t.word 0x00671824\n\t.word 0x00461024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x3C038010\n\t.word 0x8C820044\n\t.word 0x01063024\n\t.word 0xAC65A5F0\n\t.word 0x00471024\n\t.word 0x00461025\n\t.word 0x03E00008\n\t.word 0xAC820044"); /* 0x178 */
 
-__asm__(".globl func_80195E38\nfunc_80195E38:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8603000C\n\t.word 0x00000000\n\t.word 0x28620004\n\t.word 0x10400008\n\t.word 0x00031200\n\t.word 0x00431023\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L80195E6C:\n\t.word 0x00021083\n\t.word 0x080657AA\n\t.word 0x304200FF\n\t.L80195E78:\n\t.word 0x28620010\n\t.word 0x1440000A\n\t.word 0x240200FF\n\t.word 0x2463FFF0\n\t.word 0x00031200\n\t.word 0x00431023\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420007\n\t.L80195E9C:\n\t.word 0x000210C3\n\t.word 0x00021027\n\t.word 0x304200FF\n\t.L80195EA8:\n\t.word 0x304400FF\n\t.word 0x00802821\n\t.word 0x00803021\n\t.word 0x0C065730\n\t.word 0x00003821\n\t.word 0x3C02800F\n\t.word 0x8C42EC5C\n\t.word 0x00000000\n\t.word 0x30420201\n\t.word 0x14400008\n\t.word 0x00001021\n\t.word 0x9603000C\n\t.word 0x3C040017\n\t.word 0x24630001\n\t.word 0x00031400\n\t.word 0x0082102A\n\t.word 0x00021040\n\t.word 0xA603000C\n\t.L80195EF0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+extern s32 D_800EEC5C;
+extern void func_80195CC0(u8, u8, u8, u8);
+
+typedef struct {
+    u8 pad[0xC];
+    s16 unkC;
+} Func80195E38Arg;
+s32 func_80195E38(void *arg) {
+    Func80195E38Arg *arg0 = arg;
+    s16 temp = arg0->unkC;
+    s32 v0;
+
+    v0 = temp < 4
+        ? (((temp * 0xFF) + ((temp * 0xFF) < 0 ? 3 : 0)) >> 2) & 0xFF
+        : (temp < 0x10 ? 0xFF : (~(((temp - 0x10) * 0xFF + ((temp - 0x10) * 0xFF < 0 ? 7 : 0)) >> 3)) & 0xFF);
+    func_80195CC0(v0, v0, v0, 0);
+
+    if (!(D_800EEC5C & 0x201)) {
+        register s32 limit asm("$4") = 0x170000; // pin for codegen
+        s32 next = (u16)arg0->unkC + 1;
+        s32 result = (limit < (next << 16)) * 2;
+        arg0->unkC = next;
+        return result;
+    }
+    return 0;
+}
 
 typedef struct { s16 m[3][3]; s32 t[3]; } GteMatrix218;
 typedef struct { s16 vx, vy, vz, pad; } func_80195F04_SVECTOR;
@@ -286,7 +311,6 @@ typedef struct {
 extern s16 D_800FA500;
 extern u8 *D_800FA5E8;
 extern s32 D_800FA5F0;
-extern s32 D_800EEC5C;
 extern s32 D_801A25B8;
 extern void SetRotMatrix(GteMatrix218 *);
 extern void SetTransMatrix(GteMatrix218 *);
