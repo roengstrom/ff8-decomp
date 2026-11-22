@@ -433,7 +433,80 @@ void func_801A1760(void) {
 
 __asm__(".globl func_801A1768\nfunc_801A1768:\n\t.word 0x3C02801C\n\t.word 0x8C427AA4\n\t.word 0x3C03801C\n\t.word 0x8C4200AC\n\t.word 0x24637538\n\t.word 0x00442821\n\t.word 0x90A20000\n\t.word 0x00042080\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x3C02801C\n\t.word 0x8CA3000C\n\t.word 0x8C427A9C\n\t.word 0x00A31821\n\t.word 0x00832821\n\t.word 0xAC4300FC\n\t.word 0x8CA20004\n\t.word 0x03E00008\n\t.word 0x00431021"); /* 0x50 */
 
-__asm__(".globl func_801A17B8\nfunc_801A17B8:\n\t.word 0x27BDFFE0\n\t.word 0x00802821\n\t.word 0x3C0302FF\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x8E247AB8\n\t.word 0x3463FFFF\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x00A03821\n\t.word 0x00431024\n\t.word 0x3C032C00\n\t.word 0x00431025\n\t.word 0xAC8200CC\n\t.word 0x30E28000\n\t.word 0x14400014\n\t.word 0x30E47F00\n\t.word 0x0C0685DA\n\t.word 0x00E02021\n\t.word 0x3C03801C\n\t.word 0x00403821\n\t.word 0x8C657A9C\n\t.word 0x8E237AB8\n\t.word 0x8CA400FC\n\t.word 0x946200CA\n\t.word 0xAC6700D0\n\t.word 0xAC6700D4\n\t.word 0xAC6400E4\n\t.word 0x8CE70000\n\t.word 0x8CA400FC\n\t.word 0x30427FFF\n\t.word 0xA46200CA\n\t.word 0xA46200DC\n\t.word 0x00E42021\n\t.word 0x08068629\n\t.word 0xAC6400D8\n\t.L801A184C:\n\t.word 0x00042202\n\t.word 0x0C0685DA\n\t.word 0x30F000FF\n\t.word 0x3C03801C\n\t.word 0x00403821\n\t.word 0x001080C0\n\t.word 0x02078021\n\t.word 0x8C667A9C\n\t.word 0x8E247AB8\n\t.word 0x8CC300FC\n\t.word 0x948200CA\n\t.word 0x24058000\n\t.word 0xAC8700D0\n\t.word 0xAC8700D4\n\t.word 0xAC8300E4\n\t.word 0x8E070000\n\t.word 0x8CC300FC\n\t.word 0x00451025\n\t.word 0xA48200CA\n\t.word 0xA48200DC\n\t.word 0x00E31821\n\t.word 0xAC8300D8\n\t.L801A18A4:\n\t.word 0x0C068462\n\t.word 0x24040005\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x10C */
+s32 *func_801A1768(u32);
+
+void func_801A17B8(s32 arg0) {
+    extern u8 *p17B8_b5 __asm__("D_801C7AB8");
+    extern u8 *q17B8_b5 __asm__("D_801C7A9C");
+    register u8 *var_a1 asm("$5") = (u8 *)arg0;
+    register u32 a3arg asm("$7");
+    s32 *ret;
+    register u32 idx asm("$16");
+    register u32 off asm("$16");
+    register u8 *p asm("$4");
+    register u32 high asm("$4");
+    register u16 v asm("$2");
+    u32 fc;
+
+    p = p17B8_b5;
+    *(u32 *)(p + 0xCC) = (*(u32 *)(p + 0xCC) & 0x02FFFFFF) | 0x2C000000;
+    a3arg = (u32)var_a1;
+    high = a3arg & 0x7F00;
+    if (!(a3arg & 0x8000)) {
+        register u8 *p50 asm("$3");
+        register u32 fcn asm("$4");
+        register s32 tmpRet asm("$7");
+        register u32 fcn2 asm("$4");
+        register s32 tempA0 asm("$4");
+        register u32 callarg asm("$4");
+        __asm__("" : "+r"(a3arg)); /* keep a3arg in $7 for the call */
+        callarg = a3arg;
+        ret = func_801A1768(callarg);
+        var_a1 = q17B8_b5;
+        p50 = p17B8_b5;
+        fcn = *(u32 *)(var_a1 + 0xFC);
+        v = *(u16 *)(p50 + 0xCA);
+        *(s32 *)(p50 + 0xD0) = (s32)ret;
+        *(s32 *)(p50 + 0xD4) = (s32)ret;
+        *(u32 *)(p50 + 0xE4) = fcn;
+        tmpRet = *ret;
+        fcn2 = *(u32 *)(var_a1 + 0xFC);
+        v &= 0x7FFF;
+        tempA0 = tmpRet + fcn2;
+        *(u16 *)(p50 + 0xCA) = v;
+        *(u16 *)(p50 + 0xDC) = v;
+        *(s32 *)(p50 + 0xD8) = tempA0;
+    } else {
+        register u32 hip60 asm("$3");
+        register u8 *p60 asm("$6");
+        register u8 *p50 asm("$4");
+        register s32 tmpRet asm("$7");
+        register s32 tmpFc asm("$3");
+        register s32 tmpSum asm("$3");
+        idx = a3arg & 0xFF;
+        ret = func_801A1768(high >> 8);
+        hip60 = (u32)q17B8_b5;
+        do { tmpRet = (s32)ret; off = idx * 8; off += (u32)tmpRet; } while (0);
+        p60 = (u8 *)hip60;
+        p50 = p17B8_b5;
+        do {
+            fc = *(u32 *)(p60 + 0xFC);
+            v = *(u16 *)(p50 + 0xCA);
+            var_a1 = (u8 *)(-0x8000);
+        } while (0);
+        *(s32 *)(p50 + 0xD0) = tmpRet;
+        *(s32 *)(p50 + 0xD4) = tmpRet;
+        *(u32 *)(p50 + 0xE4) = fc;
+        tmpRet = *(s32 *)off;
+        tmpFc = *(s32 *)(p60 + 0xFC);
+        tmpSum = tmpRet + tmpFc;
+        v |= (u32)var_a1;
+        *(u16 *)(p50 + 0xCA) = v;
+        *(u16 *)(p50 + 0xDC) = v;
+        *(s32 *)(p50 + 0xD8) = tmpSum;
+    }
+    func_801A1188(5);
+}
 
 extern u8 *D_801C7AAC;
 extern u8 D_801C8708[];

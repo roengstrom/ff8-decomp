@@ -230,6 +230,21 @@ typedef struct {
     u16 f14;
     u16 f16;
 } Data29EC;
+typedef struct {
+    s32 count;
+    s32 f4;
+    u16 f8;
+    u16 fA;
+    u16 fC;
+    u16 fE;
+    u16 f10;
+    u16 f12;
+    u16 f14;
+    u16 f16;
+    s32 f18;
+    s32 f1C;
+} Data2ACC;
+
 
 extern void func_801A2698(u8 **, u16, u16, u16, s32, s32, s32, u16, u16, u16, u16, u16);
 
@@ -258,13 +273,35 @@ void func_801A29EC(u8 **arg0) {
     *arg0 = dst;
 }
 
-__asm__(".globl func_801A2ACC\nfunc_801A2ACC:\n\t.word 0x27BDFFB8\n\t.word 0xAFB40040\n\t.word 0x0080A021\n\t.word 0xAFBF0044\n\t.word 0xAFB3003C\n\t.word 0xAFB20038\n\t.word 0xAFB10034\n\t.word 0xAFB00030\n\t.word 0x8E830000\n\t.word 0x00009021\n\t.word 0x24620004\n\t.word 0x8C730000\n\t.word 0x00408821\n\t.word 0x1A600020\n\t.word 0xAE910000\n\t.word 0x2470000E\n\t.L801A2B0C:\n\t.word 0x8E220000\n\t.word 0x9605FFFA\n\t.word 0x9606FFFC\n\t.word 0x9607FFFE\n\t.word 0xAFA20010\n\t.word 0x8E02000A\n\t.word 0x00000000\n\t.word 0xAFA20014\n\t.word 0x8E02000E\n\t.word 0x00000000\n\t.word 0xAFA20018\n\t.word 0x96020004\n\t.word 0x00000000\n\t.word 0xAFA2001C\n\t.word 0x96020008\n\t.word 0x26520001\n\t.word 0xAFA20020\n\t.word 0x96020002\n\t.word 0x2631001C\n\t.word 0xAFA20024\n\t.word 0x96020006\n\t.word 0x02802021\n\t.word 0xAFA20028\n\t.word 0x96020000\n\t.word 0x2610001C\n\t.word 0x0C0689A6\n\t.word 0xAFA2002C\n\t.word 0x0253102A\n\t.word 0x1440FFE3\n\t.word 0x00000000\n\t.L801A2B84:\n\t.word 0xAE910000\n\t.word 0x8FBF0044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+void func_801A2ACC(u8 **arg0) {
+    s32 *pw = (s32 *)*arg0;
+    s32 **dstp;
+    s32 i;
+    s32 count;
+    u8 *dst;
+
+    i = 0;
+    count = *pw;
+    dstp = (s32 **)(pw + 1);
+    *arg0 = (u8 *)dstp;
+    dst = (u8 *)dstp;
+    if (count > 0) {
+        Data2ACC *q = (Data2ACC *)pw;
+        do {
+            i++;
+            func_801A2698(arg0, q->f8, q->fA, q->fC, *(s32 *)dst, q->f18, q->f1C,
+                q->f12, q->f16, q->f10, q->f14, q->fE);
+            q = (Data2ACC *)((u8 *)q + 0x1C);
+            dst += 0x1C;
+        } while (i < count);
+    }
+    *arg0 = dst;
+}
 
 typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8;
 extern void *func_800B3698(s32);
 extern void func_800B36B8(s32);
 extern void func_801A29EC(u8 **);
-extern void func_801A2ACC(void *);
 
 void func_801A2BAC(void *arg0, void *arg1, void *arg2, SVECTOR *arg3, u8 *arg4) {
     u8 *p = func_800B3698(0x58);
