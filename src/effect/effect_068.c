@@ -740,7 +740,18 @@ s32 func_801A36C8(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     func_800B36B8(8);
 }
 
-__asm__(".globl func_801A37E4\nfunc_801A37E4:\n\t.word 0x94820050\n\t.word 0x84830052\n\t.word 0x94850052\n\t.word 0x24420001\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0062182A\n\t.word 0x14600003\n\t.word 0x24020001\n\t.word 0x08068E09\n\t.word 0x00001021\n\t.L801A3814:\n\t.word 0x94830026\n\t.word 0xA4850050\n\t.word 0x34630004\n\t.word 0xA4830026\n\t.L801A3824:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+s32 func_801A37E4__ba1(u8 *arg0) __asm__("func_801A37E4");
+s32 func_801A37E4__ba1(u8 *arg0) {
+    u16 v = *(u16 *)(arg0 + 0x50) + 1;
+
+    *(u16 *)(arg0 + 0x50) = v;
+    if (*(s16 *)(arg0 + 0x52) < (s16)v) {
+        *(u16 *)(arg0 + 0x50) = *(u16 *)(arg0 + 0x52);
+        *(u16 *)(arg0 + 0x26) |= 4;
+        return 1;
+    }
+    return 0;
+}
 
 void func_801A382C(u8 *arg0, u8 *arg1) {
     u16 *counter = (u16 *)(arg0 + 0x50);
