@@ -604,7 +604,30 @@ void func_80196D38(void) {
     (*(u16 *)((u8 *)((u8 *)temp_v0) + 0x18)) = 0x800;
 }
 
-__asm__(".globl func_80196D74\nfunc_80196D74:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8603000C\n\t.word 0x00000000\n\t.word 0x28620004\n\t.word 0x10400008\n\t.word 0x00031200\n\t.word 0x00431023\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L80196DA8:\n\t.word 0x00021083\n\t.word 0x08065B79\n\t.word 0x304200FF\n\t.L80196DB4:\n\t.word 0x28620008\n\t.word 0x1440000A\n\t.word 0x240200FF\n\t.word 0x2463FFF8\n\t.word 0x00031200\n\t.word 0x00431023\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x2442000F\n\t.L80196DD8:\n\t.word 0x00021103\n\t.word 0x00021027\n\t.word 0x304200FF\n\t.L80196DE4:\n\t.word 0x304400FF\n\t.word 0x00802821\n\t.word 0x00803021\n\t.word 0x0C06594A\n\t.word 0x00003821\n\t.word 0x3C02800F\n\t.word 0x8C42EC5C\n\t.word 0x00000000\n\t.word 0x30420201\n\t.word 0x14400008\n\t.word 0x00001021\n\t.word 0x9603000C\n\t.word 0x3C040017\n\t.word 0x24630001\n\t.word 0x00031400\n\t.word 0x0082102A\n\t.word 0x00021040\n\t.word 0xA603000C\n\t.L80196E2C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xCC */
+s32 func_80196D74(u8 *arg0) {
+    extern void func_80196528(u8, u8, u8, s32);
+    s16 frame;
+    s16 next;
+    s32 color;
+    s32 result;
+
+    frame = *(s16 *)(arg0 + 0xC);
+    if (frame < 4) {
+        color = (frame * 0xFF / 4) & 0xFF;
+    } else if (frame < 8) {
+        color = 0xFF;
+    } else {
+        color = (0xFF - ((frame - 8) * 0xFF / 16)) & 0xFF;
+    }
+    func_80196528(color, color, color, 0);
+    if (!(D_800EEC5C & 0x201)) {
+        next = *(u16 *)(arg0 + 0xC) + 1;
+        result = (next >= 0x18) * 2;
+        *(u16 *)(arg0 + 0xC) = next;
+        return result;
+    }
+    return 0;
+}
 
 typedef struct {
     s32 *dispatch;

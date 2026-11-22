@@ -2024,7 +2024,43 @@ void func_801A7544(void) {
 
 __asm__(".globl func_801A754C\nfunc_801A754C:\n\t.word 0x3C02801D\n\t.word 0x3C03801D\n\t.word 0x8C42CF64\n\t.word 0x8C63CF78\n\t.word 0x8C4200CC\n\t.word 0x9066001B\n\t.word 0x90430010\n\t.word 0x8C440008\n\t.word 0x18600008\n\t.word 0x3C02801D\n\t.L801A7574:\n\t.word 0x90850000\n\t.word 0x00000000\n\t.word 0x10A60003\n\t.word 0x2463FFFF\n\t.word 0x1C60FFFB\n\t.word 0x24840018\n\t.L801A758C:\n\t.word 0x3C02801D\n\t.L801A7590:\n\t.word 0x8C42CF60\n\t.word 0x90860003\n\t.word 0x9442004A\n\t.word 0x90850002\n\t.word 0x00021A42\n\t.word 0x24020002\n\t.word 0x10620023\n\t.word 0x28620003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10620024\n\t.word 0x30C20004\n\t.word 0x08069D97\n\t.word 0x00000000\n\t.L801A75C8:\n\t.word 0x24020003\n\t.word 0x10620015\n\t.word 0x24020004\n\t.word 0x14620021\n\t.word 0x30C20004\n\t.word 0x3C02801D\n\t.word 0x8C42CF78\n\t.word 0x3C04800F\n\t.word 0x9043001B\n\t.word 0x2484D148\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x00441021\n\t.word 0x8C42001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400013\n\t.word 0x3C03801D\n\t.word 0x08069D9E\n\t.word 0x00000000\n\t.L801A7624:\n\t.word 0x30C20002\n\t.word 0x1440000E\n\t.word 0x3C03801D\n\t.word 0x08069D9E\n\t.word 0x00000000\n\t.L801A7638:\n\t.word 0x30A20008\n\t.word 0x14400009\n\t.word 0x3C03801D\n\t.word 0x08069D9E\n\t.word 0x00000000\n\t.L801A764C:\n\t.word 0x14400005\n\t.word 0x3C03801D\n\t.word 0x08069D9E\n\t.word 0x00000000\n\t.L801A765C:\n\t.word 0x14400006\n\t.word 0x3C03801D\n\t.L801A7664:\n\t.word 0x8C62CF7C\n\t.word 0x00000000\n\t.word 0x84460002\n\t.word 0x08069DA1\n\t.word 0x00461021\n\t.L801A7678:\n\t.word 0x8C62CF7C\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801A7684:\n\t.word 0x03E00008\n\t.word 0xAC62CF7C"); /* 0x140 */
 
-__asm__(".globl func_801A768C\nfunc_801A768C:\n\t.word 0x3C02801D\n\t.word 0x3C03801D\n\t.word 0x8C42CF60\n\t.word 0x8C63CF64\n\t.word 0x9442004A\n\t.word 0x8C6500C0\n\t.word 0x00022242\n\t.word 0x24020002\n\t.word 0x10820013\n\t.word 0x28820003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10820018\n\t.word 0x3C02801D\n\t.word 0x08069DCF\n\t.word 0x00000000\n\t.L801A76CC:\n\t.word 0x24020003\n\t.word 0x1482001A\n\t.word 0x3C02801D\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400020\n\t.word 0x30620002\n\t.word 0x14400019\n\t.word 0x3C03801D\n\t.word 0x08069DDB\n\t.word 0x00000000\n\t.L801A76FC:\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400017\n\t.word 0x30620002\n\t.word 0x14400016\n\t.word 0x3C03801D\n\t.word 0x08069DD5\n\t.word 0x00000000\n\t.L801A7720:\n\t.word 0x906400D0\n\t.word 0x906200D1\n\t.word 0x00000000\n\t.word 0x1082000E\n\t.word 0x3C03801D\n\t.word 0x08069DD5\n\t.word 0x00000000\n\t.L801A773C:\n\t.word 0x8C42CF64\n\t.word 0x00000000\n\t.word 0x904200D0\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C03801D\n\t.L801A7754:\n\t.word 0x8C62CF7C\n\t.word 0x00000000\n\t.word 0x84440002\n\t.word 0x08069DDE\n\t.word 0x00441021\n\t.L801A7768:\n\t.word 0x3C03801D\n\t.L801A776C:\n\t.word 0x8C62CF7C\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801A7778:\n\t.word 0x03E00008\n\t.word 0xAC62CF7C"); /* 0xF4 */
+void func_801A768C(void) {
+    extern u8 *D_801CCF60;
+    extern u8 *D_801CCF64__768C __asm__("D_801CCF64");
+    extern s32 D_801CCF7C;
+    register u8 *p64 asm("$3") = D_801CCF64__768C;
+    u8 *a1 = *(u8 **)(p64 + 0xC0);
+    register s32 p asm("$2");
+    u8 b;
+
+    /* Pinning the pointers keeps the original branch-delay scheduling. */
+    switch (*(u16 *)(D_801CCF60 + 0x4A) >> 9) {
+    case 3:
+        b = a1[1];
+        if ((b & 3) && (b & 2)) goto advance;
+        goto skip;
+    case 2:
+        b = a1[1];
+        if (!(b & 3)) goto skip;
+        if (b & 2) goto skip;
+        goto advance;
+    case 1:
+        if (p64[0xD0] == p64[0xD1]) goto skip;
+        goto advance;
+    default:
+        if (*(u8 *)(D_801CCF64__768C + 0xD0) == 0) goto skip;
+        goto advance;
+    }
+advance:
+    p = D_801CCF7C;
+    D_801CCF7C = p + *(s16 *)(p + 2);
+    goto end;
+skip:
+    p = D_801CCF7C;
+    D_801CCF7C = p + 4;
+end:
+    ;
+}
 
 void func_801A7780(void) {
     register s32 ptr7c asm("$2");

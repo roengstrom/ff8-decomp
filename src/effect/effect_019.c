@@ -2231,7 +2231,48 @@ s32 func_801AE968(u8 *arg0) {
 void func_801AEA28(void) {
 }
 
-__asm__(".globl func_801AEA30\nfunc_801AEA30:\n\t.word 0x3C02801B\n\t.word 0x8C42F23C\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0xAFBF0020\n\t.word 0xAFB1001C\n\t.word 0x84430040\n\t.word 0x24020001\n\t.word 0x14620035\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A5C22C\n\t.word 0x3C06801E\n\t.word 0x24C62404\n\t.word 0x2407001C\n\t.word 0x24020004\n\t.word 0xAFA00010\n\t.word 0x0C06AEFC\n\t.word 0xAFA20014\n\t.word 0x3C04801E\n\t.word 0x2484B580\n\t.word 0x3C05801B\n\t.word 0x24A5E6D4\n\t.word 0x240600B8\n\t.word 0x02003821\n\t.word 0x9203002C\n\t.word 0x3C10800F\n\t.word 0x2610F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x0C06843C\n\t.word 0x00508821\n\t.word 0x00402821\n\t.word 0x00002021\n\t.word 0x24060070\n\t.L801AEAC8:\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400010\n\t.word 0x00000000\n\t.word 0x92020004\n\t.word 0x00000000\n\t.word 0x1446000C\n\t.word 0x00000000\n\t.word 0x8E03001C\n\t.word 0x8E22001C\n\t.word 0x00000000\n\t.word 0x14620007\n\t.word 0x00000000\n\t.word 0x86030020\n\t.word 0x86220020\n\t.word 0x00000000\n\t.word 0x14620002\n\t.word 0x00000000\n\t.word 0xA0A4002C\n\t.L801AEB18:\n\t.word 0x24840001\n\t.word 0x28820007\n\t.word 0x1440FFE9\n\t.word 0x2610009C\n\t.L801AEB28:\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
+// Local view of the battle slot fields this op compares; the shared slot type lays them out differently.
+typedef struct {
+    u16 flags;
+    u16 unk02;
+    u8 unk4;
+    u8 pad05[0x1C - 0x05];
+    s32 unk1C;
+    s16 unk20;
+    u8 pad22[0x9C - 0x22];
+} E019Slot;
+
+typedef struct {
+    u8 pad00[0x40];
+    s16 unk40;
+} E019View;
+
+extern s32 D_801DB580;
+extern s32 D_801E2404;
+extern u8 func_801AC22C;
+extern u8 func_801AE6D4;
+extern u8 *func_801A10F0__b4alias(void *, void *, s32, u8 *) __asm__("func_801A10F0");
+
+void func_801AEA30(u8 *arg0) {
+    E019Slot *other;
+    u8 *entity;
+    s32 i;
+
+    if (((E019View *)D_801AF23C)->unk40 != 1) {
+        return;
+    }
+    func_801ABBF0(arg0, &func_801AC22C, &D_801E2404, 0x1C, 0, 4);
+    other = &((E019Slot *)D_800EF2D0)[arg0[0x2C]];
+    entity = func_801A10F0__b4alias(&D_801DB580, &func_801AE6D4, 0xB8, arg0);
+    for (i = 0; i < 7; i++) {
+        if ((((E019Slot *)D_800EF2D0)[i].flags & 2) &&
+            (((E019Slot *)D_800EF2D0)[i].unk4 == 0x70) &&
+            (((E019Slot *)D_800EF2D0)[i].unk1C == other->unk1C) &&
+            (((E019Slot *)D_800EF2D0)[i].unk20 == other->unk20)) {
+            entity[0x2C] = i;
+        }
+    }
+}
 
 extern void func_801AC5A8(u8*);
 extern s32 func_801AE968(u8 *);
