@@ -2589,7 +2589,56 @@ void func_801B0990(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801B09E8\nfunc_801B09E8:\n\t.word 0x94820048\n\t.word 0x8483001E\n\t.word 0x24420040\n\t.word 0x04600002\n\t.word 0xA4820048\n\t.word 0xA480001E\n\t.L801B0A00:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x2842000A\n\t.word 0x14400012\n\t.word 0x00000000\n\t.word 0x8C820038\n\t.word 0x00000000\n\t.word 0x2442FC00\n\t.word 0x1C400009\n\t.word 0xAC820038\n\t.word 0x24020010\n\t.word 0xAC820038\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801B0A48:\n\t.word 0x8C820038\n\t.word 0x00000000\n\t.word 0xAC820034\n\t.word 0xAC820030\n\t.L801B0A58:\n\t.word 0x94820076\n\t.word 0x84830074\n\t.word 0x94850074\n\t.word 0x24420080\n\t.word 0x04610002\n\t.word 0xA4820076\n\t.word 0x2463000F\n\t.L801B0A74:\n\t.word 0x00031103\n\t.word 0x84860076\n\t.word 0x94830076\n\t.word 0x00A21023\n\t.word 0x04C10002\n\t.word 0xA4820074\n\t.word 0x24C6000F\n\t.L801B0A90:\n\t.word 0x00061103\n\t.word 0x84850078\n\t.word 0x94860078\n\t.word 0x00621023\n\t.word 0x04A10002\n\t.word 0xA4820076\n\t.word 0x24A5000F\n\t.L801B0AAC:\n\t.word 0x00051103\n\t.word 0x84830074\n\t.word 0x00C21023\n\t.word 0x04610002\n\t.word 0xA4820078\n\t.word 0x2463000F\n\t.L801B0AC4:\n\t.word 0x00031903\n\t.word 0x9482001C\n\t.word 0x84860076\n\t.word 0x00431021\n\t.word 0x04C10002\n\t.word 0xA482001C\n\t.word 0x24C6000F\n\t.L801B0AE0:\n\t.word 0x00061903\n\t.word 0x9482001E\n\t.word 0x84850078\n\t.word 0x00431021\n\t.word 0x04A10002\n\t.word 0xA482001E\n\t.word 0x24A5000F\n\t.L801B0AFC:\n\t.word 0x94820020\n\t.word 0x00051903\n\t.word 0x00431021\n\t.word 0x03E00008\n\t.word 0xA4820020"); /* 0x128 */
+typedef struct {
+    u8 pad000[0x1C];
+    u16 unk1C;
+    s16 unk1E;
+    u16 unk20;
+    u8 pad022[2];
+    s16 unk24;
+    u16 unk26;
+    u8 unk28;
+    u8 unk29;
+    u8 pad02A[0x30 - 0x2A];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    u8 pad03C[0x48 - 0x3C];
+    u16 unk48;
+    u8 pad04A[0x74 - 0x4A];
+    s16 unk74;
+    s16 unk76;
+    s16 unk78;
+} func_801B09E8_arg0;
+
+void func_801B09E8(func_801B09E8_arg0 *arg0) {
+    s32 tmp;
+    s32 shared;
+
+    arg0->unk48 += 0x40;
+    if (arg0->unk1E >= 0) {
+        arg0->unk1E = 0;
+    }
+    if (arg0->unk24 >= 10) {
+        tmp = arg0->unk38 - 0x400;
+        arg0->unk38 = tmp;
+        if (tmp <= 0) {
+            arg0->unk38 = 0x10;
+            arg0->unk26 |= 1;
+            arg0->unk29++;
+        }
+        shared = arg0->unk38;
+        arg0->unk34 = shared;
+        arg0->unk30 = shared;
+    }
+    arg0->unk76 += 0x80;
+    arg0->unk74 -= arg0->unk74 / 16;
+    arg0->unk76 -= arg0->unk76 / 16;
+    arg0->unk78 -= arg0->unk78 / 16;
+    arg0->unk1C += arg0->unk74 / 16;
+    arg0->unk1E += arg0->unk76 / 16;
+    arg0->unk20 += arg0->unk78 / 16;
+}
 
 void func_801B0B10(void) {
 }
