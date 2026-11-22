@@ -2894,7 +2894,48 @@ s32 func_801B062C(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801B0714\nfunc_801B0714:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x2667001C\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9262002C\n\t.word 0x24140001\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C02CE58\n\t.word 0x00822021\n\t.word 0x3C04801E\n\t.L801B0774:\n\t.word 0x248437FC\n\t.word 0x3C05801B\n\t.word 0x24A5062C\n\t.word 0x240600B4\n\t.word 0x0C0684F9\n\t.word 0x02603821\n\t.word 0x00008821\n\t.word 0x00408021\n\t.L801B0794:\n\t.word 0x8A62001F\n\t.word 0x9A62001C\n\t.word 0x8A630023\n\t.word 0x9A630020\n\t.word 0xAA02006F\n\t.word 0xBA02006C\n\t.word 0xAA030073\n\t.word 0xBA030070\n\t.word 0x0C011F3D\n\t.word 0x26310001\n\t.word 0x9603006C\n\t.word 0x304207FF\n\t.word 0x2463FC00\n\t.word 0x00621821\n\t.word 0x0C011F3D\n\t.word 0xA603006C\n\t.word 0x9603006E\n\t.word 0x304207FF\n\t.word 0x2463FC00\n\t.word 0x00621821\n\t.word 0x0C011F3D\n\t.word 0xA603006E\n\t.word 0x96030070\n\t.word 0x304201FF\n\t.word 0x2463FF00\n\t.word 0x00621821\n\t.word 0xA6030070\n\t.word 0x1A20FFE4\n\t.word 0x26100008\n\t.word 0x26520001\n\t.word 0x0254102A\n\t.word 0x1440FFD8\n\t.word 0x3C04801E\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x128 */
+typedef struct {
+    u8 pad000[0x1C];
+    SVECTOR pos;
+    u8 pad024[0x2C - 0x24];
+    u8 unk2C;
+    u8 pad2D[0xB4 - 0x2D];
+} func_801B0714_arg0;
+
+typedef struct {
+    u8 pad000[0x6C];
+    u16 unk6C, unk6E, unk70;
+} func_801B0714_prim;
+
+extern u8 D_801E37FC[];
+
+void func_801B0714(func_801B0714_arg0 *arg0) {
+    s32 i, j, count;
+    u8 *emitter;
+
+    func_800B3960(&D_800EF2D0[arg0->unk2C], 0xF1, 0, &arg0->pos);
+    i = 0;
+    count = 1;
+    for (; i < count; i++) {
+        emitter = func_801A13E4(D_801E37FC, func_801B062C, 0xB4, (u8 *)arg0);
+        for (j = 0; j < 1; j++) {
+            u8 *p = emitter + j * 8;
+            s32 r0, r1, r2, x0, x1, x2;
+            func_801B0714_prim *prim = (func_801B0714_prim *)p;
+
+            *(BlobUnaligned8 *)&prim->unk6C = *(BlobUnaligned8 *)&arg0->pos;
+            r0 = rand() & 0x7FF;
+            x0 = prim->unk6C - 0x400;
+            prim->unk6C = x0 + r0;
+            r1 = rand() & 0x7FF;
+            x1 = prim->unk6E - 0x400;
+            prim->unk6E = x1 + r1;
+            r2 = rand() & 0x1FF;
+            x2 = prim->unk70 - 0x100;
+            prim->unk70 = x2 + r2;
+        }
+    }
+}
 
 void func_801B083C(void *arg0) {
     (*(s16 *)((s8 *)(arg0) + (0xB0))) = 0x26;
@@ -2902,7 +2943,7 @@ void func_801B083C(void *arg0) {
 }
 
 void func_801B0854(u8 *a) {
-    func_801B0714(a);
+    func_801B0714((func_801B0714_arg0 *)a);
     {
         u16 v = *(u16 *)(a + 0xB0);
         v -= 1;
