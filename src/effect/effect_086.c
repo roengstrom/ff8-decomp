@@ -2692,7 +2692,18 @@ void func_801AD67C(u8 *arg0) {
 
 __asm__(".globl func_801AD6D8\nfunc_801AD6D8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C06ACFB\n\t.word 0x00808021\n\t.word 0x0C06A361\n\t.word 0x00000000\n\t.word 0x3C04801E\n\t.word 0x24842894\n\t.word 0x3C05801B\n\t.word 0x24A5919C\n\t.word 0x24060030\n\t.word 0x0C0684F2\n\t.word 0x02003821\n\t.word 0x3C04801E\n\t.word 0x248429E4\n\t.word 0x3C05801B\n\t.word 0x24A5D5A0\n\t.word 0x24060048\n\t.word 0x0C0684F2\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
-__asm__(".globl func_801AD750\nfunc_801AD750:\n\t.word 0x3C02801B\n\t.word 0x8C42DEFC\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x84430048\n\t.word 0x24020001\n\t.word 0x14620026\n\t.word 0x00809021\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x10400017\n\t.word 0x00008021\n\t.word 0x02008821\n\t.L801AD7AC:\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C440008\n\t.word 0x26100001\n\t.word 0x0C02FF87\n\t.word 0x00912021\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8CA30004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x0202102A\n\t.word 0x1440FFEC\n\t.word 0x26310018\n\t.L801AD800:\n\t.word 0x92420029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2420029\n\t.L801AD810:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xDC */
+extern void func_800BFE1C(void *);
+
+void func_801AD750(EffectEntity *arg0) {
+    if (*(s16 *)(D_801ADEFC + 0x48) == 1) {
+        s32 i;
+
+        for (i = 0; i < arg0->animSet->anims[arg0->unk02A].unk010; i++) {
+            func_800BFE1C((u8 *)arg0->animSet->anims[arg0->unk02A].parts + i * 0x18);
+        }
+        arg0->pc++;
+    }
+}
 
 void func_801AD82C(u8 *arg0) {
     if ((arg0[0x28] == 0) || (*(s16 *)((u8 *)D_801ADEFC + 0x4C) == 1)) {
