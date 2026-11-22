@@ -55,7 +55,7 @@ OVERLAY_SRC_GLOBS = {
 
 
 def count_functions_in_file(filepath):
-    """Count C function definitions and INCLUDE_ASM macros in a .c file.
+    """Count C function definitions and raw asm blobs in a .c file.
 
     Returns (c_count, asm_count).
     """
@@ -71,11 +71,16 @@ def count_functions_in_file(filepath):
         line = lines[i]
         stripped = line.strip()
 
+        # Skip raw top-level asm blobs (M2 replaced INCLUDE_ASM with these)
+        if stripped.startswith('__asm__("') and (".globl" in stripped or ".word" in stripped):
+            asm_count += 1
+            i += 1
+            continue
+
         # Skip INCLUDE_ASM lines
         if "INCLUDE_ASM(" in stripped:
             i += 1
             continue
-
         # Skip lines not at column 0, empty, comments, preprocessor
         if not line or line[0] in " \t#/" or stripped.startswith(("/*", "*")):
             i += 1
