@@ -21,3 +21,5 @@ func_801A410C = 0x801A410C; // type:func
 D_801DD9DC = 0x801DD9DC; // type:u8 size:0x4
 D_801E1488 = 0x801E1488; // type:u32 size:0x4
 D_801E1554 = 0x801E1554; // type:u8 size:0x4
+D_800F02C8 = 0x800F02C8; // type:u8 size:0x20
+D_800FA5E8 = 0x800FA5E8; // type:u32 size:0x4

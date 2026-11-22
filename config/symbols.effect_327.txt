@@ -107,3 +107,6 @@ func_8019E630 = 0x8019E630; // type:func
 func_8019E994 = 0x8019E994; // type:func
 func_8019E9F4 = 0x8019E9F4; // type:func
 func_8019F1C0 = 0x8019F1C0; // type:func
+D_800EEC5C = 0x800EEC5C; // type:s32 size:0x4
+D_801AAD84 = 0x801AAD84; // type:s32 size:0x4
+

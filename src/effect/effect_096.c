@@ -2285,7 +2285,38 @@ void func_8019E6E8(u8 *arg0, u16 arg1, u16 arg2) {
     func_800BB140(sp, (s16)(*(anim + 1) + base), (s16)(*(anim + 2) + step + 0x100));
 }
 
-__asm__(".globl func_8019E7F8\nfunc_8019E7F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C850110\n\t.word 0x00000000\n\t.word 0x10A0002F\n\t.word 0x00000000\n\t.word 0x84820132\n\t.word 0x94830132\n\t.word 0x10400009\n\t.word 0x2462FFFF\n\t.word 0xA4820132\n\t.word 0x00021400\n\t.word 0x1C400027\n\t.word 0x00000000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA482012C\n\t.L8019E840:\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x94430000\n\t.word 0x9482012C\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0xA4830130\n\t.word 0x94420002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.word 0x94830130\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x240200FE\n\t.word 0x08067A32\n\t.word 0xAC800110\n\t.L8019E88C:\n\t.word 0x1462000A\n\t.word 0x00000000\n\t.word 0xA480012C\n\t.word 0x9483012C\n\t.word 0x94A20000\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0xA4820130\n\t.word 0x94620002\n\t.word 0x00000000\n\t.word 0xA4820132\n\t.L8019E8B8:\n\t.word 0x9485012E\n\t.word 0x94860130\n\t.word 0x0C0679BA\n\t.word 0x24840030\n\t.L8019E8C8:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xE0 */
+void func_8019E7F8(u8 *arg0) {
+    u16 *anim = *(u16 **)(arg0 + 0x110);
+    if (anim != NULL) {
+        s16 counter = *(s16 *)(arg0 + 0x132);
+        if (counter != 0) {
+            counter = (s16)(*(u16 *)(arg0 + 0x132) - 1);
+            *(s16 *)(arg0 + 0x132) = counter;
+            if (counter > 0) {
+                return;
+            }
+            *(u16 *)(arg0 + 0x12C) = *(u16 *)(arg0 + 0x12C) + 1;
+        }
+        /* Needed for instruction order: gcc hoists the following read without this block. */
+        do {
+            *(u16 *)(arg0 + 0x130) = anim[*(u16 *)(arg0 + 0x12C) * 2];
+            *(u16 *)(arg0 + 0x132) = anim[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+        } while (0);
+        {
+            u16 v = *(u16 *)(arg0 + 0x130);
+            if (v == 0xFF) {
+                *(u32 *)(arg0 + 0x110) = 0;
+                return;
+            }
+            if (v == 0xFE) {
+                *(u16 *)(arg0 + 0x12C) = 0;
+                *(u16 *)(arg0 + 0x130) = anim[*(u16 *)(arg0 + 0x12C) * 2];
+                *(u16 *)(arg0 + 0x132) = anim[*(u16 *)(arg0 + 0x12C) * 2 + 1];
+            }
+            func_8019E6E8(arg0 + 0x30, *(u16 *)(arg0 + 0x12E), *(u16 *)(arg0 + 0x130));
+        }
+    }
+}
 
 void func_8019E8D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 D_801D4BF8[];

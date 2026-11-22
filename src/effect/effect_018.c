@@ -2164,7 +2164,43 @@ void func_801AC70C(void) {
 
 __asm__(".globl func_801AC714\nfunc_801AC714:\n\t.word 0x3C02801E\n\t.word 0x3C03801E\n\t.word 0x8C42E420\n\t.word 0x8C63E434\n\t.word 0x8C4200CC\n\t.word 0x9066001B\n\t.word 0x90430010\n\t.word 0x8C440008\n\t.word 0x18600008\n\t.word 0x3C02801E\n\t.L801AC73C:\n\t.word 0x90850000\n\t.word 0x00000000\n\t.word 0x10A60003\n\t.word 0x2463FFFF\n\t.word 0x1C60FFFB\n\t.word 0x24840018\n\t.L801AC754:\n\t.word 0x3C02801E\n\t.L801AC758:\n\t.word 0x8C42E41C\n\t.word 0x90860003\n\t.word 0x9442004A\n\t.word 0x90850002\n\t.word 0x00021A42\n\t.word 0x24020002\n\t.word 0x10620023\n\t.word 0x28620003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10620024\n\t.word 0x30C20004\n\t.word 0x0806B209\n\t.word 0x00000000\n\t.L801AC790:\n\t.word 0x24020003\n\t.word 0x10620015\n\t.word 0x24020004\n\t.word 0x14620021\n\t.word 0x30C20004\n\t.word 0x3C02801E\n\t.word 0x8C42E434\n\t.word 0x3C04800F\n\t.word 0x9043001B\n\t.word 0x2484D148\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x00441021\n\t.word 0x8C42001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400013\n\t.word 0x3C03801E\n\t.word 0x0806B210\n\t.word 0x00000000\n\t.L801AC7EC:\n\t.word 0x30C20002\n\t.word 0x1440000E\n\t.word 0x3C03801E\n\t.word 0x0806B210\n\t.word 0x00000000\n\t.L801AC800:\n\t.word 0x30A20008\n\t.word 0x14400009\n\t.word 0x3C03801E\n\t.word 0x0806B210\n\t.word 0x00000000\n\t.L801AC814:\n\t.word 0x14400005\n\t.word 0x3C03801E\n\t.word 0x0806B210\n\t.word 0x00000000\n\t.L801AC824:\n\t.word 0x14400006\n\t.word 0x3C03801E\n\t.L801AC82C:\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x84460002\n\t.word 0x0806B213\n\t.word 0x00461021\n\t.L801AC840:\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801AC84C:\n\t.word 0x03E00008\n\t.word 0xAC62E438"); /* 0x140 */
 
-__asm__(".globl func_801AC854\nfunc_801AC854:\n\t.word 0x3C02801E\n\t.word 0x3C03801E\n\t.word 0x8C42E41C\n\t.word 0x8C63E420\n\t.word 0x9442004A\n\t.word 0x8C6500C0\n\t.word 0x00022242\n\t.word 0x24020002\n\t.word 0x10820013\n\t.word 0x28820003\n\t.word 0x10400005\n\t.word 0x24020001\n\t.word 0x10820018\n\t.word 0x3C02801E\n\t.word 0x0806B241\n\t.word 0x00000000\n\t.L801AC894:\n\t.word 0x24020003\n\t.word 0x1482001A\n\t.word 0x3C02801E\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400020\n\t.word 0x30620002\n\t.word 0x14400019\n\t.word 0x3C03801E\n\t.word 0x0806B24D\n\t.word 0x00000000\n\t.L801AC8C4:\n\t.word 0x90A30001\n\t.word 0x00000000\n\t.word 0x30620003\n\t.word 0x10400017\n\t.word 0x30620002\n\t.word 0x14400016\n\t.word 0x3C03801E\n\t.word 0x0806B247\n\t.word 0x00000000\n\t.L801AC8E8:\n\t.word 0x906400D0\n\t.word 0x906200D1\n\t.word 0x00000000\n\t.word 0x1082000E\n\t.word 0x3C03801E\n\t.word 0x0806B247\n\t.word 0x00000000\n\t.L801AC904:\n\t.word 0x8C42E420\n\t.word 0x00000000\n\t.word 0x904200D0\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C03801E\n\t.L801AC91C:\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x84440002\n\t.word 0x0806B250\n\t.word 0x00441021\n\t.L801AC930:\n\t.word 0x3C03801E\n\t.L801AC934:\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801AC940:\n\t.word 0x03E00008\n\t.word 0xAC62E438"); /* 0xF4 */
+extern u8 *D_801DE41C__AC854 __asm__("D_801DE41C");
+extern u8 *D_801DE420__AC854 __asm__("D_801DE420");
+extern s32 D_801DE438__AC854 __asm__("D_801DE438");
+
+void func_801AC854(void) {
+    register u8 *p64 asm("$3") = D_801DE420__AC854;
+    u8 *a1 = *(u8 **)(p64 + 0xC0);
+    register s32 p asm("$2");
+    u8 b;
+
+    switch (*(u16 *)(D_801DE41C__AC854 + 0x4A) >> 9) {
+    case 3:
+        b = a1[1];
+        if ((b & 3) && (b & 2)) goto advance;
+        goto skip;
+    case 2:
+        b = a1[1];
+        if (!(b & 3)) goto skip;
+        if (b & 2) goto skip;
+        goto advance;
+    case 1:
+        if (p64[0xD0] == p64[0xD1]) goto skip;
+        goto advance;
+    default:
+        if (*(u8 *)(D_801DE420__AC854 + 0xD0) == 0) goto skip;
+        goto advance;
+    }
+advance:
+    p = D_801DE438__AC854;
+    D_801DE438__AC854 = p + *(s16 *)(p + 2);
+    goto end;
+skip:
+    p = D_801DE438__AC854;
+    D_801DE438__AC854 = p + 4;
+end:
+    ;
+}
 
 s32 func_801AC948(void) {
     extern s32 D_801DE438;
