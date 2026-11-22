@@ -1096,7 +1096,23 @@ void func_801A682C(s32 arg0) {
     func_801A67F4(arg0, (s16)D_801D55BC, (s16)D_801D55BE);
 }
 
-__asm__(".globl func_801A6940\nfunc_801A6940:\n\t.word 0x27BDFFD0\n\t.word 0xAFB50024\n\t.word 0x0080A821\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0xAFB10014\n\t.word 0xAFBF0028\n\t.word 0xAFB40020\n\t.word 0xAFB20018\n\t.word 0xAFB00010\n\t.word 0x8EA20064\n\t.word 0x00063400\n\t.word 0x8C420000\n\t.word 0x00063403\n\t.word 0x90420000\n\t.word 0x18C0001A\n\t.word 0x00008821\n\t.word 0x00409021\n\t.word 0x00C0A021\n\t.L801A698C:\n\t.word 0x0C011F3D\n\t.word 0x26310001\n\t.word 0x0052001A\n\t.word 0x16400002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A69A4:\n\t.word 0x2401FFFF\n\t.word 0x16410004\n\t.word 0x3C018000\n\t.word 0x14410002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A69BC:\n\t.word 0x00008010\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x02A02021\n\t.word 0x30460FFF\n\t.word 0x02603821\n\t.word 0x0C02CE58\n\t.word 0x02002821\n\t.word 0x0234102A\n\t.word 0x1440FFEA\n\t.word 0x26730008\n\t.L801A69E8:\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD0 */
+void func_801A6940(void *arg0, s32 arg1, s16 arg2) {
+    u8 divisor = ***(u8 ***)((u8 *)arg0 + 0x64);
+    /* Pins preserve the original register allocation; plain C does not match. */
+    register s32 var_s3 asm("s3") = arg1;
+    s32 var_s1 = 0;
+
+    if (arg2 > 0) {
+        register s32 temp_s2 asm("s2") = divisor;
+        do {
+            s32 temp_s0;
+            var_s1 += 1;
+            temp_s0 = rand() % temp_s2;
+            func_800B3960(arg0, temp_s0, rand() & 0xFFF, (SVECTOR *)var_s3);
+            var_s3 += 8;
+        } while (var_s1 < arg2);
+    }
+}
 
 typedef struct {
     u16 unk0;

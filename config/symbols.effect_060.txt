@@ -199,3 +199,6 @@ func_801AF33C = 0x801AF33C; // type:func
 func_801AF380 = 0x801AF380; // type:func
 func_801AF3A8 = 0x801AF3A8; // type:func
 func_801AF3CC = 0x801AF3CC; // type:func
+D_801DB220 = 0x801DB220; // size:0x4
+D_801E03F0 = 0x801E03F0; // size:0x4
+D_801E475C = 0x801E475C; // size:0x4

@@ -2388,7 +2388,39 @@ void func_801AC62C(u8 *arg0) {
     *(u16 *)(child + 0x1E) = *(u16 *)(child + 0x1E) + *(u16 *)(arg0 + 0x158);
 }
 
-__asm__(".globl func_801AC748\nfunc_801AC748:\n\t.word 0x27BDFFD8\n\t.word 0x00803021\n\t.word 0x3C02801E\n\t.word 0x24422674\n\t.word 0x84C3015E\n\t.word 0x00000000\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94620000\n\t.word 0x24031000\n\t.word 0xA4C20154\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x10430006\n\t.word 0x24C70030\n\t.word 0x94C2015E\n\t.word 0x84C40154\n\t.word 0x24420001\n\t.word 0x1483000B\n\t.word 0xA4C2015E\n\t.L801AC798:\n\t.word 0x88C2014B\n\t.word 0x98C20148\n\t.word 0x88C3014F\n\t.word 0x98C3014C\n\t.word 0xA8C2004F\n\t.word 0xB8C2004C\n\t.word 0xA8C30053\n\t.word 0xB8C30050\n\t.word 0x0806B217\n\t.word 0x00000000\n\t.L801AC7C0:\n\t.word 0x84C20148\n\t.word 0x84C30140\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x94C30140\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801AC7E8:\n\t.word 0x00021303\n\t.word 0x00621021\n\t.word 0xA4E2001C\n\t.word 0x84C2014A\n\t.word 0x84C30142\n\t.word 0x84C40154\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x94C30142\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801AC81C:\n\t.word 0x00021303\n\t.word 0x00621021\n\t.word 0xA4E2001E\n\t.word 0x84C2014C\n\t.word 0x84C30144\n\t.word 0x84C40154\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x94C30144\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801AC850:\n\t.word 0x00021303\n\t.word 0x00621021\n\t.word 0xA4E20020\n\t.L801AC85C:\n\t.word 0x94E2001E\n\t.word 0x94C30158\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA4E2001E\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x134 */
+typedef struct { u8 pad[8]; } func_801AC748_U8Bytes;
+
+extern u16 D_801E2674[];
+
+void func_801AC748(u8 *arg0) {
+    u8 sp[0x28]; // keeps the original stack frame
+    u16 value;
+    u8 *child;
+    s32 d;
+
+    value = D_801E2674[*(s16 *)(arg0 + 0x15E)];
+    *(u16 *)(arg0 + 0x154) = value;
+    child = arg0 + 0x30;
+    if ((s16)value == 0x1000) {
+        *(func_801AC748_U8Bytes *)(arg0 + 0x4C) = *(func_801AC748_U8Bytes *)(arg0 + 0x148);
+    } else {
+        *(u16 *)(arg0 + 0x15E) = *(u16 *)(arg0 + 0x15E) + 1;
+        if ((s16)*(u16 *)(arg0 + 0x154) == 0x1000) {
+            *(func_801AC748_U8Bytes *)(arg0 + 0x4C) = *(func_801AC748_U8Bytes *)(arg0 + 0x148);
+        } else {
+            d = (*(s16 *)(arg0 + 0x148) - *(s16 *)(arg0 + 0x140)) * *(s16 *)(arg0 + 0x154);
+            if (d < 0) d += 0xFFF;
+            *(s16 *)(child + 0x1C) = *(u16 *)(arg0 + 0x140) + (d >> 0xC);
+            d = (*(s16 *)(arg0 + 0x14A) - *(s16 *)(arg0 + 0x142)) * *(s16 *)(arg0 + 0x154);
+            if (d < 0) d += 0xFFF;
+            *(u16 *)(child + 0x1E) = *(u16 *)(arg0 + 0x142) + (d >> 0xC);
+            d = (*(s16 *)(arg0 + 0x14C) - *(s16 *)(arg0 + 0x144)) * *(s16 *)(arg0 + 0x154);
+            if (d < 0) d += 0xFFF;
+            *(s16 *)(child + 0x20) = *(u16 *)(arg0 + 0x144) + (d >> 0xC);
+        }
+    }
+    *(u16 *)(child + 0x1E) = *(u16 *)(child + 0x1E) + *(u16 *)(arg0 + 0x158);
+}
 
 extern void func_800B3B54(void *a, void *b, void *c);
 extern void func_800C2AB0(BattleEffectSlot *, s32);

@@ -213,7 +213,30 @@ __asm__(".globl func_801A459C\nfunc_801A459C:\n\t.word 0x00805821\n\t.word 0x00A
 
 __asm__(".globl func_801A46F4\nfunc_801A46F4:\n\t.word 0x27BDFFC0\n\t.word 0xAFA40040\n\t.word 0x24040098\n\t.word 0xAFBF003C\n\t.word 0xAFBE0038\n\t.word 0xAFB70034\n\t.word 0xAFB60030\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x0C02CDA6\n\t.word 0xAFA50044\n\t.word 0x24060010\n\t.word 0x3C038010\n\t.word 0x3C108010\n\t.word 0x0040A021\n\t.word 0x8FA40040\n\t.word 0x8C65A5E8\n\t.word 0x8E07A5F0\n\t.word 0x24A54040\n\t.word 0x0C02F018\n\t.word 0x249E0060\n\t.word 0x8FA50044\n\t.word 0x03C02021\n\t.word 0x0C068E60\n\t.word 0xAE02A5F0\n\t.word 0x8FC20004\n\t.word 0x00009821\n\t.word 0x8C570000\n\t.word 0x8FB60044\n\t.word 0x92E20000\n\t.word 0x00000000\n\t.word 0x10400023\n\t.word 0x26F50010\n\t.word 0x26F1003C\n\t.word 0x26D20004\n\t.L801A4790:\n\t.word 0x26B00010\n\t.word 0x02002821\n\t.word 0x8FA80040\n\t.word 0x02003021\n\t.word 0x0C00FF09\n\t.word 0x25040040\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x02002821\n\t.word 0x00A03021\n\t.word 0x86C30000\n\t.word 0x26D60010\n\t.word 0x8E22FFF8\n\t.word 0x26B50030\n\t.word 0x00431021\n\t.word 0xAE22FFF8\n\t.word 0x8643FFFE\n\t.word 0x8E22FFFC\n\t.word 0x26730001\n\t.word 0x00431021\n\t.word 0xAE22FFFC\n\t.word 0x86430000\n\t.word 0x8E220000\n\t.word 0x26520010\n\t.word 0x00431021\n\t.word 0x0C00FF09\n\t.word 0xAE220000\n\t.word 0x92E20000\n\t.word 0x00000000\n\t.word 0x0262102A\n\t.word 0x1440FFE1\n\t.word 0x26310030\n\t.L801A4810:\n\t.word 0x8FA80044\n\t.word 0x24020140\n\t.word 0xA6820010\n\t.word 0x3C02800F\n\t.word 0x8C43085C\n\t.word 0x240200D8\n\t.word 0xA680000C\n\t.word 0xA680000E\n\t.word 0xA6820012\n\t.word 0xAE88004C\n\t.word 0xAE830004\n\t.word 0x8FA80040\n\t.word 0x02802821\n\t.word 0x8D020028\n\t.word 0x3C108010\n\t.word 0xACA20014\n\t.word 0x8D02007C\n\t.word 0x8E03A5F0\n\t.word 0xACA20018\n\t.word 0x3C028010\n\t.word 0x8C46A5E8\n\t.word 0x00003821\n\t.word 0xAFA30010\n\t.word 0x8FC40004\n\t.word 0x0C0690DA\n\t.word 0x24C60044\n\t.word 0x8FA50044\n\t.word 0x03C02021\n\t.word 0x0C068E60\n\t.word 0xAE02A5F0\n\t.word 0x0C02CDAE\n\t.word 0x24040098\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1D0 */
 
-__asm__(".globl func_801A48C4\nfunc_801A48C4:\n\t.word 0x3C02801B\n\t.word 0x8C42AEF4\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x8C420064\n\t.word 0x00000000\n\t.word 0x8C420000\n\t.word 0x00C08821\n\t.word 0x24460010\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x00C28021\n\t.word 0x86030000\n\t.word 0x00000000\n\t.word 0x0460000C\n\t.word 0xAFA00010\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x00C21021\n\t.word 0x84420002\n\t.word 0x00000000\n\t.word 0x00450018\n\t.word 0x00003812\n\t.word 0x00071303\n\t.word 0x08069250\n\t.word 0xA7A20014\n\t.L801A493C:\n\t.word 0xA7A00014\n\t.L801A4940:\n\t.word 0x26100010\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x27A20010\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480C4800\n\t.word 0x480D5000\n\t.word 0x480E5800\n\t.word 0xA62C0000\n\t.word 0xA62D0002\n\t.word 0xA62E0004\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xD8 */
+extern u8 *D_801AAEF4__a48c4 __asm__("D_801AAEF4");
+
+void func_801A48C4(s32 arg0, s32 arg1, SVECTOR *out) {
+    u8 *base = *(u8 **)(*(u8 **)(D_801AAEF4__a48c4 + 0x64)) + 0x10;
+    u8 *entry = base + arg0 * 0x30;
+    SVECTOR rot;
+    s32 idx;
+    s32 off;
+
+    idx = *(s16 *)entry;
+    /* Store both components at once: gcc schedules the pair into the branch delay slot. */
+    *(s32 *)&rot = 0;
+    if (idx >= 0) {
+        off = idx * 0x30;
+        rot.vz = *(s16 *)(base + off + 2) * arg1 >> 12;
+    } else {
+        rot.vz = 0;
+    }
+    SetRotMatrix((MATRIX *)(entry + 0x10));
+    SetTransMatrix((MATRIX *)(entry + 0x10));
+    gte_ldv0(&rot);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(out);
+}
 
 typedef struct {
     /* 0x0 */ u8 *unk0;
