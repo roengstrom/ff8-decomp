@@ -1847,7 +1847,120 @@ void func_801A87A8(void *script) {
     g_effectDrawList__87A8->strandSeed.vz = (minZ + maxZ) / 2;
 }
 
-__asm__(".globl func_801A8A70\nfunc_801A8A70:\n\t.word 0x3C02801E\n\t.word 0x8C428828\n\t.word 0x00003021\n\t.word 0x8C430224\n\t.L801A8A80:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A8A98:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801E\n\t.word 0x8C428828\n\t.word 0x00003021\n\t.word 0x8C430228\n\t.L801A8AB8:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A8AD0:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801E\n\t.word 0x8C428828\n\t.word 0x00003021\n\t.word 0x8C43022C\n\t.L801A8AF0:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A8B08:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x3C02801E\n\t.word 0x8C428828\n\t.word 0x00003021\n\t.word 0x8C430230\n\t.L801A8B28:\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00441021\n\t.word 0xAC620000\n\t.L801A8B40:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FFF7\n\t.word 0x24630004\n\t.word 0x00003021\n\t.L801A8B54:\n\t.word 0x3C02801E\n\t.word 0x8C428828\n\t.word 0x00000000\n\t.word 0x8C430224\n\t.word 0x00061080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x00000000\n\t.word 0x10A00061\n\t.word 0x00000000\n\t.word 0x8CA200C8\n\t.word 0x8CA300D0\n\t.word 0x00441021\n\t.word 0xACA200C8\n\t.word 0x8CA200CC\n\t.word 0x00641821\n\t.word 0xACA300D0\n\t.word 0x8CA300D8\n\t.word 0x00441021\n\t.word 0xACA200CC\n\t.word 0x8CA200D4\n\t.word 0x00641821\n\t.word 0xACA300D8\n\t.word 0x8CA300E0\n\t.word 0x00441021\n\t.word 0xACA200D4\n\t.word 0x8CA200DC\n\t.word 0x00641821\n\t.word 0xACA300E0\n\t.word 0x8CA300E8\n\t.word 0x00441021\n\t.word 0xACA200DC\n\t.word 0x8CA200E4\n\t.word 0x00641821\n\t.word 0xACA300E8\n\t.word 0x8CA300F0\n\t.word 0x00441021\n\t.word 0xACA200E4\n\t.word 0x8CA200EC\n\t.word 0x00641821\n\t.word 0xACA300F0\n\t.word 0x8CA300F8\n\t.word 0x00441021\n\t.word 0xACA200EC\n\t.word 0x8CA200F4\n\t.word 0x00641821\n\t.word 0xACA300F8\n\t.word 0x8CA30100\n\t.word 0x00441021\n\t.word 0xACA200F4\n\t.word 0x8CA200FC\n\t.word 0x00641821\n\t.word 0xACA30100\n\t.word 0x8CA30108\n\t.word 0x00441021\n\t.word 0xACA200FC\n\t.word 0x8CA20104\n\t.word 0x00641821\n\t.word 0x00441021\n\t.word 0xACA20104\n\t.word 0xACA30108\n\t.word 0x8CA2010C\n\t.word 0x8CA30114\n\t.word 0x00441021\n\t.word 0xACA2010C\n\t.word 0x8CA20110\n\t.word 0x00641821\n\t.word 0xACA30114\n\t.word 0x8CA3011C\n\t.word 0x00441021\n\t.word 0xACA20110\n\t.word 0x8CA20118\n\t.word 0x00641821\n\t.word 0xACA3011C\n\t.word 0x8CA30124\n\t.word 0x00441021\n\t.word 0xACA20118\n\t.word 0x8CA20120\n\t.word 0x00641821\n\t.word 0xACA30124\n\t.word 0x8CA3012C\n\t.word 0x00441021\n\t.word 0xACA20120\n\t.word 0x8CA20128\n\t.word 0x00641821\n\t.word 0xACA3012C\n\t.word 0x8CA30134\n\t.word 0x00441021\n\t.word 0xACA20128\n\t.word 0x8CA20130\n\t.word 0x00641821\n\t.word 0xACA30134\n\t.word 0x8CA3013C\n\t.word 0x00441021\n\t.word 0xACA20130\n\t.word 0x8CA20138\n\t.word 0x00641821\n\t.word 0xACA3013C\n\t.word 0x8CA30144\n\t.word 0x00441021\n\t.word 0xACA20138\n\t.word 0x8CA20140\n\t.word 0x00641821\n\t.word 0xACA30144\n\t.word 0x00441021\n\t.word 0xACA20140\n\t.L801A8CFC:\n\t.word 0x24C60001\n\t.word 0x28C20010\n\t.word 0x1440FF93\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x2A4 */
+typedef struct {
+    u8 pad000[0xC8];
+    u8 *unk0C8;
+    u16 *unk0CC;
+    u16 *unk0D0;
+    u16 *unk0D4;
+    u16 *unk0D8;
+    u16 *unk0DC;
+    u16 *unk0E0;
+    u16 *unk0E4;
+    u16 *unk0E8;
+    u16 *unk0EC;
+    u8 *unk0F0;
+    u8 *unk0F4;
+    u8 *unk0F8;
+    u16 *unk0FC;
+    u8 *unk100;
+    u8 *unk104;
+    u8 *unk108;
+    u8 *unk10C;
+    u16 *unk110;
+    u16 *unk114;
+    u16 *unk118;
+    u16 *unk11C;
+    u16 *unk120;
+    u16 *unk124;
+    s16 *unk128;
+    u8 *targets;
+    u8 *framesA;
+    u8 *framesB;
+    s16 *weights;
+    s16 *unk13C;
+    s16 *unk140;
+    s16 *unk144;
+} func_801A8A70_Step;
+
+typedef struct {
+    u8 pad000[0x224];
+    func_801A8A70_Step **sources;
+    void **unk228;
+    void **targets;
+    void **frames;
+} func_801A8A70_List;
+
+extern func_801A8A70_List *g_effectDrawList__8A70 __asm__("D_801D8828");
+
+void func_801A8A70(void *tables) {
+    s32 base = (s32)tables;
+    s32 *entry;
+    s32 i;
+
+    entry = (s32 *)g_effectDrawList__8A70->sources;
+    for (i = 0; i < 16; i++) {
+        if (entry[i] != 0) {
+            entry[i] += base;
+        }
+    }
+    entry = (s32 *)g_effectDrawList__8A70->unk228;
+    for (i = 0; i < 16; i++) {
+        if (entry[i] != 0) {
+            entry[i] += base;
+        }
+    }
+    entry = (s32 *)g_effectDrawList__8A70->targets;
+    for (i = 0; i < 16; i++) {
+        if (entry[i] != 0) {
+            entry[i] += base;
+        }
+    }
+    entry = (s32 *)g_effectDrawList__8A70->frames;
+    for (i = 0; i < 16; i++) {
+        if (entry[i] != 0) {
+            entry[i] += base;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        func_801A8A70_Step *step = g_effectDrawList__8A70->sources[i];
+
+        if (step != NULL) {
+        step->unk0C8 += base;
+        step->unk0CC = (u16 *)((u8 *)step->unk0CC + base);
+        step->unk0D0 = (u16 *)((u8 *)step->unk0D0 + base);
+        step->unk0D4 = (u16 *)((u8 *)step->unk0D4 + base);
+        step->unk0D8 = (u16 *)((u8 *)step->unk0D8 + base);
+        step->unk0DC = (u16 *)((u8 *)step->unk0DC + base);
+        step->unk0E0 = (u16 *)((u8 *)step->unk0E0 + base);
+        step->unk0E4 = (u16 *)((u8 *)step->unk0E4 + base);
+        step->unk0E8 = (u16 *)((u8 *)step->unk0E8 + base);
+        step->unk0EC = (u16 *)((u8 *)step->unk0EC + base);
+        step->unk0F0 += base;
+        step->unk0F4 += base;
+        step->unk0F8 += base;
+        step->unk0FC = (u16 *)((u8 *)step->unk0FC + base);
+        step->unk100 += base;
+        step->unk104 += base;
+        step->unk108 += base;
+        step->unk10C += base;
+        step->unk110 = (u16 *)((u8 *)step->unk110 + base);
+        step->unk114 = (u16 *)((u8 *)step->unk114 + base);
+        step->unk118 = (u16 *)((u8 *)step->unk118 + base);
+        step->unk11C = (u16 *)((u8 *)step->unk11C + base);
+        step->unk120 = (u16 *)((u8 *)step->unk120 + base);
+        step->unk124 = (u16 *)((u8 *)step->unk124 + base);
+        step->unk128 = (s16 *)((u8 *)step->unk128 + base);
+        step->targets += base;
+        step->framesA += base;
+        step->framesB += base;
+        step->weights = (s16 *)((u8 *)step->weights + base);
+        step->unk13C = (s16 *)((u8 *)step->unk13C + base);
+        step->unk140 = (s16 *)((u8 *)step->unk140 + base);
+        step->unk144 = (s16 *)((u8 *)step->unk144 + base);
+        }
+    }
+}
 
 extern u8 D_801D902C;
 
