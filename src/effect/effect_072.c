@@ -26,7 +26,7 @@ extern u8 D_801D77B4;
 extern u8 D_801D7654;
 extern u8 D_801D72B4;
 extern u8 D_801D71D4;
-extern u8 D_801DC434;
+extern u8 D_801DC434[];
 extern u8 D_801D81C4;
 extern u8 D_801DC5C4;
 extern u8 D_801DC444;
