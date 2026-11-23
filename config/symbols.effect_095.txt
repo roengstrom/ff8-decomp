@@ -403,3 +403,4 @@ func_801A8AAC = 0x801A8AAC; // type:func
 func_801A8AD4 = 0x801A8AD4; // type:func
 func_801A8AF8 = 0x801A8AF8; // type:func
 D_801C4040 = 0x801C4040; // type:u32 size:0x4
+D_801B9128 = 0x801B9128; // type:u32 size:0x4
