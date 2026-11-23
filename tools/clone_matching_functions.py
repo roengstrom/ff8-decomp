@@ -391,7 +391,8 @@ def overlay_name_index(root: Path, overlay: str) -> dict[int, list[str]]:
     names: dict[int, list[str]] = collections.defaultdict(list)
     configs = [root / 'config' / 'symbols.main.txt',
                root / 'config' / 'symbols.battle.txt',
-               root / 'config' / f'symbols.{overlay}.txt']
+               root / 'config' / f'symbols.{overlay}.txt',
+               root / 'build' / 'splat' / f'undefined_syms_auto.{overlay}.txt']
     for path in configs:
         if not path.is_file():
             continue
