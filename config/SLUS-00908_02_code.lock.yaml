@@ -1,7 +1,7 @@
 image:
   name: FF8DISC2.IMG
   sector_size: 2048
-  sha1: ce1aecf07cd164b42068800062ae8ff824a2a14f
+  sha1: ead8571817c26ead3065d197fe12eb2d689472f7
 entries:
 - path: data/eng/battle/ovl/battle.ovl
   sector: 130883

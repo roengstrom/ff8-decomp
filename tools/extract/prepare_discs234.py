@@ -190,14 +190,16 @@ def main() -> int:
                 raw[serial][path] = read_member(fh, base, lba, source["size"])
             boot = next(n for n in iso_files(fh) if n.startswith("SLUS_"))
             extent, size = iso_files(fh)[boot]
-            fh.seek(extent * SECTOR + DATA_OFFSET)
-            raw[serial]["SLUS_008.92"] = fh.read(size)
+            raw[serial]["SLUS_008.92"] = b"".join(
+                sector(fh, extent + i) for i in range((size + BLOCK - 1) // BLOCK)
+            )[:size]
     with open(os.path.join(args.iso_dir, "Final Fantasy VIII (USA) (Disc 1).bin"), "rb") as fh:
         files1 = iso_files(fh)
         boot1 = next(n for n in files1 if n.startswith("SLUS_"))
         extent, size = files1[boot1]
-        fh.seek(extent * SECTOR + DATA_OFFSET)
-        raw["SLUS-00892"] = {boot1: fh.read(size)}
+        raw["SLUS-00892"] = {boot1: b"".join(
+            sector(fh, extent + i) for i in range((size + BLOCK - 1) // BLOCK)
+        )[:size]}
         base, toc = img_info(fh)
         for path in paths:
             if path.startswith("SLUS_"):
@@ -251,7 +253,9 @@ def main() -> int:
                 sz for name, (_, sz) in iso_files(fh).items()
                 if name.startswith("FF8DISC")
             )
-            img_hash = sha1(fh.read(img_size))
+            img_hash = sha1(b"".join(
+                sector(fh, img_extent + i) for i in range((img_size + BLOCK - 1) // BLOCK)
+            )[:img_size])
         lock_path = os.path.join(args.config_dir, f"{serial}_{disc:02d}_code.lock.yaml")
         with open(lock_path, "w") as out:
             yaml.safe_dump({
