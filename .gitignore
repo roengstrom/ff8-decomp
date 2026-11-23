@@ -4,6 +4,8 @@ rom/*
 disc/
 build/
 asm/
+build_disc*/
+asm_disc*/
 .venv/
 .claude/
 __pycache__/
