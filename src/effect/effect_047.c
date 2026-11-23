@@ -9,6 +9,10 @@
 #include "game.h"
 #include "input/gamepad.h"
 #include "psxsdk/inline_c.h"
+typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
+extern s32 rsin(s32);
+extern s32 rcos(s32);
+extern void *D_801D9CA0;
 
 extern void func_801A851C(u8 *, u8 *);
 
@@ -48,8 +52,16 @@ s32 func_801A0344(s16 arg0) {
 
 /** @brief Opcode handler: clear the 0x200 flag on every screen tint word. */
 void func_801A0364(void) {
+/** @brief Opcode handler: move the 0x200 flag left by one screen tint word. */
+void func_801A0398(void) {
     u32 *p = (u32 *)D_800EF738;
     s32 i = 0;
+
+    for (; i < 4; i++, p += 11) {
+        *p = (*p & ~0x200) | ((*p >> 1) & 0x200);
+    }
+}
+
 
     for (; i < 4; i++, p += 11) {
         *p &= ~0x200;
@@ -269,11 +281,6 @@ void func_801A0BF0(u16 *arg0) {
     *(u32 *)((u8 *)arg0 + 0x14) = 0;
     *(u32 *)((u8 *)arg0 + 0x18) = 0;
     *(u32 *)((u8 *)arg0 + 0x1C) = 0;
-}
-
-void func_801A0C28(MATRIX *m, s32 angle) {
-    EffectRotScratch *rot = func_800B3698(sizeof(EffectRotScratch));
-
     rot->sin = rsin(angle);
     rot->cos = rsin((angle + 0x400) & 0xFFF);
     rot->m.m[0][0] = ONE;
@@ -285,6 +292,30 @@ void func_801A0C28(MATRIX *m, s32 angle) {
     rot->m.m[2][0] = 0;
     rot->m.m[2][1] = rot->sin;
     rot->m.m[2][2] = rot->cos;
+    gte_MulMatrix0(m, &rot->m, m);
+    func_800B36B8(sizeof(EffectRotScratch));
+}
+
+void func_801A0C28(MATRIX *m, s32 angle) {
+    EffectRotScratch *rot = func_800B3698(sizeof(EffectRotScratch));
+
+    rot->sin = rsin(angle);
+    rot->cos = rsin((angle + 0x400) & 0xFFF);
+    rot->m.m[0][0] = ONE;
+    rot->m.m[0][1] = 0;
+    rot->m.m[0][0] = rot->cos;
+    rot->m.m[0][1] = -rot->sin;
+    rot->m.m[0][2] = 0;
+    rot->m.m[1][0] = 0;
+    rot->m.m[1][0] = rot->sin;
+    rot->m.m[1][1] = rot->cos;
+    rot->m.m[1][2] = -rot->sin;
+    rot->m.m[1][2] = 0;
+    rot->m.m[2][0] = 0;
+    rot->m.m[2][1] = rot->sin;
+    rot->m.m[2][2] = rot->cos;
+    rot->m.m[2][1] = 0;
+    rot->m.m[2][2] = ONE;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
 }
@@ -305,10 +336,36 @@ void func_801A0DB8(MATRIX *m, s32 angle) {
     rot->m.m[2][2] = rot->cos;
     gte_MulMatrix0(m, &rot->m, m);
     func_800B36B8(sizeof(EffectRotScratch));
+void func_801A1100(ScatterEntity *arg0, s16 radius) {
+    MATRIX m;
+    SVECTOR angles;
+    SVECTOR in;
+    SVECTOR out;
+
+    if (radius == 0) {
+        radius = 1;
+    }
+    angles.vy = rand() & 0xFFF;
+    angles.vx = rand() & 0xFFF;
+    func_801A0BF0((u16 *)&m);
+    func_801A0DB8(&m, angles.vy);
+    func_801A0C28(&m, angles.vx);
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = rand() % radius;
+    ApplyMatrixSV(&m, &in, &out);
+    arg0->pos.vx += out.vx;
+    arg0->pos.vy += out.vy;
+    arg0->pos.vz += out.vz;
 }
 
 void func_801A0F44(MATRIX *m, s32 angle) {
     EffectRotScratch *rot = func_800B3698(sizeof(EffectRotScratch));
+    if (p != NULL) {
+        p[0x28]--;
+    }
+}
+
 
     rot->sin = rsin(angle);
     rot->cos = rsin((angle + 0x400) & 0xFFF);
@@ -334,6 +391,7 @@ typedef struct {
 
 s32 func_801A10D0(Heading59 *arg0) {
     return (ratan2(arg0->unk10, arg0->unk4) + 0x400) & 0xFFF;
+    memcpy(arg1, p + 0x30, 8);
 }
 
 typedef struct {
@@ -349,6 +407,8 @@ void func_801A1100(ScatterEntity *arg0, s16 radius) {
 
     if (radius == 0) {
         radius = 1;
+    if (!(slot->flags & BATTLE_SLOT_FLAG_UNK02)) {
+        return;
     }
     angles.vy = rand() & 0xFFF;
     angles.vx = rand() & 0xFFF;
@@ -362,7 +422,21 @@ void func_801A1100(ScatterEntity *arg0, s16 radius) {
     arg0->pos.vx += out.vx;
     arg0->pos.vy += out.vy;
     arg0->pos.vz += out.vz;
+    func_800B3960(slot, 0xF0, 0, &top);
+    func_800B3960(slot, 0xF1, 0, &bottom);
+    entity->unk040.vx = top.vx;
+    entity->unk040.vy = top.vy;
+    entity->unk040.vz = top.vz;
+    entity->unk038.vx = (top.vx + bottom.vx) / 2;
+    entity->unk038.vy = (top.vy + bottom.vy) / 2;
+    entity->unk038.vz = (top.vz + bottom.vz) / 2;
+    entity->unk030.vx = bottom.vx;
+    entity->unk030.vy = slot->unk024;
+    entity->unk030.vz = bottom.vz;
 }
+
+void func_801A16BC(u8 *arg0, u8 *arg1) {
+    u8 *p = *(u8 **)(arg0 + 0x10);
 
 void func_801A1208(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x18);
@@ -370,6 +444,7 @@ void func_801A1208(u8 *arg0) {
     if (p != NULL) {
         p[0x28]--;
     }
+    memcpy(arg1, p + 0x38, 8);
 }
 
 extern void *func_800B2A84(void *, s32);
@@ -522,13 +597,16 @@ s32 func_801A19E8(u8 *arg0) {
         return d2 / 2;
     }
     return d3 / 2;
+    return diff / 2;
 }
+
 
 s16 func_801A1A8C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
     s16 diff = *(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A);
 
     return diff / 2;
+    return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
 }
 
 s32 func_801A1ABC(u8 *a0) {
@@ -537,24 +615,54 @@ s32 func_801A1ABC(u8 *a0) {
     s16 d2 = *(u16 *)(p + 0x54) - *(u16 *)(p + 0x4C);
     if (d1 > d2) { return d1 / 2; }
     return d2 / 2;
+    return slot->pos.vy + entity->unk014->boundsMax.vy;
 }
 
 s16 func_801A1B14(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);
 
     return (s16)(*(u16 *)(p + 0x52) - *(u16 *)(p + 0x4A));
+    return slot->pos.vy + model->boundsMax.vy - offset / 2;
 }
 
 s16 func_801A1B38(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMax.vy;
+    *(s16 *)(arg1 + 0x00) = (*(s16 *)(p + 0x50) + *(s16 *)(p + 0x48)) / 2;
+    *(s16 *)(arg1 + 0x02) = (*(s16 *)(p + 0x52) + *(s16 *)(p + 0x4A)) / 2;
+    *(s16 *)(arg1 + 0x04) = (*(s16 *)(p + 0x54) + *(s16 *)(p + 0x4C)) / 2;
 }
+
 
 s16 func_801A1B80(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
 
     return slot->pos.vy + entity->unk014->boundsMin.vy;
+    for (i = 3; i < 7; i++) {
+        BattleEffectSlot *slot = &D_800EF2D0[i];
+        if (slot->flags & BATTLE_SLOT_FLAG_UNK02) {
+            if (n == 0) {
+                maxX = minX = slot->pos.vx;
+                maxZ = minZ = slot->pos.vz;
+            } else {
+                if (slot->pos.vx < minX) {
+                    minX = slot->pos.vx;
+                } else if (maxX < slot->pos.vx) {
+                    maxX = slot->pos.vx;
+                }
+                if (slot->pos.vz < minZ) {
+                    minZ = slot->pos.vz;
+                } else if (maxZ < slot->pos.vz) {
+                    maxZ = slot->pos.vz;
+                }
+            }
+            n++;
+        }
+    }
+    out->vx = (minX + maxX) / 2;
+    out->vy = 0;
+    out->vz = (minZ + maxZ) / 2;
 }
 
 s16 func_801A1BC8(EffectEntity *entity) {
@@ -564,6 +672,32 @@ s16 func_801A1BC8(EffectEntity *entity) {
     s16 offset = (rand() & 0xFFF) * height / 4096;
 
     return slot->pos.vy + model->boundsMax.vy - offset / 2;
+    for (i = 0; i < 3; i++) {
+        BattleEffectSlot *slot = &D_800EF2D0[i];
+        if (slot->flags & BATTLE_SLOT_FLAG_UNK02) {
+            if (n == 0) {
+                maxX = minX = slot->pos.vx;
+                maxZ = minZ = slot->pos.vz;
+            } else {
+                if (slot->pos.vx < minX) {
+                    minX = slot->pos.vx;
+                } else if (maxX < slot->pos.vx) {
+                    maxX = slot->pos.vx;
+                }
+                if (slot->pos.vz < minZ) {
+                    minZ = slot->pos.vz;
+                } else if (maxZ < slot->pos.vz) {
+                    maxZ = slot->pos.vz;
+                }
+            }
+            n++;
+        }
+    }
+    out->vx = (minX + maxX) / 2;
+    out->vy = 0;
+    out->vz = (minZ + maxZ) / 2;
+}
+
 }
 
 s16 func_801A1C80(EffectEntity *arg0) {
@@ -1248,6 +1382,7 @@ void *func_801A5100(UvbBuild *prim, u32 *ot, s32 otShift, void *head) {
     return head;
 }
 
+
 #define COUNT6_COMP3_PRIM_DEPTH_CUE 0x40
 #define COUNT6_COMP3_PRIM_G_DEPTH_CUE 0x80
 #define COUNT6_COMP3_PRIM_G_TWO_SIDED 0x20
@@ -1325,6 +1460,7 @@ s32 func_801A67EC(s32 lo, s32 hi) {
     }
     return r;
 }
+
 
 void func_801A6890(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[0] = func_801A67EC(arg1[0], arg2[0]);
@@ -1588,6 +1724,14 @@ s32 func_801A8554(u8 *particle, u8 *step) {
     case 0:
         if (*(u8 *)(particle + 0x1D2) != 1) {
             return 0;
+        func_801A79CC__func_801A8600(p, step);
+        if (func_801A8554__func_801A8600(p, step) == 0) {
+            func_801A71C4__func_801A8600(p, step);
+            func_801A7AC0__func_801A8600(p, step);
+            p->unk1CA++;
+        } else {
+            p->stream = NULL;
+            p->unk1CC++;
         }
         break;
     case 1:
@@ -1605,6 +1749,9 @@ s32 func_801A8554(u8 *particle, u8 *step) {
         if (*(u8 *)(particle + 0x1D2) != 1) {
             return 0;
         }
+        func_801AB088__func_801A8600(p);
+        p->inUse = 0;
+        D_801D99C8__func_801A8600->unk16--;
         break;
     default:
         return 0;
@@ -1692,6 +1839,47 @@ void func_801A8F98(u8 *arg0) {
     prim->flags = 0;
     D_800FA5F0 = func_801A8D30(prim, D_800FA5E8__b047 + 0x44, 2, D_800FA5F0);
     D_801D93DC = (void *)((u8 *)D_801D93DC + 0xB4);
+void func_801A9058(void) {
+    u8 *q;
+    u8 *p;
+    u8 *item;
+    u8 *new_var;
+    s16 kind;
+    s32 i;
+    u8 count;
+
+    p = *(u8 **)(D_801D99C8__b047 + 0x2C);
+    if (p != NULL) {
+        do {
+            kind = *(s16 *)(p + 8);
+            if (kind == 1) {
+                item = *(u8 **)(*(u32 *)(D_801D99C8__b047 + 0x224) + *(u8 *)(p + 0x1D6) * 4);
+                q = p;
+                if (*(u8 *)(item + 0x16) < 3 && *(u32 *)(p + 0x170) != 0) {
+                    count = *(u8 *)(p + 0x1D8);
+                    if ((u16)(count == kind)) {
+                        func_801A8F98__b047(q, item);
+                    } else {
+                        // Keep the initialisation in one block: gcc schedules it differently otherwise.
+                        do {
+                            i = 0;
+                            new_var = p;
+                            if (count != 0) {
+                                do {
+                                    *(s32 *)(q + 0xC0) = *(s16 *)((new_var + i * 8) + 0x19C);
+                                    *(s32 *)(q + 0xC4) = *(s16 *)((new_var + i * 8) + 0x19E);
+                                    *(s32 *)(q + 0xC8) = *(s16 *)((new_var + i * 8) + 0x1A0);
+                                    func_801A8F98__b047(q, item);
+                                    i++;
+                                } while (i < *(u8 *)(q + 0x1D8));
+                            }
+                        } while (0);
+                    }
+                }
+            }
+            p = *(u8 **)(p + 4);
+        } while (p != NULL);
+    }
 }
 
 extern u8 *D_801D99C8__b047 __asm__("D_801D99C8");
@@ -2183,6 +2371,12 @@ void func_801AC600(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = cos;
     m->m[2][1] = -sin;
     m->m[1][2] = sin;
+    sin = rsin(-angle);
+    cos = rcos(-angle);
+    m->m[2][0] = sin;
+    m->m[0][0] = cos;
+    m->m[1][1] = 4096;
+    m->m[0][2] = -sin;
     m->m[2][2] = cos;
 }
 
@@ -2202,6 +2396,11 @@ void func_801AC67C(s16 angle, RotMatDecomp *m) {
     m->m[1][1] = 4096;
     m->m[0][2] = -sin;
     m->m[2][2] = cos;
+    func_801AC6FC(angles->vz, (RotMatDecomp *)&a);
+    func_801AC600(angles->vx, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, &d);
+    func_801AC67C(angles->vy, (RotMatDecomp *)&c);
+    MulMatrix0(&d, &c, out);
 }
 
 void func_801AC6FC(s16 angle, RotMatDecomp *m) {
@@ -2359,7 +2558,40 @@ typedef struct {
     u16 unk58;
     u8 pad58[6]; // frame space needed for the original stack layout
 } Work;
+extern void func_801AD0A4(void *, void *, void *);
+extern s32 func_801AC90C;
+extern s32 D_801D9F10;
 
+s32 func_801AD73C(u8 *arg0) {
+    Work sp10;
+
+    func_801A0BF0((u16 *)&sp10.m);
+    if (*(s16 *)(arg0 + 0x62) != 0) {
+        func_801A0DB8(&sp10.m, *(s16 *)(arg0 + 0x62));
+    }
+    if (*(s16 *)(arg0 + 0x60) != 0) {
+        func_801A0C28(&sp10.m, *(s16 *)(arg0 + 0x60));
+    }
+    if (*(s16 *)(arg0 + 0x64) != 0) {
+        func_801A0F44(&sp10.m, *(s16 *)(arg0 + 0x64));
+    }
+    ScaleMatrix(&sp10.m, (VECTOR *)(arg0 + 0x50));
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    CompMatrix(&D_800F02C8, &sp10.m, &sp10.m);
+    sp10.dispatch = &D_801D9F10;
+    sp10.unk54 = *(u16 *)(arg0 + 0x86);
+    sp10.unk44 = *(s32 *)(arg0 + 0x7C);
+    memcpy(&sp10.unk38, arg0 + 0x70, 4);
+    sp10.unk4C = *(u16 *)(arg0 + 0x8C);
+    sp10.unk4E = *(u16 *)(arg0 + 0x8E);
+    sp10.unk50 = *(u16 *)(arg0 + 0x90);
+    sp10.unk52 = *(u16 *)(arg0 + 0x92);
+    sp10.unk56 = *(u16 *)(arg0 + 0x80);
+    sp10.unk58 = *(u16 *)(arg0 + 0x88);
+    func_801AD0A4(arg0 + 0x94, &func_801AC90C, &sp10);
+}
 extern void func_801AD0A4(void *, void *, void *);
 extern s32 func_801AC90C;
 extern s32 D_801D9F10;
@@ -2564,7 +2796,6 @@ void func_801AE044(void) {
 }
 
 extern UnkStruct *D_801D955C;
-
 void func_801AE078(void) {
     D_801D955C->unk164 = 0;
 }
@@ -2593,6 +2824,10 @@ void func_801AE0D8(void) {
     D_801D955C->unk164 = 0;
 }
 
+void func_801AE0D8(void) {
+    D_801D955C->unk164 = 0;
+}
+
 void func_801AE0E8(void) {
     D_801D955C->unk164 = 0;
 }
@@ -2609,6 +2844,40 @@ s32 func_801AE0F8(s32 arg0) {
 extern s32 D_801D936C;
 extern s32 D_801D93E0;
 extern s32 D_801D93F0;
+void func_801AE14C(void) {
+    D_801D9560 = (u8 *)&D_801D936C;
+    D_801D955C = (UnkStruct *)&D_801D93F0;
+    func_801A1D40(&D_801D93F0, 0x16C);
+    D_801D955C->unk100 = D_801D93E0;
+    D_801D93E0 += 0xA000;
+    D_801D955C->unk114 = 0x801F0000;
+    D_801D955C->unk118 = 0x801F0000;
+    D_801D955C->unk11C = 0x801F0000;
+    D_801D955C->unk120 = 0x801F0000;
+    D_801D955C->unk104 = 0x801F530C;
+    D_801D955C->unk108 = 0x801F530C;
+    D_801D955C->unk10C = 0x801F530C;
+    D_801D955C->unk110 = 0x801F530C;
+    D_801D955C->unk124 = 0x801F0000;
+    D_801D955C->unk128 = 0x801F1BA0;
+    D_801D955C->unk12C = 0x801F2824;
+    D_801D955C->unk130 = 0x801F530C;
+    D_801D955C->unk134 = 0x801F530C;
+    D_801D955C->unk138 = 0x801F530C;
+    D_801D955C->unk13C = 0x801F530C;
+    D_801D955C->unk140 = 0x801F530C;
+    D_801D955C->unk144 = 0x801F530C;
+    D_801D955C->unk148 = 0x801F530C;
+    D_801D955C->unk14C = 0x801F530C;
+    D_801D955C->unk150 = 0x801F530C;
+    D_801D955C->unk154 = 0x801F530C;
+    D_801D955C->unk158 = 0x801F530C;
+    D_801D955C->unk15C = 0x801F530C;
+    D_801D955C->unk160 = 0x801F530C;
+    D_801D955C->unk164 = 0;
+    D_801D955C->unk166 = 0;
+}
+
 
 void func_801AE14C(void) {
     D_801D9560 = (u8 *)&D_801D936C;
@@ -2730,6 +2999,19 @@ void func_801AE948(void) {
     }
 }
 
+
+    func_801A07D4__n4();
+    count = *(s16 *)(D_801D955C__n4 + 0x168);
+    if (count >= 0x11) {
+        count = 0x10;
+    }
+    for (i = 0; i < count; i++) {
+        func_801A0924__n4(*(u32 *)(D_801D955C__n4 + i * 4));
+        func_801A0924__n4(*(u32 *)(D_801D955C__n4 + i * 4 + 0x80));
+        func_801A09D0__n4();
+    }
+}
+
 void func_801AE9F8(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {
         func_801AC178(arg0);
@@ -2800,6 +3082,40 @@ void func_801AEB44(SVECTOR *a0) {
     p->y1 = sp.xy[1] + eight;
     AddPrim((void *)ot, p);
     D_800FA5F0 = (s32)((u8 *)p + 0x10);
+void func_801AED0C(s32 arg0) {
+    s32 pad;
+    u16 v;
+
+    pad = GetPressedButtons(0, 0);
+    if (pad & 0x1000) {
+        v = (u16)D_801D93BC + 1;
+        D_801D93BC = v;
+        if ((s16)v >= 0x3F) {
+            D_801D93BC = 0x3E;
+        }
+    }
+    if (pad & 0x4000) {
+        v = (u16)D_801D93BC - 1;
+        D_801D93BC = v;
+        if ((s16)v < 0) {
+            D_801D93BC = 0;
+        }
+    }
+    if (pad & 0x2000) {
+        v = (u16)D_801D93BE + 0x100;
+        D_801D93BE = v;
+        if ((s16)v >= 0x1001) {
+            D_801D93BE = 0x1000;
+        }
+    }
+    if (pad & 0x8000) {
+        v = (u16)D_801D93BE - 0x100;
+        D_801D93BE = v;
+        if ((s16)v < 0) {
+            D_801D93BE = 0;
+        }
+    }
+    func_801AECD4(arg0, D_801D93BC, D_801D93BE);
 }
 
 typedef struct { s16 x, y, z; s16 pad; } B5S_func_801AECD4_SVECTOR;
@@ -2807,6 +3123,17 @@ void func_801AECD4(s32 arg0, s16 arg1, s16 arg2) {
     B5S_func_801AECD4_SVECTOR sp;
     func_800B3960((void *)arg0, arg1, arg2, &sp);
     func_801AEB44(&sp);
+void func_801AEE20(u8 *arg0) {
+    SVECTOR sp;
+
+    func_801A1D40((s32 *)D_801AFD8C, 0x54);
+    *(SVECTOR *)((u8 *)D_801AFD8C + 8) = D_800EF2D0[arg0[0x2D]].pos;
+    ((func_801AEE20_View *)D_801AFD8C)->unk0 = 0;
+    ((func_801AEE20_View *)D_801AFD8C)->unk2 = 0;
+    ((func_801AEE20_View *)D_801AFD8C)->unk4 = 0;
+    sp.vx = ((func_801AEE20_View *)D_801AFD8C)->unk8 - ((func_801AEE20_View *)D_801AFD8C)->unk0;
+    sp.vz = ((func_801AEE20_View *)D_801AFD8C)->unkC - ((func_801AEE20_View *)D_801AFD8C)->unk4;
+    ((func_801AEE20_View *)D_801AFD8C)->unk4A = (ratan2(sp.vx, sp.vz) + 0x800) & 0xFFF;
 }
 
 extern s16 D_801D93BC;
@@ -3186,13 +3513,10 @@ void func_801AF984(s32 a) {
     *(u8 *)(a + 0x29) += 1;
 }
 
-typedef struct {
     u8 pad[0x29];
-    u8 unk29;
     u8 pad2[0x38];
     u8 unk62;
 } UnkStruct62;
-
 void func_801AF9C8(UnkStruct62 *arg0) {
     if (arg0->unk62 != 0) {
         arg0->unk29 = arg0->unk29 + 1;
