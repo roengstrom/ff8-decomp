@@ -493,7 +493,60 @@ void func_801A18D0(u8 *arg0, u8 *arg1) {
     memcpy(arg1, p + 0x40, 8);
 }
 
-__asm__(".globl func_801A1900\nfunc_801A1900:\n\t.word 0x27BDFFD8\n\t.word 0xAFB40020\n\t.word 0x0080A021\n\t.word 0xAFBF0024\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x9283002D\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x8C420064\n\t.word 0x00000000\n\t.word 0x8C530000\n\t.word 0x0C02CDA6\n\t.word 0x2404002C\n\t.word 0x26700010\n\t.word 0x96030024\n\t.word 0x00408821\n\t.word 0xA6230020\n\t.word 0xA6230018\n\t.word 0x96020028\n\t.word 0x00000000\n\t.word 0xA6220022\n\t.word 0xA622001A\n\t.word 0x9602002C\n\t.word 0xA6200000\n\t.word 0xA6200002\n\t.word 0xA6220024\n\t.word 0xA622001C\n\t.word 0x92620000\n\t.word 0x24120001\n\t.word 0x0242102A\n\t.word 0x1040004F\n\t.word 0x00000000\n\t.word 0x26700050\n\t.L801A19AC:\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x9602FFF2\n\t.word 0x00000000\n\t.word 0x00021023\n\t.word 0xA6220004\n\t.word 0xCA200000\n\t.word 0xCA210004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x26220008\n\t.word 0xE8590000\n\t.word 0xE85A0004\n\t.word 0xE85B0008\n\t.word 0x26220028\n\t.word 0x484CF800\n\t.word 0x00000000\n\t.word 0xAC4C0000\n\t.word 0x86220018\n\t.word 0x8E230008\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x96220008\n\t.word 0x08068691\n\t.word 0xA6220018\n\t.L801A1A24:\n\t.word 0x86220020\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x96220008\n\t.word 0x00000000\n\t.word 0xA6220020\n\t.L801A1A44:\n\t.word 0x8622001A\n\t.word 0x8E23000C\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x9622000C\n\t.word 0x080686A2\n\t.word 0xA622001A\n\t.L801A1A68:\n\t.word 0x86220022\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x9622000C\n\t.word 0x00000000\n\t.word 0xA6220022\n\t.L801A1A88:\n\t.word 0x8622001C\n\t.word 0x8E230010\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x96220010\n\t.word 0x080686B3\n\t.word 0xA622001C\n\t.L801A1AAC:\n\t.word 0x86220024\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x96220010\n\t.word 0x00000000\n\t.word 0xA6220024\n\t.L801A1ACC:\n\t.word 0x92620000\n\t.word 0x26520001\n\t.word 0x0242102A\n\t.word 0x1440FFB4\n\t.word 0x26100030\n\t.L801A1AE0:\n\t.word 0x8A22001B\n\t.word 0x9A220018\n\t.word 0x8A23001F\n\t.word 0x9A23001C\n\t.word 0xAA82004B\n\t.word 0xBA820048\n\t.word 0xAA83004F\n\t.word 0xBA83004C\n\t.word 0x8A220023\n\t.word 0x9A220020\n\t.word 0x8A230027\n\t.word 0x9A230024\n\t.word 0xAA820053\n\t.word 0xBA820050\n\t.word 0xAA830057\n\t.word 0xBA830054\n\t.word 0x0C02CDAE\n\t.word 0x2404002C\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x24C */
+void func_801A1900(EffectEntity *entity) {
+    BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
+    EffectSkeleton *skeleton = slot->mesh->skeleton;
+    EffectJoint *joint = skeleton->joints;
+    EffectBoundsScratch *b = func_800B3698(sizeof(EffectBoundsScratch));
+    SVECTOR *bounds;
+    s32 i;
+    s16 x = joint->mtx.t[0];
+    s16 y;
+    s16 z;
+
+    b->max.vx = x;
+    b->min.vx = x;
+    y = joint->mtx.t[1];
+    b->max.vy = y;
+    b->min.vy = y;
+    z = joint->mtx.t[2];
+    b->max.vz = z;
+    b->min.vz = z;
+    b->v.vx = 0;
+    b->v.vy = 0;
+    joint = &skeleton->joints[1];
+    for (i = 1; i < skeleton->count; i++) {
+        SetRotMatrix(&joint->mtx);
+        SetTransMatrix(&joint->mtx);
+        b->v.vz = -joint->unk002;
+        gte_ldv0(&b->v);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&b->pos);
+        gte_stflg(&b->flag);
+        if (b->pos.vx < b->min.vx) {
+            b->min.vx = b->pos.vx;
+        } else if (b->max.vx < b->pos.vx) {
+            b->max.vx = b->pos.vx;
+        }
+        if (b->pos.vy < b->min.vy) {
+            b->min.vy = b->pos.vy;
+        } else if (b->max.vy < b->pos.vy) {
+            b->max.vy = b->pos.vy;
+        }
+        if (b->pos.vz < b->min.vz) {
+            b->min.vz = b->pos.vz;
+        } else if (b->max.vz < b->pos.vz) {
+            b->max.vz = b->pos.vz;
+        }
+        joint++;
+    }
+    /* The box overlays unk048/unk04C, which the script opcodes use as a table
+       pointer -- the two never overlap in time. */
+    bounds = (SVECTOR *)entity->unk048;
+    bounds[0] = b->min;
+    bounds[1] = b->max;
+    func_800B36B8(sizeof(EffectBoundsScratch));
+}
 
 void func_801A1B4C(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 *p = *(u8 **)(arg0 + 0x14);

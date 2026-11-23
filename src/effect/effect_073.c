@@ -17,15 +17,15 @@ extern s32 D_801D4DC8;
 extern u8 D_801AC24C;
 extern u8 D_801AC3A4;
 extern s32 D_801D5C54;
-extern u8 *D_801D4DD4;
+extern u8 *D_801D4DD4__entry __asm__("D_801D4DD4");
 extern u8 *D_801D5B5C;
 extern u8 *D_801D5B64;
 extern u8 *D_801D5B60;
 extern u8 *D_801D5B68;
 extern s32 D_801D5DB4;
-extern s32 D_801D5B24;
+extern u8 D_801D5B24;
 extern s32 D_801D5094;
-extern s32 D_801D5064;
+extern u8 D_801D5064[];
 extern s32 D_801D4DE4;
 extern void func_801AA334(void);
 
@@ -54,19 +54,19 @@ void *func_801A0000(EffectAnimSet *animSet) {
         func_800C3BE0(&D_801AC24C);
         func_800BB084(&D_801AC3A4);
     }
-    D_801D4DD4 = &D_801AC3A4;
+    D_801D4DD4__entry = &D_801AC3A4;
     bank0 = &D_801AC3A4;
     D_801D5B5C = bank0;
     bank1 = bank0 + 0x9000;
     D_801D5B64 = bank0 + 0x9000;
-    D_801D4DD4 = bank0 + 0x9000;
+    D_801D4DD4__entry = bank0 + 0x9000;
     frames = bank1;
     D_801D5B60 = frames;
     frames += 0x9000;
-    D_801D4DD4 = frames;
+    D_801D4DD4__entry = frames;
     D_801D5B68 = frames;
     func_800B2A00(&D_801D5DB4, &D_801D5C54, 0x58, 4);
-    func_800B2A00(&D_801D5B24, &D_801D5094, 0x2A4, 3);
+    func_800B2A00(&D_801D5B24, &D_801D5094, 0x2A4, 4);
     func_800B2A00(&D_801D5064, &D_801D4DE4, 0x40, 0xA);
     return &D_801D5C44;
 }

@@ -74,7 +74,7 @@ void *func_801A0000(EffectAnimSet *animSet) {
     func_800B2A00(&D_801D72B4, &D_801D71D4, 0x48, 3);
     func_800B2A00(&D_801DC434, &D_801D81C4, 0x154, 0x32);
     func_800B2A00(&D_801DC5C4, &D_801DC444, 0x60, 0x4);
-    func_800B2A00(&D_801D7544, &D_801D72C4, 0x40, 0x32);
+    func_800B2A00(&D_801D7544, &D_801D72C4, 0x40, 0xA);
     return &D_801D7644;
 }
 
