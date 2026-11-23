@@ -3917,7 +3917,14 @@ void func_801AE984(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801AEA64\nfunc_801AEA64:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C06B7F3\n\t.word 0x00808021\n\t.word 0x86020136\n\t.word 0x00000000\n\t.word 0x28420010\n\t.word 0x14400008\n\t.word 0x02002021\n\t.word 0x24050001\n\t.word 0x0C06B7E6\n\t.word 0xA6000128\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AEAA8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+void func_801AEA64(u8 *arg0) {
+    func_801ADFCC(arg0);
+    if (*(s16 *)(arg0 + 0x136) >= 0x10) {
+        *(u16 *)(arg0 + 0x128) = 0;
+        func_801ADF98(arg0, 1);
+        arg0[0x29]++;
+    }
+}
 
 extern u8 D_801ED380[];
 extern u8 D_801E1C60[];

@@ -3944,7 +3944,11 @@ void func_8019FB28(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_8019FB5C\nfunc_8019FB5C:\n\t.word 0x84820024\n\t.word 0x84830044\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0x28420014\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L8019FB88:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x34 */
+void func_8019FB5C(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) - *(s16 *)(arg0 + 0x44) >= 0x14) {
+        arg0[0x29] = arg0[0x29] + 1;
+    }
+}
 
 void func_8019FB90(s32 a) {
     if (func_8019026C(0x2)) {
