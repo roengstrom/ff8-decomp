@@ -3,8 +3,9 @@
  * @brief Final "Sorceress" Death
  */
 #include "common.h"
-extern u8 *D_801F93DC;
-extern u8 *D_801F93D8;
+
+extern u8 *D_801E93DC__slot __asm__("D_801E93DC");
+extern u8 *D_801E93D8__slot __asm__("D_801E93D8");
 extern void func_800BC420(u8 *anim);
 extern s32 func_800BCA3C(u8 *anim, u8 *state);
 extern void func_800BCF6C(u8 *anim, u8 *state, s16 frame);
@@ -1180,7 +1181,7 @@ void func_801A58B8(u8 *arg0) {
     u16 v1;
     u16 v0;
 
-    if (*(s8 *)(D_801F93DC + 0x45) == 0 && ((v1 = *(u16 *)(arg0 + 2)) & 1) == 0) {
+    if (*(s8 *)(D_801E93DC__slot + 0x45) == 0 && ((v1 = *(u16 *)(arg0 + 2)) & 1) == 0) {
         if (*(u16 *)arg0 != 0) {
             if (!(v1 & 2)) {
                 if (func_800BCA3C(s1, s2) == 1) {
@@ -1194,7 +1195,7 @@ void func_801A58B8(u8 *arg0) {
     } else {
         func_800BC420(s1);
     }
-    func_800BD1B4(s1, D_801F93D8 + 0xE0);
+    func_800BD1B4(s1, D_801E93D8__slot + 0xE0);
     v0 = *(u16 *)s0;
     if (v0 == 0) {
         REGALLOC_BARRIER(v0); // keep the increment out of the branch delay slot
