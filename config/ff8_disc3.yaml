@@ -1,0 +1,6142 @@
+# Not a splat config. This is the input to tools/gen_splat_config.py,
+# which expands it into one real splat config per binary under
+# build_disc3/splat/. Run via `make splat-config`; `make split` does it for you.
+
+# Written into every generated config. {name} is substituted with each
+# binary's own name; a binary's own `options` override these.
+
+defaults:
+  name: "{name}"
+  options:
+    basename: "{name}"
+    elf_path: build_disc3/ovl/{name}/{name}.elf
+    # resolved relative to the generated yaml's own location
+    base_path: ../..
+    platform: psx
+    compiler: PSYQ
+    # Directory layout
+    asm_path: asm_disc3/ovl/{name}
+    src_path: src/{name}
+    build_path: build_disc3/ovl/{name}
+    # Linker
+    ld_script_path: build_disc3/splat/{name}.ovl.ld
+    ld_dependencies: true
+    ld_align_section_vram_end: false
+    ld_align_segment_vram_end: false
+    # Symbols. Each binary lists its own symbol_addrs_path: the declarations
+    # shared by every overlay, then those of any other binary that stays loaded
+    # under it (battle under the effects, menumain under the menu screens),
+    # then its own.
+    undefined_funcs_auto_path: build_disc3/splat/undefined_funcs_auto.{name}.txt
+    undefined_syms_auto_path: build_disc3/splat/undefined_syms_auto.{name}.txt
+    disassemble_all: true
+    # String detection
+    string_encoding: ASCII
+    data_string_encoding: ASCII
+    rodata_string_guesser_level: 2
+    data_string_guesser_level: 2
+    # Misc
+    section_order: [.text, .rodata, .data]
+    subalign: 4
+    o_as_suffix: true
+    generate_asm_macros_files: false
+    global_vram_start: 0x80010000
+    global_vram_end: 0x801A0000
+binaries:
+- name: battle
+  sha1: 372862f4e9bc11be4db9781b097348a3ea9f312a
+  options:
+    target_path: original/bin_disc3/battle/battle.ovl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt]
+    section_order: [.rodata, .text, .data, .bss]
+  segments:
+  - name: battle
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    subsegments:
+    # 0x0-0x1D30 is one contiguous rodata block that precedes all text.
+    # The jump table at 0x0 belongs to func_80099D30, so it is part of
+    # bc_object1's rodata and migrates into that function's .s file.
+    # bc_dispatch_obf is raw data, not code.
+    - [0x0, .rodata, bc_object1]
+    - [0x30, rodata, bc_dispatch_obf]
+    - [0x130, .rodata, bc_object2]
+    - [0xA84, .rodata, bc_object3]
+    - [0xECC, .rodata, bc_object4]
+    - [0xF78, .rodata, bc_object5]
+    - [0xF90, .rodata, bc_object6]
+    - [0x14AC, .rodata, bc_object7]
+    - [0x14C0, .rodata, bc_object8]
+    - [0x14E8, .rodata, bc_object9]
+    - [0x1520, .rodata, bc_object10]
+    - [0x156C, .rodata, bc_object11]
+    - [0x15EC, .rodata, bc_object12]
+    - [0x1888, .rodata, bc_object13]
+    - [0x19C8, .rodata, bc_object14]
+    - [0x1A2C, .rodata, bc_object15]
+    - [0x1A4C, .rodata, bc_object17]
+    - [0x1A64, .rodata, bc_object18]
+    - [0x1B10, .rodata, bc_object19]
+    - [0x1BC0, .rodata, bc_object20]
+    - [0x1C4C, .rodata, bc_object21]
+    - [0x1CD4, .rodata, bc_object22]
+    - [0x1D30, c, bc_object1]
+    - [0x3AC4, c, bc_object2]
+    - [0x98E0, c, bc_object3]
+    - [0xE184, c, bc_object4]
+    - [0x12034, c, bc_object5]
+    - [0x134A8, c, bc_object6]
+    - [0x17254, c, bc_object7]
+    - [0x180E8, c, bc_object8]
+    - [0x182AC, c, bc_object9]
+    - [0x1C9D8, c, bc_object10]
+    - [0x22EE8, c, bc_object11]
+    - [0x270E8, c, bc_object12]
+    - [0x2AB88, c, bc_object13]
+    - [0x2CA64, c, bc_object14]
+    - [0x2F294, c, bc_object15]
+    - [0x32078, c, bc_object16]
+    - [0x37F2C, c, bc_object17]
+    - [0x3B25C, c, bc_object18]
+    - [0x3EAF4, c, bc_object19]
+    - [0x40F90, c, bc_object20]
+    - [0x451B0, c, bc_object21]
+    - [0x4860C, c, bc_object22]
+    - [0x499B4, bin]
+  - [0x54C48]
+- name: battle_render
+  sha1: 34d9a0743d58e587aa4856e700ba9c77ec8d68fe
+  options:
+    target_path: original/bin_disc3/battle/battle_render.ovl
+    src_path: src/ovl/battle_render
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle_render.txt]
+    section_order: [.rodata, .text, .data, .bss]
+  segments:
+  - name: battle_render
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    subsegments:
+    - [0x0, rodata]
+    - [0x28, .rodata, battle_render]
+    - [0x238, c, battle_render]
+    - [0x353C, bin]
+  - [0x139F8]
+- name: field
+  sha1: bb9b782836501cf27e25756c5ddab0d778ae8322
+  options:
+    target_path: original/bin_disc3/field/field.ovl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.field.txt, config/symbols.field.private.txt]
+    elf_path: build_disc3/field/field.elf
+    asm_path: asm_disc3/field
+    build_path: build_disc3/field
+    section_order: [.rodata, .text, .data, .bss]
+  segments:
+  - name: field
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    subsegments:
+    - [0x0, rodata]
+    - [0x8, .rodata, fe_object1]
+    - [0x3C, .rodata, fe_object1_2]
+    - [0x90, .rodata, fe_object1_3]
+    - [0xC0, .rodata, fe_object1b]
+    - [0x174, .rodata, fe_object4]
+    - [0x1C0, rodata]
+    - [0x1C4, .rodata, fe_object6]
+    - [0x218, rodata]
+    - [0x21C, .rodata, fe_object7]
+    - [0x23C, .rodata, fe_object12]
+    - [0x2F0, rodata]
+    - [0x314, c, fe_object1]
+    - [0x90F4, c, fe_object1_2]
+    - [0xDFA4, c, fe_object1_3]
+    - [0xE3AC, c, fe_object1b]
+    - [0x14B10, c, fe_object2]
+    - [0x157AC, c, fe_object3]
+    - [0x15B68, c, fe_object4]
+    - [0x1885C, c, fe_object5]
+    - [0x1A348, c, fe_object6]
+    - [0x1D42C, c, fe_object7]
+    - [0x21078, c, fe_object8]
+    - [0x232A4, c, fe_object9]
+    - [0x251F4, c, fe_object10]
+    - [0x27718, c, fe_object11]
+    - [0x280C8, c, fe_object12]
+    - [0x286A0, data, fe_object12_data]
+    - [0x2B898, bin]
+    - [0x2E760, c, opcodes]
+  - [0x2ED88]
+- name: field_init
+  sha1: 077c44cc5cf773f3cf2acb8187ecce86547542bd
+  options:
+    target_path: original/bin_disc3/field/field_init.ovl
+    src_path: src/ovl/field_init
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.field_init.txt]
+  segments:
+  - name: field_init
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    subsegments:
+    - [0x0, c, field_init]
+    - [0x500, .data, field_init_tim]
+    - [0x960, .data, field_init_font]
+    - [0x990, bin]
+  - [0x992]
+- name: intro
+  sha1: 28074b262fd47c146a98d36303dc233871872838
+  options:
+    target_path: original/bin_disc3/intro/intro.ovl
+    elf_path: build_disc3/intro/intro.elf
+    asm_path: asm_disc3/intro
+    src_path: src
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.intro.txt]
+    build_path: build_disc3/intro
+    ld_bss_is_noload: true
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: intro
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    subsegments:
+    - [0x0, c, intro]
+    - [0x10B8, .data, intro_assets]
+    - [0x11D8, .data, intro_state]
+  - [0x12B4]
+- name: menuabl
+  sha1: 8e1221841e9d5cec127202a82923e2170126ea44
+  options:
+    target_path: original/bin_disc3/menu/menuabl.ovl
+    src_path: src/menu/menuabl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menuabl.txt]
+  segments:
+  - name: menuabl
+    type: code
+    start: 0x0
+    vram: 0x801E2800
+    subsegments:
+    - [0x0, c, menuabl]
+    - [0x1570, .rodata, menuabl_data]
+  - [0x1584]
+- name: menucfg
+  sha1: 890715004ebbab76b0ec6aca47d72ad7a37ad340
+  options:
+    target_path: original/bin_disc3/menu/menucfg.ovl
+    src_path: src/menu/menucfg
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menucfg.txt]
+  segments:
+  - name: menucfg
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menucfg]
+    - [0x176C, .rodata, menucfg]
+    - [0x17D4, rodata]
+  - [0x18EC]
+- name: menucrd
+  sha1: deff3672a96f3d5cb65992791f19e47af22ddd7f
+  options:
+    target_path: original/bin_disc3/menu/menucrd.ovl
+    src_path: src/menu/menucrd
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menucrd.txt]
+  segments:
+  - name: menucrd
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menucrd]
+    - [0x14A8, .rodata, menucrd]
+    - [0x14F8, rodata]
+    - [0x2164, data]
+  - [0x2564]
+- name: menuext
+  sha1: e98af79c66010d894f6b1cad0309b6ee2d8c645a
+  options:
+    target_path: original/bin_disc3/menu/menuext.ovl
+    src_path: src/menu/menuext
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menuext.txt]
+  segments:
+  - name: menuext
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menuext]
+    - [0x3220, .rodata, menuext]
+  - [0x3410]
+- name: menugf
+  sha1: 4cc243756a82ef6d6acbac09055aca861626464d
+  options:
+    target_path: original/bin_disc3/menu/menugf.ovl
+    src_path: src/menu/menugf
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menugf.txt]
+  segments:
+  - name: menugf
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menugf]
+    - [0x2550, .rodata, menugf]
+    - [0x25D0, rodata]
+  - [0x25D4]
+- name: menuitem
+  sha1: 30e56007c3bb2c77d0a68c2774626c52dc53e593
+  options:
+    target_path: original/bin_disc3/menu/menuitem.ovl
+    src_path: src/menu/menuitem
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menuitem.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: menuitem
+    type: code
+    start: 0x0
+    vram: 0x801E2800
+    subsegments:
+    - [0x0, c, menuitem]
+    - [0x7490, c, entity_naming]
+    - [0x8654, .rodata, menuitem]
+    - [0x897C, rodata]
+    - [0x89A0, .rodata, entity_naming]
+    - [0x89D8, rodata]
+    - [0x8B20, rodata]
+    - [0x9F1C, data]
+  - [0xA320]
+- name: menujnc2
+  sha1: 0d4819319838d3b17ba2e662ef3f41c2180589aa
+  options:
+    target_path: original/bin_disc3/menu/menujnc2.ovl
+    src_path: src/menu/menujnc2
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menujnc2.txt]
+    ld_bss_is_noload: true
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: menujnc2
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    bss_size: 0x560
+    # The junction working state lives in RAM past the loaded image (0x801EEC50)
+    # and ends with g_junctionPreview (BattleCharData, 0x1D0) at +0x390.
+    # Modelling it as NOLOAD bss lets splat define all of it; every symbol in the
+    # range is named in config/symbols.menujnc2.txt.
+    subsegments:
+    - [0x0, c, menujnc2]
+    - [0x9110, .rodata, menujnc2]
+    - [0x9284, rodata]
+    - [0x9450, bss, menujnc2_bss]
+  - [0x9450]
+- name: menumain
+  sha1: bc3fa95dfe70b774c2a001b00dbd837a22e62d16
+  options:
+    target_path: original/bin_disc3/menu/menumain.ovl
+    src_path: src/menu/menumain
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: menumain
+    type: code
+    start: 0x0
+    vram: 0x801EF800
+    subsegments:
+    - [0x0, c, menumain]
+    - [0xA74, c, menumain2]
+    - [0x2C58, c, menumain2b]
+    - [0x7F6C, c, menumain3]
+    - [0x84E4, .rodata, menumain2]
+    - [0x8598, .rodata, menumain2b]
+    - [0x85F4, rodata]
+    - [0x8618, .rodata, menumain3]
+    - [0x8664, rodata]
+    - [0x8BB8, data]
+  - [0xAA78]
+- name: menumgc
+  sha1: 4eb08c2a6b09da36a0b6550c65fbed466d10b07f
+  options:
+    target_path: original/bin_disc3/menu/menumgc.ovl
+    src_path: src/menu/menumgc
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menumgc.txt]
+  segments:
+  - name: menumgc
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menumgc]
+    - [0x6E28, .rodata, menumgc]
+    - [0x7014, rodata]
+  - [0x71F0]
+- name: menupty
+  sha1: 4187adaca89fab1a07c1c16b23ef506d1e32291b
+  options:
+    target_path: original/bin_disc3/menu/menupty.ovl
+    src_path: src/menu/menupty
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menupty.txt]
+  segments:
+  - name: menupty
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menupty]
+    - [0x3C7C, .rodata, menupty]
+  - [0x3D40]
+- name: menusav
+  sha1: d2db94baf19a9a8e49b76c7980d74d5ce26f5569
+  options:
+    target_path: original/bin_disc3/menu/menusav.ovl
+    src_path: src/menu/menusav
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menusav.txt]
+  segments:
+  - name: menusav
+    type: code
+    start: 0x0
+    vram: 0x801E2800
+    subsegments:
+    - [0x0, c, menusav]
+    - [0x91E0, rodata]
+    - [0x91F0, .rodata, menusav]
+    - [0x9334, pad]
+    - [0x9338, rodata]
+  - [0x9A90]
+- name: menushop
+  sha1: 5c6d9252d9d8e09f6476527e5ab9992eacc5281c
+  options:
+    target_path: original/bin_disc3/menu/menushop.ovl
+    src_path: src/menu/menushop
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menushop.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: menushop
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menushop]
+    - [0x29A4, c, menushop2]
+    - [0x429C, .rodata, menushop]
+    - [0x4308, .rodata, menushop2]
+    - [0x4364, rodata]
+    - [0x4570, data]
+  - [0x5228]
+- name: menusts
+  sha1: 77dc9e214aae7e4ba4b40a5cbf9368d2a2c4a2e7
+  options:
+    target_path: original/bin_disc3/menu/menusts.ovl
+    src_path: src/menu/menusts
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menusts.txt]
+  segments:
+  - name: menusts
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menusts]
+    - [0x3CC8, .rodata, menusts]
+    - [0x3D28, rodata]
+    - [0x42E4, data]
+  - [0x46E4]
+- name: menutest
+  sha1: f2ad15f0f36794c5ed6ebc8af94defa187f13e65
+  options:
+    target_path: original/bin_disc3/menu/menutest.ovl
+    src_path: src/menu/menutest
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menutest.txt]
+  segments:
+  - name: menutest
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menutest]
+    - [0x1148, .rodata, menutest]
+    - [0x11B8, rodata]
+  - [0x11BC]
+- name: menutips
+  sha1: 9c0d746f0d0bde658d06350583ac4b63b4768cb0
+  options:
+    target_path: original/bin_disc3/menu/menutips.ovl
+    src_path: src/menu/menutips
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menutips.txt]
+  segments:
+  - name: menutips
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menutips]
+    - [0x1268, .rodata, menutips]
+    - [0x12C0, rodata]
+  - [0x1310]
+- name: menutmag
+  sha1: 4ce5489c7ee714ca89edf89b15f39dd6004a5588
+  options:
+    target_path: original/bin_disc3/menu/menutmag.ovl
+    src_path: src/menu/menutmag
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menutmag.txt]
+  segments:
+  - name: menutmag
+    type: code
+    start: 0x0
+    vram: 0x801E5800
+    subsegments:
+    - [0x0, c, menutmag]
+    - [0xBA8, .rodata, menutmag]
+    - [0xBEC, rodata]
+  - [0x1E4C]
+- name: menututo
+  sha1: e1d0e8b4195f8edd5a11d9dbee01cb25a47f847f
+  options:
+    target_path: original/bin_disc3/menu/menututo.ovl
+    src_path: src/menu/menututo
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menututo.txt]
+  segments:
+  - name: menututo
+    type: code
+    start: 0x0
+    vram: 0x801E2800
+    subsegments:
+    - [0x0, c, menututo]
+    - [0x2538, .rodata, menututo]
+    - [0x2618, rodata]
+  - [0x26C0]
+- name: tripletriad
+  sha1: 31945c259fd30f8cb631ece2829a1c4e0a47808c
+  options:
+    target_path: original/bin_disc3/card/card.ovl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.tripletriad.txt]
+    section_order: [.rodata, .text, .data, .bss]
+    ld_bss_is_noload: true
+  segments:
+  - name: tripletriad
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    # Work RAM past the loaded image (ends 0x801A2C40); 207 symbols live there.
+    bss_size: 0x31EF8
+    subsegments:
+    # 0x0-0x1BC is one contiguous rodata block (be_dispatch_mid is the
+    # g_cardScaleVec constant, not code); text starts at be_dispatch_post,
+    # which is a real function — be_object1.c calls it as func_800981BC.
+    - [0x0, .rodata, be_object1]
+    - [0xDC, .rodata, be_object1b]
+    - [0x104, .rodata, be_object2]
+    - [0x154, rodata, be_dispatch_mid]
+    - [0x164, .rodata, be_object3]
+    - [0x178, .rodata, be_object3b]
+    - [0x1A4, .rodata, be_object4]
+    - [0x1BC, asm, be_dispatch_post]
+    - [0x22C, c, be_object1]
+    - [0x1C78, c, be_object1b]
+    - [0x28CC, c, be_object2]
+    - [0x6248, c, be_object3]
+    - [0x95C8, c, be_object3b]
+    - [0x9BE0, c, be_object4]
+    - [0xC58C, asm, be_data]
+    - [0x1F638, textbin, be_card_faces]
+    - [0x96658, textbin, be_board_bg_a]
+    - [0xC066C, textbin, be_board_bg_b]
+    - [0xEA680, data, be_tables]
+    - [0xEAEC8, databin, be_akao]
+    - [0x109B88, databin, be_sound_bank]
+    - [0x10AC40, bss, tripletriad_bss]
+  - [0x10AC40]
+- name: world
+  sha1: eb0c1c89a65af2c79cb53b9d21b89d457c4943d9
+  options:
+    target_path: original/bin_disc3/world/world.ovl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.world.txt]
+    section_order: [.rodata, .text, .data, .bss]
+    ld_bss_is_noload: true
+  segments:
+  - name: world
+    type: code
+    start: 0x0
+    vram: 0x80098000
+    bss_size: 0x1FACB
+    subsegments:
+    - [0x0, rodata]
+    # Undotted: func_800A1678 is decompiled, so there is no asm function left to
+    # migrate this into. The copy in C tests the source alignment at run time, so
+    # the table has to stay an external symbol rather than a const in the .c.
+    - [0xEC, rodata]
+    - [0x11C, rodata]
+    - [0x120, .rodata, we_object4]
+    - [0x15C, rodata]
+    - [0x178, .rodata, we_object6]
+    - [0x760, .rodata, we_object7]
+    - [0x770, .rodata, we_object9]
+    - [0x784, .rodata, we_object11]
+    - [0x7C0, rodata]
+    - [0x7D8, c, we_object0]
+    - [0x17E8, c, we_object1]
+    - [0x4CE8, c, we_object2]
+    - [0x81DC, c, we_object3]
+    - [0xE4DC, c, we_object4]
+    - [0x13540, c, we_object5]
+    - [0x14C68, c, we_object6]
+    - [0x1B10C, c, we_object7]
+    - [0x20C70, c, we_object8]
+    - [0x22870, c, we_object9]
+    - [0x256EC, c, we_object10]
+    - [0x2780C, c, we_object11]
+    - [0x2C0F8, c, we_object13]
+    - [0x2CCA4, bin]
+    - [0x30640, bss, world_bss]
+    - [0x3B510, .bss, we_object4]
+    - [0x3CE80, bss, world_bss2]
+  - [0x50100]
+- name: SLUS_008.92
+  sha1: 40706b4e0553fc6cbeb044ca1e0e9004d5ac2561
+  options:
+    basename: slus_008.92
+    target_path: original/bin_disc3/SLUS_008.92
+    elf_path: build_disc3/slus_008.92.elf
+    asm_path: asm
+    src_path: src
+    hasm_in_src_path: true
+    build_path: build
+    ld_script_path: build_disc3/splat/slus_008.92.ld
+    gp_value: 0x8005EC24
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.main.private.txt]
+    reloc_addrs_path: [config/reloc_addrs.txt]
+    undefined_funcs_auto_path: build_disc3/splat/undefined_funcs_auto.txt
+    undefined_syms_auto_path: build_disc3/splat/undefined_syms_auto.txt
+    section_order: [.rodata, .text, .data, .bss]
+  segments:
+  - name: header
+    type: header
+    start: 0x0
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x80010000
+    subsegments:
+    - [0x800, .rodata, main]
+    - [0x840, .rodata, snd_note]
+    - [0x918, .rodata, gf_curve]
+    - [0x950, .rodata, party_stats]
+    - [0x988, .rodata, input/gamepad]
+    - [0x9C4, .rodata, btl_anim]
+    - [0x9FC, .rodata, ui/dialog]
+    - [0xA44, .rodata, numstr]
+    - [0xF54, .rodata, ui/seed_rank]
+    - [0xF80, .rodata, battle_results/update]
+    - [0x1008, .rodata, battle_results/result]
+    - [0x1028, rodata]
+    - [0x112C, .rodata, cdrom]
+    - [0x116C, .rodata, psxsdk/libpad]
+    - [0x118C, rodata]
+    - [0x119C, .rodata, psxsdk/libspu]
+    - [0x120C, .rodata, psxsdk/libetc]
+    - [0x12BC, rodata]
+    - [0x149C, .rodata, psxsdk/libcd]
+    - [0x179C, .rodata, psxsdk/libpress]
+    - [0x17EC, rodata]
+    - [0x1814, .rodata, psxsdk/libc]
+    - [0x18CC, rodata]
+    - [0x1A60, .rodata, psxsdk/libgpu]
+    - [0x1C2C, .rodata, psxsdk/libcard]
+    - [0x1C4C, .rodata, psxsdk/libsnd]
+    - [0x1D2C, c, psxsdk/crt0]
+    # crt0's own data (D_800115DC/D_800115E0, referenced by start.s), physically
+    # between crt0's text and main's text. It must stay a separate subsegment —
+    # folding it into the crt0 `c` segment sends it to asm_disc3/matchings/, which is
+    # not linked, and the build fails with `undefined reference to D_800115E0`.
+    # The override keeps it ordered with .text instead of the .data block.
+    - start: 0x1DDC
+      type: data
+      name: start_data
+      linker_section_order: .text
+    - [0x1DF0, c, main]
+    - [0x34C8, c, snd_init]
+    - [0x4EF0, c, snd_dma]
+    - [0x57FC, c, snd_voice]
+    - [0x75B4, c, snd_bank]
+    - [0xA118, c, snd_param]
+    - [0xAD5C, c, snd_note]
+    - [0xC9A8, c, snd_track]
+    - [0xFDC8, hasm, cpu]
+    - [0x10DD0, c, game]
+    - [0x11D3C, c, gf_curve]
+    - [0x12FF4, c, ability]
+    - [0x131FC, c, party_stats]
+    - [0x14100, c, item]
+    - [0x14560, c, btl_transition]
+    - [0x176C4, c, thread]
+    - [0x17838, c, input/gamepad]
+    - [0x18C44, c, btl_anim]
+    - [0x1B474, c, ui/window]
+    - [0x1C914, c, ui/font]
+    - [0x1CFBC, c, ui/dialog]
+    - [0x1EA98, c, ui/text]
+    - [0x1FA3C, c, numstr]
+    - [0x20734, c, ui/icon]
+    - [0x20A3C, c, ui/countdown]
+    - [0x20F48, c, input/vibration]
+    - [0x21548, c, snd_sfx]
+    - [0x21710, c, input/button_remap]
+    - [0x2184C, c, ui/seed_rank]
+    - [0x22110, c, ui/gauge]
+    - [0x22750, c, battle_results/display]
+    - [0x22A8C, c, battle_results/update]
+    - [0x238F4, c, battle_results/number]
+    - [0x23B4C, c, battle_results/draw]
+    - [0x25918, c, battle_results/result]
+    - [0x2626C, c, render]
+    - [0x264E0, c, overlay]
+    - [0x26EE8, c, card]
+    - [0x27390, c, gamestate]
+    - [0x27B08, c, ui/sprite]
+    - [0x27FB4, c, memcard]
+    - [0x282EC, hasm, 282EC]
+    - [0x283B0, c, 283B0]
+    - [0x28C90, c, cdrom]
+    - [0x2953C, c, cdread]
+    - [0x29C18, hasm, lzs]
+    - [0x29F64, c, psxsdk/libpad]
+    - [0x2D004, c, psxsdk/softfloat]
+    - [0x2D954, c, psxsdk/libspu]
+    - [0x2F564, c, psxsdk/libgte]
+    - [0x32D94, c, psxsdk/libetc/pad_init]
+    - [0x32E34, c, psxsdk/libetc]
+    - [0x33AF4, c, psxsdk/libcd]
+    - [0x36E74, c, psxsdk/libpress]
+    - [0x37984, c, psxsdk/libapi]
+    - [0x37FE4, c, psxsdk/libetc/pad]
+    - [0x38454, c, psxsdk/libc]
+    - [0x38E34, c, psxsdk/libgpu]
+    - [0x3E024, c, psxsdk/libcard]
+    - [0x3E7F4, c, psxsdk/libsnd]
+    - [0x41E94, .data, main]
+    - [0x41E9C, data]
+    - [0x88140, .data, wm2field]
+    - [0x88800, data]
+  - [0x191000]
+- name: movie
+  sha1: 1542f4b370a1484d9a80d6dbfb1aef6c2ab3c795
+  options:
+    target_path: original/bin_disc3/movie/movie.ovl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.field.txt, config/symbols.movie.txt]
+  segments:
+  - name: movie
+    type: code
+    start: 0x0
+    vram: 0x801E8000
+    subsegments:
+    - [0x0, c, movie]
+    - [0x13B4, .bss, movie]
+  - [0x124F4]
+- name: effect_001
+  sha1: b6f39a6f890ff9d772f7b0a0f569079ebb96abef
+  options:
+    target_path: original/bin_disc3/battle/mag/mag001.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_001.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_001
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_001_entry]
+    - [0x1F0, c, lib/common]
+    - [0x960, c, lib/aim]
+    - [0xAD8, c, lib/entity]
+    - [0x1648, c, lib/sprite]
+    - [0x16E4, c, lib/step]
+    - [0x172C, c, effect_001_anim]
+    - [0x181C, c, lib/render]
+    - [0x2E48, c, effect_001]
+    - [0x4614, .rodata, effect_001]
+    # The overlay's data, cut at every address the code names. The TIM parses
+    # to exactly 0x2532C, where the five prim source tables begin.
+    - [0x4678, databin, effect_001_akao]         # D_801A4678 'AKAO' sequence 3
+    - [0x475C, databin, effect_001_tables]       # D_801A475C two offsets, published to battle.bin
+    - [0x4F0C, databin, effect_001_tim]          # D_801A4F0C 8bpp TIM + CLUT; its pixels become the frame banks
+    - [0x2532C, databin, effect_001_prim_aim]    # D_801C532C
+    - [0x25380, databin, effect_001_prim_timer]  # D_801C5380
+    - [0x25410, databin, effect_001_prim_drift]  # D_801C5410
+    - [0x255EC, databin, effect_001_prim_scatter] # D_801C55EC
+    - [0x258B8, databin, effect_001_prim_tint]   # D_801C58B8
+  - [0x258E0]
+- name: effect_002
+  sha1: 57dcaab9f58c29bda49117fe1dc49e1e056a2907
+  options:
+    target_path: original/bin_disc3/battle/mag/mag002.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_002.txt]
+  segments:
+  - name: effect_002
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_002]
+    - [0x187C, bin, effect_002]
+  - [0x22CF4]
+- name: effect_003
+  sha1: a2e7a0969e7d60b0eb39853536dcfff8b5481802
+  options:
+    target_path: original/bin_disc3/battle/mag/mag003.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_003.txt]
+  segments:
+  - name: effect_003
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_003]
+    - [0x8B4, bin, effect_003]
+  - [0x2A778]
+- name: effect_004
+  sha1: eaf9ac74a6490213b5adabe2fd4e2d7d3fc93756
+  options:
+    target_path: original/bin_disc3/battle/mag/mag004.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_004.txt]
+  segments:
+  - name: effect_004
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_004]
+    - [0x58AC, .rodata, effect_004]
+    - [0x5974, bin, effect_004]
+  - [0x296F4]
+- name: effect_005
+  sha1: 0706e8de6f6b58534266dff95e39ba3dcf962fe8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag005.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_005.txt]
+  segments:
+  - name: effect_005
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_005]
+    - [0x29DC, .rodata, effect_005]
+    - [0x2A28, bin, effect_005]
+  - [0x23DB8]
+- name: effect_006
+  sha1: acdd2021e837a4370c4d43259ba783b417b90eb0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag006.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_006.txt]
+  segments:
+  - name: effect_006
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_006]
+    - [0x12F5C, .rodata, effect_006]
+    - [0x12F70, bin, effect_006]
+  - [0x4CCF0]
+- name: effect_007
+  sha1: 4535d20328c7a6b7f015c58d977f170e3148d81f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag007.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_007.txt]
+  segments:
+  - name: effect_007
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_007]
+    - [0xA4B8, .rodata, effect_007]
+    - [0xA4CC, bin, effect_007]
+  - [0x379E4]
+- name: effect_008
+  sha1: 6cfbbd4cbbb4bf6af0bf573d00aa68c42615695c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag008.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_008.txt]
+  segments:
+  - name: effect_008
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_008]
+    - [0x135C8, .rodata, effect_008]
+    - [0x135F4, bin, effect_008]
+  - [0x5A830]
+- name: effect_009
+  sha1: 2ac890bb15fb69e50fab28332f2b297742637bbc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag009.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_009.txt]
+  segments:
+  - name: effect_009
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_009]
+    - [0xA15C, .rodata, effect_009]
+    - [0xA238, bin, effect_009]
+  - [0x403C8]
+- name: effect_010
+  sha1: 02561caac652e0dac933f1b40758dd4a66d942f0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag010.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_010.txt]
+  segments:
+  - name: effect_010
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_010]
+    - [0x2680, bin, effect_010]
+  - [0x36380]
+- name: effect_011
+  sha1: 9768b5964b4574dd60379042e467ff7e8e4b7a76
+  options:
+    target_path: original/bin_disc3/battle/mag/mag011.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_011.txt]
+  segments:
+  - name: effect_011
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_011]
+    - [0x3A08, bin, effect_011]
+  - [0x32FA8]
+- name: effect_012
+  sha1: 4c4fec8df7c765a3c7af55548e0002482dd13a31
+  options:
+    target_path: original/bin_disc3/battle/mag/mag012.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_012.txt]
+  segments:
+  - name: effect_012
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_012]
+    - [0x2430, bin, effect_012]
+  - [0x2E548]
+- name: effect_013
+  sha1: 3e3cb85a335bfd9ac43018309b80afc143d075f7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag013.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_013.txt]
+  segments:
+  - name: effect_013
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_013]
+    - [0x6B6C, .rodata, effect_013]
+    - [0x6C28, bin, effect_013]
+  - [0x33720]
+- name: effect_014
+  sha1: 4d34c80575669e1540563595caed0ae858274a23
+  options:
+    target_path: original/bin_disc3/battle/mag/mag014.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_014.txt]
+  segments:
+  - name: effect_014
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_014]
+    - [0xFDB8, .rodata, effect_014]
+    - [0xFDE4, bin, effect_014]
+  - [0x59060]
+- name: effect_015
+  sha1: bd3c841d5fbba9697d5e5e3a30b5d26a96ba85de
+  options:
+    target_path: original/bin_disc3/battle/mag/mag015.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_015.txt]
+  segments:
+  - name: effect_015
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_015]
+    - [0xACB8, .rodata, effect_015]
+    - [0xACCC, bin, effect_015]
+  - [0x3A7EC]
+- name: effect_016
+  sha1: f7848becc4d7f0cb60e6b9d3b2b9ae449e58f71a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag016.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_016.txt]
+  segments:
+  - name: effect_016
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_016]
+    - [0xF140, .rodata, effect_016]
+    - [0xF16C, bin, effect_016]
+  - [0x3F334]
+- name: effect_017
+  sha1: 5f4cd6050c5c73b61522a0eef56fbe83189bab0d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag017.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_017.txt]
+  segments:
+  - name: effect_017
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_017]
+    - [0x188C, bin, effect_017]
+  - [0x25064]
+- name: effect_018
+  sha1: 423ad439336044b4b6de525af44d201e27976ccd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag018.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_018.txt]
+  segments:
+  - name: effect_018
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_018]
+    - [0x136DC, .rodata, effect_018]
+    - [0x13750, bin, effect_018]
+  - [0x3DE94]
+- name: effect_019
+  sha1: 8ae60ace88e8598ecc332ceb2b4c62f0b356aefe
+  options:
+    target_path: original/bin_disc3/battle/mag/mag019.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_019.txt]
+  segments:
+  - name: effect_019
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_019]
+    - [0xF13C, .rodata, effect_019]
+    - [0xF168, bin, effect_019]
+  - [0x46B64]
+- name: effect_020
+  sha1: cb25b5d5bdcc3f77e754fa0778064b2933dce688
+  options:
+    target_path: original/bin_disc3/battle/mag/mag020.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_020.txt]
+  segments:
+  - name: effect_020
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_020]
+    - [0x6D88, .rodata, effect_020]
+    - [0x6E1C, bin, effect_020]
+  - [0x3579C]
+- name: effect_021
+  sha1: 258598cd483cc201f2354209afb2b0cc3201147f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag021.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_021.txt]
+  segments:
+  - name: effect_021
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_021]
+    - [0x5B64, .rodata, effect_021]
+    - [0x5C34, bin, effect_021]
+  - [0x29B94]
+- name: effect_022
+  sha1: beffc8ab06cf538cbbe149fe5850dfa7cb39023a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag022.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_022.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_022
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_022_entry]
+    - [0x184, c, lib/common]
+    - [0x8F4, c, lib/rotz]
+    - [0xA80, c, lib/aim]
+    - [0xBF8, c, lib/scatter]
+    - [0xD00, c, effect_022_0D00]
+    - [0x1F3C, c, lib/entity]
+    - [0x2AAC, c, lib/emit_mode]
+    - [0x49A0, c, lib/tint]
+    - [0x4C7C, c, effect_022_4C7C]
+    - [0x5644, c, lib/step]
+    - [0x568C, c, effect_022]
+    - [0x8E58, .rodata, effect_022]
+    - [0x8F80, bin, effect_022]
+  - [0x43DC8]
+- name: effect_023
+  sha1: 893e9f649a7bbc7e9fbff66b701dd0e3af0056c4
+  options:
+    target_path: original/bin_disc3/battle/mag/mag023.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_023.txt]
+  segments:
+  - name: effect_023
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_023]
+    - [0xF4FC, .rodata, effect_023]
+    - [0xF528, bin, effect_023]
+  - [0x44C74]
+- name: effect_024
+  sha1: 978bce8014f113ba6387ef26402bfc954cb6237f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag024.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_024.txt]
+  segments:
+  - name: effect_024
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_024]
+    - [0xA510, .rodata, effect_024]
+    - [0xA524, bin, effect_024]
+  - [0x3AF48]
+- name: effect_025
+  sha1: 02979f55931874567093ef1718ccc714fd603138
+  options:
+    target_path: original/bin_disc3/battle/mag/mag025.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_025.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_025
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_025_entry]
+    - [0x14C, c, lib/common]
+    - [0x8BC, c, lib/aim]
+    - [0xA34, c, lib/heading]
+    - [0xA64, c, lib/scatter]
+    - [0xB6C, c, lib/render]
+    - [0x2198, c, lib/entity]
+    - [0x2D08, c, lib/emit_mode]
+    - [0x4BFC, c, effect_025_scroll]
+    - [0x4F44, c, lib/sprite]
+    - [0x4FE0, c, effect_025_anim]
+    - [0x5204, c, lib/step]
+    - [0x524C, c, effect_025_motes]
+    - [0x5CEC, c, lib/fill]
+    - [0x5D10, c, lib/rot]
+    - [0x5F14, c, lib/pose]
+    - [0x6910, c, lib/interpolate]
+    - [0x6A00, c, effect_025]
+    - [0x8304, .rodata, effect_025_motes]
+    - [0x8344, .rodata, effect_025]
+    - [0x83D0, bin, effect_025]
+  - [0x33EA4]
+- name: effect_026
+  sha1: cfcf7f61765f9860658a1ba6ee24d987bf0e8c7a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag026.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_026.txt]
+  segments:
+  - name: effect_026
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_026]
+    - [0x5E00, .rodata, effect_026]
+    - [0x5EC8, bin, effect_026]
+  - [0x27C84]
+- name: effect_027
+  sha1: 817158a953f47afe8d4cfb1cae65df366ef2bbc3
+  options:
+    target_path: original/bin_disc3/battle/mag/mag027.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_027.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_027
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_027_entry]
+    - [0x1EC, c, lib/common]
+    - [0x95C, c, lib/rotz]
+    - [0xAE8, c, lib/heading]
+    - [0xB18, c, lib/entity]
+    - [0x1688, c, lib/vector]
+    - [0x1DF4, c, lib/emit]
+    - [0x3C28, c, lib/packet]
+    - [0x3E30, c, lib/particlestep]
+    - [0x5124, c, lib/particlealloc]
+    - [0x5240, c, lib/draw]
+    - [0x5E9C, c, lib/emitteralloc]
+    - [0x5FBC, c, lib/spawn]
+    - [0x7D70, c, lib/list]
+    - [0x838C, c, lib/trail]
+    - [0x8500, c, lib/strands]
+    - [0x89EC, c, lib/tables]
+    - [0x8D00, c, lib/bankclear]
+    - [0x8D58, c, lib/drawscript]
+    - [0x91BC, c, effect_027]
+    - [0x9BB8, .rodata, lib/particlestep]
+    - [0x9BCC, pad]
+    - [0x9BD0, .rodata, lib/list]
+    - [0x9BFC, .rodata, effect_027]
+    - [0x9C5C, bin, effect_027]
+  - [0x3AAF8]
+
+- name: effect_028
+  sha1: ebd776ad9ab570b54be865aacc6329d2690bdf56
+  options:
+    target_path: original/bin_disc3/battle/mag/mag028.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_028.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_028
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_028_entry]
+    - [0x208, c, lib/common]
+    - [0x978, c, lib/rotz]
+    - [0xB04, c, lib/heading]
+    - [0xB34, c, lib/entity]
+    - [0x16A4, c, lib/tint]
+    - [0x1980, c, lib/vector]
+    - [0x20EC, c, lib/emit]
+    - [0x3F20, c, lib/packet]
+    - [0x4128, c, lib/particlestep]
+    - [0x541C, c, lib/particlealloc]
+    - [0x5538, c, lib/draw]
+    - [0x6194, c, lib/emitteralloc]
+    - [0x62B4, c, lib/spawn]
+    - [0x8068, c, lib/list]
+    - [0x8684, c, lib/trail]
+    - [0x87F8, c, lib/strands]
+    - [0x8CE4, c, lib/tables]
+    - [0x8FF8, c, lib/bankclear]
+    - [0x9050, c, lib/drawscript]
+    - [0x94B4, c, effect_028]
+    - [0x9EFC, .rodata, lib/particlestep]
+    - [0x9F10, pad]
+    - [0x9F14, .rodata, lib/list]
+    - [0x9F40, .rodata, effect_028]
+    - [0x9FA0, bin, effect_028]
+  - [0x3CCB0]
+- name: effect_029
+  sha1: 1739ad2e616b0fb35dd904c0b941607f3396c040
+  options:
+    target_path: original/bin_disc3/battle/mag/mag029.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_029.txt]
+  segments:
+  - name: effect_029
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_029]
+    - [0x8744, .rodata, effect_029]
+    - [0x8758, bin, effect_029]
+  - [0x3567C]
+- name: effect_030
+  sha1: 78918ed11b8578195c8d14f6920de4d18e9fcf78
+  options:
+    target_path: original/bin_disc3/battle/mag/mag030.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_030.txt]
+  segments:
+  - name: effect_030
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_030]
+    - [0xABD4, .rodata, effect_030]
+    - [0xABE8, bin, effect_030]
+  - [0x3D5A4]
+- name: effect_031
+  sha1: d8a5c5d0ef2a8154db907928e0cc4a00ee4874e5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag031.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_031.txt]
+  segments:
+  - name: effect_031
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_031]
+    - [0xD150, .rodata, effect_031]
+    - [0xD174, bin, effect_031]
+  - [0x4B130]
+- name: effect_032
+  sha1: 270360e867392743f7e61358feede15147870ab0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag032.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_032.txt]
+  segments:
+  - name: effect_032
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_032]
+    - [0x3DE4, .rodata, effect_032]
+    - [0x3E60, bin, effect_032]
+  - [0x32240]
+- name: effect_033
+  sha1: 2c34d15c1249780318a0e1474520f91cd9faefd9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag033.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_033.txt]
+  segments:
+  - name: effect_033
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_033]
+    - [0xB24C, .rodata, effect_033]
+    - [0xB260, bin, effect_033]
+  - [0x3C994]
+- name: effect_034
+  sha1: 80cb2c46f996e9687f01b4f4d6c5eb5ff1a39e41
+  options:
+    target_path: original/bin_disc3/battle/mag/mag034.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_034.txt]
+  segments:
+  - name: effect_034
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_034]
+    - [0x5018, .rodata, effect_034]
+    - [0x506C, bin, effect_034]
+  - [0x32E74]
+- name: effect_035
+  sha1: 3d8ca482825fa12c1effd85ee53be000f90494bd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag035.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_035.txt]
+  segments:
+  - name: effect_035
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_035]
+    - [0x2A08, .rodata, effect_035]
+    - [0x2A54, bin, effect_035]
+  - [0x24414]
+- name: effect_036
+  sha1: 3a74135fa7d8b0e132abb94fc37b67735c7e89f7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag036.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_036.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_036
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_036_entry]
+    - [0x20C, c, lib/common]
+    - [0x97C, c, lib/rotz]
+    - [0xB08, c, lib/heading]
+    - [0xB38, c, lib/entity]
+    - [0x16A8, c, lib/tint]
+    - [0x1984, c, lib/vector]
+    - [0x20F0, c, lib/emit]
+    - [0x3F24, c, lib/packet]
+    - [0x412C, c, lib/particlestep]
+    - [0x5420, c, lib/particlealloc]
+    - [0x553C, c, lib/draw]
+    - [0x6198, c, lib/emitteralloc]
+    - [0x62B8, c, lib/spawn]
+    - [0x806C, c, lib/list]
+    - [0x8688, c, lib/trail]
+    - [0x87FC, c, lib/strands]
+    - [0x8CE8, c, lib/tables]
+    - [0x8FFC, c, lib/bankclear]
+    - [0x9050, c, lib/drawscript]
+    - [0x94B4, c, effect_036]
+    - [0x9D6C, .rodata, lib/particlestep]
+    - [0x9D80, pad]
+    - [0x9D84, .rodata, lib/list]
+    - [0x9DB0, .rodata, effect_036]
+    - [0x9DF8, bin, effect_036]
+  - [0x422F0]
+
+- name: effect_037
+  sha1: 40a41e2f4ab3f91f23eab7a6c23829c22e885a35
+  options:
+    target_path: original/bin_disc3/battle/mag/mag037.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_037.txt]
+  segments:
+  - name: effect_037
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_037]
+    - [0xE6BC, .rodata, effect_037]
+    - [0xE6D0, bin, effect_037]
+  - [0x47CBC]
+- name: effect_038
+  sha1: 0c747a53ba41679b4ea80b750ce84dd7d87f23a6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag038.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_038.txt]
+  segments:
+  - name: effect_038
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_038]
+    - [0x9E9C, .rodata, effect_038]
+    - [0x9F88, bin, effect_038]
+  - [0x3A960]
+- name: effect_039
+  sha1: 7c232c459e27fd51ecba7f65f0734eb8b98fc202
+  options:
+    target_path: original/bin_disc3/battle/mag/mag039.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_039.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_039
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_039_entry]
+    - [0x208, c, lib/common]
+    - [0x978, c, lib/rotz]
+    - [0xB04, c, lib/heading]
+    - [0xB34, c, lib/entity]
+    - [0x16A4, c, lib/tint]
+    - [0x1980, c, lib/vector]
+    - [0x20EC, c, lib/emit]
+    - [0x3F20, c, lib/packet]
+    - [0x4128, c, lib/particlestep]
+    - [0x541C, c, lib/particlealloc]
+    - [0x5538, c, lib/draw]
+    - [0x6194, c, lib/emitteralloc]
+    - [0x62B4, c, lib/spawn]
+    - [0x8068, c, lib/list]
+    - [0x8684, c, lib/trail]
+    - [0x87F8, c, lib/strands]
+    - [0x8CE4, c, lib/tables]
+    - [0x8FF8, c, lib/bankclear]
+    - [0x9050, c, lib/drawscript]
+    - [0x94B4, c, effect_039]
+    # particlestep's jump table, then the pad its section end carried, then
+    # list's two, then the script dispatch tables.
+    - [0x9F34, .rodata, lib/particlestep]
+    - [0x9F48, pad]
+    - [0x9F4C, .rodata, lib/list]
+    - [0x9F78, .rodata, effect_039]
+    - [0x9FD8, bin, effect_039]
+  - [0x39744]
+- name: effect_040
+  sha1: 381376c549f8c70ecae6897d5f95324980da7233
+  options:
+    target_path: original/bin_disc3/battle/mag/mag040.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_040.txt]
+  segments:
+  - name: effect_040
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_040]
+    - [0xA114, .rodata, effect_040]
+    - [0xA320, bin, effect_040]
+  - [0x3AC08]
+- name: effect_041
+  sha1: c345ea0965dd888e79463240b4f7a4a49c74d63b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag041.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_041.txt]
+  segments:
+  - name: effect_041
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_041]
+    - [0xBECC, .rodata, effect_041]
+    - [0xBEE0, bin, effect_041]
+  - [0x3A23C]
+- name: effect_042
+  sha1: bb7e2b3de9df807f5c572ae16c0d14ac71bc6314
+  options:
+    target_path: original/bin_disc3/battle/mag/mag042.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_042.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_042
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_042_entry]
+    - [0x208, c, lib/common]
+    - [0x978, c, lib/rotz]
+    - [0xB04, c, effect_042_basis]
+    - [0xC10, c, lib/heading]
+    - [0xC40, c, lib/entity]
+    - [0x17B0, c, lib/vector]
+    - [0x1F1C, c, lib/emit]
+    - [0x3D50, c, lib/packet]
+    - [0x3F58, c, lib/particlestep]
+    - [0x524C, c, lib/particlealloc]
+    - [0x5368, c, lib/draw]
+    - [0x5FC4, c, lib/emitteralloc]
+    - [0x60E4, c, lib/spawn]
+    - [0x7E98, c, lib/list]
+    - [0x84B4, c, lib/trail]
+    - [0x8628, c, lib/strands]
+    - [0x8B14, c, lib/tables]
+    - [0x8E28, c, lib/bankclear]
+    - [0x8E7C, c, effect_042_script]
+    - [0x970C, c, lib/sprite]
+    - [0x97A8, c, lib/step]
+    - [0x97F0, c, effect_042_warp]
+    - [0xC5E4, c, lib/fill]
+    - [0xC608, c, effect_042_model]
+    - [0xCCCC, c, lib/pose]
+    - [0xD6C8, c, effect_042]
+    - [0xE498, .rodata, lib/particlestep]
+    - [0xE4AC, pad]
+    - [0xE4B0, .rodata, lib/list]
+    - [0xE4DC, bin, effect_042]
+  - [0x3C5A0]
+- name: effect_043
+  sha1: 5d9af278819f835d7b1d05c62cdf3b9e3b8451fe
+  options:
+    target_path: original/bin_disc3/battle/mag/mag043.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_043.txt]
+  segments:
+  - name: effect_043
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_043]
+    - [0x99BC, .rodata, effect_043]
+    - [0x99D0, bin, effect_043]
+  - [0x3880C]
+- name: effect_044
+  sha1: e1510e1b642624782e7f2fef6fc1aa05ae0abf8e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag044.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_044.txt]
+  segments:
+  - name: effect_044
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_044]
+    - [0x2670, .rodata, effect_044]
+    - [0x26E4, bin, effect_044]
+  - [0x448D8]
+- name: effect_045
+  sha1: b955a874bc35316862d644f3d8399eaa5a9b8757
+  options:
+    target_path: original/bin_disc3/battle/mag/mag045.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_045.txt]
+  segments:
+  - name: effect_045
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_045]
+    - [0x7AE8, .rodata, effect_045]
+    - [0x7B80, bin, effect_045]
+  - [0x357A0]
+- name: effect_046
+  sha1: b4d02a8487b78db6976014a74710089347d8f8b0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag046.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_046.txt]
+  segments:
+  - name: effect_046
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_046]
+    - [0x8CE8, .rodata, effect_046]
+    - [0x8CFC, bin, effect_046]
+  - [0x3EB4C]
+- name: effect_047
+  sha1: 6939f3afcf1f2718904ab3622947be4c2f10f97a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag047.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_047.txt]
+  segments:
+  - name: effect_047
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_047]
+    - [0xFC64, .rodata, effect_047]
+    - [0xFC90, bin, effect_047]
+  - [0x4829C]
+- name: effect_048
+  sha1: 8ebe62ddb6b034d8ad9c12586f0444b7357a97f5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag048.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_048.txt]
+  segments:
+  - name: effect_048
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_048]
+    - [0xA748, .rodata, effect_048]
+    - [0xA75C, bin, effect_048]
+  - [0x3FB60]
+- name: effect_049
+  sha1: a5e37812a3a5da844b8f878bd47150f7ccbbd375
+  options:
+    target_path: original/bin_disc3/battle/mag/mag049.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_049.txt]
+  segments:
+  - name: effect_049
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_049]
+    - [0x96F4, .rodata, effect_049]
+    - [0x97AC, bin, effect_049]
+  - [0x3AB64]
+- name: effect_050
+  sha1: fd949b001c1f65f547393ec01e7558ef7ec3d352
+  options:
+    target_path: original/bin_disc3/battle/mag/mag050.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_050.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_050
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    # Potion+ is byte for byte effect_001, so it links effect_001's sources.
+    - [0x0, c, effect_001_entry]
+    - [0x1F0, c, lib/common]
+    - [0x960, c, lib/aim]
+    - [0xAD8, c, lib/entity]
+    - [0x1648, c, lib/sprite]
+    - [0x16E4, c, lib/step]
+    - [0x172C, c, effect_001_anim]
+    - [0x181C, c, lib/render]
+    - [0x2E48, c, effect_001]
+    - [0x4614, .rodata, effect_001]
+    - [0x4678, bin, effect_050]
+  - [0x258E0]
+- name: effect_051
+  sha1: b84b2c3449f0a17fad7fca6772790e59882ffeef
+  options:
+    target_path: original/bin_disc3/battle/mag/mag051.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_051.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_051
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    # Hi-Potion+ is byte for byte effect_025, so it links effect_025's sources.
+    - [0x0, c, effect_025_entry]
+    - [0x14C, c, lib/common]
+    - [0x8BC, c, lib/aim]
+    - [0xA34, c, lib/heading]
+    - [0xA64, c, lib/scatter]
+    - [0xB6C, c, lib/render]
+    - [0x2198, c, lib/entity]
+    - [0x2D08, c, lib/emit_mode]
+    - [0x4BFC, c, effect_025_scroll]
+    - [0x4F44, c, lib/sprite]
+    - [0x4FE0, c, effect_025_anim]
+    - [0x5204, c, lib/step]
+    - [0x524C, c, effect_025_motes]
+    - [0x5CEC, c, lib/fill]
+    - [0x5D10, c, lib/rot]
+    - [0x5F14, c, lib/pose]
+    - [0x6910, c, lib/interpolate]
+    - [0x6A00, c, effect_025]
+    - [0x8304, .rodata, effect_025_motes]
+    - [0x8344, .rodata, effect_025]
+    - [0x83D0, bin, effect_051]
+  - [0x33EA4]
+- name: effect_052
+  sha1: 7e311e8f7767b750820d6139c4cf4c648d0c7a9d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag052.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_052.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_052
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_052_entry]
+    - [0x1EC, c, lib/common]
+    - [0x95C, c, lib/rotz]
+    - [0xAE8, c, lib/heading]
+    - [0xB18, c, lib/entity]
+    - [0x1688, c, lib/tint]
+    - [0x1964, c, lib/vector]
+    - [0x20D0, c, lib/emit]
+    - [0x3F04, c, lib/packet]
+    - [0x410C, c, lib/particlestep]
+    - [0x5400, c, lib/particlealloc]
+    - [0x551C, c, lib/draw]
+    - [0x6178, c, lib/emitteralloc]
+    - [0x6298, c, lib/spawn]
+    - [0x804C, c, lib/list]
+    - [0x8668, c, lib/trail]
+    - [0x87DC, c, lib/strands]
+    - [0x8CC8, c, lib/tables]
+    - [0x8FDC, c, lib/bankclear]
+    - [0x9034, c, lib/drawscript]
+    - [0x9498, c, effect_052]
+    # particlestep's jump table, then the pad its section end carried, then
+    # list's two, then the script dispatch tables.
+    - [0x9BDC, .rodata, lib/particlestep]
+    - [0x9BF0, pad]
+    - [0x9BF4, .rodata, lib/list]
+    - [0x9C20, .rodata, effect_052]
+    - [0x9C68, bin, effect_052]
+  - [0x3C6D8]
+- name: effect_053
+  sha1: dd0aad0d62fbb6713068831f94770f317339a1b2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag053.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_053.txt]
+  segments:
+  - name: effect_053
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_053]
+    - [0x9B74, .rodata, effect_053]
+    - [0x9B88, bin, effect_053]
+  - [0x35338]
+- name: effect_054
+  sha1: 7995626094634db457424818ad72ef86028920d8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag054.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_054.txt]
+  segments:
+  - name: effect_054
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_054]
+    - [0x9BB4, .rodata, effect_054]
+    - [0x9BC8, bin, effect_054]
+  - [0x33F44]
+- name: effect_055
+  sha1: 077ee1ed934f119ab98460862e82fbfd76fe294a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag055.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_055.txt]
+  segments:
+  - name: effect_055
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_055]
+    - [0x8E24, .rodata, effect_055]
+    - [0x8F08, bin, effect_055]
+  - [0x35510]
+- name: effect_056
+  sha1: f8b32065c7936d1052faea8550d2c8a5942255b9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag056.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_056.txt]
+    section_order: [.text, .rodata, .data, .bss]
+  segments:
+  - name: effect_056
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    # Absorb is byte for byte effect_039 (Drain), so it links Drain's sources.
+    - [0x0, c, effect_039_entry]
+    - [0x208, c, lib/common]
+    - [0x978, c, lib/rotz]
+    - [0xB04, c, lib/heading]
+    - [0xB34, c, lib/entity]
+    - [0x16A4, c, lib/tint]
+    - [0x1980, c, lib/vector]
+    - [0x20EC, c, lib/emit]
+    - [0x3F20, c, lib/packet]
+    - [0x4128, c, lib/particlestep]
+    - [0x541C, c, lib/particlealloc]
+    - [0x5538, c, lib/draw]
+    - [0x6194, c, lib/emitteralloc]
+    - [0x62B4, c, lib/spawn]
+    - [0x8068, c, lib/list]
+    - [0x8684, c, lib/trail]
+    - [0x87F8, c, lib/strands]
+    - [0x8CE4, c, lib/tables]
+    - [0x8FF8, c, lib/bankclear]
+    - [0x9050, c, lib/drawscript]
+    - [0x94B4, c, effect_039]
+    - [0x9F34, .rodata, lib/particlestep]
+    - [0x9F48, pad]
+    - [0x9F4C, .rodata, lib/list]
+    - [0x9F78, .rodata, effect_039]
+    - [0x9FD8, bin, effect_056]
+  - [0x39744]
+- name: effect_057
+  sha1: a0535842250aa324d8aa1b53bcf7f6dc27665e70
+  options:
+    target_path: original/bin_disc3/battle/mag/mag057.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_057.txt]
+  segments:
+  - name: effect_057
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_057]
+    - [0xA510, .rodata, effect_057]
+    - [0xA524, bin, effect_057]
+  - [0x3B870]
+- name: effect_058
+  sha1: dba75ca5cf34f9ac9b5d330510d802f4479bc954
+  options:
+    target_path: original/bin_disc3/battle/mag/mag058.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_058.txt]
+  segments:
+  - name: effect_058
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_058]
+    - [0x9B70, .rodata, effect_058]
+    - [0x9B84, bin, effect_058]
+  - [0x38254]
+- name: effect_059
+  sha1: 685090d61696846dabd09ae2c6a87ddf2ec72089
+  options:
+    target_path: original/bin_disc3/battle/mag/mag059.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_059.txt]
+  segments:
+  - name: effect_059
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_059]
+    - [0x9B70, .rodata, effect_059]
+    - [0x9B84, bin, effect_059]
+  - [0x38254]
+- name: effect_060
+  sha1: 6dab14958e0f2125b14950e1b0bc40c932074f8a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag060.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_060.txt]
+  segments:
+  - name: effect_060
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_060]
+    - [0xF604, .rodata, effect_060]
+    - [0xF630, bin, effect_060]
+  - [0x47828]
+- name: effect_061
+  sha1: ef3ec19e038901cb609eb88a09da81170c36f105
+  options:
+    target_path: original/bin_disc3/battle/mag/mag061.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_061.txt]
+  segments:
+  - name: effect_061
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_061]
+    - [0xF148, .rodata, effect_061]
+    - [0xF174, bin, effect_061]
+  - [0x3DDFC]
+- name: effect_062
+  sha1: dd273f3fa083c35ca35ee8ac3845bccd172aed6f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag062.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_062.txt]
+  segments:
+  - name: effect_062
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_062]
+    - [0x2E10, .rodata, effect_062]
+    - [0x2E98, bin, effect_062]
+  - [0x5C494]
+- name: effect_063
+  sha1: bc25d503f61b9a5306bb7f6f85a555f50a386b6e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag063.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_063.txt]
+  segments:
+  - name: effect_063
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_063]
+    - [0x4998, bin, effect_063]
+  - [0x36810]
+- name: effect_064
+  sha1: aa881e239e7e3db560cfa4c79b6f6ff093ff54ad
+  options:
+    target_path: original/bin_disc3/battle/mag/mag064.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_064.txt]
+  segments:
+  - name: effect_064
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_064]
+    - [0x6438, bin, effect_064]
+  - [0x3053C]
+- name: effect_065
+  sha1: 8dd3ab5163c6a9a9f1e08eccc420edef6c4317d8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag065.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_065.txt]
+  segments:
+  - name: effect_065
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_065]
+    - [0xAF3C, bin, effect_065]
+  - [0x3B8B8]
+- name: effect_066
+  sha1: 962b2eb23857aa8ec55d016a1bddbd8c705c0029
+  options:
+    target_path: original/bin_disc3/battle/mag/mag066.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_066.txt]
+  segments:
+  - name: effect_066
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_066]
+    - [0xC884, .rodata, effect_066]
+    - [0xC8B0, bin, effect_066]
+  - [0x577CC]
+- name: effect_067
+  sha1: da18a3f6ac2ba1cbb5fcfb4187bafab11ca98170
+  options:
+    target_path: original/bin_disc3/battle/mag/mag067.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_067.txt]
+  segments:
+  - name: effect_067
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_067]
+    - [0xA510, .rodata, effect_067]
+    - [0xA524, bin, effect_067]
+  - [0x3AF48]
+- name: effect_068
+  sha1: 3bd13cb78571728711c5b3681738439d3e496706
+  options:
+    target_path: original/bin_disc3/battle/mag/mag068.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_068.txt]
+  segments:
+  - name: effect_068
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_068]
+    - [0xA0A4, .rodata, effect_068]
+    - [0xA2B0, bin, effect_068]
+  - [0x3AB98]
+- name: effect_069
+  sha1: 010ad3b367945bdb75cf7b2b8aafb13402e8657a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag069.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_069.txt]
+  segments:
+  - name: effect_069
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_069]
+  - [0x62B3]
+- name: effect_070
+  sha1: f8f427ba707dd75b7e0cd414a4e86f3dfb17a3b0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag070.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_070.txt]
+  segments:
+  - name: effect_070
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_070]
+    - [0x836C, bin, effect_070]
+  - [0x51F1C]
+- name: effect_071
+  sha1: bbbf8c75c7735572d9fb7ba05d9ce8cccce265d3
+  options:
+    target_path: original/bin_disc3/battle/mag/mag071.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_071.txt]
+  segments:
+  - name: effect_071
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_071]
+    - [0xAE7C, .rodata, effect_071]
+    - [0xAE90, bin, effect_071]
+  - [0x3F418]
+- name: effect_072
+  sha1: e37dfc7236f2a9039fce44d8206efd24b477ea0a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag072.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_072.txt]
+  segments:
+  - name: effect_072
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_072]
+    - [0x8E84, .rodata, effect_072]
+    - [0x8F68, bin, effect_072]
+  - [0x37154]
+- name: effect_073
+  sha1: cdba96e77e9d14b9e3a3df7a894d901bc93dd966
+  options:
+    target_path: original/bin_disc3/battle/mag/mag073.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_073.txt]
+  segments:
+  - name: effect_073
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_073]
+    - [0xA524, .rodata, effect_073]
+    - [0xA538, bin, effect_073]
+  - [0x39BAC]
+- name: effect_074
+  sha1: 28e3685c8776440fcf2eb977099ca73ba0443cfa
+  options:
+    target_path: original/bin_disc3/battle/mag/mag074.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_074.txt]
+  segments:
+  - name: effect_074
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_074]
+    - [0xFDD4, .rodata, effect_074]
+    - [0xFE00, bin, effect_074]
+  - [0x59DF0]
+- name: effect_075
+  sha1: 01e6ebebd4d67033260b3845ac833915b9b6cc5e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag075.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_075.txt]
+  segments:
+  - name: effect_075
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_075]
+    - [0x10C50, .rodata, effect_075]
+    - [0x10C64, bin, effect_075]
+  - [0x36F8C]
+- name: effect_076
+  sha1: f5642e1172d6062f9dbc78f79471c2695047f37d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag076.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_076.txt]
+  segments:
+  - name: effect_076
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_076]
+    - [0x5C38, .rodata, effect_076]
+    - [0x5C64, bin, effect_076]
+  - [0x3E024]
+- name: effect_077
+  sha1: efd3c47f5b8c46b78b0610b180664fe7bf7335d0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag077.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_077.txt]
+  segments:
+  - name: effect_077
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_077]
+    - [0x14614, .rodata, effect_077]
+    - [0x14688, bin, effect_077]
+  - [0x57900]
+- name: effect_078
+  sha1: ddfa4484aeed96806580b0a316e32dedc94e0009
+  options:
+    target_path: original/bin_disc3/battle/mag/mag078.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_078.txt]
+  segments:
+  - name: effect_078
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_078]
+    - [0xA55C, .rodata, effect_078]
+    - [0xA570, bin, effect_078]
+  - [0x3804C]
+- name: effect_079
+  sha1: 82b928b23d3bc59d08e82c115ba524de31ac142e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag079.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_079.txt]
+  segments:
+  - name: effect_079
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_079]
+    - [0x13318, .rodata, effect_079]
+    - [0x13344, bin, effect_079]
+  - [0x556C8]
+- name: effect_080
+  sha1: 486bbe8e165fbeaa6c6fa508454ea93445e51fa1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag080.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_080.txt]
+  segments:
+  - name: effect_080
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_080]
+    - [0x1300C, .rodata, effect_080]
+    - [0x13038, bin, effect_080]
+  - [0x5E31C]
+- name: effect_081
+  sha1: 84a564f2e0f8f1f12924b276904c3318537e08c3
+  options:
+    target_path: original/bin_disc3/battle/mag/mag081.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_081.txt]
+  segments:
+  - name: effect_081
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_081]
+    - [0xD3B4, .rodata, effect_081]
+    - [0xD3E0, bin, effect_081]
+  - [0x3DD5C]
+- name: effect_082
+  sha1: 642ba5f70b1e0a059561754b36eed96585770257
+  options:
+    target_path: original/bin_disc3/battle/mag/mag082.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_082.txt]
+  segments:
+  - name: effect_082
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_082]
+    - [0xD380, .rodata, effect_082]
+    - [0xD3AC, bin, effect_082]
+  - [0x3CF58]
+- name: effect_083
+  sha1: e566d5f9fee71685ccec5a568f7bde54a52d08e5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag083.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_083.txt]
+  segments:
+  - name: effect_083
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_083]
+    - [0xF6CC, .rodata, effect_083]
+    - [0xF6F8, bin, effect_083]
+  - [0x54CB4]
+- name: effect_084
+  sha1: 3d79ecf8d602705f4f54cfad3bac49e7410149f5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag084.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_084.txt]
+  segments:
+  - name: effect_084
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_084]
+    - [0x14CD4, .rodata, effect_084]
+    - [0x14D00, bin, effect_084]
+  - [0x5A090]
+- name: effect_085
+  sha1: b64b9b9c64c6a4f4d21be984d147a6b06cc69fd7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag085.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_085.txt]
+  segments:
+  - name: effect_085
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_085]
+    - [0x13AB0, .rodata, effect_085]
+    - [0x13ADC, bin, effect_085]
+  - [0x5174C]
+- name: effect_086
+  sha1: 52ef3331d676573b51f390de3fdc5ff52dffb7b5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag086.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_086.txt]
+  segments:
+  - name: effect_086
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_086]
+    - [0xDD88, .rodata, effect_086]
+    - [0xDE3C, bin, effect_086]
+  - [0x58BD8]
+- name: effect_087
+  sha1: 6cb08fc331acb069692a2588d9285f3b4cfdefd0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag087.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_087.txt]
+  segments:
+  - name: effect_087
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_087]
+    - [0x1678C, .rodata, effect_087]
+    - [0x167B8, bin, effect_087]
+  - [0x5BB34]
+- name: effect_088
+  sha1: 67363490e5b97d2e2581495c99c7fe765acb2ba3
+  options:
+    target_path: original/bin_disc3/battle/mag/mag088.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_088.txt]
+  segments:
+  - name: effect_088
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_088]
+    - [0x15F0C, .rodata, effect_088]
+    - [0x15F50, bin, effect_088]
+  - [0x5A9D8]
+- name: effect_089
+  sha1: 1d99f5d27a4690cf84d7640592d33c962063ba7d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag089.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_089.txt]
+  segments:
+  - name: effect_089
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_089]
+    - [0x9AD0, .rodata, effect_089]
+    - [0x9B88, bin, effect_089]
+  - [0x49614]
+- name: effect_090
+  sha1: 89826e16d34d4a62fd49e583407808150dc791e1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag090.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_090.txt]
+  segments:
+  - name: effect_090
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_090]
+    - [0xD934, .rodata, effect_090]
+    - [0xDADC, bin, effect_090]
+  - [0x5BC20]
+- name: effect_091
+  sha1: 270c2ac8df4f20f9375ab228f4b5b12aad3d1189
+  options:
+    target_path: original/bin_disc3/battle/mag/mag091.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_091.txt]
+  segments:
+  - name: effect_091
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_091]
+    - [0x12338, .rodata, effect_091]
+    - [0x12364, bin, effect_091]
+  - [0x51ACC]
+- name: effect_092
+  sha1: dbfdd8fc99ad6633d916fa323861363b2b343bf1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag092.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_092.txt]
+  segments:
+  - name: effect_092
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_092]
+    - [0xA6D4, .rodata, effect_092]
+    - [0xA7A0, bin, effect_092]
+  - [0x4BEEC]
+- name: effect_093
+  sha1: 2645278e5bf34f84c8b9cc8a5c7c816bd696fcbe
+  options:
+    target_path: original/bin_disc3/battle/mag/mag093.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_093.txt]
+  segments:
+  - name: effect_093
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_093]
+    - [0xF8C8, .rodata, effect_093]
+    - [0xF8F4, bin, effect_093]
+  - [0x4E960]
+- name: effect_094
+  sha1: b4bb46516afbd652ee0ab30492baf94ff1aa2914
+  options:
+    target_path: original/bin_disc3/battle/mag/mag094.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_094.txt]
+  segments:
+  - name: effect_094
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_094]
+    - [0xF8C8, .rodata, effect_094]
+    - [0xF8F4, bin, effect_094]
+  - [0x4F390]
+- name: effect_095
+  sha1: 639223b857c9d9ff0b80b1ec0dbcf4a115af4815
+  options:
+    target_path: original/bin_disc3/battle/mag/mag095.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_095.txt]
+  segments:
+  - name: effect_095
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_095]
+    - [0x18D78, .rodata, effect_095]
+    - [0x18D8C, bin, effect_095]
+  - [0x4A964]
+- name: effect_096
+  sha1: 2e9d58fed37e2e95d8a0b9527efe71442bd1e3cd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag096.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_096.txt]
+  segments:
+  - name: effect_096
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_096]
+    - [0x10700, .rodata, effect_096]
+    - [0x10714, bin, effect_096]
+  - [0x575D8]
+- name: effect_097
+  sha1: ff8ee1425c3d2311aa974512ee05b3617e799b24
+  options:
+    target_path: original/bin_disc3/battle/mag/mag097.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_097.txt]
+  segments:
+  - name: effect_097
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_097]
+    - [0x10398, .rodata, effect_097]
+    - [0x103AC, bin, effect_097]
+  - [0x4EF7C]
+- name: effect_098
+  sha1: 91ebc070c41912c6837db0326f6e525ed6fc7fdb
+  options:
+    target_path: original/bin_disc3/battle/mag/mag098.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_098.txt]
+  segments:
+  - name: effect_098
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_098]
+    - [0x1088C, .rodata, effect_098]
+    - [0x108A0, bin, effect_098]
+  - [0x50020]
+- name: effect_099
+  sha1: f349b719e8d9d932061eb055e7960f860ebd5926
+  options:
+    target_path: original/bin_disc3/battle/mag/mag099.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_099.txt]
+  segments:
+  - name: effect_099
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_099]
+    - [0x134B0, .rodata, effect_099]
+    - [0x134D4, bin, effect_099]
+  - [0x5522C]
+- name: effect_100
+  sha1: e4b3c5d5549dca6730dab17a9a7e74d83070de73
+  options:
+    target_path: original/bin_disc3/battle/mag/mag100.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_100.txt]
+  segments:
+  - name: effect_100
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_100]
+    - [0x14290, .rodata, effect_100]
+    - [0x1429C, bin, effect_100]
+  - [0x53D80]
+- name: effect_101
+  sha1: bb1952cafc983701b47afc7f6e71d552e1ac44e2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag101.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_101.txt]
+  segments:
+  - name: effect_101
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_101]
+    - [0x36FC, bin, effect_101]
+  - [0x2712C]
+- name: effect_102
+  sha1: a78d5dafafcc21c15d66202b6eb631c1c895693e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag102.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_102.txt]
+  segments:
+  - name: effect_102
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_102]
+    - [0x1364, bin, effect_102]
+  - [0x2D59C]
+- name: effect_103
+  sha1: b72bd3b80ad6ac94a9ea0d19f61e2c0effe71778
+  options:
+    target_path: original/bin_disc3/battle/mag/mag103.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_103.txt]
+  segments:
+  - name: effect_103
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_103]
+    - [0x2D48, bin, effect_103]
+  - [0x4159C]
+- name: effect_104
+  sha1: a16a4f92eea99c9ac28a758db7269c85a5e38b4f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag104.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_104.txt]
+  segments:
+  - name: effect_104
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_104]
+    - [0x5BAC, bin, effect_104]
+  - [0x4586C]
+- name: effect_105
+  sha1: 0bc6245028d13c64fff3ec9c507c9331e7c45322
+  options:
+    target_path: original/bin_disc3/battle/mag/mag105.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_105.txt]
+  segments:
+  - name: effect_105
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_105]
+    - [0x404C, bin, effect_105]
+  - [0x4F418]
+- name: effect_106
+  sha1: 12293690b8cf643ba1214e29389a4f1598e5e10f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag106.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_106.txt]
+  segments:
+  - name: effect_106
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_106]
+    - [0x2C24, bin, effect_106]
+  - [0x11544]
+- name: effect_107
+  sha1: b48211d1a19c28fb3c385f710d0588f0deb746ee
+  options:
+    target_path: original/bin_disc3/battle/mag/mag107.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_107.txt]
+  segments:
+  - name: effect_107
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_107]
+    - [0x51FC, bin, effect_107]
+  - [0x3B924]
+- name: effect_108
+  sha1: 1190334e7ed0eda4472a2383c062509c6bc2406b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag108.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_108.txt]
+  segments:
+  - name: effect_108
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_108]
+    - [0x2D90, bin, effect_108]
+  - [0x3DBA0]
+- name: effect_109
+  sha1: 898cb9a50e469cd08fe6d99cc391cc85d40daccc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag109.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_109.txt]
+  segments:
+  - name: effect_109
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_109]
+    - [0x3790, bin, effect_109]
+  - [0x27FEC]
+- name: effect_110
+  sha1: 837d6fbe5f4aefb156c5d7740ec5528a85e0986c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag110.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_110.txt]
+  segments:
+  - name: effect_110
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_110]
+    - [0x2554, bin, effect_110]
+  - [0x2E410]
+- name: effect_111
+  sha1: 0d416fade63214145d2e43bc1eb2c8fa45354afd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag111.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_111.txt]
+  segments:
+  - name: effect_111
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_111]
+    - [0x18A0, bin, effect_111]
+  - [0x37708]
+- name: effect_112
+  sha1: 00d5eea5ca15d877514e11989c3540265dad2a80
+  options:
+    target_path: original/bin_disc3/battle/mag/mag112.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_112.txt]
+  segments:
+  - name: effect_112
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_112]
+    - [0x3384, bin, effect_112]
+  - [0x4CD7C]
+- name: effect_113
+  sha1: 90378d4380d50eb402cf6b499e75fa2f21ff4e21
+  options:
+    target_path: original/bin_disc3/battle/mag/mag113.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_113.txt]
+  segments:
+  - name: effect_113
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_113]
+    - [0x284C, bin, effect_113]
+  - [0x2A928]
+- name: effect_114
+  sha1: 02b85861f9273b8348a68208c10adc39240a6369
+  options:
+    target_path: original/bin_disc3/battle/mag/mag114.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_114.txt]
+  segments:
+  - name: effect_114
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_114]
+    - [0x46C4, bin, effect_114]
+  - [0x3BD04]
+- name: effect_115
+  sha1: 8b20453302953bdf01a49de33cc92bf350a7ebcf
+  options:
+    target_path: original/bin_disc3/battle/mag/mag115.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_115.txt]
+  segments:
+  - name: effect_115
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_115]
+    - [0x3414, bin, effect_115]
+  - [0x39280]
+- name: effect_116
+  sha1: 805a909c19068f79855141ab3c43b4fce783ff6e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag116.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_116.txt]
+  segments:
+  - name: effect_116
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_116]
+    - [0xB3C8, bin, effect_116]
+  - [0x38A14]
+- name: effect_117
+  sha1: 23ddc7905609c944c5f2f44476294ae0bad9b16d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag117.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_117.txt]
+  segments:
+  - name: effect_117
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_117]
+    - [0x3BD8, bin, effect_117]
+  - [0x447C0]
+- name: effect_118
+  sha1: 42ff5e5e8a7869c8534272248c9da41768f33fb7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag118.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_118.txt]
+  segments:
+  - name: effect_118
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_118]
+    - [0x3AD8, bin, effect_118]
+  - [0x3C8B8]
+- name: effect_119
+  sha1: 925c72f78e71c826c243bc646d7234e03ef9bd0a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag119.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_119.txt]
+  segments:
+  - name: effect_119
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_119]
+    - [0x399C, .rodata, effect_119]
+    - [0x39D0, bin, effect_119]
+  - [0x462A0]
+- name: effect_120
+  sha1: 30752160f8380d8673e7033587576d6d08fa7690
+  options:
+    target_path: original/bin_disc3/battle/mag/mag120.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_120.txt]
+  segments:
+  - name: effect_120
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_120]
+    - [0x3514, bin, effect_120]
+  - [0x3A210]
+- name: effect_121
+  sha1: 96a84e119e9a49f767128f9bb053cdf7d64751d9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag121.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_121.txt]
+  segments:
+  - name: effect_121
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_121]
+    - [0x1EA0, bin, effect_121]
+  - [0x38ACC]
+- name: effect_122
+  sha1: f81f2fc1214e57cf320b7a57ef1e22b9d373cf8c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag122.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_122.txt]
+  segments:
+  - name: effect_122
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_122]
+    - [0x3384, bin, effect_122]
+  - [0x280E0]
+- name: effect_123
+  sha1: 5f13ad3da815af43015f4f4723c28f9d2f9b514f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag123.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_123.txt]
+  segments:
+  - name: effect_123
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_123]
+    - [0x1844, bin, effect_123]
+  - [0x3C6AC]
+- name: effect_124
+  sha1: af03338e89947b21506eb1b5625257ca999437e9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag124.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_124.txt]
+  segments:
+  - name: effect_124
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_124]
+    - [0x4B20, bin, effect_124]
+  - [0x30000]
+- name: effect_125
+  sha1: 34560652c029fd3ca99989aef69dac44fb0044a1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag125.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_125.txt]
+  segments:
+  - name: effect_125
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_125]
+    - [0x17D0, bin, effect_125]
+  - [0x3D5CC]
+- name: effect_126
+  sha1: 1a890f917ee858eb3939dd22dc25a18188f53af4
+  options:
+    target_path: original/bin_disc3/battle/mag/mag126.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_126.txt]
+  segments:
+  - name: effect_126
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_126]
+    - [0x3870, bin, effect_126]
+  - [0x37420]
+- name: effect_127
+  sha1: 4a1477bee86cfb79e2c2b61b897df988d1abc496
+  options:
+    target_path: original/bin_disc3/battle/mag/mag127.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_127.txt]
+  segments:
+  - name: effect_127
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_127]
+    - [0x3514, bin, effect_127]
+  - [0x3DD2C]
+- name: effect_128
+  sha1: 322619e6624b58a6256cfd87d12ec03a68d3cf57
+  options:
+    target_path: original/bin_disc3/battle/mag/mag128.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_128.txt]
+  segments:
+  - name: effect_128
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_128]
+    - [0x3424, bin, effect_128]
+  - [0x316AC]
+- name: effect_129
+  sha1: e1bf5e914dd7fb09252ee57190df009e0fe40a6e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag129.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_129.txt]
+  segments:
+  - name: effect_129
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_129]
+    - [0x6F78, bin, effect_129]
+  - [0x3E548]
+- name: effect_130
+  sha1: 50c2555ce599192653a843c6a67395456ee774cb
+  options:
+    target_path: original/bin_disc3/battle/mag/mag130.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_130.txt]
+  segments:
+  - name: effect_130
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_130]
+    - [0x3964, bin, effect_130]
+  - [0x1EE54]
+- name: effect_131
+  sha1: e01ea2a8bf89c2e2b61ce779cb7efacb5cacc0c7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag131.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_131.txt]
+  segments:
+  - name: effect_131
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_131]
+    - [0x2B18, bin, effect_131]
+  - [0x3B4C0]
+- name: effect_132
+  sha1: 73e4dd5a13b9760ea067537fa5bcba3b9cc8500c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag132.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_132.txt]
+  segments:
+  - name: effect_132
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_132]
+    - [0x2B78, bin, effect_132]
+  - [0x2DCF0]
+- name: effect_133
+  sha1: d3fb00a928581b69297cf917c740cf1fb2e800a0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag133.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_133.txt]
+  segments:
+  - name: effect_133
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_133]
+    - [0x3A50, bin, effect_133]
+  - [0x37744]
+- name: effect_134
+  sha1: 8a451109a688843ea6ae8343fd01a84e14ec9dd5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag134.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_134.txt]
+  segments:
+  - name: effect_134
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_134]
+    - [0x3E98, bin, effect_134]
+  - [0x32514]
+- name: effect_135
+  sha1: 1804d6138958e1afb6c69e05ec292126e2dbb565
+  options:
+    target_path: original/bin_disc3/battle/mag/mag135.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_135.txt]
+  segments:
+  - name: effect_135
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_135]
+    - [0x441C, bin, effect_135]
+  - [0x3F290]
+- name: effect_136
+  sha1: 173bb0c43f7b306a0bfc80462b7aefd8650d372d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag136.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_136.txt]
+  segments:
+  - name: effect_136
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_136]
+    - [0x5250, bin, effect_136]
+  - [0x41394]
+- name: effect_137
+  sha1: 2e5f32b791235a9f7ead55c3c179f84075fa6b3c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag137.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_137.txt]
+  segments:
+  - name: effect_137
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_137]
+    - [0x4B90, bin, effect_137]
+  - [0x36ECC]
+- name: effect_138
+  sha1: 7fb2e9debea1bddaa78a478375773d0b67199271
+  options:
+    target_path: original/bin_disc3/battle/mag/mag138.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_138.txt]
+  segments:
+  - name: effect_138
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_138]
+    - [0x4E68, bin, effect_138]
+  - [0x376D0]
+- name: effect_139
+  sha1: a091df6e1f01d3b4ed05e327081219b14a75fd19
+  options:
+    target_path: original/bin_disc3/battle/mag/mag139.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_139.txt]
+  segments:
+  - name: effect_139
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_139]
+    - [0x4EFC, bin, effect_139]
+  - [0x31654]
+- name: effect_140
+  sha1: 8277600ff19b6299eb9f68b03a63f9e39ba1df18
+  options:
+    target_path: original/bin_disc3/battle/mag/mag140.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_140.txt]
+  segments:
+  - name: effect_140
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_140]
+    - [0x7584, bin, effect_140]
+  - [0x48A04]
+- name: effect_141
+  sha1: 7058b2fbb774cb0bd12946bc4587e27c03389c26
+  options:
+    target_path: original/bin_disc3/battle/mag/mag141.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_141.txt]
+  segments:
+  - [0x0, bin, effect_141]
+  - [0x319A4]
+- name: effect_142
+  sha1: 3464931c983bcf49720ae91ab4b071c71e68e5f7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag142.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_142.txt]
+  segments:
+  - [0x0, bin, effect_142]
+  - [0x341C4]
+- name: effect_143
+  sha1: 7fd7f8563358516c75b25b0d5f9fd5822e8cc51d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag143.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_143.txt]
+  segments:
+  - [0x0, bin, effect_143]
+  - [0x2DBEC]
+- name: effect_144
+  sha1: c990d065ed2cd205fbe617fbb78a57bf976556d6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag144.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_144.txt]
+  segments:
+  - name: effect_144
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_144]
+    - [0x1FEC, bin, effect_144]
+  - [0x2CA9C]
+- name: effect_145
+  sha1: ae186f6f823721dc3895cc0b1144fc40a15cc83b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag145.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_145.txt]
+  segments:
+  - name: effect_145
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_145]
+    - [0x3358, bin, effect_145]
+  - [0x1CA20]
+- name: effect_146
+  sha1: f8e80bb8a27c593552917f5decf1b3ba26d1d0f9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag146.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_146.txt]
+  segments:
+  - name: effect_146
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_146]
+    - [0x54B0, bin, effect_146]
+  - [0x2BE4C]
+- name: effect_147
+  sha1: 9baccf2fdaa3c68b88dab1cf0c3a9867d15e9f92
+  options:
+    target_path: original/bin_disc3/battle/mag/mag147.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_147.txt]
+  segments:
+  - [0x0, bin, effect_147]
+  - [0x138D4]
+- name: effect_148
+  sha1: a303e7bcb9f456f2b5bd985785a4b39485eb81e7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag148.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_148.txt]
+  segments:
+  - name: effect_148
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_148]
+    - [0x3B84, bin, effect_148]
+  - [0x194B0]
+- name: effect_149
+  sha1: 1d1323582f1af31aed03b4b1d40db3d247092538
+  options:
+    target_path: original/bin_disc3/battle/mag/mag149.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_149.txt]
+  segments:
+  - name: effect_149
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_149]
+    - [0x4634, bin, effect_149]
+  - [0x3C7A4]
+- name: effect_150
+  sha1: 684cb67de84ef9328f57572746ae74b9e567b442
+  options:
+    target_path: original/bin_disc3/battle/mag/mag150.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_150.txt]
+  segments:
+  - [0x0, bin, effect_150]
+  - [0x1387C]
+- name: effect_151
+  sha1: 4753962ae177159d15402a6560a3e04d86a2bf43
+  options:
+    target_path: original/bin_disc3/battle/mag/mag151.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_151.txt]
+  segments:
+  - name: effect_151
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_151]
+    - [0x41A8, bin, effect_151]
+  - [0x40624]
+- name: effect_152
+  sha1: c701ec1acbf02d1a5bce493b63be24e9deda5535
+  options:
+    target_path: original/bin_disc3/battle/mag/mag152.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_152.txt]
+  segments:
+  - name: effect_152
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_152]
+    - [0x2C60, bin, effect_152]
+  - [0x340E0]
+- name: effect_153
+  sha1: cb62d2c56627706e97917f4d052778678461e89f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag153.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_153.txt]
+  segments:
+  - name: effect_153
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_153]
+    - [0x3598, .rodata, effect_153]
+    - [0x35B0, bin, effect_153]
+  - [0x1EF00]
+- name: effect_154
+  sha1: 2e99578771e86646b8dfbd6eae95fb0481c5c307
+  options:
+    target_path: original/bin_disc3/battle/mag/mag154.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_154.txt]
+  segments:
+  - name: effect_154
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_154]
+    - [0x28C4, bin, effect_154]
+  - [0x7184]
+- name: effect_155
+  sha1: fc4d204ca691d7beefa3bf2b7b4937f0ab015444
+  options:
+    target_path: original/bin_disc3/battle/mag/mag155.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_155.txt]
+  segments:
+  - name: effect_155
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_155]
+    - [0x1834, bin, effect_155]
+  - [0x1EA8C]
+- name: effect_156
+  sha1: 498958a022d383a1225fc9c47bd031044f8de636
+  options:
+    target_path: original/bin_disc3/battle/mag/mag156.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_156.txt]
+  segments:
+  - name: effect_156
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_156]
+    - [0x3EF4, bin, effect_156]
+  - [0x40414]
+- name: effect_157
+  sha1: ed1c9032c07618ace2b8f158f226967e632a2352
+  options:
+    target_path: original/bin_disc3/battle/mag/mag157.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_157.txt]
+  segments:
+  - [0x0, bin, effect_157]
+  - [0x47C0C]
+- name: effect_158
+  sha1: 95dd93d48db74bf62fef2a51eedf6141a0d952fc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag158.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_158.txt]
+  segments:
+  - [0x0, bin, effect_158]
+  - [0x2AF74]
+- name: effect_159
+  sha1: f3f63ce6bcab7dc8459448441111dbf85bec7526
+  options:
+    target_path: original/bin_disc3/battle/mag/mag159.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_159.txt]
+  segments:
+  - [0x0, bin, effect_159]
+  - [0x35F6C]
+- name: effect_160
+  sha1: 0276b6157991a8a7c5cfa08dc0bc5d24dc504bfe
+  options:
+    target_path: original/bin_disc3/battle/mag/mag160.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_160.txt]
+  segments:
+  - [0x0, bin, effect_160]
+  - [0x30C18]
+- name: effect_161
+  sha1: f5b5b20f9bdf6a0e4fa29e8043ff6de04953e0c6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag161.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_161.txt]
+  segments:
+  - [0x0, bin, effect_161]
+  - [0x35578]
+- name: effect_162
+  sha1: 916906153a1ec36dbab5a034800c9a22141c83c3
+  options:
+    target_path: original/bin_disc3/battle/mag/mag162.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_162.txt]
+  segments:
+  - name: effect_162
+    type: code
+    start: 0x0
+    vram: 0x801B0000
+    subsegments:
+    - [0x0, c, effect_162]
+    - [0x6234, bin, effect_162]
+  - [0x384B8]
+- name: effect_163
+  sha1: af9a13a84a333f5d60a5ffb374c708c562dda6a5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag163.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_163.txt]
+  segments:
+  - name: effect_163
+    type: code
+    start: 0x0
+    vram: 0x801B0000
+    subsegments:
+    - [0x0, c, effect_163]
+    - [0x75CC, bin, effect_163]
+  - [0x3EBC8]
+- name: effect_164
+  sha1: 9455521c40da21276c3922370425f6c5ba489ae9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag164.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_164.txt]
+  segments:
+  - name: effect_164
+    type: code
+    start: 0x0
+    vram: 0x801B0000
+    subsegments:
+    - [0x0, c, effect_164]
+    - [0xAD6C, .rodata, effect_164]
+    - [0xAD98, bin, effect_164]
+  - [0x3D820]
+- name: effect_165
+  sha1: 5c3d9d5193313932127f79bd017b592aba2aa5c4
+  options:
+    target_path: original/bin_disc3/battle/mag/mag165.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_165.txt]
+  segments:
+  - name: effect_165
+    type: code
+    start: 0x0
+    vram: 0x801B0000
+    subsegments:
+    - [0x0, c, effect_165]
+    - [0xE1C4, .rodata, effect_165]
+    - [0xE208, bin, effect_165]
+  - [0x40930]
+- name: effect_166
+  sha1: ce645c69b2b3ea6cd8f32e91faa920ab1e4b2619
+  options:
+    target_path: original/bin_disc3/battle/mag/mag166.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_166.txt]
+  segments:
+  - name: effect_166
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_166]
+    - [0xA2A0, bin, effect_166]
+  - [0x31920]
+- name: effect_167
+  sha1: fd9193961b0c4b0841db5b918459e0eeb15f40ae
+  options:
+    target_path: original/bin_disc3/battle/mag/mag167.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_167.txt]
+  segments:
+  - name: effect_167
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_167]
+    - [0x3B0C, .rodata, effect_167]
+    - [0x3B24, bin, effect_167]
+  - [0x262BC]
+- name: effect_168
+  sha1: 612ff470a9deef25e4dfbf33e168797fb38abed9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag168.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_168.txt]
+  segments:
+  - name: effect_168
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_168]
+    - [0x21BC, bin, effect_168]
+  - [0x2E620]
+- name: effect_169
+  sha1: 4929ca366ea536094f6122c0a77a652cdb0c9add
+  options:
+    target_path: original/bin_disc3/battle/mag/mag169.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_169.txt]
+  segments:
+  - name: effect_169
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_169]
+    - [0x4288, bin, effect_169]
+  - [0x2E238]
+- name: effect_170
+  sha1: 4c5b127794e9acb1fd9905d634a739804980f6ef
+  options:
+    target_path: original/bin_disc3/battle/mag/mag170.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_170.txt]
+  segments:
+  - name: effect_170
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_170]
+    - [0x3D44, bin, effect_170]
+  - [0x2DB54]
+- name: effect_171
+  sha1: 5c4bfeeb94201dbe6bbaac867021ae2be7738ccc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag171.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_171.txt]
+  segments:
+  - name: effect_171
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_171]
+    - [0x25E0, bin, effect_171]
+  - [0x2E608]
+- name: effect_172
+  sha1: 0db00cb006103c6e67dc46d2e568ee04c7f2708f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag172.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_172.txt]
+  segments:
+  - name: effect_172
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_172]
+    - [0x246C, bin, effect_172]
+  - [0x263C4]
+- name: effect_173
+  sha1: 796619bd0286c11703e7a48697ad7245c1750fbc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag173.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_173.txt]
+  segments:
+  - name: effect_173
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_173]
+    - [0x3E48, bin, effect_173]
+  - [0x4815C]
+- name: effect_174
+  sha1: 36916df1542013d1c23ad34ab6caeed909a98934
+  options:
+    target_path: original/bin_disc3/battle/mag/mag174.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_174.txt]
+  segments:
+  - name: effect_174
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_174]
+    - [0x4BC0, bin, effect_174]
+  - [0x42ECC]
+- name: effect_175
+  sha1: 2dbdc7eeedd3751a540b71a1976ba709f9cf23c4
+  options:
+    target_path: original/bin_disc3/battle/mag/mag175.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_175.txt]
+  segments:
+  - name: effect_175
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_175]
+    - [0x5CDC, bin, effect_175]
+  - [0x32B14]
+- name: effect_176
+  sha1: ae67cd8cd611f15d71b5e2a5336f15b8a6edf99f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag176.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_176.txt]
+  segments:
+  - name: effect_176
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_176]
+    - [0x2544, bin, effect_176]
+  - [0x23028]
+- name: effect_177
+  sha1: b2f9f2526b1d66ced2b997723bd7ecfafa5b1154
+  options:
+    target_path: original/bin_disc3/battle/mag/mag177.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_177.txt]
+  segments:
+  - name: effect_177
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_177]
+  - [0xD7C]
+- name: effect_178
+  sha1: 5bdc75ffe33314f80729fee960a9733348642483
+  options:
+    target_path: original/bin_disc3/battle/mag/mag178.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_178.txt]
+  segments:
+  - name: effect_178
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_178]
+  - [0xDD4]
+- name: effect_179
+  sha1: 2c5a4df4624c6809cf97b3ba276d1672b4b2165c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag179.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_179.txt]
+  segments:
+  - name: effect_179
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_179]
+    - [0x19B4, bin, effect_179]
+  - [0x26480]
+- name: effect_180
+  sha1: cece6dc4cd80f649e9c2c15271e073bf5663b036
+  options:
+    target_path: original/bin_disc3/battle/mag/mag180.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_180.txt]
+  segments:
+  - name: effect_180
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_180]
+    - [0x23F4, bin, effect_180]
+  - [0x2DE64]
+- name: effect_181
+  sha1: 135fa3182efe70c48b000dc1cec2095734b25bba
+  options:
+    target_path: original/bin_disc3/battle/mag/mag181.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_181.txt]
+  segments:
+  - name: effect_181
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_181]
+    - [0x2698, bin, effect_181]
+  - [0x2EEC4]
+- name: effect_182
+  sha1: 2a23c7523cf1fcf7be2213e5d71ec6a65159ad20
+  options:
+    target_path: original/bin_disc3/battle/mag/mag182.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_182.txt]
+  segments:
+  - [0x0, bin, effect_182]
+  - [0x2EAB0]
+- name: effect_183
+  sha1: 6e8244ea329811c9397ebf5d4d572e3eda805e68
+  options:
+    target_path: original/bin_disc3/battle/mag/mag183.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_183.txt]
+  segments:
+  - name: effect_183
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_183]
+    - [0x24C8, bin, effect_183]
+  - [0xB488]
+- name: effect_184
+  sha1: cdecd46d64a2c6faeb7dc459367471d1194df6cb
+  options:
+    target_path: original/bin_disc3/battle/mag/mag184.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_184.txt]
+  segments:
+  - name: effect_184
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_184]
+    - [0x2934, bin, effect_184]
+  - [0x8D3C]
+- name: effect_185
+  sha1: e9bab1faa33023802241b0668382dbb7aaa891aa
+  options:
+    target_path: original/bin_disc3/battle/mag/mag185.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_185.txt]
+  segments:
+  - name: effect_185
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_185]
+    - [0xDA90, .rodata, effect_185]
+    - [0xDAD4, bin, effect_185]
+  - [0x54ABC]
+- name: effect_186
+  sha1: 6cf630b12dd59c0ce767d0fab5c147ff6da4083f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag186.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_186.txt]
+  segments:
+  - name: effect_186
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_186]
+    - [0x2170, bin, effect_186]
+  - [0x3D970]
+- name: effect_187
+  sha1: 3322c612fa6db798dc84352a55bc242924fed035
+  options:
+    target_path: original/bin_disc3/battle/mag/mag187.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_187.txt]
+  segments:
+  - name: effect_187
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_187]
+    - [0xCF6C, .rodata, effect_187]
+    - [0xCF98, bin, effect_187]
+  - [0x4E92C]
+- name: effect_188
+  sha1: 247fc1edac70a84e4df543c64afb5b01e4a512a5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag188.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_188.txt]
+  segments:
+  - name: effect_188
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_188]
+    - [0x1F9C, bin, effect_188]
+  - [0x2D2E8]
+- name: effect_189
+  sha1: dce16f909f86cbc44e03f9c7ee84100fd7280ead
+  options:
+    target_path: original/bin_disc3/battle/mag/mag189.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_189.txt]
+  segments:
+  - name: effect_189
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_189]
+    - [0x5624, .rodata, effect_189]
+    - [0x563C, bin, effect_189]
+  - [0x17958]
+- name: effect_190
+  sha1: 72aa4287aa4071a750b4fb588d4edc31d24f7277
+  options:
+    target_path: original/bin_disc3/battle/mag/mag190.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_190.txt]
+  segments:
+  - name: effect_190
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_190]
+    - [0x22E4, bin, effect_190]
+  - [0x13D58]
+- name: effect_191
+  sha1: e12d9c7ddfed843bcd58e71c62c2013fde1b505d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag191.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_191.txt]
+  segments:
+  - name: effect_191
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_191]
+    - [0xE22C, .rodata, effect_191]
+    - [0xE258, bin, effect_191]
+  - [0x500A0]
+- name: effect_192
+  sha1: 61520b2c427466d5b4dd39eadc18d9590fac33ba
+  options:
+    target_path: original/bin_disc3/battle/mag/mag192.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_192.txt]
+  segments:
+  - name: effect_192
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_192]
+    - [0x2C14, bin, effect_192]
+  - [0x36C90]
+- name: effect_193
+  sha1: 5a7112ed286049633b06355fb451197e6b1983ad
+  options:
+    target_path: original/bin_disc3/battle/mag/mag193.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_193.txt]
+  segments:
+  - name: effect_193
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_193]
+    - [0x3A34, bin, effect_193]
+  - [0x37124]
+- name: effect_194
+  sha1: 4095b7d61182f505f50bb8403d9c62a08768a4f7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag194.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_194.txt]
+  segments:
+  - name: effect_194
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_194]
+    - [0x5518, bin, effect_194]
+  - [0x45758]
+- name: effect_195
+  sha1: 0ce2dce7de86883c614847dbb393bc59a4c527f4
+  options:
+    target_path: original/bin_disc3/battle/mag/mag195.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_195.txt]
+  segments:
+  - name: effect_195
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_195]
+    - [0x36F4, bin, effect_195]
+  - [0x31094]
+- name: effect_196
+  sha1: 07a2bff83b0c6e4c6db217cbec4b55ffbc886fb0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag196.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_196.txt]
+  segments:
+  - name: effect_196
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_196]
+    - [0x1BFC, bin, effect_196]
+  - [0x24854]
+- name: effect_197
+  sha1: 62b9bffc7a8b8d6c4d73aa082882ad66fc184973
+  options:
+    target_path: original/bin_disc3/battle/mag/mag197.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_197.txt]
+  segments:
+  - name: effect_197
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_197]
+    - [0x43A4, bin, effect_197]
+  - [0x47A34]
+- name: effect_198
+  sha1: 1bb9bee9580fa67eb9504818ab2e8c5af24fd439
+  options:
+    target_path: original/bin_disc3/battle/mag/mag198.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_198.txt]
+  segments:
+  - name: effect_198
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_198]
+    - [0x7340, bin, effect_198]
+  - [0x2F934]
+- name: effect_199
+  sha1: f46489edf6f69105b262566da37af8393f4a0cd6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag199.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_199.txt]
+  segments:
+  - name: effect_199
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_199]
+    - [0x4600, .rodata, effect_199]
+    - [0x462C, bin, effect_199]
+  - [0x37AB4]
+- name: effect_200
+  sha1: 79f955b77adcaa802545cef321a83aa3a3ac5dcf
+  options:
+    target_path: original/bin_disc3/battle/mag/mag200.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_200.txt]
+  segments:
+  - name: effect_200
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_200]
+    - [0xAF7C, .rodata, effect_200]
+    - [0xAFA8, bin, effect_200]
+  - [0x3798C]
+- name: effect_201
+  sha1: 38edbf52508733b53ed2eebe52baa021676ca651
+  options:
+    target_path: original/bin_disc3/battle/mag/mag201.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_201.txt]
+  segments:
+  - name: effect_201
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_201]
+    - [0xF6E4, .rodata, effect_201]
+    - [0xF6F8, bin, effect_201]
+  - [0x5B170]
+- name: effect_202
+  sha1: 3420a4bd1843e53c9342588b29f36c70078ea3c6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag202.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_202.txt]
+  segments:
+  - name: effect_202
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_202]
+    - [0x1264C, .rodata, effect_202]
+    - [0x12660, bin, effect_202]
+  - [0x59570]
+- name: effect_203
+  sha1: acfc24a6248f083bf02275ada719a6f4b30ed9a9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag203.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_203.txt]
+  segments:
+  - name: effect_203
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_203]
+    - [0x114CC, .rodata, effect_203]
+    - [0x114E0, bin, effect_203]
+  - [0x58540]
+- name: effect_204
+  sha1: c73407ffa6dfc33db190cc5c25161a4b05edf203
+  options:
+    target_path: original/bin_disc3/battle/mag/mag204.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_204.txt]
+  segments:
+  - name: effect_204
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_204]
+    - [0x11930, .rodata, effect_204]
+    - [0x11944, bin, effect_204]
+  - [0x581CC]
+- name: effect_205
+  sha1: a93b3382d7660a0837aac12a355066e2182ce13d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag205.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_205.txt]
+  segments:
+  - name: effect_205
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_205]
+    - [0x11014, .rodata, effect_205]
+    - [0x11028, bin, effect_205]
+  - [0x4382C]
+- name: effect_206
+  sha1: edae9ffc4c57c92b6b540c46cf2166019d5d96a7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag206.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_206.txt]
+  segments:
+  - name: effect_206
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_206]
+    - [0x183B8, .rodata, effect_206]
+    - [0x183CC, bin, effect_206]
+  - [0x5B8CC]
+- name: effect_207
+  sha1: 5b07da01c708a24bef50da862a5ac7116cd77d98
+  options:
+    target_path: original/bin_disc3/battle/mag/mag207.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_207.txt]
+  segments:
+  - name: effect_207
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_207]
+    - [0x8780, bin, effect_207]
+  - [0x33600]
+- name: effect_208
+  sha1: 22461265e9f1db73928dd929ddbe93842476ddf8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag208.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_208.txt]
+  segments:
+  - name: effect_208
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_208]
+    - [0x11B34, .rodata, effect_208]
+    - [0x11B48, bin, effect_208]
+  - [0x48E54]
+- name: effect_209
+  sha1: c90a7fdfeeed039598f8607a530a929661e996f7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag209.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_209.txt]
+  segments:
+  - name: effect_209
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_209]
+    - [0x79EC, bin, effect_209]
+  - [0x22754]
+- name: effect_210
+  sha1: 6fbd2216f327865ef8755862d0f326f1dfa3cab8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag210.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_210.txt]
+  segments:
+  - name: effect_210
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_210]
+    - [0x8EB4, .rodata, effect_210]
+    - [0x8EDC, bin, effect_210]
+  - [0x3D718]
+- name: effect_211
+  sha1: a1cdc8a38a2edbcf9d47809bb1f094f507dbe545
+  options:
+    target_path: original/bin_disc3/battle/mag/mag211.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_211.txt]
+  segments:
+  - name: effect_211
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_211]
+    - [0x13C8C, .rodata, effect_211]
+    - [0x13D00, bin, effect_211]
+  - [0x47EF8]
+- name: effect_212
+  sha1: 544537132518afde22bb71a96f096161be93ea61
+  options:
+    target_path: original/bin_disc3/battle/mag/mag212.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_212.txt]
+  segments:
+  - name: effect_212
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_212]
+    - [0x81B8, bin, effect_212]
+  - [0x543AC]
+- name: effect_213
+  sha1: f7acb99db627c767f16162d85cfc3acb051de049
+  options:
+    target_path: original/bin_disc3/battle/mag/mag213.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_213.txt]
+  segments:
+  - name: effect_213
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_213]
+    - [0x3A28, bin, effect_213]
+  - [0x33020]
+- name: effect_214
+  sha1: 5267f2cb625b0d3f83ca3288600a516eb0ef5542
+  options:
+    target_path: original/bin_disc3/battle/mag/mag214.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_214.txt]
+  segments:
+  - name: effect_214
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_214]
+    - [0x521C, bin, effect_214]
+  - [0x2EE60]
+- name: effect_215
+  sha1: 3596953185e317fa67740eb2176929285a50fe0c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag215.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_215.txt]
+  segments:
+  - name: effect_215
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_215]
+    - [0x737C, .rodata, effect_215]
+    - [0x73CC, bin, effect_215]
+  - [0x5E990]
+- name: effect_216
+  sha1: 4e2103c4781b0351c045218b1f2784dac77ce771
+  options:
+    target_path: original/bin_disc3/battle/mag/mag216.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_216.txt]
+  segments:
+  - name: effect_216
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_216]
+    - [0xAAB0, .rodata, effect_216]
+    - [0xAAD8, bin, effect_216]
+  - [0x5D074]
+- name: effect_217
+  sha1: 515b9ec4432ea12c84834643a4ccf057f4369212
+  options:
+    target_path: original/bin_disc3/battle/mag/mag217.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_217.txt]
+  segments:
+  - name: effect_217
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_217]
+    - [0x3C18, bin, effect_217]
+  - [0x2BC90]
+- name: effect_218
+  sha1: b4ca93fed2ee6d0bcc7f439f8c039abe5ce871fe
+  options:
+    target_path: original/bin_disc3/battle/mag/mag218.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_218.txt]
+  segments:
+  - name: effect_218
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_218]
+    - [0xA308, .rodata, effect_218]
+    - [0xA334, bin, effect_218]
+  - [0x49F3C]
+- name: effect_219
+  sha1: d8623f0fccec4e4191a5f2c25aeabc62cd9d3e57
+  options:
+    target_path: original/bin_disc3/battle/mag/mag219.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_219.txt]
+  segments:
+  - name: effect_219
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_219]
+    - [0x1243C, .rodata, effect_219]
+    - [0x12450, bin, effect_219]
+  - [0x58EB4]
+- name: effect_220
+  sha1: 400df42badd380f33316791936251db0a67f90e6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag220.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_220.txt]
+  segments:
+  - name: effect_220
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_220]
+    - [0xEC20, .rodata, effect_220]
+    - [0xEC34, bin, effect_220]
+  - [0x37958]
+- name: effect_221
+  sha1: 9f6673a85c541547f70ca74c9335a5934241c2d0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag221.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_221.txt]
+  segments:
+  - name: effect_221
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_221]
+    - [0x13100, .rodata, effect_221]
+    - [0x13114, bin, effect_221]
+  - [0x4F584]
+- name: effect_222
+  sha1: ec843c89264e9a769abf9dd01d5e966b8030bb67
+  options:
+    target_path: original/bin_disc3/battle/mag/mag222.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_222.txt]
+  segments:
+  - name: effect_222
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_222]
+    - [0xF140, .rodata, effect_222]
+    - [0xF154, bin, effect_222]
+  - [0x4EC64]
+- name: effect_223
+  sha1: ad461030e1606c68ddbeb083ab341a95c33426a5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag223.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_223.txt]
+  segments:
+  - name: effect_223
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_223]
+    - [0x10704, .rodata, effect_223]
+    - [0x10718, bin, effect_223]
+  - [0x5A94C]
+- name: effect_226
+  sha1: 81ce6e06fbf2b4b6b2eaa5033820894abaafe9ff
+  options:
+    target_path: original/bin_disc3/battle/mag/mag226.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_226.txt]
+  segments:
+  - name: effect_226
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_226]
+    - [0x3ABC, bin, effect_226]
+  - [0x2FE74]
+- name: effect_227
+  sha1: dda8d9a681bf08f89c7ecad5218238dd3f3c0768
+  options:
+    target_path: original/bin_disc3/battle/mag/mag227.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_227.txt]
+  segments:
+  - name: effect_227
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_227]
+    - [0x43A8, bin, effect_227]
+  - [0x32498]
+- name: effect_228
+  sha1: 41c180a6f478616a4875ae6601598b20a37a24b6
+  options:
+    target_path: original/bin_disc3/battle/mag/mag228.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_228.txt]
+  segments:
+  - name: effect_228
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_228]
+    - [0xEE58, .rodata, effect_228]
+    - [0xEE6C, bin, effect_228]
+  - [0x39004]
+- name: effect_229
+  sha1: ec509eda9216b1635f9f739bad511659aa2dc995
+  options:
+    target_path: original/bin_disc3/battle/mag/mag229.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_229.txt]
+  segments:
+  - name: effect_229
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_229]
+    - [0xFC90, .rodata, effect_229]
+    - [0xFCA4, bin, effect_229]
+  - [0x39E14]
+- name: effect_230
+  sha1: 3bf970f27cc07acaba1abc1637a155c0852addc7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag230.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_230.txt]
+  segments:
+  - name: effect_230
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_230]
+    - [0xEB18, .rodata, effect_230]
+    - [0xEB2C, bin, effect_230]
+  - [0x48C4C]
+- name: effect_231
+  sha1: 891f06498d6f4585287e59b4aa1fe9f33d50ea84
+  options:
+    target_path: original/bin_disc3/battle/mag/mag231.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_231.txt]
+  segments:
+  - name: effect_231
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_231]
+    - [0xF3B4, .rodata, effect_231]
+    - [0xF3C8, bin, effect_231]
+  - [0x37250]
+- name: effect_232
+  sha1: 9b4d931cd3f94ac7d917005ada08b6317b193761
+  options:
+    target_path: original/bin_disc3/battle/mag/mag232.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_232.txt]
+  segments:
+  - name: effect_232
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_232]
+    - [0xEFF4, .rodata, effect_232]
+    - [0xF008, bin, effect_232]
+  - [0x39450]
+- name: effect_233
+  sha1: 4afa48afe6398bef0148627ac9728ff47070b883
+  options:
+    target_path: original/bin_disc3/battle/mag/mag233.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_233.txt]
+  segments:
+  - name: effect_233
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_233]
+    - [0xF5C0, .rodata, effect_233]
+    - [0xF5D4, bin, effect_233]
+  - [0x350D8]
+- name: effect_234
+  sha1: 65c452a7a2927d10f1ab9032c89e2caf0417486a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag234.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_234.txt]
+  segments:
+  - name: effect_234
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_234]
+    - [0xF61C, .rodata, effect_234]
+    - [0xF630, bin, effect_234]
+  - [0x260D8]
+- name: effect_235
+  sha1: 61c3c8fb5c29bb739eca28e89773411ba0db1989
+  options:
+    target_path: original/bin_disc3/battle/mag/mag235.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_235.txt]
+  segments:
+  - name: effect_235
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_235]
+    - [0xF280, .rodata, effect_235]
+    - [0xF294, bin, effect_235]
+  - [0x449E8]
+- name: effect_236
+  sha1: 206f540190aa94291a7d6875f39e63ad3eb74af5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag236.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_236.txt]
+  segments:
+  - name: effect_236
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_236]
+    - [0xEF7C, .rodata, effect_236]
+    - [0xEF90, bin, effect_236]
+  - [0x547A8]
+- name: effect_237
+  sha1: 7dfed275f9cf657d0c0645bc356db7a15fcbd33f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag237.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_237.txt]
+  segments:
+  - name: effect_237
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_237]
+    - [0xF530, .rodata, effect_237]
+    - [0xF544, bin, effect_237]
+  - [0x551E0]
+- name: effect_238
+  sha1: 59b1dfb4538e8bab2543b9baa36b26b213b8c42a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag238.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_238.txt]
+  segments:
+  - name: effect_238
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_238]
+    - [0xEA94, .rodata, effect_238]
+    - [0xEAA8, bin, effect_238]
+  - [0x46F70]
+- name: effect_239
+  sha1: 8e4f51a35aac040d258b65c8d22d02abf2f51780
+  options:
+    target_path: original/bin_disc3/battle/mag/mag239.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_239.txt]
+  segments:
+  - name: effect_239
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_239]
+    - [0xF18C, .rodata, effect_239]
+    - [0xF1A0, bin, effect_239]
+  - [0x3EFFC]
+- name: effect_240
+  sha1: 4fcf20b624a325e66f2feca1b60830ea07fc6b57
+  options:
+    target_path: original/bin_disc3/battle/mag/mag240.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_240.txt]
+  segments:
+  - name: effect_240
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_240]
+    - [0x10378, .rodata, effect_240]
+    - [0x1038C, bin, effect_240]
+  - [0x36EE0]
+- name: effect_241
+  sha1: 0c5b12e4f246d7c62b284ea364a158ef1d423da7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag241.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_241.txt]
+  segments:
+  - name: effect_241
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_241]
+    - [0xE364, .rodata, effect_241]
+    - [0xE378, bin, effect_241]
+  - [0x33E3C]
+- name: effect_242
+  sha1: 941e4c91b43187fb2b79f90da180b8359d50fd44
+  options:
+    target_path: original/bin_disc3/battle/mag/mag242.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_242.txt]
+  segments:
+  - name: effect_242
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_242]
+    - [0xEC20, .rodata, effect_242]
+    - [0xEC34, bin, effect_242]
+  - [0x379CC]
+- name: effect_243
+  sha1: 72908aa550b2c8efc309a297e19a9142e0286652
+  options:
+    target_path: original/bin_disc3/battle/mag/mag243.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_243.txt]
+  segments:
+  - name: effect_243
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_243]
+    - [0xE188, .rodata, effect_243]
+    - [0xE19C, bin, effect_243]
+  - [0x2C9D8]
+- name: effect_244
+  sha1: a855ffb9db5baee879b1db23b4ce853409510a4d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag244.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_244.txt]
+  segments:
+  - name: effect_244
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_244]
+    - [0xE188, .rodata, effect_244]
+    - [0xE19C, bin, effect_244]
+  - [0x2C9D8]
+- name: effect_245
+  sha1: 7e0dde4903249e3a645824c377e110282912fa7e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag245.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_245.txt]
+  segments:
+  - name: effect_245
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_245]
+    - [0xE188, .rodata, effect_245]
+    - [0xE19C, bin, effect_245]
+  - [0x2C9D8]
+- name: effect_246
+  sha1: 0d99d6f1a502e9b80454d5f29dca8be78cfdf0f2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag246.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_246.txt]
+  segments:
+  - name: effect_246
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_246]
+    - [0xE188, .rodata, effect_246]
+    - [0xE19C, bin, effect_246]
+  - [0x2C9D8]
+- name: effect_247
+  sha1: 2b8d554904caa48c761a8e78f956a6430cefb9e8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag247.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_247.txt]
+  segments:
+  - name: effect_247
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_247]
+    - [0xE6F8, .rodata, effect_247]
+    - [0xE70C, bin, effect_247]
+  - [0x50258]
+- name: effect_248
+  sha1: 8363d54b28ccb25f0aa1248ac52081e59bfd8264
+  options:
+    target_path: original/bin_disc3/battle/mag/mag248.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_248.txt]
+  segments:
+  - name: effect_248
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_248]
+    - [0xE10C, .rodata, effect_248]
+    - [0xE120, bin, effect_248]
+  - [0x2874C]
+- name: effect_249
+  sha1: 90360972f7f7b65ae9fcef70bf61978e60648f6f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag249.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_249.txt]
+  segments:
+  - name: effect_249
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_249]
+    - [0xE364, .rodata, effect_249]
+    - [0xE378, bin, effect_249]
+  - [0x33E44]
+- name: effect_250
+  sha1: fa66d05f33fd611a5d993fb01121d45c82c4cecd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag250.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_250.txt]
+  segments:
+  - name: effect_250
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_250]
+    - [0x101D4, .rodata, effect_250]
+    - [0x101E8, bin, effect_250]
+  - [0x38FB0]
+- name: effect_251
+  sha1: d277a5b4eebecaf0c6aedf90eb138660e98703f7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag251.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_251.txt]
+  segments:
+  - name: effect_251
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_251]
+    - [0x7268, bin, effect_251]
+  - [0x37344]
+- name: effect_252
+  sha1: 86467052cbdb077b4d8e4b738e0c4df5bbde75c1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag252.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_252.txt]
+  segments:
+  - name: effect_252
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_252]
+  - [0xB3E0]
+- name: effect_253
+  sha1: f25b121ed2ff2eee3fa30c45dd9af8cb7a566d97
+  options:
+    target_path: original/bin_disc3/battle/mag/mag253.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_253.txt]
+  segments:
+  - name: effect_253
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_253]
+    - [0xFC0C, .rodata, effect_253]
+    - [0xFC20, bin, effect_253]
+  - [0x33BF8]
+- name: effect_254
+  sha1: f0f8274a19433c740c1bf64c81937cddd7c9e309
+  options:
+    target_path: original/bin_disc3/battle/mag/mag254.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_254.txt]
+  segments:
+  - name: effect_254
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_254]
+    - [0xFC0C, .rodata, effect_254]
+    - [0xFC20, bin, effect_254]
+  - [0x33AA0]
+- name: effect_255
+  sha1: a17eca95bd239377ee425f8b902901474b423597
+  options:
+    target_path: original/bin_disc3/battle/mag/mag255.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_255.txt]
+  segments:
+  - name: effect_255
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_255]
+    - [0xFC0C, .rodata, effect_255]
+    - [0xFC20, bin, effect_255]
+  - [0x33AE0]
+- name: effect_256
+  sha1: 6b3b54b046de2de96eb83b36c41411adb6704f6e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag256.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_256.txt]
+  segments:
+  - name: effect_256
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_256]
+    - [0xE354, .rodata, effect_256]
+    - [0xE368, bin, effect_256]
+  - [0x20220]
+- name: effect_257
+  sha1: 5bd4f04c417573de8637206ededf031fc637d6bd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag257.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_257.txt]
+  segments:
+  - name: effect_257
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_257]
+    - [0xEC60, .rodata, effect_257]
+    - [0xEC74, bin, effect_257]
+  - [0x4D548]
+- name: effect_258
+  sha1: 3c3d616deb383d2feb31db3a32e4428f49511a60
+  options:
+    target_path: original/bin_disc3/battle/mag/mag258.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_258.txt]
+  segments:
+  - name: effect_258
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_258]
+  - [0xF3A3]
+- name: effect_259
+  sha1: da3be4dadb2e9305f616bd92a37af7ecfe1e337d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag259.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_259.txt]
+  segments:
+  - [0x0, bin, effect_259]
+  - [0x32AB8]
+- name: effect_260
+  sha1: db7776db4f6f49fb5d2f0fe25d8addb1ff288745
+  options:
+    target_path: original/bin_disc3/battle/mag/mag260.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_260.txt]
+  segments:
+  - name: effect_260
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_260]
+    - [0x852C, bin, effect_260]
+  - [0x53B60]
+- name: effect_261
+  sha1: 00dd0301d148907d31302fcbade225b31cfe63f8
+  options:
+    target_path: original/bin_disc3/battle/mag/mag261.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_261.txt]
+  segments:
+  - name: effect_261
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_261]
+    - [0x10F9C, .rodata, effect_261]
+    - [0x10FB0, bin, effect_261]
+  - [0x583A4]
+- name: effect_262
+  sha1: fd8cab280d1df83290f34cd1eae54eac17dc0e76
+  options:
+    target_path: original/bin_disc3/battle/mag/mag262.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_262.txt]
+  segments:
+  - name: effect_262
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_262]
+    - [0xF0B0, .rodata, effect_262]
+    - [0xF0C4, bin, effect_262]
+  - [0x40E54]
+- name: effect_263
+  sha1: 8864901476f63fe5bd9e702faaefe8e0c1534000
+  options:
+    target_path: original/bin_disc3/battle/mag/mag263.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_263.txt]
+  segments:
+  - name: effect_263
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_263]
+    - [0xED28, .rodata, effect_263]
+    - [0xED3C, bin, effect_263]
+  - [0x4A508]
+- name: effect_264
+  sha1: 5c7ab03c5996a09a1ad68eebcef518216ce9ede5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag264.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_264.txt]
+  segments:
+  - name: effect_264
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_264]
+    - [0x135AC, .rodata, effect_264]
+    - [0x13620, bin, effect_264]
+  - [0x3B798]
+- name: effect_265
+  sha1: 2a793369d201f5babe60790ea3e105348e1c940e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag265.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_265.txt]
+  segments:
+  - name: effect_265
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_265]
+    - [0x11070, .rodata, effect_265]
+    - [0x11084, bin, effect_265]
+  - [0x4627C]
+- name: effect_266
+  sha1: 718974695e57cf9049a7a43c2ee37d6371e07c27
+  options:
+    target_path: original/bin_disc3/battle/mag/mag266.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_266.txt]
+  segments:
+  - name: effect_266
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_266]
+    - [0x131C8, .rodata, effect_266]
+    - [0x1323C, bin, effect_266]
+  - [0x47198]
+- name: effect_267
+  sha1: 9e41d670f8b08e469c1ca3cfc257d049194f1c67
+  options:
+    target_path: original/bin_disc3/battle/mag/mag267.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_267.txt]
+  segments:
+  - name: effect_267
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_267]
+    - [0x131C8, .rodata, effect_267]
+    - [0x1323C, bin, effect_267]
+  - [0x4985C]
+- name: effect_268
+  sha1: 6ae0437ef12c4c9b55622fa4b6950a782c0659ff
+  options:
+    target_path: original/bin_disc3/battle/mag/mag268.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_268.txt]
+  segments:
+  - name: effect_268
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_268]
+    - [0x131C8, .rodata, effect_268]
+    - [0x1323C, bin, effect_268]
+  - [0x4817C]
+- name: effect_269
+  sha1: 470be74df191590003904f81198f4861aaa9380c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag269.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_269.txt]
+  segments:
+  - name: effect_269
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_269]
+    - [0x13C8C, .rodata, effect_269]
+    - [0x13D00, bin, effect_269]
+  - [0x3B6C8]
+- name: effect_270
+  sha1: c3478c3075479283626d36ed7491ff14e74de85d
+  options:
+    target_path: original/bin_disc3/battle/mag/mag270.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_270.txt]
+  segments:
+  - name: effect_270
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_270]
+    - [0x131C8, .rodata, effect_270]
+    - [0x1323C, bin, effect_270]
+  - [0x3C160]
+- name: effect_271
+  sha1: bad9ce8f82f35385a60dbc66f60219c1dc6ccb71
+  options:
+    target_path: original/bin_disc3/battle/mag/mag271.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_271.txt]
+  segments:
+  - name: effect_271
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_271]
+    - [0x44C8, bin, effect_271]
+  - [0x29BC8]
+- name: effect_272
+  sha1: 6fb65971e72adf4620f9ed6bee7d13fa3cbfb460
+  options:
+    target_path: original/bin_disc3/battle/mag/mag272.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_272.txt]
+  segments:
+  - name: effect_272
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_272]
+    - [0x4C7C, bin, effect_272]
+  - [0x2A3FC]
+- name: effect_273
+  sha1: 40f247a0d8b277f73ce4b1ee808bcd8a5eb14b9a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag273.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_273.txt]
+  segments:
+  - name: effect_273
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_273]
+    - [0x153C, bin, effect_273]
+  - [0x254E4]
+- name: effect_274
+  sha1: 16828a3159db169903472098d48166d826504093
+  options:
+    target_path: original/bin_disc3/battle/mag/mag274.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_274.txt]
+  segments:
+  - name: effect_274
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_274]
+    - [0x8810, .rodata, effect_274]
+    - [0x8824, bin, effect_274]
+  - [0x5E33C]
+- name: effect_275
+  sha1: cfe34e5988ec523e2a08ecf9758845c29f3e3daf
+  options:
+    target_path: original/bin_disc3/battle/mag/mag275.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_275.txt]
+  segments:
+  - name: effect_275
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_275]
+    - [0x3920, bin, effect_275]
+  - [0x390E4]
+- name: effect_276
+  sha1: b92f505f4a510ef80494574cc7f8a91e4c95e1eb
+  options:
+    target_path: original/bin_disc3/battle/mag/mag276.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_276.txt]
+  segments:
+  - name: effect_276
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_276]
+    - [0x7490, bin, effect_276]
+  - [0x36B24]
+- name: effect_277
+  sha1: 9fca0d02176f604582b9d2c175eb4f359bc32ea7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag277.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_277.txt]
+  segments:
+  - name: effect_277
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_277]
+    - [0x40A8, bin, effect_277]
+  - [0x346BC]
+- name: effect_278
+  sha1: a61dbaa67788f6af824d2a4047f9851c90d4919f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag278.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_278.txt]
+  segments:
+  - name: effect_278
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_278]
+    - [0x8004, bin, effect_278]
+  - [0x4F088]
+- name: effect_279
+  sha1: 6ab182a0fabe8378c855203121ac8eb6c7f8fbdf
+  options:
+    target_path: original/bin_disc3/battle/mag/mag279.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_279.txt]
+  segments:
+  - name: effect_279
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_279]
+    - [0x58F8, bin, effect_279]
+  - [0x3A9AC]
+- name: effect_280
+  sha1: 8e7b10f5422ce6ea9ab302cedddfc71fe18f3384
+  options:
+    target_path: original/bin_disc3/battle/mag/mag280.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_280.txt]
+  segments:
+  - name: effect_280
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_280]
+    - [0x397C, bin, effect_280]
+  - [0x2FF34]
+- name: effect_281
+  sha1: 61a73d07b4e9467c73e4e9df18bbe42fbbbb423f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag281.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_281.txt]
+  segments:
+  - name: effect_281
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_281]
+    - [0x39A4, bin, effect_281]
+  - [0x20E44]
+- name: effect_282
+  sha1: 661e2a5db4fc0bfece10372f2d1923460caa7497
+  options:
+    target_path: original/bin_disc3/battle/mag/mag282.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_282.txt]
+  segments:
+  - name: effect_282
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_282]
+    - [0x3A74, bin, effect_282]
+  - [0x30B98]
+- name: effect_283
+  sha1: b58769fd4012516102aae218b89a099aad31a687
+  options:
+    target_path: original/bin_disc3/battle/mag/mag283.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_283.txt]
+  segments:
+  - name: effect_283
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_283]
+    - [0x4DE8, bin, effect_283]
+  - [0x27270]
+- name: effect_284
+  sha1: c4cf3bad3c134508a8ff2004b3619854735047bc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag284.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_284.txt]
+  segments:
+  - name: effect_284
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_284]
+    - [0x3E94, bin, effect_284]
+  - [0x323A4]
+- name: effect_285
+  sha1: b5f6e29d092a361000ffbe614c3bdc75004ddff2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag285.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_285.txt]
+  segments:
+  - name: effect_285
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_285]
+    - [0x4D24, bin, effect_285]
+  - [0x3D5DC]
+- name: effect_286
+  sha1: 70940ff9108ee089ed327b7aff6ae2a952e3939b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag286.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_286.txt]
+  segments:
+  - name: effect_286
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_286]
+    - [0x431C, bin, effect_286]
+  - [0x3963C]
+- name: effect_287
+  sha1: 8451faea28dc51ea726bc9268a7be76cff60c443
+  options:
+    target_path: original/bin_disc3/battle/mag/mag287.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_287.txt]
+  segments:
+  - name: effect_287
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_287]
+    - [0x5BB4, bin, effect_287]
+  - [0x43EF4]
+- name: effect_288
+  sha1: 132f81abf93b39efbcb727890a0a95c75cb76df2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag288.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_288.txt]
+  segments:
+  - name: effect_288
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_288]
+    - [0x3C60, bin, effect_288]
+  - [0x252F8]
+- name: effect_289
+  sha1: a53d2e438ef13b363a5e55bad21df0766145684b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag289.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_289.txt]
+  segments:
+  - name: effect_289
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_289]
+    - [0x4D18, bin, effect_289]
+  - [0x3347C]
+- name: effect_290
+  sha1: 55b00b993c5937107acac36387f342252add61cc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag290.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_290.txt]
+  segments:
+  - name: effect_290
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_290]
+    - [0x72E4, bin, effect_290]
+  - [0x3F550]
+- name: effect_291
+  sha1: 7f2ce66f159fd6bad685d59d6e9946665765b411
+  options:
+    target_path: original/bin_disc3/battle/mag/mag291.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_291.txt]
+  segments:
+  - name: effect_291
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_291]
+    - [0xB32C, .rodata, effect_291]
+    - [0xB340, bin, effect_291]
+  - [0x5B4D8]
+- name: effect_292
+  sha1: 4ec95bea63db80e6c9ae8c904e322cf582183c8b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag292.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_292.txt]
+  segments:
+  - name: effect_292
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_292]
+    - [0x3344, bin, effect_292]
+  - [0x1DD30]
+- name: effect_293
+  sha1: 62f43b963bd62a547b0a468b4733c933b332c7df
+  options:
+    target_path: original/bin_disc3/battle/mag/mag293.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_293.txt]
+  segments:
+  - name: effect_293
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_293]
+    - [0x335C, bin, effect_293]
+  - [0x25614]
+- name: effect_294
+  sha1: 12439589cba32e399db66a9fecf8f6ac82748e2e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag294.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_294.txt]
+  segments:
+  - name: effect_294
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_294]
+    - [0x32AC, bin, effect_294]
+  - [0x26734]
+- name: effect_295
+  sha1: 2c6924c46de8787397a8fec2332db0e6a4265cce
+  options:
+    target_path: original/bin_disc3/battle/mag/mag295.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_295.txt]
+  segments:
+  - name: effect_295
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_295]
+    - [0x3514, bin, effect_295]
+  - [0x16DF8]
+- name: effect_296
+  sha1: fc3ee92e31c76b2eb70368a59e6125aa222c8317
+  options:
+    target_path: original/bin_disc3/battle/mag/mag296.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_296.txt]
+  segments:
+  - name: effect_296
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_296]
+    - [0x3360, bin, effect_296]
+  - [0x1DA98]
+- name: effect_297
+  sha1: 47fe6498e1333ded8085bbb8e36cb3c8846eefad
+  options:
+    target_path: original/bin_disc3/battle/mag/mag297.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_297.txt]
+  segments:
+  - name: effect_297
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_297]
+    - [0x3A58, bin, effect_297]
+  - [0x31A7C]
+- name: effect_298
+  sha1: 0f46b0be6cfbb09e8d7952e6235fce1059dbdf89
+  options:
+    target_path: original/bin_disc3/battle/mag/mag298.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_298.txt]
+  segments:
+  - name: effect_298
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_298]
+    - [0x73D4, bin, effect_298]
+  - [0x408EC]
+- name: effect_299
+  sha1: bb2d55b220469ae83ac77a0ca62342ce08f4968c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag299.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_299.txt]
+  segments:
+  - name: effect_299
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_299]
+    - [0x3F0C, bin, effect_299]
+  - [0x34130]
+- name: effect_300
+  sha1: 8dcc23f02ac67d04d489c6d2b5d5f6e9a0f5098e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag300.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_300.txt]
+  segments:
+  - name: effect_300
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_300]
+    - [0x2DB4, bin, effect_300]
+  - [0x3D100]
+- name: effect_301
+  sha1: cd70a6def45bf74eaaf0913ee0d5ff2e42e49fe7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag301.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_301.txt]
+  segments:
+  - name: effect_301
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_301]
+    - [0x4C60, bin, effect_301]
+  - [0x273A8]
+- name: effect_302
+  sha1: 6f828aed98dfa0f42d25497d2527ad17e970b419
+  options:
+    target_path: original/bin_disc3/battle/mag/mag302.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_302.txt]
+  segments:
+  - name: effect_302
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_302]
+    - [0x3FC0, bin, effect_302]
+  - [0x34670]
+- name: effect_303
+  sha1: 5e98b368edb434aed670bd6bc79461e967bb3e73
+  options:
+    target_path: original/bin_disc3/battle/mag/mag303.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_303.txt]
+  segments:
+  - name: effect_303
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_303]
+    - [0x630C, bin, effect_303]
+  - [0x3A2C8]
+- name: effect_304
+  sha1: a8b548dc58e8d152ed44c0163bcb2265bea37b8b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag304.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_304.txt]
+  segments:
+  - name: effect_304
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_304]
+    - [0x4398, bin, effect_304]
+  - [0x30898]
+- name: effect_305
+  sha1: 91403e50e8604e5e6581767ca49ea31ea4e36385
+  options:
+    target_path: original/bin_disc3/battle/mag/mag305.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_305.txt]
+  segments:
+  - [0x0, bin, effect_305]
+  - [0x156B8]
+- name: effect_306
+  sha1: 3dd51b2c0c91fd54d0633a760cb2e5425c4f3ba2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag306.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_306.txt]
+  segments:
+  - name: effect_306
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_306]
+    - [0x4D94, bin, effect_306]
+  - [0x44D38]
+- name: effect_307
+  sha1: aef9110a38667b3849301d33959b1670714cf7aa
+  options:
+    target_path: original/bin_disc3/battle/mag/mag307.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_307.txt]
+  segments:
+  - name: effect_307
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_307]
+    - [0x2890, bin, effect_307]
+  - [0x37FE8]
+- name: effect_308
+  sha1: 25eb752476d54aa1446fadaabeab60ac05ef91bc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag308.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_308.txt]
+  segments:
+  - name: effect_308
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_308]
+    - [0x6D34, bin, effect_308]
+  - [0x49000]
+- name: effect_309
+  sha1: 81e7345b06121368e505fec5d8c16abbbc784b55
+  options:
+    target_path: original/bin_disc3/battle/mag/mag309.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_309.txt]
+  segments:
+  - name: effect_309
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_309]
+    - [0x3724, bin, effect_309]
+  - [0x1D1F0]
+- name: effect_310
+  sha1: 4abfa0c31be2680cbb361275771043c1b70fc5d7
+  options:
+    target_path: original/bin_disc3/battle/mag/mag310.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_310.txt]
+  segments:
+  - name: effect_310
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_310]
+    - [0x383C, bin, effect_310]
+  - [0x1D308]
+- name: effect_311
+  sha1: e38bd227de500198283a9c20c17d74af8cc2e712
+  options:
+    target_path: original/bin_disc3/battle/mag/mag311.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_311.txt]
+  segments:
+  - name: effect_311
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_311]
+    - [0x5290, bin, effect_311]
+  - [0x2F070]
+- name: effect_312
+  sha1: 1e51d2734a2de26f332209fb60c9c23181aaa411
+  options:
+    target_path: original/bin_disc3/battle/mag/mag312.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_312.txt]
+  segments:
+  - name: effect_312
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_312]
+    - [0xA2A0, bin, effect_312]
+  - [0x31878]
+- name: effect_313
+  sha1: 711ea639bb213c3859bf694604477276ec969aa5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag313.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_313.txt]
+  segments:
+  - name: effect_313
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_313]
+    - [0x2770, bin, effect_313]
+  - [0x36804]
+- name: effect_314
+  sha1: 94ba630ebf6fabc147e15bb4d89eb7096619932e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag314.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_314.txt]
+  segments:
+  - name: effect_314
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_314]
+    - [0x8130, bin, effect_314]
+  - [0x3DEF4]
+- name: effect_315
+  sha1: 35a6297a932d9cc864933c29e92e0ac22de9612e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag315.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_315.txt]
+  segments:
+  - name: effect_315
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_315]
+    - [0x74E8, bin, effect_315]
+  - [0x3B208]
+- name: effect_316
+  sha1: 4333020161a3d064f4dffb4dab75eeebbffa64d9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag316.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_316.txt]
+  segments:
+  - name: effect_316
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_316]
+    - [0x2E8C, bin, effect_316]
+  - [0x23ECC]
+- name: effect_317
+  sha1: d98ab7bc23f912938e9d1804569ab339c393916c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag317.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_317.txt]
+  segments:
+  - name: effect_317
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_317]
+    - [0x3520, bin, effect_317]
+  - [0x334C4]
+- name: effect_318
+  sha1: 4210613c95c3a6321f1295eee0a370f7cf20ec7c
+  options:
+    target_path: original/bin_disc3/battle/mag/mag318.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_318.txt]
+  segments:
+  - name: effect_318
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_318]
+    - [0x498C, bin, effect_318]
+  - [0x3D254]
+- name: effect_319
+  sha1: 4fc626264a7005160ea5e1d1f167e774f68117c3
+  options:
+    target_path: original/bin_disc3/battle/mag/mag319.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_319.txt]
+  segments:
+  - name: effect_319
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_319]
+    - [0x3DD4, bin, effect_319]
+  - [0x3BC80]
+- name: effect_320
+  sha1: aabc56e4a543cf3a5654b438170745aa0109dfcd
+  options:
+    target_path: original/bin_disc3/battle/mag/mag320.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_320.txt]
+  segments:
+  - name: effect_320
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_320]
+    - [0x7174, bin, effect_320]
+  - [0x3A1DC]
+- name: effect_321
+  sha1: beeb2f72360d79717a3d3165069d215b40720caa
+  options:
+    target_path: original/bin_disc3/battle/mag/mag321.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_321.txt]
+  segments:
+  - [0x0, bin, effect_321]
+  - [0x1C3A0]
+- name: effect_322
+  sha1: 9227209b3953b50df36f9289c5da06c0f60c5d6e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag322.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_322.txt]
+  segments:
+  - name: effect_322
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_322]
+    - [0x479C, bin, effect_322]
+  - [0x38F3C]
+- name: effect_323
+  sha1: 8fbe3b073494771d9626d73ae1a30a1110a6aef9
+  options:
+    target_path: original/bin_disc3/battle/mag/mag323.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_323.txt]
+  segments:
+  - name: effect_323
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_323]
+    - [0x453C, bin, effect_323]
+  - [0x30FAC]
+- name: effect_324
+  sha1: 5b747ba47260ada9ed3a44ccca41dcd46bfcc5db
+  options:
+    target_path: original/bin_disc3/battle/mag/mag324.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_324.txt]
+  segments:
+  - name: effect_324
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_324]
+    - [0x18B4, bin, effect_324]
+  - [0x126C8]
+- name: effect_325
+  sha1: 46d0aed3d2cb1d665884276536e7d562ddce642b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag325.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_325.txt]
+  segments:
+  - name: effect_325
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_325]
+    - [0xDEF0, bin, effect_325]
+  - [0x4A1DC]
+- name: effect_326
+  sha1: 84ca1e7f03b8c1c0b7eb88119ac19177d5c6312e
+  options:
+    target_path: original/bin_disc3/battle/mag/mag326.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_326.txt]
+  segments:
+  - name: effect_326
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_326]
+    - [0xF510, .rodata, effect_326]
+    - [0xF53C, bin, effect_326]
+  - [0x551F4]
+- name: effect_327
+  sha1: 4e2c35cc739f5bafe06141772e8f5793def82720
+  options:
+    target_path: original/bin_disc3/battle/mag/mag327.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_327.txt]
+  segments:
+  - name: effect_327
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_327]
+    - [0xF220, .rodata, effect_327]
+    - [0xF264, bin, effect_327]
+  - [0x5259C]
+- name: effect_328
+  sha1: 39917405b34036b7b48e75f2268534fafa6ff183
+  options:
+    target_path: original/bin_disc3/battle/mag/mag328.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_328.txt]
+  segments:
+  - name: effect_328
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_328]
+    - [0xF220, .rodata, effect_328]
+    - [0xF264, bin, effect_328]
+  - [0x5259C]
+- name: effect_329
+  sha1: eeb6b277362fdd402c47cc9038d858d4c2b3dba1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag329.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_329.txt]
+  segments:
+  - name: effect_329
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_329]
+    - [0xF220, .rodata, effect_329]
+    - [0xF264, bin, effect_329]
+  - [0x5259C]
+- name: effect_330
+  sha1: 646d00fbd7234bc9d8eac1daf35c48a213838f4b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag330.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_330.txt]
+  segments:
+  - name: effect_330
+    type: code
+    start: 0x0
+    vram: 0x80190000
+    subsegments:
+    - [0x0, c, effect_330]
+    - [0xF220, .rodata, effect_330]
+    - [0xF264, bin, effect_330]
+  - [0x5259C]
+- name: effect_331
+  sha1: 04b6faf022ae58e4f8e1dfbc71a482c42b39ab83
+  options:
+    target_path: original/bin_disc3/battle/mag/mag331.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_331.txt]
+  segments:
+  - name: effect_331
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_331]
+    - [0xEB50, .rodata, effect_331]
+    - [0xEB64, bin, effect_331]
+  - [0x37D08]
+- name: effect_332
+  sha1: df1ab733188ea10fe907627eca6ae2c249fb4e88
+  options:
+    target_path: original/bin_disc3/battle/mag/mag332.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_332.txt]
+  segments:
+  - [0x0, bin, effect_332]
+  - [0x33698]
+- name: effect_333
+  sha1: 3c42d0f6b1e00131bc25e324d1845ec573685f7f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag333.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_333.txt]
+  segments:
+  - [0x0, bin, effect_333]
+  - [0x33480]
+- name: effect_334
+  sha1: 85e59718b4d58834d0047238d2f5c35af8ed2fe5
+  options:
+    target_path: original/bin_disc3/battle/mag/mag334.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_334.txt]
+  segments:
+  - [0x0, bin, effect_334]
+  - [0x3E178]
+- name: effect_335
+  sha1: 9f61e17c51db9d51be0c506a6f6cd0a69eda2ade
+  options:
+    target_path: original/bin_disc3/battle/mag/mag335.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_335.txt]
+  segments:
+  - [0x0, bin, effect_335]
+  - [0x38ED4]
+- name: effect_336
+  sha1: 9ab8fb439657c3f69063789c40f79ef2c67b8247
+  options:
+    target_path: original/bin_disc3/battle/mag/mag336.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_336.txt]
+  segments:
+  - [0x0, bin, effect_336]
+  - [0x3D868]
+- name: effect_337
+  sha1: 82887faaa312c2531a003fbf0620e79c79902686
+  options:
+    target_path: original/bin_disc3/battle/mag/mag337.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_337.txt]
+  segments:
+  - [0x0, bin, effect_337]
+  - [0x3B310]
+- name: effect_338
+  sha1: c0bc34ebd32a77ad8b37bbf14749c026e05073b2
+  options:
+    target_path: original/bin_disc3/battle/mag/mag338.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_338.txt]
+  segments:
+  - name: effect_338
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_338]
+    - [0x53B4, .rodata, effect_338]
+    - [0x5448, bin, effect_338]
+  - [0x396A4]
+- name: effect_339
+  sha1: 76ec54b826d03d472b2dae3d9a2a0b6595ae9f8f
+  options:
+    target_path: original/bin_disc3/battle/mag/mag339.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_339.txt]
+  segments:
+  - [0x0, bin, effect_339]
+  - [0x3C538]
+- name: effect_340
+  sha1: 03f4bafb3fc04aeeb7316ae1f2cebf50eddbb52a
+  options:
+    target_path: original/bin_disc3/battle/mag/mag340.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_340.txt]
+  segments:
+  - [0x0, bin, effect_340]
+  - [0x3A6A8]
+- name: effect_341
+  sha1: 24ac894132968c64b5777cd46d2769133b71a8cc
+  options:
+    target_path: original/bin_disc3/battle/mag/mag341.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_341.txt]
+  segments:
+  - [0x0, bin, effect_341]
+  - [0x3672C]
+- name: effect_342
+  sha1: f80c65bfe48d6b497068ae78e38af16a8944b019
+  options:
+    target_path: original/bin_disc3/battle/mag/mag342.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_342.txt]
+  segments:
+  - [0x0, bin, effect_342]
+  - [0x3C718]
+- name: effect_343
+  sha1: 2a353a7d9e8b7acb52797520c75e4313cbe9f8c0
+  options:
+    target_path: original/bin_disc3/battle/mag/mag343.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_343.txt]
+  segments:
+  - [0x0, bin, effect_343]
+  - [0x394E4]
+- name: effect_344
+  sha1: 7ad295a00060ba284c1a46be8cb0311cbbac08d1
+  options:
+    target_path: original/bin_disc3/battle/mag/mag344.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_344.txt]
+  segments:
+  - [0x0, bin, effect_344]
+  - [0x227D8]
+- name: effect_345
+  sha1: a3dc7d78d79c2b4906f7d09403a41c4441a2718b
+  options:
+    target_path: original/bin_disc3/battle/mag/mag345.ovl
+    src_path: src/effect
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt, config/symbols.effect_345.txt]
+  segments:
+  - name: effect_345
+    type: code
+    start: 0x0
+    vram: 0x801A0000
+    subsegments:
+    - [0x0, c, effect_345]
+    - [0xFD80, .rodata, effect_345]
+    - [0xFDAC, bin, effect_345]
+  - [0x59028]
