@@ -1581,7 +1581,16 @@ void func_801A5668(u8 *a0) {
 }
 
 
-__asm__(".globl func_801A56C0\nfunc_801A56C0:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x00000000\n\t.word 0x9083002A\n\t.word 0x84820058\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400005\n\t.word 0x24630001\n\t.word 0x90820029\n\t.word 0xA083002A\n\t.word 0x080695C1\n\t.word 0x2442FFFF\n\t.L801A56F8:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.L801A5704:\n\t.word 0xA0820029\n\t.L801A5708:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801A56C0(EffectEntity *arg0) {
+    if (arg0->unk063 == 0) {
+        if (arg0->unk02A < arg0->unk058) {
+            arg0->unk02A++;
+            arg0->pc--;
+        } else {
+            arg0->pc++;
+        }
+    }
+}
 
 void func_801A5710(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x5E) == 0) {

@@ -199,7 +199,13 @@ void func_80190EF4(void) {
     for (i = 0; i < 0x8; i++, p++) { if (*p == *(u32 *)(D_801C3BD4 + 0xF0)) { *p = 0; return; } }
 }
 
-__asm__(".globl func_80190F3C\nfunc_80190F3C:\n\t.word 0x3C02801A\n\t.word 0x2442177C\n\t.word 0x24030007\n\t.L80190F48:\n\t.word 0xAC400000\n\t.word 0x2463FFFF\n\t.word 0x0461FFFD\n\t.word 0x24420004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x24 */
+extern u8 D_801A177C[];
+
+void func_80190F3C(void) {
+    s32 *p = &D_801A177C;
+    s32 i;
+    for (i = 7; i >= 0; i--) { *p++ = 0; }
+}
 
 void func_80190F60(void) {
 }

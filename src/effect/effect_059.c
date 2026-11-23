@@ -1816,7 +1816,31 @@ void func_801A7D68(u8 *arg0, s16 arg1) {
     *(s32 *)(p + 0x30) = (s32)arg0;
 }
 
-__asm__(".globl func_801A7DA4\nfunc_801A7DA4:\n\t.word 0x8C850000\n\t.word 0x8C830004\n\t.word 0x14A00004\n\t.word 0x3C02801E\n\t.word 0x8C42850C\n\t.word 0x08069F71\n\t.word 0xAC43002C\n\t.L801A7DC0:\n\t.word 0xACA30004\n\t.L801A7DC4:\n\t.word 0x14600004\n\t.word 0x3C02801E\n\t.word 0x8C42850C\n\t.word 0x08069F77\n\t.word 0xAC450030\n\t.L801A7DD8:\n\t.word 0xAC650000\n\t.L801A7DDC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x40 */
+typedef struct func_801A7DA4_Node {
+    struct func_801A7DA4_Node *unk0;
+    struct func_801A7DA4_Node *unk4;
+    u8 pad[0x24];
+    struct func_801A7DA4_Node *unk2C;
+    struct func_801A7DA4_Node *unk30;
+} func_801A7DA4_Node;
+extern func_801A7DA4_Node *func_801A7DA4_state __asm__("D_801D850C");
+
+void func_801A7DA4(void *arg0) {
+    func_801A7DA4_Node *node = (func_801A7DA4_Node *)arg0;
+    func_801A7DA4_Node *prev = node->unk0;
+    func_801A7DA4_Node *next = node->unk4;
+
+    if (prev == NULL) {
+        func_801A7DA4_state->unk2C = next;
+    } else {
+        prev->unk4 = next;
+    }
+    if (next == NULL) {
+        func_801A7DA4_state->unk30 = prev;
+    } else {
+        next->unk0 = prev;
+    }
+}
 
 typedef struct { u8 pad[0x2C]; s32 f2C; s32 f30; } Unk;
 extern Unk *D_801D850C;
