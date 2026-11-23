@@ -246,20 +246,22 @@ COMPILE_EOF
 chmod +x "${FUNC_DIR}/compile.sh"
 
 # --- diff.sh ---
-# Compiles base.c via compile.sh, then runs objdiff against target.o and
-# prints a side-by-side asm diff for this function.
+# Compiles base.c via compile.sh and compares it against target.o.
 cat > "${FUNC_DIR}/diff.sh" <<DIFF_EOF
 #!/usr/bin/env bash
 # Compile base.c and diff against target.o for ${FUNC_NAME}.
 # Usage: ./diff.sh [base.c]   (defaults to ./base.c)
 set -euo pipefail
 HERE="\$(cd "\$(dirname "\$0")" && pwd)"
-PROJECT="${SCRIPT_DIR}"
 INPUT="\${1:-\${HERE}/base.c}"
 OUT="\${HERE}/current.o"
 "\${HERE}/compile.sh" "\${INPUT}" -o "\${OUT}"
-exec python3 "\${PROJECT}/.claude/skills/objdiff/diff.py" \\
-    --target "\${HERE}/target.o" --base "\${OUT}" "${FUNC_NAME}"
+if cmp -s "\${OUT}" "\${HERE}/target.o"; then
+    echo "MATCH"
+    exit 0
+fi
+diff -u <(mipsel-linux-gnu-objdump -dr "\${HERE}/target.o") \
+    <(mipsel-linux-gnu-objdump -dr "\${OUT}") || true
 DIFF_EOF
 chmod +x "${FUNC_DIR}/diff.sh"
 
@@ -288,7 +290,7 @@ if grep -q "${FUNC_NAME}" "${SRC_FILE}" 2>/dev/null && \
 fi
 
 if [[ "${HAVE_DECOMP}" -eq 1 ]]; then
-    mipsel-linux-gnu-cpp -Iinclude -DPERMUTER -undef -Wall -fno-builtin -lang-c "${SRC_FILE}" > "${FUNC_DIR}/base.c.tmp"
+    ${CPP} -Iinclude -DPERMUTER -undef -Wall -fno-builtin -lang-c "${SRC_FILE}" > "${FUNC_DIR}/base.c.tmp"
     cp "${FUNC_DIR}/base.c.tmp" "${FUNC_DIR}/base.c"
     rm "${FUNC_DIR}/base.c.tmp"
     if [[ -f "${PERMUTER_DIR}/strip_other_fns.py" ]]; then
