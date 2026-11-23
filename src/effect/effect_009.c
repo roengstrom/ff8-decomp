@@ -2012,7 +2012,22 @@ void func_801A848C(u8 *arg0) {
 void func_801A854C(void) {
 }
 
-__asm__(".globl func_801A8554\nfunc_801A8554:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x3C02801B\n\t.word 0x2442848C\n\t.word 0xAFA20010\n\t.word 0x3C02801B\n\t.word 0x2442854C\n\t.word 0xAFA20014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068483\n\t.word 0x02002021\n\t.word 0x0806A176\n\t.word 0x24020002\n\t.L801A85D4:\n\t.word 0x00001021\n\t.L801A85D8:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef void (*func_801A8554_Handler)(u8 *);
+
+s32 func_801A8554(EffectEntity *entity) {
+    func_801A8554_Handler handlers[2] = { func_801A848C, (func_801A8554_Handler)func_801A854C };
+
+    handlers[entity->pc]((u8 *)entity);
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        func_801A120C((u8 *)entity);
+        return 2;
+    }
+    return 0;
+}
 
 __asm__(".globl func_801A85EC\nfunc_801A85EC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0xAFB00010\n\t.word 0x00C08021\n\t.word 0xAFB20018\n\t.word 0x00E09021\n\t.word 0xAFBF0020\n\t.word 0x0C068751\n\t.word 0x2405005C\n\t.word 0x3C02801D\n\t.word 0x24423D0C\n\t.word 0xAE22004C\n\t.word 0xAE220050\n\t.word 0x24020140\n\t.word 0xAE330040\n\t.word 0xAE300044\n\t.word 0xAE320048\n\t.word 0xA6020018\n\t.word 0x24020080\n\t.word 0xA202001C\n\t.word 0xA202001D\n\t.word 0xA202001E\n\t.word 0x2402FFFF\n\t.word 0xAE130004\n\t.word 0xA6000014\n\t.word 0xA6000016\n\t.word 0xA600001A\n\t.word 0xAE020020\n\t.word 0xA6000024\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
 
@@ -2030,7 +2045,6 @@ extern void func_801A1234(u8 *, void *, s32, u8 *);
 extern void func_801A85EC(void *, void *, void *, BattleEffectSlot *);
 extern void func_801A789C(u8 *, void *, void *, s32, s32, s32);
 extern void func_801A7E84(void);
-extern void func_801A8554(void);
 extern u8 D_801D7024[];
 extern u8 D_801D6FF4[];
 extern u8 D_801DF738[];
