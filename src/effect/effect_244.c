@@ -620,7 +620,17 @@ void func_801A17B8(s32 arg0) {
     tail17b8_244(5);
 }
 
-__asm__(".globl func_801A18C4\nfunc_801A18C4:\n\t.word 0x3C02801D\n\t.word 0x8C45CF6C\n\t.word 0x3C04801D\n\t.word 0x90A20043\n\t.word 0x2484DBC8\n\t.word 0x24430001\n\t.word 0x3042000F\n\t.word 0x000210C0\n\t.word 0x00441021\n\t.word 0x03E00008\n\t.word 0xA0A30043"); /* 0x2C */
+u8 *func_801A18C4(void) {
+    extern u8 *D_801CCF6C__18c4 __asm__("D_801CCF6C");
+    extern u8 D_801CDBC8[];
+    u8 *p = D_801CCF6C__18c4;
+    u8 *t;
+    u8 v = *(u8 *)(p + 0x43);
+    p[0x43] = v + 1;
+    t = D_801CDBC8;
+    t = t + (v & 0xF) * 8;
+    return t;
+}
 
 extern u8 *D_801CCF64__clone __asm__("D_801CCF64");
 
