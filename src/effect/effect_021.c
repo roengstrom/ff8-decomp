@@ -11,7 +11,54 @@
 #include "psxsdk/libgte.h"
 #include "effect/lib/emit_mode.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0xAFB20018\n\t.word 0x24529DE4\n\t.word 0x02402021\n\t.word 0x3C05801D\n\t.word 0x24A59D14\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x8E020004\n\t.word 0x24060064\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90510000\n\t.word 0x0C02CA80\n\t.word 0x24070002\n\t.word 0x02402021\n\t.word 0x3C05801A\n\t.word 0x24A55A00\n\t.word 0x24060064\n\t.word 0x0C06824D\n\t.word 0x00003821\n\t.word 0xAC50000C\n\t.word 0xA051002D\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630010\n\t.word 0x00000000\n\t.word 0xA443005A\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630011\n\t.word 0x00000000\n\t.word 0xA4430058\n\t.word 0x92020001\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400006\n\t.word 0x3C04801B\n\t.word 0x0C030EF8\n\t.word 0x248485B8\n\t.word 0x3C04801B\n\t.word 0x0C02EC21\n\t.word 0x24848F44\n\t.L801A00B8:\n\t.word 0x3C04801D\n\t.word 0x24849F64\n\t.word 0x3C05801D\n\t.word 0x24A59DF4\n\t.word 0x2406005C\n\t.word 0x24070004\n\t.word 0x3C03801D\n\t.word 0x3C02801B\n\t.word 0x24428F44\n\t.word 0xAC629D08\n\t.word 0x3C03801D\n\t.word 0x3C02801B\n\t.word 0x24420F44\n\t.word 0x0C02CA80\n\t.word 0xAC629D0C\n\t.word 0x3C04801D\n\t.word 0x2484A974\n\t.word 0x3C05801D\n\t.word 0x24A59F74\n\t.word 0x24060040\n\t.word 0x0C02CA80\n\t.word 0x24070028\n\t.word 0x3C04801D\n\t.word 0x24840104\n\t.word 0x3C05801D\n\t.word 0x24A5A984\n\t.word 0x24060070\n\t.word 0x0C02CA80\n\t.word 0x240700C8\n\t.word 0x3C04801D\n\t.word 0x248461F4\n\t.word 0x3C05801D\n\t.word 0x24A50114\n\t.word 0x2406007C\n\t.word 0x0C02CA80\n\t.word 0x240700C8\n\t.word 0x3C04801D\n\t.word 0x24849CF4\n\t.word 0x3C05801D\n\t.word 0x24A59BB4\n\t.word 0x24060050\n\t.word 0x0C02CA80\n\t.word 0x24070004\n\t.word 0x02401021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x184 */
+typedef struct { u8 pad0; u8 unk1; u8 pad2[2]; void *unk4; } A0_801A0000;
+typedef struct { u8 pad0[8]; u8 *unk8; u8 pad1[0x10 - 0xC]; u8 unk10, unk11; } P_801A0000;
+typedef struct {
+    u8 pad[0xC];
+    void *unkC;
+    u8 pad2[0x29 - 0x10];
+    u8 unk29;
+    u8 pad3[0x2D - 0x2A];
+    u8 unk2D;
+    u8 pad4[0x58 - 0x2E];
+    u16 unk58;
+    u8 pad5[0x5A - 0x5A];
+    u16 unk5A;
+} B_801A0000;
+
+extern u8 D_801C9DE4[], D_801C9D14[], D_801A85B8[], D_801A8F44[], D_801B0F44[];
+extern u8 D_801C9F64[], D_801C9DF4[], D_801CA974[], D_801C9F74[];
+extern u8 D_801D0104[], D_801CA984[], D_801D61F4[], D_801D0114[];
+extern u8 D_801C9CF4[], D_801C9BB4[];
+extern u8 *D_801C9D08, *D_801C9D0C;
+extern void *func_801A0934(void *, void *, s32, void *);
+extern void func_801A5A00(void);
+
+void *func_801A0000(A0_801A0000 *arg0) {
+    u8 temp_s1;
+    void *temp_v0;
+
+    temp_s1 = *((P_801A0000 *)arg0->unk4)->unk8;
+    func_800B2A00(D_801C9DE4, D_801C9D14, 100, 2);
+    temp_v0 = func_801A0934(D_801C9DE4, &func_801A5A00, 100, 0);
+    ((B_801A0000 *)temp_v0)->unkC = arg0;
+    ((B_801A0000 *)temp_v0)->unk2D = temp_s1;
+    ((B_801A0000 *)temp_v0)->unk5A = ((P_801A0000 *)arg0->unk4)->unk10;
+    ((B_801A0000 *)temp_v0)->unk58 = ((P_801A0000 *)arg0->unk4)->unk11;
+    if (!(arg0->unk1 & 1)) {
+        func_800C3BE0(D_801A85B8);
+        func_800BB084(D_801A8F44);
+    }
+    D_801C9D08 = D_801A8F44;
+    D_801C9D0C = D_801B0F44;
+    func_800B2A00(D_801C9F64, D_801C9DF4, 0x5C, 4);
+    func_800B2A00(D_801CA974, D_801C9F74, 0x40, 0x28);
+    func_800B2A00(D_801D0104, D_801CA984, 0x70, 0xC8);
+    func_800B2A00(D_801D61F4, D_801D0114, 0x7C, 0xC8);
+    func_800B2A00(D_801C9CF4, D_801C9BB4, 0x50, 4);
+    return D_801C9DE4;
+}
+
 
 extern s32 D_801C9D04;
 
