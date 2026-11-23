@@ -40,12 +40,38 @@ s32 func_80190370(s16 arg0) {
     return ((*(s16 *)((s8 *)(D_801A44D0) + (0x42))) < arg0) ^ 1;
 }
 
-__asm__(".globl func_80190390\nfunc_80190390:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801D\n\t.word 0xA2024F20\n\t.word 0x0C0083E1\n\t.word 0x26104F20\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801D\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC624F34\n\t.word 0x3C03801D\n\t.word 0x24020014\n\t.word 0xAC624F38\n\t.word 0x3C03801D\n\t.word 0x24020003\n\t.word 0xAC624F3C\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
-
+extern u8 *getMenuString(s32 stringId);
 extern u8 D_801D4F20[];
 extern s32 D_801D4F34;
 extern s32 D_801D4F38;
 extern s32 D_801D4F3C;
+
+void func_80190390(void) {
+    u8 temp;
+
+    D_801D4F20[0] = getMenuString(11)[1];
+    D_801D4F20[1] = getMenuString(11)[2];
+    D_801D4F20[2] = getMenuString(11)[3];
+    D_801D4F20[3] = getMenuString(11)[4];
+    D_801D4F20[4] = getMenuString(11)[5];
+    D_801D4F20[5] = getMenuString(11)[6];
+    D_801D4F20[6] = getMenuString(11)[7];
+    D_801D4F20[7] = getMenuString(11)[8];
+    D_801D4F20[8] = getMenuString(11)[9];
+    D_801D4F20[9] = getMenuString(11)[10];
+    D_801D4F20[10] = getMenuString(11)[11];
+    D_801D4F20[11] = getMenuString(11)[12];
+    D_801D4F20[12] = getMenuString(11)[13];
+    D_801D4F20[13] = getMenuString(11)[14];
+    D_801D4F20[14] = getMenuString(11)[15];
+    temp = getMenuString(11)[16];
+    D_801D4F20[16] = 0;
+    D_801D4F34 = 10;
+    D_801D4F38 = 20;
+    D_801D4F3C = 3;
+    D_801D4F20[15] = temp;
+}
+
 extern s32 func_8002C56C(s32, s32, s32, s32, u8 *, s32);
 
 void func_801904E0(u32 arg0) {
