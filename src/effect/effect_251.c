@@ -35,7 +35,55 @@ void func_801A0000(void) {
 
 __asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801B\n\t.word 0x3C05801A\n\t.word 0x24842CEC\n\t.word 0xAFBF0014\n\t.word 0x0C02CAA1\n\t.word 0x24A5096C\n\t.word 0x3C0496F9\n\t.word 0x34846F97\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x02038023\n\t.word 0x02040018\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.word 0xA4400022\n\t.word 0x00003012\n\t.word 0x00061883\n\t.word 0xA4430020\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 
-__asm__(".globl func_801A0088\nfunc_801A0088:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8622000E\n\t.word 0x9623000E\n\t.word 0x18400008\n\t.word 0x3C02801A\n\t.word 0x8C427274\n\t.word 0x00000000\n\t.word 0x1440004E\n\t.word 0x00001021\n\t.word 0x2462FFFF\n\t.word 0x0806807B\n\t.word 0xA622000E\n\t.L801A00C8:\n\t.word 0x96260020\n\t.word 0x26240010\n\t.word 0x00063400\n\t.word 0x00062C03\n\t.word 0x000634C3\n\t.word 0x0C0325B9\n\t.word 0x00063023\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x24040005\n\t.word 0x0C03252E\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x24060002\n\t.word 0xAC820000\n\t.word 0x9623000C\n\t.word 0x24020004\n\t.word 0xA0820020\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x24020010\n\t.word 0xA4820024\n\t.word 0x24020009\n\t.word 0x3C10801B\n\t.word 0x8E072724\n\t.word 0x24A50044\n\t.word 0x00431023\n\t.word 0x0C032784\n\t.word 0xA4820004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE022724\n\t.word 0x3C02801A\n\t.word 0x8C427274\n\t.word 0x00000000\n\t.word 0x14400026\n\t.word 0x00001021\n\t.word 0x9626000C\n\t.word 0x96230010\n\t.word 0x96250018\n\t.word 0x24C6FFFF\n\t.word 0x00061382\n\t.word 0x00A02021\n\t.word 0x00651821\n\t.word 0xA6230010\n\t.word 0x00041C00\n\t.word 0x00031D03\n\t.word 0x00832023\n\t.word 0x96230012\n\t.word 0x9625001A\n\t.word 0x30420002\n\t.word 0xA6240018\n\t.word 0xA626000C\n\t.word 0x00A02021\n\t.word 0x00651821\n\t.word 0xA6230012\n\t.word 0x00041C00\n\t.word 0x00031D03\n\t.word 0x00832021\n\t.word 0xA624001A\n\t.word 0x9624001C\n\t.word 0x96230014\n\t.word 0x00802821\n\t.word 0x00641821\n\t.word 0xA6230014\n\t.word 0x00051C00\n\t.word 0x00031D03\n\t.word 0x96240020\n\t.word 0x00A32823\n\t.word 0xA625001C\n\t.word 0x2484FFC0\n\t.word 0x0806807C\n\t.word 0xA6240020\n\t.L801A01EC:\n\t.word 0x00001021\n\t.L801A01F0:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x180 */
+typedef struct { s16 vx, vy, vz; } Vec3_0088;
+typedef struct { u8 pad0[0xC]; u16 frame; s16 delay; Vec3_0088 pos; u16 pad16; Vec3_0088 vel; u16 pad1E; s16 scale; } func_801A0088_ent;
+typedef struct { void *anim; u16 frame; u8 pad06[0x1A]; u8 clutRow[4]; u16 flags; u8 pad26[0x1E]; u32 ot[1]; } func_801A0088_prim;
+
+
+s32 func_801A0088(func_801A0088_ent *ember) {
+    func_801A0088_prim *prim;
+    void *head;
+    u32 frame;
+    extern func_801A0088_prim *func_800B3698__0088(s32) __asm__("func_800B3698");
+    extern void *func_800C94B8(s32);
+    extern void func_800C96E4(void *, s16, s32);
+    extern void func_800B36B8(s32);
+    extern void *func_800C9E10(void *, void *, s32, void *);
+    extern s32 D_801A7274__0088 __asm__("D_801A7274");
+    extern u32 D_801B2724__0088 __asm__("D_801B2724");
+    extern void *D_800FA5E8__0088 __asm__("D_800FA5E8");
+
+    if (ember->delay > 0) {
+        if (D_801A7274__0088) {
+            return 0;
+        }
+        ember->delay--;
+    } else {
+        func_800C96E4(&ember->pos, ember->scale, -(ember->scale >> 3));
+        prim = func_800B3698__0088(0xB4);
+        prim->anim = func_800C94B8(5);
+        prim->frame = 9 - ember->frame;
+        prim->clutRow[0] = 4;
+        prim->flags = 0x10;
+        head = (void *)D_801B2724__0088;
+        D_801B2724__0088 = (s32)func_800C9E10(prim, ((func_801A0088_prim *)D_800FA5E8__0088)->ot, 2, head);
+        func_800B36B8(0xB4);
+        if (D_801A7274__0088) {
+            return 0;
+        }
+        frame = ember->frame - 1;
+        ember->pos.vx += ember->vel.vx;
+        ember->vel.vx -= ember->vel.vx >> 4;
+        ember->frame = frame;
+        ember->pos.vy += ember->vel.vy;
+        ember->vel.vy += ember->vel.vy >> 4;
+        ember->pos.vz += ember->vel.vz;
+        ember->vel.vz -= ember->vel.vz >> 4;
+        ember->scale -= 0x40;
+        return (frame >> 14) & 2;
+    }
+    return 0;
+}
 
 typedef struct {
     /* 0x00 */ u8 pad00[0xC];
