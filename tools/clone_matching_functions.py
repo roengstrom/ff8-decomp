@@ -96,11 +96,32 @@ def decode_asm_string(literal: str) -> str:
             i += 1
     return ''.join(out)
 
+LO_PAIR_MAX_GAP = 4
+
+
+def clobbers_register(val: int, reg: int) -> bool:
+    """Whether an instruction writes general register `reg` or leaves the block."""
+    op = (val >> 26) & 0x3F
+    if op == 0:
+        funct = val & 0x3F
+        if funct in (0x08, 0x09):  # jr / jalr
+            return True
+        if val == 0:  # nop
+            return False
+        return ((val >> 11) & 0x1F) == reg
+    if op in (OPCODE_J, OPCODE_JAL) or 0x04 <= op <= 0x07:
+        return True
+    if 0x28 <= op <= 0x2E:  # stores
+        return False
+    return ((val >> 16) & 0x1F) == reg
+
+
 def normalize_blob(words: list[str]) -> tuple[tuple[str, ...], list[Reloc]]:
     """Normalize a blob: mask calls, absolute jumps and symbol address pairs."""
     signature: list[str] = []
     relocs: list[Reloc] = []
-    pending_hi: int | None = None
+    # (register, address value, instructions since the lui)
+    pending_hi: tuple[int, int, int] | None = None
     for i, w in enumerate(words):
         m = HEX_WORD_RE.match(w)
         if m:
@@ -117,20 +138,27 @@ def normalize_blob(words: list[str]) -> tuple[tuple[str, ...], list[Reloc]]:
                 relocs.append(Reloc(i, kind, f'0x{addr:08X}'))
                 pending_hi = None
             elif op == 0x0F and rt != 0 and 0x8000 <= imm <= 0x80FF:
-                # lui of a typical symbol address; pair with the next use
+                # lui of a typical symbol address; pair with the first later use
+                value = (imm << 16) | (imm << 16 >> 31)
                 signature.append(f'R{len(relocs)}')
-                relocs.append(Reloc(i, 'hi', f'0x{(imm << 16) | (imm << 16 >> 31):08X}'))
-                pending_hi = rt
-            elif pending_hi is not None and (rs == pending_hi or (op == 0x09 and rs == 0)):
+                relocs.append(Reloc(i, 'hi', f'0x{value:08X}'))
+                pending_hi = (rt, value, 0)
+            elif (pending_hi is not None and pending_hi[2] <= LO_PAIR_MAX_GAP
+                  and (rs == pending_hi[0] or (op == 0x09 and rs == 0))):
                 signature.append(f'R{len(relocs)}')
-                lo = imm if op != 0x23 else imm  # addiu / lw / sw / lh / ...
-                base = int(relocs[-1].value, 16) & 0xFFFF0000
+                lo = imm
+                base = pending_hi[1] & 0xFFFF0000
                 addr = base + (lo if lo < 0x8000 else lo - 0x10000)
                 relocs.append(Reloc(i, 'lo', f'0x{addr & 0xFFFFFFFF:08X}'))
                 pending_hi = None
             else:
                 signature.append(sig)
-                pending_hi = None
+                if pending_hi is not None:
+                    reg, value, gap = pending_hi
+                    if clobbers_register(val, reg) or gap >= LO_PAIR_MAX_GAP:
+                        pending_hi = None
+                    else:
+                        pending_hi = (reg, value, gap + 1)
         elif w.startswith('LABEL@'):
             # Local labels mark positions between instructions, not words; the
             # disassembled C signature has no corresponding token.
