@@ -180,7 +180,7 @@ func_801A0124_prim *func_801A0124(func_801A0124_arg0 *s, u32 *ot, s32 otShift, f
                         reject |= EFFECT_CLIP_X2;
                     }
                     if (prim->y0 >= EFFECT_EMIT_CLIP_Y) {
-                        reject = EFFECT_CLIP_Y0;
+                        reject |= EFFECT_CLIP_Y0;
                     }
                     if (prim->y1 >= EFFECT_EMIT_CLIP_Y) {
                         reject |= EFFECT_CLIP_Y1;
