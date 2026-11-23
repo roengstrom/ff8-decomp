@@ -7,6 +7,8 @@
 #include "psxsdk/libgte.h"
 #include "psxsdk/libc.h"
 
+extern void effectReleaseWait(EffectEntity *entity);
+
 typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
@@ -157,7 +159,23 @@ __asm__(".globl func_801ADCE0\nfunc_801ADCE0:\n\t.word 0x27BDFF88\n\t.word 0xAFB
 void func_801ADD58(void) {
 }
 
-__asm__(".globl func_801ADD60\nfunc_801ADD60:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF0024\n\t.word 0x2446E560\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068310\n\t.word 0x02002021\n\t.word 0x0806B77B\n\t.word 0x24020002\n\t.L801ADDE8:\n\t.word 0x00001021\n\t.L801ADDEC:\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
+s32 func_801ADD60(EffectEntity *entity) {
+    typedef void (*Handler)(EffectEntity *);
+    typedef struct { Handler f0, f1, f2; } HandlerTable;
+    extern HandlerTable D_801AE560;
+    HandlerTable t = D_801AE560;
+
+    ((Handler *)&t)[entity->pc](entity);
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        effectReleaseWait(entity);
+        return 2;
+    }
+    return 0;
+}
 
 void func_801ADE00(u8 *arg0) {
     extern u8 D_801AEF64[];
