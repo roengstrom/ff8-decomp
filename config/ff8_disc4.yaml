@@ -18,6 +18,7 @@ defaults:
     asm_path: asm_disc4/ovl/{name}
     src_path: src/{name}
     build_path: build_disc4/ovl/{name}
+    asset_path: build_disc4/assets
     # Linker
     ld_script_path: build_disc4/splat/{name}.ovl.ld
     ld_dependencies: true
