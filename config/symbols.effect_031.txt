@@ -167,4 +167,6 @@ func_801ACECC = 0x801ACECC; // type:func
 func_801ACEE0 = 0x801ACEE0; // type:func
 func_801ACEF4 = 0x801ACEF4; // type:func
 func_801ACF18 = 0x801ACF18; // type:func
+D_801EB100 = 0x801EB100; // type:SVECTOR size:0x8
+D_801EB104 = 0x801EB104; // type:s16 size:0x2
 D_801EB3E8 = 0x801EB3E8; // type:u32 size:0x4
