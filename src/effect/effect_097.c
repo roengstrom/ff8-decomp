@@ -335,7 +335,53 @@ void func_80190D8C(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_80190DB4\nfunc_80190DB4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB00010\n\t.word 0xAFBF0018\n\t.word 0x0C02CAA1\n\t.word 0x00E08021\n\t.word 0x00403821\n\t.word 0x14E00003\n\t.word 0x2626FFF4\n\t.word 0x080643CA\n\t.word 0x00001021\n\t.L80190DE4:\n\t.word 0x04C10002\n\t.word 0x24E4000C\n\t.word 0x24C60003\n\t.L80190DF0:\n\t.word 0x00063083\n\t.word 0x18C00006\n\t.word 0x00001821\n\t.L80190DFC:\n\t.word 0xAC800000\n\t.word 0x24630001\n\t.word 0x0066102A\n\t.word 0x1440FFFC\n\t.word 0x24840004\n\t.L80190E10:\n\t.word 0x16000005\n\t.word 0x00000000\n\t.word 0xACE00018\n\t.word 0xACE00014\n\t.word 0x080643C9\n\t.word 0xACE70010\n\t.L80190E28:\n\t.word 0x8E020014\n\t.word 0x00000000\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x08064391\n\t.word 0xACE70014\n\t.L80190E40:\n\t.word 0xACE20014\n\t.L80190E44:\n\t.word 0xACF00018\n\t.word 0x8E020010\n\t.word 0x00000000\n\t.word 0xACE20010\n\t.word 0x8E02000C\n\t.word 0x00000000\n\t.word 0xACE2000C\n\t.word 0x8A02001F\n\t.word 0x9A02001C\n\t.word 0x8A030023\n\t.word 0x9A030020\n\t.word 0xA8E2001F\n\t.word 0xB8E2001C\n\t.word 0xA8E30023\n\t.word 0xB8E30020\n\t.word 0x9202002A\n\t.word 0x00000000\n\t.word 0xA0E2002A\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0xA0E2002B\n\t.word 0x9202002E\n\t.word 0x00000000\n\t.word 0xA0E2002E\n\t.word 0x9202002F\n\t.word 0x00000000\n\t.word 0xA0E2002F\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020028\n\t.word 0x90E3002A\n\t.word 0x8CE4000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x8C830004\n\t.word 0x90E4002A\n\t.word 0x00431021\n\t.word 0x00041880\n\t.word 0x90420000\n\t.word 0x00641821\n\t.word 0xA0E2002C\n\t.word 0x8CE2000C\n\t.word 0x00031880\n\t.word 0x8C420004\n\t.word 0x90E4002B\n\t.word 0x00621821\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x8C630008\n\t.word 0x000210C0\n\t.word 0x00431021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0xA0E2002D\n\t.L80190F24:\n\t.word 0x00E01021\n\t.L80190F28:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x18C */
+extern void *func_800B2A84__cspawn(void *pool, void *task) __asm__("func_800B2A84");
+extern void *func_80190DB4__cspawn(void *pool, void *task, s32 stride,
+                      EffectEntity *owner) __asm__("func_80190DB4");
+
+void *func_80190DB4__cspawn(void *pool, void *task, s32 stride,
+                      EffectEntity *owner) {
+    EffectEntity *node = func_800B2A84__cspawn(pool, task);
+    s32 *clear;
+    s32 words;
+    s32 i;
+
+    if (node == NULL) {
+        return NULL;
+    }
+    clear = (s32 *)&node->animSet;
+    stride = stride - 0xC;
+    words = stride / 4;
+    for (i = 0; i < words; i++) {
+        *clear = 0;
+        clear++;
+    }
+    if (owner == NULL) {
+        node->unk018 = NULL;
+        node->unk014 = NULL;
+        /* A root drives its own geometry, so it is its own model. */
+        node->unk010 = (EffectModel *)node;
+    } else {
+        if (owner->unk014 == NULL) {
+            node->unk014 = (EffectModel *)node;
+        } else {
+            node->unk014 = owner->unk014;
+        }
+        node->unk018 = owner;
+        node->unk010 = owner->unk010;
+        node->animSet = owner->animSet;
+        node->pos = owner->pos;
+        node->unk02A = owner->unk02A;
+        node->unk02B = owner->unk02B;
+        node->unk02E = owner->unk02E;
+        node->unk02F = owner->unk02F;
+        owner->wait++;
+        node->unk02C = node->animSet->anims[node->unk02A].unk000;
+        node->unk02D =
+            node->animSet->anims[node->unk02A].parts[node->unk02B].unk000;
+    }
+    return node;
+}
 
 void func_80190F40(EffectEntity *entity) {
     BattleEffectSlot *slot = &D_800EF2D0[entity->unk02D];
