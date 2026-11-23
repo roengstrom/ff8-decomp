@@ -132,8 +132,9 @@ def normalize_blob(words: list[str]) -> tuple[tuple[str, ...], list[Reloc]]:
                 signature.append(sig)
                 pending_hi = None
         elif w.startswith('LABEL@'):
-            pos = w[len('LABEL@'):]
-            signature.append(f'L@{pos}')
+            # Local labels mark positions between instructions, not words; the
+            # disassembled C signature has no corresponding token.
+            continue
         else:
             signature.append(f'R{len(relocs)}')
             relocs.append(Reloc(i, 'sym', w))
