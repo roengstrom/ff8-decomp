@@ -6,2124 +6,2124 @@ entries:
 - path: data/eng/battle/ovl/battle.ovl
   sector: 130883
   size: 347208
-  sha1: 0d5ea4330aeab37af4b2c1eaf5a1b2bf1dbe1db8
+  sha1: 5854bbfb623f68d86bccb82c1eaf0d7bb22b31b9
 - path: data/eng/battle/ovl/battle_render.ovl
   sector: 130843
   size: 80376
-  sha1: 9cf67d8d045aabb9446036222d9505a83b138998
+  sha1: 9d7ba56886ac83bce78e89e14f64d3005cee3d41
 - path: data/eng/battle/ovl/mag001.ovl
-  sector: 128263
+  sector: 160997
   size: 37689
-  sha1: c784a1f9b1adbb0f87ce20fcbcb886a468bce12d
+  sha1: 210ac7173eea9b9e11930c36445e5034772458ed
 - path: data/eng/battle/ovl/mag002.ovl
-  sector: 128282
+  sector: 161016
   size: 56462
-  sha1: c977f50731aeb6bb539e57a4f2260a55423383b3
+  sha1: 432f6876567ab5ae79955d8385637be336e8880c
 - path: data/eng/battle/ovl/mag003.ovl
-  sector: 128310
+  sector: 161044
   size: 56272
-  sha1: 3dc63fc6cbc935e72601510593cd1880076d3d56
+  sha1: 592b863319630e1d24703a59c20e60ad408f6106
 - path: data/eng/battle/ovl/mag004.ovl
-  sector: 128338
+  sector: 161072
   size: 66643
-  sha1: 97bdfc66483321e85ce1ce08badf1511220aa471
+  sha1: d7123ea46a98c1fb0a50dcd2621fe4324ca6807f
 - path: data/eng/battle/ovl/mag005.ovl
-  sector: 128371
+  sector: 161105
   size: 43381
-  sha1: 68a6d0f8210bd2d278be9e07358a8e1df98ae5f8
+  sha1: 20ab476e03a6b25d4b6dd27ec8910dd714e2d3da
 - path: data/eng/battle/ovl/mag006.ovl
-  sector: 128393
+  sector: 161127
   size: 139715
-  sha1: 3d38b76aa6d942d45a13459dcfcffc7d54e63fe6
+  sha1: da6ff7700b40bf97c7c4937a276411aa66254b89
 - path: data/eng/battle/ovl/mag007.ovl
-  sector: 128462
+  sector: 161196
   size: 100398
-  sha1: 9a5cd8cf2d4d8d24a57d19ff995c59700a2068e3
+  sha1: df63f9355b53481cd2c677b660dbe1cad3737d69
 - path: data/eng/battle/ovl/mag008.ovl
-  sector: 128512
+  sector: 161246
   size: 185252
-  sha1: 41c284c28069ab9b4769d64185f2b6cedb41a975
+  sha1: dd00cc531a98ecd2b3b5be37ca59f1cecc9c42b4
 - path: data/eng/battle/ovl/mag009.ovl
-  sector: 128603
+  sector: 161337
   size: 123941
-  sha1: 9b543773e6bf0a165fe7c4d0e422d566c7e982fd
+  sha1: dcafe60232cdc38a4f8d4269f2847cbed8fe107b
 - path: data/eng/battle/ovl/mag010.ovl
-  sector: 128664
+  sector: 161398
   size: 150059
-  sha1: 2fbbf5a1307cfe611cd331e23f80c47f3aad0551
+  sha1: 8ba3f55bd3ba748e8089618aaf4bc035d5343b5d
 - path: data/eng/battle/ovl/mag011.ovl
-  sector: 128738
+  sector: 161472
   size: 98916
-  sha1: cf4259f22f3f8427d2e57cb3921e5a7069e78ded
+  sha1: a621ac809fc5d0fa19ea39396b70a3906e74ebef
 - path: data/eng/battle/ovl/mag012.ovl
-  sector: 128787
+  sector: 161521
   size: 88543
-  sha1: e80834c39db1287b16de3aa4feb005fa587a2c64
+  sha1: eb17bee9188afdcb9963eedaaaf9f51b581c1fcb
 - path: data/eng/battle/ovl/mag013.ovl
-  sector: 128831
+  sector: 161565
   size: 69138
-  sha1: f6f90a73b5dc18e4b0aec8ea467c88ad7af50862
+  sha1: ef4fafcc3ae3b7c7b5cc776728d781030160579f
 - path: data/eng/battle/ovl/mag014.ovl
-  sector: 128865
+  sector: 161599
   size: 183455
-  sha1: 9385a73faf1e00d046e3b9473707a33de75e3cdf
+  sha1: 7359957a3fe744daa91f39f2b265377996c4864e
 - path: data/eng/battle/ovl/mag015.ovl
-  sector: 128955
+  sector: 161689
   size: 91416
-  sha1: 3ef3262755da779822c0ff8be849d7f88473b372
+  sha1: 5bcf83c9a70e922dd5134a8685d868e0fc6e88e0
 - path: data/eng/battle/ovl/mag016.ovl
-  sector: 129000
+  sector: 161734
   size: 98427
-  sha1: 52c217d1de5452dd4462dac16f51428b5687dd1a
+  sha1: 0dade53f1ca36eabf3fd8f8f351778531add280e
 - path: data/eng/battle/ovl/mag017.ovl
-  sector: 129049
+  sector: 161783
   size: 62291
-  sha1: 12170a4aabb5c0e56a6c3418c5cec5a253692c18
+  sha1: 253d3d8c121c32c91f34b79f3293606d390dcd95
 - path: data/eng/battle/ovl/mag018.ovl
-  sector: 129080
+  sector: 161814
   size: 112125
-  sha1: 91c67de5149ac0f428158f548e05ec44d2fd6d19
+  sha1: f0807032c5221d09c5067ab5ed6de60178fa955d
 - path: data/eng/battle/ovl/mag019.ovl
-  sector: 129135
+  sector: 161869
   size: 98236
-  sha1: b48ac3afd8a6e86aeefa373042f563787f7bde70
+  sha1: 2861e341b285c9304f2b52c3691065ad9970dc11
 - path: data/eng/battle/ovl/mag020.ovl
-  sector: 129183
+  sector: 161917
   size: 61652
-  sha1: 4d7f0a7d6c12e9c778633472b70d4f3eb72fa81b
+  sha1: 41456c2e71024a5757967fea2ec7a6fe69d8d9c0
 - path: data/eng/battle/ovl/mag021.ovl
-  sector: 129214
+  sector: 161948
   size: 65514
-  sha1: e074f82542df180bbe39b7a06bcccfda02a9f4bd
+  sha1: 14d14ee74640fc28e7a95e125508aa1d61b2b1cd
 - path: data/eng/battle/ovl/mag022.ovl
-  sector: 129246
+  sector: 133613
   size: 127198
-  sha1: 6da842deaf8ae917c66d7fd3ee2c266f492852d3
+  sha1: 1727d9cfef94fde77d58d03c975df94dd24cea83
 - path: data/eng/battle/ovl/mag023.ovl
-  sector: 129309
+  sector: 162043
   size: 145236
-  sha1: 97810b2e372aac6259aacb0c6a4f0403581116e1
+  sha1: 7c49f880b539920764a5a98300613f8b9343cc34
 - path: data/eng/battle/ovl/mag024.ovl
-  sector: 129380
+  sector: 162114
   size: 107989
-  sha1: 52b4c67aa2a72fc8389f028ed662d6fc07dc2828
+  sha1: 76aaa65271a0f90fc72640a7872fe5ba5c8e2e62
 - path: data/eng/battle/ovl/mag025.ovl
-  sector: 129433
+  sector: 162167
   size: 91522
-  sha1: f6ea643bab67a81db003a5ab4e208a803260ca43
+  sha1: cb92d2006056df6f5d6db83a7b11e255b96c196f
 - path: data/eng/battle/ovl/mag026.ovl
-  sector: 129478
+  sector: 162212
   size: 79359
-  sha1: 4c168d320c6768fd0c2a441f9caacd7828518293
+  sha1: c4c76cc085d506413ff734d888d1c07569b67b58
 - path: data/eng/battle/ovl/mag027.ovl
-  sector: 129517
+  sector: 162251
   size: 91384
-  sha1: e8fac9566419fc897eaa7d2b476dbb6db090b6be
+  sha1: 6199aad896433097e063895a4cd5c412f04f2188
 - path: data/eng/battle/ovl/mag028.ovl
-  sector: 129562
+  sector: 162296
   size: 115355
-  sha1: 96a3375261376cc4e8f6aef7a6d741afb5009ae3
+  sha1: 698c39955456dde87947f47119fc4e59e7401a08
 - path: data/eng/battle/ovl/mag029.ovl
-  sector: 129619
+  sector: 162353
   size: 83354
-  sha1: c6ec9e12e4e644505f1e7ab22858c47eb91af63e
+  sha1: d0611ecbe19aabadd7bf991bd166d7f3519b74fb
 - path: data/eng/battle/ovl/mag030.ovl
-  sector: 129660
+  sector: 162394
   size: 99307
-  sha1: b65adcd34eb6c63821310d202e3b8205fdacaf8e
+  sha1: 1b671c060bf5e8242d323151a0b09cd7db144325
 - path: data/eng/battle/ovl/mag031.ovl
-  sector: 129709
+  sector: 162443
   size: 130460
-  sha1: de0032e3c0cb216f5a521ae9bb78258a74ff30e8
+  sha1: 84f39f4ff3f2cc3fac7826f21da2e58e65c9ae53
 - path: data/eng/battle/ovl/mag032.ovl
-  sector: 129773
+  sector: 162507
   size: 71851
-  sha1: 9b102507c69cc6ac55f247a911b9fa55a31402e4
+  sha1: 97ea38ff4f5ed611254c2cd911dd346b5c0a5eb5
 - path: data/eng/battle/ovl/mag033.ovl
-  sector: 129809
+  sector: 162543
   size: 92119
-  sha1: 2555dfa3c331e625ae83fa2730d28aa8ee17fa8f
+  sha1: 58fa415247bcd1b6787be9ebda7948555bcfcde2
 - path: data/eng/battle/ovl/mag034.ovl
-  sector: 129854
+  sector: 162588
   size: 81585
-  sha1: defe031c04b35481e30a4895220bf0cd9febd27f
+  sha1: 99b9c68ae1f713d870bab0f73e07799b2af8db50
 - path: data/eng/battle/ovl/mag035.ovl
-  sector: 129894
+  sector: 162628
   size: 44226
-  sha1: 7da07b030a6460dcb9bd073511d221dfcff90077
+  sha1: 102436a1881c024cc83d2ecf9454fbf6d008449d
 - path: data/eng/battle/ovl/mag036.ovl
-  sector: 129916
+  sector: 162650
   size: 130148
-  sha1: e3c1159ec862c8e6dac8926f36b3ed18d33902e9
+  sha1: 83becd74db5fb0f0ba5d3bfc35af7389c8a72647
 - path: data/eng/battle/ovl/mag037.ovl
-  sector: 129980
+  sector: 162714
   size: 110484
-  sha1: c3c548ef09f2b37978cd35d86efc9ae56f65d300
+  sha1: fa30f2608cd73fbfdb5b3b9a9c1435d009823714
 - path: data/eng/battle/ovl/mag038.ovl
-  sector: 130034
+  sector: 162768
   size: 86685
-  sha1: 3e71d13519b51faa0a9ff1c37c07e9a006aef7f9
+  sha1: b43fd430beeb4d289a40433870dca12fd06657a6
 - path: data/eng/battle/ovl/mag039.ovl
-  sector: 130077
+  sector: 162811
   size: 109368
-  sha1: 88ee50529b2d0451e4aa1fbd2ec57a7c30aae145
+  sha1: 10e884479acb5edb851d8386616e79f02198eb3b
 - path: data/eng/battle/ovl/mag040.ovl
-  sector: 130131
+  sector: 162865
   size: 72872
-  sha1: 0d9bb96db5d338b13a4854874eeb56e82d79b4a1
+  sha1: e6f4867dce3cfb7f617ce8eabbac921af49c0e08
 - path: data/eng/battle/ovl/mag041.ovl
-  sector: 130167
+  sector: 162901
   size: 94439
-  sha1: 627c9edb2752c989a0a36faf0cfca6623de35968
+  sha1: 5b9c0249aca2603317a46e41b66795cb738e4626
 - path: data/eng/battle/ovl/mag042.ovl
-  sector: 130214
+  sector: 162948
   size: 125631
-  sha1: cab0cc37bbbfcc8c0deca24bf5d5122cf07adaa4
+  sha1: 78d02df894250620757105fcc3e01d041fae1f7d
 - path: data/eng/battle/ovl/mag043.ovl
-  sector: 130276
+  sector: 163010
   size: 68737
-  sha1: 5d6727defe661dd2ea718fd9c540bc45d3ccc32e
+  sha1: a5811a665e74f0282f9746e92887604ffe66098c
 - path: data/eng/battle/ovl/mag044.ovl
-  sector: 130310
+  sector: 163044
   size: 161872
-  sha1: 20673c0bda0ad72245ee2c1892c4c16c08ea8ac4
+  sha1: fdde4f3d39e1e075d887b688286020c5b75e82bf
 - path: data/eng/battle/ovl/mag045.ovl
-  sector: 130390
+  sector: 163124
   size: 114318
-  sha1: 3306fdfc130a869bcb007468691f9c73e62b2d56
+  sha1: 7fffc368e66ab87c3e83c521ea0b18ee38a076f7
 - path: data/eng/battle/ovl/mag046.ovl
-  sector: 130446
+  sector: 163180
   size: 125687
-  sha1: b6939e6320cd8dd407c7ba96574c956e2054118f
+  sha1: d6a65f35267f765a5c15276f08c8ab5abcf8532a
 - path: data/eng/battle/ovl/mag047.ovl
-  sector: 130508
+  sector: 163242
   size: 128225
-  sha1: 5983c98b3c37d1c695c00c54d7d77ba8d470ecf6
+  sha1: 4c67bd2150e86167740b533c8ee1a3b07aa902ec
 - path: data/eng/battle/ovl/mag048.ovl
-  sector: 130571
+  sector: 163305
   size: 146367
-  sha1: eed7ba952674889a4defe241d67afd0f490ccfae
+  sha1: 99bd8f9b72a1195636dbb904e4ba110aee486f59
 - path: data/eng/battle/ovl/mag049.ovl
-  sector: 130643
+  sector: 163377
   size: 82939
-  sha1: 9661a1a71d9b6a273bfd5b72f1b1b188239f5c47
+  sha1: ffa2e854837af5743e8eb6b60e8a750a85eb6b24
 - path: data/eng/battle/ovl/mag050.ovl
-  sector: 130684
+  sector: 160997
   size: 37689
-  sha1: 5c0498730438915ad7063a3e3419e572a7cbc6c3
+  sha1: 210ac7173eea9b9e11930c36445e5034772458ed
 - path: data/eng/battle/ovl/mag051.ovl
-  sector: 130703
+  sector: 162167
   size: 91522
-  sha1: a7afd74c61b5851bd74a3959f061f9f961c28542
+  sha1: cb92d2006056df6f5d6db83a7b11e255b96c196f
 - path: data/eng/battle/ovl/mag052.ovl
-  sector: 130748
-  size: 114990
-  sha1: 4199e21b193951d9ace4238eabed823ef2e7dcbb
+  sector: 133122
+  size: 114991
+  sha1: c96b6f6e03fcb95c2adae7738f615758d851d4b4
 - path: data/eng/battle/ovl/mag053.ovl
-  sector: 130805
+  sector: 163539
   size: 66950
-  sha1: a0e8c0df5af8c0d9c0357fc363665edeebdeffaa
+  sha1: c99245c102854d141bab77bf98e9e54dc754ba96
 - path: data/eng/battle/ovl/mag054.ovl
-  sector: 130838
+  sector: 163572
   size: 77611
-  sha1: c9fd74811cf578f5c7f54c5d10af5e08c9ecb10f
+  sha1: 50bb593c4a477ecae21a74433186d50e2d7772c4
 - path: data/eng/battle/ovl/mag055.ovl
-  sector: 130876
+  sector: 163610
   size: 109903
-  sha1: f836807974d61fa40f81f1fe42d76e6a7cf58ba4
+  sha1: 8bc536b760e6105d682adfe8f5be04d973daf44d
 - path: data/eng/battle/ovl/mag056.ovl
-  sector: 130930
+  sector: 162811
   size: 109368
-  sha1: db3a06420660b0a960d1f6ed0390c6a0edece901
+  sha1: 10e884479acb5edb851d8386616e79f02198eb3b
 - path: data/eng/battle/ovl/mag057.ovl
-  sector: 130984
+  sector: 163718
   size: 113591
-  sha1: 997f8af0cdd88d45014e37fbcd8a5f18b0379db2
+  sha1: a4236bbb9dd3711bd96f3cb8afd949b0ba1bfde4
 - path: data/eng/battle/ovl/mag058.ovl
-  sector: 131040
+  sector: 163774
   size: 100526
-  sha1: 41a6e9f19a21c1cbc7d7114ba1454001eb7c2cd2
+  sha1: 0322ee61d543428f88bebcc24d20f61ba7122951
 - path: data/eng/battle/ovl/mag059.ovl
-  sector: 131090
+  sector: 163824
   size: 100534
-  sha1: 88a956017697426440a17c215f1e487441e46d59
+  sha1: b67144c7224ec5238e12f719249cc39e56a08dd7
 - path: data/eng/battle/ovl/mag060.ovl
-  sector: 131140
+  sector: 163874
   size: 142066
-  sha1: f2e35819d440edfe654b55ccece0b2b95d1f07cf
+  sha1: 9ae47ccb035caae3dd7153318e87bf6ecfacbde5
 - path: data/eng/battle/ovl/mag061.ovl
-  sector: 131210
+  sector: 163944
   size: 99787
-  sha1: b1a64c3a720d3e893a7cca068fd5c9a58d921d61
+  sha1: cebb72e5e87df202aaad373ad11f68b8f261a6ee
 - path: data/eng/battle/ovl/mag062.ovl
-  sector: 131259
+  sector: 163993
   size: 193438
-  sha1: 074b9b50b6356a3b0713f6e353439b2fcd02d626
+  sha1: 504b91264a7a9ec52527b32425c1ca4ec7fb4588
 - path: data/eng/battle/ovl/mag063.ovl
-  sector: 131354
+  sector: 164088
   size: 115034
-  sha1: c10eac52163c9a91232e03f49d3c6610c9b924f0
+  sha1: 6f77b3e3a606eaee97ea00121e7a88445e8d8214
 - path: data/eng/battle/ovl/mag064.ovl
-  sector: 131411
+  sector: 164145
   size: 108065
-  sha1: 5da1dc440dce16d676c1f3a1a68a0dfab52fee52
+  sha1: 904801d71d1499aac9f224a4976d9f743adc234f
 - path: data/eng/battle/ovl/mag065.ovl
   sector: 131464
   size: 148308
-  sha1: e569c4a8de95691dcf0f5fbd060dae25f553cc9b
+  sha1: 8b75dbb9a587e5b6cc9d09fd8571e754595ee6a1
 - path: data/eng/battle/ovl/mag066.ovl
-  sector: 131537
+  sector: 164271
   size: 180161
-  sha1: fcb3a9b22b493041fc2ac41801a927073a5f622d
+  sha1: 20d39f85b86bdec3ba1ef6cfd7922638ed34cbe2
 - path: data/eng/battle/ovl/mag067.ovl
-  sector: 131625
+  sector: 162114
   size: 107989
-  sha1: 5efc028ac96b7114552beac3bb1feeb5931bf87d
+  sha1: 76aaa65271a0f90fc72640a7872fe5ba5c8e2e62
 - path: data/eng/battle/ovl/mag068.ovl
-  sector: 131678
+  sector: 164412
   size: 72835
-  sha1: bcad5bba9998e25551190c66d68382a5786dc7ec
+  sha1: 65f28122d9c4beb66a42be50a9ee22a71889d5eb
 - path: data/eng/battle/ovl/mag069.ovl
-  sector: 131714
+  sector: 164448
   size: 25267
-  sha1: 6c9e7835b5465767226c2129d8a4804604e3756d
+  sha1: e03436c7a08d50cc513b3fa2709ecfd667a0aee2
 - path: data/eng/battle/ovl/mag070.ovl
-  sector: 131727
+  sector: 164461
   size: 185500
-  sha1: d4c40a1078c7b7e161dd3ca28cbf37fd831c5921
+  sha1: 2fd9e82ef0d4a41a54f0cb5deb54fc407c0e5fc0
 - path: data/eng/battle/ovl/mag071.ovl
-  sector: 131818
+  sector: 164552
   size: 106709
-  sha1: 42185ce08ab795e82f0e269c5e326b7ba7e574ba
+  sha1: c7029c4abb3c5a7c17a86e251cbdc9673edce43d
 - path: data/eng/battle/ovl/mag072.ovl
-  sector: 131871
+  sector: 164605
   size: 117442
-  sha1: a9ef67662f309e1517ae0de06a0c371387616667
+  sha1: 1f1bc7da0fbd6375ddd3681fa47c76a737ae010a
 - path: data/eng/battle/ovl/mag073.ovl
-  sector: 131929
+  sector: 164663
   size: 135952
-  sha1: ecfc006aaf77e5a6ed92da2ce4a02bf483e72094
+  sha1: ac0dcaadcc766e7ec8870763d8d1429903a6ad94
 - path: data/eng/battle/ovl/mag074.ovl
-  sector: 131996
+  sector: 164730
   size: 189680
-  sha1: b0b642e529e6c457bdaef553cc2bce158d3f32f8
+  sha1: f49d9d267119ff2015c5af0f8215d53625969466
 - path: data/eng/battle/ovl/mag075.ovl
-  sector: 132089
+  sector: 164823
   size: 139969
-  sha1: 4905f50a96984c9ee9ea1ffb0ba6d24a1f91b50a
+  sha1: ce277630697c307e7b556c92c6000167e45ae0d9
 - path: data/eng/battle/ovl/mag076.ovl
-  sector: 132158
+  sector: 164892
   size: 187297
-  sha1: 4b010f68ed6acd4a5d34bdfd74e6509ad6e045e1
+  sha1: cf74f60515f104790c7e5749543a67a7e9636fea
 - path: data/eng/battle/ovl/mag077.ovl
-  sector: 132250
+  sector: 164984
   size: 185966
-  sha1: 0964cad5b228ecc3b95a11d50d5a14d9304e1557
+  sha1: aec43eb86e71efae8c4165e6e4c7170cf38c4e36
 - path: data/eng/battle/ovl/mag078.ovl
-  sector: 132341
+  sector: 165075
   size: 128649
-  sha1: 43687f8bd1bb86e9104246e76427e2da95b02b06
+  sha1: 72666e0cfca63a09766456b835705fa238697fbb
 - path: data/eng/battle/ovl/mag079.ovl
-  sector: 132404
+  sector: 165138
   size: 149262
-  sha1: cf0dfe4a4d5fd1333adcbc45f833b1ff3c2648e9
+  sha1: c0ffaea8180c78889b16d27f88bed8cc6ff141f9
 - path: data/eng/battle/ovl/mag080.ovl
-  sector: 132477
+  sector: 165211
   size: 168055
-  sha1: 8611594cb88d85dd4258fc62fddddd3453a1e37d
+  sha1: 7e9184f670006111bce56659c6acf99527b0cde4
 - path: data/eng/battle/ovl/mag081.ovl
-  sector: 132560
+  sector: 165294
   size: 98583
-  sha1: c30abbacb240bfe0ddb39244a33ae98608c606de
+  sha1: 08175aa984e69d7020b64b856ced49ed29912c63
 - path: data/eng/battle/ovl/mag082.ovl
-  sector: 132609
+  sector: 165343
   size: 94003
-  sha1: cdb8f27ecd59863e141685b7804858c2cc0b1f9f
+  sha1: b3c0a6757ed72b3fc4c1647e5d124de956c0720d
 - path: data/eng/battle/ovl/mag083.ovl
-  sector: 132655
+  sector: 165389
   size: 102803
-  sha1: c47ec791f751bdf830b41efb35d3e51bb6f7226e
+  sha1: 0821b7056bc44c83504dd682fb9784693f575395
 - path: data/eng/battle/ovl/mag084.ovl
-  sector: 132706
+  sector: 165440
   size: 178571
-  sha1: 8ac956aae9c07cc0dd9307163c29b7113c63a43e
+  sha1: 853b706c3154214667fa1dc281cc4bbc9533d865
 - path: data/eng/battle/ovl/mag085.ovl
-  sector: 132794
+  sector: 165528
   size: 209285
-  sha1: 15c2f8dc9adde4724846401e5b8912a3c6211e55
+  sha1: 50c0006304f81eb9871250fd9771c8c055847126
 - path: data/eng/battle/ovl/mag086.ovl
-  sector: 132897
+  sector: 165631
   size: 178329
-  sha1: 3092a445c4f956f64830e6fa62ef389e37d896f1
+  sha1: 9d648cf86febc950a95f223e7a12582707891742
 - path: data/eng/battle/ovl/mag087.ovl
-  sector: 132985
+  sector: 165719
   size: 200093
-  sha1: 89560831930595b9721a04f31a6419165bf4a348
+  sha1: 6f6d8325406e1e9d75bbb9b8dbb6142da250c07d
 - path: data/eng/battle/ovl/mag088.ovl
-  sector: 133083
+  sector: 165817
   size: 204002
-  sha1: 8723a3410d525b98dc0ae5f2c204ddf3d818d39c
+  sha1: e07a86b64b43d643e6934ecefedef9729eba4462
 - path: data/eng/battle/ovl/mag089.ovl
-  sector: 133183
+  sector: 165917
   size: 156961
-  sha1: eaf6beca5f523a7b530057f4665daaed71831b92
+  sha1: fe7b1682490f088f4237b5d9d0bef1861b9d5080
 - path: data/eng/battle/ovl/mag090.ovl
-  sector: 133260
+  sector: 165994
   size: 188016
-  sha1: 6b5e5950079a0dcff9e138ac88cb448da8c1ebf4
+  sha1: bb345c62b752f8fe4aeb27a62b6b44067f80e79a
 - path: data/eng/battle/ovl/mag091.ovl
-  sector: 133352
+  sector: 166086
   size: 164496
-  sha1: c935d270a1c0359f6215f8a250ceefa75ca59697
+  sha1: 2afdef4640a43536cfba59b19c70d79ac38d049f
 - path: data/eng/battle/ovl/mag092.ovl
-  sector: 133433
+  sector: 166167
   size: 150494
-  sha1: 240f3e8460ed02cae7ef095902dbd26c1d1ee189
+  sha1: 0adab665cc42d853c2055c99df7d5d324077613e
 - path: data/eng/battle/ovl/mag093.ovl
-  sector: 133507
+  sector: 166241
   size: 144541
-  sha1: 92f81244d8a12d75754aaa68b880af4995906802
+  sha1: 651921f380319f690148a096621296e1c58a7bed
 - path: data/eng/battle/ovl/mag094.ovl
-  sector: 133578
+  sector: 166312
   size: 159210
-  sha1: 1213bf6c3f52f2e502127fab4af71ee1d48e9513
+  sha1: 013d74a0b3242f9d61467d4d2228ff2770f1d0d2
 - path: data/eng/battle/ovl/mag095.ovl
-  sector: 133656
+  sector: 166390
   size: 130748
-  sha1: f16a53c45651b3157ec25e2bf8b7815a3a096305
+  sha1: 8b671483a36297582f913f948a89c384123f81b5
 - path: data/eng/battle/ovl/mag096.ovl
-  sector: 133720
+  sector: 166454
   size: 161109
-  sha1: 645ca62001d81f985fd21d96e9e6dae70ef7546f
+  sha1: 412abb659cc2e55c77eefc1689d51200ea1d9b5e
 - path: data/eng/battle/ovl/mag097.ovl
-  sector: 133799
+  sector: 166533
   size: 168905
-  sha1: c8557acc6e9e20ddeffa59b4659bbe2c83da65c5
+  sha1: 4f44afd1f713e73843b75601c1fcc043e958db74
 - path: data/eng/battle/ovl/mag098.ovl
-  sector: 133882
+  sector: 166616
   size: 169685
-  sha1: 8f6abea2b1bb541601965fad4fefb7f60a3e1785
+  sha1: 74e8c63c715ff34f0241628608e1891da3177dd9
 - path: data/eng/battle/ovl/mag099.ovl
-  sector: 133965
+  sector: 166699
   size: 176089
-  sha1: cb985af8367c8a0bf4e012c721316279700d7531
+  sha1: dd8a311b0dc0c73235d69cdbc9a0010fea936612
 - path: data/eng/battle/ovl/mag100.ovl
-  sector: 134051
+  sector: 166785
   size: 176797
-  sha1: 474cb37d8bd5ee8d7dab615b9ff9359dd80a04aa
+  sha1: dfa2407c3b8c57471955bb30a59dd2a8d24ec4e4
 - path: data/eng/battle/ovl/mag101.ovl
-  sector: 134138
+  sector: 166872
   size: 70396
-  sha1: c8941f0f6f8d9786153e375cd94756c375d1a339
+  sha1: e691e9c3858a54396d846a7f1b364c5fdba4ee8c
 - path: data/eng/battle/ovl/mag102.ovl
-  sector: 134173
+  sector: 166907
   size: 76534
-  sha1: 24cc18d0a1aa9368b4fd1e7c6be5e53974ce7a93
+  sha1: 48be04d72b6e3b21a7d0953bd311cb9625be7daa
 - path: data/eng/battle/ovl/mag103.ovl
-  sector: 134211
+  sector: 166945
   size: 115611
-  sha1: 258a844f0d08a4633c51335803095636535474e7
+  sha1: ffae73059f5f6138f791afe1583eafbfcd1afba9
 - path: data/eng/battle/ovl/mag104.ovl
-  sector: 134268
+  sector: 167002
   size: 124568
-  sha1: 7b677563bb48adbec4836b1336c385072633d462
+  sha1: 1112448b077e15afe1bc73ae0e0e6e58dd275900
 - path: data/eng/battle/ovl/mag105.ovl
-  sector: 134329
+  sector: 167063
   size: 143548
-  sha1: e760e5daf0449025468de3ee2a4622125f0aa885
+  sha1: da3b8e9fab6616d6990ec0766bd2d3f63bf688de
 - path: data/eng/battle/ovl/mag106.ovl
-  sector: 134400
+  sector: 167134
   size: 41561
-  sha1: b558a738a34ed85a97965162bda89e76901ed876
+  sha1: 4613dabaec918a53f37bf1905cd6e395c319c89a
 - path: data/eng/battle/ovl/mag107.ovl
-  sector: 134421
+  sector: 167155
   size: 102093
-  sha1: ce840af3d5119368025b9486c5cc29a9748daa13
+  sha1: 1babed33115ad8e24a336e2816689c0fa5fb927d
 - path: data/eng/battle/ovl/mag108.ovl
-  sector: 134471
+  sector: 167205
   size: 103712
-  sha1: 3eca2051f77b8af3f5ed27b42128055e18e0ee04
+  sha1: 6872fcb2511472c0df7611ab3899fbdb80554034
 - path: data/eng/battle/ovl/mag109.ovl
-  sector: 134522
+  sector: 167256
   size: 80300
-  sha1: a80d657a6cd3092651a70ea65ddfd9d2713fc913
+  sha1: d5dc698408c9733fd58ebd5b982e3e0b4e41eeea
 - path: data/eng/battle/ovl/mag110.ovl
-  sector: 134562
+  sector: 167296
   size: 91130
-  sha1: ec753b3c14c1fc1ce57fa82451a25de771442434
+  sha1: d5a682978e2c16fb5e2a54ccfb18a310e67218cc
 - path: data/eng/battle/ovl/mag111.ovl
-  sector: 134607
+  sector: 167341
   size: 84955
-  sha1: 7b8ab65b27a7680d90e8a8d1eda25e677ca5009c
+  sha1: 2fc88ba83ede0ed7bea5fb63508c72ca2592225f
 - path: data/eng/battle/ovl/mag112.ovl
-  sector: 134649
+  sector: 167383
   size: 171584
-  sha1: 58de2521fa1cd218633b76448557fbbafc9b3d6c
+  sha1: 282bd35531880971808b8c47c5c1400088ebc7d8
 - path: data/eng/battle/ovl/mag113.ovl
-  sector: 134733
+  sector: 167467
   size: 108892
-  sha1: f2017dadd65c94e9872049a3439030a3ed1e08c5
+  sha1: ac7bd25bd60b08043eb2a60ec60ca85c5d997a47
 - path: data/eng/battle/ovl/mag114.ovl
-  sector: 134787
-  size: 116282
-  sha1: 2043e553cc58ec0fef2cdb8e6da1e8649e42937a
+  sector: 142092
+  size: 116283
+  sha1: 150b87264a9364f8f311caa1e1c250c9dcd954c4
 - path: data/eng/battle/ovl/mag115.ovl
-  sector: 134844
-  size: 66949
-  sha1: d9f2c8945c8819024bfe0333dd8fdf96e8dedaff
+  sector: 163539
+  size: 66950
+  sha1: c99245c102854d141bab77bf98e9e54dc754ba96
 - path: data/eng/battle/ovl/mag116.ovl
-  sector: 134877
+  sector: 167611
   size: 127495
-  sha1: b7a2dbc63ce9f2f5bbe02523ab2b507a73ef53f1
+  sha1: 848ab81991340633d8bfb1c812d2f7da199124bb
 - path: data/eng/battle/ovl/mag117.ovl
-  sector: 134940
+  sector: 167674
   size: 164454
-  sha1: 518f2608af6ad3180ddf2145e2379ce375685f57
+  sha1: 5df4d748ba6fd5081912eeece37aa885afb40755
 - path: data/eng/battle/ovl/mag118.ovl
-  sector: 135021
+  sector: 167755
   size: 127972
-  sha1: 4078fdf70cc779e27ec2849981f4379aa0ab6866
+  sha1: 3083d5362f9d27c8d336b15a78a48baa26c2f932
 - path: data/eng/battle/ovl/mag119.ovl
-  sector: 135084
+  sector: 167818
   size: 129630
-  sha1: 5ed8235e80e31d55793b87ece1c0aa43f0a61ef3
+  sha1: 00863f52d48886d89c0a948e8b1c406a864663cb
 - path: data/eng/battle/ovl/mag120.ovl
-  sector: 135148
+  sector: 167882
   size: 106904
-  sha1: 0131a20745d602b5b9e7f07587550cc85473b702
+  sha1: 299a3e0643b13aa163ea1ef329b06a7362e9307d
 - path: data/eng/battle/ovl/mag121.ovl
-  sector: 135201
+  sector: 167935
   size: 87557
-  sha1: b1b119b0d7b6dc12ab3d8b69d754b815a51fd6df
+  sha1: 7283ebeb8b630e8623e87113df3bd2a54ab61e56
 - path: data/eng/battle/ovl/mag122.ovl
-  sector: 135244
+  sector: 167978
   size: 94094
-  sha1: a0ba43560b6af84ecced241602f02e16282ae82f
+  sha1: bfb47b87828659c2ddd4ef860dc61c9b60b60158
 - path: data/eng/battle/ovl/mag123.ovl
-  sector: 135290
+  sector: 168024
   size: 135345
-  sha1: d7b66a987d88e68cce564fc4f4ac19351682ff83
+  sha1: 8bbcfb584eaf42443b0d11c63dcc07bf8dea30e7
 - path: data/eng/battle/ovl/mag124.ovl
-  sector: 135357
+  sector: 168091
   size: 109665
-  sha1: f53a5b66ce840cb77ee38b0a609f8936e673ae21
+  sha1: 02d0f3cbfe10ed4de5b0a328e3d4eb6d97fe8706
 - path: data/eng/battle/ovl/mag125.ovl
-  sector: 135411
+  sector: 168145
   size: 135156
-  sha1: 9448b455c9b5a4d00f7ad68444df2efe9c44ff04
+  sha1: 139ebb311cfb12946496c00d82d473e3474d158a
 - path: data/eng/battle/ovl/mag126.ovl
-  sector: 135477
+  sector: 168211
   size: 107091
-  sha1: 93b8e79c147073aa53da465b2949eb6a19bc2105
+  sha1: ad2bbd39525eaf0516951ce5df328e3591c444c2
 - path: data/eng/battle/ovl/mag127.ovl
-  sector: 135530
+  sector: 168264
   size: 106794
-  sha1: cec95ce37e93c7b9f7138c2880ef33e27c371a64
+  sha1: 7cbdeb07926ba88da3e58aba83b76665d8a5c4f1
 - path: data/eng/battle/ovl/mag128.ovl
-  sector: 135583
+  sector: 168317
   size: 104593
-  sha1: 2b2b2b4d5246ee8cdc67d5c97fdcd4fcc40f4daf
+  sha1: 75c8b02ba9e7ef54fb6498666a032164296627ec
 - path: data/eng/battle/ovl/mag129.ovl
-  sector: 135635
+  sector: 168369
   size: 139867
-  sha1: 6eb096aae9db891483c9d73c1fa3c1459d6388fc
+  sha1: 35570632d7f24bae4ba781e42d37325c3ccba5b5
 - path: data/eng/battle/ovl/mag130.ovl
-  sector: 135704
+  sector: 168438
   size: 76471
-  sha1: 071116434a4b3ee2bde93d48e1ff0fb3403c1f24
+  sha1: 5ce346ec0234a5aeb2af469ecbe2b3321e27233e
 - path: data/eng/battle/ovl/mag131.ovl
-  sector: 135742
+  sector: 168476
   size: 92476
-  sha1: 101085507c0b170a9df153fd0d8266976c837af3
+  sha1: d619302e6199625566ffda73151de78807bb51e0
 - path: data/eng/battle/ovl/mag132.ovl
-  sector: 135788
+  sector: 168522
   size: 82604
-  sha1: 293dd70b077622c118a345b8fe998c87b912a506
+  sha1: 2b90dfcf2dc6629148fb4a9b26f2a96ac9334fb6
 - path: data/eng/battle/ovl/mag133.ovl
-  sector: 135829
+  sector: 168563
   size: 151699
-  sha1: 74458b3557a40b0939a217f027b06660c07f44ad
+  sha1: 0bba0f8ec173e6a7b6bde3d91cbc706416862e6e
 - path: data/eng/battle/ovl/mag134.ovl
-  sector: 135904
+  sector: 168638
   size: 106687
-  sha1: cefa611f97518a3d08803d931039ce2b1e575936
+  sha1: 2ea256d97cf199e4b8d9a0a9a7f2c2affb3ebf35
 - path: data/eng/battle/ovl/mag135.ovl
-  sector: 135957
+  sector: 168691
   size: 124329
-  sha1: 1b7fdfc9172703f30648f5e1493a49f435ac9589
+  sha1: 1bf163ecd3c2e9ff9c29e44d6bf99d5b3fcf110e
 - path: data/eng/battle/ovl/mag136.ovl
-  sector: 136018
+  sector: 168752
   size: 105031
-  sha1: 622f5e49c5aad078e5fce97a4d157139510e625c
+  sha1: 72ff96e85df0360286c9f0fa17f542cd7cdf4925
 - path: data/eng/battle/ovl/mag137.ovl
-  sector: 136070
+  sector: 168804
   size: 126886
-  sha1: b211de2bdf87abaf7a3c044597a17a908514185f
+  sha1: f7e5a640a5a835fdb0755b3e53d8e342353c29cc
 - path: data/eng/battle/ovl/mag138.ovl
-  sector: 136132
+  sector: 168866
   size: 80762
-  sha1: 062672ddd4620c98f0b91efba57d7e3e72870d93
+  sha1: f00e4e03b1cb19154644e9cee1f9341f18083e23
 - path: data/eng/battle/ovl/mag139.ovl
-  sector: 136172
+  sector: 168906
   size: 110643
-  sha1: 76cb24bc62165cedcaefca0cd708802920e39947
+  sha1: 3c71457cc55dde61bbec4760f9452afda62afe3e
 - path: data/eng/battle/ovl/mag140.ovl
-  sector: 136227
+  sector: 168961
   size: 175675
-  sha1: bf63ea41a2bd0ef055fc1347dca120a4834b9294
+  sha1: 1ca2e52ff34f4949537d18ba7d11e09f1de8140f
 - path: data/eng/battle/ovl/mag141.ovl
-  sector: 136313
+  sector: 169047
   size: 119700
-  sha1: c413f557ded95b6cc1fb15560050e5729822d26f
+  sha1: 77d409bd585e0bbf537d228c77a124904368891d
 - path: data/eng/battle/ovl/mag142.ovl
-  sector: 136372
+  sector: 169106
   size: 95051
-  sha1: 62352bced68b617f438db0e7853637ef42f6bb76
+  sha1: e47abe00a0664d71c1cb29fcad908a1d1cdb4a78
 - path: data/eng/battle/ovl/mag143.ovl
-  sector: 136419
+  sector: 169153
   size: 100025
-  sha1: e8f22ed48c9d5880c6bf6b853807847550e79ea8
+  sha1: 04836f8efbdb52eb1d15f0a8d6f7143ae2053bce
 - path: data/eng/battle/ovl/mag144.ovl
-  sector: 136468
+  sector: 169202
   size: 107332
-  sha1: 468e47c17faea9bb143052cc440779d374f2cac4
+  sha1: fac05b9d654ce5638021233fdff5091a5822f5fb
 - path: data/eng/battle/ovl/mag145.ovl
-  sector: 136521
+  sector: 169255
   size: 46949
-  sha1: 6a4e169d06b7747f4891b3ad7e5cc93075a429a3
+  sha1: f44d0205cfdcfbb43ba318da82417d4b931562a1
 - path: data/eng/battle/ovl/mag146.ovl
-  sector: 136544
+  sector: 169278
   size: 113080
-  sha1: 3f91888989d6da878d2eaedc574aa4e1f6b09995
+  sha1: 85a121f7ac333eb86ef6cee6812c79542c4cbc70
 - path: data/eng/battle/ovl/mag147.ovl
-  sector: 136600
+  sector: 169334
   size: 37391
-  sha1: fc6e939edddc2d14ac8dde6e1dc9d4f467384b47
+  sha1: 9035e4aa9e5733186ecfa8c3186218d510d3b63a
 - path: data/eng/battle/ovl/mag148.ovl
-  sector: 136619
+  sector: 169353
   size: 59421
-  sha1: 15dc33b32f4d791fee6368551f923e001fd8d1ff
+  sha1: 8a05c86503f9fa968b43441f7dd4dbf1bad20c7c
 - path: data/eng/battle/ovl/mag149.ovl
-  sector: 136649
+  sector: 169383
   size: 140756
-  sha1: 2eb07ec9aa7b87a53d65764cc37c6caab1a4a5bf
+  sha1: ffae4e3de247b4cc8cff04139a56545b8d641628
 - path: data/eng/battle/ovl/mag150.ovl
-  sector: 136718
+  sector: 169452
   size: 40143
-  sha1: 1006790cb59e0d056c0a8f404e265338474d91b6
+  sha1: 0053a8a0f185c9f35bc0f39afe5ba0dce54a7df7
 - path: data/eng/battle/ovl/mag151.ovl
-  sector: 136738
+  sector: 169472
   size: 147964
-  sha1: 75e3755e5c6b11de8e334d5d6d7c653fe3c599f2
+  sha1: 794a8eb66b6fcfe319d0145839123371046f1391
 - path: data/eng/battle/ovl/mag152.ovl
-  sector: 136811
+  sector: 169545
   size: 70096
-  sha1: 5851605bf45db9bf92e9e0313e3ecdd8d3c9d82b
+  sha1: 4a69857fc265657906026717a0f3a6ccded8bb43
 - path: data/eng/battle/ovl/mag153.ovl
-  sector: 136846
+  sector: 169580
   size: 74184
-  sha1: ebce2cfa063d34819e3029b6abb8e7b4610edb48
+  sha1: f668822815f57c9f064a37e561961c6866a1f0f5
 - path: data/eng/battle/ovl/mag154.ovl
-  sector: 136883
+  sector: 169617
   size: 15722
-  sha1: c627b5715d06751cc3c34e30a3c7bf25addc7ff1
+  sha1: 1d1e6564b98efcfe7f11fec1239349dd17f10372
 - path: data/eng/battle/ovl/mag155.ovl
-  sector: 136891
+  sector: 169625
   size: 82753
-  sha1: ef08080cd8c707609cafc0c03f7b64592325a53a
+  sha1: e96624d1fd2cd37ef472748c72ac3cf86476b0a9
 - path: data/eng/battle/ovl/mag156.ovl
-  sector: 136932
+  sector: 169666
   size: 147849
-  sha1: e593aa0cf2e87d22d4622efe3aabe16a4a39f374
+  sha1: b4471010cc7a8983a5352a2c21936dde3c575b87
 - path: data/eng/battle/ovl/mag157.ovl
-  sector: 137005
+  sector: 169739
   size: 164686
-  sha1: d34f0b15bf757b3466ac3a810423ca5f46ec172a
+  sha1: 8e99eba339325e9d7de8eaf92d737d54f7ddc69b
 - path: data/eng/battle/ovl/mag158.ovl
-  sector: 137086
+  sector: 169820
   size: 78072
-  sha1: 66ad15fc5eadd0c1525f9e0a2931802674349d82
+  sha1: d4a9512cb6669454ceea1ea7d18cd824acb09d84
 - path: data/eng/battle/ovl/mag159.ovl
-  sector: 137125
+  sector: 169859
   size: 132741
-  sha1: d823a992f7e99cfea4328bec282e1ca7255b816a
+  sha1: eeb015729be2019962d00118a7da53870486135f
 - path: data/eng/battle/ovl/mag160.ovl
-  sector: 137190
+  sector: 169924
   size: 117357
-  sha1: 2fdb4e37bcf5472d73fe752201afc01620b7bafd
+  sha1: b52977242d626067053ea5c886dfcff10071bec5
 - path: data/eng/battle/ovl/mag161.ovl
-  sector: 137248
+  sector: 169982
   size: 116037
-  sha1: ccfca0ac7487ec4e23e8161fab6ff1ca1fef0944
+  sha1: 9f71fad5429e3d0239e3de9a8439429b00c0fae8
 - path: data/eng/battle/ovl/mag162.ovl
-  sector: 137305
+  sector: 170039
   size: 139661
-  sha1: 103160519c69daa7fc151c1781535ac5b09224ae
+  sha1: 50b57085cca898cadb5953a3eee6567e51e42f09
 - path: data/eng/battle/ovl/mag163.ovl
-  sector: 137374
+  sector: 170108
   size: 154051
-  sha1: d869cf07a8a40fbace30ecb05b245fe35acadce5
+  sha1: 862c0942db5c729b34ab10ab7d1b4b183ac1ec6a
 - path: data/eng/battle/ovl/mag164.ovl
-  sector: 137450
+  sector: 170184
   size: 151949
-  sha1: b785898f409d23642ae083b67c3c35b882266072
+  sha1: 625a35924405a6bf4fc8af9d31ae3cae5fc17a01
 - path: data/eng/battle/ovl/mag165.ovl
-  sector: 137525
+  sector: 170259
   size: 148242
-  sha1: ae83741da048b641ccdbd639b63694a3a4eb63fe
+  sha1: 8983657d0c943e34334af7c07b72a941df9278ff
 - path: data/eng/battle/ovl/mag166.ovl
-  sector: 137598
+  sector: 170332
   size: 96088
-  sha1: a405d9512582b526c1b94867845bb8776835c2c6
+  sha1: 9aa29e485da05c966bcc71854c0a4b2bf36803ce
 - path: data/eng/battle/ovl/mag167.ovl
-  sector: 137645
+  sector: 170379
   size: 79535
-  sha1: bc480b88a2e1f3ea4e7be01647141628523cfb4a
+  sha1: c50599ba7d7993bffae838beebf40cf539ac8245
 - path: data/eng/battle/ovl/mag168.ovl
-  sector: 137684
+  sector: 170418
   size: 112687
-  sha1: 28088dbd3e3d219072216da2eabc73e82d381c1b
+  sha1: b35d0ce2175f2c4c3016acdd29ce1fbd240ac71b
 - path: data/eng/battle/ovl/mag169.ovl
-  sector: 137740
+  sector: 170474
   size: 94378
-  sha1: 7367b0cebaddecf4bae155c6a8c6f62dba65b5e7
+  sha1: 40c843bd4e16b652a60a1cfe9bd69674d1b3af41
 - path: data/eng/battle/ovl/mag170.ovl
-  sector: 137787
+  sector: 170521
   size: 91608
-  sha1: bade417ced9278eec6718387e37831a7b264de3e
+  sha1: 5ccf7a9ef19136e4c1af4a919795ad054cbfe196
 - path: data/eng/battle/ovl/mag171.ovl
-  sector: 137832
+  sector: 170566
   size: 113788
-  sha1: 2cf5339c509725f11254789c1fd01b7f130a8544
+  sha1: c3b6afe8cc290b0f6b590af5cc619aa65f05e07d
 - path: data/eng/battle/ovl/mag172.ovl
-  sector: 137888
+  sector: 170622
   size: 77228
-  sha1: 0a1a7d8f7e54418d3c42afbc91ca7bb59163f7ae
+  sha1: d870c98ecb98c1b114574077e4a1500eb1824ea1
 - path: data/eng/battle/ovl/mag173.ovl
-  sector: 137926
+  sector: 170660
   size: 171146
-  sha1: d30f1eab7083a0173f03f9a91a7d09760fd17333
+  sha1: 9e24e73f2ec56a60d3bdd58d6706b4d28354fda1
 - path: data/eng/battle/ovl/mag174.ovl
-  sector: 138010
+  sector: 170744
   size: 128911
-  sha1: 2e4b16143558186731fd2bd0ac5db1713c9d143c
+  sha1: 58bc915807ee12982bd90ee54b4fd98ed13390f6
 - path: data/eng/battle/ovl/mag175.ovl
-  sector: 138073
+  sector: 170807
   size: 103657
-  sha1: d16c31c7ce5245dba3a2fdd865448434c3231276
+  sha1: 8561015622ddf0cdb63ebe80a3bedabd3e5a5ec1
 - path: data/eng/battle/ovl/mag176.ovl
-  sector: 138124
+  sector: 170858
   size: 90740
-  sha1: 4cd8887244cbcd55ff25360c84073ec7a94994d0
+  sha1: fd87f762381ef68487ae71a7919320554475874f
 - path: data/eng/battle/ovl/mag177.ovl
-  sector: 138169
+  sector: 170903
   size: 3452
-  sha1: e4554c0c7c19349c6154b62949a7bf161752c1d5
+  sha1: 74d4b39dce570c86125c357d1eeca66cb3a1614a
 - path: data/eng/battle/ovl/mag178.ovl
-  sector: 138171
+  sector: 170905
   size: 3540
-  sha1: ee0d23e1bb42dd4718219ac30008d0f847d4c697
+  sha1: 5cf8b2391e6545aa82fb9fb270b6c5fd20731530
 - path: data/eng/battle/ovl/mag179.ovl
-  sector: 138173
+  sector: 170907
   size: 41778
-  sha1: 2592e0f909b7a0a3d7555b0984ef0baa045563b2
+  sha1: 0a13176df3ebc21f33abac15e4f93706effbb176
 - path: data/eng/battle/ovl/mag180.ovl
-  sector: 138194
+  sector: 170928
   size: 88646
-  sha1: d264cfcb8770617ae2cedd53ceba29693f00fb85
+  sha1: b608615e2d19be535149612f89d09c93775ab020
 - path: data/eng/battle/ovl/mag181.ovl
-  sector: 138238
+  sector: 170972
   size: 90205
-  sha1: f6261c32a74cdd99180ba4e21680efc5fce617bc
+  sha1: 7a999e2815bc46e51602c1d0d28f5851158b644d
 - path: data/eng/battle/ovl/mag182.ovl
-  sector: 138283
+  sector: 171017
   size: 106558
-  sha1: 98a338d162e5dbdb8df279d4d4ecebdb40ad4dd8
+  sha1: 37e22d6ef6d22e6e625260f3dfface6c73d7755a
 - path: data/eng/battle/ovl/mag183.ovl
-  sector: 138336
+  sector: 171070
   size: 20093
-  sha1: dab8cadc552e734ec9f2c08200f2a8ca4f6d0854
+  sha1: 7ff6bdf8db604526c06deebd2b95924747f095ae
 - path: data/eng/battle/ovl/mag184.ovl
-  sector: 138346
+  sector: 171080
   size: 23229
-  sha1: 0e165e4569ca48f3c1012fd7a2bcde4909fa38ec
+  sha1: ec7ae7c7d4d2f794b31ab5353efc84b9a94760a5
 - path: data/eng/battle/ovl/mag185.ovl
-  sector: 138358
+  sector: 171092
   size: 194179
-  sha1: 190ef72123c8bb1e9f6a98ac1e02594e14aa6978
+  sha1: 9e3a2f76a019beefb1297bec966c2a49bd555961
 - path: data/eng/battle/ovl/mag186.ovl
-  sector: 138453
+  sector: 171187
   size: 132822
-  sha1: 72773867083307a2c2848f28360588b845a72777
+  sha1: 5e710fa290eea1b74e6b748391b74e3c7b34a953
 - path: data/eng/battle/ovl/mag187.ovl
-  sector: 138518
+  sector: 171252
   size: 228623
-  sha1: 950da11768d3ffdf331ed90403158c9a85498d68
+  sha1: 74143372dc32842915f3b777e1b7b55aaa383ef7
 - path: data/eng/battle/ovl/mag188.ovl
-  sector: 138630
+  sector: 171364
   size: 92364
-  sha1: 16e1d7a6896652804c3dd163b9611a391fdb7b6c
+  sha1: dd36fc0e376d095d0915d687726364d70c577d6b
 - path: data/eng/battle/ovl/mag189.ovl
-  sector: 138676
+  sector: 171410
   size: 42930
-  sha1: 35d3af5ea3ff467e82c6b1da7cd9a2a16a23c929
+  sha1: a3140fb9591034996234a616651ee213b7e06bfd
 - path: data/eng/battle/ovl/mag190.ovl
-  sector: 138697
+  sector: 171431
   size: 40913
-  sha1: f7235e6c75caa87be414ebfa0851fe25cf0ac58c
+  sha1: 2b7d1cfb43d07e3ae0910b9d1d45a93ee6852a50
 - path: data/eng/battle/ovl/mag191.ovl
-  sector: 138717
+  sector: 132317
   size: 180065
-  sha1: 293cbbc512af63b6b7e60c25c41653eb20711d4d
+  sha1: ba58f844f1100570f4d8448a9484d7380aa00824
 - path: data/eng/battle/ovl/mag192.ovl
-  sector: 138805
+  sector: 171539
   size: 103622
-  sha1: c14ff96a4d4d6562bd2fab2dd421496ab5276856
+  sha1: c3bd4739875e1c86dbd64201bbdb8009da813d7d
 - path: data/eng/battle/ovl/mag193.ovl
-  sector: 138856
+  sector: 171590
   size: 104351
-  sha1: 02a9830859196ebb7c4b23d92b792a6585a18586
+  sha1: 6bc4886476dc38b25d0908ce2a5c0dd9effb84e5
 - path: data/eng/battle/ovl/mag194.ovl
-  sector: 138907
+  sector: 171641
   size: 152610
-  sha1: 347704c088653cf5897db5b24163b301e9f08f23
+  sha1: 96fdfbe840885cde3b6a6bd24a622ad6d0d78c0b
 - path: data/eng/battle/ovl/mag195.ovl
-  sector: 138982
+  sector: 171716
   size: 101715
-  sha1: 3d8e7ec079cbea8847be91da848e50188f75b310
+  sha1: c554ab4f5230c0b5f858f3c7675a14c8ecd53acf
 - path: data/eng/battle/ovl/mag196.ovl
-  sector: 139032
+  sector: 171766
   size: 57180
-  sha1: 4fb7d9b198f15a7775ad90eaebcdce19fb67a263
+  sha1: fac5ee54804de642b1e3fa7bedd5f3fdca2602fc
 - path: data/eng/battle/ovl/mag197.ovl
-  sector: 139060
+  sector: 171794
   size: 149443
-  sha1: c41d2aba727c6ddd629a1930857513489e0b46f9
+  sha1: 3332d204d6345c8f502e601d25b8989be77be16c
 - path: data/eng/battle/ovl/mag198.ovl
-  sector: 139133
+  sector: 171867
   size: 93270
-  sha1: 318dd0bd2eb114481ddf7a8310ecd6bd51e6b315
+  sha1: e9c970e05dbe36b57c9657f83c10ac858474be2d
 - path: data/eng/battle/ovl/mag199.ovl
-  sector: 139179
+  sector: 171913
   size: 154680
-  sha1: d489d0f5cc7231eb6470612f385ea57a470dc412
+  sha1: c1925c64f4a6cd4b890d7e263056fac9bb25c9ce
 - path: data/eng/battle/ovl/mag200.ovl
-  sector: 139255
+  sector: 171989
   size: 98380
-  sha1: f16c65bdf5e47ada6a8fca6122260a7b386a451e
+  sha1: 5840aab854c960b92d8d0779a22e69355cd7e70b
 - path: data/eng/battle/ovl/mag201.ovl
-  sector: 139304
+  sector: 172038
   size: 237316
-  sha1: af3253afc369aa04ac456c1efcfac00d017563a3
+  sha1: 789749dbd6a358a283e5c04b80e1bd45166ca522
 - path: data/eng/battle/ovl/mag202.ovl
-  sector: 139420
+  sector: 172154
   size: 186551
-  sha1: f6e010738a7b6c9a6f55eec1d14603d0b3f53ec7
+  sha1: fb0a896c46e6bd6217065b7ac21f2761412817c6
 - path: data/eng/battle/ovl/mag203.ovl
-  sector: 139512
+  sector: 172246
   size: 249976
-  sha1: 42c190942c661461cedfe8837ed71979a73a7ac6
+  sha1: b4183fb95a85d4f650a2bb9ab27c31ece28d622b
 - path: data/eng/battle/ovl/mag204.ovl
-  sector: 139635
+  sector: 172369
   size: 219210
-  sha1: ab00f76476c34c0df9db21b92f6cd6ed8aa747ae
+  sha1: 9752c55a4dcb590e08ac8dbf6095207ba7a4aa36
 - path: data/eng/battle/ovl/mag205.ovl
-  sector: 139743
+  sector: 172477
   size: 178096
-  sha1: 84bfba78fae81988b0ebd15618174534f5a30b53
+  sha1: b1f8ec92ef3f156cd575f371c1aa92d67c92eaa2
 - path: data/eng/battle/ovl/mag206.ovl
-  sector: 139830
+  sector: 172564
   size: 226192
-  sha1: 4bc5659c4bc1f1c8bfc9550f0ae84b2e66d0dc66
+  sha1: f150c3bac4a55fcd00314120a328556a23bc2532
 - path: data/eng/battle/ovl/mag207.ovl
-  sector: 139941
+  sector: 172675
   size: 92424
-  sha1: 07c7eef857aed61db47f320d0aa392c536c61384
+  sha1: 0c9968de5a5a9d0ad64c779046c37cc2f07cb95a
 - path: data/eng/battle/ovl/mag208.ovl
-  sector: 139987
+  sector: 172721
   size: 139002
-  sha1: 7c33d340d8fef8c062141982db106ed96dc7f004
+  sha1: 1ab08f5d0b2406c214a278449be60c2a00e13b3b
 - path: data/eng/battle/ovl/mag209.ovl
-  sector: 140055
+  sector: 172789
   size: 72470
-  sha1: c5f4767aa4f28f404f367f44f19e36c1b83a5119
+  sha1: 865e5fbd7cc7c5874b4b576e6ab996a23a7afb26
 - path: data/eng/battle/ovl/mag210.ovl
-  sector: 140091
+  sector: 172825
   size: 108000
-  sha1: 6d52c205aa8325fb916bae5bcb9a290ec08811b1
+  sha1: bec0771ee60fcf0cdab4d7d18e04dd8b2aa28fa9
 - path: data/eng/battle/ovl/mag211.ovl
-  sector: 140144
+  sector: 172878
   size: 136531
-  sha1: 92f9bbe96d0b63fbf402f0c78e88a55de4a6d8e9
+  sha1: a0aee3a34d280d168b249133e5f9ff2be3ebca4b
 - path: data/eng/battle/ovl/mag212.ovl
-  sector: 140211
+  sector: 172945
   size: 160223
-  sha1: fb10a09ab30ebcd18858cf7ea7c8d6ee87215ba3
+  sha1: f129dab304a26ab1c94b28f0b7d45eba9d2ef3a0
 - path: data/eng/battle/ovl/mag213.ovl
-  sector: 140290
+  sector: 173024
   size: 100121
-  sha1: 7cb35042e3685c800723ebbfc3d3aa3e351e557d
+  sha1: ae73d4dcb121f458748467efc814dcf7f67bb053
 - path: data/eng/battle/ovl/mag214.ovl
-  sector: 140339
+  sector: 173073
   size: 72730
-  sha1: ea3d0b0f1a78b1acaa04af6ac084f05d21ac3f32
+  sha1: af66c2ceddb6b8e626ba61ef619b56ed272f581f
 - path: data/eng/battle/ovl/mag215.ovl
-  sector: 140375
+  sector: 173109
   size: 210697
-  sha1: 02644bfd4496f19623a5799f074436cd48cb01a9
+  sha1: c22700fbc3863f3fb7bc29c56084812e56dffa9c
 - path: data/eng/battle/ovl/mag216.ovl
-  sector: 140478
+  sector: 173212
   size: 218855
-  sha1: 41eeb42191ce69fb2e1a6512c9d8f16ceb569a5c
+  sha1: 22ddcf9b908bb73299c34d7a0fe543aeaccfc65b
 - path: data/eng/battle/ovl/mag217.ovl
-  sector: 140585
+  sector: 173319
   size: 83872
-  sha1: 399c246a259570838c7ec2bff5ee1c5061eaffa6
+  sha1: 347cad9c763b35d7c3019a2b7a1482a9b4e39c99
 - path: data/eng/battle/ovl/mag218.ovl
-  sector: 140626
+  sector: 173360
   size: 178964
-  sha1: 0fabef8605cbcb6b1156a3f46ea5a55533d84903
+  sha1: 0909db7154fe7cc97146536ea52a5f449e9f319b
 - path: data/eng/battle/ovl/mag219.ovl
-  sector: 140714
+  sector: 173448
   size: 176369
-  sha1: a05a624230f5292823e739fb35c86ec1ec86a6eb
+  sha1: 7a585da331bda75016a1d61e409a0cb834dedbf7
 - path: data/eng/battle/ovl/mag220.ovl
-  sector: 140801
+  sector: 173535
   size: 112303
-  sha1: ad2a10c04c958d8a0b9dfb07b24bf6f6ab6bc234
+  sha1: 801f96e0545d8619ed6ac2f7fa7bab784f4c6198
 - path: data/eng/battle/ovl/mag221.ovl
-  sector: 140856
+  sector: 173590
   size: 191628
-  sha1: 7ba7840079a24648c3d7a1bb07d9fa400807d91c
+  sha1: 377e6d61bcc00c8946b5a5540152ef573ee61844
 - path: data/eng/battle/ovl/mag222.ovl
-  sector: 140950
+  sector: 173684
   size: 212659
-  sha1: 673a7d5cb91faa4c912b2643160a90f7d1744433
+  sha1: 3dd48ff244d79b6e771a2c5c84828fb024cb262c
 - path: data/eng/battle/ovl/mag223.ovl
-  sector: 141054
+  sector: 173788
   size: 259060
-  sha1: 8f3582a45ac833faad5da725e02ca2f9a92680f0
+  sha1: e4d5793057720347c3fcdfa21310f5dcd780c606
 - path: data/eng/battle/ovl/mag226.ovl
-  sector: 141181
+  sector: 173915
   size: 92604
-  sha1: 58e14df6aa7fdd865dbf850c9c0add7a2f3765bf
+  sha1: 48747ac89e6ad6e53b8fa3452d486735d0061bc5
 - path: data/eng/battle/ovl/mag227.ovl
-  sector: 141227
+  sector: 173961
   size: 114154
-  sha1: 0cf6964ed1fbf2e0688ebd319e2d2cc217da3172
+  sha1: 8c9987d0cd8d3d515b6b775962561982384021fe
 - path: data/eng/battle/ovl/mag228.ovl
-  sector: 141283
+  sector: 174017
   size: 133991
-  sha1: a87fa2ec446a8bc2a993f6d02fb4b8b241c5936e
+  sha1: 9cba0eba210bd65fcb026c1ed6344d4a18d26aa2
 - path: data/eng/battle/ovl/mag229.ovl
-  sector: 141349
+  sector: 174083
   size: 118449
-  sha1: 6208c6ab61b6869a8958d8090939ee8b67e34b32
+  sha1: 771dde6c48ad6c8bc7751bc2227cf1fab1ff6e9f
 - path: data/eng/battle/ovl/mag230.ovl
-  sector: 141407
+  sector: 174141
   size: 142189
-  sha1: b6ca39960c3d19c74bb1eddf9def2c1026648b19
+  sha1: 96fb75d1e54899ffc9bad1331e89314f5f2c8555
 - path: data/eng/battle/ovl/mag231.ovl
-  sector: 141477
-  size: 114971
-  sha1: 5dcfc9974a6eb7cd39474db6a77e4403380d0478
+  sector: 163482
+  size: 114972
+  sha1: d6f21ec85fa3819ef8c5b5725f56ab6e715b364f
 - path: data/eng/battle/ovl/mag232.ovl
-  sector: 141534
+  sector: 174268
   size: 129040
-  sha1: 1391e5bcac5eab4f648cfc5c479c8b19c3003d96
+  sha1: 45a3c67d970f14a1156e4e3565fb5a3992b7834e
 - path: data/eng/battle/ovl/mag233.ovl
-  sector: 141598
+  sector: 174332
   size: 149326
-  sha1: 743f1b08f3c8e52c8e61636813a1419fd25acbc6
+  sha1: c2b8f224c3319870d2bca550163998e59ec107f9
 - path: data/eng/battle/ovl/mag234.ovl
-  sector: 141671
+  sector: 174405
   size: 79467
-  sha1: ba480172546b443a4a8c0a85355432c6e7b1cfb8
+  sha1: 06f8ebb5918975bfbe1fd69d5071e0bcb16bda84
 - path: data/eng/battle/ovl/mag235.ovl
-  sector: 141710
+  sector: 174444
   size: 156691
-  sha1: aa7ccb261a5a6e085d6b94d16ffb9e8618e3f61a
+  sha1: 35b6ab19c64355c1c6dc3f24b28ef8e42d839889
 - path: data/eng/battle/ovl/mag236.ovl
-  sector: 141787
+  sector: 174521
   size: 205918
-  sha1: 9117149f062da8cb5b030dcbfbbd822911c394b4
+  sha1: fce9b9743bb3e9977c0f257391872edf819316dc
 - path: data/eng/battle/ovl/mag237.ovl
-  sector: 141888
+  sector: 174622
   size: 207591
-  sha1: 55446e7c3d5d5a201278025dddf4c849a3ebce49
+  sha1: a3c0445e475b3a5cca4680649a3088247f4fa0a9
 - path: data/eng/battle/ovl/mag238.ovl
-  sector: 141990
+  sector: 174724
   size: 134307
-  sha1: 1d703078129b91461a23363a906f7da7010dfa79
+  sha1: 2d4034c86dc5478b3b537bb4fca8b08b1f96423d
 - path: data/eng/battle/ovl/mag239.ovl
-  sector: 142056
-  size: 135325
-  sha1: d1f5517c399c07334933048dcd102a10737372e8
+  sector: 168024
+  size: 135326
+  sha1: 9b80ca889fb57a7026e30553efaa308497c13f59
 - path: data/eng/battle/ovl/mag240.ovl
-  sector: 142123
+  sector: 174857
   size: 139182
-  sha1: f5e96a9269f575b1c72945f445c4dc856a6fecd0
+  sha1: 8e9cfcd963c17135633539c1cf7d7e609e2787dc
 - path: data/eng/battle/ovl/mag241.ovl
-  sector: 142191
+  sector: 174925
   size: 103475
-  sha1: 788c786b033baa63fc7eab867a5af29be63e07ab
+  sha1: a455037c14b24697edf83fe2b586c768f613355e
 - path: data/eng/battle/ovl/mag242.ovl
-  sector: 142242
+  sector: 174976
   size: 111020
-  sha1: 794cba2053fe88e5fa06097de96030e1dc32f420
+  sha1: ee56b46741a3c304864c7e44a3db0e331d60fa22
 - path: data/eng/battle/ovl/mag243.ovl
-  sector: 142297
+  sector: 175031
   size: 88851
-  sha1: b43fb1a36d94b961d211bdd9c61676dfb3c61f2c
+  sha1: 3500b3d0b184747fc9e290ccac510af6a6dcd3a0
 - path: data/eng/battle/ovl/mag244.ovl
-  sector: 142341
+  sector: 175075
   size: 90119
-  sha1: e4c438f5b8c5c787c52c750fa247d4f07e9d7c58
+  sha1: f345792e02776385fae560900513fa59829a80e1
 - path: data/eng/battle/ovl/mag245.ovl
-  sector: 142386
+  sector: 175120
   size: 89170
-  sha1: 2beb2dec4b30f246486ed74327bcb28443a93440
+  sha1: 4325818b23240bbcf81a30a76411404413a68e20
 - path: data/eng/battle/ovl/mag246.ovl
-  sector: 142430
+  sector: 175164
   size: 90499
-  sha1: f975a725004c42c6733b5bd2a142bcfffac8a066
+  sha1: 27e2e6f5b5d22c991e084bf241e882c982b2e400
 - path: data/eng/battle/ovl/mag247.ovl
-  sector: 142475
+  sector: 175209
   size: 166791
-  sha1: 6918fb3f28d53eafbe2261e0d18198efba94a7ff
+  sha1: 35bfd1161b10e7b7dda2883ad36dabd51348159c
 - path: data/eng/battle/ovl/mag248.ovl
-  sector: 142557
+  sector: 175291
   size: 77191
-  sha1: 3e2a79c8acff0e19fb804f3f9d88222b04d282e9
+  sha1: 0bcb8b4f258bbb9f68943ac6b9821f3899663ffc
 - path: data/eng/battle/ovl/mag249.ovl
-  sector: 142595
+  sector: 175329
   size: 104601
-  sha1: fecae39734ba38c5c14ad6002be88c438957bf01
+  sha1: aa4a6f4daf130d5e075476a8c0f6be5c63760d34
 - path: data/eng/battle/ovl/mag250.ovl
-  sector: 142647
+  sector: 175381
   size: 115736
-  sha1: aab28f702d7656558224ce686738f2cfe909aba8
+  sha1: fbd18390e38f13f115789a9def745ff6c83905dd
 - path: data/eng/battle/ovl/mag251.ovl
-  sector: 142704
+  sector: 175438
   size: 104069
-  sha1: 6a1f7a21a2b048ae15381afb81191ad0645204cc
+  sha1: 5738193f11d3f7690babc88d8d86a9269ce89dad
 - path: data/eng/battle/ovl/mag252.ovl
-  sector: 142755
+  sector: 175489
   size: 46048
-  sha1: e1edd0964e52365615b608a95267da65c28b5d34
+  sha1: 23c064479a6420d7ec6fbcda01009e63179bd6e7
 - path: data/eng/battle/ovl/mag253.ovl
-  sector: 142778
+  sector: 175512
   size: 102439
-  sha1: 278f27624771b7e050d66d8ad3106ac05c367a9e
+  sha1: 7e2753028e21b9c759e85a19d9d2733648458c18
 - path: data/eng/battle/ovl/mag254.ovl
-  sector: 142829
+  sector: 175563
   size: 102095
-  sha1: a49f33580d28e3370f97a6e806cc678246f4523e
+  sha1: 228b34a2052bf67a27717c71a93265dc89ccdc5e
 - path: data/eng/battle/ovl/mag255.ovl
-  sector: 142879
+  sector: 175613
   size: 102214
-  sha1: 4ee840a1dc25a5ad387b37d1700babde5729771e
+  sha1: 5442f9f10583d1b69610b71959cd95fcb8f38f20
 - path: data/eng/battle/ovl/mag256.ovl
-  sector: 142929
+  sector: 175663
   size: 66427
-  sha1: 2ce20e9a3d155452ea2c86a01a52cd24e005bbf6
+  sha1: b5287f61b6a7f6fdf1770028c8dfffb49c8d6ba8
 - path: data/eng/battle/ovl/mag257.ovl
-  sector: 142962
+  sector: 175696
   size: 156029
-  sha1: 2208f4ee83a9efb678f00765161295020704f121
+  sha1: cf61f0ce6a80a457c226fae63635995a2ec7fd01
 - path: data/eng/battle/ovl/mag258.ovl
-  sector: 143039
+  sector: 175773
   size: 62371
-  sha1: 9b6d4509ac63d4b89583b300ef1d9201a957ea55
+  sha1: d83f6d08eae6a4982fdcb1af5ff4b818c47d1f56
 - path: data/eng/battle/ovl/mag259.ovl
-  sector: 143070
+  sector: 175804
   size: 122056
-  sha1: ea50cb0bb0fdbf88ca73d91eed23eff98f23cd5c
+  sha1: e6e49bd08d3d31f7864cde5df5aaf0763082dba4
 - path: data/eng/battle/ovl/mag260.ovl
-  sector: 143130
+  sector: 175864
   size: 193091
-  sha1: 830f901ebe173e233dba8660814d6c3159e0e6aa
+  sha1: e4388d4acc0790536022d2d42a19d88a034b3c0d
 - path: data/eng/battle/ovl/mag261.ovl
-  sector: 143225
+  sector: 175959
   size: 183953
-  sha1: 6e1f982b5a6e95077e627a1e55060c1a7049d7e4
+  sha1: 3e7428a7b472d8be56d6d0f8cbba18214955c150
 - path: data/eng/battle/ovl/mag262.ovl
-  sector: 143315
+  sector: 176049
   size: 120522
-  sha1: dfcb5ec4ad7ba1f3398437a02fb2b19dd03ba837
+  sha1: 70e44e630da179918794f16c46ee084a3393569d
 - path: data/eng/battle/ovl/mag263.ovl
-  sector: 143374
+  sector: 176108
   size: 162936
-  sha1: b946d25199211cc37861ecbb01a9b9f6d235e3f0
+  sha1: 2a4e7531d6b307730ba9d6aa2db89d9a0c154988
 - path: data/eng/battle/ovl/mag264.ovl
-  sector: 143454
+  sector: 176188
   size: 118641
-  sha1: 097f606291e9d76d87a62d2382545c3230af78f6
+  sha1: a17f833f0525b4d4ec9ccaac35157d736054e4f1
 - path: data/eng/battle/ovl/mag265.ovl
-  sector: 143512
+  sector: 176246
   size: 134743
-  sha1: 9c97acc10218a6d83136e005029ca9437a44a3de
+  sha1: 0665af9b8436303e7b3573e621dbb419648a9956
 - path: data/eng/battle/ovl/mag266.ovl
-  sector: 143578
+  sector: 176312
   size: 135134
-  sha1: 294626ce3dba82bff37bba5abc72750e115e058c
+  sha1: 374461fe5871f0da993da8c1c56ae014f1e652b8
 - path: data/eng/battle/ovl/mag267.ovl
-  sector: 143644
+  sector: 176378
   size: 137444
-  sha1: 4bc6427eca0beeac7f654c3c3fd9a89bcfa40513
+  sha1: 06f237de83d6232c94a7b4177dcdc83ed1f2837b
 - path: data/eng/battle/ovl/mag268.ovl
-  sector: 143712
+  sector: 176446
   size: 136533
-  sha1: f1f7025d5dd62ef2b1865977607216b6e35fe60f
+  sha1: 943fe645d7c5d0a698793188fb3b7c4d60503fa9
 - path: data/eng/battle/ovl/mag269.ovl
-  sector: 143779
+  sector: 176513
   size: 117336
-  sha1: 9df71e62a32621d9f175aca60dfdc7513c6b0788
+  sha1: 54e52c319a87c57b22804e8ff6b1decf4449a013
 - path: data/eng/battle/ovl/mag270.ovl
-  sector: 143837
+  sector: 176571
   size: 120390
-  sha1: c57b4880430d7ce13843136c5f06b7b886e110e4
+  sha1: fa78864013f919eb662d8b71178ee68598025722
 - path: data/eng/battle/ovl/mag271.ovl
-  sector: 143896
+  sector: 176630
   size: 57954
-  sha1: ef190c14a152aea54e0d1c3f1c21c113eee3483b
+  sha1: cd525f55ab468fe615836989cfd5531a97278cc6
 - path: data/eng/battle/ovl/mag272.ovl
-  sector: 143925
+  sector: 176659
   size: 58337
-  sha1: a583fa849baefb39ebdd6870c0d002076d0ff555
+  sha1: 1f33ea24c8cbbe04bb283aa80afee7640f29ada6
 - path: data/eng/battle/ovl/mag273.ovl
-  sector: 143954
+  sector: 176688
   size: 69821
-  sha1: 9fc2d7f0dd2989e02cc59ffc8f158e21289e3293
+  sha1: c760799a01bf0cb13c7557dfe759f744f2b31b9c
 - path: data/eng/battle/ovl/mag274.ovl
-  sector: 143989
+  sector: 176723
   size: 205663
-  sha1: e1017f919ef0b1c28b5706720ee492381b0b5ad4
+  sha1: 58ecd4819fdc5bc8b07939409e41e4e73f1b1ea0
 - path: data/eng/battle/ovl/mag275.ovl
-  sector: 144090
+  sector: 176824
   size: 114643
-  sha1: b895c9cd85fc7025f36e65e135e68fca7bf1cc99
+  sha1: adbd5be6f4d650b9a31a8b66349282cbfc4f6517
 - path: data/eng/battle/ovl/mag276.ovl
-  sector: 144146
-  size: 106684
-  sha1: 84a77bbe2cb85ad6af2d0f644e94fa34112975dc
+  sector: 168638
+  size: 106685
+  sha1: 8be30907a60ccbd37881b3f7220fec534a5d22e8
 - path: data/eng/battle/ovl/mag277.ovl
-  sector: 144199
+  sector: 176933
   size: 118294
-  sha1: 505df3ae1affe294acd45b8d38c847eb8151330d
+  sha1: 42a3428a08631b5be853cf5bac39a2c8c7d5b15d
 - path: data/eng/battle/ovl/mag278.ovl
-  sector: 144257
+  sector: 176991
   size: 181818
-  sha1: cb630896f06f39e11726f697586ff0a818e633cd
+  sha1: d298c4c9e3bce0e3b0434cfcdb728efd3251342d
 - path: data/eng/battle/ovl/mag279.ovl
-  sector: 144346
+  sector: 177080
   size: 125473
-  sha1: bbf574c5eade693e4bfb43887e5ae6b023b31e80
+  sha1: 76853826050debde68f67813a7b8c559142f02fc
 - path: data/eng/battle/ovl/mag280.ovl
-  sector: 144408
+  sector: 177142
   size: 79305
-  sha1: 3daa7f479142dd8c6bae36d3e9c113de3712e477
+  sha1: 0c0c1feadd7d30e367b9467c3e5a049a48e48a64
 - path: data/eng/battle/ovl/mag281.ovl
-  sector: 144447
+  sector: 177181
   size: 63145
-  sha1: 6efa1f70e88f85b51a575a5819125616358dba8d
+  sha1: 6686e4f491863b4c900f3fc737cb1fda055aa68f
 - path: data/eng/battle/ovl/mag282.ovl
-  sector: 144478
+  sector: 177212
   size: 93940
-  sha1: 07dc56641d53e2d410d475c6aabdc3966126b7e6
+  sha1: f97e10ac67e38fd3c45c49c4ee6fe97be65f5fee
 - path: data/eng/battle/ovl/mag283.ovl
-  sector: 144524
+  sector: 177258
   size: 89203
-  sha1: c58eb3d554baf164c94c7754492a202c9ad341dc
+  sha1: ec5c5c40d4f274df8bdf6a6626b5253b30680e0f
 - path: data/eng/battle/ovl/mag284.ovl
-  sector: 144568
+  sector: 177302
   size: 110580
-  sha1: d2370ad0acda1d41c0fcaa9fca0b04be0a07192c
+  sha1: a26c1816466f6ef3607bf891f62e565024e8950f
 - path: data/eng/battle/ovl/mag285.ovl
-  sector: 144622
+  sector: 177356
   size: 146072
-  sha1: f9e26125f446af018ff4e4fdd3062aa9e9f1cd64
+  sha1: fe384b45e8beb7c2aaf11eef59fea0fc4c389f1b
 - path: data/eng/battle/ovl/mag286.ovl
-  sector: 144694
+  sector: 177428
   size: 140618
-  sha1: f6f573edfbbca725ed4c7dabd034cbbdd9423d04
+  sha1: c7f68a18383290ae2d2becfc3d76e2ffca181016
 - path: data/eng/battle/ovl/mag287.ovl
-  sector: 144763
+  sector: 177497
   size: 162269
-  sha1: 1faa61121402ba870bace5f934def64409912452
+  sha1: 3576bf25b19d6b8fc509721690165b609126a059
 - path: data/eng/battle/ovl/mag288.ovl
-  sector: 144843
+  sector: 177577
   size: 66873
-  sha1: 48deb8dbace55753a57776bff9be707d3e1ada85
+  sha1: ff1bd3d7403576cf6543e1269dfaf55ff5892d8c
 - path: data/eng/battle/ovl/mag289.ovl
-  sector: 144876
+  sector: 177610
   size: 112400
-  sha1: b81658a2e7a4ef14ef895e4490e9f77cc00a8cc7
+  sha1: 81caefc3dfaf40ff46e23ec01ce9744a1b09d9bf
 - path: data/eng/battle/ovl/mag290.ovl
-  sector: 144931
+  sector: 177665
   size: 140086
-  sha1: 5a95c1b0bd1261615187b395328e234f9c01c440
+  sha1: 8ad3950967239e48421fbf700e81a24aa128f867
 - path: data/eng/battle/ovl/mag291.ovl
-  sector: 145000
+  sector: 177734
   size: 231273
-  sha1: a58e22607ccfa4c10f3c4aae57d3608ad5662933
+  sha1: 842fd5ec490f08bc5da83a30617c14c77ca0fe7d
 - path: data/eng/battle/ovl/mag292.ovl
-  sector: 145113
+  sector: 177847
   size: 52192
-  sha1: f6488ccde2acc57f26e0dcd37365b8d41575c6de
+  sha1: 76184063cae536e5d1ab8957005030fc07aba40f
 - path: data/eng/battle/ovl/mag293.ovl
-  sector: 145139
+  sector: 177873
   size: 71650
-  sha1: 440711cce70a4ae744112d11ae1deb8251b69547
+  sha1: 74bb316d4c71f9702fdc8ac973fbd5a2bf8b2b4a
 - path: data/eng/battle/ovl/mag294.ovl
-  sector: 145174
+  sector: 177908
   size: 58546
-  sha1: dc178819f1159ecdee68e24b49b1a5686266a059
+  sha1: 9162b41b34fe4b445b29d947084e9e6666523a12
 - path: data/eng/battle/ovl/mag295.ovl
-  sector: 145203
+  sector: 177937
   size: 54123
-  sha1: ca5b91b34027c2bf60040bf3960ca4d48a29e12b
+  sha1: 3289ceba3a0d3574194eb65e2b0c39e26df77f8c
 - path: data/eng/battle/ovl/mag296.ovl
-  sector: 145230
+  sector: 177964
   size: 55763
-  sha1: 72687e11cf4cb3c45eeec2fa025127d49a65fe03
+  sha1: 8c61685b812f8da0868c1518e77c44b75a041af8
 - path: data/eng/battle/ovl/mag297.ovl
-  sector: 145258
+  sector: 177992
   size: 100168
-  sha1: 78b74303db35b469822b33d02f1ce532a86c2634
+  sha1: e749c2cc5a219d936dc951f94918a4814c5d0cd0
 - path: data/eng/battle/ovl/mag298.ovl
-  sector: 145307
-  size: 148226
-  sha1: 320aa9db119ae7f7e0b424aa4403138d949e0e30
+  sector: 170259
+  size: 148242
+  sha1: 8983657d0c943e34334af7c07b72a941df9278ff
 - path: data/eng/battle/ovl/mag299.ovl
-  sector: 145380
-  size: 118276
-  sha1: 0969d4ad73882302b64e2ac0cab14ba57e4195fb
+  sector: 176933
+  size: 118277
+  sha1: bec8656d9f3c50d57c8edda2dc8ea412507017c8
 - path: data/eng/battle/ovl/mag300.ovl
-  sector: 145438
+  sector: 178172
   size: 100310
-  sha1: 88283e23f43c2c3d3b6f7fb33d6ca5116b403af9
+  sha1: 985560b9e07743a576f6c556e3fabc97771e3953
 - path: data/eng/battle/ovl/mag301.ovl
-  sector: 145487
+  sector: 173319
   size: 83872
-  sha1: f1d15227ecb16ef05ba8a179b5792756beb91a6a
+  sha1: 347cad9c763b35d7c3019a2b7a1482a9b4e39c99
 - path: data/eng/battle/ovl/mag302.ovl
-  sector: 145528
+  sector: 178262
   size: 118150
-  sha1: 5786c14314f06116bc503d984a04350f12aa979c
+  sha1: 0b136adc277d8695a4d1dbac1a60010196e49476
 - path: data/eng/battle/ovl/mag303.ovl
-  sector: 145586
+  sector: 178320
   size: 112825
-  sha1: 30f66822ebb1acbe37164417c1edbc45128da56a
+  sha1: 8f9d958ea30deb9eb4580f478902521c813794b1
 - path: data/eng/battle/ovl/mag304.ovl
-  sector: 145642
+  sector: 178376
   size: 110016
-  sha1: 9144254519819337c49560715f7d155de23216fa
+  sha1: ab0eeb69e2b6a729e75cc3e472777cff47f90507
 - path: data/eng/battle/ovl/mag305.ovl
-  sector: 145696
+  sector: 178430
   size: 47774
-  sha1: 0de6c904bc0a7f620394a31f5f867fafa58c2839
+  sha1: b83a8c463a990a37bcbc911a31e5f3ef86bc5451
 - path: data/eng/battle/ovl/mag306.ovl
-  sector: 145720
+  sector: 178454
   size: 136695
-  sha1: fde65cdade7db7da45cede6bfc52e05589fc9436
+  sha1: a52d17b784d312b2c778cf304b8a8ce039b2f564
 - path: data/eng/battle/ovl/mag307.ovl
-  sector: 145787
+  sector: 178521
   size: 157657
-  sha1: aa39cba1154a1a47fe8f4e331fa9204e4a3e0e2b
+  sha1: 9eee056255827bb03f6ffa95f8eac291a2a5498f
 - path: data/eng/battle/ovl/mag308.ovl
-  sector: 145864
+  sector: 178598
   size: 162577
-  sha1: 4b684f9ae82e8b9e78725683c5f5656cf8f8453b
+  sha1: 52b4b60c26b6eb58674e357b34be888b40ea3390
 - path: data/eng/battle/ovl/mag309.ovl
-  sector: 145944
+  sector: 178678
   size: 58238
-  sha1: d508cf8148ccd1b1490b7f4b3ccadf4c97452bb7
+  sha1: b61be8495eaa843118e41ea374f500a396a192f8
 - path: data/eng/battle/ovl/mag310.ovl
-  sector: 145973
+  sector: 178707
   size: 58469
-  sha1: 42b2187a0a74b639e92f3cd62f682dbb6eaac509
+  sha1: 132dff9c67100ef4451f4f8453cfaebb59abe44a
 - path: data/eng/battle/ovl/mag311.ovl
-  sector: 146002
+  sector: 178736
   size: 72937
-  sha1: 02f2e40296b8667220cb4c78193e8996a6213392
+  sha1: 9f19a355a073e7612db839d17fa542d7b8aa5cfa
 - path: data/eng/battle/ovl/mag312.ovl
-  sector: 146038
+  sector: 178772
   size: 95942
-  sha1: d4f8968863b530a4726aa29f71e2e33c800f9db4
+  sha1: fde2c3cc12baeadd2dc9089e5cddf8c64d568cf4
 - path: data/eng/battle/ovl/mag313.ovl
-  sector: 146085
+  sector: 178819
   size: 129859
-  sha1: 706bcdb21aa95f2c0566c742705e71f9e066dabd
+  sha1: 1607cf0e9b9166d85ab300953a65add82730aebd
 - path: data/eng/battle/ovl/mag314.ovl
-  sector: 146149
+  sector: 178883
   size: 173049
-  sha1: 3b590514aad648188bf4f9238650bf8cf9d9f59d
+  sha1: 9805a57d47244feffeaf716fac48cbff7c78d28c
 - path: data/eng/battle/ovl/mag315.ovl
-  sector: 146234
+  sector: 178968
   size: 114845
-  sha1: f0b0a02f114800d0cc6e5bed38af8972fbbff24b
+  sha1: 8c1f845f0d2f87921a0ee79556832e561670d0d4
 - path: data/eng/battle/ovl/mag316.ovl
-  sector: 146291
+  sector: 179025
   size: 94549
-  sha1: b13f37deed331ae7a04ea3038173e6f26c8acf61
+  sha1: 61435f27665055c37b9d64221e6fc25d7c112c46
 - path: data/eng/battle/ovl/mag317.ovl
-  sector: 146338
+  sector: 179072
   size: 112306
-  sha1: 8e0c259cff1ca22ee2854bca0c19329c9190ed68
+  sha1: 9842c26ff40b7d743c43baaecc06d610ed74db11
 - path: data/eng/battle/ovl/mag318.ovl
-  sector: 146393
+  sector: 179127
   size: 141481
-  sha1: 782695d0055a769d01bf37c3688417fe9b224967
+  sha1: 119a6e6b006a8174fef3444ee98f03399b3050a5
 - path: data/eng/battle/ovl/mag319.ovl
-  sector: 146463
+  sector: 179197
   size: 161658
-  sha1: 1bcd9143a609617238e495ed96ed8504f1c6d786
+  sha1: e884321db6c3714dad47f1de313a91f8c184afea
 - path: data/eng/battle/ovl/mag320.ovl
-  sector: 146542
+  sector: 179276
   size: 133903
-  sha1: 70af4b3b86345399f9501375a9d8caf37da2e3f6
+  sha1: f53c6fa27bc6a3165338c80e6212f6b26ab49c63
 - path: data/eng/battle/ovl/mag321.ovl
-  sector: 146608
+  sector: 179342
   size: 57459
-  sha1: c0e1e1754e02eecc4c4c06139ecded1d46169be7
+  sha1: 26c01fee7937d21000deb7bba23bc48b05ef1e0c
 - path: data/eng/battle/ovl/mag322.ovl
-  sector: 146637
+  sector: 179371
   size: 121651
-  sha1: 04835429af4dd37591b0c49f98acf886265e62ea
+  sha1: 00d73a6df68f7acfffa6433d29d225a505425ada
 - path: data/eng/battle/ovl/mag323.ovl
-  sector: 146697
+  sector: 179431
   size: 104090
-  sha1: ae2c1dbf7f3098fb3e4881b0d202e9d3398af93e
+  sha1: fa279cbbd1afdb6bd138b99fb499b2a5f2d634e6
 - path: data/eng/battle/ovl/mag324.ovl
-  sector: 146748
+  sector: 179482
   size: 26318
-  sha1: 634faf2d714e86c185314d629af36e6a6b2ac32a
+  sha1: cd5cf769403f4b2050f2e89826a486fa9b7ba936
 - path: data/eng/battle/ovl/mag325.ovl
-  sector: 146761
+  sector: 179495
   size: 161675
-  sha1: 80cbc0b7685b89d736bbbe28c16ede7230824b98
+  sha1: e708de5fd41d9cd8602c7af971980fa08a9739e2
 - path: data/eng/battle/ovl/mag326.ovl
-  sector: 146840
+  sector: 179574
   size: 242134
-  sha1: 2329dd04d57388a40228e52276f98b681e99ced5
+  sha1: f8835fcb7a0a358f246984e16383a31b80be9f09
 - path: data/eng/battle/ovl/mag327.ovl
-  sector: 146959
+  sector: 179693
   size: 180826
-  sha1: 0c464efe094c5a1df2ad8130d1da8a8f3cf70a16
+  sha1: 683c8a6d773b6a85824a51c79703eefba26bacdf
 - path: data/eng/battle/ovl/mag328.ovl
-  sector: 147048
+  sector: 179693
   size: 180826
-  sha1: 22ff0fd709a38cd2d1efc2b1899673832d96041a
+  sha1: 683c8a6d773b6a85824a51c79703eefba26bacdf
 - path: data/eng/battle/ovl/mag329.ovl
-  sector: 147137
+  sector: 179693
   size: 180826
-  sha1: 941761f1269f2c73bd763301900b6763cca5a361
+  sha1: 683c8a6d773b6a85824a51c79703eefba26bacdf
 - path: data/eng/battle/ovl/mag330.ovl
-  sector: 147226
+  sector: 179693
   size: 180826
-  sha1: 32e2861a945dd2f8c0c1f0924e74be7fcd326e58
+  sha1: 683c8a6d773b6a85824a51c79703eefba26bacdf
 - path: data/eng/battle/ovl/mag331.ovl
-  sector: 147315
+  sector: 162296
   size: 115349
-  sha1: f2af4a1c835250260f628743a66c305e93adad2f
+  sha1: e8339a59da9d43d8af107b88ab6af32592fb250d
 - path: data/eng/battle/ovl/mag332.ovl
-  sector: 147372
+  sector: 180106
   size: 124182
-  sha1: 28bfe9e77984da9a04d950164a4af2dcb8a510c4
+  sha1: 6060d7bbca1bf512e7ca10fee2c9ee77383c598e
 - path: data/eng/battle/ovl/mag333.ovl
-  sector: 147433
+  sector: 180167
   size: 123205
-  sha1: fcc528a57cdcff2dbffaa1a42882342603441c5d
+  sha1: a654b96f38df4c173a78a5976cebbf61f3700d9c
 - path: data/eng/battle/ovl/mag334.ovl
-  sector: 147494
+  sector: 180228
   size: 164723
-  sha1: ce9384a5ec4e9d282804d088338aa432b5ef3d12
+  sha1: 96ffc66b6636a719b8a5846bd278092b70d450b2
 - path: data/eng/battle/ovl/mag335.ovl
-  sector: 147575
+  sector: 180309
   size: 142344
-  sha1: 1f47a8c97176a59e88a87f4c4376cd60831d33de
+  sha1: 037072bcc41d5e57f22df89f880927c277d3093a
 - path: data/eng/battle/ovl/mag336.ovl
-  sector: 147645
+  sector: 180379
   size: 162364
-  sha1: 5c141ee3e5c0fdbe11725b78ac08aaa6830ff163
+  sha1: f0ddddb60f8f61363f8cb7b4b8a59de6632b819e
 - path: data/eng/battle/ovl/mag337.ovl
-  sector: 147725
+  sector: 180459
   size: 151273
-  sha1: 2fcc8978b2f9b2281e89e06a36141ba6379d8b00
+  sha1: 51b298f5148e514c04c9ac8b8d154cee9d9c3bcf
 - path: data/eng/battle/ovl/mag338.ovl
-  sector: 147799
+  sector: 180533
   size: 134099
-  sha1: 120d68e6bf66d3ac7b7f4d467071d4e985f1427f
+  sha1: 4db39d2aabd2c549b4b737abb2c706b53c478ff0
 - path: data/eng/battle/ovl/mag339.ovl
-  sector: 147865
-  size: 156949
-  sha1: 1f913d7059440f310b7e7f61c16c0bdaf6ac7bf0
+  sector: 165917
+  size: 156950
+  sha1: c6c4307e582fe2ef2671de18b75008b8e9cd02d9
 - path: data/eng/battle/ovl/mag340.ovl
-  sector: 147942
+  sector: 180676
   size: 146881
-  sha1: 3587837ce335f063debeab3e25055c0113053f6e
+  sha1: 2fe6ed0d5381f9eca7889ec6435c84a1e40e456e
 - path: data/eng/battle/ovl/mag341.ovl
-  sector: 148014
+  sector: 180748
   size: 130812
-  sha1: 02f56db140f5eb8b13fe674bb8d74874bbb084f5
+  sha1: ced9ba3a72d4cf15ab886ebcf4eb8ce1f0498ea1
 - path: data/eng/battle/ovl/mag342.ovl
-  sector: 148078
+  sector: 180812
   size: 156606
-  sha1: d4972684d76b8c21ebf855ccdc8130818cac0f75
+  sha1: d14d4f2f4a0044b44831794da31e0a7206bd5f82
 - path: data/eng/battle/ovl/mag343.ovl
-  sector: 148155
+  sector: 180889
   size: 144707
-  sha1: 06308fbb9bcf69c240b07cce889037b4ff727514
+  sha1: 90553a9aed8157510d7adf22b32d20d1bf71bb4c
 - path: data/eng/battle/ovl/mag344.ovl
-  sector: 148226
+  sector: 180960
   size: 136964
-  sha1: df50f61c1d1186c222b9328c7b1c87348896d699
+  sha1: df0e4f19c27ac8f5c052730eceb5555c26517d54
 - path: data/eng/battle/ovl/mag345.ovl
-  sector: 148293
+  sector: 181027
   size: 183389
-  sha1: a68358bbf8ebc0d62251671e7d4635746dcc6c20
+  sha1: 9df6ef3501cdb5a28ac60315ef12fdeccf729882
 - path: data/eng/battle/a0stg000.x
   sector: 98383
   size: 142023
-  sha1: efa2ed3dadd4b7fb71f79e60f2fb39373ffd3ecc
+  sha1: 71d2b7cdd0d67fb3468f5cef671c9582dd165ccb
 - path: data/eng/battle/a0stg001.x
   sector: 98453
   size: 176153
-  sha1: 1d24665bddb11cdd4fcb52eac15075f1e8835629
+  sha1: ed5cee5b5d9a0bab548cf39c80baf5a2a0eb8cea
 - path: data/eng/battle/a0stg002.x
   sector: 98540
-  size: 212164
-  sha1: b3478b883f763d353fa20b5adee5460c694fa0bc
+  size: 20288
+  sha1: e28d358f10a398d89d9e50d6c6aab3caf8a2ee3f
 - path: data/eng/battle/a0stg003.x
   sector: 98644
   size: 145318
-  sha1: a7753de29d78a66df4281c6817bbd5c2d5069c06
+  sha1: 9335e02334f4edbef59147d9c16b2baea52612f5
 - path: data/eng/battle/a0stg004.x
   sector: 98715
   size: 128213
-  sha1: a5777dc4993abc5b41d116518e415d6676639c72
+  sha1: 09f4359d289c623fe558f9627fee8e514991bb5f
 - path: data/eng/battle/a0stg005.x
   sector: 98778
   size: 114029
-  sha1: 71ff9b4566075c84db40a3d20033708ff62d2b46
+  sha1: 7ff3d38f630f889eb6c6b1abb15e1d3db665e568
 - path: data/eng/battle/a0stg006.x
   sector: 98834
-  size: 171033
-  sha1: 0e8801c02d45b7398986674755428e9b4841bcfc
+  size: 2857
+  sha1: 26b7702c3e9f12e64303f87bd2aa25e5f0104fa1
 - path: data/eng/battle/a0stg007.x
   sector: 98918
   size: 145719
-  sha1: cd68d0ab2cc641a03dc332e00ef687553477bf34
+  sha1: fa90c7e16e3f236196ec62643ec4f0672df1a7d1
 - path: data/eng/battle/a0stg008.x
   sector: 98990
   size: 142619
-  sha1: 2f05fca5ea7efc7ded79af967bc4b33bb50d95a4
+  sha1: 570df4abc2facb4e5dff12aaa34136a73a119c77
 - path: data/eng/battle/a0stg009.x
   sector: 99060
   size: 107780
-  sha1: dbebda8c21bdff83c016f0cfdcc94391044016d3
+  sha1: b806c9b7268157bb06c197c8e476ab758c13d79d
 - path: data/eng/battle/a0stg010.x
   sector: 99113
   size: 172044
-  sha1: e0493fd354413a4a67482a9a2e0c22aadfb9ee4f
+  sha1: 38e7f7ba7a100449715ebd3b3eed3e3c51b2f81c
 - path: data/eng/battle/a0stg011.x
   sector: 99198
   size: 163402
-  sha1: dc4b7b666fc8ff3e224a1713b0635e9441d7198e
+  sha1: ab9f4599c5627583955ee6aca351306c912f5cdf
 - path: data/eng/battle/a0stg012.x
   sector: 99278
   size: 176279
-  sha1: bd95dd4ef78914ebcf6f458a551329ef3a3948d4
+  sha1: cfd14dfa08be5b6492f46423cdcbc5c514a0005d
 - path: data/eng/battle/a0stg013.x
   sector: 99365
   size: 108348
-  sha1: 3f1ba295ee34cba167f77b335a67d588c42be8e6
+  sha1: e979f40d6f4030aacd983599ecb66a93fe318ddb
 - path: data/eng/battle/a0stg014.x
   sector: 99418
   size: 180648
-  sha1: 72d4295378e92354f863db49bf0597ae18b5bfe4
+  sha1: 2812fa93fb319036991da93d2344a635e84ed4c2
 - path: data/eng/battle/a0stg015.x
   sector: 99507
   size: 153657
-  sha1: a2818ce95149f7cd8f7276c4deca4f74afb34223
+  sha1: 867d60fe23c5ebf9c196f8b66103d62376c54041
 - path: data/eng/battle/a0stg016.x
   sector: 99583
   size: 180066
-  sha1: a652e5e2a35c2b7a4432822be1396f36dff4f71a
+  sha1: fec7a0d1a897e5c0cce083fb4f8f34193dfe501c
 - path: data/eng/battle/a0stg017.x
   sector: 99671
   size: 185355
-  sha1: fe964368d2c5c28f8eebba5b518c4df1f08cdbff
+  sha1: 6ea39a65710a3c530e6ba6ff67b710dffe6c856a
 - path: data/eng/battle/a0stg018.x
   sector: 99762
   size: 193285
-  sha1: 0eb6710237522fb982200b03588ea97b2f8ce78f
+  sha1: 5230c0014ec1f3de5e882d8c914b795d02a363a1
 - path: data/eng/battle/a0stg019.x
   sector: 99857
-  size: 132933
-  sha1: df9917688e0ff7abf719b8ade395b0d0614fa5e7
+  size: 11507
+  sha1: c09578e3f282d1c743de48998527fdef4289c419
 - path: data/eng/battle/a0stg020.x
   sector: 99922
   size: 163856
-  sha1: f83a8a03cb5b7d13f85613d447e3dd7eea4bb240
+  sha1: 192396fa9178783470e3d3cd22abac384239590e
 - path: data/eng/battle/a0stg021.x
   sector: 100003
   size: 173687
-  sha1: 795478566135e32e6702e0fb42744560a8ff31f3
+  sha1: feaec85e7549569e6ea94ac4ef26439673603f26
 - path: data/eng/battle/a0stg022.x
   sector: 100088
   size: 158524
-  sha1: 61234b1461637237ab5365dff0e59e965978be65
+  sha1: de5002eb649ef7da9537e3387af00d2a34e19bb3
 - path: data/eng/battle/a0stg023.x
   sector: 100166
   size: 127625
-  sha1: 0528eb548f0f4a656c9ec8ca4b538874d1a574a3
+  sha1: 950320294f6e742ba8545c123770004cbb50c893
 - path: data/eng/battle/a0stg024.x
   sector: 100229
   size: 149144
-  sha1: 6454e30e2d84bca7790e3d662a5ef8729885a41f
+  sha1: 58e4c8a21d3b5dbea8faf69bc47efb6ec731beb0
 - path: data/eng/battle/a0stg025.x
   sector: 100302
   size: 175139
-  sha1: 5956762bdcbf97de4f5412313f1ce3801f2398be
+  sha1: 6c6094ca7ac5a0a5085cf5c9f1a0c4c98332441e
 - path: data/eng/battle/a0stg026.x
   sector: 100388
   size: 114995
-  sha1: b742027e2e73c7bbbef03cc96740104b38c69877
+  sha1: e36d193eacb7dbd67e1d01adc752a0438ed7e562
 - path: data/eng/battle/a0stg027.x
   sector: 100445
   size: 174616
-  sha1: 5607897960ce95fc6d32cbed1fe36d89c65941a1
+  sha1: 9aa04413c27d1e46deadae6cd3c6abeafb6a7da2
 - path: data/eng/battle/a0stg028.x
   sector: 100531
   size: 153626
-  sha1: d507312aabdd312232713dc35e9d73f1b0c455fd
+  sha1: 356cfab54d9e1c052ae6c17eed16da35dc43d0aa
 - path: data/eng/battle/a0stg029.x
   sector: 100607
   size: 91266
-  sha1: 50a9be87849314c0df3ee66869ec48a0063d72ee
+  sha1: b9a9f5a3412a94c23daa237a8ccb6e390d0c9924
 - path: data/eng/battle/a0stg030.x
   sector: 100652
   size: 145116
-  sha1: 50a3471a7bc1373963f657bcca81fe9b5a714661
+  sha1: e281d796cfb8f80702eaff6619cbe026bef534cd
 - path: data/eng/battle/a0stg031.x
   sector: 100723
   size: 173207
-  sha1: c5cf05114118b6433bef91e97efb1953da5d12d7
+  sha1: 119b6a2e3193ae2268f06ecce3b3e53a28ad2297
 - path: data/eng/battle/a0stg032.x
   sector: 100808
   size: 145149
-  sha1: a17ae2df9a7646ed2f11ce0c1d3770824ac61dee
+  sha1: c0bc28917f04d988345326eb5bffe2eb86bb940b
 - path: data/eng/battle/a0stg033.x
   sector: 100879
   size: 127206
-  sha1: 340e809f960b381cf4e19f51006e0f188cd26014
+  sha1: d1a8a635e52735cd0b8c66c8a9fc4902ff64a843
 - path: data/eng/battle/a0stg034.x
   sector: 100942
   size: 126218
-  sha1: e06045b4ac7d49a55b67ff620b3949da0d9e8b6b
+  sha1: 029d79cf364cc6a19580711f7b0f282026b31dce
 - path: data/eng/battle/a0stg035.x
   sector: 101004
   size: 123783
-  sha1: 8da6fdd716518974045fbe7d52356caaaae4a828
+  sha1: d8a0814aa79c4142873564b0edb778ce07ad1d18
 - path: data/eng/battle/a0stg036.x
   sector: 101065
   size: 104793
-  sha1: 3835e1986555d11c594dd86239420cde998c1c58
+  sha1: 630a753c63e8677daac370458074275dcce27b42
 - path: data/eng/battle/a0stg037.x
   sector: 101117
   size: 155034
-  sha1: 3c8c0aae643580c5366ce3e68f81aad764bb36d6
+  sha1: 39849cdee1a6f479129b52033adcc8e8029ce25e
 - path: data/eng/battle/a0stg038.x
   sector: 101193
   size: 14492
-  sha1: 7cd5737fb2595ae2e2b74debd1df00e437f387ce
+  sha1: 11f25b1ac79029771b52897f0c4a9133d9886580
 - path: data/eng/battle/a0stg039.x
   sector: 101201
   size: 146928
-  sha1: b76b3509fd29fb1b86c510266b2defe194d8dd5f
+  sha1: 7d76940447c7782b89dc09d46dbd10f38c10cad3
 - path: data/eng/battle/a0stg040.x
   sector: 101273
   size: 144650
-  sha1: 433bae03b61033281bb44bb571030faf94e0591a
+  sha1: bb7881ab629a4f65c07b9b9f3c5ad4518460965a
 - path: data/eng/battle/a0stg041.x
   sector: 101344
   size: 139071
-  sha1: 5b4b4802155814ae051c08b5992ea3f497666579
+  sha1: 57587e28d6fd49360ef26a02a463ea3359557a27
 - path: data/eng/battle/a0stg042.x
   sector: 101412
   size: 171557
-  sha1: 3337d9d203ff69ef1bf8829887f5c496ad1a2011
+  sha1: 0fb31dac43e8696e7ce476bcb537907b3a538a7b
 - path: data/eng/battle/a0stg043.x
   sector: 101496
   size: 156323
-  sha1: b4089500e08d065c67d56a3cdd8127c376871030
+  sha1: 5831bb4deca95f623aab5132d63073a08030dffd
 - path: data/eng/battle/a0stg044.x
   sector: 101573
   size: 157032
-  sha1: 09ca0635aa01106085a94c10637f34f9b51e831c
+  sha1: 982847c67a88cf8bdf7a7ad544d0ebf4cd45a36b
 - path: data/eng/battle/a0stg045.x
   sector: 101650
   size: 148154
-  sha1: 81e02f8b5604d7e0009af22f3b9c5655cd6695f3
+  sha1: c90818d21c8f0e1b55fbd751986b3d8bd5ce27f3
 - path: data/eng/battle/a0stg046.x
   sector: 101723
   size: 131537
-  sha1: d9333f75121cdb82340661e9eb33a2b5e938d6ae
+  sha1: a7a976860e40455fcab1143c6f3772c35f442cc2
 - path: data/eng/battle/a0stg047.x
   sector: 101788
   size: 183797
-  sha1: f355013fdeefbefbf35764d1645c4216faaca5f1
+  sha1: 8067d76fb6ef7e4fa67d51a2ae122a71b34005cc
 - path: data/eng/battle/a0stg048.x
   sector: 101878
   size: 190661
-  sha1: 8cc2475ce30e6003ec79755134c18c43a0d48e97
+  sha1: 2e7554da285e8807c39b49976793a5940f1ff38e
 - path: data/eng/battle/a0stg049.x
   sector: 101972
   size: 155479
-  sha1: 4e4a6a4cd203a9f010860cd769ce9c61ab59460d
+  sha1: 4ab04b618d98380860ac2c49aa7bf0271fff3ff8
 - path: data/eng/battle/a0stg050.x
   sector: 102048
-  size: 123596
-  sha1: acab646a1c2c76c580277d424f530651ed4cd4f6
+  size: 2052
+  sha1: b84f7fac87b6c9062f0119ce76ab8681ca4d9cc1
 - path: data/eng/battle/a0stg051.x
   sector: 102109
   size: 139948
-  sha1: 4decd83a994d300cf417918239eeb5a4ec8dac3d
+  sha1: 044d673c090c90bc60ae7264a62c64e2dc0bfe23
 - path: data/eng/battle/a0stg052.x
   sector: 102178
   size: 163251
-  sha1: 08d8911c5ecd03b006b52c96309544789c5b6d61
+  sha1: 3339868875c1467dcac9205449e9c56de77517ad
 - path: data/eng/battle/a0stg053.x
   sector: 102258
   size: 153195
-  sha1: 17861d85d2291ffc4372c610a439346be7add2db
+  sha1: 697ea67cfb886ac6fd3bbb3b3f6d2effd6268adf
 - path: data/eng/battle/a0stg054.x
   sector: 102333
-  size: 167666
-  sha1: e00d925665da025d26c348754ca4a2ef780e6071
+  size: 12919
+  sha1: 7d2211ad437d7b0a9431ddc74c6593aa2c05720e
 - path: data/eng/battle/a0stg055.x
   sector: 102415
   size: 146661
-  sha1: 9a91796347d7ec93db94322c2b0b4b42c9904d8b
+  sha1: 113a8204889262aa72113d085dd635ab50efbdea
 - path: data/eng/battle/a0stg056.x
   sector: 102487
   size: 185549
-  sha1: 68ad2d53fe1c763f08760922f3e22cad4d6b7ad9
+  sha1: fae65985d0554e5893268a55738e13d43b953f35
 - path: data/eng/battle/a0stg057.x
   sector: 102578
   size: 139025
-  sha1: 147ad2bc0893f2932f50f422b6debf3b67362e70
+  sha1: 4c94de6e326e9dc4d81f86b64ce195b7f6248ac9
 - path: data/eng/battle/a0stg058.x
   sector: 102646
   size: 117093
-  sha1: 208c18c7514f5744087106892e954dae0780ff78
+  sha1: ba0c675855b3834faf0019da7c0bbfbd705fc5fd
 - path: data/eng/battle/a0stg059.x
   sector: 102704
   size: 156688
-  sha1: 1e81ed362dfaf19ed8aa384c1e287046a87721f2
+  sha1: 43434c1c819dd34233977fcb876ae9806e32f0a9
 - path: data/eng/battle/a0stg060.x
   sector: 102781
   size: 140140
-  sha1: 81a2b1fb34db91e70bd93a5e1dd0cc71c92861fb
+  sha1: ee2c30d19ddd2309dad58f7a744a0e45cca4006f
 - path: data/eng/battle/a0stg061.x
   sector: 102850
   size: 126204
-  sha1: c43b50e217b297f023f12c0769621871835d8d1b
+  sha1: ccfd451684b5c56afd0f856f951d0314f26bda0a
 - path: data/eng/battle/a0stg062.x
   sector: 102912
   size: 135285
-  sha1: 55753eb2c08d7cca2dee27dc7bda179545470147
+  sha1: ae021bd98174a1c1e9e7d01595bb5ff5b26bebde
 - path: data/eng/battle/a0stg063.x
   sector: 102979
   size: 124905
-  sha1: 573bacca7b742fbc3b6d6439ebac22c23926418f
+  sha1: f7874c5ecabd61ef109eb68513bd95ef8bd32ef1
 - path: data/eng/battle/a0stg064.x
   sector: 103040
   size: 118074
-  sha1: 794816fdad8bb7d2b2aaa68f3c64253beae43ad7
+  sha1: 85b4d860900e5deb7b7a6010a75963f8fe7fda6c
 - path: data/eng/battle/a0stg065.x
   sector: 103098
   size: 133416
-  sha1: 7ef62407cfa9d55b66811ee578f19707eb597b10
+  sha1: 4103a09318d8784816b0e3689459b27c3d799030
 - path: data/eng/battle/a0stg066.x
   sector: 103164
   size: 120367
-  sha1: 8ac6a382038d628ea4063c334bd515a264758533
+  sha1: 021386ed280777f0693d9254d22955d5d7c774e5
 - path: data/eng/battle/a0stg067.x
   sector: 103223
   size: 139225
-  sha1: e768bb4186d5247223d639c520e8b87c7100ae09
+  sha1: 1349c6c4797c30e468cc110f6914e0d9b7f6f4f3
 - path: data/eng/battle/a0stg068.x
   sector: 103291
   size: 143227
-  sha1: 51606ecc922f70d3c1f214f74f177c82d477cbcb
+  sha1: 359ac050deafa4e3e10c5f154bc0dec001850d16
 - path: data/eng/battle/a0stg069.x
   sector: 103361
   size: 110010
-  sha1: 5549be0a3e2dd2eef46ea93fc1ba45a6aeba2529
+  sha1: 406a6167b08ebdd739e8cd993c51dc452c7371cc
 - path: data/eng/battle/a0stg070.x
   sector: 103415
   size: 188823
-  sha1: afcbaf1966681d672a3c8196f28bd2a926c12096
+  sha1: 36c503b09a48d67da728c668967f3cf797e38a34
 - path: data/eng/battle/a0stg071.x
   sector: 103508
   size: 181898
-  sha1: d18fcc1f8b78cca783e2190b4423e43af9c6ad34
+  sha1: 6849ab37980ba4a8cdc92d37a62ea30ccb29d7ab
 - path: data/eng/battle/a0stg072.x
   sector: 103597
   size: 152438
-  sha1: 3ec24fc9abbdd0e9f47ddbb5a4589fa6c97ff267
+  sha1: 98e936187b0287bc08434beb2792d81eee99b483
 - path: data/eng/battle/a0stg073.x
   sector: 103672
   size: 184540
-  sha1: 14e76e46e8eff253935c859c92a6cc075335ef8c
+  sha1: 49edd6510c4211961555a28ec6c01563d6fab92e
 - path: data/eng/battle/a0stg074.x
   sector: 103763
   size: 160484
-  sha1: 5186e07374dd42826b197a013a798994b545c450
+  sha1: f701108832c3a8a41871fcea632f011859ba06c6
 - path: data/eng/battle/a0stg075.x
   sector: 103842
   size: 164768
-  sha1: b4f8053b498fdfcc66370bfddd4e4c7aec929997
+  sha1: 5aa8398751497b4aecff564bcd98e3f9d05bfc0b
 - path: data/eng/battle/a0stg076.x
   sector: 103923
   size: 184089
-  sha1: d212c5924f0de330f54f1ccaa5bdc64432c5ac87
+  sha1: 46c302b7dc336e75ea008af2cc1c3d7c32872fe8
 - path: data/eng/battle/a0stg077.x
   sector: 104013
   size: 198935
-  sha1: da8726dc966f24a2b35910eeff7cab553ce5748b
+  sha1: 0cf83af128fd341b30cd5e8f25bfffbfbe514296
 - path: data/eng/battle/a0stg078.x
   sector: 104111
   size: 144269
-  sha1: fc7a485b02408a56cf80f772958f0883ec083126
+  sha1: a3394d945e52ebf6f51e6d2636c050446d4b4447
 - path: data/eng/battle/a0stg079.x
   sector: 104182
   size: 137196
-  sha1: e631643f7fec5191e7d558f0c14f8aa7b1b06336
+  sha1: c9700c2b8793d8db7387a0716f952fb5eb496318
 - path: data/eng/battle/a0stg080.x
   sector: 104249
   size: 153940
-  sha1: 020ee71fb41c15dfb9bedb4c8844d5775c77d2cb
+  sha1: bab14f726c55eef7c89dcfa4ee265e9e4f714243
 - path: data/eng/battle/a0stg081.x
   sector: 104325
   size: 180494
-  sha1: 6a6adfc156bbd946a4eea1e00d471a5409e26e80
+  sha1: 11b77f423dff20e18177dd1bc5ef7e237f0dbb7f
 - path: data/eng/battle/a0stg082.x
   sector: 104414
   size: 121480
-  sha1: 2c5749c13a35a100dae03a026d3b502bcba20f05
+  sha1: 8d4d5adab91732fa6992a5f46236f5ad1a3068b3
 - path: data/eng/battle/a0stg083.x
   sector: 104474
   size: 129214
-  sha1: 267c09917152d729fc03ff6bcf1d1a50cd7b8a72
+  sha1: c340034ea2902f47c689238cabc21eb68200047a
 - path: data/eng/battle/a0stg084.x
   sector: 104538
   size: 137483
-  sha1: a966f5b2d6b687ee8fc39982c8fd31d467042813
+  sha1: 3a0e96190e8533e1aabf17c3df57ef7a7f01caec
 - path: data/eng/battle/a0stg085.x
   sector: 104606
-  size: 136953
-  sha1: ee93d79dfe8cb01bfbd7c7dd5f9a9204a3b6ef45
+  size: 104755
+  sha1: 87484bbca7bb50fe8903d9a1d1e0446be60c8a9b
 - path: data/eng/battle/a0stg086.x
   sector: 104673
   size: 115112
-  sha1: 080d91d38f87c04f4bf9b793ac35a7a2a6c6c02f
+  sha1: f2f92092140cdfb870c3a56affabca442f1e86eb
 - path: data/eng/battle/a0stg087.x
   sector: 104730
   size: 126395
-  sha1: eab7d39d574ab40c0f06597a615349293482c4b7
+  sha1: 08d4cd9d35feb497f1c675998ccdbf84cab9e283
 - path: data/eng/battle/a0stg088.x
   sector: 104792
   size: 154511
-  sha1: e5ae796993a2e33d570386f7bc5b17dc5069a32d
+  sha1: 00ae7035897fcd01628ba85b91d211d22b6b454c
 - path: data/eng/battle/a0stg089.x
   sector: 104868
   size: 155685
-  sha1: 9d0bfdf5cef2285733468956470ac2dbebc0f626
+  sha1: 2d15f46efe3123182a2b8502a6ab4df7c63d2575
 - path: data/eng/battle/a0stg090.x
   sector: 104945
   size: 129004
-  sha1: 0622fa91457470f823e275204ed8c3e0fe0a6970
+  sha1: 599a9c3d71ee3a2618a9714294cd137b0b5bb20b
 - path: data/eng/battle/a0stg091.x
   sector: 105008
   size: 171683
-  sha1: 1bb4ca63c22e7d887296ef5188a67fc2c653ae44
+  sha1: 020b23209a3721ee85dad78a939ff2c553b313a7
 - path: data/eng/battle/a0stg092.x
   sector: 105092
-  size: 132648
-  sha1: 6ef445a43cd4b0ff6f190ac3f911799c7ae6105a
+  size: 41160
+  sha1: ebe6573917e73b028441acf898e8c367697aacdc
 - path: data/eng/battle/a0stg093.x
   sector: 105157
   size: 149762
-  sha1: 2a2b130efaeaaccf410f3916d0ea69b87091731a
+  sha1: ceb85b7eee7b57d5e537f23d305e19f5ab9de5be
 - path: data/eng/battle/a0stg094.x
   sector: 105231
   size: 119738
-  sha1: ee239b6a56c43db0f1c0b078a1b0303db85dbbcf
+  sha1: d5c7658a71e0282f0b7e567adf646c9643e3e54c
 - path: data/eng/battle/a0stg095.x
   sector: 105290
   size: 149068
-  sha1: 0f1b1680dfe3426a7401706319cd56ac7130ad8f
+  sha1: f160280baab2b59173a9a8f4077735f863eecf12
 - path: data/eng/battle/a0stg096.x
   sector: 105363
   size: 134420
-  sha1: f6a9e8f859538e21d5d2d1720e2b0ab4ea974043
+  sha1: 8f0bb602cd211f1fa10fdd950f05d13858961b2a
 - path: data/eng/battle/a0stg097.x
   sector: 105429
   size: 81212
-  sha1: efb41c35bc7e3904907aebbbff714f89b5c774f4
+  sha1: cd155e7dd0947f6058a8a7a9cb1684e79423794f
 - path: data/eng/battle/a0stg098.x
   sector: 105469
   size: 80146
-  sha1: cfd87c7bde8542485d5a620cf965c315a4ec5667
+  sha1: 326788999f9c93bfe624d24b94b344654ad8b8ef
 - path: data/eng/battle/a0stg099.x
   sector: 105509
   size: 127431
-  sha1: 5bb3b6b8e79d7a12821b86fdcaf3e93382affd6d
+  sha1: 4e7b8e48c10866625849ca8cb745edb0460ad85a
 - path: data/eng/battle/a0stg100.x
   sector: 105572
   size: 150305
-  sha1: 942b728962b5c35797609ed82eac6009277af4c4
+  sha1: 30d6d8027bdccc967edd9b63759d2b9794fea14a
 - path: data/eng/battle/a0stg101.x
   sector: 105646
   size: 158974
-  sha1: 66bad58c63db38dbf39ecdb9dd367a7a6e73b4d2
+  sha1: 90c9c449edd6b86b81e873f920186abf9283bc0b
 - path: data/eng/battle/a0stg102.x
   sector: 105724
   size: 159778
-  sha1: 08196df6e1d1ea21c705a4cfec1521a2b8e5ffb6
+  sha1: 32dd1856de871bb9f288fcf4f734bd00bfd80237
 - path: data/eng/battle/a0stg103.x
   sector: 105803
   size: 171421
-  sha1: 8a247d049a3a1344b9c3bcd1a432fa99498e62ff
+  sha1: dccf68e9dd1c6f21713256d80ffeea39a38ff566
 - path: data/eng/battle/a0stg104.x
   sector: 105887
   size: 116483
-  sha1: 35aa220989270c322f3ff298c89ae2fa6282e0a3
+  sha1: 48b7d431a6a9bdad0b45ea3545c8e44fda6b0278
 - path: data/eng/battle/a0stg105.x
   sector: 105944
   size: 188947
-  sha1: 930f28ded537b0ecd5a041345ee0e4a663b7757a
+  sha1: 13b5031508a69fad5a99c98748efd10d9b980255
 - path: data/eng/battle/a0stg106.x
   sector: 106037
   size: 185297
-  sha1: f61f8f84bd473dfbf5800b6d67ac2bed01f55063
+  sha1: ad1851922380a68b6015509ac2ccd4b74f604312
 - path: data/eng/battle/a0stg107.x
   sector: 106128
   size: 210043
-  sha1: 55383b5f1d17543664e02dfa273e932295b32720
+  sha1: f8bdd27e58990d2935feda528638fd8504900bda
 - path: data/eng/battle/a0stg108.x
   sector: 106231
   size: 202615
-  sha1: 0b65a3f2b68ef5457b31d56561f2b2c43c851586
+  sha1: 45ef8a288b8b33da41bba12fd3674f6cb8f7e6b8
 - path: data/eng/battle/a0stg109.x
   sector: 106330
   size: 151511
-  sha1: 0c98347101ea7d905370927d2d819c6a808d8106
+  sha1: 5bedc2dcdff2eccee1382a844895e8af8e0813aa
 - path: data/eng/battle/a0stg110.x
   sector: 106404
   size: 150213
-  sha1: 960324b1e5d18486547a3596ef8fc448f802dcee
+  sha1: d087bf8aea686f318d39479ae4d30012390c93cc
 - path: data/eng/battle/a0stg111.x
   sector: 106478
   size: 187681
-  sha1: b98165a5de183f6bcb7bdf3708a249a2e02fb688
+  sha1: be3d80d8ce87b0185d4bd65589a60a7f4f04bdaa
 - path: data/eng/battle/a0stg112.x
   sector: 106570
   size: 194912
-  sha1: 8c4ad58109cfbf54492a89c9cf0c44d9b18bdf91
+  sha1: ee1dc20226d4a036ba698a5e45c9b9f8c113d6a2
 - path: data/eng/battle/a0stg113.x
   sector: 106666
   size: 195209
-  sha1: 1352caa51dd05d1ef993fc36a54747e9277d66d5
+  sha1: 6e2c5bd026a95db5385b5b003f061052d9e07076
 - path: data/eng/battle/a0stg114.x
   sector: 106762
   size: 155559
-  sha1: c60735b1349b576fa0bb45b1ae3f980dd882b975
+  sha1: c9a167c77af03f9b423335dd76b637c92f2a3239
 - path: data/eng/battle/a0stg115.x
   sector: 106838
   size: 146992
-  sha1: e100a49bb8ad0a4984986fb92e11a3bf6e10f208
+  sha1: cb0b6d3794107896b2b2d327d941785151f12471
 - path: data/eng/battle/a0stg116.x
   sector: 106910
   size: 158392
-  sha1: bc01de5bf228f99618352f87fd9145fe3497312c
+  sha1: 6a13ab2387aeaf791d00a47d0a936593d8499890
 - path: data/eng/battle/a0stg117.x
   sector: 106988
   size: 166109
-  sha1: 6b583f336cbd385f0f049bae83a6794b2aff1a23
+  sha1: bb2a4c826ddd14565976cf076c26ba867bbaddde
 - path: data/eng/battle/a0stg118.x
   sector: 107070
   size: 146765
-  sha1: 90c0ca8aab0c3d295353a752ddd82770460d5ca7
+  sha1: cf744dbbc8e06ab8d73319322973da3070109cfa
 - path: data/eng/battle/a0stg119.x
   sector: 107142
   size: 143130
-  sha1: fdeb9ed762cfef86ba9e1a18ed1bf843a7179175
+  sha1: 3c0af9d0393732ec022d7049b7fb47f78600a9d4
 - path: data/eng/battle/a0stg120.x
   sector: 107212
   size: 155189
-  sha1: 2d703fe71b09903a0335c10f67783fde72800cc9
+  sha1: 7a7a5e04d581e634d9e1c959a267af05e6b7c169
 - path: data/eng/battle/a0stg121.x
   sector: 107288
   size: 154870
-  sha1: 418676922c451970ede47d55671974f4f18cbf05
+  sha1: 610dc0bb2df010c9a2a452ee7bebcee276391d13
 - path: data/eng/battle/a0stg122.x
   sector: 107364
   size: 180813
-  sha1: 74b2bb7aeef03aa8287d8369a6839bad8579e189
+  sha1: d6d3837e08557b8534989b14f9e626877ad832a6
 - path: data/eng/battle/a0stg123.x
   sector: 107453
   size: 184866
-  sha1: 2833b8b6572427d3d61c27ebb8af6890d544c987
+  sha1: ee3df32ce6ec3411f86d047f7df4275bd821bf39
 - path: data/eng/battle/a0stg124.x
   sector: 107544
   size: 164629
-  sha1: 41cc3da7332cf71f2a11296b4ade3ee1917c6bb6
+  sha1: 7ea0490dd256b9edb0775a54d4c3b8c2a787cb07
 - path: data/eng/battle/a0stg125.x
   sector: 107625
   size: 144437
-  sha1: 6913ea37795d9051b69d4bf9f1d540c75faccf59
+  sha1: 71be51df1fd2e929d0dcbb03cb41fa95ac566155
 - path: data/eng/battle/a0stg126.x
   sector: 107696
   size: 162183
-  sha1: d25e82a0f857e3d1321579ad5974432a801d7752
+  sha1: 1e657aee1bd661c9a6623e57f6f17c99ba0207fa
 - path: data/eng/battle/a0stg127.x
   sector: 107776
   size: 152274
-  sha1: 9fbf0ea5b83269621c51418708982050b7c74230
+  sha1: 99bfbfecec2e58a0fa4e76d7907d5847d102af55
 - path: data/eng/battle/a0stg128.x
   sector: 107851
   size: 176561
-  sha1: 846c1f747bb96642238500c3fa9bc0cb2573fdfe
+  sha1: 78afcc03c8b686281bed172afb0be4bc958a1927
 - path: data/eng/battle/a0stg129.x
   sector: 107938
   size: 169113
-  sha1: 7bff642e1b330ee812014ded9a1d30ce8466f7e1
+  sha1: e61e6c21ae208fa45f6f8e60105011038102e218
 - path: data/eng/battle/a0stg130.x
   sector: 108021
   size: 211044
-  sha1: 0c46c0d2cf1c1982a4b9c85371e93cd0dff24b0a
+  sha1: 67b81aa62e421031b5463005e76cf0ae5d141b94
 - path: data/eng/battle/a0stg131.x
   sector: 108125
-  size: 207917
-  sha1: b613d31535a9b2efeb8fd49714bf64c51f003c35
+  size: 19798
+  sha1: b11d4314f58531516e24be2a4d69cdd2e754ae9f
 - path: data/eng/battle/a0stg132.x
   sector: 108227
   size: 194937
-  sha1: 45c575a67120dea52ed7727b5fe89a4c3ca4752e
+  sha1: 8ee205e3d6e976da37a5cb7d6e93fc5e3e00214e
 - path: data/eng/battle/a0stg133.x
   sector: 108323
   size: 189908
-  sha1: 3e2b11cb6baa74cab5eb06cf9a41bc9a8f685438
+  sha1: 222f5c6e0ab96ad6f8214a496a6d50dea086aac9
 - path: data/eng/battle/a0stg134.x
   sector: 108416
   size: 143957
-  sha1: 6f8e6c7d32ab00481b8c0decbd2819fd2c6bfecc
+  sha1: 2bc0b29fcd89ad578fea7e190feee5c923207d39
 - path: data/eng/battle/a0stg135.x
   sector: 108487
   size: 145801
-  sha1: 54a38f6ad98ec98a9f58106c9cf17769c6f9294d
+  sha1: 74945e131541191bb062f274b3f5846095adaf8b
 - path: data/eng/battle/a0stg136.x
   sector: 108559
-  size: 195419
-  sha1: c4b1dedce96e45a0489def5b62ac4c5e3961442a
+  size: 39319
+  sha1: cf3dc2328a6d4497d321d4263b8864c1444035f7
 - path: data/eng/battle/a0stg137.x
   sector: 108655
   size: 154151
-  sha1: 69ec78b8b4f88391afdda0c9f423dfbdba3f15a3
+  sha1: dc65d5b2596134e58b18ef2a5d004908d4b419a4
 - path: data/eng/battle/a0stg138.x
   sector: 108731
   size: 153016
-  sha1: 34f7a3c78ccc558872ea2f6d0c4d1d6a59a1d9b1
+  sha1: 929eb1c31c8006211a8399486c823b9eee8cb78b
 - path: data/eng/battle/a0stg139.x
   sector: 108806
   size: 174078
-  sha1: b9e9cafc808b213a48ab3581b1fc64e3630f7274
+  sha1: 0699653c8ab96d2deedd4bfaae6163d44af43083
 - path: data/eng/battle/a0stg140.x
   sector: 108891
   size: 146314
-  sha1: 9c6f3e799ce6464872966a3e16dbbe9f3cade82d
+  sha1: 762da5869d52444e4269277ec3e39384caf7f3e3
 - path: data/eng/battle/a0stg141.x
   sector: 108963
   size: 158645
-  sha1: 819a91aa84f2dda16cf437d3003e52e52d048f83
+  sha1: c999e107589164f1eed5ff1f7bc97856232c30d5
 - path: data/eng/battle/a0stg142.x
   sector: 109041
   size: 116868
-  sha1: c6e77b836cbfdd63538c7f5c5aa2b3cb35391c2f
+  sha1: d0c2a63e710471f13da281deda8611bbb8a96272
 - path: data/eng/battle/a0stg143.x
   sector: 109099
   size: 143709
-  sha1: 98815c862ee7e206af8a9a48bdab450babfeb5db
+  sha1: d22aa7566018f721fb70bcc8deca14a4594a45f6
 - path: data/eng/battle/a0stg144.x
   sector: 109170
   size: 130734
-  sha1: eaa2ccb021d49ca24530fa620ded2834028a94f9
+  sha1: 89730115f078c2646efae47a10710b551ce2de0f
 - path: data/eng/battle/a0stg145.x
   sector: 109234
   size: 109469
-  sha1: a21df02b53b5623ad8fcdb597d38021000a107ec
+  sha1: 3451d8f4e1587bb741962867cef0c789473aeebd
 - path: data/eng/battle/a0stg146.x
   sector: 109288
   size: 142704
-  sha1: a79d2bb0207f98680ac6e5f628d844dcbaf78b11
+  sha1: 16dfc2b8f4a628fc9da7925d3a39681e82b82430
 - path: data/eng/battle/a0stg147.x
   sector: 109358
   size: 116301
-  sha1: 4d09075659e6455e3322b964b3e387f71aab13a4
+  sha1: af565ca54cefec24fdb3b575b3b1126b707a51a4
 - path: data/eng/battle/a0stg148.x
   sector: 109415
   size: 129613
-  sha1: a59c7101fd2cad604fa705569fd5990cfcfcda12
+  sha1: a5861f3649e65969ca5b2504db77e2c8ed245de5
 - path: data/eng/battle/a0stg149.x
   sector: 109479
   size: 158525
-  sha1: cec04031b8a0dfd7d78e3e71467e8a4da212714f
+  sha1: d719de02c77816375b6d58d22a07aff553d0fe70
 - path: data/eng/battle/a0stg150.x
   sector: 109557
-  size: 159984
-  sha1: c5295be8dd7a4cb6411d3ff29cf0e02c80c0f553
+  size: 357
+  sha1: f9f16e160e084474a28176692fb630bb147ed45f
 - path: data/eng/battle/a0stg151.x
   sector: 109636
   size: 147752
-  sha1: ce2584ea3fa1572b1ca6e1fcfc64934be70d0d00
+  sha1: 98ec9bddab3fdec2fa0c422a8b2d15cd7a1d8b1f
 - path: data/eng/battle/a0stg152.x
   sector: 109709
   size: 164662
-  sha1: d223664b7722dda88cac780249aa10d04b8c8ff0
+  sha1: 98674a8b4861915c0c185a347907a6eaa3807138
 - path: data/eng/battle/a0stg153.x
   sector: 109790
   size: 162625
-  sha1: 84759d78e1ef2aa44ca803cc9e5499df15b1e431
+  sha1: bde37cd7cedb3380d6b375ca0c5a637eb0883dd4
 - path: data/eng/battle/a0stg154.x
   sector: 109870
   size: 162819
-  sha1: 83688fe30b232ca73be8bf738b4774ddb5eccf5c
+  sha1: 5e146928cfd5996ca2d42886d6dd665e6a5125b1
 - path: data/eng/battle/a0stg155.x
   sector: 109950
   size: 164225
-  sha1: f7f10f7a077b1fcb8713cabc5c96969888aa085c
+  sha1: 83eded36437d784b2fbf5a0ff180f4d82fb4c72a
 - path: data/eng/battle/a0stg156.x
   sector: 110031
   size: 163372
-  sha1: 889235dbe4aa255b7dac1d7bfa2ec5e110a6f87f
+  sha1: 3adb15a67d8bac799b3bd6b82a78e2ff42852c45
 - path: data/eng/battle/a0stg157.x
   sector: 110111
   size: 180941
-  sha1: 50847a5c10feb76dae2d7fd48dc2e85d5fbb6ad9
+  sha1: 835106bd14319518bb6bb3b18d8b90510b21e4ff
 - path: data/eng/battle/a0stg158.x
   sector: 110200
-  size: 179217
-  sha1: df48f994c2dd0e02ce86dae94a260433dd0934f5
+  size: 27518
+  sha1: f569af309118457eb74de6feb1cc8347002d596a
 - path: data/eng/battle/a0stg159.x
   sector: 110288
   size: 188235
-  sha1: 0843f4d9722971138f666cda9a94d6d85a11a6f6
+  sha1: dbcb122c67fb030ad4450359f6ed3fc8e504a674
 - path: data/eng/battle/a0stg160.x
   sector: 110380
   size: 74697
-  sha1: c59ddcf7f0863a1e6931f84a5ebba1b475de1493
+  sha1: 65a426421d19398cc29db153ccb42010ad5cd0d5
 - path: data/eng/battle/a0stg161.x
   sector: 110417
   size: 170964
-  sha1: 75b2d8830a553c9130bf9a0cceed9d4d500a0354
+  sha1: aa9dbe986bdfd31e140c6de201f705061522bc4e
 - path: data/eng/battle/a0stg162.x
   sector: 110501
   size: 206183
-  sha1: 50619c9bd241369cd5398884a0400e478e6bfe3c
+  sha1: d8180fd0aa18bb98bb2d25b9614c58d19befebba
 - path: data/eng/card/ovl/card.ovl
   sector: 137
-  size: 683741
-  sha1: 31945c259fd30f8cb631ece2829a1c4e0a47808c
+  size: 683745
+  sha1: 9243e2dcb8c4570c569c37993291ffe3eda02ec6
 - path: data/eng/field/ovl/field.ovl
   sector: 32415
   size: 102530
-  sha1: bb9b782836501cf27e25756c5ddab0d778ae8322
+  sha1: 22ab5c0b15250a0cac4bb8fd7fede5e35d7b3ead
 - path: data/eng/field/ovl/field_init.ovl
   sector: 1
   size: 2450
-  sha1: 077c44cc5cf773f3cf2acb8187ecce86547542bd
+  sha1: 5329562ba441198c113c83946dac3da94d5506ee
 - path: data/eng/intro/ovl/intro.ovl
   sector: 3
-  size: 2531
-  sha1: 28074b262fd47c146a98d36303dc233871872838
+  size: 2528
+  sha1: 0b5027d375378bd3623ee507125270b7b0c7506d
 - path: data/eng/menu/ovl/menumain.ovl
   sector: 129572
   size: 43640
-  sha1: f26b99d5798df8357a24ad3db05867b280005867
+  sha1: b97f59715dadb81ada2993d88a2a26666dbc9ac7
 - path: data/eng/menu/ovl/menucfg.ovl
   sector: 129594
   size: 6380
-  sha1: 1842ee3dd85122ecd641572c7911c3ec61601991
+  sha1: 2a553ef68db3219eee28dfffef665909b8eeaf68
 - path: data/eng/menu/ovl/menupty.ovl
   sector: 129598
   size: 15680
-  sha1: 81e8bd882598fc5b2f5321c8c2cc92f447596b90
+  sha1: 05540fe245da1242bd1c5f9d10f173d0301079f2
 - path: data/eng/menu/ovl/menusts.ovl
   sector: 129606
   size: 18148
-  sha1: 35a900d1ab62b9eca4aae815ba2b7ef7acb06f5e
+  sha1: 6acc6ba265f04719d8f3cc6c3c4b16c2a607f8fe
 - path: data/eng/menu/ovl/menuabl.ovl
   sector: 129615
   size: 5508
-  sha1: b657bbae4a988be0c499b937b3180a077bd206e3
+  sha1: 919eb2f43bb652fbb89dff205dd304194681977e
 - path: data/eng/menu/ovl/menushop.ovl
   sector: 129618
   size: 21032
-  sha1: 2b33342f228a6b3f6f6562ed52d14d7f7aa0e07d
+  sha1: c97f7bef001d5fccad5eccf4aba41ab368854c5f
 - path: data/eng/menu/ovl/menuext.ovl
   sector: 129629
   size: 13328
-  sha1: 051ab9c35d45c71da79c58a96d4b5117814ea464
+  sha1: 6f67e81fce1891f9b7d0db4dfd8c28bee155c7cb
 - path: data/eng/menu/ovl/menuitem.ovl
   sector: 129636
   size: 41760
-  sha1: 374bed425a55985a9c18528b75afce87b563e1e9
+  sha1: a54f1c5ba8982d20e7a63287f632652a44a2a9b4
 - path: data/eng/menu/ovl/menumgc.ovl
   sector: 129657
   size: 29168
-  sha1: cbe21d60aa1dd0db77f3a69f90c83d6a65ab5cdf
+  sha1: 967125cc95317880d0c2e0d0f61f66a62c21125f
 - path: data/eng/menu/ovl/menugf.ovl
   sector: 129672
   size: 9684
-  sha1: 8aa41284348cd2e79840ea2b87a3226dab636907
+  sha1: 811ffe461aa34a437a4c4f7b46af8fc0d57ab78c
 - path: data/eng/menu/ovl/menujnc2.ovl
   sector: 129677
   size: 37968
-  sha1: 7ac2519bfb9ba4fbd9a02b75436e88e7087e3fea
+  sha1: 7f56b35f983faa8fa62d8003348913d74653ccd6
 - path: data/eng/menu/ovl/menusav.ovl
   sector: 129696
   size: 39568
-  sha1: e3ac55ecfc58c844a945ded1fcea629a7922d1b1
+  sha1: e194c83a9b9b45030d4d06f34454c77c585ff96c
 - path: data/eng/menu/ovl/menucrd.ovl
   sector: 129716
   size: 9572
-  sha1: cc2aa4e37834f26b1f3778c5d099fdaf925aca06
+  sha1: 41702e5084b2cf3c973592ff4fd248796e4e528e
 - path: data/eng/menu/ovl/menututo.ovl
   sector: 129721
   size: 9920
-  sha1: 9c69bd3666b8de60689063fc437a30d66a6adf96
+  sha1: b13208a2f10c733cdddd93aa056c82ca468bf7b3
 - path: data/eng/menu/ovl/menutmag.ovl
   sector: 129726
   size: 7756
-  sha1: 47648d0b685d34bf5d6c4c3c8953c51cae0db93f
+  sha1: 6d7b12797c5fdec3ec860162962d8fef6aded54e
 - path: data/eng/menu/ovl/menutips.ovl
   sector: 129730
   size: 4880
-  sha1: 5e6239817a8c3443c174a6f1b9acec8eac3f251f
+  sha1: 0659afebe53fc060592eda101ec59bfac6997faa
 - path: data/eng/menu/ovl/menutest.ovl
   sector: 129733
   size: 4540
-  sha1: 50496fd6e76b29c3c01f98ae617856197af5df66
+  sha1: 087297e7c974731951746bb2d4392472be3cab4e
 - path: data/eng/world/ovl/world.ovl
   sector: 471
   size: 118485
-  sha1: eb0c1c89a65af2c79cb53b9d21b89d457c4943d9
+  sha1: 7f4fe1907545b5e6c592ab17b74034726838548b
 - path: data/movie/movie.ovl
   sector: 183122
   size: 11183
-  sha1: 613ab8feb88219e92f06bfa29141dbbb545df812
+  sha1: 9de33631a8652ef2b713d3307ab2f0f889e29f08

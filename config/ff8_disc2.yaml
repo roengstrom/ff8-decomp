@@ -45,7 +45,7 @@ defaults:
     global_vram_end: 0x801A0000
 binaries:
 - name: battle
-  sha1: 0d5ea4330aeab37af4b2c1eaf5a1b2bf1dbe1db8
+  sha1: 5854bbfb623f68d86bccb82c1eaf0d7bb22b31b9
   options:
     target_path: original/bin_disc2/battle/battle.ovl
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle.txt]
@@ -107,7 +107,7 @@ binaries:
     - [0x499B4, bin]
   - [0x54C48]
 - name: battle_render
-  sha1: 9cf67d8d045aabb9446036222d9505a83b138998
+  sha1: 9d7ba56886ac83bce78e89e14f64d3005cee3d41
   options:
     target_path: original/bin_disc2/battle/battle_render.ovl
     src_path: src/ovl/battle_render
@@ -125,7 +125,7 @@ binaries:
     - [0x353C, bin]
   - [0x139F8]
 - name: field
-  sha1: bb9b782836501cf27e25756c5ddab0d778ae8322
+  sha1: a440ca59ef018070f41c61b80881c4b2cb8b50ad
   options:
     target_path: original/bin_disc2/field/field.ovl
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.field.txt, config/symbols.field.private.txt]
@@ -171,7 +171,7 @@ binaries:
     - [0x2E760, c, opcodes]
   - [0x2ED88]
 - name: field_init
-  sha1: 077c44cc5cf773f3cf2acb8187ecce86547542bd
+  sha1: 5329562ba441198c113c83946dac3da94d5506ee
   options:
     target_path: original/bin_disc2/field/field_init.ovl
     src_path: src/ovl/field_init
@@ -188,7 +188,7 @@ binaries:
     - [0x990, bin]
   - [0x992]
 - name: intro
-  sha1: 28074b262fd47c146a98d36303dc233871872838
+  sha1: 496a165286686fd40b283c009c55450ac91db155
   options:
     target_path: original/bin_disc2/intro/intro.ovl
     elf_path: build_disc2/intro/intro.elf
@@ -209,7 +209,7 @@ binaries:
     - [0x11D8, .data, intro_state]
   - [0x12B4]
 - name: menuabl
-  sha1: b657bbae4a988be0c499b937b3180a077bd206e3
+  sha1: 919eb2f43bb652fbb89dff205dd304194681977e
   options:
     target_path: original/bin_disc2/menu/menuabl.ovl
     src_path: src/menu/menuabl
@@ -224,7 +224,7 @@ binaries:
     - [0x1570, .rodata, menuabl_data]
   - [0x1584]
 - name: menucfg
-  sha1: 1842ee3dd85122ecd641572c7911c3ec61601991
+  sha1: 2a553ef68db3219eee28dfffef665909b8eeaf68
   options:
     target_path: original/bin_disc2/menu/menucfg.ovl
     src_path: src/menu/menucfg
@@ -240,7 +240,7 @@ binaries:
     - [0x17D4, rodata]
   - [0x18EC]
 - name: menucrd
-  sha1: cc2aa4e37834f26b1f3778c5d099fdaf925aca06
+  sha1: 41702e5084b2cf3c973592ff4fd248796e4e528e
   options:
     target_path: original/bin_disc2/menu/menucrd.ovl
     src_path: src/menu/menucrd
@@ -257,7 +257,7 @@ binaries:
     - [0x2164, data]
   - [0x2564]
 - name: menuext
-  sha1: 051ab9c35d45c71da79c58a96d4b5117814ea464
+  sha1: 6f67e81fce1891f9b7d0db4dfd8c28bee155c7cb
   options:
     target_path: original/bin_disc2/menu/menuext.ovl
     src_path: src/menu/menuext
@@ -272,7 +272,7 @@ binaries:
     - [0x3220, .rodata, menuext]
   - [0x3410]
 - name: menugf
-  sha1: 8aa41284348cd2e79840ea2b87a3226dab636907
+  sha1: 811ffe461aa34a437a4c4f7b46af8fc0d57ab78c
   options:
     target_path: original/bin_disc2/menu/menugf.ovl
     src_path: src/menu/menugf
@@ -288,7 +288,7 @@ binaries:
     - [0x25D0, rodata]
   - [0x25D4]
 - name: menuitem
-  sha1: 374bed425a55985a9c18528b75afce87b563e1e9
+  sha1: a54f1c5ba8982d20e7a63287f632652a44a2a9b4
   options:
     target_path: original/bin_disc2/menu/menuitem.ovl
     src_path: src/menu/menuitem
@@ -310,7 +310,7 @@ binaries:
     - [0x9F1C, data]
   - [0xA320]
 - name: menujnc2
-  sha1: 7ac2519bfb9ba4fbd9a02b75436e88e7087e3fea
+  sha1: 7f56b35f983faa8fa62d8003348913d74653ccd6
   options:
     target_path: original/bin_disc2/menu/menujnc2.ovl
     src_path: src/menu/menujnc2
@@ -334,7 +334,7 @@ binaries:
     - [0x9450, bss, menujnc2_bss]
   - [0x9450]
 - name: menumain
-  sha1: f26b99d5798df8357a24ad3db05867b280005867
+  sha1: b97f59715dadb81ada2993d88a2a26666dbc9ac7
   options:
     target_path: original/bin_disc2/menu/menumain.ovl
     src_path: src/menu/menumain
@@ -358,7 +358,7 @@ binaries:
     - [0x8BB8, data]
   - [0xAA78]
 - name: menumgc
-  sha1: cbe21d60aa1dd0db77f3a69f90c83d6a65ab5cdf
+  sha1: 967125cc95317880d0c2e0d0f61f66a62c21125f
   options:
     target_path: original/bin_disc2/menu/menumgc.ovl
     src_path: src/menu/menumgc
@@ -374,7 +374,7 @@ binaries:
     - [0x7014, rodata]
   - [0x71F0]
 - name: menupty
-  sha1: 81e8bd882598fc5b2f5321c8c2cc92f447596b90
+  sha1: 05540fe245da1242bd1c5f9d10f173d0301079f2
   options:
     target_path: original/bin_disc2/menu/menupty.ovl
     src_path: src/menu/menupty
@@ -389,7 +389,7 @@ binaries:
     - [0x3C7C, .rodata, menupty]
   - [0x3D40]
 - name: menusav
-  sha1: e3ac55ecfc58c844a945ded1fcea629a7922d1b1
+  sha1: e194c83a9b9b45030d4d06f34454c77c585ff96c
   options:
     target_path: original/bin_disc2/menu/menusav.ovl
     src_path: src/menu/menusav
@@ -407,7 +407,7 @@ binaries:
     - [0x9338, rodata]
   - [0x9A90]
 - name: menushop
-  sha1: 2b33342f228a6b3f6f6562ed52d14d7f7aa0e07d
+  sha1: c97f7bef001d5fccad5eccf4aba41ab368854c5f
   options:
     target_path: original/bin_disc2/menu/menushop.ovl
     src_path: src/menu/menushop
@@ -427,7 +427,7 @@ binaries:
     - [0x4570, data]
   - [0x5228]
 - name: menusts
-  sha1: 35a900d1ab62b9eca4aae815ba2b7ef7acb06f5e
+  sha1: 6acc6ba265f04719d8f3cc6c3c4b16c2a607f8fe
   options:
     target_path: original/bin_disc2/menu/menusts.ovl
     src_path: src/menu/menusts
@@ -444,7 +444,7 @@ binaries:
     - [0x42E4, data]
   - [0x46E4]
 - name: menutest
-  sha1: 50496fd6e76b29c3c01f98ae617856197af5df66
+  sha1: 087297e7c974731951746bb2d4392472be3cab4e
   options:
     target_path: original/bin_disc2/menu/menutest.ovl
     src_path: src/menu/menutest
@@ -460,7 +460,7 @@ binaries:
     - [0x11B8, rodata]
   - [0x11BC]
 - name: menutips
-  sha1: 5e6239817a8c3443c174a6f1b9acec8eac3f251f
+  sha1: 0659afebe53fc060592eda101ec59bfac6997faa
   options:
     target_path: original/bin_disc2/menu/menutips.ovl
     src_path: src/menu/menutips
@@ -476,7 +476,7 @@ binaries:
     - [0x12C0, rodata]
   - [0x1310]
 - name: menutmag
-  sha1: 47648d0b685d34bf5d6c4c3c8953c51cae0db93f
+  sha1: 6d7b12797c5fdec3ec860162962d8fef6aded54e
   options:
     target_path: original/bin_disc2/menu/menutmag.ovl
     src_path: src/menu/menutmag
@@ -492,7 +492,7 @@ binaries:
     - [0xBEC, rodata]
   - [0x1E4C]
 - name: menututo
-  sha1: 9c69bd3666b8de60689063fc437a30d66a6adf96
+  sha1: b13208a2f10c733cdddd93aa056c82ca468bf7b3
   options:
     target_path: original/bin_disc2/menu/menututo.ovl
     src_path: src/menu/menututo
@@ -508,7 +508,7 @@ binaries:
     - [0x2618, rodata]
   - [0x26C0]
 - name: tripletriad
-  sha1: 31945c259fd30f8cb631ece2829a1c4e0a47808c
+  sha1: 879c1894d644de53c725bfaa560a396930264c71
   options:
     target_path: original/bin_disc2/card/card.ovl
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.tripletriad.txt]
@@ -549,7 +549,7 @@ binaries:
     - [0x10AC40, bss, tripletriad_bss]
   - [0x10AC40]
 - name: world
-  sha1: eb0c1c89a65af2c79cb53b9d21b89d457c4943d9
+  sha1: d17a5797f94040ba4899056bd791c3248df3b5e9
   options:
     target_path: original/bin_disc2/world/world.ovl
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.world.txt]
@@ -721,7 +721,7 @@ binaries:
     - [0x88800, data]
   - [0x191000]
 - name: movie
-  sha1: 613ab8feb88219e92f06bfa29141dbbb545df812
+  sha1: 80ad32679374e6fd7d7360fd50ff8aba066bf0c7
   options:
     target_path: original/bin_disc2/movie/movie.ovl
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.field.txt, config/symbols.movie.txt]
@@ -735,7 +735,7 @@ binaries:
     - [0x13B4, .bss, movie]
   - [0x124F4]
 - name: effect_001
-  sha1: c784a1f9b1adbb0f87ce20fcbcb886a468bce12d
+  sha1: d2269dde125f54b3f00c61eb318b58d3ca3c6f40
   options:
     target_path: original/bin_disc2/battle/mag/mag001.ovl
     src_path: src/effect
@@ -769,7 +769,7 @@ binaries:
     - [0x258B8, databin, effect_001_prim_tint]   # D_801C58B8
   - [0x258E0]
 - name: effect_002
-  sha1: c977f50731aeb6bb539e57a4f2260a55423383b3
+  sha1: 25c0a9960ba3926df3d8b37f58ae7ed430751beb
   options:
     target_path: original/bin_disc2/battle/mag/mag002.ovl
     src_path: src/effect
@@ -784,7 +784,7 @@ binaries:
     - [0x187C, bin, effect_002]
   - [0x22CF4]
 - name: effect_003
-  sha1: 3dc63fc6cbc935e72601510593cd1880076d3d56
+  sha1: d6120b50fc86ecd7beac99a338aeb6fea97ac5a3
   options:
     target_path: original/bin_disc2/battle/mag/mag003.ovl
     src_path: src/effect
@@ -799,7 +799,7 @@ binaries:
     - [0x8B4, bin, effect_003]
   - [0x2A778]
 - name: effect_004
-  sha1: 97bdfc66483321e85ce1ce08badf1511220aa471
+  sha1: c791810c23d1124b6dd8335b87ee159cdf1947f9
   options:
     target_path: original/bin_disc2/battle/mag/mag004.ovl
     src_path: src/effect
@@ -815,7 +815,7 @@ binaries:
     - [0x5974, bin, effect_004]
   - [0x296F4]
 - name: effect_005
-  sha1: 68a6d0f8210bd2d278be9e07358a8e1df98ae5f8
+  sha1: 016f3d494f6770bb764f44dee8606e2f41ee4b42
   options:
     target_path: original/bin_disc2/battle/mag/mag005.ovl
     src_path: src/effect
@@ -831,7 +831,7 @@ binaries:
     - [0x2A28, bin, effect_005]
   - [0x23DB8]
 - name: effect_006
-  sha1: 3d38b76aa6d942d45a13459dcfcffc7d54e63fe6
+  sha1: ab664b734a6069ec95c846716ae047a126382992
   options:
     target_path: original/bin_disc2/battle/mag/mag006.ovl
     src_path: src/effect
@@ -847,7 +847,7 @@ binaries:
     - [0x12F70, bin, effect_006]
   - [0x4CCF0]
 - name: effect_007
-  sha1: 9a5cd8cf2d4d8d24a57d19ff995c59700a2068e3
+  sha1: 7edad0eff9c4f648a9934d3a12851ac600172f10
   options:
     target_path: original/bin_disc2/battle/mag/mag007.ovl
     src_path: src/effect
@@ -863,7 +863,7 @@ binaries:
     - [0xA4CC, bin, effect_007]
   - [0x379E4]
 - name: effect_008
-  sha1: 41c284c28069ab9b4769d64185f2b6cedb41a975
+  sha1: 5cba255514d63d99eebe123c311ae5f1ef1dec1a
   options:
     target_path: original/bin_disc2/battle/mag/mag008.ovl
     src_path: src/effect
@@ -879,7 +879,7 @@ binaries:
     - [0x135F4, bin, effect_008]
   - [0x5A830]
 - name: effect_009
-  sha1: 9b543773e6bf0a165fe7c4d0e422d566c7e982fd
+  sha1: 266caff2c6f3f8e45eca09dea4935724714b5eb2
   options:
     target_path: original/bin_disc2/battle/mag/mag009.ovl
     src_path: src/effect
@@ -895,7 +895,7 @@ binaries:
     - [0xA238, bin, effect_009]
   - [0x403C8]
 - name: effect_010
-  sha1: 2fbbf5a1307cfe611cd331e23f80c47f3aad0551
+  sha1: 102f23cc4b0a820404033aef0f44281c87da7d1f
   options:
     target_path: original/bin_disc2/battle/mag/mag010.ovl
     src_path: src/effect
@@ -910,7 +910,7 @@ binaries:
     - [0x2680, bin, effect_010]
   - [0x36380]
 - name: effect_011
-  sha1: cf4259f22f3f8427d2e57cb3921e5a7069e78ded
+  sha1: b0e049d9a8790bc6414fa497ca1ec2c095c52819
   options:
     target_path: original/bin_disc2/battle/mag/mag011.ovl
     src_path: src/effect
@@ -925,7 +925,7 @@ binaries:
     - [0x3A08, bin, effect_011]
   - [0x32FA8]
 - name: effect_012
-  sha1: e80834c39db1287b16de3aa4feb005fa587a2c64
+  sha1: 1d1ed867f87f0da378216b96027912a99c92f03e
   options:
     target_path: original/bin_disc2/battle/mag/mag012.ovl
     src_path: src/effect
@@ -940,7 +940,7 @@ binaries:
     - [0x2430, bin, effect_012]
   - [0x2E548]
 - name: effect_013
-  sha1: f6f90a73b5dc18e4b0aec8ea467c88ad7af50862
+  sha1: fc5c1a958db034dd9c10b8bd2088ed033bbcff50
   options:
     target_path: original/bin_disc2/battle/mag/mag013.ovl
     src_path: src/effect
@@ -956,7 +956,7 @@ binaries:
     - [0x6C28, bin, effect_013]
   - [0x33720]
 - name: effect_014
-  sha1: 9385a73faf1e00d046e3b9473707a33de75e3cdf
+  sha1: b2c82547d421ebedf900366daa1ec5dcead1e972
   options:
     target_path: original/bin_disc2/battle/mag/mag014.ovl
     src_path: src/effect
@@ -972,7 +972,7 @@ binaries:
     - [0xFDE4, bin, effect_014]
   - [0x59060]
 - name: effect_015
-  sha1: 3ef3262755da779822c0ff8be849d7f88473b372
+  sha1: 87756194aaad00815b2154cc357de77e2ab74db8
   options:
     target_path: original/bin_disc2/battle/mag/mag015.ovl
     src_path: src/effect
@@ -988,7 +988,7 @@ binaries:
     - [0xACCC, bin, effect_015]
   - [0x3A7EC]
 - name: effect_016
-  sha1: 52c217d1de5452dd4462dac16f51428b5687dd1a
+  sha1: 7e8f8bbec8494c6281042b0b60e7598ce59cd245
   options:
     target_path: original/bin_disc2/battle/mag/mag016.ovl
     src_path: src/effect
@@ -1004,7 +1004,7 @@ binaries:
     - [0xF16C, bin, effect_016]
   - [0x3F334]
 - name: effect_017
-  sha1: 12170a4aabb5c0e56a6c3418c5cec5a253692c18
+  sha1: 46ddad0ffd0c0faf04d852c4e4f60ec7922cd9e7
   options:
     target_path: original/bin_disc2/battle/mag/mag017.ovl
     src_path: src/effect
@@ -1019,7 +1019,7 @@ binaries:
     - [0x188C, bin, effect_017]
   - [0x25064]
 - name: effect_018
-  sha1: 91c67de5149ac0f428158f548e05ec44d2fd6d19
+  sha1: 437400ddfee33c331d7227ebc803ff288df1bc1a
   options:
     target_path: original/bin_disc2/battle/mag/mag018.ovl
     src_path: src/effect
@@ -1035,7 +1035,7 @@ binaries:
     - [0x13750, bin, effect_018]
   - [0x3DE94]
 - name: effect_019
-  sha1: b48ac3afd8a6e86aeefa373042f563787f7bde70
+  sha1: d69141dad4c733f10dcd3a27dccfbad3c62c8eea
   options:
     target_path: original/bin_disc2/battle/mag/mag019.ovl
     src_path: src/effect
@@ -1051,7 +1051,7 @@ binaries:
     - [0xF168, bin, effect_019]
   - [0x46B64]
 - name: effect_020
-  sha1: 4d7f0a7d6c12e9c778633472b70d4f3eb72fa81b
+  sha1: 41819375ee682a69be583a69ce818fb61589c00c
   options:
     target_path: original/bin_disc2/battle/mag/mag020.ovl
     src_path: src/effect
@@ -1067,7 +1067,7 @@ binaries:
     - [0x6E1C, bin, effect_020]
   - [0x3579C]
 - name: effect_021
-  sha1: e074f82542df180bbe39b7a06bcccfda02a9f4bd
+  sha1: 0b015f1bc4e2b212349f9b92e3f6e87f56d4da05
   options:
     target_path: original/bin_disc2/battle/mag/mag021.ovl
     src_path: src/effect
@@ -1083,7 +1083,7 @@ binaries:
     - [0x5C34, bin, effect_021]
   - [0x29B94]
 - name: effect_022
-  sha1: 6da842deaf8ae917c66d7fd3ee2c266f492852d3
+  sha1: d7eaf77f11b88107aa8c87c22360cc2ba73076af
   options:
     target_path: original/bin_disc2/battle/mag/mag022.ovl
     src_path: src/effect
@@ -1111,7 +1111,7 @@ binaries:
     - [0x8F80, bin, effect_022]
   - [0x43DC8]
 - name: effect_023
-  sha1: 97810b2e372aac6259aacb0c6a4f0403581116e1
+  sha1: 77449628c073c52aa3eddc5e0aabb31c3aa23e5d
   options:
     target_path: original/bin_disc2/battle/mag/mag023.ovl
     src_path: src/effect
@@ -1127,7 +1127,7 @@ binaries:
     - [0xF528, bin, effect_023]
   - [0x44C74]
 - name: effect_024
-  sha1: 52b4c67aa2a72fc8389f028ed662d6fc07dc2828
+  sha1: eb16265bad98806252497c51d3e62781b08b89cd
   options:
     target_path: original/bin_disc2/battle/mag/mag024.ovl
     src_path: src/effect
@@ -1143,7 +1143,7 @@ binaries:
     - [0xA524, bin, effect_024]
   - [0x3AF48]
 - name: effect_025
-  sha1: f6ea643bab67a81db003a5ab4e208a803260ca43
+  sha1: 759122767c1509712ce1016d12c494df57d62392
   options:
     target_path: original/bin_disc2/battle/mag/mag025.ovl
     src_path: src/effect
@@ -1178,7 +1178,7 @@ binaries:
     - [0x83D0, bin, effect_025]
   - [0x33EA4]
 - name: effect_026
-  sha1: 4c168d320c6768fd0c2a441f9caacd7828518293
+  sha1: 4ba6ba81335793113254dabaca4229aa48c10473
   options:
     target_path: original/bin_disc2/battle/mag/mag026.ovl
     src_path: src/effect
@@ -1194,7 +1194,7 @@ binaries:
     - [0x5EC8, bin, effect_026]
   - [0x27C84]
 - name: effect_027
-  sha1: e8fac9566419fc897eaa7d2b476dbb6db090b6be
+  sha1: a1158a7823e198616a952269d40755268266c76b
   options:
     target_path: original/bin_disc2/battle/mag/mag027.ovl
     src_path: src/effect
@@ -1234,7 +1234,7 @@ binaries:
   - [0x3AAF8]
 
 - name: effect_028
-  sha1: 96a3375261376cc4e8f6aef7a6d741afb5009ae3
+  sha1: eb8243db98aedc14e57e62c7b42d639c8171f9c5
   options:
     target_path: original/bin_disc2/battle/mag/mag028.ovl
     src_path: src/effect
@@ -1274,7 +1274,7 @@ binaries:
     - [0x9FA0, bin, effect_028]
   - [0x3CCB0]
 - name: effect_029
-  sha1: c6ec9e12e4e644505f1e7ab22858c47eb91af63e
+  sha1: 2f817a2bd73ec621f623440889ade98973bd1131
   options:
     target_path: original/bin_disc2/battle/mag/mag029.ovl
     src_path: src/effect
@@ -1290,7 +1290,7 @@ binaries:
     - [0x8758, bin, effect_029]
   - [0x3567C]
 - name: effect_030
-  sha1: b65adcd34eb6c63821310d202e3b8205fdacaf8e
+  sha1: 657aff70f8d134b11b82bac749abd43632956db4
   options:
     target_path: original/bin_disc2/battle/mag/mag030.ovl
     src_path: src/effect
@@ -1306,7 +1306,7 @@ binaries:
     - [0xABE8, bin, effect_030]
   - [0x3D5A4]
 - name: effect_031
-  sha1: de0032e3c0cb216f5a521ae9bb78258a74ff30e8
+  sha1: 472090cb605a37f22457bfa550ed81d0bc9530f1
   options:
     target_path: original/bin_disc2/battle/mag/mag031.ovl
     src_path: src/effect
@@ -1322,7 +1322,7 @@ binaries:
     - [0xD174, bin, effect_031]
   - [0x4B130]
 - name: effect_032
-  sha1: 9b102507c69cc6ac55f247a911b9fa55a31402e4
+  sha1: ca5e5991cb91eda61813c277b7cfb3cf0cf90e83
   options:
     target_path: original/bin_disc2/battle/mag/mag032.ovl
     src_path: src/effect
@@ -1338,7 +1338,7 @@ binaries:
     - [0x3E60, bin, effect_032]
   - [0x32240]
 - name: effect_033
-  sha1: 2555dfa3c331e625ae83fa2730d28aa8ee17fa8f
+  sha1: cf8ba894ced9298b62b781b4af48f796bc9b2e7b
   options:
     target_path: original/bin_disc2/battle/mag/mag033.ovl
     src_path: src/effect
@@ -1354,7 +1354,7 @@ binaries:
     - [0xB260, bin, effect_033]
   - [0x3C994]
 - name: effect_034
-  sha1: defe031c04b35481e30a4895220bf0cd9febd27f
+  sha1: 846fb8534b692bfa5b8cab3c1ea5d683f324b37e
   options:
     target_path: original/bin_disc2/battle/mag/mag034.ovl
     src_path: src/effect
@@ -1370,7 +1370,7 @@ binaries:
     - [0x506C, bin, effect_034]
   - [0x32E74]
 - name: effect_035
-  sha1: 7da07b030a6460dcb9bd073511d221dfcff90077
+  sha1: 87f40b96c89284ef6d879ddf99e794cee2ccaae0
   options:
     target_path: original/bin_disc2/battle/mag/mag035.ovl
     src_path: src/effect
@@ -1386,7 +1386,7 @@ binaries:
     - [0x2A54, bin, effect_035]
   - [0x24414]
 - name: effect_036
-  sha1: e3c1159ec862c8e6dac8926f36b3ed18d33902e9
+  sha1: 1f0689c870a5fbc8cac4b9fda5d2ff6b5351f90f
   options:
     target_path: original/bin_disc2/battle/mag/mag036.ovl
     src_path: src/effect
@@ -1427,7 +1427,7 @@ binaries:
   - [0x422F0]
 
 - name: effect_037
-  sha1: c3c548ef09f2b37978cd35d86efc9ae56f65d300
+  sha1: b612bceb1b012825e0742387b0c698f409303e42
   options:
     target_path: original/bin_disc2/battle/mag/mag037.ovl
     src_path: src/effect
@@ -1443,7 +1443,7 @@ binaries:
     - [0xE6D0, bin, effect_037]
   - [0x47CBC]
 - name: effect_038
-  sha1: 3e71d13519b51faa0a9ff1c37c07e9a006aef7f9
+  sha1: f67484bc7f4238a677e2a34d21f5b91ee6bfa69c
   options:
     target_path: original/bin_disc2/battle/mag/mag038.ovl
     src_path: src/effect
@@ -1459,7 +1459,7 @@ binaries:
     - [0x9F88, bin, effect_038]
   - [0x3A960]
 - name: effect_039
-  sha1: 88ee50529b2d0451e4aa1fbd2ec57a7c30aae145
+  sha1: ab104d01954e945e94619d48d4aed1b75c1f1ccb
   options:
     target_path: original/bin_disc2/battle/mag/mag039.ovl
     src_path: src/effect
@@ -1501,7 +1501,7 @@ binaries:
     - [0x9FD8, bin, effect_039]
   - [0x39744]
 - name: effect_040
-  sha1: 0d9bb96db5d338b13a4854874eeb56e82d79b4a1
+  sha1: 71c17ed17dd7557405ab4a9ef1ca1eb46383dddf
   options:
     target_path: original/bin_disc2/battle/mag/mag040.ovl
     src_path: src/effect
@@ -1517,7 +1517,7 @@ binaries:
     - [0xA320, bin, effect_040]
   - [0x3AC08]
 - name: effect_041
-  sha1: 627c9edb2752c989a0a36faf0cfca6623de35968
+  sha1: db1e9412002655fb6f2991c44703b762679274af
   options:
     target_path: original/bin_disc2/battle/mag/mag041.ovl
     src_path: src/effect
@@ -1533,7 +1533,7 @@ binaries:
     - [0xBEE0, bin, effect_041]
   - [0x3A23C]
 - name: effect_042
-  sha1: cab0cc37bbbfcc8c0deca24bf5d5122cf07adaa4
+  sha1: c560c8343bde305260812182504c12c504045296
   options:
     target_path: original/bin_disc2/battle/mag/mag042.ovl
     src_path: src/effect
@@ -1578,7 +1578,7 @@ binaries:
     - [0xE4DC, bin, effect_042]
   - [0x3C5A0]
 - name: effect_043
-  sha1: 5d6727defe661dd2ea718fd9c540bc45d3ccc32e
+  sha1: d0bc38383514f26db82d199e58142355bdd21067
   options:
     target_path: original/bin_disc2/battle/mag/mag043.ovl
     src_path: src/effect
@@ -1594,7 +1594,7 @@ binaries:
     - [0x99D0, bin, effect_043]
   - [0x3880C]
 - name: effect_044
-  sha1: 20673c0bda0ad72245ee2c1892c4c16c08ea8ac4
+  sha1: 35f4132376326338f61426abceda068b13102af1
   options:
     target_path: original/bin_disc2/battle/mag/mag044.ovl
     src_path: src/effect
@@ -1610,7 +1610,7 @@ binaries:
     - [0x26E4, bin, effect_044]
   - [0x448D8]
 - name: effect_045
-  sha1: 3306fdfc130a869bcb007468691f9c73e62b2d56
+  sha1: 2a1d95c50ac5113a65d9f39e6972041f294cbe0e
   options:
     target_path: original/bin_disc2/battle/mag/mag045.ovl
     src_path: src/effect
@@ -1626,7 +1626,7 @@ binaries:
     - [0x7B80, bin, effect_045]
   - [0x357A0]
 - name: effect_046
-  sha1: b6939e6320cd8dd407c7ba96574c956e2054118f
+  sha1: 4910bfb5ba1aab911fd381ed97949dbc3a1f6533
   options:
     target_path: original/bin_disc2/battle/mag/mag046.ovl
     src_path: src/effect
@@ -1642,7 +1642,7 @@ binaries:
     - [0x8CFC, bin, effect_046]
   - [0x3EB4C]
 - name: effect_047
-  sha1: 5983c98b3c37d1c695c00c54d7d77ba8d470ecf6
+  sha1: 31d1c6307caad277665598f4c4ddb0c38a10dbb6
   options:
     target_path: original/bin_disc2/battle/mag/mag047.ovl
     src_path: src/effect
@@ -1658,7 +1658,7 @@ binaries:
     - [0xFC90, bin, effect_047]
   - [0x4829C]
 - name: effect_048
-  sha1: eed7ba952674889a4defe241d67afd0f490ccfae
+  sha1: ec5bffbc63618c111342be0c39d9cec32351e04b
   options:
     target_path: original/bin_disc2/battle/mag/mag048.ovl
     src_path: src/effect
@@ -1674,7 +1674,7 @@ binaries:
     - [0xA75C, bin, effect_048]
   - [0x3FB60]
 - name: effect_049
-  sha1: 9661a1a71d9b6a273bfd5b72f1b1b188239f5c47
+  sha1: 026cb8a74083eb5dcacddf0f320d8546e70601e3
   options:
     target_path: original/bin_disc2/battle/mag/mag049.ovl
     src_path: src/effect
@@ -1690,7 +1690,7 @@ binaries:
     - [0x97AC, bin, effect_049]
   - [0x3AB64]
 - name: effect_050
-  sha1: 5c0498730438915ad7063a3e3419e572a7cbc6c3
+  sha1: d2269dde125f54b3f00c61eb318b58d3ca3c6f40
   options:
     target_path: original/bin_disc2/battle/mag/mag050.ovl
     src_path: src/effect
@@ -1716,7 +1716,7 @@ binaries:
     - [0x4678, bin, effect_050]
   - [0x258E0]
 - name: effect_051
-  sha1: a7afd74c61b5851bd74a3959f061f9f961c28542
+  sha1: 759122767c1509712ce1016d12c494df57d62392
   options:
     target_path: original/bin_disc2/battle/mag/mag051.ovl
     src_path: src/effect
@@ -1752,7 +1752,7 @@ binaries:
     - [0x83D0, bin, effect_051]
   - [0x33EA4]
 - name: effect_052
-  sha1: 4199e21b193951d9ace4238eabed823ef2e7dcbb
+  sha1: e80169e60d1f46390c0dd6bf7f2c1089a04d3fbd
   options:
     target_path: original/bin_disc2/battle/mag/mag052.ovl
     src_path: src/effect
@@ -1794,7 +1794,7 @@ binaries:
     - [0x9C68, bin, effect_052]
   - [0x3C6D8]
 - name: effect_053
-  sha1: a0e8c0df5af8c0d9c0357fc363665edeebdeffaa
+  sha1: 738b1bb7de8b266db68995f925e9602f88fca51f
   options:
     target_path: original/bin_disc2/battle/mag/mag053.ovl
     src_path: src/effect
@@ -1810,7 +1810,7 @@ binaries:
     - [0x9B88, bin, effect_053]
   - [0x35338]
 - name: effect_054
-  sha1: c9fd74811cf578f5c7f54c5d10af5e08c9ecb10f
+  sha1: 8260bb65d383a92b02e7ed68c0548642943b5946
   options:
     target_path: original/bin_disc2/battle/mag/mag054.ovl
     src_path: src/effect
@@ -1826,7 +1826,7 @@ binaries:
     - [0x9BC8, bin, effect_054]
   - [0x33F44]
 - name: effect_055
-  sha1: f836807974d61fa40f81f1fe42d76e6a7cf58ba4
+  sha1: ba21e7c01873d2ebc4663da2bf6518984561d62a
   options:
     target_path: original/bin_disc2/battle/mag/mag055.ovl
     src_path: src/effect
@@ -1842,7 +1842,7 @@ binaries:
     - [0x8F08, bin, effect_055]
   - [0x35510]
 - name: effect_056
-  sha1: db3a06420660b0a960d1f6ed0390c6a0edece901
+  sha1: ab104d01954e945e94619d48d4aed1b75c1f1ccb
   options:
     target_path: original/bin_disc2/battle/mag/mag056.ovl
     src_path: src/effect
@@ -1883,7 +1883,7 @@ binaries:
     - [0x9FD8, bin, effect_056]
   - [0x39744]
 - name: effect_057
-  sha1: 997f8af0cdd88d45014e37fbcd8a5f18b0379db2
+  sha1: 1ae05f01dd5c2a348e1f11bfad13b9419ee00177
   options:
     target_path: original/bin_disc2/battle/mag/mag057.ovl
     src_path: src/effect
@@ -1899,7 +1899,7 @@ binaries:
     - [0xA524, bin, effect_057]
   - [0x3B870]
 - name: effect_058
-  sha1: 41a6e9f19a21c1cbc7d7114ba1454001eb7c2cd2
+  sha1: b807d61db177307a411f058cf26065b065982519
   options:
     target_path: original/bin_disc2/battle/mag/mag058.ovl
     src_path: src/effect
@@ -1915,7 +1915,7 @@ binaries:
     - [0x9B84, bin, effect_058]
   - [0x38254]
 - name: effect_059
-  sha1: 88a956017697426440a17c215f1e487441e46d59
+  sha1: 52386daec49eb860d4cb5bdc93604dcca999b32f
   options:
     target_path: original/bin_disc2/battle/mag/mag059.ovl
     src_path: src/effect
@@ -1931,7 +1931,7 @@ binaries:
     - [0x9B84, bin, effect_059]
   - [0x38254]
 - name: effect_060
-  sha1: f2e35819d440edfe654b55ccece0b2b95d1f07cf
+  sha1: be641d0c6499e1cc9a05eb07655676eb51e85829
   options:
     target_path: original/bin_disc2/battle/mag/mag060.ovl
     src_path: src/effect
@@ -1947,7 +1947,7 @@ binaries:
     - [0xF630, bin, effect_060]
   - [0x47828]
 - name: effect_061
-  sha1: b1a64c3a720d3e893a7cca068fd5c9a58d921d61
+  sha1: b7cd64a3233ed17ad50592288289f955c5fa40f0
   options:
     target_path: original/bin_disc2/battle/mag/mag061.ovl
     src_path: src/effect
@@ -1963,7 +1963,7 @@ binaries:
     - [0xF174, bin, effect_061]
   - [0x3DDFC]
 - name: effect_062
-  sha1: 074b9b50b6356a3b0713f6e353439b2fcd02d626
+  sha1: 43c71e90043acbb63acb908ec78809ca68724f8c
   options:
     target_path: original/bin_disc2/battle/mag/mag062.ovl
     src_path: src/effect
@@ -1979,7 +1979,7 @@ binaries:
     - [0x2E98, bin, effect_062]
   - [0x5C494]
 - name: effect_063
-  sha1: c10eac52163c9a91232e03f49d3c6610c9b924f0
+  sha1: 1966bd3915db94c695455f4bd7bf91bd8479c238
   options:
     target_path: original/bin_disc2/battle/mag/mag063.ovl
     src_path: src/effect
@@ -1994,7 +1994,7 @@ binaries:
     - [0x4998, bin, effect_063]
   - [0x36810]
 - name: effect_064
-  sha1: 5da1dc440dce16d676c1f3a1a68a0dfab52fee52
+  sha1: 8a9284356590689697ec585172769cc587c3bdd9
   options:
     target_path: original/bin_disc2/battle/mag/mag064.ovl
     src_path: src/effect
@@ -2009,7 +2009,7 @@ binaries:
     - [0x6438, bin, effect_064]
   - [0x3053C]
 - name: effect_065
-  sha1: e569c4a8de95691dcf0f5fbd060dae25f553cc9b
+  sha1: 176c55ecfec36e1d1cafbc0e1ca26bd2d0713f83
   options:
     target_path: original/bin_disc2/battle/mag/mag065.ovl
     src_path: src/effect
@@ -2024,7 +2024,7 @@ binaries:
     - [0xAF3C, bin, effect_065]
   - [0x3B8B8]
 - name: effect_066
-  sha1: fcb3a9b22b493041fc2ac41801a927073a5f622d
+  sha1: dacb2c5dc694a5e1f51fae0b416253d14d8fd904
   options:
     target_path: original/bin_disc2/battle/mag/mag066.ovl
     src_path: src/effect
@@ -2040,7 +2040,7 @@ binaries:
     - [0xC8B0, bin, effect_066]
   - [0x577CC]
 - name: effect_067
-  sha1: 5efc028ac96b7114552beac3bb1feeb5931bf87d
+  sha1: eb16265bad98806252497c51d3e62781b08b89cd
   options:
     target_path: original/bin_disc2/battle/mag/mag067.ovl
     src_path: src/effect
@@ -2056,7 +2056,7 @@ binaries:
     - [0xA524, bin, effect_067]
   - [0x3AF48]
 - name: effect_068
-  sha1: bcad5bba9998e25551190c66d68382a5786dc7ec
+  sha1: 0a4a1fcbe6227e595cde73fdfb913b3c59b617eb
   options:
     target_path: original/bin_disc2/battle/mag/mag068.ovl
     src_path: src/effect
@@ -2072,7 +2072,7 @@ binaries:
     - [0xA2B0, bin, effect_068]
   - [0x3AB98]
 - name: effect_069
-  sha1: 6c9e7835b5465767226c2129d8a4804604e3756d
+  sha1: ae3181ce7d3e9ba4cf759bc4d940f1817057663f
   options:
     target_path: original/bin_disc2/battle/mag/mag069.ovl
     src_path: src/effect
@@ -2084,9 +2084,10 @@ binaries:
     vram: 0x801A0000
     subsegments:
     - [0x0, c, effect_069]
-  - [0x62B3]
+    - [0x70CC, bin, effect_069]
+  - [0xE6A8]
 - name: effect_070
-  sha1: d4c40a1078c7b7e161dd3ca28cbf37fd831c5921
+  sha1: 160deec78fb0466c26575dff22b162eaa17b5f8c
   options:
     target_path: original/bin_disc2/battle/mag/mag070.ovl
     src_path: src/effect
@@ -2101,7 +2102,7 @@ binaries:
     - [0x836C, bin, effect_070]
   - [0x51F1C]
 - name: effect_071
-  sha1: 42185ce08ab795e82f0e269c5e326b7ba7e574ba
+  sha1: 9925563348a36377436b6261580cbbf139a19fef
   options:
     target_path: original/bin_disc2/battle/mag/mag071.ovl
     src_path: src/effect
@@ -2117,7 +2118,7 @@ binaries:
     - [0xAE90, bin, effect_071]
   - [0x3F418]
 - name: effect_072
-  sha1: a9ef67662f309e1517ae0de06a0c371387616667
+  sha1: bafaf0137b5a951c7af4a0eb0e84c16a562490fd
   options:
     target_path: original/bin_disc2/battle/mag/mag072.ovl
     src_path: src/effect
@@ -2133,7 +2134,7 @@ binaries:
     - [0x8F68, bin, effect_072]
   - [0x37154]
 - name: effect_073
-  sha1: ecfc006aaf77e5a6ed92da2ce4a02bf483e72094
+  sha1: 4576c4bd2ae72b26592c07030f96701d8647dec8
   options:
     target_path: original/bin_disc2/battle/mag/mag073.ovl
     src_path: src/effect
@@ -2149,7 +2150,7 @@ binaries:
     - [0xA538, bin, effect_073]
   - [0x39BAC]
 - name: effect_074
-  sha1: b0b642e529e6c457bdaef553cc2bce158d3f32f8
+  sha1: bd0d2c7e998c8ebbd849fd6699f9d21f6956492d
   options:
     target_path: original/bin_disc2/battle/mag/mag074.ovl
     src_path: src/effect
@@ -2165,7 +2166,7 @@ binaries:
     - [0xFE00, bin, effect_074]
   - [0x59DF0]
 - name: effect_075
-  sha1: 4905f50a96984c9ee9ea1ffb0ba6d24a1f91b50a
+  sha1: a4509e68d50d54e5dee8790556b6f10c72557600
   options:
     target_path: original/bin_disc2/battle/mag/mag075.ovl
     src_path: src/effect
@@ -2181,7 +2182,7 @@ binaries:
     - [0x10C64, bin, effect_075]
   - [0x36F8C]
 - name: effect_076
-  sha1: 4b010f68ed6acd4a5d34bdfd74e6509ad6e045e1
+  sha1: 47aefc3b3f0530f8fc59e3db123d2fd0d7154cc5
   options:
     target_path: original/bin_disc2/battle/mag/mag076.ovl
     src_path: src/effect
@@ -2197,7 +2198,7 @@ binaries:
     - [0x5C64, bin, effect_076]
   - [0x3E024]
 - name: effect_077
-  sha1: 0964cad5b228ecc3b95a11d50d5a14d9304e1557
+  sha1: 1e47e2dcb8f0b936159264f0e0d87d4527288e94
   options:
     target_path: original/bin_disc2/battle/mag/mag077.ovl
     src_path: src/effect
@@ -2213,7 +2214,7 @@ binaries:
     - [0x14688, bin, effect_077]
   - [0x57900]
 - name: effect_078
-  sha1: 43687f8bd1bb86e9104246e76427e2da95b02b06
+  sha1: a17ef38f3064a663ac929a7e0342e5aa3460b28e
   options:
     target_path: original/bin_disc2/battle/mag/mag078.ovl
     src_path: src/effect
@@ -2229,7 +2230,7 @@ binaries:
     - [0xA570, bin, effect_078]
   - [0x3804C]
 - name: effect_079
-  sha1: cf0dfe4a4d5fd1333adcbc45f833b1ff3c2648e9
+  sha1: cc6a8a839c9f4945ff97edf901453c6ec19f2002
   options:
     target_path: original/bin_disc2/battle/mag/mag079.ovl
     src_path: src/effect
@@ -2245,7 +2246,7 @@ binaries:
     - [0x13344, bin, effect_079]
   - [0x556C8]
 - name: effect_080
-  sha1: 8611594cb88d85dd4258fc62fddddd3453a1e37d
+  sha1: 2ea7de60ea3e6125f7061213759fa035f4c38019
   options:
     target_path: original/bin_disc2/battle/mag/mag080.ovl
     src_path: src/effect
@@ -2261,7 +2262,7 @@ binaries:
     - [0x13038, bin, effect_080]
   - [0x5E31C]
 - name: effect_081
-  sha1: c30abbacb240bfe0ddb39244a33ae98608c606de
+  sha1: 38be461fdd919bc0ba72e7e254d9ff56794cc8db
   options:
     target_path: original/bin_disc2/battle/mag/mag081.ovl
     src_path: src/effect
@@ -2277,7 +2278,7 @@ binaries:
     - [0xD3E0, bin, effect_081]
   - [0x3DD5C]
 - name: effect_082
-  sha1: cdb8f27ecd59863e141685b7804858c2cc0b1f9f
+  sha1: ed0ef1ed1033f1f0689d8cf8178eaae347af3c59
   options:
     target_path: original/bin_disc2/battle/mag/mag082.ovl
     src_path: src/effect
@@ -2293,7 +2294,7 @@ binaries:
     - [0xD3AC, bin, effect_082]
   - [0x3CF58]
 - name: effect_083
-  sha1: c47ec791f751bdf830b41efb35d3e51bb6f7226e
+  sha1: ec842d1aa086c6f78f209adda3b1989adad73d23
   options:
     target_path: original/bin_disc2/battle/mag/mag083.ovl
     src_path: src/effect
@@ -2309,7 +2310,7 @@ binaries:
     - [0xF6F8, bin, effect_083]
   - [0x54CB4]
 - name: effect_084
-  sha1: 8ac956aae9c07cc0dd9307163c29b7113c63a43e
+  sha1: f63bd6327aa8fd7ac71012fb3e653094fa5903ff
   options:
     target_path: original/bin_disc2/battle/mag/mag084.ovl
     src_path: src/effect
@@ -2325,7 +2326,7 @@ binaries:
     - [0x14D00, bin, effect_084]
   - [0x5A090]
 - name: effect_085
-  sha1: 15c2f8dc9adde4724846401e5b8912a3c6211e55
+  sha1: dcd2c7b2ac43389a895bd48488b452d2d8b7e08b
   options:
     target_path: original/bin_disc2/battle/mag/mag085.ovl
     src_path: src/effect
@@ -2341,7 +2342,7 @@ binaries:
     - [0x13ADC, bin, effect_085]
   - [0x5174C]
 - name: effect_086
-  sha1: 3092a445c4f956f64830e6fa62ef389e37d896f1
+  sha1: ef09a37a160c9f809f30b4c907cf0d57244ee6d4
   options:
     target_path: original/bin_disc2/battle/mag/mag086.ovl
     src_path: src/effect
@@ -2357,7 +2358,7 @@ binaries:
     - [0xDE3C, bin, effect_086]
   - [0x58BD8]
 - name: effect_087
-  sha1: 89560831930595b9721a04f31a6419165bf4a348
+  sha1: 29325d6d03261fdc143799df4f68953882ddc484
   options:
     target_path: original/bin_disc2/battle/mag/mag087.ovl
     src_path: src/effect
@@ -2373,7 +2374,7 @@ binaries:
     - [0x167B8, bin, effect_087]
   - [0x5BB34]
 - name: effect_088
-  sha1: 8723a3410d525b98dc0ae5f2c204ddf3d818d39c
+  sha1: c597a77e53c9ec8c10d886bf0fb9903590ec2593
   options:
     target_path: original/bin_disc2/battle/mag/mag088.ovl
     src_path: src/effect
@@ -2389,7 +2390,7 @@ binaries:
     - [0x15F50, bin, effect_088]
   - [0x5A9D8]
 - name: effect_089
-  sha1: eaf6beca5f523a7b530057f4665daaed71831b92
+  sha1: 0cc6050e91cda6ce91564b4a318aaef6dc0bc73a
   options:
     target_path: original/bin_disc2/battle/mag/mag089.ovl
     src_path: src/effect
@@ -2405,7 +2406,7 @@ binaries:
     - [0x9B88, bin, effect_089]
   - [0x49614]
 - name: effect_090
-  sha1: 6b5e5950079a0dcff9e138ac88cb448da8c1ebf4
+  sha1: 0d4752cc5d3f9e16a147e8df06718281ccb31e09
   options:
     target_path: original/bin_disc2/battle/mag/mag090.ovl
     src_path: src/effect
@@ -2421,7 +2422,7 @@ binaries:
     - [0xDADC, bin, effect_090]
   - [0x5BC20]
 - name: effect_091
-  sha1: c935d270a1c0359f6215f8a250ceefa75ca59697
+  sha1: 3b012eb26118bb409d93a6278293bc32e76f8065
   options:
     target_path: original/bin_disc2/battle/mag/mag091.ovl
     src_path: src/effect
@@ -2437,7 +2438,7 @@ binaries:
     - [0x12364, bin, effect_091]
   - [0x51ACC]
 - name: effect_092
-  sha1: 240f3e8460ed02cae7ef095902dbd26c1d1ee189
+  sha1: 1ebfb1de0a9904448bf5f87fc03e4f9f3b4b8ea9
   options:
     target_path: original/bin_disc2/battle/mag/mag092.ovl
     src_path: src/effect
@@ -2453,7 +2454,7 @@ binaries:
     - [0xA7A0, bin, effect_092]
   - [0x4BEEC]
 - name: effect_093
-  sha1: 92f81244d8a12d75754aaa68b880af4995906802
+  sha1: d0d23213f8d7019d5a15e9e855c3b05d0941d089
   options:
     target_path: original/bin_disc2/battle/mag/mag093.ovl
     src_path: src/effect
@@ -2469,7 +2470,7 @@ binaries:
     - [0xF8F4, bin, effect_093]
   - [0x4E960]
 - name: effect_094
-  sha1: 1213bf6c3f52f2e502127fab4af71ee1d48e9513
+  sha1: 62e6a833b327c70130688cb1894f6545d476fd1b
   options:
     target_path: original/bin_disc2/battle/mag/mag094.ovl
     src_path: src/effect
@@ -2485,7 +2486,7 @@ binaries:
     - [0xF8F4, bin, effect_094]
   - [0x4F390]
 - name: effect_095
-  sha1: f16a53c45651b3157ec25e2bf8b7815a3a096305
+  sha1: 4b14b93043d7c10fdc8cf4810a7c2449f9f8772a
   options:
     target_path: original/bin_disc2/battle/mag/mag095.ovl
     src_path: src/effect
@@ -2501,7 +2502,7 @@ binaries:
     - [0x18D8C, bin, effect_095]
   - [0x4A964]
 - name: effect_096
-  sha1: 645ca62001d81f985fd21d96e9e6dae70ef7546f
+  sha1: 2c3c2f9042e37f288528aac98b2750decabe2a35
   options:
     target_path: original/bin_disc2/battle/mag/mag096.ovl
     src_path: src/effect
@@ -2517,7 +2518,7 @@ binaries:
     - [0x10714, bin, effect_096]
   - [0x575D8]
 - name: effect_097
-  sha1: c8557acc6e9e20ddeffa59b4659bbe2c83da65c5
+  sha1: 32a3fb9c856c7c59c997882775bf4ee3d71fa938
   options:
     target_path: original/bin_disc2/battle/mag/mag097.ovl
     src_path: src/effect
@@ -2533,7 +2534,7 @@ binaries:
     - [0x103AC, bin, effect_097]
   - [0x4EF7C]
 - name: effect_098
-  sha1: 8f6abea2b1bb541601965fad4fefb7f60a3e1785
+  sha1: 9f848850744026f0f70bf58e90981d05b4b97f38
   options:
     target_path: original/bin_disc2/battle/mag/mag098.ovl
     src_path: src/effect
@@ -2549,7 +2550,7 @@ binaries:
     - [0x108A0, bin, effect_098]
   - [0x50020]
 - name: effect_099
-  sha1: cb985af8367c8a0bf4e012c721316279700d7531
+  sha1: 47a2ab83d49d37c3966275a18d5592214172d8dc
   options:
     target_path: original/bin_disc2/battle/mag/mag099.ovl
     src_path: src/effect
@@ -2565,7 +2566,7 @@ binaries:
     - [0x134D4, bin, effect_099]
   - [0x5522C]
 - name: effect_100
-  sha1: 474cb37d8bd5ee8d7dab615b9ff9359dd80a04aa
+  sha1: 3ac8c24a78eb01de47db1e15179a7ca5b6712627
   options:
     target_path: original/bin_disc2/battle/mag/mag100.ovl
     src_path: src/effect
@@ -2581,7 +2582,7 @@ binaries:
     - [0x1429C, bin, effect_100]
   - [0x53D80]
 - name: effect_101
-  sha1: c8941f0f6f8d9786153e375cd94756c375d1a339
+  sha1: 5d3a569d2c87131105ce3e9d2680def0a290c0d2
   options:
     target_path: original/bin_disc2/battle/mag/mag101.ovl
     src_path: src/effect
@@ -2596,7 +2597,7 @@ binaries:
     - [0x36FC, bin, effect_101]
   - [0x2712C]
 - name: effect_102
-  sha1: 24cc18d0a1aa9368b4fd1e7c6be5e53974ce7a93
+  sha1: abd5f8c1be9b509675ba28ef160599367102246e
   options:
     target_path: original/bin_disc2/battle/mag/mag102.ovl
     src_path: src/effect
@@ -2611,7 +2612,7 @@ binaries:
     - [0x1364, bin, effect_102]
   - [0x2D59C]
 - name: effect_103
-  sha1: 258a844f0d08a4633c51335803095636535474e7
+  sha1: 89aa965532e1bfd53ab46b5e9ed61abe6cab5ecf
   options:
     target_path: original/bin_disc2/battle/mag/mag103.ovl
     src_path: src/effect
@@ -2626,7 +2627,7 @@ binaries:
     - [0x2D48, bin, effect_103]
   - [0x4159C]
 - name: effect_104
-  sha1: 7b677563bb48adbec4836b1336c385072633d462
+  sha1: 775f63cf597190fd32d0e4500d0000af5b7e297d
   options:
     target_path: original/bin_disc2/battle/mag/mag104.ovl
     src_path: src/effect
@@ -2641,7 +2642,7 @@ binaries:
     - [0x5BAC, bin, effect_104]
   - [0x4586C]
 - name: effect_105
-  sha1: e760e5daf0449025468de3ee2a4622125f0aa885
+  sha1: ea0505c001eed34be0b681e1eb3c0fb3c6384344
   options:
     target_path: original/bin_disc2/battle/mag/mag105.ovl
     src_path: src/effect
@@ -2656,7 +2657,7 @@ binaries:
     - [0x404C, bin, effect_105]
   - [0x4F418]
 - name: effect_106
-  sha1: b558a738a34ed85a97965162bda89e76901ed876
+  sha1: 40324092f6922514208f679e727b7d4de0317acb
   options:
     target_path: original/bin_disc2/battle/mag/mag106.ovl
     src_path: src/effect
@@ -2671,7 +2672,7 @@ binaries:
     - [0x2C24, bin, effect_106]
   - [0x11544]
 - name: effect_107
-  sha1: ce840af3d5119368025b9486c5cc29a9748daa13
+  sha1: 25bbb320698d424f868460df16791a308eee8ba0
   options:
     target_path: original/bin_disc2/battle/mag/mag107.ovl
     src_path: src/effect
@@ -2686,7 +2687,7 @@ binaries:
     - [0x51FC, bin, effect_107]
   - [0x3B924]
 - name: effect_108
-  sha1: 3eca2051f77b8af3f5ed27b42128055e18e0ee04
+  sha1: 3ea03bcdd50bc4570e9e745007e01845df792669
   options:
     target_path: original/bin_disc2/battle/mag/mag108.ovl
     src_path: src/effect
@@ -2701,7 +2702,7 @@ binaries:
     - [0x2D90, bin, effect_108]
   - [0x3DBA0]
 - name: effect_109
-  sha1: a80d657a6cd3092651a70ea65ddfd9d2713fc913
+  sha1: 023938e4e6c9041f6fd68b1eec0e9146cbfe87b8
   options:
     target_path: original/bin_disc2/battle/mag/mag109.ovl
     src_path: src/effect
@@ -2716,7 +2717,7 @@ binaries:
     - [0x3790, bin, effect_109]
   - [0x27FEC]
 - name: effect_110
-  sha1: ec753b3c14c1fc1ce57fa82451a25de771442434
+  sha1: 2477c8186db3e49cb5dc3b60bcb2b6456fd43095
   options:
     target_path: original/bin_disc2/battle/mag/mag110.ovl
     src_path: src/effect
@@ -2731,7 +2732,7 @@ binaries:
     - [0x2554, bin, effect_110]
   - [0x2E410]
 - name: effect_111
-  sha1: 7b8ab65b27a7680d90e8a8d1eda25e677ca5009c
+  sha1: 693a40a7b3e2c4c188412b1ff3b34027bc93b884
   options:
     target_path: original/bin_disc2/battle/mag/mag111.ovl
     src_path: src/effect
@@ -2746,7 +2747,7 @@ binaries:
     - [0x18A0, bin, effect_111]
   - [0x37708]
 - name: effect_112
-  sha1: 58de2521fa1cd218633b76448557fbbafc9b3d6c
+  sha1: 7a9e16580f00b11612c792d0dd08ae272688cda4
   options:
     target_path: original/bin_disc2/battle/mag/mag112.ovl
     src_path: src/effect
@@ -2761,7 +2762,7 @@ binaries:
     - [0x3384, bin, effect_112]
   - [0x4CD7C]
 - name: effect_113
-  sha1: f2017dadd65c94e9872049a3439030a3ed1e08c5
+  sha1: 1d886da44535191bc4bdb6a142645ee51e9e407f
   options:
     target_path: original/bin_disc2/battle/mag/mag113.ovl
     src_path: src/effect
@@ -2776,7 +2777,7 @@ binaries:
     - [0x284C, bin, effect_113]
   - [0x2A928]
 - name: effect_114
-  sha1: 2043e553cc58ec0fef2cdb8e6da1e8649e42937a
+  sha1: 9024a38fea84dbfa3adcd2f9bd58047cdf010234
   options:
     target_path: original/bin_disc2/battle/mag/mag114.ovl
     src_path: src/effect
@@ -2791,7 +2792,7 @@ binaries:
     - [0x46C4, bin, effect_114]
   - [0x3BD04]
 - name: effect_115
-  sha1: d9f2c8945c8819024bfe0333dd8fdf96e8dedaff
+  sha1: 738b1bb7de8b266db68995f925e9602f88fca51f
   options:
     target_path: original/bin_disc2/battle/mag/mag115.ovl
     src_path: src/effect
@@ -2806,7 +2807,7 @@ binaries:
     - [0x3414, bin, effect_115]
   - [0x39280]
 - name: effect_116
-  sha1: b7a2dbc63ce9f2f5bbe02523ab2b507a73ef53f1
+  sha1: 16c79f1be4083d853ae7f4db67869bc6b93211cf
   options:
     target_path: original/bin_disc2/battle/mag/mag116.ovl
     src_path: src/effect
@@ -2821,7 +2822,7 @@ binaries:
     - [0xB3C8, bin, effect_116]
   - [0x38A14]
 - name: effect_117
-  sha1: 518f2608af6ad3180ddf2145e2379ce375685f57
+  sha1: 1dffb2c277dfeb0adb18bc28b3060beb885e4300
   options:
     target_path: original/bin_disc2/battle/mag/mag117.ovl
     src_path: src/effect
@@ -2836,7 +2837,7 @@ binaries:
     - [0x3BD8, bin, effect_117]
   - [0x447C0]
 - name: effect_118
-  sha1: 4078fdf70cc779e27ec2849981f4379aa0ab6866
+  sha1: 3610adf7471f0172b14cab61cf8b4f19a3173cd1
   options:
     target_path: original/bin_disc2/battle/mag/mag118.ovl
     src_path: src/effect
@@ -2851,7 +2852,7 @@ binaries:
     - [0x3AD8, bin, effect_118]
   - [0x3C8B8]
 - name: effect_119
-  sha1: 5ed8235e80e31d55793b87ece1c0aa43f0a61ef3
+  sha1: 3b2bac99a786fb4968c7198528d0585fbd1c22f1
   options:
     target_path: original/bin_disc2/battle/mag/mag119.ovl
     src_path: src/effect
@@ -2867,7 +2868,7 @@ binaries:
     - [0x39D0, bin, effect_119]
   - [0x462A0]
 - name: effect_120
-  sha1: 0131a20745d602b5b9e7f07587550cc85473b702
+  sha1: cfde3817235d061499ce17a0d7dddf98d30d01b4
   options:
     target_path: original/bin_disc2/battle/mag/mag120.ovl
     src_path: src/effect
@@ -2882,7 +2883,7 @@ binaries:
     - [0x3514, bin, effect_120]
   - [0x3A210]
 - name: effect_121
-  sha1: b1b119b0d7b6dc12ab3d8b69d754b815a51fd6df
+  sha1: c30c70a99899adc553852f70cee4d9232355d68d
   options:
     target_path: original/bin_disc2/battle/mag/mag121.ovl
     src_path: src/effect
@@ -2897,7 +2898,7 @@ binaries:
     - [0x1EA0, bin, effect_121]
   - [0x38ACC]
 - name: effect_122
-  sha1: a0ba43560b6af84ecced241602f02e16282ae82f
+  sha1: fe75aa0d2c4470fd3c513c0650a94d6bf840a973
   options:
     target_path: original/bin_disc2/battle/mag/mag122.ovl
     src_path: src/effect
@@ -2912,7 +2913,7 @@ binaries:
     - [0x3384, bin, effect_122]
   - [0x280E0]
 - name: effect_123
-  sha1: d7b66a987d88e68cce564fc4f4ac19351682ff83
+  sha1: 39c6712df3e2845e9e7f07a3da588d6544a2baed
   options:
     target_path: original/bin_disc2/battle/mag/mag123.ovl
     src_path: src/effect
@@ -2927,7 +2928,7 @@ binaries:
     - [0x1844, bin, effect_123]
   - [0x3C6AC]
 - name: effect_124
-  sha1: f53a5b66ce840cb77ee38b0a609f8936e673ae21
+  sha1: 756b5c0fee2c653afa183833c3fd8221bda3c4d0
   options:
     target_path: original/bin_disc2/battle/mag/mag124.ovl
     src_path: src/effect
@@ -2942,7 +2943,7 @@ binaries:
     - [0x4B20, bin, effect_124]
   - [0x30000]
 - name: effect_125
-  sha1: 9448b455c9b5a4d00f7ad68444df2efe9c44ff04
+  sha1: 21c2fc1f496279d53e539035225dc8a29b96421d
   options:
     target_path: original/bin_disc2/battle/mag/mag125.ovl
     src_path: src/effect
@@ -2957,7 +2958,7 @@ binaries:
     - [0x17D0, bin, effect_125]
   - [0x3D5CC]
 - name: effect_126
-  sha1: 93b8e79c147073aa53da465b2949eb6a19bc2105
+  sha1: de93cb4e3828a0922ac8a08943d43e11a407ff0a
   options:
     target_path: original/bin_disc2/battle/mag/mag126.ovl
     src_path: src/effect
@@ -2972,7 +2973,7 @@ binaries:
     - [0x3870, bin, effect_126]
   - [0x37420]
 - name: effect_127
-  sha1: cec95ce37e93c7b9f7138c2880ef33e27c371a64
+  sha1: 2e452260dd1e830ed20e3442385d5eb09ad8acbf
   options:
     target_path: original/bin_disc2/battle/mag/mag127.ovl
     src_path: src/effect
@@ -2987,7 +2988,7 @@ binaries:
     - [0x3514, bin, effect_127]
   - [0x3DD2C]
 - name: effect_128
-  sha1: 2b2b2b4d5246ee8cdc67d5c97fdcd4fcc40f4daf
+  sha1: 1981621121cd6fff7596b3fafba866dde9d1912a
   options:
     target_path: original/bin_disc2/battle/mag/mag128.ovl
     src_path: src/effect
@@ -3002,7 +3003,7 @@ binaries:
     - [0x3424, bin, effect_128]
   - [0x316AC]
 - name: effect_129
-  sha1: 6eb096aae9db891483c9d73c1fa3c1459d6388fc
+  sha1: 3a8fc0fbbebb6052e2b4558cdd7162bb1add0fb1
   options:
     target_path: original/bin_disc2/battle/mag/mag129.ovl
     src_path: src/effect
@@ -3017,7 +3018,7 @@ binaries:
     - [0x6F78, bin, effect_129]
   - [0x3E548]
 - name: effect_130
-  sha1: 071116434a4b3ee2bde93d48e1ff0fb3403c1f24
+  sha1: 63731fa848c94d796a7e4af64bd66a2ff001c575
   options:
     target_path: original/bin_disc2/battle/mag/mag130.ovl
     src_path: src/effect
@@ -3032,7 +3033,7 @@ binaries:
     - [0x3964, bin, effect_130]
   - [0x1EE54]
 - name: effect_131
-  sha1: 101085507c0b170a9df153fd0d8266976c837af3
+  sha1: 1a69f9590de0bcdf9b4d9742ec77e886f22c8666
   options:
     target_path: original/bin_disc2/battle/mag/mag131.ovl
     src_path: src/effect
@@ -3047,7 +3048,7 @@ binaries:
     - [0x2B18, bin, effect_131]
   - [0x3B4C0]
 - name: effect_132
-  sha1: 293dd70b077622c118a345b8fe998c87b912a506
+  sha1: fbd843188c8a1f0f5d22e3d3094ca94f68d8cab5
   options:
     target_path: original/bin_disc2/battle/mag/mag132.ovl
     src_path: src/effect
@@ -3062,7 +3063,7 @@ binaries:
     - [0x2B78, bin, effect_132]
   - [0x2DCF0]
 - name: effect_133
-  sha1: 74458b3557a40b0939a217f027b06660c07f44ad
+  sha1: 4610e8f9b966a51e0fb983a97f5a0e1efb779eb0
   options:
     target_path: original/bin_disc2/battle/mag/mag133.ovl
     src_path: src/effect
@@ -3077,7 +3078,7 @@ binaries:
     - [0x3A50, bin, effect_133]
   - [0x37744]
 - name: effect_134
-  sha1: cefa611f97518a3d08803d931039ce2b1e575936
+  sha1: 9e1ce8e2fcfd9f2b99c78a1f639a9074f10a0b10
   options:
     target_path: original/bin_disc2/battle/mag/mag134.ovl
     src_path: src/effect
@@ -3092,7 +3093,7 @@ binaries:
     - [0x3E98, bin, effect_134]
   - [0x32514]
 - name: effect_135
-  sha1: 1b7fdfc9172703f30648f5e1493a49f435ac9589
+  sha1: 1b84e46c67f2dc8f1a6c884d4285e7835bea74a0
   options:
     target_path: original/bin_disc2/battle/mag/mag135.ovl
     src_path: src/effect
@@ -3107,7 +3108,7 @@ binaries:
     - [0x441C, bin, effect_135]
   - [0x3F290]
 - name: effect_136
-  sha1: 622f5e49c5aad078e5fce97a4d157139510e625c
+  sha1: 7b16cdfdc22ca541ee68664c6e6f65e65b293613
   options:
     target_path: original/bin_disc2/battle/mag/mag136.ovl
     src_path: src/effect
@@ -3122,7 +3123,7 @@ binaries:
     - [0x5250, bin, effect_136]
   - [0x41394]
 - name: effect_137
-  sha1: b211de2bdf87abaf7a3c044597a17a908514185f
+  sha1: 62d466c27d683e6049d89ab1277317efa085c384
   options:
     target_path: original/bin_disc2/battle/mag/mag137.ovl
     src_path: src/effect
@@ -3137,7 +3138,7 @@ binaries:
     - [0x4B90, bin, effect_137]
   - [0x36ECC]
 - name: effect_138
-  sha1: 062672ddd4620c98f0b91efba57d7e3e72870d93
+  sha1: 5dff2a803cb7f344cbb3ab9b0a2971e7b6e0866d
   options:
     target_path: original/bin_disc2/battle/mag/mag138.ovl
     src_path: src/effect
@@ -3152,7 +3153,7 @@ binaries:
     - [0x4E68, bin, effect_138]
   - [0x376D0]
 - name: effect_139
-  sha1: 76cb24bc62165cedcaefca0cd708802920e39947
+  sha1: 39aaddc9d579dfea7e3e164a6d93b597137521d9
   options:
     target_path: original/bin_disc2/battle/mag/mag139.ovl
     src_path: src/effect
@@ -3167,7 +3168,7 @@ binaries:
     - [0x4EFC, bin, effect_139]
   - [0x31654]
 - name: effect_140
-  sha1: bf63ea41a2bd0ef055fc1347dca120a4834b9294
+  sha1: ca7bd089df46faf539800aecb763110455cdc867
   options:
     target_path: original/bin_disc2/battle/mag/mag140.ovl
     src_path: src/effect
@@ -3182,7 +3183,7 @@ binaries:
     - [0x7584, bin, effect_140]
   - [0x48A04]
 - name: effect_141
-  sha1: c413f557ded95b6cc1fb15560050e5729822d26f
+  sha1: 73698eb8b9f55fbef879a4d80374a3ab3549240b
   options:
     target_path: original/bin_disc2/battle/mag/mag141.ovl
     src_path: src/effect
@@ -3191,7 +3192,7 @@ binaries:
   - [0x0, bin, effect_141]
   - [0x319A4]
 - name: effect_142
-  sha1: 62352bced68b617f438db0e7853637ef42f6bb76
+  sha1: a52a2bef712edd99b7ac677514311d5528ba9182
   options:
     target_path: original/bin_disc2/battle/mag/mag142.ovl
     src_path: src/effect
@@ -3200,7 +3201,7 @@ binaries:
   - [0x0, bin, effect_142]
   - [0x341C4]
 - name: effect_143
-  sha1: e8f22ed48c9d5880c6bf6b853807847550e79ea8
+  sha1: 5902e17f49c878c9b5f8d2695a48743555691dd0
   options:
     target_path: original/bin_disc2/battle/mag/mag143.ovl
     src_path: src/effect
@@ -3209,7 +3210,7 @@ binaries:
   - [0x0, bin, effect_143]
   - [0x2DBEC]
 - name: effect_144
-  sha1: 468e47c17faea9bb143052cc440779d374f2cac4
+  sha1: 532e6a2f2b3b9ae5e989c527c3319f10292969c3
   options:
     target_path: original/bin_disc2/battle/mag/mag144.ovl
     src_path: src/effect
@@ -3224,7 +3225,7 @@ binaries:
     - [0x1FEC, bin, effect_144]
   - [0x2CA9C]
 - name: effect_145
-  sha1: 6a4e169d06b7747f4891b3ad7e5cc93075a429a3
+  sha1: ceed32a933c66a3a3d840bab905f91078efbf408
   options:
     target_path: original/bin_disc2/battle/mag/mag145.ovl
     src_path: src/effect
@@ -3239,7 +3240,7 @@ binaries:
     - [0x3358, bin, effect_145]
   - [0x1CA20]
 - name: effect_146
-  sha1: 3f91888989d6da878d2eaedc574aa4e1f6b09995
+  sha1: 786a24e514bc89ef9eddddf6165c9d26741adae0
   options:
     target_path: original/bin_disc2/battle/mag/mag146.ovl
     src_path: src/effect
@@ -3254,7 +3255,7 @@ binaries:
     - [0x54B0, bin, effect_146]
   - [0x2BE4C]
 - name: effect_147
-  sha1: fc6e939edddc2d14ac8dde6e1dc9d4f467384b47
+  sha1: 37742c24759991a07798339f5275d35cd0635328
   options:
     target_path: original/bin_disc2/battle/mag/mag147.ovl
     src_path: src/effect
@@ -3263,7 +3264,7 @@ binaries:
   - [0x0, bin, effect_147]
   - [0x138D4]
 - name: effect_148
-  sha1: 15dc33b32f4d791fee6368551f923e001fd8d1ff
+  sha1: 23d3c8a2e519b9c40c530f0aa0da3082171ec467
   options:
     target_path: original/bin_disc2/battle/mag/mag148.ovl
     src_path: src/effect
@@ -3278,7 +3279,7 @@ binaries:
     - [0x3B84, bin, effect_148]
   - [0x194B0]
 - name: effect_149
-  sha1: 2eb07ec9aa7b87a53d65764cc37c6caab1a4a5bf
+  sha1: 512cc4af5af2cbcc7d911d6412a25c07ce8e09cc
   options:
     target_path: original/bin_disc2/battle/mag/mag149.ovl
     src_path: src/effect
@@ -3293,7 +3294,7 @@ binaries:
     - [0x4634, bin, effect_149]
   - [0x3C7A4]
 - name: effect_150
-  sha1: 1006790cb59e0d056c0a8f404e265338474d91b6
+  sha1: bfe0a0df672549223e681194160da23104250b8a
   options:
     target_path: original/bin_disc2/battle/mag/mag150.ovl
     src_path: src/effect
@@ -3302,7 +3303,7 @@ binaries:
   - [0x0, bin, effect_150]
   - [0x1387C]
 - name: effect_151
-  sha1: 75e3755e5c6b11de8e334d5d6d7c653fe3c599f2
+  sha1: 3f226d434fbf7e937625afc94a639ad556840a26
   options:
     target_path: original/bin_disc2/battle/mag/mag151.ovl
     src_path: src/effect
@@ -3317,7 +3318,7 @@ binaries:
     - [0x41A8, bin, effect_151]
   - [0x40624]
 - name: effect_152
-  sha1: 5851605bf45db9bf92e9e0313e3ecdd8d3c9d82b
+  sha1: 29653990762dc5b324f56c1ba20d41d53d40fa47
   options:
     target_path: original/bin_disc2/battle/mag/mag152.ovl
     src_path: src/effect
@@ -3332,7 +3333,7 @@ binaries:
     - [0x2C60, bin, effect_152]
   - [0x340E0]
 - name: effect_153
-  sha1: ebce2cfa063d34819e3029b6abb8e7b4610edb48
+  sha1: 0575fad7531f1b980a5330e28aab87388e912f3e
   options:
     target_path: original/bin_disc2/battle/mag/mag153.ovl
     src_path: src/effect
@@ -3348,7 +3349,7 @@ binaries:
     - [0x35B0, bin, effect_153]
   - [0x1EF00]
 - name: effect_154
-  sha1: c627b5715d06751cc3c34e30a3c7bf25addc7ff1
+  sha1: 1255101a0924c5de3b7071b97d7fc47d05cfba41
   options:
     target_path: original/bin_disc2/battle/mag/mag154.ovl
     src_path: src/effect
@@ -3363,7 +3364,7 @@ binaries:
     - [0x28C4, bin, effect_154]
   - [0x7184]
 - name: effect_155
-  sha1: ef08080cd8c707609cafc0c03f7b64592325a53a
+  sha1: e949c09578d45f5dd93f80944073a9e40894f583
   options:
     target_path: original/bin_disc2/battle/mag/mag155.ovl
     src_path: src/effect
@@ -3378,7 +3379,7 @@ binaries:
     - [0x1834, bin, effect_155]
   - [0x1EA8C]
 - name: effect_156
-  sha1: e593aa0cf2e87d22d4622efe3aabe16a4a39f374
+  sha1: ddf5ddea663496c5e7f94ade5a03ab94f85e6de5
   options:
     target_path: original/bin_disc2/battle/mag/mag156.ovl
     src_path: src/effect
@@ -3393,7 +3394,7 @@ binaries:
     - [0x3EF4, bin, effect_156]
   - [0x40414]
 - name: effect_157
-  sha1: d34f0b15bf757b3466ac3a810423ca5f46ec172a
+  sha1: d6e6eac3c1ed0311417749ab034df99bbecdd94a
   options:
     target_path: original/bin_disc2/battle/mag/mag157.ovl
     src_path: src/effect
@@ -3402,7 +3403,7 @@ binaries:
   - [0x0, bin, effect_157]
   - [0x47C0C]
 - name: effect_158
-  sha1: 66ad15fc5eadd0c1525f9e0a2931802674349d82
+  sha1: 504550fd457e467c88b46635c05bff2514f9c670
   options:
     target_path: original/bin_disc2/battle/mag/mag158.ovl
     src_path: src/effect
@@ -3411,7 +3412,7 @@ binaries:
   - [0x0, bin, effect_158]
   - [0x2AF74]
 - name: effect_159
-  sha1: d823a992f7e99cfea4328bec282e1ca7255b816a
+  sha1: b55b0fcf7ff61914e03919e2b88c1c6c9d7a7715
   options:
     target_path: original/bin_disc2/battle/mag/mag159.ovl
     src_path: src/effect
@@ -3420,7 +3421,7 @@ binaries:
   - [0x0, bin, effect_159]
   - [0x35F6C]
 - name: effect_160
-  sha1: 2fdb4e37bcf5472d73fe752201afc01620b7bafd
+  sha1: 22e0d0fa4077a8bdc92f65242b1dd5e7ef59eb83
   options:
     target_path: original/bin_disc2/battle/mag/mag160.ovl
     src_path: src/effect
@@ -3429,7 +3430,7 @@ binaries:
   - [0x0, bin, effect_160]
   - [0x30C18]
 - name: effect_161
-  sha1: ccfca0ac7487ec4e23e8161fab6ff1ca1fef0944
+  sha1: 9df1e0d3b236f956afdc186d6ac1b4ed9fb90746
   options:
     target_path: original/bin_disc2/battle/mag/mag161.ovl
     src_path: src/effect
@@ -3438,7 +3439,7 @@ binaries:
   - [0x0, bin, effect_161]
   - [0x35578]
 - name: effect_162
-  sha1: 103160519c69daa7fc151c1781535ac5b09224ae
+  sha1: ad996de9361a3a041c7e99a420674c6dd6f120e9
   options:
     target_path: original/bin_disc2/battle/mag/mag162.ovl
     src_path: src/effect
@@ -3453,7 +3454,7 @@ binaries:
     - [0x6234, bin, effect_162]
   - [0x384B8]
 - name: effect_163
-  sha1: d869cf07a8a40fbace30ecb05b245fe35acadce5
+  sha1: c53a61b5aa2ad19bd80e762101e4104083f5c0df
   options:
     target_path: original/bin_disc2/battle/mag/mag163.ovl
     src_path: src/effect
@@ -3468,7 +3469,7 @@ binaries:
     - [0x75CC, bin, effect_163]
   - [0x3EBC8]
 - name: effect_164
-  sha1: b785898f409d23642ae083b67c3c35b882266072
+  sha1: b48e12067d4814573ee0fb005081867033d01f85
   options:
     target_path: original/bin_disc2/battle/mag/mag164.ovl
     src_path: src/effect
@@ -3484,7 +3485,7 @@ binaries:
     - [0xAD98, bin, effect_164]
   - [0x3D820]
 - name: effect_165
-  sha1: ae83741da048b641ccdbd639b63694a3a4eb63fe
+  sha1: 7ce28a2f36fc01c76af53bb628a6ea1f757e83d5
   options:
     target_path: original/bin_disc2/battle/mag/mag165.ovl
     src_path: src/effect
@@ -3500,7 +3501,7 @@ binaries:
     - [0xE208, bin, effect_165]
   - [0x40930]
 - name: effect_166
-  sha1: a405d9512582b526c1b94867845bb8776835c2c6
+  sha1: e6367ed76bddb7847a8dcda2a61ef23808bcd531
   options:
     target_path: original/bin_disc2/battle/mag/mag166.ovl
     src_path: src/effect
@@ -3515,7 +3516,7 @@ binaries:
     - [0xA2A0, bin, effect_166]
   - [0x31920]
 - name: effect_167
-  sha1: bc480b88a2e1f3ea4e7be01647141628523cfb4a
+  sha1: f374fa685f803460eef3d8eb69f15d979cf9d87c
   options:
     target_path: original/bin_disc2/battle/mag/mag167.ovl
     src_path: src/effect
@@ -3531,7 +3532,7 @@ binaries:
     - [0x3B24, bin, effect_167]
   - [0x262BC]
 - name: effect_168
-  sha1: 28088dbd3e3d219072216da2eabc73e82d381c1b
+  sha1: b8634723d963fa04e4512c4b88bd72e921b0684f
   options:
     target_path: original/bin_disc2/battle/mag/mag168.ovl
     src_path: src/effect
@@ -3546,7 +3547,7 @@ binaries:
     - [0x21BC, bin, effect_168]
   - [0x2E620]
 - name: effect_169
-  sha1: 7367b0cebaddecf4bae155c6a8c6f62dba65b5e7
+  sha1: 8a64f63b95eb2f0ef7b3ef4820687e13ef50f4ef
   options:
     target_path: original/bin_disc2/battle/mag/mag169.ovl
     src_path: src/effect
@@ -3561,7 +3562,7 @@ binaries:
     - [0x4288, bin, effect_169]
   - [0x2E238]
 - name: effect_170
-  sha1: bade417ced9278eec6718387e37831a7b264de3e
+  sha1: 9477dda7b746eb4a58f08ebbf266f4cae481f562
   options:
     target_path: original/bin_disc2/battle/mag/mag170.ovl
     src_path: src/effect
@@ -3576,7 +3577,7 @@ binaries:
     - [0x3D44, bin, effect_170]
   - [0x2DB54]
 - name: effect_171
-  sha1: 2cf5339c509725f11254789c1fd01b7f130a8544
+  sha1: cd0a5c05a48192e78332a6e3e4517b49e70d338a
   options:
     target_path: original/bin_disc2/battle/mag/mag171.ovl
     src_path: src/effect
@@ -3591,7 +3592,7 @@ binaries:
     - [0x25E0, bin, effect_171]
   - [0x2E608]
 - name: effect_172
-  sha1: 0a1a7d8f7e54418d3c42afbc91ca7bb59163f7ae
+  sha1: b78db947c6c71ec8d8edfcf69f9d87fc564e525f
   options:
     target_path: original/bin_disc2/battle/mag/mag172.ovl
     src_path: src/effect
@@ -3606,7 +3607,7 @@ binaries:
     - [0x246C, bin, effect_172]
   - [0x263C4]
 - name: effect_173
-  sha1: d30f1eab7083a0173f03f9a91a7d09760fd17333
+  sha1: 27c28ca442655781f1403fa9b046321b0d722e32
   options:
     target_path: original/bin_disc2/battle/mag/mag173.ovl
     src_path: src/effect
@@ -3621,7 +3622,7 @@ binaries:
     - [0x3E48, bin, effect_173]
   - [0x4815C]
 - name: effect_174
-  sha1: 2e4b16143558186731fd2bd0ac5db1713c9d143c
+  sha1: 72be96c2e8c4e5a41783acb61757df5568194845
   options:
     target_path: original/bin_disc2/battle/mag/mag174.ovl
     src_path: src/effect
@@ -3636,7 +3637,7 @@ binaries:
     - [0x4BC0, bin, effect_174]
   - [0x42ECC]
 - name: effect_175
-  sha1: d16c31c7ce5245dba3a2fdd865448434c3231276
+  sha1: b377f66d049b30bd6e9b8cd84eef3216a91c8813
   options:
     target_path: original/bin_disc2/battle/mag/mag175.ovl
     src_path: src/effect
@@ -3651,7 +3652,7 @@ binaries:
     - [0x5CDC, bin, effect_175]
   - [0x32B14]
 - name: effect_176
-  sha1: 4cd8887244cbcd55ff25360c84073ec7a94994d0
+  sha1: 273a6000af51977499c5f47708652ded2236cd51
   options:
     target_path: original/bin_disc2/battle/mag/mag176.ovl
     src_path: src/effect
@@ -3666,7 +3667,7 @@ binaries:
     - [0x2544, bin, effect_176]
   - [0x23028]
 - name: effect_177
-  sha1: e4554c0c7c19349c6154b62949a7bf161752c1d5
+  sha1: 84c1c5635669782ef8e0319c9e3a7bacdf09bebb
   options:
     target_path: original/bin_disc2/battle/mag/mag177.ovl
     src_path: src/effect
@@ -3678,9 +3679,10 @@ binaries:
     vram: 0x801A0000
     subsegments:
     - [0x0, c, effect_177]
-  - [0xD7C]
+    - [0x1014, bin, effect_177]
+  - [0x1438]
 - name: effect_178
-  sha1: ee0d23e1bb42dd4718219ac30008d0f847d4c697
+  sha1: 88722f2d740bf419819fe3c7105bf95299dedff5
   options:
     target_path: original/bin_disc2/battle/mag/mag178.ovl
     src_path: src/effect
@@ -3692,9 +3694,10 @@ binaries:
     vram: 0x801A0000
     subsegments:
     - [0x0, c, effect_178]
-  - [0xDD4]
+    - [0x1028, bin, effect_178]
+  - [0x14B8]
 - name: effect_179
-  sha1: 2592e0f909b7a0a3d7555b0984ef0baa045563b2
+  sha1: 16481f5fd6cf9c276bf23ecab98e494462215408
   options:
     target_path: original/bin_disc2/battle/mag/mag179.ovl
     src_path: src/effect
@@ -3709,7 +3712,7 @@ binaries:
     - [0x19B4, bin, effect_179]
   - [0x26480]
 - name: effect_180
-  sha1: d264cfcb8770617ae2cedd53ceba29693f00fb85
+  sha1: 4d57a1bf14f5c23c38ded2691c31fb577bae2e46
   options:
     target_path: original/bin_disc2/battle/mag/mag180.ovl
     src_path: src/effect
@@ -3724,7 +3727,7 @@ binaries:
     - [0x23F4, bin, effect_180]
   - [0x2DE64]
 - name: effect_181
-  sha1: f6261c32a74cdd99180ba4e21680efc5fce617bc
+  sha1: a73afc1e41248efa696dbd395bced1ece319a314
   options:
     target_path: original/bin_disc2/battle/mag/mag181.ovl
     src_path: src/effect
@@ -3739,7 +3742,7 @@ binaries:
     - [0x2698, bin, effect_181]
   - [0x2EEC4]
 - name: effect_182
-  sha1: 98a338d162e5dbdb8df279d4d4ecebdb40ad4dd8
+  sha1: a3fdb577bbd6b2f06e63f82c6848a713394b5569
   options:
     target_path: original/bin_disc2/battle/mag/mag182.ovl
     src_path: src/effect
@@ -3748,7 +3751,7 @@ binaries:
   - [0x0, bin, effect_182]
   - [0x2EAB0]
 - name: effect_183
-  sha1: dab8cadc552e734ec9f2c08200f2a8ca4f6d0854
+  sha1: 319cdbf5ac24ee6c770d60a794238156fa38a398
   options:
     target_path: original/bin_disc2/battle/mag/mag183.ovl
     src_path: src/effect
@@ -3763,7 +3766,7 @@ binaries:
     - [0x24C8, bin, effect_183]
   - [0xB488]
 - name: effect_184
-  sha1: 0e165e4569ca48f3c1012fd7a2bcde4909fa38ec
+  sha1: aa76a27750a401bc70ae9b08e00c4033f4758138
   options:
     target_path: original/bin_disc2/battle/mag/mag184.ovl
     src_path: src/effect
@@ -3778,7 +3781,7 @@ binaries:
     - [0x2934, bin, effect_184]
   - [0x8D3C]
 - name: effect_185
-  sha1: 190ef72123c8bb1e9f6a98ac1e02594e14aa6978
+  sha1: ac513d1515e7f9bc337e68364899ec3f486e0126
   options:
     target_path: original/bin_disc2/battle/mag/mag185.ovl
     src_path: src/effect
@@ -3794,7 +3797,7 @@ binaries:
     - [0xDAD4, bin, effect_185]
   - [0x54ABC]
 - name: effect_186
-  sha1: 72773867083307a2c2848f28360588b845a72777
+  sha1: f253d6056276aae279652497cec80c411e7b14f7
   options:
     target_path: original/bin_disc2/battle/mag/mag186.ovl
     src_path: src/effect
@@ -3809,7 +3812,7 @@ binaries:
     - [0x2170, bin, effect_186]
   - [0x3D970]
 - name: effect_187
-  sha1: 950da11768d3ffdf331ed90403158c9a85498d68
+  sha1: 442b0655f7b64997ead5fbdef255508bb42126e7
   options:
     target_path: original/bin_disc2/battle/mag/mag187.ovl
     src_path: src/effect
@@ -3825,7 +3828,7 @@ binaries:
     - [0xCF98, bin, effect_187]
   - [0x4E92C]
 - name: effect_188
-  sha1: 16e1d7a6896652804c3dd163b9611a391fdb7b6c
+  sha1: 2448804135956eccf92821df786c4fbb684e185c
   options:
     target_path: original/bin_disc2/battle/mag/mag188.ovl
     src_path: src/effect
@@ -3840,7 +3843,7 @@ binaries:
     - [0x1F9C, bin, effect_188]
   - [0x2D2E8]
 - name: effect_189
-  sha1: 35d3af5ea3ff467e82c6b1da7cd9a2a16a23c929
+  sha1: d725c7fd5595443d8b943e42b667d255410a529a
   options:
     target_path: original/bin_disc2/battle/mag/mag189.ovl
     src_path: src/effect
@@ -3856,7 +3859,7 @@ binaries:
     - [0x563C, bin, effect_189]
   - [0x17958]
 - name: effect_190
-  sha1: f7235e6c75caa87be414ebfa0851fe25cf0ac58c
+  sha1: 3ab86c8ade80c735157761af2a8e75573d94278c
   options:
     target_path: original/bin_disc2/battle/mag/mag190.ovl
     src_path: src/effect
@@ -3871,7 +3874,7 @@ binaries:
     - [0x22E4, bin, effect_190]
   - [0x13D58]
 - name: effect_191
-  sha1: 293cbbc512af63b6b7e60c25c41653eb20711d4d
+  sha1: 3ec8374fdde632dfe987f6037362b5175cbe9ada
   options:
     target_path: original/bin_disc2/battle/mag/mag191.ovl
     src_path: src/effect
@@ -3887,7 +3890,7 @@ binaries:
     - [0xE258, bin, effect_191]
   - [0x500A0]
 - name: effect_192
-  sha1: c14ff96a4d4d6562bd2fab2dd421496ab5276856
+  sha1: 174dca062cf71bb73206dee851bd7c6136199abb
   options:
     target_path: original/bin_disc2/battle/mag/mag192.ovl
     src_path: src/effect
@@ -3902,7 +3905,7 @@ binaries:
     - [0x2C14, bin, effect_192]
   - [0x36C90]
 - name: effect_193
-  sha1: 02a9830859196ebb7c4b23d92b792a6585a18586
+  sha1: 7d31e65fdebb71efd5f60414c77d998245db1ca8
   options:
     target_path: original/bin_disc2/battle/mag/mag193.ovl
     src_path: src/effect
@@ -3917,7 +3920,7 @@ binaries:
     - [0x3A34, bin, effect_193]
   - [0x37124]
 - name: effect_194
-  sha1: 347704c088653cf5897db5b24163b301e9f08f23
+  sha1: e482ff818e3d8b585da8aaa1a6a15732a02dbe3e
   options:
     target_path: original/bin_disc2/battle/mag/mag194.ovl
     src_path: src/effect
@@ -3932,7 +3935,7 @@ binaries:
     - [0x5518, bin, effect_194]
   - [0x45758]
 - name: effect_195
-  sha1: 3d8e7ec079cbea8847be91da848e50188f75b310
+  sha1: fdff4c77873dd6aee32c1ba048fce29cd62e5eba
   options:
     target_path: original/bin_disc2/battle/mag/mag195.ovl
     src_path: src/effect
@@ -3947,7 +3950,7 @@ binaries:
     - [0x36F4, bin, effect_195]
   - [0x31094]
 - name: effect_196
-  sha1: 4fb7d9b198f15a7775ad90eaebcdce19fb67a263
+  sha1: b8acf684da4dd00c0cbf544b3e730cbebd24bc4a
   options:
     target_path: original/bin_disc2/battle/mag/mag196.ovl
     src_path: src/effect
@@ -3962,7 +3965,7 @@ binaries:
     - [0x1BFC, bin, effect_196]
   - [0x24854]
 - name: effect_197
-  sha1: c41d2aba727c6ddd629a1930857513489e0b46f9
+  sha1: d06bffd7135e2d4257453744fd1a326fd6025692
   options:
     target_path: original/bin_disc2/battle/mag/mag197.ovl
     src_path: src/effect
@@ -3977,7 +3980,7 @@ binaries:
     - [0x43A4, bin, effect_197]
   - [0x47A34]
 - name: effect_198
-  sha1: 318dd0bd2eb114481ddf7a8310ecd6bd51e6b315
+  sha1: f0d8428e24cdd33013ad3fedd75296ab2706ce69
   options:
     target_path: original/bin_disc2/battle/mag/mag198.ovl
     src_path: src/effect
@@ -3992,7 +3995,7 @@ binaries:
     - [0x7340, bin, effect_198]
   - [0x2F934]
 - name: effect_199
-  sha1: d489d0f5cc7231eb6470612f385ea57a470dc412
+  sha1: 80f55171edbe25c648f4a97d2006f3a99ea9458d
   options:
     target_path: original/bin_disc2/battle/mag/mag199.ovl
     src_path: src/effect
@@ -4008,7 +4011,7 @@ binaries:
     - [0x462C, bin, effect_199]
   - [0x37AB4]
 - name: effect_200
-  sha1: f16c65bdf5e47ada6a8fca6122260a7b386a451e
+  sha1: 6b5489e27506d63d7993dbe0025a68c576bd168a
   options:
     target_path: original/bin_disc2/battle/mag/mag200.ovl
     src_path: src/effect
@@ -4024,7 +4027,7 @@ binaries:
     - [0xAFA8, bin, effect_200]
   - [0x3798C]
 - name: effect_201
-  sha1: af3253afc369aa04ac456c1efcfac00d017563a3
+  sha1: e09f778f49b9519951d4023a80def475695b8552
   options:
     target_path: original/bin_disc2/battle/mag/mag201.ovl
     src_path: src/effect
@@ -4040,7 +4043,7 @@ binaries:
     - [0xF6F8, bin, effect_201]
   - [0x5B170]
 - name: effect_202
-  sha1: f6e010738a7b6c9a6f55eec1d14603d0b3f53ec7
+  sha1: d10e7f16b86c4a21ccde7de5f4cafdf831e35553
   options:
     target_path: original/bin_disc2/battle/mag/mag202.ovl
     src_path: src/effect
@@ -4056,7 +4059,7 @@ binaries:
     - [0x12660, bin, effect_202]
   - [0x59570]
 - name: effect_203
-  sha1: 42c190942c661461cedfe8837ed71979a73a7ac6
+  sha1: 2a8be1aa1bdd4fa6793b812a02ae2eb6f26a6dd4
   options:
     target_path: original/bin_disc2/battle/mag/mag203.ovl
     src_path: src/effect
@@ -4072,7 +4075,7 @@ binaries:
     - [0x114E0, bin, effect_203]
   - [0x58540]
 - name: effect_204
-  sha1: ab00f76476c34c0df9db21b92f6cd6ed8aa747ae
+  sha1: 45b706e262eb5f235fa33ce8a00a70de1534ab90
   options:
     target_path: original/bin_disc2/battle/mag/mag204.ovl
     src_path: src/effect
@@ -4088,7 +4091,7 @@ binaries:
     - [0x11944, bin, effect_204]
   - [0x581CC]
 - name: effect_205
-  sha1: 84bfba78fae81988b0ebd15618174534f5a30b53
+  sha1: 2ce135743d74928e04e07f082b4bfbccd615ab58
   options:
     target_path: original/bin_disc2/battle/mag/mag205.ovl
     src_path: src/effect
@@ -4104,7 +4107,7 @@ binaries:
     - [0x11028, bin, effect_205]
   - [0x4382C]
 - name: effect_206
-  sha1: 4bc5659c4bc1f1c8bfc9550f0ae84b2e66d0dc66
+  sha1: 42c934507e7963cc3c7ba786fc94509e1d9f0c29
   options:
     target_path: original/bin_disc2/battle/mag/mag206.ovl
     src_path: src/effect
@@ -4120,7 +4123,7 @@ binaries:
     - [0x183CC, bin, effect_206]
   - [0x5B8CC]
 - name: effect_207
-  sha1: 07c7eef857aed61db47f320d0aa392c536c61384
+  sha1: d94cafeea97b8666de31ede99385d5f57012e0ae
   options:
     target_path: original/bin_disc2/battle/mag/mag207.ovl
     src_path: src/effect
@@ -4135,7 +4138,7 @@ binaries:
     - [0x8780, bin, effect_207]
   - [0x33600]
 - name: effect_208
-  sha1: 7c33d340d8fef8c062141982db106ed96dc7f004
+  sha1: ff60f9567bbb3e44b7ce5726507c505475304e0a
   options:
     target_path: original/bin_disc2/battle/mag/mag208.ovl
     src_path: src/effect
@@ -4151,7 +4154,7 @@ binaries:
     - [0x11B48, bin, effect_208]
   - [0x48E54]
 - name: effect_209
-  sha1: c5f4767aa4f28f404f367f44f19e36c1b83a5119
+  sha1: edcc63113fae3948969b12ed36a94a02c000532d
   options:
     target_path: original/bin_disc2/battle/mag/mag209.ovl
     src_path: src/effect
@@ -4166,7 +4169,7 @@ binaries:
     - [0x79EC, bin, effect_209]
   - [0x22754]
 - name: effect_210
-  sha1: 6d52c205aa8325fb916bae5bcb9a290ec08811b1
+  sha1: 65129145861e7061b505f32b5d2ac58b2547ff1a
   options:
     target_path: original/bin_disc2/battle/mag/mag210.ovl
     src_path: src/effect
@@ -4182,7 +4185,7 @@ binaries:
     - [0x8EDC, bin, effect_210]
   - [0x3D718]
 - name: effect_211
-  sha1: 92f9bbe96d0b63fbf402f0c78e88a55de4a6d8e9
+  sha1: d5f416104c94eabb0c5121a22e9b82180f58931f
   options:
     target_path: original/bin_disc2/battle/mag/mag211.ovl
     src_path: src/effect
@@ -4198,7 +4201,7 @@ binaries:
     - [0x13D00, bin, effect_211]
   - [0x47EF8]
 - name: effect_212
-  sha1: fb10a09ab30ebcd18858cf7ea7c8d6ee87215ba3
+  sha1: 4b240139807861397dabc12cd21325790fd1a915
   options:
     target_path: original/bin_disc2/battle/mag/mag212.ovl
     src_path: src/effect
@@ -4213,7 +4216,7 @@ binaries:
     - [0x81B8, bin, effect_212]
   - [0x543AC]
 - name: effect_213
-  sha1: 7cb35042e3685c800723ebbfc3d3aa3e351e557d
+  sha1: 30c856007e8d28be5207cb757b47aae460e5affc
   options:
     target_path: original/bin_disc2/battle/mag/mag213.ovl
     src_path: src/effect
@@ -4228,7 +4231,7 @@ binaries:
     - [0x3A28, bin, effect_213]
   - [0x33020]
 - name: effect_214
-  sha1: ea3d0b0f1a78b1acaa04af6ac084f05d21ac3f32
+  sha1: 314fd88d7505e94238fe8362d7f9b301b7e009cd
   options:
     target_path: original/bin_disc2/battle/mag/mag214.ovl
     src_path: src/effect
@@ -4243,7 +4246,7 @@ binaries:
     - [0x521C, bin, effect_214]
   - [0x2EE60]
 - name: effect_215
-  sha1: 02644bfd4496f19623a5799f074436cd48cb01a9
+  sha1: 737ee303ee041e77927267759c527a2789a230ab
   options:
     target_path: original/bin_disc2/battle/mag/mag215.ovl
     src_path: src/effect
@@ -4259,7 +4262,7 @@ binaries:
     - [0x73CC, bin, effect_215]
   - [0x5E990]
 - name: effect_216
-  sha1: 41eeb42191ce69fb2e1a6512c9d8f16ceb569a5c
+  sha1: 21f32cbd4e28fe9a850fe8fe60114f5bec02f150
   options:
     target_path: original/bin_disc2/battle/mag/mag216.ovl
     src_path: src/effect
@@ -4275,7 +4278,7 @@ binaries:
     - [0xAAD8, bin, effect_216]
   - [0x5D074]
 - name: effect_217
-  sha1: 399c246a259570838c7ec2bff5ee1c5061eaffa6
+  sha1: 1542f5d0c59d2b92d22aadc7d7a3b86ec247236d
   options:
     target_path: original/bin_disc2/battle/mag/mag217.ovl
     src_path: src/effect
@@ -4290,7 +4293,7 @@ binaries:
     - [0x3C18, bin, effect_217]
   - [0x2BC90]
 - name: effect_218
-  sha1: 0fabef8605cbcb6b1156a3f46ea5a55533d84903
+  sha1: 24bc25268c2f12fa6f57d60c416978c313382fdc
   options:
     target_path: original/bin_disc2/battle/mag/mag218.ovl
     src_path: src/effect
@@ -4306,7 +4309,7 @@ binaries:
     - [0xA334, bin, effect_218]
   - [0x49F3C]
 - name: effect_219
-  sha1: a05a624230f5292823e739fb35c86ec1ec86a6eb
+  sha1: 06a0d6d8319b2c1e355d652cd5e8d86d8aa13400
   options:
     target_path: original/bin_disc2/battle/mag/mag219.ovl
     src_path: src/effect
@@ -4322,7 +4325,7 @@ binaries:
     - [0x12450, bin, effect_219]
   - [0x58EB4]
 - name: effect_220
-  sha1: ad2a10c04c958d8a0b9dfb07b24bf6f6ab6bc234
+  sha1: cd47a25f59a0c95b3dfc2be4a8651cce6d947261
   options:
     target_path: original/bin_disc2/battle/mag/mag220.ovl
     src_path: src/effect
@@ -4338,7 +4341,7 @@ binaries:
     - [0xEC34, bin, effect_220]
   - [0x37958]
 - name: effect_221
-  sha1: 7ba7840079a24648c3d7a1bb07d9fa400807d91c
+  sha1: 9b2b60d6401ad8158f3e0ddd7fb5d2080b04f27f
   options:
     target_path: original/bin_disc2/battle/mag/mag221.ovl
     src_path: src/effect
@@ -4354,7 +4357,7 @@ binaries:
     - [0x13114, bin, effect_221]
   - [0x4F584]
 - name: effect_222
-  sha1: 673a7d5cb91faa4c912b2643160a90f7d1744433
+  sha1: 98fe99c1961a5e02b65c3e3bb91fd215b9a4db19
   options:
     target_path: original/bin_disc2/battle/mag/mag222.ovl
     src_path: src/effect
@@ -4370,7 +4373,7 @@ binaries:
     - [0xF154, bin, effect_222]
   - [0x4EC64]
 - name: effect_223
-  sha1: 8f3582a45ac833faad5da725e02ca2f9a92680f0
+  sha1: 23ffdaaed9e68d00e3568cd3b989f03357bfe931
   options:
     target_path: original/bin_disc2/battle/mag/mag223.ovl
     src_path: src/effect
@@ -4386,7 +4389,7 @@ binaries:
     - [0x10718, bin, effect_223]
   - [0x5A94C]
 - name: effect_226
-  sha1: 58e14df6aa7fdd865dbf850c9c0add7a2f3765bf
+  sha1: f435e2cfba85b1f7ff9c06685e6fd000a92970e2
   options:
     target_path: original/bin_disc2/battle/mag/mag226.ovl
     src_path: src/effect
@@ -4401,7 +4404,7 @@ binaries:
     - [0x3ABC, bin, effect_226]
   - [0x2FE74]
 - name: effect_227
-  sha1: 0cf6964ed1fbf2e0688ebd319e2d2cc217da3172
+  sha1: b9739cb646ae4096ca92c530c99c8917a2b69dc0
   options:
     target_path: original/bin_disc2/battle/mag/mag227.ovl
     src_path: src/effect
@@ -4416,7 +4419,7 @@ binaries:
     - [0x43A8, bin, effect_227]
   - [0x32498]
 - name: effect_228
-  sha1: a87fa2ec446a8bc2a993f6d02fb4b8b241c5936e
+  sha1: 45e8e6aee4b8d710cb4d6e21b90f3186046b81d7
   options:
     target_path: original/bin_disc2/battle/mag/mag228.ovl
     src_path: src/effect
@@ -4432,7 +4435,7 @@ binaries:
     - [0xEE6C, bin, effect_228]
   - [0x39004]
 - name: effect_229
-  sha1: 6208c6ab61b6869a8958d8090939ee8b67e34b32
+  sha1: 90d1891065bc79d499e7c60346e0ad3cc12def10
   options:
     target_path: original/bin_disc2/battle/mag/mag229.ovl
     src_path: src/effect
@@ -4448,7 +4451,7 @@ binaries:
     - [0xFCA4, bin, effect_229]
   - [0x39E14]
 - name: effect_230
-  sha1: b6ca39960c3d19c74bb1eddf9def2c1026648b19
+  sha1: 96e38bee06b60387f9e08b8d1a36857ca4a559d5
   options:
     target_path: original/bin_disc2/battle/mag/mag230.ovl
     src_path: src/effect
@@ -4464,7 +4467,7 @@ binaries:
     - [0xEB2C, bin, effect_230]
   - [0x48C4C]
 - name: effect_231
-  sha1: 5dcfc9974a6eb7cd39474db6a77e4403380d0478
+  sha1: 68876a7dab4d8b2f6578d895eb8689822c964172
   options:
     target_path: original/bin_disc2/battle/mag/mag231.ovl
     src_path: src/effect
@@ -4480,7 +4483,7 @@ binaries:
     - [0xF3C8, bin, effect_231]
   - [0x37250]
 - name: effect_232
-  sha1: 1391e5bcac5eab4f648cfc5c479c8b19c3003d96
+  sha1: 2065d8a3a2655493378e2b414712d8e79743efd6
   options:
     target_path: original/bin_disc2/battle/mag/mag232.ovl
     src_path: src/effect
@@ -4496,7 +4499,7 @@ binaries:
     - [0xF008, bin, effect_232]
   - [0x39450]
 - name: effect_233
-  sha1: 743f1b08f3c8e52c8e61636813a1419fd25acbc6
+  sha1: 9892fc5ce42442a071810d3be64c23570320080d
   options:
     target_path: original/bin_disc2/battle/mag/mag233.ovl
     src_path: src/effect
@@ -4512,7 +4515,7 @@ binaries:
     - [0xF5D4, bin, effect_233]
   - [0x350D8]
 - name: effect_234
-  sha1: ba480172546b443a4a8c0a85355432c6e7b1cfb8
+  sha1: 139ebfa758a5f453eb8f98223725170516c0fe28
   options:
     target_path: original/bin_disc2/battle/mag/mag234.ovl
     src_path: src/effect
@@ -4528,7 +4531,7 @@ binaries:
     - [0xF630, bin, effect_234]
   - [0x260D8]
 - name: effect_235
-  sha1: aa7ccb261a5a6e085d6b94d16ffb9e8618e3f61a
+  sha1: 720b29a341f1bc2c523ea89d9fa2b2df27f18fd5
   options:
     target_path: original/bin_disc2/battle/mag/mag235.ovl
     src_path: src/effect
@@ -4544,7 +4547,7 @@ binaries:
     - [0xF294, bin, effect_235]
   - [0x449E8]
 - name: effect_236
-  sha1: 9117149f062da8cb5b030dcbfbbd822911c394b4
+  sha1: 22c91e3dae1156d703e56805abae8560d6ae37a6
   options:
     target_path: original/bin_disc2/battle/mag/mag236.ovl
     src_path: src/effect
@@ -4560,7 +4563,7 @@ binaries:
     - [0xEF90, bin, effect_236]
   - [0x547A8]
 - name: effect_237
-  sha1: 55446e7c3d5d5a201278025dddf4c849a3ebce49
+  sha1: e6e7ae00fc50fe9a43a85911ba60b340bacab7fa
   options:
     target_path: original/bin_disc2/battle/mag/mag237.ovl
     src_path: src/effect
@@ -4576,7 +4579,7 @@ binaries:
     - [0xF544, bin, effect_237]
   - [0x551E0]
 - name: effect_238
-  sha1: 1d703078129b91461a23363a906f7da7010dfa79
+  sha1: 592f8d53225b1a477d48af131e49b436c87cd137
   options:
     target_path: original/bin_disc2/battle/mag/mag238.ovl
     src_path: src/effect
@@ -4592,7 +4595,7 @@ binaries:
     - [0xEAA8, bin, effect_238]
   - [0x46F70]
 - name: effect_239
-  sha1: d1f5517c399c07334933048dcd102a10737372e8
+  sha1: 448362583e877ebe61a78b4f88de4e047d6888f4
   options:
     target_path: original/bin_disc2/battle/mag/mag239.ovl
     src_path: src/effect
@@ -4608,7 +4611,7 @@ binaries:
     - [0xF1A0, bin, effect_239]
   - [0x3EFFC]
 - name: effect_240
-  sha1: f5e96a9269f575b1c72945f445c4dc856a6fecd0
+  sha1: dbc9c65cbba92c51c797077b7c25bd4562496a07
   options:
     target_path: original/bin_disc2/battle/mag/mag240.ovl
     src_path: src/effect
@@ -4624,7 +4627,7 @@ binaries:
     - [0x1038C, bin, effect_240]
   - [0x36EE0]
 - name: effect_241
-  sha1: 788c786b033baa63fc7eab867a5af29be63e07ab
+  sha1: 452e982699427508246c8d2bbc9ada6c7d17ae57
   options:
     target_path: original/bin_disc2/battle/mag/mag241.ovl
     src_path: src/effect
@@ -4640,7 +4643,7 @@ binaries:
     - [0xE378, bin, effect_241]
   - [0x33E3C]
 - name: effect_242
-  sha1: 794cba2053fe88e5fa06097de96030e1dc32f420
+  sha1: 81cbbfb3065e6ff4875067c4309a8e77e0a266d9
   options:
     target_path: original/bin_disc2/battle/mag/mag242.ovl
     src_path: src/effect
@@ -4656,7 +4659,7 @@ binaries:
     - [0xEC34, bin, effect_242]
   - [0x379CC]
 - name: effect_243
-  sha1: b43fb1a36d94b961d211bdd9c61676dfb3c61f2c
+  sha1: af3c3c2973fc187eb09a142fc9ea942d985afbb4
   options:
     target_path: original/bin_disc2/battle/mag/mag243.ovl
     src_path: src/effect
@@ -4672,7 +4675,7 @@ binaries:
     - [0xE19C, bin, effect_243]
   - [0x2C9D8]
 - name: effect_244
-  sha1: e4c438f5b8c5c787c52c750fa247d4f07e9d7c58
+  sha1: b7b7bb1b726871a4a29271c1c2b4a92c108651ad
   options:
     target_path: original/bin_disc2/battle/mag/mag244.ovl
     src_path: src/effect
@@ -4688,7 +4691,7 @@ binaries:
     - [0xE19C, bin, effect_244]
   - [0x2C9D8]
 - name: effect_245
-  sha1: 2beb2dec4b30f246486ed74327bcb28443a93440
+  sha1: b0e7bbc7db6f9bac10c0978461e939a7a70d64a7
   options:
     target_path: original/bin_disc2/battle/mag/mag245.ovl
     src_path: src/effect
@@ -4704,7 +4707,7 @@ binaries:
     - [0xE19C, bin, effect_245]
   - [0x2C9D8]
 - name: effect_246
-  sha1: f975a725004c42c6733b5bd2a142bcfffac8a066
+  sha1: 003e1bbfbe2dffe74984a9326f43fb872579d8c0
   options:
     target_path: original/bin_disc2/battle/mag/mag246.ovl
     src_path: src/effect
@@ -4720,7 +4723,7 @@ binaries:
     - [0xE19C, bin, effect_246]
   - [0x2C9D8]
 - name: effect_247
-  sha1: 6918fb3f28d53eafbe2261e0d18198efba94a7ff
+  sha1: 0a6dbca45f6249031ee7da4195a8079589f74ae3
   options:
     target_path: original/bin_disc2/battle/mag/mag247.ovl
     src_path: src/effect
@@ -4736,7 +4739,7 @@ binaries:
     - [0xE70C, bin, effect_247]
   - [0x50258]
 - name: effect_248
-  sha1: 3e2a79c8acff0e19fb804f3f9d88222b04d282e9
+  sha1: e21c1054a66eaf4e7a886abfe4c796bcad3763bc
   options:
     target_path: original/bin_disc2/battle/mag/mag248.ovl
     src_path: src/effect
@@ -4752,7 +4755,7 @@ binaries:
     - [0xE120, bin, effect_248]
   - [0x2874C]
 - name: effect_249
-  sha1: fecae39734ba38c5c14ad6002be88c438957bf01
+  sha1: 2849a97be4ec689b588b4013b45180d6f5e41325
   options:
     target_path: original/bin_disc2/battle/mag/mag249.ovl
     src_path: src/effect
@@ -4768,7 +4771,7 @@ binaries:
     - [0xE378, bin, effect_249]
   - [0x33E44]
 - name: effect_250
-  sha1: aab28f702d7656558224ce686738f2cfe909aba8
+  sha1: 1dea50d3719f80ae2e547b421b52cafb23b58e15
   options:
     target_path: original/bin_disc2/battle/mag/mag250.ovl
     src_path: src/effect
@@ -4784,7 +4787,7 @@ binaries:
     - [0x101E8, bin, effect_250]
   - [0x38FB0]
 - name: effect_251
-  sha1: 6a1f7a21a2b048ae15381afb81191ad0645204cc
+  sha1: 1836de7b584fd54bc90092fd32788ee0cea33a62
   options:
     target_path: original/bin_disc2/battle/mag/mag251.ovl
     src_path: src/effect
@@ -4799,7 +4802,7 @@ binaries:
     - [0x7268, bin, effect_251]
   - [0x37344]
 - name: effect_252
-  sha1: e1edd0964e52365615b608a95267da65c28b5d34
+  sha1: e4243f9c960f2ea5f1e572c9dacaea3dc6cff3a0
   options:
     target_path: original/bin_disc2/battle/mag/mag252.ovl
     src_path: src/effect
@@ -4811,9 +4814,11 @@ binaries:
     vram: 0x801A0000
     subsegments:
     - [0x0, c, effect_252]
-  - [0xB3E0]
+    - [0xE4E0, .rodata, effect_252]
+    - [0xE4F4, bin, effect_252]
+  - [0x18510]
 - name: effect_253
-  sha1: 278f27624771b7e050d66d8ad3106ac05c367a9e
+  sha1: 3a2ec4d5416886c8c5e0144860ace1330d6bae45
   options:
     target_path: original/bin_disc2/battle/mag/mag253.ovl
     src_path: src/effect
@@ -4829,7 +4834,7 @@ binaries:
     - [0xFC20, bin, effect_253]
   - [0x33BF8]
 - name: effect_254
-  sha1: a49f33580d28e3370f97a6e806cc678246f4523e
+  sha1: d5a30fb520704033ef742e93a691c4a046b1419c
   options:
     target_path: original/bin_disc2/battle/mag/mag254.ovl
     src_path: src/effect
@@ -4845,7 +4850,7 @@ binaries:
     - [0xFC20, bin, effect_254]
   - [0x33AA0]
 - name: effect_255
-  sha1: 4ee840a1dc25a5ad387b37d1700babde5729771e
+  sha1: 9c2774fdb4e591dd29008b9d784fa2e4e3a1d3bf
   options:
     target_path: original/bin_disc2/battle/mag/mag255.ovl
     src_path: src/effect
@@ -4861,7 +4866,7 @@ binaries:
     - [0xFC20, bin, effect_255]
   - [0x33AE0]
 - name: effect_256
-  sha1: 2ce20e9a3d155452ea2c86a01a52cd24e005bbf6
+  sha1: 47430879efc387e0b4fbd4cb7ba3925b9d87e1b9
   options:
     target_path: original/bin_disc2/battle/mag/mag256.ovl
     src_path: src/effect
@@ -4877,7 +4882,7 @@ binaries:
     - [0xE368, bin, effect_256]
   - [0x20220]
 - name: effect_257
-  sha1: 2208f4ee83a9efb678f00765161295020704f121
+  sha1: d3378d74d3d60baa6ca7148bf25c04e9480f3401
   options:
     target_path: original/bin_disc2/battle/mag/mag257.ovl
     src_path: src/effect
@@ -4893,7 +4898,7 @@ binaries:
     - [0xEC74, bin, effect_257]
   - [0x4D548]
 - name: effect_258
-  sha1: 9b6d4509ac63d4b89583b300ef1d9201a957ea55
+  sha1: fff44f411899bc467877465fbac354b1eac3e280
   options:
     target_path: original/bin_disc2/battle/mag/mag258.ovl
     src_path: src/effect
@@ -4905,9 +4910,11 @@ binaries:
     vram: 0x801A0000
     subsegments:
     - [0x0, c, effect_258]
-  - [0xF3A3]
+    - [0xFB34, .rodata, effect_258]
+    - [0xFB48, bin, effect_258]
+  - [0x26AF0]
 - name: effect_259
-  sha1: ea50cb0bb0fdbf88ca73d91eed23eff98f23cd5c
+  sha1: 5e870cc0720ee49e53f74815cd4d1495ea571d37
   options:
     target_path: original/bin_disc2/battle/mag/mag259.ovl
     src_path: src/effect
@@ -4916,7 +4923,7 @@ binaries:
   - [0x0, bin, effect_259]
   - [0x32AB8]
 - name: effect_260
-  sha1: 830f901ebe173e233dba8660814d6c3159e0e6aa
+  sha1: f8d395c3202dc077e5d21829c75fbeccf51007ef
   options:
     target_path: original/bin_disc2/battle/mag/mag260.ovl
     src_path: src/effect
@@ -4931,7 +4938,7 @@ binaries:
     - [0x852C, bin, effect_260]
   - [0x53B60]
 - name: effect_261
-  sha1: 6e1f982b5a6e95077e627a1e55060c1a7049d7e4
+  sha1: 645148864bc6d2edb4662d148e76a35e5719e51f
   options:
     target_path: original/bin_disc2/battle/mag/mag261.ovl
     src_path: src/effect
@@ -4947,7 +4954,7 @@ binaries:
     - [0x10FB0, bin, effect_261]
   - [0x583A4]
 - name: effect_262
-  sha1: dfcb5ec4ad7ba1f3398437a02fb2b19dd03ba837
+  sha1: 4261279f03b5a5b2e5e6f152b0f330db49bc5521
   options:
     target_path: original/bin_disc2/battle/mag/mag262.ovl
     src_path: src/effect
@@ -4963,7 +4970,7 @@ binaries:
     - [0xF0C4, bin, effect_262]
   - [0x40E54]
 - name: effect_263
-  sha1: b946d25199211cc37861ecbb01a9b9f6d235e3f0
+  sha1: dd574ea180c74fd483de1cffdb0be04167da18ba
   options:
     target_path: original/bin_disc2/battle/mag/mag263.ovl
     src_path: src/effect
@@ -4979,7 +4986,7 @@ binaries:
     - [0xED3C, bin, effect_263]
   - [0x4A508]
 - name: effect_264
-  sha1: 097f606291e9d76d87a62d2382545c3230af78f6
+  sha1: 56a139b4e254eeec005003e4eadc9f0cd2b8e00a
   options:
     target_path: original/bin_disc2/battle/mag/mag264.ovl
     src_path: src/effect
@@ -4995,7 +5002,7 @@ binaries:
     - [0x13620, bin, effect_264]
   - [0x3B798]
 - name: effect_265
-  sha1: 9c97acc10218a6d83136e005029ca9437a44a3de
+  sha1: 88912fb96f1fc599412dc2aee3c8335181d07d78
   options:
     target_path: original/bin_disc2/battle/mag/mag265.ovl
     src_path: src/effect
@@ -5011,7 +5018,7 @@ binaries:
     - [0x11084, bin, effect_265]
   - [0x4627C]
 - name: effect_266
-  sha1: 294626ce3dba82bff37bba5abc72750e115e058c
+  sha1: 073d537443663cb54d1216d0795276a0273bbc7f
   options:
     target_path: original/bin_disc2/battle/mag/mag266.ovl
     src_path: src/effect
@@ -5027,7 +5034,7 @@ binaries:
     - [0x1323C, bin, effect_266]
   - [0x47198]
 - name: effect_267
-  sha1: 4bc6427eca0beeac7f654c3c3fd9a89bcfa40513
+  sha1: d1b792124915621d521c1aaa19a0268fdc08ddb1
   options:
     target_path: original/bin_disc2/battle/mag/mag267.ovl
     src_path: src/effect
@@ -5043,7 +5050,7 @@ binaries:
     - [0x1323C, bin, effect_267]
   - [0x4985C]
 - name: effect_268
-  sha1: f1f7025d5dd62ef2b1865977607216b6e35fe60f
+  sha1: 9ec0267445196076d1d75ceda19f7242ba5eb4d8
   options:
     target_path: original/bin_disc2/battle/mag/mag268.ovl
     src_path: src/effect
@@ -5059,7 +5066,7 @@ binaries:
     - [0x1323C, bin, effect_268]
   - [0x4817C]
 - name: effect_269
-  sha1: 9df71e62a32621d9f175aca60dfdc7513c6b0788
+  sha1: e41711fc2406aa9ca6dc742b0add8b650bdcf1c0
   options:
     target_path: original/bin_disc2/battle/mag/mag269.ovl
     src_path: src/effect
@@ -5075,7 +5082,7 @@ binaries:
     - [0x13D00, bin, effect_269]
   - [0x3B6C8]
 - name: effect_270
-  sha1: c57b4880430d7ce13843136c5f06b7b886e110e4
+  sha1: 6f27e792bb28ab908a0d9b3e959129d635b8f6cd
   options:
     target_path: original/bin_disc2/battle/mag/mag270.ovl
     src_path: src/effect
@@ -5091,7 +5098,7 @@ binaries:
     - [0x1323C, bin, effect_270]
   - [0x3C160]
 - name: effect_271
-  sha1: ef190c14a152aea54e0d1c3f1c21c113eee3483b
+  sha1: 4864e598032fb618396a0fa34562889ef2419c75
   options:
     target_path: original/bin_disc2/battle/mag/mag271.ovl
     src_path: src/effect
@@ -5106,7 +5113,7 @@ binaries:
     - [0x44C8, bin, effect_271]
   - [0x29BC8]
 - name: effect_272
-  sha1: a583fa849baefb39ebdd6870c0d002076d0ff555
+  sha1: 709dbf6337b37cffdf47954ef686a807068f938a
   options:
     target_path: original/bin_disc2/battle/mag/mag272.ovl
     src_path: src/effect
@@ -5121,7 +5128,7 @@ binaries:
     - [0x4C7C, bin, effect_272]
   - [0x2A3FC]
 - name: effect_273
-  sha1: 9fc2d7f0dd2989e02cc59ffc8f158e21289e3293
+  sha1: c3384564031fbbb819a9d69cefffc47ad55205f2
   options:
     target_path: original/bin_disc2/battle/mag/mag273.ovl
     src_path: src/effect
@@ -5136,7 +5143,7 @@ binaries:
     - [0x153C, bin, effect_273]
   - [0x254E4]
 - name: effect_274
-  sha1: e1017f919ef0b1c28b5706720ee492381b0b5ad4
+  sha1: d0bc84c820338e4e86b51db18dc98b98a6bd637a
   options:
     target_path: original/bin_disc2/battle/mag/mag274.ovl
     src_path: src/effect
@@ -5152,7 +5159,7 @@ binaries:
     - [0x8824, bin, effect_274]
   - [0x5E33C]
 - name: effect_275
-  sha1: b895c9cd85fc7025f36e65e135e68fca7bf1cc99
+  sha1: badc08c574ce03e3cd26eb52dcba8639394abad4
   options:
     target_path: original/bin_disc2/battle/mag/mag275.ovl
     src_path: src/effect
@@ -5167,7 +5174,7 @@ binaries:
     - [0x3920, bin, effect_275]
   - [0x390E4]
 - name: effect_276
-  sha1: 84a77bbe2cb85ad6af2d0f644e94fa34112975dc
+  sha1: 9b700a9711ba99b4f53770f42956decae071aaa7
   options:
     target_path: original/bin_disc2/battle/mag/mag276.ovl
     src_path: src/effect
@@ -5182,7 +5189,7 @@ binaries:
     - [0x7490, bin, effect_276]
   - [0x36B24]
 - name: effect_277
-  sha1: 505df3ae1affe294acd45b8d38c847eb8151330d
+  sha1: de98351094ec47a99b6d2fc870cf1ff25640cdcc
   options:
     target_path: original/bin_disc2/battle/mag/mag277.ovl
     src_path: src/effect
@@ -5197,7 +5204,7 @@ binaries:
     - [0x40A8, bin, effect_277]
   - [0x346BC]
 - name: effect_278
-  sha1: cb630896f06f39e11726f697586ff0a818e633cd
+  sha1: 6cba0118f869c7e3e85e288502155c4f3c20f839
   options:
     target_path: original/bin_disc2/battle/mag/mag278.ovl
     src_path: src/effect
@@ -5212,7 +5219,7 @@ binaries:
     - [0x8004, bin, effect_278]
   - [0x4F088]
 - name: effect_279
-  sha1: bbf574c5eade693e4bfb43887e5ae6b023b31e80
+  sha1: 0b5a30ffe9bbb3f5fdb2f619e3c062683d42758f
   options:
     target_path: original/bin_disc2/battle/mag/mag279.ovl
     src_path: src/effect
@@ -5227,7 +5234,7 @@ binaries:
     - [0x58F8, bin, effect_279]
   - [0x3A9AC]
 - name: effect_280
-  sha1: 3daa7f479142dd8c6bae36d3e9c113de3712e477
+  sha1: 845a63fd65cb4269cccacd2323966482132866c9
   options:
     target_path: original/bin_disc2/battle/mag/mag280.ovl
     src_path: src/effect
@@ -5242,7 +5249,7 @@ binaries:
     - [0x397C, bin, effect_280]
   - [0x2FF34]
 - name: effect_281
-  sha1: 6efa1f70e88f85b51a575a5819125616358dba8d
+  sha1: d322638a7079cd45538d3ad960acba6588c0d11a
   options:
     target_path: original/bin_disc2/battle/mag/mag281.ovl
     src_path: src/effect
@@ -5257,7 +5264,7 @@ binaries:
     - [0x39A4, bin, effect_281]
   - [0x20E44]
 - name: effect_282
-  sha1: 07dc56641d53e2d410d475c6aabdc3966126b7e6
+  sha1: 55d7506bb85839e4958f4d44c95052ba0ddc6c3c
   options:
     target_path: original/bin_disc2/battle/mag/mag282.ovl
     src_path: src/effect
@@ -5272,7 +5279,7 @@ binaries:
     - [0x3A74, bin, effect_282]
   - [0x30B98]
 - name: effect_283
-  sha1: c58eb3d554baf164c94c7754492a202c9ad341dc
+  sha1: c3b80d75fca0c0de3899028bd584b71892d4136a
   options:
     target_path: original/bin_disc2/battle/mag/mag283.ovl
     src_path: src/effect
@@ -5287,7 +5294,7 @@ binaries:
     - [0x4DE8, bin, effect_283]
   - [0x27270]
 - name: effect_284
-  sha1: d2370ad0acda1d41c0fcaa9fca0b04be0a07192c
+  sha1: 0ccba356df005859ff4130786e17650f5a65f3b2
   options:
     target_path: original/bin_disc2/battle/mag/mag284.ovl
     src_path: src/effect
@@ -5302,7 +5309,7 @@ binaries:
     - [0x3E94, bin, effect_284]
   - [0x323A4]
 - name: effect_285
-  sha1: f9e26125f446af018ff4e4fdd3062aa9e9f1cd64
+  sha1: 33321bc77d57aa13f8eae11b4536dfde1812da0e
   options:
     target_path: original/bin_disc2/battle/mag/mag285.ovl
     src_path: src/effect
@@ -5317,7 +5324,7 @@ binaries:
     - [0x4D24, bin, effect_285]
   - [0x3D5DC]
 - name: effect_286
-  sha1: f6f573edfbbca725ed4c7dabd034cbbdd9423d04
+  sha1: 54589fd7b42ec8553940902491627c676d663229
   options:
     target_path: original/bin_disc2/battle/mag/mag286.ovl
     src_path: src/effect
@@ -5332,7 +5339,7 @@ binaries:
     - [0x431C, bin, effect_286]
   - [0x3963C]
 - name: effect_287
-  sha1: 1faa61121402ba870bace5f934def64409912452
+  sha1: 7cfd2a304ba3966f0323ab24519bfa4107fbd14a
   options:
     target_path: original/bin_disc2/battle/mag/mag287.ovl
     src_path: src/effect
@@ -5347,7 +5354,7 @@ binaries:
     - [0x5BB4, bin, effect_287]
   - [0x43EF4]
 - name: effect_288
-  sha1: 48deb8dbace55753a57776bff9be707d3e1ada85
+  sha1: 2482c617ce3f59add28046fb03f28cb139e3be86
   options:
     target_path: original/bin_disc2/battle/mag/mag288.ovl
     src_path: src/effect
@@ -5362,7 +5369,7 @@ binaries:
     - [0x3C60, bin, effect_288]
   - [0x252F8]
 - name: effect_289
-  sha1: b81658a2e7a4ef14ef895e4490e9f77cc00a8cc7
+  sha1: 3d5fa2c0a30070cfb015e9bd6e91d7d682a8ca02
   options:
     target_path: original/bin_disc2/battle/mag/mag289.ovl
     src_path: src/effect
@@ -5377,7 +5384,7 @@ binaries:
     - [0x4D18, bin, effect_289]
   - [0x3347C]
 - name: effect_290
-  sha1: 5a95c1b0bd1261615187b395328e234f9c01c440
+  sha1: 6e39c6414dfe9ff48788fe70f6db28586485629e
   options:
     target_path: original/bin_disc2/battle/mag/mag290.ovl
     src_path: src/effect
@@ -5392,7 +5399,7 @@ binaries:
     - [0x72E4, bin, effect_290]
   - [0x3F550]
 - name: effect_291
-  sha1: a58e22607ccfa4c10f3c4aae57d3608ad5662933
+  sha1: ef329a8b185345af76ca6ce5b2a7035e5fef8f9d
   options:
     target_path: original/bin_disc2/battle/mag/mag291.ovl
     src_path: src/effect
@@ -5408,7 +5415,7 @@ binaries:
     - [0xB340, bin, effect_291]
   - [0x5B4D8]
 - name: effect_292
-  sha1: f6488ccde2acc57f26e0dcd37365b8d41575c6de
+  sha1: 90f66ce4097a4af908761060d0c8fd855c164303
   options:
     target_path: original/bin_disc2/battle/mag/mag292.ovl
     src_path: src/effect
@@ -5423,7 +5430,7 @@ binaries:
     - [0x3344, bin, effect_292]
   - [0x1DD30]
 - name: effect_293
-  sha1: 440711cce70a4ae744112d11ae1deb8251b69547
+  sha1: e339eae2f0b6c46a39a4eebbfc144b4d7edf3c8d
   options:
     target_path: original/bin_disc2/battle/mag/mag293.ovl
     src_path: src/effect
@@ -5438,7 +5445,7 @@ binaries:
     - [0x335C, bin, effect_293]
   - [0x25614]
 - name: effect_294
-  sha1: dc178819f1159ecdee68e24b49b1a5686266a059
+  sha1: 63c13076694f7fa43fba1af88ced4d21e4366ee8
   options:
     target_path: original/bin_disc2/battle/mag/mag294.ovl
     src_path: src/effect
@@ -5453,7 +5460,7 @@ binaries:
     - [0x32AC, bin, effect_294]
   - [0x26734]
 - name: effect_295
-  sha1: ca5b91b34027c2bf60040bf3960ca4d48a29e12b
+  sha1: 38b5ce75a88363c18d0e52ab5e6657a1633c0dd6
   options:
     target_path: original/bin_disc2/battle/mag/mag295.ovl
     src_path: src/effect
@@ -5468,7 +5475,7 @@ binaries:
     - [0x3514, bin, effect_295]
   - [0x16DF8]
 - name: effect_296
-  sha1: 72687e11cf4cb3c45eeec2fa025127d49a65fe03
+  sha1: 8cfa757ca36e2cc52fda1c88e93dd68ffa3f5981
   options:
     target_path: original/bin_disc2/battle/mag/mag296.ovl
     src_path: src/effect
@@ -5483,7 +5490,7 @@ binaries:
     - [0x3360, bin, effect_296]
   - [0x1DA98]
 - name: effect_297
-  sha1: 78b74303db35b469822b33d02f1ce532a86c2634
+  sha1: 559e675cdda14c7f95978c15459945a7f6a9c286
   options:
     target_path: original/bin_disc2/battle/mag/mag297.ovl
     src_path: src/effect
@@ -5498,7 +5505,7 @@ binaries:
     - [0x3A58, bin, effect_297]
   - [0x31A7C]
 - name: effect_298
-  sha1: 320aa9db119ae7f7e0b424aa4403138d949e0e30
+  sha1: 7ce28a2f36fc01c76af53bb628a6ea1f757e83d5
   options:
     target_path: original/bin_disc2/battle/mag/mag298.ovl
     src_path: src/effect
@@ -5513,7 +5520,7 @@ binaries:
     - [0x73D4, bin, effect_298]
   - [0x408EC]
 - name: effect_299
-  sha1: 0969d4ad73882302b64e2ac0cab14ba57e4195fb
+  sha1: 8736014e4754e0c815c3951e817e7b3d854cfa5c
   options:
     target_path: original/bin_disc2/battle/mag/mag299.ovl
     src_path: src/effect
@@ -5528,7 +5535,7 @@ binaries:
     - [0x3F0C, bin, effect_299]
   - [0x34130]
 - name: effect_300
-  sha1: 88283e23f43c2c3d3b6f7fb33d6ca5116b403af9
+  sha1: e599757b83879ddaf167ec47a18f9d512195e050
   options:
     target_path: original/bin_disc2/battle/mag/mag300.ovl
     src_path: src/effect
@@ -5543,7 +5550,7 @@ binaries:
     - [0x2DB4, bin, effect_300]
   - [0x3D100]
 - name: effect_301
-  sha1: f1d15227ecb16ef05ba8a179b5792756beb91a6a
+  sha1: 1542f5d0c59d2b92d22aadc7d7a3b86ec247236d
   options:
     target_path: original/bin_disc2/battle/mag/mag301.ovl
     src_path: src/effect
@@ -5558,7 +5565,7 @@ binaries:
     - [0x4C60, bin, effect_301]
   - [0x273A8]
 - name: effect_302
-  sha1: 5786c14314f06116bc503d984a04350f12aa979c
+  sha1: 54439c1029d6aaeecadf8c81bd32d062d9be094c
   options:
     target_path: original/bin_disc2/battle/mag/mag302.ovl
     src_path: src/effect
@@ -5573,7 +5580,7 @@ binaries:
     - [0x3FC0, bin, effect_302]
   - [0x34670]
 - name: effect_303
-  sha1: 30f66822ebb1acbe37164417c1edbc45128da56a
+  sha1: 3a9297a419463bdbf61f90427fe23ff681a8cfa1
   options:
     target_path: original/bin_disc2/battle/mag/mag303.ovl
     src_path: src/effect
@@ -5588,7 +5595,7 @@ binaries:
     - [0x630C, bin, effect_303]
   - [0x3A2C8]
 - name: effect_304
-  sha1: 9144254519819337c49560715f7d155de23216fa
+  sha1: c9f75a2b346efb196d828fbd633a3137f46287f3
   options:
     target_path: original/bin_disc2/battle/mag/mag304.ovl
     src_path: src/effect
@@ -5603,7 +5610,7 @@ binaries:
     - [0x4398, bin, effect_304]
   - [0x30898]
 - name: effect_305
-  sha1: 0de6c904bc0a7f620394a31f5f867fafa58c2839
+  sha1: bc030956fd940c807571d28f1ca5a38674076bb8
   options:
     target_path: original/bin_disc2/battle/mag/mag305.ovl
     src_path: src/effect
@@ -5612,7 +5619,7 @@ binaries:
   - [0x0, bin, effect_305]
   - [0x156B8]
 - name: effect_306
-  sha1: fde65cdade7db7da45cede6bfc52e05589fc9436
+  sha1: 59690fe5087e02d2e7b43be61bd3729d77611abc
   options:
     target_path: original/bin_disc2/battle/mag/mag306.ovl
     src_path: src/effect
@@ -5627,7 +5634,7 @@ binaries:
     - [0x4D94, bin, effect_306]
   - [0x44D38]
 - name: effect_307
-  sha1: aa39cba1154a1a47fe8f4e331fa9204e4a3e0e2b
+  sha1: 33a415c2b42dadd9c6af23d3a5d145d437948b7a
   options:
     target_path: original/bin_disc2/battle/mag/mag307.ovl
     src_path: src/effect
@@ -5642,7 +5649,7 @@ binaries:
     - [0x2890, bin, effect_307]
   - [0x37FE8]
 - name: effect_308
-  sha1: 4b684f9ae82e8b9e78725683c5f5656cf8f8453b
+  sha1: 00b0d95480a08bab8d7562da0ce4ba194e892841
   options:
     target_path: original/bin_disc2/battle/mag/mag308.ovl
     src_path: src/effect
@@ -5657,7 +5664,7 @@ binaries:
     - [0x6D34, bin, effect_308]
   - [0x49000]
 - name: effect_309
-  sha1: d508cf8148ccd1b1490b7f4b3ccadf4c97452bb7
+  sha1: c3bcb588dc891adfb189f96fa112ffb0d36913fc
   options:
     target_path: original/bin_disc2/battle/mag/mag309.ovl
     src_path: src/effect
@@ -5672,7 +5679,7 @@ binaries:
     - [0x3724, bin, effect_309]
   - [0x1D1F0]
 - name: effect_310
-  sha1: 42b2187a0a74b639e92f3cd62f682dbb6eaac509
+  sha1: 99591220e7e1b692fd2caa93f0b3c8b37e0a1fbc
   options:
     target_path: original/bin_disc2/battle/mag/mag310.ovl
     src_path: src/effect
@@ -5687,7 +5694,7 @@ binaries:
     - [0x383C, bin, effect_310]
   - [0x1D308]
 - name: effect_311
-  sha1: 02f2e40296b8667220cb4c78193e8996a6213392
+  sha1: 45c72cf23f6239bb2967e9bb94d6ede69a4ea55a
   options:
     target_path: original/bin_disc2/battle/mag/mag311.ovl
     src_path: src/effect
@@ -5702,7 +5709,7 @@ binaries:
     - [0x5290, bin, effect_311]
   - [0x2F070]
 - name: effect_312
-  sha1: d4f8968863b530a4726aa29f71e2e33c800f9db4
+  sha1: fecadb15181a7f7e91be7c3517e355602353f613
   options:
     target_path: original/bin_disc2/battle/mag/mag312.ovl
     src_path: src/effect
@@ -5717,7 +5724,7 @@ binaries:
     - [0xA2A0, bin, effect_312]
   - [0x31878]
 - name: effect_313
-  sha1: 706bcdb21aa95f2c0566c742705e71f9e066dabd
+  sha1: e3ca649c05d12103871378c8458ee4be0bc6872a
   options:
     target_path: original/bin_disc2/battle/mag/mag313.ovl
     src_path: src/effect
@@ -5732,7 +5739,7 @@ binaries:
     - [0x2770, bin, effect_313]
   - [0x36804]
 - name: effect_314
-  sha1: 3b590514aad648188bf4f9238650bf8cf9d9f59d
+  sha1: 1b15518e8e286d0575f54b8bb7c389c19820031f
   options:
     target_path: original/bin_disc2/battle/mag/mag314.ovl
     src_path: src/effect
@@ -5747,7 +5754,7 @@ binaries:
     - [0x8130, bin, effect_314]
   - [0x3DEF4]
 - name: effect_315
-  sha1: f0b0a02f114800d0cc6e5bed38af8972fbbff24b
+  sha1: e8c65fc380ff458940e84e1a431c51afc49b2a90
   options:
     target_path: original/bin_disc2/battle/mag/mag315.ovl
     src_path: src/effect
@@ -5762,7 +5769,7 @@ binaries:
     - [0x74E8, bin, effect_315]
   - [0x3B208]
 - name: effect_316
-  sha1: b13f37deed331ae7a04ea3038173e6f26c8acf61
+  sha1: 09255fb6e5450f07d0082807080cf73be133fe79
   options:
     target_path: original/bin_disc2/battle/mag/mag316.ovl
     src_path: src/effect
@@ -5777,7 +5784,7 @@ binaries:
     - [0x2E8C, bin, effect_316]
   - [0x23ECC]
 - name: effect_317
-  sha1: 8e0c259cff1ca22ee2854bca0c19329c9190ed68
+  sha1: 05a1b0a245772e2c26faaf2401bdd3fafe366804
   options:
     target_path: original/bin_disc2/battle/mag/mag317.ovl
     src_path: src/effect
@@ -5792,7 +5799,7 @@ binaries:
     - [0x3520, bin, effect_317]
   - [0x334C4]
 - name: effect_318
-  sha1: 782695d0055a769d01bf37c3688417fe9b224967
+  sha1: c72fc1d71e71891f5c8b3546f84bf94e30ac7ecd
   options:
     target_path: original/bin_disc2/battle/mag/mag318.ovl
     src_path: src/effect
@@ -5807,7 +5814,7 @@ binaries:
     - [0x498C, bin, effect_318]
   - [0x3D254]
 - name: effect_319
-  sha1: 1bcd9143a609617238e495ed96ed8504f1c6d786
+  sha1: 58ec8df5f950c01fe431831f72a82e3c3ce79e0a
   options:
     target_path: original/bin_disc2/battle/mag/mag319.ovl
     src_path: src/effect
@@ -5822,7 +5829,7 @@ binaries:
     - [0x3DD4, bin, effect_319]
   - [0x3BC80]
 - name: effect_320
-  sha1: 70af4b3b86345399f9501375a9d8caf37da2e3f6
+  sha1: 5e855b3b8cd60cda489d86128ef96fd2bed0e0d9
   options:
     target_path: original/bin_disc2/battle/mag/mag320.ovl
     src_path: src/effect
@@ -5837,7 +5844,7 @@ binaries:
     - [0x7174, bin, effect_320]
   - [0x3A1DC]
 - name: effect_321
-  sha1: c0e1e1754e02eecc4c4c06139ecded1d46169be7
+  sha1: caa2711a827204a04021b43cd1fadecc010664e4
   options:
     target_path: original/bin_disc2/battle/mag/mag321.ovl
     src_path: src/effect
@@ -5846,7 +5853,7 @@ binaries:
   - [0x0, bin, effect_321]
   - [0x1C3A0]
 - name: effect_322
-  sha1: 04835429af4dd37591b0c49f98acf886265e62ea
+  sha1: ece7d2e027b40c2a9c600edb5810706180ec2f08
   options:
     target_path: original/bin_disc2/battle/mag/mag322.ovl
     src_path: src/effect
@@ -5861,7 +5868,7 @@ binaries:
     - [0x479C, bin, effect_322]
   - [0x38F3C]
 - name: effect_323
-  sha1: ae2c1dbf7f3098fb3e4881b0d202e9d3398af93e
+  sha1: 850bb796a9dba9783a26a8cfe49fca2b4c23561f
   options:
     target_path: original/bin_disc2/battle/mag/mag323.ovl
     src_path: src/effect
@@ -5876,7 +5883,7 @@ binaries:
     - [0x453C, bin, effect_323]
   - [0x30FAC]
 - name: effect_324
-  sha1: 634faf2d714e86c185314d629af36e6a6b2ac32a
+  sha1: fd43c3835f30adeec80f5c9de1c082b6132f482b
   options:
     target_path: original/bin_disc2/battle/mag/mag324.ovl
     src_path: src/effect
@@ -5891,7 +5898,7 @@ binaries:
     - [0x18B4, bin, effect_324]
   - [0x126C8]
 - name: effect_325
-  sha1: 80cbc0b7685b89d736bbbe28c16ede7230824b98
+  sha1: e2f6d930fe4d60980d01764d75d95229a6db6530
   options:
     target_path: original/bin_disc2/battle/mag/mag325.ovl
     src_path: src/effect
@@ -5906,7 +5913,7 @@ binaries:
     - [0xDEF0, bin, effect_325]
   - [0x4A1DC]
 - name: effect_326
-  sha1: 2329dd04d57388a40228e52276f98b681e99ced5
+  sha1: 0652cd8bd97ce3fc98bec4f6835530fdc353965e
   options:
     target_path: original/bin_disc2/battle/mag/mag326.ovl
     src_path: src/effect
@@ -5922,7 +5929,7 @@ binaries:
     - [0xF53C, bin, effect_326]
   - [0x551F4]
 - name: effect_327
-  sha1: 0c464efe094c5a1df2ad8130d1da8a8f3cf70a16
+  sha1: 383bcc254841ccab7576e64e3d58395f8b83d4ee
   options:
     target_path: original/bin_disc2/battle/mag/mag327.ovl
     src_path: src/effect
@@ -5938,7 +5945,7 @@ binaries:
     - [0xF264, bin, effect_327]
   - [0x5259C]
 - name: effect_328
-  sha1: 22ff0fd709a38cd2d1efc2b1899673832d96041a
+  sha1: 383bcc254841ccab7576e64e3d58395f8b83d4ee
   options:
     target_path: original/bin_disc2/battle/mag/mag328.ovl
     src_path: src/effect
@@ -5954,7 +5961,7 @@ binaries:
     - [0xF264, bin, effect_328]
   - [0x5259C]
 - name: effect_329
-  sha1: 941761f1269f2c73bd763301900b6763cca5a361
+  sha1: 383bcc254841ccab7576e64e3d58395f8b83d4ee
   options:
     target_path: original/bin_disc2/battle/mag/mag329.ovl
     src_path: src/effect
@@ -5970,7 +5977,7 @@ binaries:
     - [0xF264, bin, effect_329]
   - [0x5259C]
 - name: effect_330
-  sha1: 32e2861a945dd2f8c0c1f0924e74be7fcd326e58
+  sha1: 383bcc254841ccab7576e64e3d58395f8b83d4ee
   options:
     target_path: original/bin_disc2/battle/mag/mag330.ovl
     src_path: src/effect
@@ -5986,7 +5993,7 @@ binaries:
     - [0xF264, bin, effect_330]
   - [0x5259C]
 - name: effect_331
-  sha1: f2af4a1c835250260f628743a66c305e93adad2f
+  sha1: 3471780fd902b138050c5c31e0d02c8b0fe93f50
   options:
     target_path: original/bin_disc2/battle/mag/mag331.ovl
     src_path: src/effect
@@ -6002,7 +6009,7 @@ binaries:
     - [0xEB64, bin, effect_331]
   - [0x37D08]
 - name: effect_332
-  sha1: 28bfe9e77984da9a04d950164a4af2dcb8a510c4
+  sha1: b2d4970180b7568876154d905606389dfd0a6dd7
   options:
     target_path: original/bin_disc2/battle/mag/mag332.ovl
     src_path: src/effect
@@ -6011,7 +6018,7 @@ binaries:
   - [0x0, bin, effect_332]
   - [0x33698]
 - name: effect_333
-  sha1: fcc528a57cdcff2dbffaa1a42882342603441c5d
+  sha1: 8fba59f676f1c70e1d57c2e7ff7b5423be2a075c
   options:
     target_path: original/bin_disc2/battle/mag/mag333.ovl
     src_path: src/effect
@@ -6020,7 +6027,7 @@ binaries:
   - [0x0, bin, effect_333]
   - [0x33480]
 - name: effect_334
-  sha1: ce9384a5ec4e9d282804d088338aa432b5ef3d12
+  sha1: 537dd6114eba2ca216d68a7bf0fa2003befd28e8
   options:
     target_path: original/bin_disc2/battle/mag/mag334.ovl
     src_path: src/effect
@@ -6029,7 +6036,7 @@ binaries:
   - [0x0, bin, effect_334]
   - [0x3E178]
 - name: effect_335
-  sha1: 1f47a8c97176a59e88a87f4c4376cd60831d33de
+  sha1: 9f111875f2419d9cd7344de468d044529e4eb76d
   options:
     target_path: original/bin_disc2/battle/mag/mag335.ovl
     src_path: src/effect
@@ -6038,7 +6045,7 @@ binaries:
   - [0x0, bin, effect_335]
   - [0x38ED4]
 - name: effect_336
-  sha1: 5c141ee3e5c0fdbe11725b78ac08aaa6830ff163
+  sha1: 21f425ec7ccd054fde4151a277ec4174ec477049
   options:
     target_path: original/bin_disc2/battle/mag/mag336.ovl
     src_path: src/effect
@@ -6047,7 +6054,7 @@ binaries:
   - [0x0, bin, effect_336]
   - [0x3D868]
 - name: effect_337
-  sha1: 2fcc8978b2f9b2281e89e06a36141ba6379d8b00
+  sha1: 4a512125f49de36d88412e575823efba58eb7192
   options:
     target_path: original/bin_disc2/battle/mag/mag337.ovl
     src_path: src/effect
@@ -6056,7 +6063,7 @@ binaries:
   - [0x0, bin, effect_337]
   - [0x3B310]
 - name: effect_338
-  sha1: 120d68e6bf66d3ac7b7f4d467071d4e985f1427f
+  sha1: 066996ca12d6dc916c81c09659e3601a42680986
   options:
     target_path: original/bin_disc2/battle/mag/mag338.ovl
     src_path: src/effect
@@ -6072,7 +6079,7 @@ binaries:
     - [0x5448, bin, effect_338]
   - [0x396A4]
 - name: effect_339
-  sha1: 1f913d7059440f310b7e7f61c16c0bdaf6ac7bf0
+  sha1: fd8ffff205980bb0c1583f2d3f14992334c5c663
   options:
     target_path: original/bin_disc2/battle/mag/mag339.ovl
     src_path: src/effect
@@ -6081,7 +6088,7 @@ binaries:
   - [0x0, bin, effect_339]
   - [0x3C538]
 - name: effect_340
-  sha1: 3587837ce335f063debeab3e25055c0113053f6e
+  sha1: 6c10fdffc89d19149db4e08df8a6ea205ce76334
   options:
     target_path: original/bin_disc2/battle/mag/mag340.ovl
     src_path: src/effect
@@ -6090,7 +6097,7 @@ binaries:
   - [0x0, bin, effect_340]
   - [0x3A6A8]
 - name: effect_341
-  sha1: 02f56db140f5eb8b13fe674bb8d74874bbb084f5
+  sha1: 4d0e47304d657829a5344586c2b011635f7de6ca
   options:
     target_path: original/bin_disc2/battle/mag/mag341.ovl
     src_path: src/effect
@@ -6099,7 +6106,7 @@ binaries:
   - [0x0, bin, effect_341]
   - [0x3672C]
 - name: effect_342
-  sha1: d4972684d76b8c21ebf855ccdc8130818cac0f75
+  sha1: b74258b14be2cfea8dd9ce25cf103792f18035a6
   options:
     target_path: original/bin_disc2/battle/mag/mag342.ovl
     src_path: src/effect
@@ -6108,7 +6115,7 @@ binaries:
   - [0x0, bin, effect_342]
   - [0x3C718]
 - name: effect_343
-  sha1: 06308fbb9bcf69c240b07cce889037b4ff727514
+  sha1: 91634ed8e0e43d84606c1ca04fecca73b53878da
   options:
     target_path: original/bin_disc2/battle/mag/mag343.ovl
     src_path: src/effect
@@ -6117,7 +6124,7 @@ binaries:
   - [0x0, bin, effect_343]
   - [0x394E4]
 - name: effect_344
-  sha1: df50f61c1d1186c222b9328c7b1c87348896d699
+  sha1: 4122549ddafdfe80e51311a9c534748b5b0fe32e
   options:
     target_path: original/bin_disc2/battle/mag/mag344.ovl
     src_path: src/effect
@@ -6126,7 +6133,7 @@ binaries:
   - [0x0, bin, effect_344]
   - [0x227D8]
 - name: effect_345
-  sha1: a68358bbf8ebc0d62251671e7d4635746dcc6c20
+  sha1: 98031fbaa8f7ba355ea868a748c66a01e7b85174
   options:
     target_path: original/bin_disc2/battle/mag/mag345.ovl
     src_path: src/effect

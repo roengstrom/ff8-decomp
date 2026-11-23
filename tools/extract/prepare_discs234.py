@@ -91,18 +91,64 @@ def img_info(fh) -> tuple[int, list[tuple[int, int]]]:
     return base, pairs
 
 
+def decompress_loose(data: bytes, limit: int = 4 << 20) -> bytes:
+    """ALZ1 headers on later discs overstate the payload by a few bytes.
+
+    Cap output so invalid candidate lengths cannot expand for minutes.
+    """
+    src = data[4:]
+    ring = bytearray(4096)
+    pos = 0xFEE
+    out = bytearray()
+    i = 0
+    while i < len(src) and len(out) < limit:
+        flags = src[i]
+        i += 1
+        for bit in range(8):
+            if i >= len(src) or len(out) >= limit:
+                break
+            if flags & (1 << bit):
+                byte = src[i]
+                i += 1
+            else:
+                ref = src[i] | ((src[i + 1] & 0xF0) << 4)
+                length = (src[i + 1] & 0x0F) + 3
+                i += 2
+                byte = ring[ref % 4096]
+            out.append(byte)
+            ring[pos] = byte
+            pos = (pos + 1) % 4096
+            if not flags & (1 << bit):
+                for k in range(1, length):
+                    if len(out) >= limit:
+                        break
+                    byte = ring[(ref + k) % 4096]
+                    out.append(byte)
+                    ring[pos] = byte
+                    pos = (pos + 1) % 4096
+    if len(out) >= limit:
+        raise ValueError("decompression limit exceeded")
+    return bytes(out)
+
 def read_member(fh, base: int, lba: int, expected: int) -> bytes:
-    """Read a TOC member, recovering the 4-byte LZS length prefix where present."""
-    rel = lba - base
-    fh.seek(rel * SECTOR + DATA_OFFSET)
-    head = fh.read(8)
-    declared = struct.unpack_from("<I", head, 0)[0]
-    if abs(declared + 4 - expected) <= 16:
-        size = declared + 4
-    else:
-        size = expected
-    fh.seek(rel * SECTOR + DATA_OFFSET)
-    return fh.read(size)
+    """Read a TOC member as 2048-byte ISO payloads, not raw 2352-byte sectors."""
+    def payload(n: int) -> bytes:
+        out = bytearray()
+        cur = lba
+        while len(out) < n:
+            out += sector(fh, cur)
+            cur += 1
+        return bytes(out[:n])
+
+    declared = int.from_bytes(payload(4), "little")
+    if 4 <= declared <= expected + 16:
+        blob = payload(declared + 4)
+        try:
+            decompress_loose(blob)
+            return blob
+        except (ValueError, IndexError):
+            pass
+    return payload(expected)
 
 
 def code_paths(lock1: list[dict]) -> list[str]:
@@ -131,8 +177,11 @@ def write_layout(data: dict, bin_dir: str, entries: list[dict]) -> int:
         src, dst, lzs = entry["src"], entry["dst"], entry["lzs"]
         for path in (p for p in data if fnmatch.fnmatch(p, src)):
             blob = data[path]
-            if lzs and is_lzs(blob):
-                blob = decompress(blob)
+            if lzs:
+                try:
+                    blob = decompress_loose(blob)
+                except (ValueError, IndexError):
+                    pass
             target = os.path.join(bin_dir, dst, os.path.basename(path))
             os.makedirs(os.path.dirname(target), exist_ok=True)
             with open(target, "wb") as out:
@@ -160,6 +209,51 @@ def locate(path: str, source: dict, toc: list, toc1: list, base1: int, path_to_t
     raise KeyError(path)
 
 
+def scan_mag_members(fh, lock1: list[dict], bin_root: str) -> dict[str, tuple[int, bytes]]:
+    """Locate nested mag overlays by LZS header and disc-1 content."""
+    refs: dict[str, tuple[str, int]] = {}
+    patterns: dict[bytes, list[tuple[str, int]]] = {}
+    for entry in lock1:
+        path = entry["path"]
+        if "/mag" not in path or not path.endswith(".ovl"):
+            continue
+        fp = os.path.join(bin_root, "battle", "mag", os.path.basename(path))
+        if not os.path.exists(fp):
+            continue
+        ref = open(fp, "rb").read()
+        refs[sha1(ref)] = (path, entry["size"])
+        for header in range(entry["size"] - 4, entry["size"] + 17):
+            patterns.setdefault(struct.pack("<I", header), []).append((path, entry["size"]))
+
+    found: dict[str, tuple[int, bytes]] = {}
+    fh.seek(0, 2)
+    last = fh.tell() // SECTOR
+    for lba in range(826, last):
+        fh.seek(lba * SECTOR + DATA_OFFSET)
+        candidates = patterns.get(fh.read(4))
+        if not candidates:
+            continue
+        for path, size in candidates:
+            if path in found:
+                continue
+            for extra in range(17):
+                out = bytearray()
+                cur = lba
+                length = size + extra
+                while len(out) < length:
+                    out += sector(fh, cur)
+                    cur += 1
+                blob = bytes(out[:length])
+                try:
+                    data = decompress_loose(blob)
+                except (ValueError, IndexError):
+                    continue
+                if sha1(data) in refs or data[:4] in (b"\xe8\xff\xbd\x27", b"\xe0\xff\xbd\x27"):
+                    found[path] = (lba, blob)
+                    break
+    return found
+
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -182,10 +276,14 @@ def main() -> int:
         with open(os.path.join(args.iso_dir, image), "rb") as fh:
             raw[serial] = {}
             base, toc = img_info(fh)
+            mag_hits = scan_mag_members(fh, lock1, os.path.join(args.bin_root, 'bin'))
             for path in paths:
                 if path.startswith("SLUS_"):
                     continue
                 source = next(e for e in lock1 if e["path"] == path)
+                if path in mag_hits:
+                    raw[serial][path] = mag_hits[path][1]
+                    continue
                 lba = locate(path, source, toc, toc1, base1, path_to_toc)
                 raw[serial][path] = read_member(fh, base, lba, source["size"])
             boot = next(n for n in iso_files(fh) if n.startswith("SLUS_"))
@@ -201,8 +299,12 @@ def main() -> int:
             sector(fh, extent + i) for i in range((size + BLOCK - 1) // BLOCK)
         )[:size]}
         base, toc = img_info(fh)
+        mag_hits = scan_mag_members(fh, lock1, os.path.join(args.bin_root, 'bin'))
         for path in paths:
             if path.startswith("SLUS_"):
+                continue
+            if path in mag_hits:
+                raw["SLUS-00892"][path] = mag_hits[path][1]
                 continue
             source = next(e for e in lock1 if e["path"] == path)
             lba = locate(path, source, toc, toc1, base1, path_to_toc)
@@ -232,12 +334,16 @@ def main() -> int:
         entries = []
         with open(os.path.join(args.iso_dir, DISCS[disc][1]), "rb") as fh:
             base, toc = img_info(fh)
+            mag_hits = scan_mag_members(fh, lock1, os.path.join(args.bin_root, 'bin'))
             for path in paths:
                 if path.startswith("SLUS_"):
                     continue
                 source = next(e for e in lock1 if e["path"] == path)
-                lba = locate(path, source, toc, toc1, base1, path_to_toc)
-                data = read_member(fh, base, lba, source["size"])
+                if path in mag_hits:
+                    lba, data = mag_hits[path]
+                else:
+                    lba = locate(path, source, toc, toc1, base1, path_to_toc)
+                    data = read_member(fh, base, lba, source["size"])
                 entries.append({
                     "path": path,
                     "sector": lba - base,

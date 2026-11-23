@@ -18,14 +18,14 @@ def sha1(path: str) -> str:
 def rewrite_block(block: list[str], number: int) -> list[str]:
     target = None
     for line in block:
-        m = re.match(r"^\s*target_path:\s*original/bin/(.+)$", line)
+        m = re.match(r"^\s*target_path:\s*original/bin(?:_disc\d+)?/(.+)$", line)
         if m:
             target = f"original/bin_disc{number}/{m.group(1)}"
             break
     digest = sha1(target) if target else None
     out = []
     for line in block:
-        m = re.match(r"^(\s*)target_path:\s*original/bin/(.+)$", line)
+        m = re.match(r"^(\s*)target_path:\s*original/bin(?:_disc\d+)?/(.+)$", line)
         if m:
             line = f"{m.group(1)}target_path: original/bin_disc{number}/{m.group(2)}\n"
         elif re.match(r"^\s*sha1:\s", line) and digest:
