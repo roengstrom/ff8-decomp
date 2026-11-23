@@ -1287,24 +1287,22 @@ extern void func_801A7500__step6(u8 *) __asm__("func_801A68FC");
 
 void func_801A7500(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x62) == 0) {
-        func_801A87CC(arg0);
-        *(u16 *)(arg0 + 0x62) = *(u16 *)(arg0 + 0x62) + 1;
         func_801A7500__step0(arg0);
+        *(u16 *)(arg0 + 0x62) = *(u16 *)(arg0 + 0x62) + 1;
     }
     switch (arg0[0x68]) {
     case 3:
-        func_801A7A30(arg0);
-        break;
         func_801A7500__step3(arg0);
-        func_801A7C40(arg0);
         break;
+    case 4:
         func_801A7500__step4(arg0);
+        break;
     }
     func_801A7500__step5(arg0);
     *(u16 *)(arg0 + 0x60) = *(u16 *)(arg0 + 0x60) + 1;
-    func_801A68FC(arg0);
-}
     func_801A7500__step6(arg0);
+}
+
 typedef struct {
     s32 offsetX;
     s32 offsetY;

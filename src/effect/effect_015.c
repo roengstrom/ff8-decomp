@@ -1617,22 +1617,28 @@ void func_801A6D60(u8 *arg0) {
     }
 }
 
+extern void func_801A6E60__step0(u8 *) __asm__("func_801A812C");
+extern void func_801A6E60__step3(u8 *) __asm__("func_801A7390");
+extern void func_801A6E60__step4(u8 *) __asm__("func_801A75A0");
+extern void func_801A6E60__step5(u8 *) __asm__("func_801A6D60");
+extern void func_801A6E60__step6(u8 *) __asm__("func_801A625C");
+
 void func_801A6E60(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x62) == 0) {
-        func_801A812C(arg0);
+        func_801A6E60__step0(arg0);
         *(u16 *)(arg0 + 0x62) = *(u16 *)(arg0 + 0x62) + 1;
     }
     switch (arg0[0x68]) {
     case 3:
-        func_801A7390(arg0);
+        func_801A6E60__step3(arg0);
         break;
     case 4:
-        func_801A75A0(arg0);
+        func_801A6E60__step4(arg0);
         break;
     }
-    func_801A6D60(arg0);
+    func_801A6E60__step5(arg0);
     *(u16 *)(arg0 + 0x60) = *(u16 *)(arg0 + 0x60) + 1;
-    func_801A625C(arg0);
+    func_801A6E60__step6(arg0);
 }
 
 typedef struct {
