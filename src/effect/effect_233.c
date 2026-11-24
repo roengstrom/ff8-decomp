@@ -1038,9 +1038,32 @@ s32 func_801A293C(s16 *arg0, s16 *arg1, s32 arg2) {
     return var_s0;
 }
 
-__asm__(".globl func_801A2A6C\nfunc_801A2A6C:\n\t.word 0x27BDFFE8\n\t.word 0x00803021\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x3C02801B\n\t.word 0x92044412\n\t.word 0x24424414\n\t.word 0xAFBF0014\n\t.word 0x94C30000\n\t.word 0x3084000F\n\t.word 0x000420C0\n\t.word 0x00822021\n\t.word 0xA4830000\n\t.word 0x94C20002\n\t.word 0x00000000\n\t.word 0xA4820002\n\t.word 0x94C20004\n\t.word 0x00000000\n\t.word 0xA4820004\n\t.word 0x94C20006\n\t.word 0x0C02EC09\n\t.word 0xA4820006\n\t.word 0x92024412\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2024412\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
+extern u8 D_801B4412__nw54 __asm__("D_801B4412");
+extern u8 D_801B4414__nw54[] __asm__("D_801B4414");
+extern void func_800BB024__nw54(u16 *, s32) __asm__("func_800BB024");
+extern void func_800BB0DC__nw54(u16 *, s32) __asm__("func_800BB0DC");
 
-__asm__(".globl func_801A2AE8\nfunc_801A2AE8:\n\t.word 0x27BDFFE8\n\t.word 0x00803021\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x3C02801B\n\t.word 0x92044412\n\t.word 0x24424414\n\t.word 0xAFBF0014\n\t.word 0x94C30000\n\t.word 0x3084000F\n\t.word 0x000420C0\n\t.word 0x00822021\n\t.word 0xA4830000\n\t.word 0x94C20002\n\t.word 0x00000000\n\t.word 0xA4820002\n\t.word 0x94C20004\n\t.word 0x00000000\n\t.word 0xA4820004\n\t.word 0x94C20006\n\t.word 0x0C02EC37\n\t.word 0xA4820006\n\t.word 0x92024412\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2024412\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
+void func_801A2A6C(void *arg0, s32 arg1) {
+    u8 *temp = D_801B4414__nw54 + ((D_801B4412__nw54 & 0xF) * 8);
+
+    *(u16 *)(temp + 0) = *(u16 *)((u8 *)arg0 + 0);
+    *(u16 *)(temp + 2) = *(u16 *)((u8 *)arg0 + 2);
+    *(u16 *)(temp + 4) = *(u16 *)((u8 *)arg0 + 4);
+    *(u16 *)(temp + 6) = *(u16 *)((u8 *)arg0 + 6);
+    func_800BB024__nw54((u16 *)temp, arg1);
+    D_801B4412__nw54++;
+}
+
+void func_801A2AE8(void *arg0, s32 arg1) {
+    u8 *temp = D_801B4414__nw54 + ((D_801B4412__nw54 & 0xF) * 8);
+
+    *(u16 *)(temp + 0) = *(u16 *)((u8 *)arg0 + 0);
+    *(u16 *)(temp + 2) = *(u16 *)((u8 *)arg0 + 2);
+    *(u16 *)(temp + 4) = *(u16 *)((u8 *)arg0 + 4);
+    *(u16 *)(temp + 6) = *(u16 *)((u8 *)arg0 + 6);
+    func_800BB0DC__nw54((u16 *)temp, arg1);
+    D_801B4412__nw54++;
+}
 
 void func_801A2B64(void *arg0, s32 arg1, s32 arg2) {
     extern u8 D_801B4412;
