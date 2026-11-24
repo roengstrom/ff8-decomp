@@ -5623,7 +5623,17 @@ void func_801AE684(u8 *arg0) {
     func_801ADD90(arg0 + 0x94, &func_801AD4F4, &sp10);
 }
 
-__asm__(".globl func_801AE6E8\nfunc_801AE6E8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420005\n\t.word 0x1440000F\n\t.word 0x00000000\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C06B64D\n\t.word 0x26050094\n\t.word 0x02002021\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C06B90A\n\t.word 0xAE020050\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AE744:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_801AE6E8(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) >= 5) {
+        func_801AD934((func_801AD934_Model *)*(s32 **)(arg0 + 0x74),
+                      (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+        *(u32 *)(arg0 + 0x58) = 0x1000;
+        *(u32 *)(arg0 + 0x54) = 0x1000;
+        *(u32 *)(arg0 + 0x50) = 0x1000;
+        func_801AE428(arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801AE758(u8 *arg0) {
     extern s32 func_801AE428(u8 *);
@@ -7186,7 +7196,19 @@ void func_801B2CA0(u8 *a) {
 }
 
 
-__asm__(".globl func_801B2CE4\nfunc_801B2CE4:\n\t.word 0x3C02801B\n\t.word 0x8C423CCC\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x84420046\n\t.word 0x00000000\n\t.word 0x2842000E\n\t.word 0x14400012\n\t.word 0x00808021\n\t.word 0x24020006\n\t.word 0x3C04801E\n\t.word 0x3C05801A\n\t.word 0x24843110\n\t.word 0x24A52578\n\t.word 0x24060040\n\t.word 0x02003821\n\t.word 0x0C0684F2\n\t.word 0xA6020044\n\t.word 0x3C03801E\n\t.word 0x24632A80\n\t.word 0xAC430034\n\t.word 0xA4400038\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B2D50:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern u8 D_801E2A80__b2ce4[] __asm__("D_801E2A80");
+extern u8 *func_801A13C8__b2ce4(void *, void *, s32, u8 *) __asm__("func_801A13C8");
+void func_801B2CE4(u8 *arg0) {
+    u8 *child;
+
+    if (*(s16 *)(D_801B3CCC__b2ba8 + 0x46) >= 0xE) {
+        *(u16 *)(arg0 + 0x44) = 6;
+        child = func_801A13C8__b2ce4(D_801E3110__i085, func_801A2578, 0x40, arg0);
+        *(u32 *)(child + 0x34) = (u32)D_801E2A80__b2ce4;
+        *(u16 *)(child + 0x38) = 0;
+        arg0[0x29]++;
+    }
+}
 
 void func_801B2D64(u8 *arg0) {
     s16 v = --*(s16 *)(arg0 + 0x44);

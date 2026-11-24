@@ -2182,7 +2182,20 @@ s32 func_801A507C__impl(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A5194\nfunc_801A5194:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E020018\n\t.word 0x00000000\n\t.word 0x8843001F\n\t.word 0x9843001C\n\t.word 0x88440023\n\t.word 0x98440020\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA040023\n\t.word 0xBA040020\n\t.word 0x02002021\n\t.word 0x0C068201\n\t.word 0x24050080\n\t.word 0x24020004\n\t.word 0xA6020052\n\t.word 0x24020080\n\t.word 0xA2020048\n\t.word 0xA2020049\n\t.word 0x0C011F3D\n\t.word 0xA202004A\n\t.word 0x3042001F\n\t.word 0x24420008\n\t.word 0x92030029\n\t.word 0x00021023\n\t.word 0xA6020062\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+typedef struct { u32 value; } __attribute__((packed)) Unaligned4_a5194;
+typedef struct { Unaligned4_a5194 a, b; } Unaligned8_a5194;
+void func_801A5194(u8 *arg0) {
+    u8 *src = *(u8 **)(arg0 + 0x18);
+
+    *(Unaligned8_a5194 *)(arg0 + 0x1C) = *(Unaligned8_a5194 *)(src + 0x1C);
+    func_801A0804(arg0, 0x80);
+    *(u16 *)(arg0 + 0x52) = 4;
+    arg0[0x48] = 0x80;
+    arg0[0x49] = 0x80;
+    arg0[0x4A] = 0x80;
+    *(s16 *)(arg0 + 0x62) = -((rand() & 0x1F) + 8);
+    arg0[0x29]++;
+}
 
 void func_801A5224(u8 *a0) {
     *(u16 *)(a0 + 0x1E) += *(u16 *)(a0 + 0x62);

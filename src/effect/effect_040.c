@@ -2170,7 +2170,23 @@ void func_801A4E68(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A4EA4\nfunc_801A4EA4:\n\t.word 0x8C820030\n\t.word 0x84830064\n\t.word 0x24420300\n\t.word 0xAC820030\n\t.word 0x0062102A\n\t.word 0x10400002\n\t.word 0x3C02801E\n\t.word 0xAC830030\n\t.L801A4EC4:\n\t.word 0x8443AC1E\n\t.word 0x24020001\n\t.word 0x14620007\n\t.word 0x00000000\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A4EEC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+__asm__(".globl D_801DAC1E__4ea4\n.set D_801DAC1E__4ea4,0x801DAC1E");
+extern s16 D_801DAC1E__4ea4;
+
+void func_801A4EA4(u8 *arg0) {
+    s32 v = *(s32 *)(arg0 + 0x30);
+    s32 limit = *(s16 *)(arg0 + 0x64);
+
+    v += 0x300;
+    *(s32 *)(arg0 + 0x30) = v;
+    if (limit < v) {
+        *(s32 *)(arg0 + 0x30) = limit;
+    }
+    if (D_801DAC1E__4ea4 == 1) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A4EF4(void) {
 }
@@ -2213,7 +2229,21 @@ void func_801A4FF0(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A5034\nfunc_801A5034:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB00010\n\t.word 0x00008021\n\t.word 0xAFB3001C\n\t.word 0x3C13801E\n\t.word 0xAFB20018\n\t.word 0x3C12801A\n\t.word 0xAFBF0020\n\t.word 0x2664E358\n\t.L801A5060:\n\t.word 0x26454EFC\n\t.word 0x2406006C\n\t.word 0x0C068A5C\n\t.word 0x02203821\n\t.word 0xA4500062\n\t.word 0x26100001\n\t.word 0xA4400060\n\t.word 0x2A020008\n\t.word 0x1440FFF7\n\t.word 0x2664E358\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+__asm__(".globl D_801DE358__5034\n.set D_801DE358__5034,0x801DE358");
+extern u8 D_801DE358__5034[];
+extern u8 *func_801A2970__5034(u8 *, void *, s32, u8 *) __asm__("func_801A2970");
+
+void func_801A5034(u8 *arg0) {
+    u8 *child;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        child = func_801A2970__5034(D_801DE358__5034, (void *)func_801A4EFC, 0x6C, arg0);
+        *(u16 *)(child + 0x62) = i;
+        *(u16 *)(child + 0x60) = 0;
+    }
+    arg0[0x29]++;
+}
 
 void func_801A50B8(void *arg0) {
     extern s16 D_801DAC1E;
