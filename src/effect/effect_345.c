@@ -8,6 +8,7 @@
 #include "psxsdk/libc.h"
 #include "psxsdk/inline_c.h"
 #include "psxsdk/libgpu.h"
+#include "game.h"
 
 extern u8 D_801E39E4[];
 extern u8 D_801D9F44[];
@@ -363,10 +364,33 @@ void func_801A076C(s16 arg0) {
     }
 }
 
-__asm__(".globl func_801A07D8\nfunc_801A07D8:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801E\n\t.word 0xA20239F4\n\t.word 0x0C0083E1\n\t.word 0x261039F4\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801E\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC623A08\n\t.word 0x3C03801E\n\t.word 0x24020014\n\t.word 0xAC623A0C\n\t.word 0x3C03801E\n\t.word 0x24020003\n\t.word 0xAC623A10\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
-
 extern u8 D_801E39F4[];
-extern s32 D_801DEE84, D_801E3A08, D_801E3A0C, D_801E3A10;
+extern s32 D_801E3A08, D_801E3A0C, D_801E3A10;
+
+void func_801A07D8(void) {
+    D_801E39F4[0] = getMenuString(11)[1];
+    D_801E39F4[1] = getMenuString(11)[2];
+    D_801E39F4[2] = getMenuString(11)[3];
+    D_801E39F4[3] = getMenuString(11)[4];
+    D_801E39F4[4] = getMenuString(11)[5];
+    D_801E39F4[5] = getMenuString(11)[6];
+    D_801E39F4[6] = getMenuString(11)[7];
+    D_801E39F4[7] = getMenuString(11)[8];
+    D_801E39F4[8] = getMenuString(11)[9];
+    D_801E39F4[9] = getMenuString(11)[10];
+    D_801E39F4[10] = getMenuString(11)[11];
+    D_801E39F4[11] = getMenuString(11)[12];
+    D_801E39F4[12] = getMenuString(11)[13];
+    D_801E39F4[13] = getMenuString(11)[14];
+    D_801E39F4[14] = getMenuString(11)[15];
+    D_801E39F4[15] = getMenuString(11)[16];
+    D_801E39F4[16] = 0;
+    D_801E3A08 = 10;
+    D_801E3A0C = 20;
+    D_801E3A10 = 3;
+}
+
+extern s32 D_801DEE84;
 extern s32 func_8002C56C(s32, s32, s32, s32, u8 *, s32);
 
 void func_801A0928(u32 arg0) {
@@ -386,8 +410,6 @@ void func_801A0928(u32 arg0) {
 }
 
 
-extern s32 D_801E3A08;
-extern s32 D_801E3A0C;
 
 void func_801A09D4(void) {
     D_801E3A08 = 0xA;
@@ -5802,7 +5824,21 @@ void func_801AF9AC(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801AFA04\nfunc_801AFA04:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x14400013\n\t.word 0x00000000\n\t.word 0x8482005A\n\t.word 0x9083002B\n\t.word 0x2442FFFF\n\t.word 0x0062102A\n\t.word 0x10400009\n\t.word 0x24620001\n\t.word 0xA082002B\n\t.word 0x9082002E\n\t.word 0x90830029\n\t.word 0x24420001\n\t.word 0x2463FFFF\n\t.word 0xA082002E\n\t.word 0x0806BE97\n\t.word 0xA0830029\n\t.L801AFA4C:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AFA5C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_801AFA04(u8 *arg0) {
+    s32 limit;
+
+    if (arg0[0x63] != 0) {
+        return;
+    }
+    limit = *(s16 *)(arg0 + 0x5A) - 1;
+    if (arg0[0x2B] < limit) {
+        arg0[0x2B]++;
+        arg0[0x2E]++;
+        arg0[0x29]--;
+    } else {
+        arg0[0x29]++;
+    }
+}
 
 void func_801AFA64(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;

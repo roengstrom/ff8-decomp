@@ -10,6 +10,7 @@
 #include "psxsdk/inline_c.h"
 #include "psxsdk/libgte.h"
 #include "effect/lib/emit_mode.h"
+#include "game.h"
 
 
 typedef long long s64;
@@ -20,14 +21,34 @@ typedef double f64;
 
 __asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB20018\n\t.word 0x3C12801B\n\t.word 0x2652B4A4\n\t.word 0x02402021\n\t.word 0x3C05801B\n\t.word 0x24A5B3D4\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x8E020004\n\t.word 0x24060064\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90510000\n\t.word 0x0C02CA80\n\t.word 0x24070002\n\t.word 0x02402021\n\t.word 0x3C05801B\n\t.word 0x24A59D50\n\t.word 0x24060064\n\t.word 0x0C068248\n\t.word 0x00003821\n\t.word 0xAC50000C\n\t.word 0xA051002D\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630010\n\t.word 0x00000000\n\t.word 0xA443005A\n\t.word 0x8E030004\n\t.word 0x3C04801B\n\t.word 0x90630011\n\t.word 0x2484AA7C\n\t.word 0x0C030EF8\n\t.word 0xA4430058\n\t.word 0x3C10801B\n\t.word 0x26101940\n\t.word 0x0C02EC21\n\t.word 0x02002021\n\t.word 0x3C080001\n\t.word 0x35084000\n\t.word 0x3C04801B\n\t.word 0x2484B614\n\t.word 0x3C05801B\n\t.word 0x24A5B4B4\n\t.word 0x24060058\n\t.word 0x24070004\n\t.word 0x3C03801B\n\t.word 0x3C02801B\n\t.word 0xAC70B3B4\n\t.word 0xAC50B3BC\n\t.word 0x02088021\n\t.word 0x3C02801B\n\t.word 0xAC70B3B4\n\t.word 0xAC50B3C0\n\t.word 0x02088021\n\t.word 0x3C02801B\n\t.word 0xAC70B3B4\n\t.word 0x3C03801B\n\t.word 0xAC50177C\n\t.word 0x3402B600\n\t.word 0x02028021\n\t.word 0x3C02801B\n\t.word 0xAC701780\n\t.word 0x26100CC0\n\t.word 0x0C02CA80\n\t.word 0xAC50B3C4\n\t.word 0x3C04801B\n\t.word 0x2484B834\n\t.word 0x3C05801B\n\t.word 0x24A5B624\n\t.word 0x24060034\n\t.word 0x0C02CA80\n\t.word 0x2407000A\n\t.word 0x3C04801B\n\t.word 0x2484FB74\n\t.word 0x3C05801B\n\t.word 0x24A5B844\n\t.word 0x240600AC\n\t.word 0x0C02CA80\n\t.word 0x24070064\n\t.word 0x3C04801B\n\t.word 0x24841704\n\t.word 0x3C05801B\n\t.word 0x24A5FB84\n\t.word 0x240600B0\n\t.word 0x0C02CA80\n\t.word 0x24070028\n\t.word 0x02401021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x188 */
 
-__asm__(".globl func_801A0188\nfunc_801A0188:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801B\n\t.word 0xA2021844\n\t.word 0x0C0083E1\n\t.word 0x26101844\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801B\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC621858\n\t.word 0x3C03801B\n\t.word 0x24020014\n\t.word 0xAC62185C\n\t.word 0x3C03801B\n\t.word 0x24020003\n\t.word 0xAC621860\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
+extern u8 D_801B1844[];
+extern s32 D_801B1858, D_801B185C, D_801B1860;
+
+void func_801A0188(void) {
+    D_801B1844[0] = getMenuString(11)[1];
+    D_801B1844[1] = getMenuString(11)[2];
+    D_801B1844[2] = getMenuString(11)[3];
+    D_801B1844[3] = getMenuString(11)[4];
+    D_801B1844[4] = getMenuString(11)[5];
+    D_801B1844[5] = getMenuString(11)[6];
+    D_801B1844[6] = getMenuString(11)[7];
+    D_801B1844[7] = getMenuString(11)[8];
+    D_801B1844[8] = getMenuString(11)[9];
+    D_801B1844[9] = getMenuString(11)[10];
+    D_801B1844[10] = getMenuString(11)[11];
+    D_801B1844[11] = getMenuString(11)[12];
+    D_801B1844[12] = getMenuString(11)[13];
+    D_801B1844[13] = getMenuString(11)[14];
+    D_801B1844[14] = getMenuString(11)[15];
+    D_801B1844[15] = getMenuString(11)[16];
+    D_801B1844[16] = 0;
+    D_801B1858 = 10;
+    D_801B185C = 20;
+    D_801B1860 = 3;
+}
 
 #include "ui/font.h"
 
-extern u8 D_801B1844[];
-extern s32 D_801B1858;
-extern s32 D_801B185C;
-extern s32 D_801B1860;
 extern s32 D_801AB3B8;
 extern void *g_effectPrimCursor __asm__("D_801AB3B8");
 
