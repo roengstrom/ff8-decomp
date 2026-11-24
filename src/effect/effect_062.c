@@ -739,7 +739,18 @@ void func_801A2468(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A2494\nfunc_801A2494:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x9482004C\n\t.word 0x00000000\n\t.word 0x2442FFF8\n\t.word 0xA482004C\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0xA480004C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A24C8:\n\t.word 0x8485004C\n\t.word 0x0C004DC4\n\t.word 0x00002021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+extern s32 sndCmdC0(s32 channel, s32 value);
+
+void func_801A2494(u8 *arg0) {
+    s16 v = *(u16 *)(arg0 + 0x4C) - 8;
+
+    *(u16 *)(arg0 + 0x4C) = v;
+    if (v <= 0) {
+        *(u16 *)(arg0 + 0x4C) = 0;
+        arg0[0x29]++;
+    }
+    sndCmdC0(0, *(s16 *)(arg0 + 0x4C));
+}
 
 void func_801A24E4(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= 0x54) {

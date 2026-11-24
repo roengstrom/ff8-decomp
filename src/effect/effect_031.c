@@ -944,7 +944,13 @@ s32 func_801A2484(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A2524\nfunc_801A2524:\n\t.word 0x3C02801B\n\t.word 0x2442D8B0\n\t.word 0xAC82004C\n\t.word 0x90820029\n\t.word 0x24030012\n\t.word 0xA4830052\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x24 */
+extern u8 D_801AD8B0[];
+
+void func_801A2524(u8 *arg0) {
+    *(void **)(arg0 + 0x4C) = D_801AD8B0;
+    *(u16 *)(arg0 + 0x52) = 18;
+    arg0[0x29]++;
+}
 
 void func_801A2548(u8 *a) {
     if (((s32 (*)(void))func_801A1B60)()) {
@@ -4435,7 +4441,16 @@ noAnimKey:
 #undef req
 
 
-__asm__(".globl func_801AB7D0\nfunc_801AB7D0:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB00010\n\t.word 0x00E08021\n\t.word 0x3C04801F\n\t.word 0x24840840\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x240601B0\n\t.word 0xAFB20018\n\t.word 0x8FB2003C\n\t.word 0xAFBF0020\n\t.word 0x0C068328\n\t.word 0x00403821\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0xAC530074\n\t.word 0xAC500078\n\t.word 0xA4510080\n\t.word 0xA4520082\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+extern u8 *func_801A0CA0__ab7d0(u8 *, void *, s32, u8 *) __asm__("func_801A0CA0");
+
+void func_801AB7D0(u8 *arg0, void *arg1, void *arg2, s16 arg3, s16 arg4, s16 arg5) {
+    u8 *v = func_801A0CA0__ab7d0(&D_801F0840__b31, arg1, 0x1B0, arg0);
+
+    *(void **)(v + 0x74) = arg2;
+    *(s32 *)(v + 0x78) = arg3;
+    *(u16 *)(v + 0x80) = arg4;
+    *(u16 *)(v + 0x82) = arg5;
+}
 
 typedef struct {
     MATRIX m;
@@ -4711,7 +4726,7 @@ void func_801AC9B0(u8 *arg0) {
     extern s32 func_801AC64C(u8 *);
     extern s32 func_801AC904(u8 *);
     extern void func_801A2810(void);
-    extern void func_801AB7D0(u8 *, void *, void *, s32, s32, s32);
+    extern void func_801AB7D0(u8 *, void *, void *, s16, s16, s16);
     extern void func_801A0CA0(void *, void *, s32, u8 *);
 
     func_801AB7D0(arg0, &func_801ABD74, D_801ADF58, 0x100, 0, 0);
