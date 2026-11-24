@@ -184,7 +184,26 @@ void func_801A058C(void) {
     }
 }
 
-__asm__(".globl func_801A05E8\nfunc_801A05E8:\n\t.word 0x00002821\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0x3C02800F\n\t.word 0x2443F2D0\n\t.word 0x3C02801B\n\t.word 0x8C46F214\n\t.L801A0604:\n\t.word 0x10A4000D\n\t.word 0x00000000\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400008\n\t.word 0x00000000\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0xACC20020\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x34420004\n\t.word 0xA4620000\n\t.L801A063C:\n\t.word 0x2463009C\n\t.word 0x24A50001\n\t.word 0x28A20007\n\t.word 0x1440FFEE\n\t.word 0x24C60004\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_801A05E8(s16 arg0) {
+    s32 v;
+    u8 *p;
+    u8 *q;
+    s32 i;
+
+    i = 0;
+    v = arg0;
+    p = (u8 *)D_800EF2D0;
+    q = D_801AF214;
+    do {
+        if (i != v && (*(u16 *)p & BATTLE_SLOT_FLAG_UNK02)) {
+            *(u32 *)(q + 0x20) = *(u16 *)p;
+            *(u16 *)p |= BATTLE_SLOT_FLAG_UNK04;
+        }
+        p += 0x9C;
+        i++;
+        q += 4;
+    } while (i < 7);
+}
 
 void func_801A0658(s16 arg0) {
     s32 i;

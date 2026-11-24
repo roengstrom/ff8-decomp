@@ -94,14 +94,58 @@ s32 func_801AD864(u8 *arg0) {
     effectPoseWalk(arg0 + 0x94, &func_801AC9A4, &sp10);
 }
 
-__asm__(".globl func_801AD984\nfunc_801AD984:\n\t.word 0x27BDFF88\n\t.word 0xAFB00070\n\t.word 0x00808021\n\t.word 0xAFBF0074\n\t.word 0x0C068189\n\t.word 0x27A40010\n\t.word 0x26040094\n\t.word 0x3C05801B\n\t.word 0x8602001C\n\t.word 0x24A5C9A4\n\t.word 0xAFA20024\n\t.word 0x8602001E\n\t.word 0x27A60010\n\t.word 0xAFA20028\n\t.word 0x3C02801E\n\t.word 0x86030020\n\t.word 0x2442D040\n\t.word 0xAFA20058\n\t.word 0x0C06B443\n\t.word 0xAFA3002C\n\t.word 0x8FBF0074\n\t.word 0x8FB00070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_801AD984(u8 *arg0) {
+    Work sp10;
 
-__asm__(".globl func_801AD9E8\nfunc_801AD9E8:\n\t.word 0x27BDFF80\n\t.word 0xAFB00070\n\t.word 0x3C02801F\n\t.word 0xAFB10074\n\t.word 0x24519BC0\n\t.word 0xAFBF0078\n\t.word 0x862300DE\n\t.word 0x24020001\n\t.word 0x10620009\n\t.word 0x00808021\n\t.word 0x28620002\n\t.word 0x14400015\n\t.word 0x24020002\n\t.word 0x24020003\n\t.word 0x1062000A\n\t.word 0x24020002\n\t.word 0x0806B69B\n\t.word 0x00000000\n\t.L801ADA30:\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C06B333\n\t.word 0x26050094\n\t.word 0x24020002\n\t.word 0x0806B699\n\t.word 0xA62200DE\n\t.L801ADA4C:\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801ADA64:\n\t.word 0x862300DE\n\t.word 0x24020002\n\t.L801ADA6C:\n\t.word 0x1462002E\n\t.word 0x00000000\n\t.word 0x8A22007F\n\t.word 0x9A22007C\n\t.word 0x8A230083\n\t.word 0x9A230080\n\t.word 0xAA02001F\n\t.word 0xBA02001C\n\t.word 0xAA030023\n\t.word 0xBA030020\n\t.word 0x0C068189\n\t.word 0x27A40010\n\t.word 0x8602001C\n\t.word 0x00000000\n\t.word 0xAFA20024\n\t.word 0x8602001E\n\t.word 0x00000000\n\t.word 0xAFA20028\n\t.word 0x86020020\n\t.word 0x862500A4\n\t.word 0x00000000\n\t.word 0x10A00003\n\t.word 0xAFA2002C\n\t.word 0x0C068197\n\t.word 0x27A40010\n\t.L801ADAD0:\n\t.word 0x862500A8\n\t.word 0x00000000\n\t.word 0x10A00004\n\t.word 0x3C04800F\n\t.word 0x0C06825E\n\t.word 0x27A40010\n\t.word 0x3C04800F\n\t.L801ADAEC:\n\t.word 0x248402C8\n\t.word 0x27A50010\n\t.word 0x0C00FF09\n\t.word 0x00A03021\n\t.word 0x3C02801E\n\t.word 0x2442D040\n\t.word 0xAFA20058\n\t.word 0x26040094\n\t.word 0x3C05801B\n\t.word 0x24A5C9A4\n\t.word 0x0C06B443\n\t.word 0x27A60010\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA62000DE\n\t.L801ADB28:\n\t.word 0x8FBF0078\n\t.word 0x8FB10074\n\t.word 0x8FB00070\n\t.word 0x27BD0080\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x158 */
+    effectMatrixIdentity((u16 *)&sp10);
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    sp10.dispatch = &D_801DD040;
+    effectPoseWalk(arg0 + 0x94, &func_801AC9A4, &sp10);
+}
+
+extern u8 D_801E9BC0[];
+extern void effectPoseInit(s32, s32, s32);
+
+void func_801AD9E8(u8 *arg0) {
+    Work sp10;
+    u8 *d = D_801E9BC0;
+
+    switch (*(s16 *)(d + 0xDE)) {
+    case 0:
+        break;
+    case 1:
+        effectPoseInit(*(s32 *)(arg0 + 0x74), (s32)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+        *(s16 *)(d + 0xDE) = 2;
+        break;
+    case 3:
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+        break;
+    }
+    if (*(s16 *)(d + 0xDE) == 2) {
+        memcpy(arg0 + 0x1C, d + 0x7C, 8);
+        effectMatrixIdentity((u16 *)&sp10);
+        sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+        sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+        sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+        if (*(s16 *)(d + 0xA4) != 0) {
+            effectMatrixRotX(&sp10.m, *(s16 *)(d + 0xA4));
+        }
+        if (*(s16 *)(d + 0xA8) != 0) {
+            effectMatrixRotZ(&sp10.m, *(s16 *)(d + 0xA8));
+        }
+        CompMatrix(&D_800F02C8, &sp10.m, &sp10.m);
+        sp10.dispatch = &D_801DD040;
+        if (effectPoseWalk(arg0 + 0x94, &func_801AC9A4, &sp10) == 0) {
+            *(s16 *)(d + 0xDE) = 0;
+        }
+    }
+}
 
 void func_801ADB40(void) {
 }
-
-extern void func_801AD9E8(void);
 
 s32 func_801ADB48(EffectEntity *entity) {
     EffectHandler handlers[2] = { (EffectHandler)func_801AD9E8, (EffectHandler)func_801ADB40 };

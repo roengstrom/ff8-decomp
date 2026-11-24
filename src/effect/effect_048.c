@@ -3075,7 +3075,16 @@ s32 func_801A9FF8(EffectEntity *entity) {
     return 0;
 }
 
-__asm__(".globl func_801AA090\nfunc_801AA090:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A59F34\n\t.word 0x3C06801B\n\t.word 0x24C63160\n\t.word 0x2407000F\n\t.word 0x24020028\n\t.word 0xAFBF001C\n\t.word 0xAFA20010\n\t.word 0x0C06A57C\n\t.word 0xAFA00014\n\t.word 0x3C04801E\n\t.word 0x24841050\n\t.word 0x3C05801B\n\t.word 0x24A59FF8\n\t.word 0x24060058\n\t.word 0x0C0682DE\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern u8 D_801B3160[];
+extern u8 D_801E1050[];
+
+void func_801AA090(u8 *arg0) {
+    extern u8 *func_801A0B78(void *, void *, s32, u8 *);
+
+    func_801A95F0(arg0, &func_801A9F34, (s32)D_801B3160, 0xF, 0x28, 0);
+    func_801A0B78(D_801E1050, &func_801A9FF8, 0x58, arg0);
+    arg0[0x29]++;
+}
 
 void func_801AA104(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) == 0x1C) {
