@@ -5460,7 +5460,19 @@ s32 func_801AF448(func_801AF448_Entity *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801AF580\nfunc_801AF580:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x9202002E\n\t.word 0x00000000\n\t.word 0x14400008\n\t.word 0x24020001\n\t.word 0x3C04801F\n\t.word 0x0C02EC21\n\t.word 0x2484CA20\n\t.word 0x3C04801F\n\t.word 0x0C02EC21\n\t.word 0x24844E40\n\t.word 0x24020001\n\t.L801AF5BC:\n\t.word 0xA6020044\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+extern u8 D_801ECA20__f580[] __asm__("D_801ECA20");
+extern u8 D_801F4E40__f580[] __asm__("D_801F4E40");
+
+void func_801AF580(EffectEntity *arg0) {
+    if (arg0->unk02E == 0) {
+        func_800BB084(D_801ECA20__f580);
+        func_800BB084(D_801F4E40__f580);
+        arg0->unk040.vz = 1;
+    } else {
+        arg0->unk040.vz = 1;
+    }
+    arg0->pc++;
+}
 
 extern u8 D_801E3A1C[];
 extern u8 D_801D9F7C[];

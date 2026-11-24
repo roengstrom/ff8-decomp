@@ -2331,7 +2331,15 @@ s32 func_801A5CE8(EffectEntity *entity) {
     return 0;
 }
 
-__asm__(".globl func_801A5D90\nfunc_801A5D90:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28420011\n\t.word 0x1040000A\n\t.word 0x3C04801E\n\t.word 0x3C05801A\n\t.word 0x24848960\n\t.word 0x24A553EC\n\t.word 0x24060068\n\t.word 0x0C068E8A\n\t.word 0x02003821\n\t.word 0x96030024\n\t.word 0x0806977A\n\t.word 0xA4430062\n\t.L801A5DD8:\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A5DE8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+typedef struct { u8 pad[0x62]; s16 unk62; } Func_801A5D90_Child;
+
+void func_801A5D90(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) < 17) {
+        ((Func_801A5D90_Child *)func_801A3A28__ret(D_801D8960, func_801A53EC, 0x68, arg0))->unk62 = *(u16 *)(arg0 + 0x24);
+    } else {
+        arg0[0x29]++;
+    }
+}
 
 void func_801A5DFC(u8 *a) {
     if (*(s16 *)(a + 0x24) >= 0x11) {
@@ -2428,7 +2436,26 @@ void func_801A6144(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A6170\nfunc_801A6170:\n\t.word 0x3C03801E\n\t.word 0x2463E760\n\t.word 0x946200CE\n\t.word 0x00000000\n\t.word 0x2442FF00\n\t.word 0xA46200CE\n\t.word 0x00021400\n\t.word 0x1C400018\n\t.word 0x00802821\n\t.word 0x94A20026\n\t.word 0x90A4002D\n\t.word 0x3042FFF7\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x000318C0\n\t.word 0x00641823\n\t.word 0x00031880\n\t.word 0xA4A20026\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00621821\n\t.word 0x94620000\n\t.word 0x8CA40010\n\t.word 0x3042FFFB\n\t.word 0xA4620000\n\t.word 0xA0800063\n\t.word 0x94A20026\n\t.word 0x90A30029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4A20026\n\t.word 0xA0A30029\n\t.L801A61F0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+void func_801A6170(u8 *arg0) {
+    typedef struct { u8 pad[0xCE]; u16 v; } S_801A6170;
+    extern S_801A6170 D_801DE760__6170 __asm__("D_801DE760");
+    S_801A6170 *p = &D_801DE760__6170;
+    u16 v = p->v - 0x100;
+
+    p->v = v;
+    if ((s16)v <= 0) {
+        u16 *slot;
+        u8 *model;
+
+        *(u16 *)(arg0 + 0x26) &= ~8;
+        slot = (u16 *)((u8 *)D_800EF2D0 + arg0[0x2D] * 0x9C);
+        model = *(u8 **)(arg0 + 0x10);
+        *slot &= ~4;
+        *(u8 *)(model + 0x63) = 0;
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A61F8(void) {
 }

@@ -5702,7 +5702,18 @@ s32 func_801AE940(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801AE9E0\nfunc_801AE9E0:\n\t.word 0x8482008A\n\t.word 0x00000000\n\t.word 0x14400004\n\t.word 0x00000000\n\t.word 0x84820024\n\t.word 0x0806BA82\n\t.word 0x28420008\n\t.L801AE9FC:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x2842000E\n\t.L801AEA08:\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AEA20:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x48 */
+void func_801AE9E0(EffectEntity *arg0) {
+    s32 early;
+
+    if (arg0->unk08A == 0) {
+        early = arg0->unk024 < 8;
+    } else {
+        early = arg0->unk024 < 14;
+    }
+    if (early == 0) {
+        arg0->pc = arg0->pc + 1;
+    }
+}
 
 typedef struct {
     u8 pad0[0x29];

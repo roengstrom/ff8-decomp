@@ -7597,7 +7597,25 @@ void func_801B4868(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801B487C\nfunc_801B487C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x3C05801E\n\t.word 0x8CA33A5C\n\t.word 0x3C02801E\n\t.word 0x246401B0\n\t.word 0xAC433E4C\n\t.word 0x3C02801E\n\t.word 0x24636AB0\n\t.word 0xACA43A5C\n\t.word 0xAC443E50\n\t.word 0x0C06B861\n\t.word 0xACA33A5C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B48D4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+typedef struct {
+    u8 pad[0x28];
+    u8 unk28;
+    u8 unk29;
+} func_801B487C_arg0;
+
+void func_801B487C(func_801B487C_arg0 *arg0) {
+    s32 bank;
+
+    if (arg0->unk28 == 0) {
+        bank = D_801E3A5C__i084;
+        D_801E3E4C = bank;
+        D_801E3A5C__i084 = bank + 0x1B0;
+        D_801E3E50 = bank + 0x1B0;
+        D_801E3A5C__i084 = bank + 0x6AB0;
+        func_801AE184();
+        arg0->unk29 = arg0->unk29 + 1;
+    }
+}
 
 extern u8 D_801E4B6C[];
 void func_801B48E8(u8 *arg0) {
