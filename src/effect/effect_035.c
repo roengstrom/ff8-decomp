@@ -529,9 +529,58 @@ s32 func_801A10F4(EffectSpark *spark) {
     return 0;
 }
 
-__asm__(".globl func_801A17C8\nfunc_801A17C8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400018\n\t.word 0x00000000\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x2624001C\n\t.word 0x24051000\n\t.word 0x86260054\n\t.word 0x0C0325B9\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x3C10801C\n\t.word 0x8E22004C\n\t.word 0x8E074428\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230050\n\t.word 0x8C45A5E8\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE024428\n\t.L801A184C:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+void func_801A17C8(u8 *arg0) {
+    EffectEntity *entity = (EffectEntity *)arg0;
+    s16 count;
+    BattleSpritePrim *prim;
+    void *head;
 
-__asm__(".globl func_801A1864\nfunc_801A1864:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400017\n\t.word 0x2624001C\n\t.word 0x00052C00\n\t.word 0x86260054\n\t.word 0x0C0325B9\n\t.word 0x00052C03\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x00402021\n\t.word 0x3C10801C\n\t.word 0x8E22004C\n\t.word 0x8E074428\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230050\n\t.word 0x8C45A5E8\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE024428\n\t.L801A18E4:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+    if (entity->flags & EFFECT_FLAG_DONE) {
+        return;
+    }
+    prim = (BattleSpritePrim *)func_800B3698(sizeof(BattleSpritePrim));
+    func_800C96E4(&entity->pos, ONE, entity->unk054);
+    prim->anim = entity->unk04C;
+    count = entity->unk050;
+    prim->flags = 0;
+    prim->frame = count;
+    head = D_801C4428;
+    D_801C4428 = func_800C9E10(prim, D_800FA5E8->ot, 2, head);
+    func_800B36B8(sizeof(BattleSpritePrim));
+}
+typedef struct {
+    u8 pad0[0x26];
+    u16 flags;
+    u8 pad28[0x4C - 0x28];
+    s32 unk4C;
+    u16 unk50;
+    u16 pad52;
+    s16 unk54;
+} func_801A1864_Effect;
+typedef struct {
+    s32 anim;
+    u16 frame;
+    u8 pad6[0x24 - 0x6];
+    u16 flags;
+} func_801A1864_Prim;
+
+void func_801A1864(u8 *arg0, s16 x) {
+    func_801A1864_Effect *e = (func_801A1864_Effect *)arg0;
+    func_801A1864_Prim *prim;
+    void *head;
+
+    if (!(e->flags & EFFECT_FLAG_DONE)) {
+        func_800C96E4((SVECTOR *)((u8 *)e + 0x1C), x, e->unk54);
+        prim = (func_801A1864_Prim *)func_800B3698(sizeof(BattleSpritePrim));
+        prim->anim = e->unk4C;
+        prim->frame = e->unk50;
+        prim->flags = 0;
+        head = D_801C4428;
+        D_801C4428 = func_800C9E10((BattleSpritePrim *)prim, D_800FA5E8->ot, 2, head);
+        func_800B36B8(sizeof(BattleSpritePrim));
+    }
+}
+
 
 s32 func_801A18FC(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 1;
@@ -747,7 +796,6 @@ typedef void (*Handler)(u8 *);
 typedef struct { Handler f0, f1, f2; } Handlers3;
 
 extern Handlers3 D_801A2A14;
-extern void func_801A1864(u8 *, s16);
 
 s32 func_801A2364(u8 *arg0) {
     Handlers3 t = D_801A2A14;

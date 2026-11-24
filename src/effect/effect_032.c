@@ -42,7 +42,7 @@ extern u8 D_801D29F0__b32 __asm__("D_801D29F0");
 extern u8 D_801D24E0__b32 __asm__("D_801D24E0");
 extern u8 D_801D2260__b32 __asm__("D_801D2260");
 extern void func_801A3BD4(void);
-extern void *effectSpawnTask__b32(void *, void *, s32, EffectEntity *) __asm__("func_801A0B4C");
+extern void *effectSpawnTask__b32(void *, void *, s32, void *) __asm__("func_801A0B4C");
 
 #define EFFECT_BANK_SIZE 0xB800
 
@@ -1410,7 +1410,23 @@ s32 func_801A2E3C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A2EDC\nfunc_801A2EDC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x96220026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400018\n\t.word 0x00000000\n\t.word 0x0C02CDA6\n\t.word 0x240400B4\n\t.word 0x2624001C\n\t.word 0x24051000\n\t.word 0x86260054\n\t.word 0x0C0325B9\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x3C10801D\n\t.word 0x8E22004C\n\t.word 0x8E0724F0\n\t.word 0xAC820000\n\t.word 0x3C028010\n\t.word 0x96230050\n\t.word 0x8C45A5E8\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0x24A50044\n\t.word 0x0C032784\n\t.word 0xA4830004\n\t.word 0x240400B4\n\t.word 0x0C02CDAE\n\t.word 0xAE0224F0\n\t.L801A2F60:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+void func_801A2EDC(u8 *arg0) {
+    EffectEntity *entity = (EffectEntity *)arg0;
+    s16 count;
+    BattleSpritePrim *prim;
+
+    if (entity->flags & EFFECT_FLAG_DONE) {
+        return;
+    }
+    prim = (BattleSpritePrim *)func_800B3698(sizeof(BattleSpritePrim));
+    func_800C96E4(&entity->pos, ONE, entity->unk054);
+    prim->anim = entity->unk04C;
+    count = entity->unk050;
+    prim->flags = 0;
+    prim->frame = count;
+    D_801D24F0 = (s32)func_800C9E10(prim, D_800FA5E8->ot, 2, (void *)D_801D24F0);
+    func_800B36B8(sizeof(BattleSpritePrim));
+}
 
 s32 func_801A2F78(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 1;
@@ -1736,7 +1752,15 @@ void func_801A3A94(u8* arg0) {
     }
 }
 
-__asm__(".globl func_801A3AF8\nfunc_801A3AF8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x96020060\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6020060\n\t.word 0x00021400\n\t.word 0x1C40000B\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x248424E0\n\t.word 0x24A536D4\n\t.word 0x24060040\n\t.word 0x0C0682D3\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A3B4C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+void func_801A3AF8(u8 *arg0) {
+    u16 temp = *(u16 *)(arg0 + 0x60) - 1;
+
+    *(u16 *)(arg0 + 0x60) = temp;
+    if ((s16)temp <= 0) {
+        effectSpawnTask__b32(&D_801D24E0__b32, func_801A36D4, 0x40, arg0);
+        arg0[0x29]++;
+    }
+}
 
 typedef struct {
     u8 pad[0x29];
