@@ -2045,7 +2045,10 @@ void func_801A472C(void) {
 
 __asm__(".globl func_801A4758\nfunc_801A4758:\n\t.word 0x3C03801D\n\t.word 0x8C623A54\n\t.word 0x00000000\n\t.word 0x00442021\n\t.word 0x03E00008\n\t.word 0xAC643A54"); /* 0x18 */
 
-__asm__(".globl func_801A4770\nfunc_801A4770:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0xAFBF0020\n\t.word 0x0C00FB59\n\t.word 0x00E09821\n\t.word 0x00510018\n\t.word 0x02002021\n\t.word 0x96420000\n\t.word 0x00004012\n\t.word 0x00081B03\n\t.word 0x00431023\n\t.word 0x0C00FB8D\n\t.word 0xA6620000\n\t.word 0x00510018\n\t.word 0x96420004\n\t.word 0x00004012\n\t.word 0x00081B03\n\t.word 0x00431023\n\t.word 0xA6620004\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+void func_801A4770(s32 angle, s32 scale, u16 *src, u16 *dst) {
+    dst[0] = src[0] - ((rsin(angle) * scale) >> 12);
+    dst[2] = src[2] - ((rcos(angle) * scale) >> 12);
+}
 
 void func_801A47F4(u8 *arg0) {
     u8 *mat = (u8 *)&D_800F02C8;

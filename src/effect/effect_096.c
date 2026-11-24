@@ -6857,7 +6857,15 @@ void func_8019FD14(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_8019FD48\nfunc_8019FD48:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x24040004\n\t.word 0xAFBF0018\n\t.word 0x0C06409B\n\t.word 0xAFB00010\n\t.word 0x1040000D\n\t.word 0x3C10801A\n\t.word 0x8E02088C\n\t.word 0x00000000\n\t.word 0x84440052\n\t.word 0x0C00C22C\n\t.word 0x00000000\n\t.word 0x8E03088C\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L8019FD9C:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern void stopVibration__fd48(s32 id) __asm__("stopVibration");
+
+void func_8019FD48(EffectEntity *arg0) {
+    if (func_8019026C(4) != 0) {
+        stopVibration__fd48(*(s16 *)((u8 *)D_801A088C + 0x52));
+        *(s16 *)((u8 *)D_801A088C + 0x48) = 1;
+        arg0->pc++;
+    }
+}
 
 typedef struct {
     u8 pad[0x26];

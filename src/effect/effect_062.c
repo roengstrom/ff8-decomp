@@ -688,7 +688,21 @@ void func_801A1F74(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A1FD8\nfunc_801A1FD8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x96020050\n\t.word 0x00000000\n\t.word 0x2442FFF0\n\t.word 0xA6020050\n\t.word 0x00021400\n\t.word 0x1C400009\n\t.word 0x02002021\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0xA6000050\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0x08068810\n\t.word 0xA2030029\n\t.L801A2024:\n\t.word 0x9602001C\n\t.word 0x00000000\n\t.word 0x2442FFFC\n\t.word 0x0C068794\n\t.word 0xA602001C\n\t.word 0x0C068764\n\t.word 0x02002021\n\t.L801A2040:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
+void func_801A1FD8(u8 *arg0) {
+    s16 count = *(s16 *)(arg0 + 0x50);
+
+    count -= 0x10;
+    *(s16 *)(arg0 + 0x50) = count;
+    if (count <= 0) {
+        *(u16 *)(arg0 + 0x50) = 0;
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+        return;
+    }
+    *(u16 *)(arg0 + 0x1C) -= 4;
+    func_801A1E50((func_801A1E50_arg0 *)arg0);
+    func_801A1D90((func_801A1E50_arg0 *)arg0);
+}
 
 void func_801A2054(void) {
 }

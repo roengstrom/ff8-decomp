@@ -5781,7 +5781,20 @@ s32 func_8019BE44(UnkStruct29b *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019BEDC\nfunc_8019BEDC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066B94\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x02002021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88450007\n\t.word 0x98450004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C066E51\n\t.word 0xAE020050\n\t.word 0x3C04801A\n\t.word 0x24840A48\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8BEDC;
+extern u8 D_801A0A48__bedc[] __asm__("D_801A0A48");
+extern void func_800C4764__bedc(u8 *, s32, s32) __asm__("func_800C4764");
+
+void func_8019BEDC(u8 *arg0) {
+    func_8019AE50(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
+    *(Unaligned8BEDC *)(arg0 + 0x1C) = *(Unaligned8BEDC *)D_801A0A44;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_8019B944((P5B9_Entity *)arg0);
+    func_800C4764__bedc(D_801A0A48__bedc, 0, 0x80);
+    arg0[0x29]++;
+}
 
 void func_8019BF74(EffectEntity *arg0) {
     if (func_8019B944(arg0) == 0) {
@@ -5859,7 +5872,18 @@ s32 func_8019C144(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019C244\nfunc_8019C244:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066B94\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x00000000\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88440007\n\t.word 0x98440004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA040023\n\t.word 0xBA040020\n\t.word 0x9603001E\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0xAE020050\n\t.word 0x96020020\n\t.word 0x2463FC00\n\t.word 0xA603001E\n\t.word 0x92030029\n\t.word 0x2442FE80\n\t.word 0xA6020020\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8C244;
+
+void func_8019C244(u8 *arg0) {
+    func_8019AE50(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
+    *(Unaligned8C244 *)(arg0 + 0x1C) = *(Unaligned8C244 *)D_801A0A44;
+    *(u16 *)(arg0 + 0x1E) -= 0x400;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    *(u16 *)(arg0 + 0x20) -= 0x180;
+    arg0[0x29]++;
+}
 
 void func_8019C2D8(EffectEntity *arg0) {
     if (func_8019B944((u8 *)arg0) == 0) {
