@@ -7387,7 +7387,15 @@ s32 func_801B3F80(EffectEntity *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801B404C\nfunc_801B404C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801F\n\t.word 0xAFBF0014\n\t.word 0x0C02EC21\n\t.word 0x24841C70\n\t.word 0x0C02F565\n\t.word 0x00000000\n\t.word 0x3C04801E\n\t.word 0x2484690C\n\t.word 0x3C05801B\n\t.word 0x24A52328\n\t.word 0x24060064\n\t.word 0x0C0684EF\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+extern u8 D_801F1C70__i084[] __asm__("D_801F1C70");
+extern void func_800BD594(void);
+
+void func_801B404C(u8 *arg0) {
+    func_800BB084(D_801F1C70__i084);
+    func_800BD594();
+    spawn__i084(D_801E690C__i084, func_801B2328, 0x64, arg0);
+    arg0[0x29]++;
+}
 
 void func_801B40B0(s32 a) {
     if (func_801A0270(0x1)) {
@@ -7469,7 +7477,12 @@ void func_801B4390(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801B43C8\nfunc_801B43C8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C06809C\n\t.word 0x24040005\n\t.word 0x10400008\n\t.word 0x3C02801B\n\t.word 0x8C434E68\n\t.word 0x24020001\n\t.word 0xA4620048\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B4404:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801B43C8(u8 *arg0) {
+    if (func_801A0270(5)) {
+        *(u16 *)((u8 *)D_801B4E68 + 0x48) = 1;
+        arg0[0x29]++;
+    }
+}
 
 typedef struct {
     u8 pad[0x26];

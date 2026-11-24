@@ -4951,7 +4951,23 @@ void func_801AAE0C(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AAE20\nfunc_801AAE20:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400017\n\t.word 0x3C04801E\n\t.word 0x8C82C9A4\n\t.word 0x3C03801E\n\t.word 0xAC62CC44\n\t.word 0x24420654\n\t.word 0x3C03801E\n\t.word 0xAC62CC48\n\t.word 0x34038340\n\t.word 0xAC82C9A4\n\t.word 0x00431021\n\t.word 0x0C06A362\n\t.word 0xAC82C9A4\n\t.word 0x3C04801E\n\t.word 0x3C05801B\n\t.word 0x2484CC34\n\t.word 0x24A59310\n\t.word 0x24060040\n\t.word 0x0C0682D7\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AAE98:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+__asm__(".globl D_801A9310\n.set D_801A9310,0x801A9310");
+extern u8 D_801A9310[];
+extern u8 *emitterBank__b43 __asm__("D_801DCC44");
+extern u8 *particleBank__b43 __asm__("D_801DCC48");
+extern void func_801A8D88(void);
+
+void func_801AAE20(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        emitterBank__b43 = D_801DC9A4__b43;
+        D_801DC9A4__b43 += 0x654;
+        particleBank__b43 = D_801DC9A4__b43;
+        D_801DC9A4__b43 += 0x8340;
+        func_801A8D88();
+        effectSpawnTask__b43(&D_801DCC34__b43, D_801A9310, 0x40, entity);
+        entity->pc++;
+    }
+}
 
 extern u8 D_801DD6C4__b3alias[] __asm__("D_801DD6C4");
 extern void func_801AAD1C__b3alias(void) __asm__("func_801AAD1C");
