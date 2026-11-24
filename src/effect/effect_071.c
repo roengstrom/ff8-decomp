@@ -3441,7 +3441,13 @@ s32 func_801AA770(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801AA81C\nfunc_801AA81C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A59824\n\t.word 0x3C06801E\n\t.word 0x24C69368\n\t.word 0x24070012\n\t.word 0x2402002D\n\t.word 0xAFBF001C\n\t.word 0xAFA20010\n\t.word 0x0C06A3F6\n\t.word 0xAFA00014\n\t.word 0x3C04801D\n\t.word 0x24847C88\n\t.word 0x3C05801B\n\t.word 0x24A5A770\n\t.word 0x24060094\n\t.word 0x0C06837E\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern u8 D_801D9368[];
+
+void func_801AA81C(u8 *arg0) {
+    func_801A8FD8(arg0, func_801A9824, (s32)D_801D9368, 0x12, 0x2D, 0);
+    func_801A0DF8__b1alias(&D_801D7C88__b1alias, func_801AA770, 0x94, arg0);
+    arg0[0x29]++;
+}
 
 void func_801AA890(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) == 10) {

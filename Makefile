@@ -94,6 +94,8 @@ PSYQ43_SRCS := src/snd_init.c src/snd_dma.c src/snd_voice.c src/snd_bank.c src/s
                src/world/we_object10.c \
                src/field/fe_object1b.c src/field/fe_object2.c src/effect/effect_215.c
 
+ASPSX277_SRCS := src/effect/effect_061.c src/effect/effect_062.c
+
 # Source files compiled without -G0 (default is -G0)
 NO_G0_SRCS := src/main.c
 
@@ -293,7 +295,7 @@ $$($(1)_DIR)/%.o: %.c
 		$$(PSYQ43_CC1) -quiet $$(CC_FLAGS) $$($(1)_DIR)/$$(*F).i -o $$($(1)_DIR)/$$(*F).s && \
 		cat $$($(1)_DIR)/$$(*F).s | $$(MASPSX) $$(PSYQ43_MASPSXFLAGS) $$(call expand_div,$(1),$$<) --run-assembler $$(ASFLAGS) -o $$@, \
 		$$(PSYQ41_CC1) -quiet $$(CC_FLAGS) $$($(1)_DIR)/$$(*F).i -o $$($(1)_DIR)/$$(*F).s && \
-		cat $$($(1)_DIR)/$$(*F).s | $$(MASPSX) $$(PSYQ41_MASPSXFLAGS) $$(call expand_div,$(1),$$<) --run-assembler $$(ASFLAGS) -o $$@)
+		cat $$($(1)_DIR)/$$(*F).s | $$(MASPSX) $$(if $$(filter $$<,$$(ASPSX277_SRCS)),$$(PSYQ43_MASPSXFLAGS),$$(PSYQ41_MASPSXFLAGS)) $$(call expand_div,$(1),$$<) --run-assembler $$(ASFLAGS) -o $$@)
 
 $$($(1)_DIR)/assets/%.o: assets/%.bin
 	@mkdir -p $$(dir $$@)

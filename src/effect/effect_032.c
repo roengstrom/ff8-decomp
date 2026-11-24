@@ -1417,7 +1417,13 @@ s32 func_801A2F78(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A2FC0\nfunc_801A2FC0:\n\t.word 0x3C02801D\n\t.word 0x244220E8\n\t.word 0xAC82004C\n\t.word 0x90820029\n\t.word 0x2403000B\n\t.word 0xA4830052\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x24 */
+extern BattleSpriteAnim D_801D20E8;
+
+void func_801A2FC0(EffectEntity *arg0) {
+    arg0->unk04C = &D_801D20E8;
+    arg0->unk052 = 11;
+    arg0->pc++;
+}
 
 void func_801A2FE4(u8 *arg0) {
     s32 a = *(s16 *)(arg0 + 0x78);

@@ -2274,7 +2274,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_081]
     - [0xD3B4, .rodata, effect_081]
-    - [0xD3E0, bin, effect_081]
+    - [0xD410, bin, effect_081]
   - [0x3DD5C]
 - name: effect_082
   sha1: ed0ef1ed1033f1f0689d8cf8178eaae347af3c59
@@ -2290,7 +2290,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_082]
     - [0xD380, .rodata, effect_082]
-    - [0xD3AC, bin, effect_082]
+    - [0xD3DC, bin, effect_082]
   - [0x3CF58]
 - name: effect_083
   sha1: ec842d1aa086c6f78f209adda3b1989adad73d23

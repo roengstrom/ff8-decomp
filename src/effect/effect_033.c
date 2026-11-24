@@ -3889,7 +3889,14 @@ noAnimKey:
     return frames - pose[1];
 }
 
-__asm__(".globl func_801AA608\nfunc_801AA608:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB00010\n\t.word 0x00E08021\n\t.word 0x3C04801E\n\t.word 0x2484F6F4\n\t.word 0xAFB10014\n\t.word 0x8FB10038\n\t.word 0x240602EC\n\t.word 0xAFB20018\n\t.word 0x8FB2003C\n\t.word 0xAFBF0020\n\t.word 0x0C0682D7\n\t.word 0x00403821\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0xAC530074\n\t.word 0xAC500078\n\t.word 0xA4510080\n\t.word 0xA4520082\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801AA608(EffectEntity *arg0, void *arg1, void *arg2, s16 arg3, s16 arg4, s16 arg5) {
+    u8 *v = effectSpawnTask__b43(&D_801DF6F4__b43, arg1, 0x2EC, arg0);
+
+    *(void **)(v + 0x74) = arg2;
+    *(s32 *)(v + 0x78) = arg3;
+    *(u16 *)(v + 0x80) = arg4;
+    *(u16 *)(v + 0x82) = arg5;
+}
 
 typedef struct {
     MATRIX m;
