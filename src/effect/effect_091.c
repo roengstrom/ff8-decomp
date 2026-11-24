@@ -3235,7 +3235,61 @@ EffectTri *func_801A8B74(EffectPrimBuild *prim, u32 *ot, s32 otShift, EffectTri 
     return head;
 }
 
-__asm__(".globl func_801A8DB8\nfunc_801A8DB8:\n\t.word 0x3C03801E\n\t.word 0x8C66F264\n\t.word 0x27BDFFD0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF0028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8E420170\n\t.word 0x00000000\n\t.word 0xACC2FFA8\n\t.word 0x24C2FFA8\n\t.word 0x00409821\n\t.word 0xAE60001C\n\t.word 0x84A2003A\n\t.word 0x00000000\n\t.word 0x14400003\n\t.word 0xAC73F264\n\t.word 0x24020030\n\t.word 0xAE62001C\n\t.L801A8E14:\n\t.word 0x864201CE\n\t.word 0x00000000\n\t.word 0x1040000D\n\t.word 0x00000000\n\t.word 0x8A42016F\n\t.word 0x9A42016C\n\t.word 0x00000000\n\t.word 0xA8C2FFB3\n\t.word 0xB8C2FFB0\n\t.word 0x8E62001C\n\t.word 0x00000000\n\t.word 0x344200C0\n\t.word 0xAE62001C\n\t.word 0x864201CE\n\t.word 0x00000000\n\t.word 0xAE62000C\n\t.L801A8E54:\n\t.word 0x924301D8\n\t.word 0x24020001\n\t.word 0x1462001B\n\t.word 0x264200AC\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x02602021\n\t.word 0x24060002\n\t.word 0x3C028010\n\t.word 0x3C108010\n\t.word 0x8C45A5E8\n\t.word 0x8E07A5F0\n\t.word 0x0C06A2DD\n\t.word 0x24A50044\n\t.word 0x0806A3E1\n\t.word 0xAE02A5F0\n\t.L801A8ECC:\n\t.word 0x924201D8\n\t.word 0x00000000\n\t.word 0x1040002B\n\t.word 0x00008821\n\t.word 0x265400AC\n\t.word 0x3C158010\n\t.word 0x02408021\n\t.L801A8EE8:\n\t.word 0x8602019C\n\t.word 0x00000000\n\t.word 0xAE4200C0\n\t.word 0x8602019E\n\t.word 0x00000000\n\t.word 0xAE4200C4\n\t.word 0x860201A0\n\t.word 0x00000000\n\t.word 0xAE4200C8\n\t.word 0x8E8C0000\n\t.word 0x8E8D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8E8C0008\n\t.word 0x8E8D000C\n\t.word 0x8E8E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8E8C0014\n\t.word 0x8E8D0018\n\t.word 0x48CC2800\n\t.word 0x8E8E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x02602021\n\t.word 0x24060002\n\t.word 0x26100008\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x8EA7A5F0\n\t.word 0x0C06A2DD\n\t.word 0x24A50044\n\t.word 0xAEA2A5F0\n\t.word 0x924201D8\n\t.word 0x26310001\n\t.word 0x0222102A\n\t.word 0x1440FFDA\n\t.word 0x00000000\n\t.L801A8F84:\n\t.word 0x3C03801E\n\t.word 0x8C62F264\n\t.word 0x00000000\n\t.word 0x24420058\n\t.word 0xAC62F264\n\t.word 0x8FBF0028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x208 */
+typedef struct { u8 r, g, b, code; } func_801A8DB8_Color;
+typedef struct {
+    u8 pad000[0xAC];
+    MATRIX mtx;
+    u8 pad0CC[0x16C - 0xCC];
+    func_801A8DB8_Color color;
+    void *stream;
+    u8 pad174[0x19C - 0x174];
+    SVECTOR offsets[4];
+    u8 pad1BC[0x1CE - 0x1BC];
+    s16 unk1CE;
+    u8 pad1D0[8];
+    u8 copies;
+} func_801A8DB8_Particle;
+typedef struct {
+    u8 pad000[0x3A];
+    s16 unk03A;
+} func_801A8DB8_Step;
+
+extern u8 *D_801DF264;
+extern s32 func_801A8DB8_Emit(EffectPrimBuild *prim, u32 *ot, s32 otShift, s32 head) __asm__("func_801A8B74");
+
+void func_801A8DB8(func_801A8DB8_Particle *particle, func_801A8DB8_Step *step) {
+    EffectPrimBuild *prim;
+
+    D_801DF264 -= sizeof(EffectPrimBuild);
+    prim = (EffectPrimBuild *)D_801DF264;
+    prim->stream = particle->stream;
+    prim->flags = 0;
+    if (step->unk03A == 0) {
+        prim->flags = EFFECT_EMIT_TWO_SIDED | EFFECT_EMIT_G_TWO_SIDED;
+    }
+    if (particle->unk1CE != 0) {
+        *(func_801A8DB8_Color *)&prim->r = particle->color; // the four colour bytes are copied as one word
+        prim->flags |= EFFECT_EMIT_DEPTH_CUE | EFFECT_EMIT_G_DEPTH_CUE;
+        prim->depth = particle->unk1CE;
+    }
+    if (particle->copies == 1) {
+        gte_SetRotMatrix(&particle->mtx);
+        gte_SetTransMatrix(&particle->mtx);
+        D_800FA5F0 = func_801A8DB8_Emit(prim, D_800FA5E8->ot, 2, D_800FA5F0);
+    } else {
+        s32 i;
+
+        for (i = 0; i < particle->copies; i++) {
+            particle->mtx.t[0] = particle->offsets[i].vx;
+            particle->mtx.t[1] = particle->offsets[i].vy;
+            particle->mtx.t[2] = particle->offsets[i].vz;
+            gte_SetRotMatrix(&particle->mtx);
+            gte_SetTransMatrix(&particle->mtx);
+            D_800FA5F0 = func_801A8DB8_Emit(prim, D_800FA5E8->ot, 2, D_800FA5F0);
+        }
+    }
+    D_801DF264 += sizeof(EffectPrimBuild);
+}
 
 extern u8 *D_801DF660__runner __asm__("D_801DF660");
 extern void func_801A8DB8__runner(u8 *, u8 *) __asm__("func_801A8DB8");
@@ -4442,7 +4496,6 @@ extern void func_801AB1B4_Blend(SVECTOR *, SVECTOR *, SVECTOR *) __asm__("func_8
 extern void func_801AB1B4_RandomVec(VECTOR *, VECTOR *, VECTOR *) __asm__("func_801A6940");
 extern void func_801AB1B4_Finish(func_801AB1B4_Particle *, func_801AB1B4_Step *) __asm__("func_801AD250");
 
-extern u8 *D_801DF264;
 
 extern func_801AB1B4_List *func_801AB1B4_ListPtr __asm__("D_801DF660");
 void func_801AB1B4(func_801AB1B4_Emitter *emitter, func_801AB1B4_Step *step, s32 copies) {

@@ -579,7 +579,22 @@ __asm__(".globl func_801966A0\nfunc_801966A0:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801968F4\nfunc_801968F4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8642000C\n\t.word 0x00000000\n\t.word 0x1840006F\n\t.word 0x3C03E100\n\t.word 0x34630220\n\t.word 0x3C0600FF\n\t.word 0x34C6FFFF\n\t.word 0x3C028010\n\t.word 0x8C44A5F0\n\t.word 0x3C020100\n\t.word 0x3C108010\n\t.word 0x8E05A5E8\n\t.word 0x3C07FF00\n\t.word 0xAC820000\n\t.word 0xAC830004\n\t.word 0x00401821\n\t.word 0x00671824\n\t.word 0x8CA20044\n\t.word 0x24910008\n\t.word 0x00461024\n\t.word 0x00621825\n\t.word 0xAC830000\n\t.word 0x00862024\n\t.word 0x3C02800E\n\t.word 0x8CA30044\n\t.word 0x90423F78\n\t.word 0x00671824\n\t.word 0x00641825\n\t.word 0x38420001\n\t.word 0xACA30044\n\t.word 0x00021880\n\t.word 0x00621821\n\t.word 0x00031880\n\t.word 0x3C028010\n\t.word 0x2442A5C0\n\t.word 0x00621821\n\t.word 0x24040002\n\t.word 0x84660000\n\t.word 0x84670002\n\t.word 0x0C013549\n\t.word 0x00002821\n\t.word 0x3058FFFF\n\t.word 0x00004821\n\t.word 0x3C0F0400\n\t.word 0x3C0E6680\n\t.word 0x35CE8080\n\t.word 0x240D0020\n\t.word 0x3C0800FF\n\t.word 0x3508FFFF\n\t.L801969D0:\n\t.word 0x00003821\n\t.word 0x00096140\n\t.word 0x312B0001\n\t.word 0x3C0AFF00\n\t.word 0x00E03021\n\t.word 0x26240010\n\t.L801969E8:\n\t.word 0xAE2F0000\n\t.word 0xAC8EFFF4\n\t.word 0xA48CFFF8\n\t.word 0x11600003\n\t.word 0xA486FFFA\n\t.word 0x08065A82\n\t.word 0xA08DFFFC\n\t.L80196A04:\n\t.word 0xA080FFFC\n\t.L80196A08:\n\t.word 0xA086FFFD\n\t.word 0xA48D0002\n\t.word 0xA48D0000\n\t.word 0x24840014\n\t.word 0x24C60020\n\t.word 0x24E70001\n\t.word 0x8E05A5E8\n\t.word 0x8E220000\n\t.word 0x8CA30044\n\t.word 0x004A1024\n\t.word 0x00681824\n\t.word 0x00431025\n\t.word 0x02281824\n\t.word 0xAE220000\n\t.word 0x8CA20044\n\t.word 0x00000000\n\t.word 0x004A1024\n\t.word 0x00431025\n\t.word 0xACA20044\n\t.word 0x28E20007\n\t.word 0x1440FFE3\n\t.word 0x26310014\n\t.word 0x000917C2\n\t.word 0x01221021\n\t.word 0x00021043\n\t.word 0x03023821\n\t.word 0x25290001\n\t.word 0x3C020100\n\t.word 0xAE220000\n\t.word 0x30E209FF\n\t.word 0x3C03E100\n\t.word 0x00431025\n\t.word 0x8E230000\n\t.word 0x3C04FF00\n\t.word 0xAE220004\n\t.word 0x8CA20044\n\t.word 0x00641824\n\t.word 0x00481024\n\t.word 0x00621825\n\t.word 0xAE230000\n\t.word 0x02281824\n\t.word 0x8CA20044\n\t.word 0x00000000\n\t.word 0x00441024\n\t.word 0x00431025\n\t.word 0xACA20044\n\t.word 0x2922000A\n\t.word 0x1440FFC2\n\t.word 0x26310008\n\t.word 0x3C028010\n\t.word 0xAC51A5F0\n\t.L80196AD4:\n\t.word 0x3C02800F\n\t.word 0x8C42EC5C\n\t.word 0x00000000\n\t.word 0x30420201\n\t.word 0x1440000A\n\t.word 0x00001021\n\t.word 0x9643000C\n\t.word 0x8644000E\n\t.word 0x24630001\n\t.word 0x00031400\n\t.word 0x00021403\n\t.word 0x0044102A\n\t.word 0x38420001\n\t.word 0x00021040\n\t.word 0xA643000C\n\t.L80196B10:\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x238 */
 
-__asm__(".globl func_80196B2C\nfunc_80196B2C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0x10800006\n\t.word 0xAFBF0014\n\t.word 0x3C04801B\n\t.word 0x2484AD84\n\t.word 0x3C058019\n\t.word 0x08065AD9\n\t.word 0x24A568F4\n\t.L80196B54:\n\t.word 0x3C04801B\n\t.word 0x2484AD84\n\t.word 0x3C058019\n\t.word 0x24A566A0\n\t.L80196B64:\n\t.word 0x0C02CAA1\n\t.word 0x00000000\n\t.word 0xA440000C\n\t.word 0xA450000E\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+extern s32 D_80196B2C_Pool __asm__("D_801AAD84");
+extern void *func_80196B2C_Alloc(void *, s32) __asm__("func_800B2A84");
+extern void func_801966A0(void);
+extern void func_801968F4(void);
+
+void func_80196B2C(s32 arg0, u16 arg1) {
+    u16 *p;
+
+    if (arg0) {
+        p = func_80196B2C_Alloc(&D_80196B2C_Pool, (s32)&func_801968F4);
+    } else {
+        p = func_80196B2C_Alloc(&D_80196B2C_Pool, (s32)&func_801966A0);
+    }
+    p[6] = 0;
+    p[7] = arg1;
+}
 
 typedef struct {
     u8 pad0[0xC];

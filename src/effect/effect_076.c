@@ -24,7 +24,7 @@ extern volatile CdStruct D_801ABCAC_LATE __asm__("D_801ABCAC");
 s32 CdControlF(s32, s32);
 void CdIntToPos(s32, u8 *);
 s32 CdMode(void);
-extern s32 func_801A0258(s32);
+extern s32 func_801A0258(u8);
 
 s32 func_801A0188(void) {
     u8 sp10[8];
@@ -53,7 +53,90 @@ s32 func_801A0188(void) {
     return 0;
 }
 
-__asm__(".globl func_801A0258\nfunc_801A0258:\n\t.word 0x27BDFFC8\n\t.word 0xAFB3002C\n\t.word 0x309300FF\n\t.word 0x24020001\n\t.word 0xAFBF0030\n\t.word 0xAFB20028\n\t.word 0xAFB10024\n\t.word 0x16620057\n\t.word 0xAFB00020\n\t.word 0x3C02801B\n\t.word 0x2452BCAC\n\t.word 0x8E420004\n\t.word 0x00000000\n\t.word 0x10400051\n\t.word 0x27A40010\n\t.word 0x0C010E5F\n\t.word 0x24050003\n\t.word 0x0C010EC1\n\t.word 0x27A40010\n\t.word 0x8E43000C\n\t.word 0x00000000\n\t.word 0x10430002\n\t.word 0x00000000\n\t.word 0xAE400004\n\t.L801A02B8:\n\t.word 0x8E420004\n\t.word 0x00000000\n\t.word 0x1040004B\n\t.word 0x3C10801B\n\t.word 0x2610BCBC\n\t.word 0x02002021\n\t.word 0x24050002\n\t.word 0x3C02801B\n\t.word 0x2451BC9C\n\t.word 0xA233000E\n\t.word 0x0C010E5F\n\t.word 0x00000000\n\t.word 0x92030002\n\t.word 0x2402004E\n\t.word 0x10620005\n\t.word 0x24020052\n\t.word 0x1062001B\n\t.word 0x3C02801B\n\t.word 0x080680F8\n\t.word 0x00000000\n\t.L801A0308:\n\t.word 0x3C028007\n\t.word 0x8C4272CC\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24020009\n\t.L801A0324:\n\t.word 0x9224000D\n\t.word 0x00000000\n\t.word 0x1044000C\n\t.word 0x240501FE\n\t.word 0x3C02801B\n\t.word 0x00042300\n\t.word 0x8C42BCC4\n\t.word 0x24840008\n\t.word 0x0C010E5F\n\t.word 0x00442021\n\t.word 0x8E42000C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x080680F7\n\t.word 0xAE42000C\n\t.L801A0360:\n\t.word 0x080680F7\n\t.word 0xAE400004\n\t.L801A0368:\n\t.word 0x240501FE\n\t.word 0x3C02801B\n\t.word 0x9224000D\n\t.word 0x8C42BCC4\n\t.word 0x00042300\n\t.word 0x24840808\n\t.word 0x0C010E5F\n\t.word 0x00442021\n\t.word 0x8E42000C\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0C00519B\n\t.word 0xAE42000C\n\t.word 0x9222000D\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA222000D\n\t.word 0x304200FF\n\t.word 0x2C42000A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA220000D\n\t.L801A03C0:\n\t.word 0x9622000A\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x080680F7\n\t.word 0xA622000A\n\t.L801A03D4:\n\t.word 0x3C02801B\n\t.word 0xAC40BCB0\n\t.L801A03DC:\n\t.word 0x3C02801B\n\t.L801A03E0:\n\t.word 0x8C42BCB0\n\t.word 0x00000000\n\t.word 0x14400004\n\t.word 0x3C02801B\n\t.L801A03F0:\n\t.word 0x0C068062\n\t.word 0x00000000\n\t.word 0x3C02801B\n\t.L801A03FC:\n\t.word 0x3C03801B\n\t.word 0x8C42BCB8\n\t.word 0x8C63BCA0\n\t.word 0x00000000\n\t.word 0x0043102B\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0C06813E\n\t.word 0x00000000\n\t.L801A0420:\n\t.word 0x8FBF0030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1E8 */
+typedef struct {
+    u8 minute;
+    u8 second;
+    u8 sector;
+    u8 track;
+    u8 pad[8];
+} func_801A0258_SectorHeader;
+
+typedef struct {
+    u8 pad0[0xA];
+    u16 framesRead;
+    u8 padC;
+    u8 readFrameSlot;
+    volatile u8 status;
+} func_801A0258_Stream;
+
+typedef struct {
+    u8 pad0[2];
+    u8 type;
+} func_801A0258_SectorTag;
+
+extern func_801A0258_Stream D_801ABC9C__0258 __asm__("D_801ABC9C");
+extern func_801A0258_SectorTag D_801ABCBC__0258 __asm__("D_801ABCBC");
+extern u8 *D_801ABCC4__0258 __asm__("D_801ABCC4");
+extern s32 D_800772CC;
+extern s32 D_801ABCB0;
+extern u32 D_801ABCB8;
+extern u32 D_801ABCA0;
+extern s32 CdGetSector__0258(void *, s32) __asm__("CdGetSector");
+extern s32 CdPosToInt__0258(void *) __asm__("CdPosToInt");
+extern void func_801A04F8(void);
+
+s32 func_801A0258(u8 status) {
+    func_801A0258_SectorHeader header;
+    s32 last;
+    s32 mask;
+
+    mask = 0xFF;
+    status &= mask;
+    if ((status == 1) && (D_801ABCAC.unk4 != 0)) {
+        CdGetSector__0258(&header, 3);
+        if (CdPosToInt__0258(&header) != D_801ABCAC.unkC) {
+            D_801ABCAC.unk4 = 0;
+        }
+        // Both restart paths use one call site in the original code.
+        if (D_801ABCAC.unk4 == 0) {
+            goto restart;
+        }
+        D_801ABC9C__0258.status = status;
+        CdGetSector__0258(&D_801ABCBC__0258, 2);
+        switch (D_801ABCBC__0258.type) {
+        case 'N':
+            last = D_800772CC - 1;
+            if (last < 0) {
+                last = 9;
+            }
+            if (last != D_801ABC9C__0258.readFrameSlot) {
+                CdGetSector__0258(&D_801ABCC4__0258[D_801ABC9C__0258.readFrameSlot * 0x1000 + 8], 0x1FE);
+                D_801ABCAC.unkC++;
+            } else {
+                D_801ABCAC.unk4 = 0;
+            }
+            break;
+        case 'R':
+            CdGetSector__0258(&D_801ABCC4__0258[D_801ABC9C__0258.readFrameSlot * 0x1000 + 0x808], 0x1FE);
+            D_801ABCAC.unkC++;
+            sndTickCounters();
+            if (++D_801ABC9C__0258.readFrameSlot >= 10) {
+                D_801ABC9C__0258.readFrameSlot = 0;
+            }
+            D_801ABC9C__0258.framesRead++;
+            break;
+        }
+    } else {
+        D_801ABCB0 = 0;
+    }
+    if (D_801ABCB0 == 0) {
+    restart:
+        func_801A0188();
+    }
+    if (D_801ABCB8 >= D_801ABCA0) {
+        func_801A04F8();
+    }
+}
 
 typedef struct {
     s32 unk0;

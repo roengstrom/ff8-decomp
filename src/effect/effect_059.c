@@ -4216,7 +4216,13 @@ s32 func_801A949C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A953C\nfunc_801A953C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x2402002D\n\t.word 0x3C05801B\n\t.word 0x3C06801B\n\t.word 0x24A5949C\n\t.word 0x24C6B9B4\n\t.word 0x00003821\n\t.word 0xAFBF001C\n\t.word 0xAFA20010\n\t.word 0x0C06A322\n\t.word 0xAFA00014\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+extern u8 D_801AB9B4;
+extern void func_801A953C_Spawn(u8 *arg0, void *arg1, void *arg2, s16 arg3, s16 arg4, s16 arg5) __asm__("func_801A8C88");
+
+void func_801A953C(u8 *arg0) {
+    func_801A953C_Spawn(arg0, func_801A949C, &D_801AB9B4, 0, 0x2D, 0);
+    arg0[0x29]++;
+}
 
 void func_801A9594(u8* arg0) {
     if (*(s16*)(arg0 + 0x24) == 0x12) {

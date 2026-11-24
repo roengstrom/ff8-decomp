@@ -523,7 +523,25 @@ s32 func_801933F0(s32 *arg0, s32 arg1, void *arg2) {
     return ret;
 }
 
-__asm__(".globl func_801934E0\nfunc_801934E0:\n\t.word 0x3C030080\n\t.word 0x34638080\n\t.word 0x24020002\n\t.word 0xAC830028\n\t.word 0x24A3000C\n\t.word 0xA4820000\n\t.word 0x2402FFFF\n\t.word 0xA0800007\n\t.word 0xA0800061\n\t.word 0xA0800060\n\t.word 0xAC830068\n\t.word 0xAC830064\n\t.word 0xAC800078\n\t.word 0xAC82007C\n\t.word 0xAC850084\n\t.word 0x8CC20004\n\t.word 0x00000000\n\t.word 0x00C21021\n\t.word 0xACA2000C\n\t.word 0x8CC20008\n\t.word 0x00000000\n\t.word 0x00C21021\n\t.word 0xAC620004\n\t.word 0x8CC2000C\n\t.word 0x00000000\n\t.word 0x00C21021\n\t.word 0xAC620008\n\t.word 0xA4A70002\n\t.word 0x8CC20010\n\t.word 0x00000000\n\t.word 0x00C23021\n\t.word 0x03E00008\n\t.word 0xACA60030"); /* 0x84 */
+void func_801934E0(u8 *arg0, u8 *arg1, u8 *arg2, s16 arg3) {
+    u8 *temp_v1 = arg1 + 0xC;
+
+    *(u16 *)(arg0 + 0x00) = 2;
+    *(u32 *)(arg0 + 0x28) = 0x808080;
+    *(u8 *)(arg0 + 0x07) = 0;
+    *(u8 *)(arg0 + 0x61) = 0;
+    *(u8 *)(arg0 + 0x60) = 0;
+    *(u32 *)(arg0 + 0x68) = (u32)temp_v1;
+    *(u32 *)(arg0 + 0x64) = (u32)temp_v1;
+    *(u32 *)(arg0 + 0x78) = 0;
+    *(u32 *)(arg0 + 0x7C) = -1;
+    *(u32 *)(arg0 + 0x84) = (u32)arg1;
+    *(u32 *)(temp_v1 + 0x00) = (u32)(arg2 + *(u32 *)(arg2 + 0x04));
+    *(u32 *)(temp_v1 + 0x04) = (u32)(arg2 + *(u32 *)(arg2 + 0x08));
+    *(u32 *)(temp_v1 + 0x08) = (u32)(arg2 + *(u32 *)(arg2 + 0x0C));
+    *(u16 *)(arg1 + 0x02) = arg3;
+    *(u32 *)(arg1 + 0x30) = (u32)(arg2 + *(u32 *)(arg2 + 0x10));
+}
 
 s32 func_8019331C(s32, s32, s16);                     /* extern */
 
