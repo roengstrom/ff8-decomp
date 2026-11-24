@@ -6694,7 +6694,19 @@ void func_8019F850(u8 *a) {
 }
 
 
-__asm__(".globl func_8019F894\nfunc_8019F894:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x96020044\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6020044\n\t.word 0x00021400\n\t.word 0x1C40000E\n\t.word 0x24020003\n\t.word 0x3C05801A\n\t.word 0xAFA20010\n\t.word 0x3C02801D\n\t.word 0x8C429EF8\n\t.word 0x24A5C1F8\n\t.word 0xAFA00014\n\t.word 0x8C460130\n\t.word 0x0C066E3A\n\t.word 0x24070290\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L8019F8F4:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern u8 *D_801C9EF8__f894 __asm__("D_801C9EF8");
+extern void func_8019B8E8__f894(u8 *, void *, void *, s32, s32, s32) __asm__("func_8019B8E8");
+extern void func_8019C1F8__f894(void) __asm__("func_8019C1F8");
+
+void func_8019F894(u8 *arg0) {
+    s16 v = *(s16 *)(arg0 + 0x44) - 1;
+
+    *(s16 *)(arg0 + 0x44) = v;
+    if (v <= 0) {
+        func_8019B8E8__f894(arg0, func_8019C1F8__f894, *(void **)(D_801C9EF8__f894 + 0x130), 0x290, 3, 0);
+        arg0[0x29]++;
+    }
+}
 
 void func_8019F908(s32 a) {
     if (func_80190250(0x5)) {

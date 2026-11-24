@@ -2202,7 +2202,12 @@ s32 func_801A48E8(B4UpdateEntity6E *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A4994\nfunc_801A4994:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C068377\n\t.word 0x2605001C\n\t.word 0x3C02801A\n\t.word 0x24426080\n\t.word 0xAE02004C\n\t.word 0x92020029\n\t.word 0x2403000F\n\t.word 0xA6030052\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_801A4994(u8 *arg0) {
+    func_801A0DDC(arg0, arg0 + 0x1C);
+    *(u32 *)(arg0 + 0x4C) = (u32)&D_801A6080;
+    *(s16 *)(arg0 + 0x52) = 0xF;
+    arg0[0x29]++;
+}
 
 void func_801A49E0(u8 *arg0) {
     if (((s32 (*)(void))func_801A3930)() != 0) {

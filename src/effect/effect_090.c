@@ -3760,7 +3760,21 @@ void func_8019B30C(s32 a) {
     }
 }
 
-__asm__(".globl func_8019B350\nfunc_8019B350:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C06654D\n\t.word 0x00808021\n\t.word 0x0C0640CD\n\t.word 0x24040003\n\t.word 0x1040000F\n\t.word 0x3C04801A\n\t.word 0x2484DD10\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x3C04801A\n\t.word 0x24845848\n\t.word 0x3C02801A\n\t.word 0x8C45DADC\n\t.word 0x0C0666A0\n\t.word 0x00003021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L8019B3AC:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern s32 func_80199534__b350(u8 *) __asm__("func_80199534");
+extern void func_800C4764__b350(u8 *, s32, s32) __asm__("func_800C4764");
+__asm__(".globl D_8019DD10__b350\n.set D_8019DD10__b350,0x8019DD10");
+__asm__(".globl D_801A5848__b350\n.set D_801A5848__b350,0x801A5848");
+extern u8 D_8019DD10__b350[];
+extern u8 D_801A5848__b350[];
+
+void func_8019B350(u8 *arg0) {
+    func_80199534__b350(arg0);
+    if (func_80190334(3)) {
+        func_800C4764__b350(D_8019DD10__b350, 0, 0x80);
+        func_80199A80(D_801A5848__b350, D_8019DADC, 0);
+        arg0[0x29]++;
+    }
+}
 
 void func_8019B3C0(s32 a) {
     extern s32 func_80199534(s32);
@@ -3933,7 +3947,13 @@ void func_8019B9D8(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_8019BA0C\nfunc_8019BA0C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8603006E\n\t.word 0x00000000\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x2463000F\n\t.L8019BA30:\n\t.word 0x00031903\n\t.word 0x9602001E\n\t.word 0x24040007\n\t.word 0x00431021\n\t.word 0x0C0640C5\n\t.word 0xA602001E\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L8019BA68:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_8019BA0C(u8 *arg0) {
+    *(u16 *)(arg0 + 0x1E) += *(s16 *)(arg0 + 0x6E) / 16;
+    if (func_80190314(7) != 0) {
+        *(u16 *)(arg0 + 0x26) |= 5;
+        arg0[0x29]++;
+    }
+}
 
 void func_8019BA7C(void) {
 }

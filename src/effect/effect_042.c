@@ -317,7 +317,24 @@ void func_801AE0D0(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AE0E4\nfunc_801AE0E4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x3C05801E\n\t.word 0x8CA3C5B0\n\t.word 0x3C02801E\n\t.word 0x24640438\n\t.word 0xAC43C5B4\n\t.word 0x3C02801E\n\t.word 0x246352F8\n\t.word 0xACA4C5B0\n\t.word 0xAC44C5B8\n\t.word 0x0C06A38A\n\t.word 0xACA3C5B0\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AE13C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+__asm__(".globl arena_ae0e4\narena_ae0e4 = 0x801DC5B0");
+__asm__(".globl emitterBank_ae0e4\nemitterBank_ae0e4 = 0x801DC5B4");
+__asm__(".globl particleBank_ae0e4\nparticleBank_ae0e4 = 0x801DC5B8");
+extern u8 *arena__ae0e4 __asm__("arena_ae0e4");
+extern u8 *emitterBank__ae0e4 __asm__("emitterBank_ae0e4");
+extern u8 *particleBank__ae0e4 __asm__("particleBank_ae0e4");
+extern void effectBanksClear(void);
+
+void func_801AE0E4(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        emitterBank__ae0e4 = arena__ae0e4;
+        arena__ae0e4 += 0x438;
+        particleBank__ae0e4 = arena__ae0e4;
+        arena__ae0e4 += 0x4EC0;
+        effectBanksClear();
+        entity->pc++;
+    }
+}
 
 extern s32 D_801DD030__b3alias __asm__("D_801DD030");
 extern s32 func_801ADFE0__b3alias __asm__("func_801ADFE0");

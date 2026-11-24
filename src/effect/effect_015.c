@@ -4811,7 +4811,17 @@ s32 func_801AA24C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801AA3AC\nfunc_801AA3AC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x2625001C\n\t.word 0xAFBF0018\n\t.word 0x0C068434\n\t.word 0xAFB00010\n\t.word 0x86220024\n\t.word 0x00000000\n\t.word 0x04400010\n\t.word 0x3C04801E\n\t.word 0x24842A5C\n\t.word 0x3C05801B\n\t.word 0x24A5A24C\n\t.word 0x2406012C\n\t.word 0x0C068378\n\t.word 0x02203821\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C06832C\n\t.word 0x24050080\n\t.word 0xA6000120\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L801AA414:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+void func_801AA3AC(EffectEntity *entity) {
+    SpawnPrim015 *prim;
+
+    func_801A10D0((u8 *)entity, (u8 *)&entity->pos);
+    if (entity->unk024 >= 0) {
+        prim = (SpawnPrim015 *)func_801A0DE0__b015(D_801E2A5C, &func_801AA24C, 300, entity);
+        func_801A0CB0((EffectEntity *)prim, 0x80);
+        prim->unk120 = 0;
+        entity->pc++;
+    }
+}
 
 void func_801AA42C(EffectEntity *entity) {
     SpawnPrim015 *prim;
@@ -4939,7 +4949,22 @@ void func_801AA8F0(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AA904\nfunc_801AA904:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x1440000F\n\t.word 0x3C05801E\n\t.word 0x8CA3A7FC\n\t.word 0x3C02801E\n\t.word 0x24640438\n\t.word 0xAC43AA9C\n\t.word 0x3C02801E\n\t.word 0x24636D38\n\t.word 0xACA4A7FC\n\t.word 0xAC44AAA0\n\t.word 0x0C06A3E8\n\t.word 0xACA3A7FC\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AA95C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+typedef struct { u8 pad[0x438]; } func_801AA904_Emitter;
+typedef struct { u8 pad[0x6900]; } func_801AA904_Particle;
+extern u8 *arena_801AA904 __asm__("D_801DA7FC");
+extern func_801AA904_Emitter *emitterBank_801AA904 __asm__("D_801DAA9C");
+extern func_801AA904_Particle *particleBank_801AA904 __asm__("D_801DAAA0");
+
+void func_801AA904(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        emitterBank_801AA904 = (func_801AA904_Emitter *)arena_801AA904;
+        arena_801AA904 += sizeof(func_801AA904_Emitter);
+        particleBank_801AA904 = (func_801AA904_Particle *)arena_801AA904;
+        arena_801AA904 += sizeof(func_801AA904_Particle);
+        func_801A8FA0();
+        entity->pc++;
+    }
+}
 
 extern u8 D_801DB51C__b3alias[] __asm__("D_801DB51C");
 extern void func_801AA7E4__b3alias(void) __asm__("func_801AA7E4");
