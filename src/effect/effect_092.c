@@ -2059,7 +2059,35 @@ void func_801A6250(void *arg0, s16 arg1) {
     }
 }
 
-__asm__(".globl func_801A64D8\nfunc_801A64D8:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFBF0024\n\t.word 0xAFB40020\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x96620026\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x1440003D\n\t.word 0x00A0A021\n\t.word 0x0C02CDA6\n\t.word 0x240400E8\n\t.word 0x00408021\n\t.word 0x261200B8\n\t.word 0x0C0682FD\n\t.word 0x02402021\n\t.word 0x00141400\n\t.word 0x00021C03\n\t.word 0x24021000\n\t.word 0x10620007\n\t.word 0x02008821\n\t.word 0x02402021\n\t.word 0x260500D8\n\t.word 0xAE0300E0\n\t.word 0xAE0300DC\n\t.word 0x0C010159\n\t.word 0xAE0300D8\n\t.L801A6550:\n\t.word 0x8662001C\n\t.word 0x00000000\n\t.word 0xAE2200CC\n\t.word 0x8662001E\n\t.word 0x00000000\n\t.word 0xAE2200D0\n\t.word 0x86620020\n\t.word 0x00000000\n\t.word 0xAE2200D4\n\t.word 0x8E4C0000\n\t.word 0x8E4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8E4C0008\n\t.word 0x8E4D000C\n\t.word 0x8E4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8E4C0014\n\t.word 0x8E4D0018\n\t.word 0x48CC2800\n\t.word 0x8E4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x3C10801E\n\t.word 0x8E62004C\n\t.word 0x8E079730\n\t.word 0x02202021\n\t.word 0xAE220000\n\t.word 0x96620050\n\t.word 0x24060002\n\t.word 0xA4800024\n\t.word 0xA4820004\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x96620056\n\t.word 0x24A50044\n\t.word 0x0C0696D1\n\t.word 0xA48200B4\n\t.word 0x240400E8\n\t.word 0x0C02CDAE\n\t.word 0xAE029730\n\t.L801A65FC:\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x148 */
+void func_801A64D8(void *arg0, s16 arg1) {
+    MATRIX *mtx;
+    EffectRenderScratch *scratch;
+    EffectRenderTail *tail;
+
+    if (!(((EffectRenderEntity *)arg0)->flags & 4)) {
+        scratch = func_800B3698(0xE8);
+        tail = (EffectRenderTail *)scratch;
+        mtx = &scratch->mtx;
+        func_801A0BF4((u16 *)mtx);
+        if (arg1 != 0x1000) {
+            scratch->scale.vz = arg1;
+            scratch->scale.vy = arg1;
+            scratch->scale.vx = arg1;
+            ScaleMatrix(mtx, &scratch->scale);
+        }
+        *(s32 *)((u8 *)tail + 0xCC) = ((EffectRenderEntity *)arg0)->unk1C;
+        *(s32 *)((u8 *)tail + 0xD0) = ((EffectRenderEntity *)arg0)->unk1E;
+        *(s32 *)((u8 *)tail + 0xD4) = ((EffectRenderEntity *)arg0)->unk20;
+        gte_SetRotMatrix(mtx);
+        gte_SetTransMatrix(mtx);
+        tail->unk0 = (s32)((EffectRenderEntity *)arg0)->unk4C;
+        tail->unk4 = ((EffectRenderEntity *)arg0)->unk50;
+        tail->unk24 = 0;
+        tail->unkB4 = ((EffectRenderEntity *)arg0)->unk56;
+        D_801D9730 = func_801A5B44((BattleSpritePrim *)tail, D_800FA5E8->ot, 2, D_801D9730);
+        func_800B36B8(0xE8);
+    }
+}
 
 s32 func_801A6620(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 1;
