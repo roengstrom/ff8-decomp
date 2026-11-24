@@ -5861,7 +5861,19 @@ s32 func_8019CC70(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019CD10\nfunc_8019CD10:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066F7B\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C423774\n\t.word 0x02002021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88450007\n\t.word 0x98450004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x9603001E\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0xAE020050\n\t.word 0x2463FE80\n\t.word 0x0C067238\n\t.word 0xA603001E\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8_8019CD10;
+extern s32 func_8019C8E0__cd10(u8 *) __asm__("func_8019C8E0");
+
+void func_8019CD10(u8 *arg0) {
+    func_8019BDEC((EffectPoseModel *)*(void **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), (s32)*(void **)(arg0 + 0x78));
+    *(Unaligned8_8019CD10 *)(arg0 + 0x1C) = *(Unaligned8_8019CD10 *)D_801A3774;
+    *(u16 *)(arg0 + 0x1E) -= 0x180;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_8019C8E0__cd10(arg0);
+    arg0[0x29]++;
+}
 
 void func_8019CDA0(u8 *arg0) {
     if (func_8019C8E0() == 0) {

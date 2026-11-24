@@ -5581,7 +5581,19 @@ void func_8019BFF4(u8 *arg0) {
     func_8019B718(arg0 + 0x94, &func_8019AF48, &sp10);
 }
 
-__asm__(".globl func_8019C058\nfunc_8019C058:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066CAF\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C42088C\n\t.word 0x02002021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88450007\n\t.word 0x98450004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x24021000\n\t.word 0xA600001E\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C066F6C\n\t.word 0xAE020050\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8_8019C058;
+extern s32 func_8019BDB0__c058(u8 *) __asm__("func_8019BDB0");
+
+void func_8019C058(u8 *arg0) {
+    func_8019B2BC__clone(*(N1_PoseModel **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    *(Unaligned8_8019C058 *)(arg0 + 0x1C) = *(Unaligned8_8019C058 *)D_801A088C;
+    *(u16 *)(arg0 + 0x1E) = 0;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_8019BDB0__c058(arg0);
+    arg0[0x29]++;
+}
 
 void func_8019C0E0(u8 *a) {
     extern s32 func_8019BDB0(void);
