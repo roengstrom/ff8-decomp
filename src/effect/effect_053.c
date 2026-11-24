@@ -2717,7 +2717,105 @@ void func_801A7DF8(void) {
     }
 }
 
-__asm__(".globl func_801A7E80\nfunc_801A7E80:\n\t.word 0x3C02801D\n\t.word 0x8C4355F0\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801B\n\t.word 0x24429B8C\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C06817F\n\t.word 0x2604002C\n\t.word 0x0806A009\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C06817F\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C6355F0\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x0806A004\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C06817F\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C6355F0\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x0806A004\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x0806A009\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C06817F\n\t.word 0x02202021\n\t.word 0x3C02801D\n\t.word 0x8C4255F0\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L801A8010:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C0681F1\n\t.word 0x00402821\n\t.L801A8024:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801B\n\t.word 0x24429BA4\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C069B15\n\t.word 0x02002021\n\t.word 0x0806A023\n\t.word 0x00000000\n\t.word 0x0C069BB7\n\t.word 0x02002021\n\t.word 0x0806A023\n\t.word 0x00000000\n\t.word 0x0C069C39\n\t.word 0x02002021\n\t.word 0x0806A023\n\t.word 0x00000000\n\t.word 0x0C069CBD\n\t.word 0x02002021\n\t.L801A808C:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
+typedef struct {
+    u8 pad00[0x11];
+    u8 unk11;
+    u8 unk12;
+    u8 pad13[0x1C - 0x13];
+    u8 unk1C;
+} func_801A7E80_Step;
+
+typedef struct {
+    s32 x, y, z, w;
+} func_801A7E80_Vec;
+
+typedef struct {
+    u8 pad00[0x1E];
+    s16 unk1E;
+    u8 pad20[0x34];
+    func_801A7E80_Vec unk54[4];
+    u8 pad94[0x130];
+    func_801A7E80_Vec unk1C4;
+    u8 pad1D4[0x50];
+    func_801A7E80_Step **sources;
+} func_801A7E80_Bank;
+
+typedef struct {
+    u8 pad00[0x8C];
+    MATRIX orient;
+} func_801A7E80_Particle;
+
+typedef struct {
+    u8 pad00[0x2C];
+    MATRIX mtx;
+    u8 pad4C[0x10];
+    func_801A7E80_Particle *owner;
+    u8 pad60[4];
+    u16 unk64;
+    u8 pad66[2];
+    u8 unk68;
+    u8 pad69;
+    u8 unk6A;
+    u8 unk6B;
+} func_801A7E80_Emitter;
+
+extern func_801A7E80_Bank *D_801D55F0__init __asm__("D_801D55F0");
+
+void func_801A7E80(u8 *arg) {
+    func_801A7E80_Emitter *arg0 = (func_801A7E80_Emitter *)arg;
+    func_801A7E80_Particle *owner = arg0->owner;
+    func_801A7E80_Step *step = D_801D55F0__init->sources[arg0->unk6A];
+    s32 angle;
+
+    arg0->unk68 = step->unk11;
+    switch (step->unk1C) {
+    case 0:
+        func_801A05FC(&arg0->mtx);
+        break;
+    case 1:
+        func_801A05FC(&arg0->mtx);
+        angle = ratan2(D_801D55F0__init->unk1C4.x - D_801D55F0__init->unk54[arg0->unk6B].x,
+                       D_801D55F0__init->unk1C4.z - D_801D55F0__init->unk54[arg0->unk6B].z);
+        if (angle != 0) {
+            func_801A07C4(&arg0->mtx, angle);
+        }
+        break;
+    case 2:
+        func_801A05FC(&arg0->mtx);
+        angle = ratan2(D_801D55F0__init->unk54[arg0->unk6B].x - D_801D55F0__init->unk1C4.x,
+                       D_801D55F0__init->unk54[arg0->unk6B].z - D_801D55F0__init->unk1C4.z);
+        if (angle != 0) {
+            func_801A07C4(&arg0->mtx, angle);
+        }
+        break;
+    case 3:
+        arg0->mtx = owner->orient;
+        break;
+    case 4:
+        func_801A05FC(&arg0->mtx);
+        angle = D_800EF2D0[D_801D55F0__init->unk1E].facing;
+        if (angle != 0) {
+            func_801A07C4(&arg0->mtx, angle);
+        }
+        break;
+    }
+    switch (arg0->unk68) {
+    case 0:
+        func_801A6C54(arg0);
+        break;
+    case 1:
+        func_801A6EDC(arg0);
+        break;
+    case 2:
+    case 3:
+        func_801A70E4(arg0);
+        break;
+    case 4:
+        func_801A72F4(arg0);
+        break;
+    }
+    arg0->unk64 = step->unk12;
+}
 
 void func_801A80B4(u8 *arg0, u8 *arg1) {
     if (arg1[0x28] == 1) {

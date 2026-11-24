@@ -2955,7 +2955,107 @@ void func_80199218(void) {
     }
 }
 
-__asm__(".globl func_801992A0\nfunc_801992A0:\n\t.word 0x3C02801D\n\t.word 0x8C43A0D4\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801A\n\t.word 0x244203B0\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C0641DD\n\t.word 0x2604002C\n\t.word 0x08066511\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C0641DD\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C63A0D4\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x0806650C\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C0641DD\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C63A0D4\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x0806650C\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x08066511\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C0641DD\n\t.word 0x02202021\n\t.word 0x3C02801D\n\t.word 0x8C42A0D4\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L80199430:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C06424F\n\t.word 0x00402821\n\t.L80199444:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801A\n\t.word 0x244203C8\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C06601D\n\t.word 0x02002021\n\t.word 0x0806652B\n\t.word 0x00000000\n\t.word 0x0C0660BF\n\t.word 0x02002021\n\t.word 0x0806652B\n\t.word 0x00000000\n\t.word 0x0C066141\n\t.word 0x02002021\n\t.word 0x0806652B\n\t.word 0x00000000\n\t.word 0x0C0661C5\n\t.word 0x02002021\n\t.L801994AC:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
+typedef struct {
+    u8 pad00[0x11];
+    u8 kind;
+    u8 life;
+    u8 pad13[9];
+    u8 orientMode;
+} func_801992A0_Step;
+
+typedef struct func_801992A0_Particle {
+    u8 pad00[0x2C];
+    MATRIX mtx;
+    VECTOR pos;
+    struct func_801992A0_Particle *owner;
+    s16 unk60;
+    s16 unk62;
+    s16 life;
+    u8 pad66[2];
+    u8 kind;
+    u8 inUse;
+    u8 source;
+    u8 unk6B;
+    u8 pad6C[0x20];
+    MATRIX orient;
+} func_801992A0_Particle;
+
+typedef struct {
+    u8 pad000[0x1E];
+    s16 slot;
+    u8 pad020[0x54 - 0x20];
+    VECTOR strands[5][4];
+    VECTOR strandSeed;
+    VECTOR strandHead;
+    VECTOR trail[6];
+    u8 pad214[0x224 - 0x214];
+    func_801992A0_Step **sources;
+} func_801992A0_List;
+
+extern func_801992A0_List *D_801DA0D4__init __asm__("D_801CA0D4");
+extern void func_80190774(u16 *);
+extern void func_8019093C(MATRIX *, s32);
+extern s32 ratan2(s32, s32);
+
+void func_801992A0__init(func_801992A0_Particle *particle) __asm__("func_801992A0");
+
+void func_801992A0__init(func_801992A0_Particle *particle) {
+    func_801992A0_Step *step = D_801DA0D4__init->sources[particle->source];
+    func_801992A0_Particle *owner = particle->owner;
+    s32 angle;
+
+    particle->kind = step->kind;
+    switch (step->orientMode) {
+    case 0:
+        func_80190774((u16 *)&particle->mtx);
+        break;
+    case 1:
+        func_80190774((u16 *)&particle->mtx);
+        angle = ratan2(D_801DA0D4__init->trail[1].vx - D_801DA0D4__init->strands[0][particle->unk6B].vx,
+                       D_801DA0D4__init->trail[1].vz - D_801DA0D4__init->strands[0][particle->unk6B].vz);
+        if (angle != 0) {
+            func_8019093C(&particle->mtx, angle);
+        }
+        break;
+    case 2:
+        func_80190774((u16 *)&particle->mtx);
+        angle = ratan2(D_801DA0D4__init->strands[0][particle->unk6B].vx - D_801DA0D4__init->trail[1].vx,
+                       D_801DA0D4__init->strands[0][particle->unk6B].vz - D_801DA0D4__init->trail[1].vz);
+        if (angle != 0) {
+            func_8019093C(&particle->mtx, angle);
+        }
+        break;
+    case 3:
+        particle->mtx = owner->orient;
+        break;
+    case 4:
+        func_80190774((u16 *)&particle->mtx);
+        angle = D_800EF2D0[D_801DA0D4__init->slot].facing;
+        if (angle != 0) {
+            func_8019093C(&particle->mtx, angle);
+        }
+        break;
+    }
+    switch (particle->kind) {
+    case 0:
+        func_80198074((void *)particle);
+        break;
+    case 1:
+        func_801982FC((void *)particle);
+        break;
+    case 2:
+        func_80198504((void *)particle);
+        break;
+    case 3:
+        func_80198504((void *)particle);
+        break;
+    case 4:
+        func_80198714((void *)particle);
+        break;
+    }
+    particle->life = step->life;
+}
+__asm__(".globl D_801CA0D4\n.set D_801CA0D4,0x801CA0D4");
 
 void func_801994D4(u8 *arg0, u8 *arg1) {
     if (arg1[0x28] == 1) {

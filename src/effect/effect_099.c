@@ -1973,7 +1973,6 @@ extern void effectMatrixRotZ(MATRIX *, s32) __asm__("func_80190F70");
 extern s32 effectMatrixHeading(MATRIX *) __asm__("func_801910FC");
 extern func_80196B78_DrawList *g_effectDrawList__pose __asm__("D_801CE1C0");
 extern MATRIX *g_effectStackBase __asm__("D_801CDBD0");
-extern void *const jtbl_801A34D8[] __asm__("jtbl_801A34D8");
 
 void func_80196B78(func_80196B78_Particle *particle, func_80196B78_Step *step) {
     VECTOR scale;
@@ -1993,7 +1992,13 @@ void func_80196B78(func_80196B78_Particle *particle, func_80196B78_Step *step) {
     }
     index = step->unk01B;
     if (index >= 5) goto afterSwitch;
-    goto *jtbl_801A34D8[index];
+    switch (index) {
+    case 0: goto case0;
+    case 1: goto case1;
+    case 2: goto case2;
+    case 3: goto case3;
+    case 4: goto case4;
+    }
 case0:
         TransposeMatrix(g_effectStackBase, &particle->orient);
         if (particle->angle.vz != 0) {
@@ -3073,7 +3078,107 @@ void func_8019A198(void) {
     }
 }
 
-__asm__(".globl func_8019A220\nfunc_8019A220:\n\t.word 0x3C02801D\n\t.word 0x8C43E1C0\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801A\n\t.word 0x244234F0\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C064307\n\t.word 0x2604002C\n\t.word 0x080668F1\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C064307\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C63E1C0\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x080668EC\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C064307\n\t.word 0x02202021\n\t.word 0x3C03801D\n\t.word 0x9202006B\n\t.word 0x8C63E1C0\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x080668EC\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x080668F1\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C064307\n\t.word 0x02202021\n\t.word 0x3C02801D\n\t.word 0x8C42E1C0\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L8019A3B0:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C064379\n\t.word 0x00402821\n\t.L8019A3C4:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801A\n\t.word 0x24423508\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C0663FD\n\t.word 0x02002021\n\t.word 0x0806690B\n\t.word 0x00000000\n\t.word 0x0C06649F\n\t.word 0x02002021\n\t.word 0x0806690B\n\t.word 0x00000000\n\t.word 0x0C066521\n\t.word 0x02002021\n\t.word 0x0806690B\n\t.word 0x00000000\n\t.word 0x0C0665A5\n\t.word 0x02002021\n\t.L8019A42C:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
+typedef struct {
+    u8 pad00[0x11];
+    u8 kind;
+    u8 life;
+    u8 pad13[9];
+    u8 orientMode;
+} func_8019A220_Step;
+
+typedef struct func_8019A220_Particle {
+    u8 pad00[0x2C];
+    MATRIX mtx;
+    VECTOR pos;
+    struct func_8019A220_Particle *owner;
+    s16 unk60;
+    s16 unk62;
+    s16 life;
+    u8 pad66[2];
+    u8 kind;
+    u8 inUse;
+    u8 source;
+    u8 unk6B;
+    u8 pad6C[0x20];
+    MATRIX orient;
+} func_8019A220_Particle;
+
+typedef struct {
+    u8 pad000[0x1E];
+    s16 slot;
+    u8 pad020[0x54 - 0x20];
+    VECTOR strands[5][4];
+    VECTOR strandSeed;
+    VECTOR strandHead;
+    VECTOR trail[6];
+    u8 pad214[0x224 - 0x214];
+    func_8019A220_Step **sources;
+} func_8019A220_List;
+
+extern func_8019A220_List *D_801DE1C0__init __asm__("D_801DE1C0");
+extern void func_80190C1C(u16 *);
+extern void func_80190DE4(MATRIX *, s32);
+extern s32 ratan2(s32, s32);
+
+void func_8019A220__init(func_8019A220_Particle *particle) __asm__("func_8019A220");
+
+void func_8019A220__init(func_8019A220_Particle *particle) {
+    func_8019A220_Step *step = D_801DE1C0__init->sources[particle->source];
+    func_8019A220_Particle *owner = particle->owner;
+    s32 angle;
+
+    particle->kind = step->kind;
+    switch (step->orientMode) {
+    case 0:
+        func_80190C1C((u16 *)&particle->mtx);
+        break;
+    case 1:
+        func_80190C1C((u16 *)&particle->mtx);
+        angle = ratan2(D_801DE1C0__init->trail[1].vx - D_801DE1C0__init->strands[0][particle->unk6B].vx,
+                       D_801DE1C0__init->trail[1].vz - D_801DE1C0__init->strands[0][particle->unk6B].vz);
+        if (angle != 0) {
+            func_80190DE4(&particle->mtx, angle);
+        }
+        break;
+    case 2:
+        func_80190C1C((u16 *)&particle->mtx);
+        angle = ratan2(D_801DE1C0__init->strands[0][particle->unk6B].vx - D_801DE1C0__init->trail[1].vx,
+                       D_801DE1C0__init->strands[0][particle->unk6B].vz - D_801DE1C0__init->trail[1].vz);
+        if (angle != 0) {
+            func_80190DE4(&particle->mtx, angle);
+        }
+        break;
+    case 3:
+        particle->mtx = owner->orient;
+        break;
+    case 4:
+        func_80190C1C((u16 *)&particle->mtx);
+        angle = D_800EF2D0[D_801DE1C0__init->slot].facing;
+        if (angle != 0) {
+            func_80190DE4(&particle->mtx, angle);
+        }
+        break;
+    }
+    switch (particle->kind) {
+    case 0:
+        func_80198FF4((void *)particle);
+        break;
+    case 1:
+        func_8019927C((void *)particle);
+        break;
+    case 2:
+        func_80199484((void *)particle);
+        break;
+    case 3:
+        func_80199484((void *)particle);
+        break;
+    case 4:
+        func_80199694((void *)particle);
+        break;
+    }
+    particle->life = step->life;
+}
+__asm__(".globl D_801DE1C0\n.set D_801DE1C0,0x801CE1C0");
 
 void func_8019A454(u8 *arg0, u8 *arg1) {
     if (arg1[0x28] == 1) {

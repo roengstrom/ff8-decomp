@@ -38,7 +38,7 @@ extern void effectMatrixIdentity(u16 *);
 extern void effectMatrixRotY(MATRIX *, s32);
 extern void effectMatrixRotX(MATRIX *, s32);
 extern void effectMatrixRotZ(MATRIX *, s32);
-extern void effectPoseWalk(void *, void *, void *);
+extern s32 effectPoseWalk(void *, void *, void *);
 extern s32 func_801AC9A4;
 extern s32 D_801DD040;
 
@@ -154,7 +154,16 @@ void func_801ADC9C(s32 a) {
     *(u8 *)(a + 0x29) += 1;
 }
 
-__asm__(".globl func_801ADCE0\nfunc_801ADCE0:\n\t.word 0x27BDFF88\n\t.word 0xAFB00070\n\t.word 0x00808021\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x26050030\n\t.word 0xAFBF0074\n\t.word 0x0C00FF09\n\t.word 0x27A60010\n\t.word 0x3C02801E\n\t.word 0x2442D040\n\t.word 0x26040094\n\t.word 0x3C05801B\n\t.word 0x24A5C9A4\n\t.word 0x27A60010\n\t.word 0x0C06B443\n\t.word 0xAFA20058\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801ADD44:\n\t.word 0x8FBF0074\n\t.word 0x8FB00070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801ADCE0(UnkStruct29b *arg0) {
+    Work sp10;
+
+    CompMatrix(&D_800F02C8, (MATRIX *)((u8 *)arg0 + 0x30), &sp10.m);
+    sp10.dispatch = &D_801DD040;
+    if (effectPoseWalk((u8 *)arg0 + 0x94, &func_801AC9A4, &sp10) == 0) {
+        arg0->unk26 |= 1;
+        arg0->unk29++;
+    }
+}
 
 void func_801ADD58(void) {
 }

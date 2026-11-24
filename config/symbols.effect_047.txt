@@ -220,3 +220,4 @@ func_801AF984 = 0x801AF984; // type:func
 func_801AF9C8 = 0x801AF9C8; // type:func
 func_801AF9F0 = 0x801AF9F0; // type:func
 func_801AFA14 = 0x801AFA14; // type:func
+D_801D99C8 = 0x801D99C8; // type:u32 size:0x4
