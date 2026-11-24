@@ -6666,7 +6666,18 @@ void func_8019F654(u8 *arg0) {
     func_800C4764(D_801A0924, 1, 0x80);
     *(u8 *)(arg0 + 0x29) = *(u8 *)(arg0 + 0x29) + 1;
 }
-__asm__(".globl func_8019F6F8\nfunc_8019F6F8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86030024\n\t.word 0x24020014\n\t.word 0x14620004\n\t.word 0x3C05801D\n\t.word 0x24A515C0\n\t.word 0x0C0679B4\n\t.word 0x00003021\n\t.L8019F724:\n\t.word 0x0C0678F3\n\t.word 0x02002021\n\t.word 0x24030001\n\t.word 0x14430007\n\t.word 0x02002021\n\t.word 0x0C0678BF\n\t.word 0x00602821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L8019F750:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern u8 D_801D15C0[];
+extern s32 func_8019E3CC(u8 *);
+extern void func_8019E2FC(u8 *, s16);
+void func_8019F6F8(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) == 20) {
+        func_8019E6D0(arg0, D_801D15C0, 0);
+    }
+    if (func_8019E3CC(arg0) == 1) {
+        func_8019E2FC(arg0, 1);
+        arg0[0x29]++;
+    }
+}
 
 extern s32 func_8019E3CC(u8 *);
 extern void func_8019E2FC(u8 *, s16);

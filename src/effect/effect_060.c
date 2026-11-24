@@ -5804,7 +5804,18 @@ s32 func_801ADE10(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801ADEBC\nfunc_801ADEBC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x86030298\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x14400015\n\t.word 0x24050019\n\t.word 0x24060400\n\t.word 0x9202002C\n\t.word 0x26070290\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C02CE58\n\t.word 0x00822021\n\t.word 0x0C06AFD5\n\t.word 0x02002021\n\t.word 0x0C06B07F\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801ADF34:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+extern void func_800B3960(void *, s32, s32, SVECTOR *);
+extern void func_801ABF54(func_801ABF54_Script *);
+extern s32 func_801AC1FC(u8 *);
+
+void func_801ADEBC(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {
+        func_800B3960(&D_800EF2D0[arg0[0x2C]], 0x19, 0x400, (SVECTOR *)(arg0 + 0x290));
+        func_801ABF54((func_801ABF54_Script *)arg0);
+        func_801AC1FC(arg0);
+        arg0[0x29]++;
+    }
+}
 
 s32 func_801AC1FC(u8 *arg0);
 void func_801ADF48(u8 *arg0) {
@@ -5841,7 +5852,14 @@ s32 func_801ADF98(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801AE038\nfunc_801AE038:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x86030298\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x14400015\n\t.word 0x24050019\n\t.word 0x24060400\n\t.word 0x9202002C\n\t.word 0x26070290\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C02CE58\n\t.word 0x00822021\n\t.word 0x0C06AFD5\n\t.word 0x02002021\n\t.word 0x0C06B07F\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AE0B0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+void func_801AE038(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {
+        func_800B3960(&D_800EF2D0[arg0[0x2C]], 0x19, 0x400, (SVECTOR *)(arg0 + 0x290));
+        func_801ABF54((func_801ABF54_Script *)arg0);
+        func_801AC1FC(arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801AE0C4(u8 *arg0) {
     if (func_801AC1FC(arg0) != 0) {

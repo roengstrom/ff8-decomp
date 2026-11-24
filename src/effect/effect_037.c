@@ -5337,7 +5337,20 @@ void func_801AC9E0(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801ACA3C\nfunc_801ACA3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x9205002C\n\t.word 0x0C06B1E1\n\t.word 0x2604001C\n\t.word 0x96020050\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA6020050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400008\n\t.word 0x24021000\n\t.word 0xA6020050\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801ACA98:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_801ACA3C(u8 *arg0) {
+    extern void func_801AC784(SVECTOR *, s16);
+    u16 v;
+
+    func_801AC784((SVECTOR *)(arg0 + 0x1C), arg0[0x2C]);
+    v = *(u16 *)(arg0 + 0x50) + 0x100;
+    *(u16 *)(arg0 + 0x50) = v;
+    if ((s16)v < 0x1000) {
+        return;
+    }
+    *(u16 *)(arg0 + 0x50) = 0x1000;
+    *(u16 *)(arg0 + 0x26) |= 1;
+    arg0[0x29]++;
+}
 
 void func_801ACAAC(void) {
 }

@@ -7121,7 +7121,20 @@ void func_8019FCFC(u8 *a) {
 }
 
 
-__asm__(".globl func_8019FD40\nfunc_8019FD40:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0x96020044\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6020044\n\t.word 0x00021400\n\t.word 0x1C40000F\n\t.word 0x24020003\n\t.word 0x3C05801A\n\t.word 0xAFA20010\n\t.word 0x3C02801D\n\t.word 0x8C42A558\n\t.word 0x24A5C4EC\n\t.word 0xAFA00014\n\t.word 0x8C460130\n\t.word 0x0C066E33\n\t.word 0x24070494\n\t.word 0x92020029\n\t.word 0x24030018\n\t.word 0xA6030044\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L8019FDA4:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+__asm__(".globl callback_fd40\ncallback_fd40 = 0x8019C4EC");
+extern u8 *D_801CA558__fd40 __asm__("D_801CA558");
+extern void callback_fd40(void);
+extern void func_8019B8CC__fd40(u8 *, void *, void *, s32, s32, s32) __asm__("func_8019B8CC");
+void func_8019FD40(u8 *arg0) {
+    s16 v = *(s16 *)(arg0 + 0x44) - 1;
+
+    *(s16 *)(arg0 + 0x44) = v;
+    if (v <= 0) {
+        func_8019B8CC__fd40(arg0, callback_fd40, *(void **)(D_801CA558__fd40 + 0x130), 0x494, 3, 0);
+        *(s16 *)(arg0 + 0x44) = 0x18;
+        arg0[0x29]++;
+    }
+}
 
 extern u8 *D_801CA558__fdb8 __asm__("D_801CA558");
 extern void func_8019B8CC__fdb8(u8 *, void *, void *, s32, s32, s32) __asm__("func_8019B8CC");

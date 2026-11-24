@@ -2185,7 +2185,14 @@ void func_80194C58(func_80194C58_view *arg0) {
     arg0->unk10 = matrix->unk10;
 }
 
-__asm__(".globl func_80194D10\nfunc_80194D10:\n\t.word 0x27BDFFA0\n\t.word 0xAFB00050\n\t.word 0x00A08021\n\t.word 0xAFB10054\n\t.word 0x00C08821\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0xAFBF0058\n\t.word 0x0C064BBA\n\t.word 0x27A50010\n\t.word 0x00108400\n\t.word 0x00102403\n\t.word 0x27B00030\n\t.word 0x0C064BD9\n\t.word 0x02002821\n\t.word 0x02002021\n\t.word 0x27A50010\n\t.word 0x0C00FEC5\n\t.word 0x02203021\n\t.word 0x8FBF0058\n\t.word 0x8FB10054\n\t.word 0x8FB00050\n\t.word 0x27BD0060\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_80194D10(s16 arg0, s16 arg1, MATRIX *arg2) {
+    MATRIX a;
+    MATRIX b;
+
+    func_80192EE8(arg0, (RotMatDecomp *)&a);
+    func_80192F64(arg1, (RotMatDecomp *)&b);
+    MulMatrix0(&b, &a, arg2);
+}
 
 void func_80194D74(s32 arg0) {
     extern s32 D_800EF738[];

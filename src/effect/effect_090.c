@@ -3890,7 +3890,20 @@ void func_8019B7D8(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_8019B810\nfunc_8019B810:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C06572A\n\t.word 0x00808021\n\t.word 0x86020050\n\t.word 0x00000000\n\t.word 0x28420005\n\t.word 0x1440000C\n\t.word 0x24030003\n\t.word 0x96020074\n\t.word 0xA6030050\n\t.word 0x2442FFFF\n\t.word 0xA6020074\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L8019B864:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+void func_8019B810(u8 *arg0) {
+    s16 count;
+
+    func_80195CA8(arg0);
+    if (*(s16 *)(arg0 + 0x50) < 5) {
+        return;
+    }
+    *(u16 *)(arg0 + 0x50) = 3;
+    count = *(s16 *)(arg0 + 0x74) - 1;
+    *(s16 *)(arg0 + 0x74) = count;
+    if (count <= 0) {
+        arg0[0x29]++;
+    }
+}
 
 void func_8019B878(u8 *a) {
     if (((s32 (*)(void))func_80195CA8)()) {
@@ -4335,7 +4348,15 @@ s32 func_8019CD84(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019CE24\nfunc_8019CE24:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801B\n\t.word 0x2484BBB4\n\t.word 0x24050001\n\t.word 0xAFBF0014\n\t.word 0x0C00C24F\n\t.word 0x24060080\n\t.word 0x3C04801B\n\t.word 0x2484AEE8\n\t.word 0x3C05801A\n\t.word 0x24A5B6C4\n\t.word 0x3C03801A\n\t.word 0x2406007C\n\t.word 0x8C63DADC\n\t.word 0x02003821\n\t.word 0x0C0644A4\n\t.word 0xA4620052\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+__asm__(".globl D_801ABBB4\nD_801ABBB4 = 0x801ABBB4");
+extern u8 D_801ABBB4__b5[] __asm__("D_801ABBB4");
+extern s32 startVibration(u8 *, s32, s32);
+
+void func_8019CE24(u8 *arg0) {
+    *(s16 *)((u8 *)D_8019DADC + 0x52) = startVibration(D_801ABBB4__b5, 1, 0x80);
+    func_80191290(D_801AAEE8, (void *)func_8019B6C4, 0x7C, arg0);
+    arg0[0x29]++;
+}
 
 void func_8019CE94(s32 a) {
     if (func_8019024C(0x1)) {
@@ -4421,7 +4442,7 @@ typedef void (*Handler_8019D11C)(u8 *);
 typedef struct { Handler_8019D11C p[4]; } HandlerGroup_8019D11C;
 
 extern void func_80190290(u8 *);
-extern void func_8019CE24(void);
+extern void func_8019CE24(u8 *);
 
 const HandlerGroup_8019D11C D_8019DA4C[3] = {
     { (Handler_8019D11C)func_8019CE24, (Handler_8019D11C)func_8019CE94, (Handler_8019D11C)func_8019CED8, (Handler_8019D11C)func_8019CF1C },

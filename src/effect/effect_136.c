@@ -1827,7 +1827,14 @@ noAnimKey:
     return frames - pose[1];
 }
 
-__asm__(".globl func_801A31F8\nfunc_801A31F8:\n\t.word 0x27BDFFA0\n\t.word 0xAFB00050\n\t.word 0x00808021\n\t.word 0x00052400\n\t.word 0x00042403\n\t.word 0x27A50010\n\t.word 0xAFB10054\n\t.word 0xAFBF0058\n\t.word 0x0C0687B6\n\t.word 0x00C08821\n\t.word 0x00108400\n\t.word 0x00102403\n\t.word 0x27B00030\n\t.word 0x0C0687D5\n\t.word 0x02002821\n\t.word 0x27A40010\n\t.word 0x02002821\n\t.word 0x0C00FEC5\n\t.word 0x02203021\n\t.word 0x8FBF0058\n\t.word 0x8FB10054\n\t.word 0x8FB00050\n\t.word 0x27BD0060\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_801A31F8(s16 arg0, s16 arg1, MATRIX *arg2) {
+    MATRIX a;
+    MATRIX b;
+
+    func_801A1ED8(arg1, (RotMatDecomp *)&a);
+    func_801A1F54(arg0, (RotMatDecomp *)&b);
+    MulMatrix0(&a, &b, arg2);
+}
 
 void func_801A325C(s32 arg0, s32 arg1, s16 *out) {
     s32 c;
