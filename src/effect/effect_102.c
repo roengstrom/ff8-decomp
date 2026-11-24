@@ -31,7 +31,21 @@ void func_801A0020(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-__asm__(".globl func_801A0044\nfunc_801A0044:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB10014\n\t.word 0x00048C00\n\t.word 0x00118C03\n\t.word 0x02202021\n\t.word 0xAFBF0020\n\t.word 0x0C00FB59\n\t.word 0xAFB00010\n\t.word 0x00138400\n\t.word 0x00108403\n\t.word 0x00500018\n\t.word 0x02202021\n\t.word 0x00001812\n\t.word 0x0C00FB8D\n\t.word 0x00038B03\n\t.word 0x00500018\n\t.word 0x00111023\n\t.word 0xA6530000\n\t.word 0xA6400002\n\t.word 0xA6400004\n\t.word 0xA6400006\n\t.word 0xA642000A\n\t.word 0xA640000C\n\t.word 0xA651000E\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6420008\n\t.word 0xA6420010\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
+void func_801A0044(s16 arg0, void *arg1, s16 arg2) {
+    u8 *out = (u8 *)arg1;
+    s32 a = (rsin(arg0) * arg2) >> 0xC;
+    s32 b = (rcos(arg0) * arg2) >> 0xC;
+
+    *(u16 *)(out + 0x00) = arg2;
+    *(u16 *)(out + 0x02) = 0;
+    *(u16 *)(out + 0x04) = 0;
+    *(u16 *)(out + 0x06) = 0;
+    *(u16 *)(out + 0x0A) = -a;
+    *(u16 *)(out + 0x0C) = 0;
+    *(u16 *)(out + 0x0E) = a;
+    *(u16 *)(out + 0x08) = b;
+    *(u16 *)(out + 0x10) = b;
+}
 
 typedef union {
     u32 word;
@@ -95,7 +109,7 @@ s32 func_801A0320(u8 *arg0) {
 }
 
 
-extern void func_801A0044(s16, MATRIX *, s16);
+extern void func_801A0044(s16, void *, s16);
 extern u32 D_801CB8F4;
 
 s32 func_801A03CC(u8 *arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {

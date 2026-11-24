@@ -6253,7 +6253,17 @@ s32 func_801B03C4(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801B0464\nfunc_801B0464:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x244234E4\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x24020012\n\t.word 0x0C011F3D\n\t.word 0xA6020052\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA6020040\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA6020042\n\t.word 0x30420FFF\n\t.word 0x0C011F3D\n\t.word 0xA6020044\n\t.word 0x304200FF\n\t.word 0x92030029\n\t.word 0x24420180\n\t.word 0xA602009E\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+extern u8 D_801B34E4[];
+
+void func_801B0464(u8 *arg0) {
+    *(u8 **)(arg0 + 0x4C) = &D_801B34E4;
+    *(s16 *)(arg0 + 0x52) = 0x12;
+    *(s16 *)(arg0 + 0x40) = rand() & 0xFFF;
+    *(s16 *)(arg0 + 0x42) = rand() & 0xFFF;
+    *(s16 *)(arg0 + 0x44) = rand() & 0xFFF;
+    *(s16 *)(arg0 + 0x9E) = (rand() & 0xFF) + 0x180;
+    arg0[0x29]++;
+}
 
 void func_801B04DC(u8 *a) {
     if (((s32 (*)(void))func_801A657C)()) {
@@ -6641,7 +6651,18 @@ void func_801B2654(u8 *a) {
     }
 }
 
-__asm__(".globl func_801B2690\nfunc_801B2690:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680D4\n\t.word 0x24040004\n\t.word 0x1040000D\n\t.word 0x00000000\n\t.word 0x0C0681AD\n\t.word 0x00000000\n\t.word 0x3C02801B\n\t.word 0x8C423164\n\t.word 0x00000000\n\t.word 0x84440052\n\t.word 0x0C00C22C\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B26E0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+extern s32 func_801A0350(s32);
+extern void func_801A06B4(void);
+extern void stopVibration(s32);
+extern void *D_801B3164;
+
+void func_801B2690(u8 *arg0) {
+    if (func_801A0350(4) != 0) {
+        func_801A06B4();
+        stopVibration(*(s16 *)((u8 *)D_801B3164 + 0x52));
+        arg0[0x29]++;
+    }
+}
 
 void func_801B26F4(UnkStruct29b *arg0) {
     arg0->unk26 |= 1;

@@ -6775,7 +6775,17 @@ void func_8019F9A4(func_8019F9A4_ent *arg0) {
     }
 }
 
-__asm__(".globl func_8019FA78\nfunc_8019FA78:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x96020044\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6020044\n\t.word 0x00021400\n\t.word 0x1C40000C\n\t.word 0x3C04801D\n\t.word 0x3C05801A\n\t.word 0x248449B8\n\t.word 0x24A5F280\n\t.word 0x24060070\n\t.word 0x0C064490\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x96030024\n\t.word 0x24420001\n\t.word 0xA6030044\n\t.word 0xA2020029\n\t.L8019FAD0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_8019FA78(u8 *arg0) {
+    s16 v = --*(s16 *)(arg0 + 0x44);
+
+    *(s16 *)(arg0 + 0x44) = v;
+    if (v > 0) {
+        return;
+    }
+    func_80191240(D_801D49B8, (void *)&func_8019F280, 0x70, arg0);
+    *(s16 *)(arg0 + 0x44) = *(s16 *)(arg0 + 0x24);
+    arg0[0x29]++;
+}
 
 void func_8019FAE4(s32 a) {
     extern s32 func_8019C4CC(s32);

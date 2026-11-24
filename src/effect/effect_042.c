@@ -376,4 +376,54 @@ void func_801AE26C(UnkStruct29b *arg0) {
 void func_801AE288(void) {
 }
 
-__asm__(".globl func_801AE290\nfunc_801AE290:\n\t.word 0x27BDFFB8\n\t.word 0xAFB00040\n\t.word 0x00808021\n\t.word 0x27A70010\n\t.word 0x3C02801B\n\t.word 0x2446E57C\n\t.word 0x24C80020\n\t.word 0xAFBF0044\n\t.L801AE2B0:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0x3C041F80\n\t.word 0x348402E0\n\t.word 0x3C02800F\n\t.word 0x244702C8\n\t.word 0x8CE30000\n\t.word 0x8CE50004\n\t.word 0x8CE60008\n\t.word 0xAC830000\n\t.word 0xAC850004\n\t.word 0xAC860008\n\t.word 0x8CE3000C\n\t.word 0x8CE50010\n\t.word 0x8CE60014\n\t.word 0xAC83000C\n\t.word 0xAC850010\n\t.word 0xAC860014\n\t.word 0x8CE30018\n\t.word 0x8CE5001C\n\t.word 0xAC830018\n\t.word 0xAC85001C\n\t.word 0x3C02801E\n\t.word 0xAC44C5AC\n\t.word 0x9602005C\n\t.word 0x3C03801E\n\t.word 0x30420001\n\t.word 0x10400009\n\t.word 0xAC64C5A8\n\t.word 0x3C02801E\n\t.word 0x8C43CDD8\n\t.word 0x3C02801E\n\t.word 0xAC43CDD0\n\t.word 0x3C02801E\n\t.word 0x8C43CDE0\n\t.word 0x0806B8E7\n\t.word 0x3C02801E\n\t.L801AE380:\n\t.word 0x3C02801E\n\t.word 0x8C43CDDC\n\t.word 0x3C02801E\n\t.word 0xAC43CDD0\n\t.word 0x3C02801E\n\t.word 0x8C43CDE4\n\t.word 0x3C02801E\n\t.L801AE39C:\n\t.word 0xAC43CDD4\n\t.word 0x0C0683EE\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x3C04801E\n\t.word 0x2484D030\n\t.word 0x3C02801E\n\t.word 0xA440C5C4\n\t.word 0x3C02801E\n\t.word 0xA600005E\n\t.word 0x0C02CADA\n\t.word 0xA440C5C6\n\t.word 0x3C04801E\n\t.word 0x9603005E\n\t.word 0x2484CDC0\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801E\n\t.word 0x9603005E\n\t.word 0x24842300\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801F\n\t.word 0x9603005E\n\t.word 0x24849B90\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x9603005E\n\t.word 0x9604005C\n\t.word 0x00621821\n\t.word 0x96020024\n\t.word 0xA603005E\n\t.word 0x96030026\n\t.word 0x24840001\n\t.word 0xA604005C\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068310\n\t.word 0x02002021\n\t.word 0x0806B921\n\t.word 0x24020002\n\t.L801AE480:\n\t.word 0x00001021\n\t.L801AE484:\n\t.word 0x8FBF0044\n\t.word 0x8FB00040\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x208 */
+#define EFFECT_SCRATCHPAD ((MATRIX *)0x1F8002E0)
+
+extern u8 *g_effectStackTop;
+extern void *g_effectStackBase;
+extern void *g_effectPrimCursor;
+extern void *D_801DCDD4__b42 __asm__("D_801DCDD4");
+extern void *D_801DCDD8__b42 __asm__("D_801DCDD8");
+extern void *D_801DCDE0__b42 __asm__("D_801DCDE0");
+extern void *D_801DCDDC__b42 __asm__("D_801DCDDC");
+extern void *D_801DCDE4__b42 __asm__("D_801DCDE4");
+extern s16 g_effectParticleTotal;
+extern s16 g_effectLiveTotal;
+extern s32 g_effectChildPool;
+extern s32 D_801E2300__b42 __asm__("D_801E2300");
+typedef struct { EffectHandler handlers[11]; } func_801AE290_table;
+extern func_801AE290_table func_801AE290_tbl __asm__("D_801AE57C");
+extern void effectCacheAnimSlotAnchors(EffectEntity *entity);
+
+s32 func_801AE290(EffectEntity *entity) {
+    func_801AE290_table table = func_801AE290_tbl;
+    MATRIX *view = EFFECT_SCRATCHPAD;
+
+    *view = D_800F02C8;
+    g_effectStackTop = (u8 *)view;
+    g_effectStackBase = view;
+    if (entity->unk05C & 1) {
+        g_effectPrimCursor = D_801DCDD8__b42;
+        D_801DCDD4__b42 = D_801DCDE0__b42;
+    } else {
+        g_effectPrimCursor = D_801DCDDC__b42;
+        D_801DCDD4__b42 = D_801DCDE4__b42;
+    }
+    effectCacheAnimSlotAnchors(entity);
+    table.handlers[entity->pc](entity);
+    g_effectParticleTotal = 0;
+    entity->unk05E = 0;
+    g_effectLiveTotal = 0;
+    entity->unk05E += func_800B2B68(&D_801DD030__b3alias);
+    entity->unk05E += func_800B2B68(&g_effectChildPool);
+    entity->unk05E += func_800B2B68(&D_801E2300__b42);
+    entity->unk05E += func_800B2B68(&D_801E9B90);
+    entity->unk05C++;
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait == 0) {
+            effectReleaseWait(entity);
+            return 2;
+        }
+    }
+    return 0;
+}

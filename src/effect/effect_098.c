@@ -7017,7 +7017,18 @@ void func_8019FA4C(s32 a) {
     }
 }
 
-__asm__(".globl func_8019FA90\nfunc_8019FA90:\n\t.word 0x3C02801D\n\t.word 0x8C42A558\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x84420166\n\t.word 0x00000000\n\t.word 0x14400008\n\t.word 0x00808021\n\t.word 0x0C0671F0\n\t.word 0x00002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x08067EBB\n\t.word 0xA2020029\n\t.L8019FAD0:\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x2842001B\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0C0671F0\n\t.word 0x24040001\n\t.L8019FAEC:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern void func_8019C7C0(s32);
+
+void func_8019FA90(u8 *arg0) {
+    if (*(s16 *)((u8 *)D_801CA558 + 0x166) == 0) {
+        func_8019C7C0(0);
+        arg0[0x29]++;
+        return;
+    }
+    if (*(s16 *)(arg0 + 0x24) >= 0x1B) {
+        func_8019C7C0(1);
+    }
+}
 
 
 

@@ -1564,7 +1564,32 @@ void func_801A44EC(void) {
 }
 
 
-__asm__(".globl func_801A4534\nfunc_801A4534:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801F\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E035780\n\t.word 0x8E225764\n\t.word 0xAFBF0018\n\t.word 0x8C6300BC\n\t.word 0xAC400048\n\t.word 0xAC400044\n\t.word 0xAC400040\n\t.word 0x0C068B3A\n\t.word 0xAC43004C\n\t.word 0x8E035780\n\t.word 0x8E245764\n\t.word 0x94620094\n\t.word 0x00000000\n\t.word 0xA4820020\n\t.word 0x94620096\n\t.word 0x24840020\n\t.word 0xA4820002\n\t.word 0x94620098\n\t.word 0x00000000\n\t.word 0xA4820004\n\t.word 0x946200C2\n\t.word 0x0C0691CC\n\t.word 0xA4820006\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+extern u8 *D_801F5764__a4534 __asm__("D_801F5764");
+extern u8 *D_801F5780__a4534 __asm__("D_801F5780");
+extern void func_801A2CE8(void);
+
+void func_801A4534(void) {
+    u8 **p64;
+    u8 **p80;
+    s32 v;
+    u8 *a0;
+
+    p64 = &D_801F5764__a4534;
+    p80 = &D_801F5780__a4534;
+    v = *(s32 *)(*p80 + 0xBC);
+    *(s32 *)(*p64 + 0x48) = 0;
+    *(s32 *)(*p64 + 0x44) = 0;
+    *(s32 *)(*p64 + 0x40) = 0;
+    *(s32 *)(*p64 + 0x4C) = v;
+    func_801A2CE8();
+    a0 = *p64;
+    *(u16 *)(a0 + 0x20) = *(u16 *)(*p80 + 0x94);
+    a0 += 0x20;
+    *(u16 *)(a0 + 2) = *(u16 *)(*p80 + 0x96);
+    *(u16 *)(a0 + 4) = *(u16 *)(*p80 + 0x98);
+    *(u16 *)(a0 + 6) = *(u16 *)(*p80 + 0xC2);
+    func_801A4730((s32)a0);
+}
 
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);

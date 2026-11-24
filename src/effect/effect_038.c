@@ -1789,7 +1789,16 @@ __asm__(".globl func_801A7C1C\nfunc_801A7C1C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
 
 __asm__(".globl func_801A7D94\nfunc_801A7D94:\n\t.word 0x27BDFFD0\n\t.word 0x3C02801B\n\t.word 0xAFB00018\n\t.word 0x8C501714\n\t.word 0x27A40010\n\t.word 0xAFBF002C\n\t.word 0xAFB40028\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0x0C069E74\n\t.word 0xAFB1001C\n\t.word 0x00409821\n\t.word 0x24020001\n\t.word 0x16620043\n\t.word 0x3C04801B\n\t.word 0x2484FB74\n\t.word 0x3C05801A\n\t.word 0x24A5787C\n\t.word 0x3C03801B\n\t.word 0x24120001\n\t.word 0x240600AC\n\t.word 0x9462171C\n\t.word 0x02003821\n\t.word 0x24420001\n\t.word 0x0C068248\n\t.word 0xA462171C\n\t.word 0x00408021\n\t.word 0x8BA20013\n\t.word 0x9BA20010\n\t.word 0x8BA30017\n\t.word 0x9BA30014\n\t.word 0xAA02005B\n\t.word 0xBA020058\n\t.word 0xAA03005F\n\t.word 0xBA03005C\n\t.word 0x87A40010\n\t.word 0x87A50014\n\t.word 0x0C068D3C\n\t.word 0x2611000C\n\t.word 0x3C03801B\n\t.word 0x24631784\n\t.word 0x00021400\n\t.word 0x00021303\n\t.word 0x00431021\n\t.word 0x94420002\n\t.word 0x0060A021\n\t.word 0xA6130060\n\t.word 0xA602005A\n\t.L801A7E54:\n\t.word 0x0C069E74\n\t.word 0x27A40010\n\t.word 0x00408021\n\t.word 0x24020001\n\t.word 0x16020018\n\t.word 0x00000000\n\t.word 0x8BA20013\n\t.word 0x9BA20010\n\t.word 0x8BA30017\n\t.word 0x9BA30014\n\t.word 0xAA22005B\n\t.word 0xBA220058\n\t.word 0xAA23005F\n\t.word 0xBA23005C\n\t.word 0x87A40010\n\t.word 0x87A50014\n\t.word 0x0C068D3C\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0x00021303\n\t.word 0x00541021\n\t.word 0x94420002\n\t.word 0x0C011F3D\n\t.word 0xA622005A\n\t.word 0x9623005A\n\t.word 0x304203FF\n\t.word 0xA6300060\n\t.word 0x00621823\n\t.word 0xA623005A\n\t.L801A7EC8:\n\t.word 0x26520001\n\t.word 0x2A420006\n\t.word 0x1440FFE0\n\t.word 0x2631000C\n\t.L801A7ED8:\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x168 */
 
-__asm__(".globl func_801A7EFC\nfunc_801A7EFC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x2442AF24\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x2402000B\n\t.word 0x0C011F3D\n\t.word 0xA6020052\n\t.word 0x304200FF\n\t.word 0x2403FFD0\n\t.word 0x00621823\n\t.word 0x0C011F3D\n\t.word 0xA60300A2\n\t.word 0x3042007F\n\t.word 0x2442FFC0\n\t.word 0x0C011F3D\n\t.word 0xA60200A0\n\t.word 0x3042007F\n\t.word 0x92030029\n\t.word 0x2442FFC0\n\t.word 0xA60200A4\n\t.word 0x24630001\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A7EFC(u8 *arg0) {
+    extern u8 D_801AAF24[];
+
+    *(u8 **)(arg0 + 0x4C) = D_801AAF24;
+    *(s16 *)(arg0 + 0x52) = 11;
+    *(s16 *)(arg0 + 0xA2) = -0x30 - (rand() & 0xFF);
+    *(s16 *)(arg0 + 0xA0) = (rand() & 0x7F) - 0x40;
+    *(s16 *)(arg0 + 0xA4) = (rand() & 0x7F) - 0x40;
+    arg0[0x29]++;
+}
 
 extern u16 D_801B171E;
 
@@ -2178,4 +2187,38 @@ void func_801A9D18(u8 *arg0) {
 void func_801A9D48(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A9F74:\n\t.word func_801A9C5C\n\t.word func_801A9C70\n\t.word func_801A9CC8\n\t.word func_801A9D18\n\t.word func_801A9D48\n\t.section .text\n\t.globl func_801A9D50\n\tfunc_801A9D50:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00028\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF002C\n\t.word 0x24469F74\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x8CC40010\n\t.word 0xAFA3001C\n\t.word 0xAFA40020\n\t.word 0x9602005C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400004\n\t.word 0x3C02801B\n\t.word 0x8C43B3BC\n\t.word 0x0806A76F\n\t.word 0x3C02801B\n\t.L801A9DB0:\n\t.word 0x3C02801B\n\t.word 0x8C43B3C0\n\t.word 0x3C02801B\n\t.L801A9DBC:\n\t.word 0xAC43B3B8\n\t.word 0x0C06831C\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x3C04801B\n\t.word 0x0C02CADA\n\t.word 0x2484B614\n\t.word 0x3C04801B\n\t.word 0x2484B834\n\t.word 0x0C02CADA\n\t.word 0xA602005E\n\t.word 0x3C04801B\n\t.word 0x9603005E\n\t.word 0x2484FB74\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801B\n\t.word 0x9603005E\n\t.word 0x24841704\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x9603005E\n\t.word 0x9604005C\n\t.word 0x00621821\n\t.word 0x96020024\n\t.word 0xA603005E\n\t.word 0x96030026\n\t.word 0x24840001\n\t.word 0xA604005C\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C06823E\n\t.word 0x02002021\n\t.word 0x0806A7A2\n\t.word 0x24020002\n\t.L801A9E84:\n\t.word 0x00001021\n\t.L801A9E88:\n\t.word 0x8FBF002C\n\t.word 0x8FB00028\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x15C + table */
+typedef void (*UnkHandler)(void *);
+
+extern void *D_801AB3BC, *D_801AB3C0;
+extern u8 D_801AFB74[], D_801B1704[];
+extern void effectReleaseWait38(EffectEntity *) __asm__("func_801A08F8");
+
+s32 func_801A9D50(EffectEntity *entity) {
+    UnkHandler handlers[5] = { (UnkHandler)func_801A9C5C,
+                               (UnkHandler)func_801A9C70,
+                               (UnkHandler)func_801A9CC8,
+                               (UnkHandler)func_801A9D18,
+                               (UnkHandler)func_801A9D48 };
+
+    if (entity->unk05C & 1) {
+        g_effectPrimCursor = D_801AB3BC;
+    } else {
+        g_effectPrimCursor = D_801AB3C0;
+    }
+    func_801A0C70(entity);
+    handlers[entity->pc](entity);
+    entity->unk05E = func_800B2B68(D_801AB614__b3alias);
+    entity->unk05E += func_800B2B68(&D_801AB834);
+    entity->unk05E += func_800B2B68(&D_801AFB74);
+    entity->unk05E += func_800B2B68(&D_801B1704);
+    entity->unk05C++;
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        effectReleaseWait38(entity);
+        return 2;
+    }
+    return 0;
+}
