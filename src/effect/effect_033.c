@@ -3963,7 +3963,16 @@ s32 func_801AA7A4(u8 *arg0) {
     func_801AA04C(arg0 + 0x94, &func_801A9948, &sp10);
 }
 
-__asm__(".globl func_801AA8C4\nfunc_801AA8C4:\n\t.word 0x27BDFF88\n\t.word 0xAFB00070\n\t.word 0x00808021\n\t.word 0xAFBF0074\n\t.word 0x0C068189\n\t.word 0x27A40010\n\t.word 0x26040094\n\t.word 0x3C05801B\n\t.word 0x8602001C\n\t.word 0x24A59948\n\t.word 0xAFA20024\n\t.word 0x8602001E\n\t.word 0x27A60010\n\t.word 0xAFA20028\n\t.word 0x3C02801E\n\t.word 0x86030020\n\t.word 0x2442D6D4\n\t.word 0xAFA20058\n\t.word 0x0C06A813\n\t.word 0xAFA3002C\n\t.word 0x8FBF0074\n\t.word 0x8FB00070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_801AA8C4(u8 *arg0) {
+    Work sp10;
+
+    func_801A0624((u16 *)&sp10);
+    sp10.m.t[0] = *(s16 *)(arg0 + 0x1C);
+    sp10.m.t[1] = *(s16 *)(arg0 + 0x1E);
+    sp10.m.t[2] = *(s16 *)(arg0 + 0x20);
+    sp10.dispatch = &D_801DD6D4;
+    func_801AA04C(arg0 + 0x94, &func_801A9948, &sp10);
+}
 
 typedef struct {
     u8 pad0[0x36];
