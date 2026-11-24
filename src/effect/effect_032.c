@@ -1335,7 +1335,16 @@ void func_801A2C58(u8 *arg0) {
     func_801A23E0(arg0 + 0x94, &func_801A1CA0, &sp10);
 }
 
-__asm__(".globl func_801A2CBC\nfunc_801A2CBC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x26250094\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8E240074\n\t.word 0x9222002D\n\t.word 0x8E260078\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C0687E8\n\t.word 0x02028021\n\t.word 0x02002021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2627001C\n\t.word 0x8622001E\n\t.word 0x00000000\n\t.word 0x2842FE01\n\t.word 0x14400002\n\t.word 0x2402FE00\n\t.word 0xA622001E\n\t.L801A2D30:\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+void func_801A2CBC(u8 *arg0) {
+    BattleEffectSlot *slot = &D_800EF2D0[arg0[0x2D]];
+
+    func_801A1FA0(*(func_801A1FA0_Model **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    func_800B3960(slot, 0xF1, 0, (SVECTOR *)(arg0 + 0x1C));
+    if (*(s16 *)(arg0 + 0x1E) >= -0x1FF) {
+        *(s16 *)(arg0 + 0x1E) = -0x200;
+    }
+    arg0[0x29]++;
+}
 
 typedef struct {
     u8 pad000[0x1C];

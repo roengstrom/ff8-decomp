@@ -1993,7 +1993,17 @@ void func_801A46D4(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A4710\nfunc_801A4710:\n\t.word 0x94820024\n\t.word 0x00000000\n\t.word 0x30420007\n\t.word 0x28420004\n\t.word 0x10400007\n\t.word 0x3C02801E\n\t.word 0x94820048\n\t.word 0x00000000\n\t.word 0x2442002A\n\t.word 0x30420FFF\n\t.word 0xA4820048\n\t.word 0x3C02801E\n\t.L801A4740:\n\t.word 0x8442AC78\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A4768:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+extern s16 D_801DAC78;
+
+void func_801A4710(u8 *arg0) {
+    if ((s16)(*(u16 *)(arg0 + 0x24) & 7) < 4) {
+        *(u16 *)(arg0 + 0x48) = (*(u16 *)(arg0 + 0x48) + 0x2A) & 0xFFF;
+    }
+    if (D_801DAC78 == 0) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A4770(void) {
 }
@@ -3157,7 +3167,17 @@ func_801A8980(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A89CC\nfunc_801A89CC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C069DA8\n\t.word 0x00808021\n\t.word 0x00002021\n\t.word 0x0C009E57\n\t.word 0x00802821\n\t.word 0x0C00C3C4\n\t.word 0x00402021\n\t.word 0x30420010\n\t.word 0x1040000A\n\t.word 0x3C02801E\n\t.word 0x24030001\n\t.word 0xA443AC1C\n\t.word 0x3C02801E\n\t.word 0xA443AC1E\n\t.word 0x92020029\n\t.word 0x24030012\n\t.word 0xA6030066\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A8A24:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern s16 D_801DAC1E;
+
+void func_801A89CC(u8 *arg0) {
+    func_801A76A0(arg0);
+    if (applyButtonRemapTranslation(GetPressedButtons(0, 0)) & 0x10) {
+        D_801DAC1C = 1;
+        D_801DAC1E = 1;
+        *(u16 *)(arg0 + 0x66) = 0x12;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A8A38(u8 *arg0) {
     u16 v;

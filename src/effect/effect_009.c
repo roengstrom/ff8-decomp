@@ -3029,7 +3029,13 @@ void func_801A7D5C(u8 *arg0) {
     *(u8 *)(arg0 + 0x29) += 1;
 }
 
-__asm__(".globl func_801A7E08\nfunc_801A7E08:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0xAFBF0014\n\t.word 0x24463D04\n\t.word 0x88C30003\n\t.word 0x98C30000\n\t.word 0x88C40007\n\t.word 0x98C40004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA040023\n\t.word 0xBA040020\n\t.word 0x0C069E45\n\t.word 0x02002021\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A7E68:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+void func_801A7E08(u8 *arg0) {
+    *(Unaligned8 *)(arg0 + 0x1C) = *(Unaligned8 *)(D_801D3D04_bytes + 0x0);
+    if (func_801A7914(arg0) == 0) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A7E7C(void) {
 }

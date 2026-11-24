@@ -5437,7 +5437,22 @@ void func_8019BBA4(u8 *arg0) {
     func_8019B2C8(arg0 + 0x94, &func_8019AAD8, &sp10);
 }
 
-__asm__(".globl func_8019BC08\nfunc_8019BC08:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066B9B\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C42053C\n\t.word 0x02002021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88450007\n\t.word 0x98450004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C066E58\n\t.word 0xAE020050\n\t.word 0x3C04801A\n\t.word 0x24840540\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8_e097;
+__asm__(".globl D_801A0540__e097\n.set D_801A0540__e097,0x801A0540");
+extern u8 D_801A0540__e097[];
+
+void func_8019BC08(u8 *arg0) {
+    extern void *D_801A053C;
+    extern void func_800C4764(u8 *, s32, s32);
+    func_8019AE6C(*(F_8019AE6C_Model **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    *(Unaligned8_e097 *)(arg0 + 0x1C) = *(Unaligned8_e097 *)D_801A053C;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_8019B960((P5B8_Entity *)arg0);
+    func_800C4764(D_801A0540__e097, 0, 0x80);
+    arg0[0x29]++;
+}
 
 void func_8019BCA0(u8 *a0) {
     extern s32 func_8019B960(P5B8_Entity *);
@@ -5461,7 +5476,19 @@ s32 func_8019BCF0(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019BD90\nfunc_8019BD90:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066B9B\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C42053C\n\t.word 0x02002021\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88450007\n\t.word 0x98450004\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x9603001E\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0xAE020050\n\t.word 0x2463FE80\n\t.word 0x0C066E58\n\t.word 0xA603001E\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+void func_8019BD90(u8 *arg0) {
+    extern void *D_801A053C;
+    F_8019AE6C_Model *model = *(F_8019AE6C_Model **)(arg0 + 0x74);
+
+    func_8019AE6C(model, (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    *(Unaligned8_e097 *)(arg0 + 0x1C) = *(Unaligned8_e097 *)D_801A053C;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    *(u16 *)(arg0 + 0x1E) -= 0x180;
+    func_8019B960((P5B8_Entity *)arg0);
+    arg0[0x29]++;
+}
 
 void func_8019BE20(u8 *a0) {
     extern s32 func_8019B960(P5B8_Entity *);
@@ -5541,7 +5568,16 @@ s32 func_8019C054(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019C124\nfunc_8019C124:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C066B9B\n\t.word 0x26050094\n\t.word 0x3C02801A\n\t.word 0x8C42053C\n\t.word 0x02002021\n\t.word 0x8843000B\n\t.word 0x98430008\n\t.word 0x8845000F\n\t.word 0x9845000C\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C066E58\n\t.word 0xAE020050\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+void func_8019C124(u8 *arg0) {
+    extern void *D_801A053C;
+    func_8019AE6C(*(F_8019AE6C_Model **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    *(Unaligned8_e097 *)(arg0 + 0x1C) = *(Unaligned8_e097 *)((u8 *)D_801A053C + 8);
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_8019B960((P5B8_Entity *)arg0);
+    arg0[0x29]++;
+}
 
 void func_8019C1A8(u8 *a0) {
     extern s32 func_8019B960(P5B8_Entity *);
