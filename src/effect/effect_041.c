@@ -5099,7 +5099,20 @@ void func_801ABB18(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801ABB2C\nfunc_801ABB2C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x3C04801E\n\t.word 0x8C82A24C\n\t.word 0x3C03801E\n\t.word 0xAC62A250\n\t.word 0x24420870\n\t.word 0x3C03801E\n\t.word 0xAC62A254\n\t.word 0x34038340\n\t.word 0xAC82A24C\n\t.word 0x00431021\n\t.word 0x0C06A383\n\t.word 0xAC82A24C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801ABB88:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 *arena__abb2c __asm__("D_801DA24C");
+extern u8 *emitterBank__abb2c __asm__("D_801DA250");
+extern u8 *particleBank__abb2c __asm__("D_801DA254");
+
+void func_801ABB2C(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        emitterBank__abb2c = arena__abb2c;
+        arena__abb2c += 0x870;
+        particleBank__abb2c = arena__abb2c;
+        arena__abb2c += 0x8340;
+        func_801A8E0C();
+        entity->pc++;
+    }
+}
 
 extern u8 D_801DACCC__b3alias[] __asm__("D_801DACCC");
 extern void func_801ABA28__b3alias(void) __asm__("func_801ABA28");

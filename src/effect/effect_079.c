@@ -6895,7 +6895,19 @@ void func_801B03B4(u8 *arg0) {
 
 __asm__(".globl func_801B0414\nfunc_801B0414:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x960600B2\n\t.word 0x24050001\n\t.word 0x24C6FFC0\n\t.word 0x30C60FFF\n\t.word 0x0C06C07B\n\t.word 0xA60600B2\n\t.word 0x02002021\n\t.word 0x960600B2\n\t.word 0x24050001\n\t.word 0x24C6FFC0\n\t.word 0x30C60FFF\n\t.word 0x0C06C07B\n\t.word 0xA60600B2\n\t.word 0x960200B0\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA60200B0\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x24030034\n\t.word 0x92020029\n\t.word 0xA60300B0\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B0484:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
 
-__asm__(".globl func_801B0498\nfunc_801B0498:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x00002821\n\t.word 0xAFBF0014\n\t.word 0x0C06C07B\n\t.word 0x00A03021\n\t.word 0x960200B0\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA60200B0\n\t.word 0x00021400\n\t.word 0x1C400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801B04E8:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+extern void func_801B01EC__b4(u8 *, s32, s32) __asm__("func_801B01EC");
+
+void func_801B0498(u8 *arg0) {
+    u16 v;
+
+    func_801B01EC__b4(arg0, 0, 0);
+    v = *(u16 *)(arg0 + 0xB0) - 1;
+    *(u16 *)(arg0 + 0xB0) = v;
+    if ((s16)v <= 0) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801B04FC(void) {
 }
@@ -7471,7 +7483,17 @@ void func_801B2834(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801B2870\nfunc_801B2870:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680A6\n\t.word 0x24040003\n\t.word 0x1040000D\n\t.word 0x00000000\n\t.word 0x0C06817F\n\t.word 0x00000000\n\t.word 0x3C02801B\n\t.word 0x8C4234CC\n\t.word 0x00000000\n\t.word 0x84440052\n\t.word 0x0C00C22C\n\t.word 0x00000000\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B28C0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+extern s32 func_801A0298__b4(s32) __asm__("func_801A0298");
+extern void func_801A05FC__b4(void) __asm__("func_801A05FC");
+extern void stopVibration__b4(s32) __asm__("stopVibration");
+
+void func_801B2870(u8 *arg0) {
+    if (func_801A0298__b4(3) != 0) {
+        func_801A05FC__b4();
+        stopVibration__b4(*(s16 *)((u8 *)D_801B34CC + 0x52));
+        arg0[0x29]++;
+    }
+}
 
 typedef struct {
     u8 pad[0x26];
@@ -7612,7 +7634,21 @@ void func_801B2DBC(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801B2DD0\nfunc_801B2DD0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x3C04801E\n\t.word 0x8C82E15C\n\t.word 0x3C03801E\n\t.word 0xAC62E73C\n\t.word 0x24420870\n\t.word 0x3C03801E\n\t.word 0xAC62E740\n\t.word 0x34039D80\n\t.word 0xAC82E15C\n\t.word 0x00431021\n\t.word 0x0C06B000\n\t.word 0xAC82E15C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B2E2C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 *D_801DE15C__b4 __asm__("D_801DE15C");
+extern u8 *D_801DE73C__b4 __asm__("D_801DE73C");
+extern u8 *D_801DE740__b4 __asm__("D_801DE740");
+extern void func_801AC000__b4(void) __asm__("func_801AC000");
+
+void func_801B2DD0(u8 *arg0) {
+    if (arg0[0x28] == 0) {
+        D_801DE73C__b4 = D_801DE15C__b4;
+        D_801DE15C__b4 += 0x870;
+        D_801DE740__b4 = D_801DE15C__b4;
+        D_801DE15C__b4 += 0x9D80;
+        func_801AC000__b4();
+        arg0[0x29]++;
+    }
+}
 
 extern u8 D_801DF1BC[];
 extern u8 *func_801A13E4(u8 *, void *, int, u8 *);

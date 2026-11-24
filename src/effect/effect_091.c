@@ -7554,7 +7554,8 @@ s32 func_801B1DF4(u8 *arg0) {
 }
 
 typedef struct {
-    u8 pad[0x29];
+    u8 pad[0x28];
+    u8 wait;
     u8 unk29;
 } UnkStruct29;
 
@@ -7566,7 +7567,19 @@ void func_801B1EC8(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801B1EDC\nfunc_801B1EDC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x3C04801E\n\t.word 0x8C82F268\n\t.word 0x3C03801E\n\t.word 0xAC62F658\n\t.word 0x24420870\n\t.word 0x3C03801E\n\t.word 0xAC62F65C\n\t.word 0x3403B7C0\n\t.word 0xAC82F268\n\t.word 0x00431021\n\t.word 0x0C06B7F6\n\t.word 0xAC82F268\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B1F38:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+#define EFFECT_BANK_A_BYTES 0x870
+#define EFFECT_BANK_B_BYTES 0xB7C0
+
+void func_801B1EDC(UnkStruct29 *arg0) {
+    if (arg0->wait == 0) {
+        D_801DF658 = D_801DF268;
+        D_801DF268 += EFFECT_BANK_A_BYTES;
+        D_801DF65C = D_801DF268;
+        D_801DF268 += EFFECT_BANK_B_BYTES;
+        func_801ADFD8();
+        arg0->unk29++;
+    }
+}
 
 extern u8 D_801DFB98[];
 void func_801B1F4C(u8 *arg0) {

@@ -8237,7 +8237,21 @@ void func_801B6304(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801B6318\nfunc_801B6318:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x3C04801F\n\t.word 0x8C8297AC\n\t.word 0x3C03801F\n\t.word 0xAC629D8C\n\t.word 0x24420870\n\t.word 0x3C03801F\n\t.word 0xAC629D90\n\t.word 0x34038340\n\t.word 0xAC8297AC\n\t.word 0x00431021\n\t.word 0x0C06B995\n\t.word 0xAC8297AC\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B6374:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+#define B3_EMITTER_BANK_BYTES 0x870
+#define B3_PARTICLE_BANK_BYTES 0x8340
+
+extern u8 *D_801E97AC__b3arena __asm__("D_801E97AC");
+
+void func_801B6318(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        D_801E9D8C = (s32)D_801E97AC__b3arena;
+        D_801E97AC__b3arena += B3_EMITTER_BANK_BYTES;
+        D_801E9D90 = (s32)D_801E97AC__b3arena;
+        D_801E97AC__b3arena += B3_PARTICLE_BANK_BYTES;
+        func_801AE654();
+        entity->pc++;
+    }
+}
 
 extern u8 D_801EAAAC[];
 extern s32 func_801B6230(u8 *arg0);

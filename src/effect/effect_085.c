@@ -7042,7 +7042,13 @@ void func_801B28E4(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801B2910\nfunc_801B2910:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680D1\n\t.word 0x24040006\n\t.word 0x10400005\n\t.word 0x24030004\n\t.word 0x92020029\n\t.word 0xA603005C\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B2940:\n\t.word 0x8605001E\n\t.word 0x0C06C9F7\n\t.word 0x02002021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801B2910(u8 *arg0) {
+    if (func_801A0344(6)) {
+        *(u16 *)(arg0 + 0x5C) = 4;
+        arg0[0x29]++;
+    }
+    func_801B27DC(arg0, *(s16 *)(arg0 + 0x1E));
+}
 
 void func_801B2960(u8 *arg0) {
     s16 v = *(u16 *)(arg0 + 0x5C) - 1;
@@ -7374,7 +7380,21 @@ void func_801B3640(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801B3654\nfunc_801B3654:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x3C04801E\n\t.word 0x8C822B40\n\t.word 0x3C03801E\n\t.word 0xAC623120\n\t.word 0x24420798\n\t.word 0x3C03801E\n\t.word 0xAC623124\n\t.word 0x34039D80\n\t.word 0xAC822B40\n\t.word 0x00431021\n\t.word 0x0C06B2FB\n\t.word 0xAC822B40\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B36B0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+#define B3_EMITTER_BANK_BYTES 0x798
+#define B3_PARTICLE_BANK_BYTES 0x9D80
+
+extern u8 *D_801E2B40__b3arena __asm__("D_801E2B40");
+
+void func_801B3654(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        D_801E3120 = (s32)D_801E2B40__b3arena;
+        D_801E2B40__b3arena += B3_EMITTER_BANK_BYTES;
+        D_801E3124 = (s32)D_801E2B40__b3arena;
+        D_801E2B40__b3arena += B3_PARTICLE_BANK_BYTES;
+        func_801ACBEC();
+        entity->pc++;
+    }
+}
 
 extern u8 D_801E3BA0[];
 extern s32 func_801B356C(u8 *);

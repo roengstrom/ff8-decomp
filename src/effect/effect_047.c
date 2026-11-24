@@ -6428,7 +6428,21 @@ void func_801AF80C(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AF820\nfunc_801AF820:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x3C04801E\n\t.word 0x8C8293E0\n\t.word 0x3C03801E\n\t.word 0xAC6299C0\n\t.word 0x24420438\n\t.word 0x3C03801E\n\t.word 0xAC6299C4\n\t.word 0x3403B7C0\n\t.word 0xAC8293E0\n\t.word 0x00431021\n\t.word 0x0C06B049\n\t.word 0xAC8293E0\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AF87C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 *D_801D93E0__b4 __asm__("D_801D93E0");
+extern u8 *D_801D99C0__b4 __asm__("D_801D99C0");
+extern u8 *D_801D99C4__b4 __asm__("D_801D99C4");
+extern void func_801AC124__b4(void) __asm__("func_801AC124");
+
+void func_801AF820(u8 *arg0) {
+    if (arg0[0x28] == 0) {
+        D_801D99C0__b4 = D_801D93E0__b4;
+        D_801D93E0__b4 += 0x438;
+        D_801D99C4__b4 = D_801D93E0__b4;
+        D_801D93E0__b4 += 0xB7C0;
+        func_801AC124__b4();
+        arg0[0x29]++;
+    }
+}
 
 extern u8 D_801D9F00[];
 extern s32 func_801AF738(u8 *);
