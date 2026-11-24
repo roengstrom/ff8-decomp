@@ -5592,7 +5592,21 @@ void func_801AFA00(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801AFA58\nfunc_801AFA58:\n\t.word 0x90820063\n\t.word 0x00000000\n\t.word 0x14400013\n\t.word 0x00000000\n\t.word 0x8482005A\n\t.word 0x9083002B\n\t.word 0x2442FFFF\n\t.word 0x0062102A\n\t.word 0x10400009\n\t.word 0x24620001\n\t.word 0xA082002B\n\t.word 0x9082002E\n\t.word 0x90830029\n\t.word 0x24420001\n\t.word 0x2463FFFF\n\t.word 0xA082002E\n\t.word 0x0806BEAC\n\t.word 0xA0830029\n\t.L801AFAA0:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801AFAB0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+void func_801AFA58(u8 *arg0) {
+    s32 limit;
+
+    if (arg0[0x63] != 0) {
+        return;
+    }
+    limit = *(s16 *)(arg0 + 0x5A) - 1;
+    if (arg0[0x2B] < limit) {
+        arg0[0x2B]++;
+        arg0[0x2E]++;
+        arg0[0x29]--;
+    } else {
+        arg0[0x29]++;
+    }
+}
 
 void func_801AFAB8(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
