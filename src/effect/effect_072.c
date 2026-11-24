@@ -2466,7 +2466,7 @@ void func_801A6EB4(SVECTOR *arg0, s16 arg1) {
     arg0->vz = (s16)(arg0->vz + sp30.vz);
 }
 
-__asm__(".globl func_801A6FD4\nfunc_801A6FD4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C03801B\n\t.word 0x8C638F68\n\t.word 0x3C02801B\n\t.word 0xAFBF0014\n\t.word 0x9205002C\n\t.word 0x244298C4\n\t.word 0xAE02004C\n\t.word 0x8C62003C\n\t.word 0x9203002C\n\t.word 0xAE020038\n\t.word 0xAE020034\n\t.word 0xAE020030\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x9442000E\n\t.word 0x2604001C\n\t.word 0x0C069BAD\n\t.word 0xA6020046\n\t.word 0x92020029\n\t.word 0x24031000\n\t.word 0xA6030050\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+__asm__(".globl func_801A6FD4\nfunc_801A6FD4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C03801B\n\t.word 0x8C638F68\n\t.word 0x3C02801B\n\t.word 0xAFBF0014\n\t.word 0x9205002C\n\t.word 0x244298C4\n\t.word 0xAE02004C\n\t.word 0x8C62003C\n\t.word 0x9203002C\n\t.word 0xAE020038\n\t.word 0xAE020034\n\t.word 0xAE020030\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x9442000E\n\t.word 0x2604001C\n\t.word 0x0C069BAD\n\t.word 0xA6020046\n\t.word 0x92020029\n\t.word 0x24031000\n\t.word 0xA6030050\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000");
 
 void func_801A7068(u8 *arg0) {
     func_801A6EB4((SVECTOR *)(arg0 + 0x1C), arg0[0x2C]);
