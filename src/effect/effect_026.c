@@ -1983,7 +1983,17 @@ void func_801A42D8(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A4310\nfunc_801A4310:\n\t.word 0x94820050\n\t.word 0x8C830034\n\t.word 0x24420200\n\t.word 0xA4820050\n\t.word 0x8C820030\n\t.word 0x24630400\n\t.word 0xAC830034\n\t.word 0x84830050\n\t.word 0x24420400\n\t.word 0xAC820030\n\t.word 0x8C820038\n\t.word 0x28631000\n\t.word 0x24420400\n\t.word 0x14600009\n\t.word 0xAC820038\n\t.word 0x24021000\n\t.word 0xA4820050\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A436C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_801A4310(u8 *arg0) {
+    *(u16 *)(arg0 + 0x50) += 0x200;
+    *(u32 *)(arg0 + 0x30) += 0x400;
+    *(u32 *)(arg0 + 0x34) += 0x400;
+    *(u32 *)(arg0 + 0x38) += 0x400;
+    if ((s16)*(u16 *)(arg0 + 0x50) >= 0x1000) {
+        *(u16 *)(arg0 + 0x50) = 0x1000;
+        *(u16 *)(arg0 + 0x26) |= 5;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A4374(void) {
 }
@@ -2300,7 +2310,18 @@ s32 func_801A4D0C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A4DC4\nfunc_801A4DC4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C068377\n\t.word 0x2605001C\n\t.word 0x02002021\n\t.word 0x9602001E\n\t.word 0x24050180\n\t.word 0x2442FD00\n\t.word 0x0C06827B\n\t.word 0xA602001E\n\t.word 0x3C02801A\n\t.word 0x24425FA4\n\t.word 0xAE02004C\n\t.word 0x24020007\n\t.word 0xA6020052\n\t.word 0x2402FE00\n\t.word 0xA6020054\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420004\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A4DC4(u8 *arg0) {
+    extern u8 D_801A5FA4[];
+
+    func_801A0DDC(arg0, arg0 + 0x1C);
+    *(u16 *)(arg0 + 0x1E) -= 0x300;
+    func_801A09EC((ScatterEntity *)arg0, 0x180);
+    *(u32 *)(arg0 + 0x4C) = (u32)D_801A5FA4;
+    *(u16 *)(arg0 + 0x52) = 7;
+    *(s16 *)(arg0 + 0x54) = -0x200;
+    *(u16 *)(arg0 + 0x26) |= 4;
+    arg0[0x29]++;
+}
 
 void func_801A4E3C(u8 *arg0) {
     u16 temp_v0;

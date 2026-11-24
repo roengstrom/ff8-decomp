@@ -4221,13 +4221,23 @@ void func_801ADE24(func_801ADE24_arg0 *arg0) {
     }
 }
 
-__asm__(".globl func_801ADEA0\nfunc_801ADEA0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x86230024\n\t.word 0x2402002C\n\t.word 0x14620011\n\t.word 0x3C04801E\n\t.word 0x248435A8\n\t.word 0x3C05801B\n\t.word 0x24A5D664\n\t.word 0x24060130\n\t.word 0x0C06837F\n\t.word 0x02203821\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C068333\n\t.word 0x24050080\n\t.word 0x24020002\n\t.word 0xA6020120\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.L801ADF04:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
-
 typedef struct { u8 pad0[0x120]; s16 unk120; s16 unk122; } SpawnPrim037;
 
 extern u8 D_801E35A8[];
 extern void func_801AD664(void);
 extern u8 *func_801A0DFC__b037(u8 *, void *, s32, EffectEntity *) __asm__("func_801A0DFC");
+
+void func_801ADEA0(EffectEntity *entity) {
+    SpawnPrim037 *prim;
+
+    if (entity->unk024 != 0x2C) {
+        return;
+    }
+    prim = (SpawnPrim037 *)func_801A0DFC__b037(D_801E35A8, &func_801AD664, 0x130, entity);
+    func_801A0CCC((s32)prim, 0x80);
+    prim->unk120 = 2;
+    entity->pc++;
+}
 
 void func_801ADF1C(EffectEntity *entity) {
     SpawnPrim037 *prim;

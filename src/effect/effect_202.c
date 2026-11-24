@@ -4148,7 +4148,23 @@ void func_801A1B54(void) {
 
 __asm__(".globl func_801A1B80\nfunc_801A1B80:\n\t.word 0x3C02801C\n\t.word 0x8C43BE08\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x906400D0\n\t.word 0x906200D1\n\t.word 0x00000000\n\t.word 0x0082102B\n\t.word 0x10400013\n\t.word 0x3C10801C\n\t.word 0x3C11801C\n\t.word 0x8E13BE20\n\t.word 0x8E32BE1C\n\t.word 0x24820001\n\t.word 0x0C06864A\n\t.word 0xA06200D0\n\t.word 0x3C04801C\n\t.word 0x02601021\n\t.word 0xAE13BE20\n\t.word 0xAE32BE1C\n\t.word 0x86730002\n\t.word 0x8C83BE04\n\t.word 0x00531021\n\t.word 0xAE02BE20\n\t.word 0xA0600044\n\t.word 0x8C82BE04\n\t.word 0x0806871C\n\t.word 0xA440003E\n\t.L801A1C00:\n\t.word 0x3C02801C\n\t.word 0x2442BE2C\n\t.word 0x2413FFFF\n\t.word 0x2403001F\n\t.L801A1C10:\n\t.word 0xAC530000\n\t.word 0x2463FFFF\n\t.word 0x0461FFFD\n\t.word 0x24420004\n\t.word 0x3C02801C\n\t.word 0x8C42BE18\n\t.word 0x00000000\n\t.word 0xAC400008\n\t.word 0x3C02801C\n\t.word 0x8C43BE1C\n\t.word 0x3C02801C\n\t.word 0xAC40BE20\n\t.word 0x3C02801C\n\t.word 0x8C44BE04\n\t.word 0xAC600008\n\t.word 0xAC600004\n\t.word 0xAC600000\n\t.word 0x3C03801C\n\t.word 0x8C63BE10\n\t.word 0x2402FFFF\n\t.word 0xA482003E\n\t.word 0x24020004\n\t.word 0xA4600018\n\t.word 0xA462001A\n\t.L801A1C70:\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
 
-__asm__(".globl func_801A1C90\nfunc_801A1C90:\n\t.word 0x3C02801C\n\t.word 0x8C43BE10\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8462001A\n\t.word 0x00000000\n\t.word 0x18400003\n\t.word 0x2442FFFF\n\t.word 0x08068739\n\t.word 0xA462001A\n\t.L801A1CB8:\n\t.word 0x0C06875A\n\t.word 0x00000000\n\t.word 0x3C02801C\n\t.word 0x8C43BE08\n\t.word 0x00000000\n\t.word 0x8C620070\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0xAC600074\n\t.word 0xAC600070\n\t.L801A1CE4:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+/** @brief Count down the effect timer, reset it at zero and release the animation. */
+void func_801A1C90(void) {
+    extern u8 *D_801BBE10__f1C90 __asm__("D_801BBE10");
+    extern u8 *D_801BBE08__f1C90 __asm__("D_801BBE08");
+    extern void func_801A1D68(void);
+    s32 timer = *(s16 *)(D_801BBE10__f1C90 + 0x1A);
+
+    if (timer > 0) {
+        *(s16 *)(D_801BBE10__f1C90 + 0x1A) = timer - 1;
+        return;
+    }
+    func_801A1D68();
+    if (*(u32 *)(D_801BBE08__f1C90 + 0x70) != 0) {
+        *(u32 *)(D_801BBE08__f1C90 + 0x74) = 0;
+        *(u32 *)(D_801BBE08__f1C90 + 0x70) = 0;
+    }
+}
 
 __asm__(".globl func_801A1CF4\nfunc_801A1CF4:\n\t.word 0x3C02801C\n\t.word 0x8C43BE08\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x906400D0\n\t.word 0x906200D1\n\t.word 0x00000000\n\t.word 0x0082102B\n\t.word 0x14400009\n\t.word 0x24820001\n\t.word 0x3C02801C\n\t.word 0x8C43BE20\n\t.word 0x00000000\n\t.word 0x84640002\n\t.word 0x00000000\n\t.word 0x00641821\n\t.word 0x08068756\n\t.word 0xAC43BE20\n\t.L801A1D3C:\n\t.word 0x0C068762\n\t.word 0xA06200D0\n\t.word 0x3C03801C\n\t.word 0x8C62BE20\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC62BE20\n\t.L801A1D58:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
 

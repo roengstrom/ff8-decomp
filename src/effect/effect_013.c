@@ -1296,7 +1296,21 @@ void func_801A4D88(void *arg0) {
     a->pc++;
 }
 
-__asm__(".globl func_801A4E44\nfunc_801A4E44:\n\t.word 0x94820050\n\t.word 0x9483005E\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400008\n\t.word 0x24021000\n\t.word 0xA4820050\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A4E88:\n\t.word 0x9482005E\n\t.word 0x00000000\n\t.word 0x2442FFC0\n\t.word 0xA482005E\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420040\n\t.word 0x10400002\n\t.word 0x24020040\n\t.word 0xA482005E\n\t.L801A4EB0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+void func_801A4E44(u8 *arg0) {
+    u16 v = *(u16 *)(arg0 + 0x50) + *(u16 *)(arg0 + 0x5E);
+
+    *(u16 *)(arg0 + 0x50) = v;
+    if ((s16)v >= 0x1000) {
+        *(u16 *)(arg0 + 0x50) = 0x1000;
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+    v = *(u16 *)(arg0 + 0x5E) - 0x40;
+    *(u16 *)(arg0 + 0x5E) = v;
+    if ((s16)v < 0x40) {
+        *(u16 *)(arg0 + 0x5E) = 0x40;
+    }
+}
 
 void func_801A4EB8(void) {
 }
@@ -1345,7 +1359,18 @@ s32 func_801A4EC0(u8 *arg0) {
 
 __asm__(".globl func_801A4FFC\nfunc_801A4FFC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0x24426D90\n\t.word 0x24030017\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x2402FE00\n\t.word 0xA6020054\n\t.word 0x24020014\n\t.word 0x96040062\n\t.word 0x2605001C\n\t.word 0xA6030052\n\t.word 0x00441023\n\t.word 0x00621823\n\t.word 0x02002021\n\t.word 0xA6020060\n\t.word 0x0C068F3A\n\t.word 0xA6030050\n\t.word 0x3C04801D\n\t.word 0x86020062\n\t.word 0x248436D0\n\t.word 0x000210C0\n\t.word 0x00441021\n\t.word 0x84430000\n\t.word 0x86020060\n\t.word 0x00000000\n\t.word 0x0062001A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A507C:\n\t.word 0x2401FFFF\n\t.word 0x14410004\n\t.word 0x3C018000\n\t.word 0x14610002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A5094:\n\t.word 0x00001812\n\t.word 0x86020062\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x00441021\n\t.word 0xA6030058\n\t.word 0x84430002\n\t.word 0x86020060\n\t.word 0x00000000\n\t.word 0x0062001A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A50C8:\n\t.word 0x2401FFFF\n\t.word 0x14410004\n\t.word 0x3C018000\n\t.word 0x14610002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A50E0:\n\t.word 0x00001812\n\t.word 0x86020062\n\t.word 0x00000000\n\t.word 0x000210C0\n\t.word 0x00441021\n\t.word 0xA603005A\n\t.word 0x84430004\n\t.word 0x86020060\n\t.word 0x00000000\n\t.word 0x0062001A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801A5114:\n\t.word 0x2401FFFF\n\t.word 0x14410004\n\t.word 0x3C018000\n\t.word 0x14610002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801A512C:\n\t.word 0x00001812\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0xA603005C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x15C */
 
-__asm__(".globl func_801A5158\nfunc_801A5158:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x9602001C\n\t.word 0x96030058\n\t.word 0x9604005A\n\t.word 0x9605005C\n\t.word 0x00431021\n\t.word 0xA602001C\n\t.word 0x9602001E\n\t.word 0x96030020\n\t.word 0x00441021\n\t.word 0x00651821\n\t.word 0x02002021\n\t.word 0xA602001E\n\t.word 0x0C0692A3\n\t.word 0xA6030020\n\t.word 0x86030024\n\t.word 0x86020060\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A51D0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+void func_801A5158(EffectEntity *entity) {
+    u8 *arg0 = (u8 *)entity;
+
+    *(u16 *)(arg0 + 0x1C) += *(u16 *)(arg0 + 0x58);
+    *(u16 *)(arg0 + 0x1E) += *(u16 *)(arg0 + 0x5A);
+    *(u16 *)(arg0 + 0x20) += *(u16 *)(arg0 + 0x5C);
+    func_801A4A8C(arg0);
+    if (*(s16 *)(arg0 + 0x24) > *(s16 *)(arg0 + 0x60)) {
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A51E4(void) {
 }

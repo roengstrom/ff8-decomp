@@ -886,7 +886,21 @@ __asm__(".globl func_801A5CA4\nfunc_801A5CA4:\n\t.word 0x27BDFFC0\n\t.word 0xAFB
 
 __asm__(".globl func_801A5E2C\nfunc_801A5E2C:\n\t.word 0x2402FFFF\n\t.word 0x8C860000\n\t.word 0x8CA70000\n\t.word 0x84C30000\n\t.word 0x00000000\n\t.word 0x2463FFFF\n\t.word 0x1062001B\n\t.word 0x24C60002\n\t.L801A5E4C:\n\t.word 0x94CC0000\n\t.word 0x94CD0002\n\t.word 0x00000000\n\t.word 0x000D6C00\n\t.word 0x018D6025\n\t.word 0x94CD0004\n\t.word 0x488C0000\n\t.word 0x488D0800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x24C60006\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4AA80428\n\t.word 0x4808C800\n\t.word 0x480CD000\n\t.word 0x00000000\n\t.word 0x010C4020\n\t.word 0x480CD800\n\t.word 0x00000000\n\t.word 0x010C4020\n\t.word 0xACE80000\n\t.word 0x2463FFFF\n\t.word 0x1462FFE7\n\t.word 0x24E70004\n\t.L801A5EB4:\n\t.word 0xAC860000\n\t.word 0x03E00008\n\t.word 0xACA70000"); /* 0x94 */
 
-__asm__(".globl func_801A5EC0\nfunc_801A5EC0:\n\t.word 0x27BDFFD8\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0x24040010\n\t.word 0xAFBF0020\n\t.word 0x0C02CDA6\n\t.word 0xAFB00010\n\t.word 0x26310014\n\t.word 0x02202021\n\t.word 0x0C02F108\n\t.word 0x00408021\n\t.word 0x02202021\n\t.word 0x0C02F46D\n\t.word 0x02402821\n\t.word 0x3C02800F\n\t.word 0x8C42085C\n\t.word 0xAE130008\n\t.word 0xAE020004\n\t.word 0x8E240004\n\t.word 0x0C069729\n\t.word 0x02002821\n\t.word 0x8E130008\n\t.word 0x0C02CDAE\n\t.word 0x24040010\n\t.word 0x02601021\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+s32 func_801A5EC0(u8 *arg0, void *arg1, s32 arg2) {
+    extern s32 D_800F085C__f5ec0 __asm__("D_800F085C");
+    extern s32 func_801A5CA4(s32, void *);
+    u8 *prim = func_800B3698(0x10);
+    u8 *sub = arg0 + 0x14;
+
+    func_800BC420(sub);
+    func_800BD1B4(sub, arg1);
+    *(s32 *)(prim + 4) = D_800F085C__f5ec0;
+    *(s32 *)(prim + 8) = arg2;
+    func_801A5CA4(*(s32 *)(sub + 4), prim);
+    arg2 = *(s32 *)(prim + 8);
+    func_800B36B8(0x10);
+    return arg2;
+}
 
 u8 *func_801A5F54(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
     typedef struct {
