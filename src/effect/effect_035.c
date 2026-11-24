@@ -10,7 +10,48 @@
 #include "psxsdk/inline_c.h"
 #include "game.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801C\n\t.word 0xAFB20018\n\t.word 0x24524504\n\t.word 0x02402021\n\t.word 0x3C05801C\n\t.word 0x24A54434\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x8E020004\n\t.word 0x24060064\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90510000\n\t.word 0x0C02CA80\n\t.word 0x24070002\n\t.word 0x02402021\n\t.word 0x3C05801A\n\t.word 0x24A528BC\n\t.word 0x24060064\n\t.word 0x0C06816B\n\t.word 0x00003821\n\t.word 0xAC50000C\n\t.word 0xA0400029\n\t.word 0xA051002D\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630010\n\t.word 0x00000000\n\t.word 0xA443005A\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630011\n\t.word 0x00000000\n\t.word 0xA4430058\n\t.word 0x92020001\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400006\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x248431C4\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x248437F4\n\t.L801A00BC:\n\t.word 0x3C04801C\n\t.word 0x248446A4\n\t.word 0x3C05801C\n\t.word 0x24A54514\n\t.word 0x24060064\n\t.word 0x24070004\n\t.word 0x3C03801C\n\t.word 0x3C02801A\n\t.word 0x244237F4\n\t.word 0xAC62442C\n\t.word 0x3C03801C\n\t.word 0x24422000\n\t.word 0x0C02CA80\n\t.word 0xAC624430\n\t.word 0x3C04801C\n\t.word 0x24847EF4\n\t.word 0x3C05801C\n\t.word 0x24A546B4\n\t.word 0x24060030\n\t.word 0x0C02CA80\n\t.word 0x2407012C\n\t.word 0x3C04801D\n\t.word 0x24840244\n\t.word 0x3C05801C\n\t.word 0x24A57F04\n\t.word 0x24060070\n\t.word 0x0C02CA80\n\t.word 0x2407012C\n\t.word 0x3C04801D\n\t.word 0x24842644\n\t.word 0x3C05801D\n\t.word 0x24A50254\n\t.word 0x2406005C\n\t.word 0x0C02CA80\n\t.word 0x24070064\n\t.word 0x02401021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x168 */
+extern u8 D_801C4504__entry[] __asm__("D_801C4504");
+extern u8 D_801C4434__entry[] __asm__("D_801C4434");
+extern u8 D_801C4514__entry[] __asm__("D_801C4514");
+extern u8 D_801C46B4__entry[] __asm__("D_801C46B4");
+extern u8 D_801C7F04__entry[] __asm__("D_801C7F04");
+extern u8 D_801D0254__entry[] __asm__("D_801D0254");
+extern u8 D_801A31C4__entry[] __asm__("D_801A31C4");
+extern u8 D_801A37F4__entry[] __asm__("D_801A37F4");
+extern void *func_801A05AC__entry(void *, void *, s32, void *) __asm__("func_801A05AC");
+
+extern void func_801A28BC__entry(void) __asm__("func_801A28BC");
+extern void *D_801C442C__entry __asm__("D_801C442C");
+extern void *D_801C4430__entry __asm__("D_801C4430");
+extern u8 D_801C46A4__entry[] __asm__("D_801C46A4");
+extern u8 D_801C7EF4__entry[] __asm__("D_801C7EF4");
+extern u8 D_801D0244__entry[] __asm__("D_801D0244");
+extern u8 D_801D2644__entry[] __asm__("D_801D2644");
+
+void *func_801A0000(EffectAnimSet *animSet) {
+    EffectEntity *entity;
+    u8 slot;
+
+    slot = animSet->anims->parts->unk000;
+    func_800B2A00(D_801C4504__entry, D_801C4434__entry, 100, 2);
+    entity = func_801A05AC__entry(D_801C4504__entry, func_801A28BC__entry, 100, NULL);
+    entity->animSet = animSet;
+    entity->pc = 0;
+    entity->unk02D = slot;
+    entity->unk05A = animSet->anims->unk010;
+    entity->unk058 = animSet->anims->unk011;
+    if (!(animSet->flags & EFFECT_ANIMSET_FLAG_LOADED)) {
+        func_800C3BE0(D_801A31C4__entry);
+        func_800BB084(D_801A37F4__entry);
+    }
+    D_801C442C__entry = D_801A37F4__entry;
+    D_801C4430__entry = D_801A37F4__entry + 0x2000;
+    func_800B2A00(D_801C46A4__entry, D_801C4514__entry, 100, 4);
+    func_800B2A00(D_801C7EF4__entry, D_801C46B4__entry, 0x30, 300);
+    func_800B2A00(D_801D0244__entry, D_801C7F04__entry, 0x70, 300);
+    func_800B2A00(D_801D2644__entry, D_801D0254__entry, 0x5C, 100);
+    return D_801C4504__entry;
+}
 
 extern u8 D_801D2654[];
 extern s32 D_801D2668, D_801D266C, D_801D2670;

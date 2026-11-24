@@ -4302,7 +4302,22 @@ void func_801AA2EC(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AA300\nfunc_801AA300:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400018\n\t.word 0x3C050001\n\t.word 0x34A50680\n\t.word 0x3C04801E\n\t.word 0x8C82FB70\n\t.word 0x3C03801E\n\t.word 0xAC62FE10\n\t.word 0x24420870\n\t.word 0x3C03801E\n\t.word 0xAC82FB70\n\t.word 0xAC62FE14\n\t.word 0x00451021\n\t.word 0x0C06A598\n\t.word 0xAC82FB70\n\t.word 0x3C04801E\n\t.word 0x3C05801B\n\t.word 0x2484FE00\n\t.word 0x24A59CCC\n\t.word 0x24060040\n\t.word 0x0C0682DE\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AA37C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+#define EMITTER_BANK_BYTES 0x870
+#define PARTICLE_BANK_BYTES 0x10680
+extern u8 *D_801DFE10__b048em __asm__("D_801DFE10");
+extern u8 *D_801DFE14__b048par __asm__("D_801DFE14");
+
+void func_801AA300(u8 *arg0) {
+    if (arg0[0x28] == 0) {
+        D_801DFE10__b048em = D_801D4B64__b048;
+        D_801D4B64__b048 += EMITTER_BANK_BYTES;
+        D_801DFE14__b048par = D_801D4B64__b048;
+        D_801D4B64__b048 += PARTICLE_BANK_BYTES;
+        func_801A9660();
+        effectSpawnTask__b048(&D_801D4DF4__b048, func_801A9CCC, 0x40, arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801AA390(u8 *arg0) {
     extern u8 D_801E0890;

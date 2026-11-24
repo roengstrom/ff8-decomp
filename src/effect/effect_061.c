@@ -6554,7 +6554,22 @@ void func_801AED60(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AED74\nfunc_801AED74:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400011\n\t.word 0x3C050001\n\t.word 0x34A50680\n\t.word 0x3C04801E\n\t.word 0x8C8289CC\n\t.word 0x3C03801E\n\t.word 0xAC628DBC\n\t.word 0x24420870\n\t.word 0x3C03801E\n\t.word 0xAC8289CC\n\t.word 0xAC628DC0\n\t.word 0x00451021\n\t.word 0x0C06B73A\n\t.word 0xAC8289CC\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AEDD4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern s32 D_801D89CC__arena __asm__("D_801D89CC");
+
+void func_801AED74(EffectEntity *entity) {
+    s32 arena;
+
+    if (entity->wait == 0) {
+        arena = D_801D89CC__arena;
+        D_801D8DBC = arena;
+        arena += 0x870;
+        D_801D89CC__arena = arena;
+        D_801D8DC0 = arena;
+        D_801D89CC__arena = arena + 0x10680;
+        func_801ADCE8();
+        entity->pc++;
+    }
+}
 
 extern u8 D_801D959C__b3alias[] __asm__("D_801D959C");
 extern void func_801AEC8C__b3alias(void) __asm__("func_801AEC8C");

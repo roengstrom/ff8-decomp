@@ -6881,7 +6881,14 @@ void func_8019FED0(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
 
 __asm__(".globl func_8019FF28\nfunc_8019FF28:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801A\n\t.word 0x8E043774\n\t.word 0xAFBF0014\n\t.word 0x0C06475B\n\t.word 0x24050054\n\t.word 0x8E023774\n\t.word 0x24030800\n\t.word 0x24440008\n\t.word 0xA4400000\n\t.word 0xA4400002\n\t.word 0x0C064769\n\t.word 0xA4430004\n\t.word 0x8E033774\n\t.word 0x00000000\n\t.word 0x84620008\n\t.word 0x00000000\n\t.word 0x1C400002\n\t.word 0x00000000\n\t.word 0xA4600008\n\t.L8019FF7C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 
-__asm__(".globl func_8019FF90\nfunc_8019FF90:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C067BEC\n\t.word 0x00808021\n\t.word 0x3C04801D\n\t.word 0x3C02801A\n\t.word 0x2484D8FC\n\t.word 0x8C453774\n\t.word 0x0C067BF8\n\t.word 0x00003021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_8019FF90(u8 *arg0) {
+    extern void func_8019EFE0(u8 *, u8 *, s32);
+    extern u8 D_801CD8FC[];
+
+    func_8019EFB0();
+    func_8019EFE0(D_801CD8FC, D_801A3774, 0);
+    arg0[0x29]++;
+}
 
 void func_8019FFE0(s32 a) {
     extern s32 func_8019EA94(s32);
@@ -7240,7 +7247,12 @@ void func_801A0C60(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A0C84\nfunc_801A0C84:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C064E04\n\t.word 0x00808021\n\t.word 0x14400006\n\t.word 0x00000000\n\t.word 0x860400AE\n\t.word 0x0C0640D4\n\t.word 0x00000000\n\t.word 0x10400007\n\t.word 0x00000000\n\t.L801A0CB4:\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A0CCC:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A0C84(u8 *arg0) {
+    if (func_80193810(arg0) || func_80190350(*(s16 *)(arg0 + 0xAE))) {
+        *(u16 *)(arg0 + 0x26) |= 5;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A0CE0(void) {
 }
@@ -7256,7 +7268,12 @@ void func_801A102C(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A1050\nfunc_801A1050:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C064E04\n\t.word 0x00808021\n\t.word 0x14400006\n\t.word 0x00000000\n\t.word 0x860400AE\n\t.word 0x0C0640D4\n\t.word 0x00000000\n\t.word 0x10400007\n\t.word 0x00000000\n\t.L801A1080:\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A1098:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x5C */
+void func_801A1050(u8 *arg0) {
+    if (func_80193810(arg0) || func_80190350(*(s16 *)(arg0 + 0xAE))) {
+        *(u16 *)(arg0 + 0x26) |= 5;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A10AC(void) {
 }
@@ -7448,7 +7465,16 @@ func_801A1840(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A188C\nfunc_801A188C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C067E4A\n\t.word 0x00808021\n\t.word 0x86020136\n\t.word 0x00000000\n\t.word 0x0440000E\n\t.word 0x02002021\n\t.word 0x0C067E3D\n\t.word 0x24050002\n\t.word 0x3C04801D\n\t.word 0x24843AA8\n\t.word 0x3C05801A\n\t.word 0x24A50670\n\t.word 0x240600B0\n\t.word 0x0C064497\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A18E4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_801A188C(u8 *arg0) {
+    extern u8 D_801D3AA8[];
+
+    func_8019F928(arg0);
+    if (*(s16 *)(arg0 + 0x136) >= 0) {
+        func_8019F8F4(arg0, 2);
+        func_8019125C(D_801D3AA8, func_801A0670, 0xB0, arg0);
+        arg0[0x29]++;
+    }
+}
 
 void func_801A18F8(u8 *arg0) {
     extern void func_800C4764(u8 *, s32, s32);

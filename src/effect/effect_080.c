@@ -6805,7 +6805,22 @@ void func_801B2B00(UnkStruct29 *arg0) {
 
 __asm__(".globl func_801B2B14\nfunc_801B2B14:\n\t.word 0x3C06800F\n\t.word 0x24C6F2D0\n\t.word 0x9082002D\n\t.word 0x9085002C\n\t.word 0x00021880\n\t.word 0x00621821\n\t.word 0x000318C0\n\t.word 0x00621823\n\t.word 0x00031880\n\t.word 0x00661821\n\t.word 0x00051080\n\t.word 0x00451021\n\t.word 0x000210C0\n\t.word 0x00451023\n\t.word 0x00021080\n\t.word 0x00461021\n\t.word 0x8865001F\n\t.word 0x9865001C\n\t.word 0x88660023\n\t.word 0x98660020\n\t.word 0xA845001F\n\t.word 0xB845001C\n\t.word 0xA8460023\n\t.word 0xB8460020\n\t.word 0x9443001E\n\t.word 0x8445001C\n\t.word 0x2463F918\n\t.word 0xA443001E\n\t.word 0x8446001E\n\t.word 0x84430020\n\t.word 0xAC450054\n\t.word 0xAC43005C\n\t.word 0xAC460058\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x98 */
 
-__asm__(".globl func_801B2BAC\nfunc_801B2BAC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400011\n\t.word 0x3C050001\n\t.word 0x34A50680\n\t.word 0x3C04801E\n\t.word 0x8C82A768\n\t.word 0x3C03801E\n\t.word 0xAC62AB58\n\t.word 0x24420870\n\t.word 0x3C03801E\n\t.word 0xAC82A768\n\t.word 0xAC62AB5C\n\t.word 0x00451021\n\t.word 0x0C06B045\n\t.word 0xAC82A768\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B2C0C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern s32 D_801DAB5C;
+
+void func_801B2BAC(EffectEntity *entity) {
+    s32 arena;
+
+    if (entity->wait == 0) {
+        arena = D_801DA768__init;
+        D_801DAB58 = arena;
+        arena += 0x870;
+        D_801DA768__init = arena;
+        D_801DAB5C = arena;
+        D_801DA768__init = arena + 0x10680;
+        func_801AC114();
+        entity->pc++;
+    }
+}
 
 extern u8 D_801DB5D8__b3alias[] __asm__("D_801DB5D8");
 extern s32 func_801A1394__b3alias(u8 *, void *, s32, u8 *) __asm__("func_801A1394");
