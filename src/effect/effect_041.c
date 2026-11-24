@@ -3631,7 +3631,17 @@ s32 func_801AB850(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801AB8F0\nfunc_801AB8F0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A59520\n\t.word 0x3C06801B\n\t.word 0x24C6DFF0\n\t.word 0x2407000F\n\t.word 0x2402002D\n\t.word 0xAFBF001C\n\t.word 0xAFA20010\n\t.word 0x0C06A367\n\t.word 0xAFA00014\n\t.word 0x3C04801E\n\t.word 0x2484BE0C\n\t.word 0x3C05801B\n\t.word 0x24A5B850\n\t.word 0x240600DC\n\t.word 0x0C068313\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+/* .set uses GAS's rounded %hi; the adjusted value reassembles as 0x801B9520. */
+__asm__(".globl func_801AB8F0_Host\n.set func_801AB8F0_Host, 0x801A9520");
+extern void func_801AB8F0_Host(void);
+extern u8 D_801ADFF0[];
+extern u8 D_801DBE0C[];
+
+void func_801AB8F0(u8 *arg0) {
+    func_801A8D9C(arg0, &func_801AB8F0_Host, (s32)&D_801ADFF0, 0xF, 0x2D, 0);
+    func_801A0C4C__clone(&D_801DBE0C, &func_801AB850, 0xDC, arg0);
+    arg0[0x29]++;
+}
 
 void func_801AB964(u8 *arg0) {
     s32 v = *(s16 *)(arg0 + 0x24);
