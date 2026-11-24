@@ -727,7 +727,67 @@ EffectTri *func_801A334C(EffectPrimBuild *s, u32 *ot, s32 otShift,
     return (EffectTri *)prim;
 }
 
-__asm__(".globl func_801A37AC\nfunc_801A37AC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0x8E02001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400005\n\t.word 0x00C09021\n\t.word 0x8E020000\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE020004\n\t.L801A37EC:\n\t.word 0x8E020000\n\t.word 0x8E03001C\n\t.word 0x8C440000\n\t.word 0x30631000\n\t.word 0x00441021\n\t.word 0x14600002\n\t.word 0xAE020020\n\t.word 0xAE000018\n\t.L801A380C:\n\t.word 0x3C02E100\n\t.word 0x34420220\n\t.word 0x3C03801E\n\t.word 0xAC62FE68\n\t.word 0x92080008\n\t.word 0x92090009\n\t.word 0x920A000A\n\t.word 0x00086100\n\t.word 0x00096900\n\t.word 0x000A7100\n\t.word 0x48CCA800\n\t.word 0x48CDB000\n\t.word 0x48CEB800\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C0686C3\n\t.word 0x02403021\n\t.word 0x08068E1D\n\t.word 0x00403821\n\t.L801A386C:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A3874:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C06877B\n\t.word 0x02403021\n\t.word 0x08068E2A\n\t.word 0x00403821\n\t.L801A38A0:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A38A8:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C068849\n\t.word 0x02403021\n\t.word 0x08068E37\n\t.word 0x00403821\n\t.L801A38D4:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A38DC:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C06892E\n\t.word 0x02403021\n\t.word 0x08068E44\n\t.word 0x00403821\n\t.L801A3908:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A3910:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C068A2C\n\t.word 0x02403021\n\t.word 0x08068E51\n\t.word 0x00403821\n\t.L801A393C:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A3944:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C068AF6\n\t.word 0x02403021\n\t.word 0x08068E5E\n\t.word 0x00403821\n\t.L801A3970:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A3978:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C068BDE\n\t.word 0x02403021\n\t.word 0x08068E6B\n\t.word 0x00403821\n\t.L801A39A4:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A39AC:\n\t.word 0x8E030020\n\t.word 0x00000000\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C068CD3\n\t.word 0x02403021\n\t.word 0x08068E78\n\t.word 0x00403821\n\t.L801A39D8:\n\t.word 0x24620004\n\t.word 0xAE020020\n\t.L801A39E0:\n\t.word 0x00E01021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x254 */
+extern EffectTri *func_801A1B0C(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A1DEC(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A2124(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A24B8(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A28B0(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A2BD8(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A2F78(EffectPrimBuild *, u32 *, s32, EffectTri *);
+extern EffectTri *func_801A334C(EffectPrimBuild *, u32 *, s32, EffectTri *);
+
+EffectTri *func_801A37AC(EffectPrimBuild *s, u32 *ot, s32 otShift, EffectTri *prim) {
+    if (!(s->flags & EFFECT_EMIT_UNK2000)) {
+        s->verts = (u32 *)(s->stream + 2);
+    }
+    s->cursor = (s32 *)((u8 *)s->stream + s->stream[0]);
+    if (!(s->flags & EFFECT_EMIT_UNK1000)) {
+        s->unk018 = 0;
+    }
+    D_801DFE68__ar1 = 0xE1000220;
+    gte_SetFarColor(s->r, s->g, s->b);
+    if (*s->cursor != 0) {
+        prim = func_801A1B0C(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A1DEC(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A2124(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A24B8(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A28B0(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A2BD8(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A2F78(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    if (*s->cursor != 0) {
+        prim = func_801A334C(s, ot, otShift, prim);
+    } else {
+        s->cursor++;
+    }
+    return prim;
+}
 
 void func_801A3A00(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x18);

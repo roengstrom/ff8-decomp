@@ -250,3 +250,5 @@ func_801B2D14 = 0x801B2D14; // type:func
 func_801B2D58 = 0x801B2D58; // type:func
 func_801B2D80 = 0x801B2D80; // type:func
 func_801B2DA4 = 0x801B2DA4; // type:func
+D_801DA760 = 0x801DA760;
+D_801DAB60 = 0x801DAB60;
