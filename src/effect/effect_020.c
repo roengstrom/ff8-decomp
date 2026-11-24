@@ -10,7 +10,68 @@
 #include "input/vibration.h"
 #include "game.h"
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801D\n\t.word 0xAFB10014\n\t.word 0x245106A0\n\t.word 0x02202021\n\t.word 0x3C05801D\n\t.word 0x24A505D0\n\t.word 0x24060064\n\t.word 0x24070002\n\t.word 0x3C02801D\n\t.word 0xAC400300\n\t.word 0x3C02801D\n\t.word 0xAFBF0018\n\t.word 0x0C02CA80\n\t.word 0xAC400304\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A56B90\n\t.word 0x24060064\n\t.word 0x0C06873A\n\t.word 0x00003821\n\t.word 0x00402821\n\t.word 0x90A3002A\n\t.word 0x90A4002A\n\t.word 0xACB0000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x8E030004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x90420000\n\t.word 0x00031880\n\t.word 0xA0A2002C\n\t.word 0x02001021\n\t.word 0x8C420004\n\t.word 0x90A4002B\n\t.word 0x00621821\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x8C630008\n\t.word 0x000210C0\n\t.word 0x00431021\n\t.word 0x90420000\n\t.word 0xA0A00029\n\t.word 0xA0A2002D\n\t.word 0x8E020004\n\t.word 0x00000000\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0xA4A2005A\n\t.word 0x8E030004\n\t.word 0x90A2005A\n\t.word 0x90630011\n\t.word 0x2442FFFF\n\t.word 0xA0A2002F\n\t.word 0x90A2002F\n\t.word 0xA4A30058\n\t.word 0x84A30058\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x90A20058\n\t.word 0x00000000\n\t.word 0xA0A2002F\n\t.L801A0114:\n\t.word 0x92020001\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400006\n\t.word 0x3C04801A\n\t.word 0x0C030EF8\n\t.word 0x248471A8\n\t.word 0x3C04801A\n\t.word 0x0C02EC21\n\t.word 0x2484725C\n\t.L801A013C:\n\t.word 0x3C04801D\n\t.word 0x24840810\n\t.word 0x3C05801D\n\t.word 0x24A506B0\n\t.word 0x24060058\n\t.word 0x24070004\n\t.word 0x3C08801D\n\t.word 0x3C02801A\n\t.word 0x2442725C\n\t.word 0x3C03801D\n\t.word 0x3409A000\n\t.word 0xAD020310\n\t.word 0xAC6205B8\n\t.word 0x00491021\n\t.word 0x3C03801D\n\t.word 0xAC6205C0\n\t.word 0x3C03801D\n\t.word 0xAD020310\n\t.word 0xAC6205BC\n\t.word 0x00491021\n\t.word 0x3C03801D\n\t.word 0xAD020310\n\t.word 0x0C02CA80\n\t.word 0xAC6205C4\n\t.word 0x3C04801D\n\t.word 0x24841AE0\n\t.word 0x3C05801D\n\t.word 0x24A50820\n\t.word 0x24060078\n\t.word 0x0C02CA80\n\t.word 0x24070028\n\t.word 0x3C04801D\n\t.word 0x24845650\n\t.word 0x3C05801D\n\t.word 0x24A51AF0\n\t.word 0x24060098\n\t.word 0x0C02CA80\n\t.word 0x24070064\n\t.word 0x3C04801D\n\t.word 0x248405A0\n\t.word 0x3C05801D\n\t.word 0x24A50320\n\t.word 0x24060040\n\t.word 0x0C02CA80\n\t.word 0x2407000A\n\t.word 0x02201021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x20C */
+void *func_801A0000(EffectAnimSet *animSet) {
+    extern s32 D_801D0300;
+    extern s32 D_801D0304;
+    extern u8 D_801D06A0;
+    extern u8 D_801D05D0;
+    extern u8 D_801D06B0;
+    extern u8 *D_801D0310;
+    extern u8 *D_801D05B8;
+    extern u8 *D_801D05C0;
+    extern u8 *D_801D05BC;
+    extern u8 *D_801D05C4;
+    extern void func_801A6B90(void);
+    extern void *func_801A0000_spawn(u8 *, void *, s32, void *) __asm__("func_801A1CE8");
+    u8 *bank0;
+    EffectEntity *entity;
+    u8 *bank1;
+    u8 *frames;
+    extern u8 D_801A71A8[];
+    extern u8 D_801A725C[];
+    extern u8 D_801D1AE0[];
+    extern u8 D_801D0820[];
+    extern u8 D_801D5650[];
+    extern u8 D_801D1AF0[];
+    extern u8 D_801D05A0[];
+    extern u8 D_801D0320[];
+    extern u8 D_801D0810[];
+    D_801D0300 = 0;
+    D_801D0304 = 0;
+    func_800B2A00(&D_801D06A0, &D_801D05D0, 0x64, 2);
+    entity = (EffectEntity *)func_801A0000_spawn(&D_801D06A0, &func_801A6B90, 0x64, NULL);
+    entity->animSet = animSet;
+    entity->unk02C = animSet->anims[entity->unk02A].unk000;
+    entity->unk02D =
+        entity->animSet->anims[entity->unk02A].parts[entity->unk02B].unk000;
+    entity->pc = 0;
+    entity->unk05A = animSet->anims->unk010;
+    entity->unk058 = animSet->anims->unk011;
+    entity->unk02F = entity->unk05A - 1;
+    if (entity->unk02F < entity->unk058) {
+        entity->unk02F = entity->unk058;
+    }
+    if (!(animSet->flags & EFFECT_ANIMSET_FLAG_LOADED)) {
+        func_800C3BE0(&D_801A71A8);
+        func_800BB084(&D_801A725C);
+    }
+    D_801D0310 = &D_801A725C;
+    bank0 = &D_801A725C;
+    D_801D05B8 = bank0;
+    bank1 = bank0 + 0xA000;
+    D_801D05C0 = bank1;
+    D_801D0310 = bank1;
+    frames = bank1;
+    D_801D05BC = frames;
+    frames += 0xA000;
+    D_801D0310 = frames;
+    D_801D05C4 = frames;
+    func_800B2A00(&D_801D0810, &D_801D06B0, 0x58, 4);
+    func_800B2A00(&D_801D1AE0, &D_801D0820, 0x78, 0x28);
+    func_800B2A00(&D_801D5650, &D_801D1AF0, 0x98, 0x64);
+    func_800B2A00(&D_801D05A0, &D_801D0320, 0x40, 0xA);
+    return &D_801D06A0;
+}
 
 typedef struct {
     u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, bA, bB, bC, bD, bE, bF, b10;

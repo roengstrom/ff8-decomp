@@ -2469,7 +2469,21 @@ void func_801A6AC8(s32 *arg0, MATRIX *m) {
     }
 }
 
-__asm__(".globl func_801A6B94\nfunc_801A6B94:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x000517C2\n\t.word 0x00451021\n\t.word 0x00021043\n\t.word 0x00022023\n\t.word 0xAFBF0014\n\t.word 0x0C069A6B\n\t.word 0x00402821\n\t.word 0x00501821\n\t.word 0x0460000E\n\t.word 0x3C020FFF\n\t.word 0x3442FFFF\n\t.word 0x0043102A\n\t.word 0x1040000F\n\t.word 0x3C05F000\n\t.word 0x3C040FFF\n\t.word 0x3484FFFF\n\t.word 0x00651821\n\t.L801A6BE4:\n\t.word 0x0083102A\n\t.word 0x1440FFFE\n\t.word 0x00651821\n\t.word 0x00651823\n\t.word 0x08069B05\n\t.word 0x00601021\n\t.L801A6BFC:\n\t.word 0x3C021000\n\t.word 0x00621821\n\t.L801A6C04:\n\t.word 0x1860FFFF\n\t.word 0x00621821\n\t.word 0x00621823\n\t.L801A6C10:\n\t.word 0x00601021\n\t.L801A6C14:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+s32 func_801A6B94(s32 arg0, s32 arg1) {
+    s32 half = arg1 / 2;
+    s32 v = func_801A69AC(-half, half) + arg0;
+
+    if (v >= 0) {
+        while (v > 0xFFFFFFF) {
+            v -= 0x10000000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x10000000;
+        }
+    }
+    return v;
+}
 
 void func_801A6C28(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[0] = func_801A6B94(arg1[0], arg2[0]);
@@ -7324,7 +7338,12 @@ void func_801B3E98(u8 *a0) {
 }
 
 
-__asm__(".globl func_801B3EE4\nfunc_801B3EE4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C0680CE\n\t.word 0x24040004\n\t.word 0x10400007\n\t.word 0x00000000\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x3042FFFB\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801B3F1C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_801B3EE4(u8 *arg0) {
+    if (func_801A0338(4)) {
+        *(u16 *)(arg0 + 0x26) &= ~4;
+        arg0[0x29]++;
+    }
+}
 
 void func_801B3F30(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x50) + 0x80;

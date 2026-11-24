@@ -1290,7 +1290,21 @@ void func_80192C20(s32 *arg0, MATRIX *m) {
     }
 }
 
-__asm__(".globl func_80192CEC\nfunc_80192CEC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x000517C2\n\t.word 0x00451021\n\t.word 0x00021043\n\t.word 0x00022023\n\t.word 0xAFBF0014\n\t.word 0x0C064AC1\n\t.word 0x00402821\n\t.word 0x00501821\n\t.word 0x0460000E\n\t.word 0x3C020FFF\n\t.word 0x3442FFFF\n\t.word 0x0043102A\n\t.word 0x1040000F\n\t.word 0x3C05F000\n\t.word 0x3C040FFF\n\t.word 0x3484FFFF\n\t.word 0x00651821\n\t.L80192D3C:\n\t.word 0x0083102A\n\t.word 0x1440FFFE\n\t.word 0x00651821\n\t.word 0x00651823\n\t.word 0x08064B5B\n\t.word 0x00601021\n\t.L80192D54:\n\t.word 0x3C021000\n\t.word 0x00621821\n\t.L80192D5C:\n\t.word 0x1860FFFF\n\t.word 0x00621821\n\t.word 0x00621823\n\t.L80192D68:\n\t.word 0x00601021\n\t.L80192D6C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+s32 func_80192CEC(s32 arg0, s32 arg1) {
+    s32 half = arg1 / 2;
+    s32 v = func_80192B04(-half, half) + arg0;
+
+    if (v >= 0) {
+        while (v >= 0x10000000) {
+            v -= 0x10000000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x10000000;
+        }
+    }
+    return v;
+}
 
 void func_80192D80(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[0] = func_80192CEC(arg1[0], arg2[0]);

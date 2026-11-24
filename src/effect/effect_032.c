@@ -1647,7 +1647,20 @@ s32 func_801A36D4(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A3774\nfunc_801A3774:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x3C05801A\n\t.word 0x24A52E3C\n\t.word 0x3C06801A\n\t.word 0x24C63F88\n\t.word 0x24070470\n\t.word 0xAFBF001C\n\t.word 0xAFA00010\n\t.word 0x0C068A67\n\t.word 0xAFA00014\n\t.word 0x3C04801E\n\t.word 0x24849430\n\t.word 0x3C05801A\n\t.word 0x24A53450\n\t.word 0x24060088\n\t.word 0x0C0682D3\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+typedef struct {
+    u8 pad024[0x24];
+    s16 unk024;
+    u8 pad026[3];
+    u8 pc;
+} func_801A3774_arg0;
+
+extern u8 D_801A3F88[];
+
+void func_801A3774(func_801A3774_arg0 *arg0) {
+    func_801A299C((EffectEntity *)arg0, (void *)func_801A2E3C, (void *)D_801A3F88, 0x470, 0, 0);
+    effectSpawnTask__b32(&D_801D9430__b32, (void *)func_801A3450, 0x88, arg0);
+    arg0->pc++;
+}
 
 void func_801A37E4(u8* arg0) {
     if (*(s16*)(arg0 + 0x24) == 0x12) {

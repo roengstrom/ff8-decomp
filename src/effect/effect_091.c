@@ -3,6 +3,7 @@
  * @brief Angelo Rush
  */
 #include "common.h"
+#include "game.h"
 #include "effect.h"
 #include "battle.h"
 #include "psxsdk/libc.h"
@@ -362,13 +363,35 @@ void func_801A0788(s16 arg0) {
     }
 }
 
-__asm__(".globl func_801A07F4\nfunc_801A07F4:\n\t.word 0x27BDFFE8\n\t.word 0x2404000B\n\t.word 0xAFBF0014\n\t.word 0x0C0083E1\n\t.word 0xAFB00010\n\t.word 0x2404000B\n\t.word 0x90420001\n\t.word 0x3C10801E\n\t.word 0xA20251D8\n\t.word 0x0C0083E1\n\t.word 0x261051D8\n\t.word 0x90420002\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020001\n\t.word 0x90420003\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020002\n\t.word 0x90420004\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020003\n\t.word 0x90420005\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020004\n\t.word 0x90420006\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020005\n\t.word 0x90420007\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020006\n\t.word 0x90420008\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020007\n\t.word 0x90420009\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020008\n\t.word 0x9042000A\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA2020009\n\t.word 0x9042000B\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000A\n\t.word 0x9042000C\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000B\n\t.word 0x9042000D\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000C\n\t.word 0x9042000E\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000D\n\t.word 0x9042000F\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0xA202000E\n\t.word 0x3C03801E\n\t.word 0x90440010\n\t.word 0x2402000A\n\t.word 0xA2000010\n\t.word 0xAC6251EC\n\t.word 0x3C03801E\n\t.word 0x24020014\n\t.word 0xAC6251F0\n\t.word 0x3C03801E\n\t.word 0x24020003\n\t.word 0xAC6251F4\n\t.word 0xA204000F\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
-
-extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
 extern u8 D_801E51D8[];
 extern s32 D_801E51EC;
 extern s32 D_801E51F0;
 extern s32 D_801E51F4;
+
+void func_801A07F4(void) {
+    D_801E51D8[0] = getMenuString(11)[1];
+    D_801E51D8[1] = getMenuString(11)[2];
+    D_801E51D8[2] = getMenuString(11)[3];
+    D_801E51D8[3] = getMenuString(11)[4];
+    D_801E51D8[4] = getMenuString(11)[5];
+    D_801E51D8[5] = getMenuString(11)[6];
+    D_801E51D8[6] = getMenuString(11)[7];
+    D_801E51D8[7] = getMenuString(11)[8];
+    D_801E51D8[8] = getMenuString(11)[9];
+    D_801E51D8[9] = getMenuString(11)[10];
+    D_801E51D8[10] = getMenuString(11)[11];
+    D_801E51D8[11] = getMenuString(11)[12];
+    D_801E51D8[12] = getMenuString(11)[13];
+    D_801E51D8[13] = getMenuString(11)[14];
+    D_801E51D8[14] = getMenuString(11)[15];
+    D_801E51D8[15] = getMenuString(11)[16];
+    D_801E51D8[16] = 0;
+    D_801E51EC = 10;
+    D_801E51F0 = 20;
+    D_801E51F4 = 3;
+}
+
+extern void *func_8002C56C(void *, void *, s32, s32, u8 *, s32);
 
 void func_801A0944(u32 arg0) {
     u32 *ot = D_800FA5E8->frontOT;
@@ -2306,7 +2329,21 @@ void func_801A69B8(s32 *arg0, MATRIX *m) {
     }
 }
 
-__asm__(".globl func_801A6A84\nfunc_801A6A84:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x000517C2\n\t.word 0x00451021\n\t.word 0x00021043\n\t.word 0x00022023\n\t.word 0xAFBF0014\n\t.word 0x0C069A27\n\t.word 0x00402821\n\t.word 0x00501821\n\t.word 0x0460000E\n\t.word 0x3C020FFF\n\t.word 0x3442FFFF\n\t.word 0x0043102A\n\t.word 0x1040000F\n\t.word 0x3C05F000\n\t.word 0x3C040FFF\n\t.word 0x3484FFFF\n\t.word 0x00651821\n\t.L801A6AD4:\n\t.word 0x0083102A\n\t.word 0x1440FFFE\n\t.word 0x00651821\n\t.word 0x00651823\n\t.word 0x08069AC1\n\t.word 0x00601021\n\t.L801A6AEC:\n\t.word 0x3C021000\n\t.word 0x00621821\n\t.L801A6AF4:\n\t.word 0x1860FFFF\n\t.word 0x00621821\n\t.word 0x00621823\n\t.L801A6B00:\n\t.word 0x00601021\n\t.L801A6B04:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+s32 func_801A6A84(s32 arg0, u32 arg1) {
+    s32 half = (s32) ((arg1 >> 0x1F) + arg1) >> 1;
+    s32 v = func_801A689C(-half, half) + arg0;
+
+    if (v >= 0) {
+        while (v > 0x0FFFFFFF) {
+            v -= 0x10000000;
+        }
+    } else {
+        while (v <= 0) {
+            v += 0x10000000;
+        }
+    }
+    return v;
+}
 
 void func_801A6B18(s32 *arg0, s32 *arg1, s32 *arg2) {
     arg0[0] = func_801A6A84(arg1[0], arg2[0]);
