@@ -3280,7 +3280,10 @@ call:
     func_800C2BD0(slot, *(s16 *)(arg0 + 0x78));
 }
 
-__asm__(".globl func_801A8B10\nfunc_801A8B10:\n\t.word 0x27BDFFE8\n\t.word 0x24020006\n\t.word 0xAFBF0010\n\t.word 0xA4820078\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x9083002D\n\t.word 0x24050006\n\t.word 0x00032080\n\t.word 0x00832021\n\t.word 0x000420C0\n\t.word 0x00832023\n\t.word 0x00042080\n\t.word 0x0C030AF4\n\t.word 0x00822021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_801A8B10(EffectEntity *arg0) {
+    arg0->unk078 = 6;
+    func_800C2BD0(&D_800EF2D0[arg0->unk02D], 6);
+}
 
 extern u8 *D_801A97AC;
 void func_801A8B5C(u8 *arg0) {
@@ -3291,14 +3294,14 @@ void func_801A8B5C(u8 *arg0) {
 }
 ; /* 0x54 */
 
-extern void func_801A8B10(void);
+extern void func_801A8B10(EffectEntity *arg0);
 void func_801A8BB0(EffectEntity *arg0) {
     BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02D];
 
     if (arg0->unk078 == *(u8 *)slot->unk074) {
         return;
     }
-    func_801A8B10();
+    func_801A8B10(arg0);
     arg0->pc++;
 }
 

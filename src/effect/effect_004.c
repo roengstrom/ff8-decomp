@@ -1902,7 +1902,15 @@ void func_801A426C(u8 *a) {
     }
 }
 
-__asm__(".globl func_801A42B0\nfunc_801A42B0:\n\t.word 0x94820050\n\t.word 0x00000000\n\t.word 0x24420300\n\t.word 0xA4820050\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400009\n\t.word 0x24031000\n\t.word 0x94820026\n\t.word 0xA4830050\n\t.word 0x90830029\n\t.word 0x3042FFFD\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A42F4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_801A42B0(u8 *arg0) {
+    *(u16 *)(arg0 + 0x50) += 0x300;
+    if (*(s16 *)(arg0 + 0x50) < 0x1000) {
+        return;
+    }
+    *(u16 *)(arg0 + 0x50) = 0x1000;
+    *(u16 *)(arg0 + 0x26) = (*(u16 *)(arg0 + 0x26) & ~2) | 5;
+    arg0[0x29]++;
+}
 
 void func_801A42FC(void) {
 }

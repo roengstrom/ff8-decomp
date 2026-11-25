@@ -4762,7 +4762,20 @@ s32 func_801AA9AC(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801AAA4C\nfunc_801AAA4C:\n\t.word 0x84840024\n\t.word 0x00000000\n\t.word 0x28820039\n\t.word 0x1040000E\n\t.word 0x00041840\n\t.word 0x00641821\n\t.word 0x00031840\n\t.word 0x3C02801E\n\t.word 0x2442A0E4\n\t.word 0x00621821\n\t.word 0x94640000\n\t.word 0x24020200\n\t.word 0x00441023\n\t.word 0xA4A200AE\n\t.word 0xA4A200AA\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0xA4A200AC\n\t.L801AAA94:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+extern u16 D_801DA0E4__b041[] __asm__("D_801DA0E4");
+
+void func_801AAA4C(u8 *arg0, UnkStruct2BCC *arg1) {
+    s16 idx = *(s16 *)(arg0 + 0x24);
+
+    if (idx < 0x39) {
+        u16 *p = &D_801DA0E4__b041[idx * 3];
+        u16 v = p[0];
+
+        *(u16 *)((u8 *)arg1 + 0xAE) = 0x200 - v;
+        *(u16 *)((u8 *)arg1 + 0xAA) = 0x200 - v;
+        *(u16 *)((u8 *)arg1 + 0xAC) = p[0];
+    }
+}
 
 void func_801AAA9C(u8 *arg0, UnkStruct2BCC *arg1) {
     u8 *slot = (u8 *)&D_800EF2D0[arg0[0x2D]];
