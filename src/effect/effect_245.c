@@ -3378,7 +3378,29 @@ void func_801A9958(void) {
 void func_801A9960(void) {
 }
 
-__asm__(".globl func_801A9968\nfunc_801A9968:\n\t.word 0x3C02801D\n\t.word 0x8C43CF78\n\t.word 0x00000000\n\t.word 0x84620094\n\t.word 0x84640096\n\t.word 0x3C05801D\n\t.word 0xA0600018\n\t.word 0x00021400\n\t.word 0xAC62005C\n\t.word 0x84620098\n\t.word 0x00042400\n\t.word 0xAC640060\n\t.word 0x8CA4CF7C\n\t.word 0x00021400\n\t.word 0x24840002\n\t.word 0xAC620064\n\t.word 0x03E00008\n\t.word 0xACA4CF7C"); /* 0x48 */
+typedef struct {
+    u8 pad[0x18];
+    u8 unk18;
+    u8 pad2[0x43];
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    u8 pad3[0x2C];
+    s16 unk94;
+    s16 unk96;
+    s16 unk98;
+} Entity_801A9968;
+
+void func_801A9968(void) {
+    extern u8 *D_801CCF78;
+    Entity_801A9968 *e = (Entity_801A9968 *)D_801CCF78;
+
+    e->unk18 = 0;
+    e->unk5C = e->unk94 << 16;
+    e->unk60 = e->unk96 << 16;
+    e->unk64 = e->unk98 << 16;
+    D_801CCF7C += 2;
+}
 
 typedef struct {
     u8 pad[0x18];
