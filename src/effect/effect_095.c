@@ -7189,7 +7189,12 @@ s32 func_801A276C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A280C\nfunc_801A280C:\n\t.word 0x2405000A\n\t.word 0x90830029\n\t.word 0x2402FFF0\n\t.word 0xA4850052\n\t.word 0xA4820056\n\t.word 0x24630001\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x20 */
+void func_801A280C(u8 *arg0) {
+    *(s16 *)(arg0 + 0x52) = 10;
+    *(s16 *)(arg0 + 0x56) = -0x10;
+    *(s16 *)(arg0 + 0x52) = 10;
+    arg0[0x29]++;
+}
 
 void func_801A282C(u8 *a0) {
     if (((s32 (*)(void))func_801961D8)() != 0) { *(u16 *)(a0 + 0x26) |= 1; a0[0x29]++; }
