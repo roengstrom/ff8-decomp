@@ -4021,7 +4021,17 @@ void func_8019F67C(void) {
     D_801A75A4 += 0x4;
 }
 
-__asm__(".globl func_8019F6C0\nfunc_8019F6C0:\n\t.word 0x3C02801A\n\t.word 0x3C04801A\n\t.word 0x8C4575A0\n\t.word 0x8C8275A4\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8275A4\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+typedef struct {
+    u8 pad0[0xCA];
+    u16 unkCA;
+} func_8019F6C0_State;
+
+void func_8019F6C0(void) {
+    extern func_8019F6C0_State *D_801A75A0__f6c0 __asm__("D_801A75A0");
+    extern s32 D_801A75A4;
+    D_801A75A0__f6c0->unkCA |= 0x8000;
+    D_801A75A4 += 2;
+}
 
 __asm__(".globl func_8019F6E8\nfunc_8019F6E8:\n\t.word 0x3C02801A\n\t.word 0x3C04801A\n\t.word 0x8C4575A0\n\t.word 0x8C8275A4\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8275A4\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
 

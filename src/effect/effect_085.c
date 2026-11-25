@@ -6545,7 +6545,12 @@ s32 func_801B1294(EffectEntity *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801B1344\nfunc_801B1344:\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x04400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0xA480001C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801B1364:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x28 */
+void func_801B1344(EffectEntity *arg0) {
+    if (arg0->unk024 >= 0) {
+        arg0->pos.vx = 0;
+        arg0->pc++;
+    }
+}
 
 void func_801B136C(u8 *arg0) {
     *(u16 *)(arg0 + 0x1C) += 0x200;

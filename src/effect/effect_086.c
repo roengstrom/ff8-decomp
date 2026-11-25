@@ -3185,7 +3185,18 @@ void func_801A8BD8(void) {
     *(u16 *)(((u8 *)D_801E2820) + 0x164) = 0;
 }
 
-__asm__(".globl func_801A8C0C\nfunc_801A8C0C:\n\t.word 0x3C02801E\n\t.word 0x3C04801E\n\t.word 0x8C432820\n\t.word 0x8C842824\n\t.word 0x8C620100\n\t.word 0x8C840008\n\t.word 0xA4600164\n\t.word 0x00441021\n\t.word 0x03E00008\n\t.word 0xAC620100"); /* 0x28 */
+typedef struct {
+    u8 pad000[8];
+    s32 unk8;
+} func_801A8C0C_arg0;
+
+void func_801A8C0C(void) {
+    UnkStruct *p = D_801E2820;
+    func_801A8C0C_arg0 *q = (func_801A8C0C_arg0 *)D_801E2824;
+
+    p->unk100 += q->unk8;
+    p->unk164 = 0;
+}
 
 void func_801A8C34(void) {
     extern u8 *D_801E2824;
