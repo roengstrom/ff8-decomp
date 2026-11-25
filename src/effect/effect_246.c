@@ -661,7 +661,34 @@ __asm__(".globl func_801A1674\nfunc_801A1674:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 
 __asm__(".globl func_801A16CC\nfunc_801A16CC:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x00803821\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x000213C2\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
 
-__asm__(".globl func_801A16FC\nfunc_801A16FC:\n\t.word 0x3C02801D\n\t.word 0x8C42CF64\n\t.word 0x00000000\n\t.word 0x8C4200AC\n\t.word 0x3C03801D\n\t.word 0x00442821\n\t.word 0x90A20000\n\t.word 0x2463C9F8\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x00000000\n\t.word 0x8CA2000C\n\t.word 0x00042080\n\t.word 0x00A21021\n\t.word 0x00822821\n\t.word 0x8CA30004\n\t.word 0x03E00008\n\t.word 0x00621021"); /* 0x4C */
+typedef struct {
+    u8 pad0[0xC];
+    s32 unkC;
+} func_801A16FC_Entry;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} func_801A16FC_Data;
+
+typedef struct {
+    u8 pad0[0xAC];
+    u8 *unkAC;
+} func_801A16FC_State;
+
+extern func_801A16FC_State *D_801CCF64__16FC __asm__("D_801CCF64");
+extern u32 D_801CC9F8[];
+
+u8 *func_801A16FC(s32 arg0) {
+    u8 *p;
+    u8 *base;
+
+    p = D_801CCF64__16FC->unkAC + arg0;
+    p = (u8 *)D_801CC9F8[*p];
+    base = p + ((func_801A16FC_Entry *)p)->unkC;
+    p = (u8 *)(arg0 * 4 + (s32)base);
+    return (u8 *)(((func_801A16FC_Data *)p)->unk4 + (s32)base);
+}
 
 void func_801A1748(void) {
 }
@@ -675,9 +702,20 @@ void func_801A1758(void) {
 void func_801A1760(void) {
 }
 
-__asm__(".globl func_801A1768\nfunc_801A1768:\n\t.word 0x3C02801D\n\t.word 0x8C42CF64\n\t.word 0x3C03801D\n\t.word 0x8C4200AC\n\t.word 0x2463C9F8\n\t.word 0x00442821\n\t.word 0x90A20000\n\t.word 0x00042080\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x3C02801D\n\t.word 0x8CA3000C\n\t.word 0x8C42CF5C\n\t.word 0x00A31821\n\t.word 0x00832821\n\t.word 0xAC4300FC\n\t.word 0x8CA20004\n\t.word 0x03E00008\n\t.word 0x00431021"); /* 0x50 */
+s32 *func_801A1768(u32 arg0) {
+    extern u8 *D_801CCF5C__1768 __asm__("D_801CCF5C");
+    extern u8 *D_801CCF64__1768 __asm__("D_801CCF64");
+    extern s32 D_801CC9F8__1768[] __asm__("D_801CC9F8");
+    s32 *temp_a1;
+    u32 temp_v1;
 
-s32 *func_801A1768(u32);
+    temp_a1 = (s32 *)(*(u8 **)((u8 *)D_801CCF64__1768 + 0xAC) + arg0);
+    temp_a1 = *(s32 **)(*(u8 *)temp_a1 * 4 + (u8 *)D_801CC9F8__1768);
+    temp_v1 = (u32)temp_a1 + *(s32 *)((u8 *)temp_a1 + 0xC);
+    *(u32 *)((u8 *)D_801CCF5C__1768 + 0xFC) = temp_v1;
+    temp_a1 = (s32 *)(arg0 * 4 + temp_v1);
+    return (s32 *)(*(s32 *)((u8 *)temp_a1 + 4) + temp_v1);
+}
 
 void func_801A17B8(s32 arg0) {
     extern u8 *D_801CCF5C__y6q __asm__("D_801CCF5C");
@@ -4366,17 +4404,17 @@ __asm__(".globl func_801ACEF0\nfunc_801ACEF0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 __asm__(".globl func_801ACF38\nfunc_801ACF38:\n\t.word 0x27BDFFE0\n\t.word 0x3C050080\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x34A58080\n\t.word 0x8E24CF78\n\t.word 0x3C030200\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x3C10801D\n\t.word 0x00431024\n\t.word 0x8E03CF7C\n\t.word 0x00451025\n\t.word 0xAC8200CC\n\t.word 0x84640004\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E23CF78\n\t.word 0x8E04CF7C\n\t.word 0xAC6200D8\n\t.word 0x84820006\n\t.word 0xAC6000BC\n\t.word 0x00021100\n\t.word 0xAC6200B8\n\t.word 0x84840002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x8E02CF7C\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE02CF7C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
 
 void func_801ACFD0(void) {
-    extern s32 func_801A16FC(s16);
+    extern u8 *func_801A16FC(s32);
     extern s32 func_801A1188(s32);
     extern u8 *D_801CCF60;
     extern u8 *D_801CCF78;
-    extern s32 func_801A16FC(s16);
+    extern u8 *func_801A16FC(s32);
     extern s32 func_801A1188(s32);
     register u8 **pp78 asm("s1") = &D_801CCF78;
     register u8 **pp7c asm("s0") = &D_801CCF7C;
     register u8 *p60 asm("v1");
     u8 *p7c = *pp7c;
-    s32 temp;
+    u8 *temp;
 
     *(s32 *)(*pp78 + 0xBC) = 0;
     temp = *(s32 *)(*pp78 + 0xCC) & 0x2FFFFFF;
