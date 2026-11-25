@@ -7524,7 +7524,25 @@ void func_801B2124(u8 *arg0) {
     *(u8 *)(arg0 + 0x29) = *(u8 *)(arg0 + 0x29) + 1;
 }
 
-__asm__(".globl func_801B21EC\nfunc_801B21EC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24051000\n\t.word 0x00003021\n\t.word 0x3C03801F\n\t.word 0xAFBF0014\n\t.word 0x9202002D\n\t.word 0x2463A26C\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00822021\n\t.word 0x8862007B\n\t.word 0x98620078\n\t.word 0x8867007F\n\t.word 0x9867007C\n\t.word 0xA882001F\n\t.word 0xB882001C\n\t.word 0xA8870023\n\t.word 0xB8870020\n\t.word 0x9482001C\n\t.word 0x9483001E\n\t.word 0x24420080\n\t.word 0xA482001C\n\t.word 0x94820020\n\t.word 0x2463FFE0\n\t.word 0xA483001E\n\t.word 0x94830000\n\t.word 0x8487001E\n\t.word 0x2442FEB0\n\t.word 0x3063FFFB\n\t.word 0xA4820020\n\t.word 0x8482001C\n\t.word 0x84880020\n\t.word 0x34630800\n\t.word 0xA4830000\n\t.word 0xAC870058\n\t.word 0xAC820054\n\t.word 0x00A01021\n\t.word 0xAC88005C\n\t.word 0x0C06BB12\n\t.word 0xA60200AC\n\t.word 0x3C04801B\n\t.word 0x248437F0\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xF4 */
+extern u8 D_801B37F0[];
+
+void func_801B21EC(u8 *arg0) {
+    u8 *dst = D_801EA26C;
+    BattleEffectSlot *slot = &D_800EF2D0[arg0[0x2D]];
+
+    slot->pos = *(SVECTOR *)(dst + 0x78);
+    slot->pos.vx += 0x80;
+    slot->pos.vy -= 0x20;
+    slot->pos.vz -= 0x150;
+    slot->flags = (slot->flags & ~BATTLE_SLOT_FLAG_UNK04) | BATTLE_SLOT_FLAG_UNK800;
+    slot->mtx.t[0] = slot->pos.vx;
+    slot->mtx.t[1] = slot->pos.vy;
+    slot->mtx.t[2] = slot->pos.vz;
+    *(u16 *)(arg0 + 0xAC) = 0x1000;
+    func_801AEC48((s16 *)slot, 0x1000, 0);
+    func_800C4764(D_801B37F0, 0, 0x80);
+    arg0[0x29]++;
+}
 
 typedef struct {
     u8 pad0[0x26];
