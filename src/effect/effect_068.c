@@ -3841,7 +3841,9 @@ void func_801AA00C(s32 arg0) {
     __asm__ volatile("" ::: "memory");
 }
 
-__asm__(".globl func_801AA054\nfunc_801AA054:\n\t.word 0x3C03800F\n\t.word 0x2463D148\n\t.word 0x308400FF\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x00431021\n\t.word 0x904200CB\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
+u8 func_801AA054(s32 arg0) {
+    return D_800ED148__aa00c[arg0 & 0xFF].val;
+}
 
 s32 func_801AA084(s32 arg0, s32 arg1) {
     return *(s32 *)((u8 *)&D_801DE3B8 + (arg1 & 0xFF) * 4);
