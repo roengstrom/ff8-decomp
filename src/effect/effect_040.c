@@ -3780,7 +3780,10 @@ void func_801AA07C(s32 a) {
     func_801AA040(p[a & 0xFF][0xCB]);
 }
 
-__asm__(".globl func_801AA0C4\nfunc_801AA0C4:\n\t.word 0x3C03800F\n\t.word 0x2463D148\n\t.word 0x308400FF\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x00431021\n\t.word 0x904200CB\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
+u8 func_801AA0C4(s32 arg0) {
+    u8 (*p)[0xD0] = (u8 (*)[0xD0])&D_800ED148;
+    return p[arg0 & 0xFF][0xCB];
+}
 
 extern s32 D_801DE428;
 
