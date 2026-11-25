@@ -3822,9 +3822,24 @@ void func_801A9FD0(s32 arg0) {
     func_801A9938(base[arg0 & 0xFF], (s32)&D_801D7138);
 }
 
-__asm__(".globl func_801AA00C\nfunc_801AA00C:\n\t.word 0x27BDFFE8\n\t.word 0x3C03800F\n\t.word 0x2463D148\n\t.word 0x308400FF\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x00431021\n\t.word 0xAFBF0010\n\t.word 0x904400CB\n\t.word 0x0C06A810"); /* 0x34 */
+typedef struct {
+    u8 pad[0xCB];
+    u8 val;
+    u8 tail[4];
+} func_801AA00C_Entry;
 
-__asm__(".globl func_801AA040\nfunc_801AA040:\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x14 */
+extern func_801AA00C_Entry D_800ED148__aa00c[] __asm__("D_800ED148");
+extern void func_801AA040(u8) __asm__("func_801AA040");
+
+/* func_801AA040 is the return block shared with its caller. */
+__asm__(".globl func_801AA040\nfunc_801AA040 = func_801AA00C + 0x34");
+
+void func_801AA00C(s32 arg0) {
+    u8 val = D_800ED148__aa00c[arg0 & 0xFF].val;
+
+    func_801AA040(val);
+    __asm__ volatile("" ::: "memory");
+}
 
 __asm__(".globl func_801AA054\nfunc_801AA054:\n\t.word 0x3C03800F\n\t.word 0x2463D148\n\t.word 0x308400FF\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x00021100\n\t.word 0x00431021\n\t.word 0x904200CB\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
 
