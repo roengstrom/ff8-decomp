@@ -14,6 +14,7 @@
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
+void func_801A2A88(u8 *arg0);
 
 
 void *func_80190000(EffectAnimSet *animSet) {
@@ -106,7 +107,6 @@ s32 func_80190288(s32 a) {
 
 void func_801902CC(u8 *arg0) {
     extern void *D_801A3774;
-    extern void func_801A2A88_variant(u8 *) __asm__("func_801A2A88");
     extern void func_801A2A80_stub(u8 *) __asm__("func_801A2A80");
     u8 *q = D_801A3774;
     u16 value;
@@ -115,7 +115,7 @@ void func_801902CC(u8 *arg0) {
     if (*(s16 *)(q + 0x40) != *(s16 *)(q + 0x42)) {
         *(u16 *)(q + 0x40) = *(u16 *)(q + 0x42);
         *(u16 *)(q + 0x46) = 0;
-        func_801A2A88_variant(arg0);
+        func_801A2A88(arg0);
     }
     {
         u8 *r = D_801A3774;
@@ -8081,7 +8081,71 @@ s32 func_801A29B0(u8 *arg0) {
 void func_801A2A80(void) {
 }
 
-__asm__(".globl func_801A2A88\nfunc_801A2A88:\n\t.word 0x3C02801A\n\t.word 0x8C423774\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x94420040\n\t.word 0x00000000\n\t.word 0x2442FFFE\n\t.word 0x00021400\n\t.word 0x00021C03\n\t.word 0x2C620009\n\t.word 0x104000AE\n\t.word 0x00808821\n\t.word 0x3C02801A\n\t.word 0x24423710\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5CDF0\n\t.word 0x3C02801D\n\t.word 0x8C43DD54\n\t.word 0x24020001\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C660128\n\t.word 0x0C06721A\n\t.word 0x2407044C\n\t.word 0x3C04801D\n\t.word 0x24843AA8\n\t.word 0x3C05801A\n\t.word 0x08068B34\n\t.word 0x24A51494\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5CFD4\n\t.word 0x3C02801D\n\t.word 0x8C43DD54\n\t.word 0x24020002\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C66012C\n\t.word 0x0C06721A\n\t.word 0x24070170\n\t.word 0x08068B5D\n\t.word 0x00000000\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5D16C\n\t.word 0x3C02801D\n\t.word 0x8C43DD54\n\t.word 0x24020003\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C660130\n\t.word 0x0C06721A\n\t.word 0x240700B0\n\t.word 0x3C10801D\n\t.word 0x26103AA8\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A51710\n\t.word 0x240600B0\n\t.word 0x0C064497\n\t.word 0x02203821\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A50828\n\t.word 0x240600B0\n\t.word 0x0C064497\n\t.word 0x02203821\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x08068B34\n\t.word 0x24A50BC8\n\t.word 0x3C04801D\n\t.word 0x24843AA8\n\t.word 0x3C05801A\n\t.word 0x08068B34\n\t.word 0x24A52088\n\t.word 0x3C10801D\n\t.word 0x26104198\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A51C48\n\t.word 0x24060058\n\t.word 0x0C064497\n\t.word 0x02203821\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x24A51D74\n\t.word 0x24060058\n\t.word 0x0C064497\n\t.word 0x02203821\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5D6C4\n\t.word 0x3C10801D\n\t.word 0x8E03DD54\n\t.word 0x24020004\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C660134\n\t.word 0x0C06721A\n\t.word 0x2407002C\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5D820\n\t.word 0x8E03DD54\n\t.word 0x24020005\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C660138\n\t.word 0x0C06721A\n\t.word 0x24070194\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5D98C\n\t.word 0x8E03DD54\n\t.word 0x24020006\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C66013C\n\t.word 0x0C06721A\n\t.word 0x24070030\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5DAF8\n\t.word 0x8E03DD54\n\t.word 0x24020007\n\t.word 0xAFA20010\n\t.word 0xAFA00014\n\t.word 0x8C660140\n\t.word 0x0C06721A\n\t.word 0x240701E8\n\t.word 0x08068B5D\n\t.word 0x00000000\n\t.word 0x3C04801D\n\t.word 0x24843AA8\n\t.word 0x3C05801A\n\t.word 0x24A51ED8\n\t.L801A2CD0:\n\t.word 0x240600B0\n\t.word 0x0C064497\n\t.word 0x02203821\n\t.word 0x08068B5D\n\t.word 0x00000000\n\t.word 0x02202021\n\t.word 0x3C05801A\n\t.word 0x24A5F794\n\t.word 0x2402002D\n\t.word 0xAFA20010\n\t.word 0x3C02801D\n\t.word 0x8C43DD54\n\t.word 0x24020002\n\t.word 0xAFA20014\n\t.word 0x8C660108\n\t.word 0x0C066C5B\n\t.word 0x24070004\n\t.word 0x3C10801D\n\t.word 0x2610E1A8\n\t.word 0x02002021\n\t.word 0x3C058019\n\t.word 0x24A52198\n\t.word 0x24060040\n\t.word 0x0C064497\n\t.word 0x02203821\n\t.word 0x02002021\n\t.word 0x3C058019\n\t.word 0x24A52544\n\t.word 0x24060040\n\t.word 0x02203821\n\t.word 0x3C03801D\n\t.word 0x2463DBA4\n\t.word 0xAC430034\n\t.word 0x24030008\n\t.word 0x0C064497\n\t.word 0xA4430038\n\t.word 0x3C03801D\n\t.word 0x2463DBB8\n\t.word 0xAC430034\n\t.word 0x24030009\n\t.word 0xA4430038\n\t.L801A2D74:\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x304 */
+typedef struct {
+    u8 pad000[0x34];
+    void *unk34;
+    s16 unk38;
+} func_801A2A88_Child;
+
+extern u8 D_801CE1A8[];
+extern u8 D_801D3AA8[];
+extern u8 D_801D4198[];
+extern u8 D_801CDBA4[];
+extern u8 D_801CDBB8[];
+
+extern void *const jtbl_801A3710[] __asm__("jtbl_801A3710");
+
+void func_801A2A88(u8 *arg0) {
+    // The table itself lives in the overlay data; anchor the labels so the compiler emits them.
+    static void *const labelAnchor[] __attribute__((section(".discard.jtbl"))) = {
+        &&case0, &&case2, &&case3, &&case5, &&case6, &&case7, &&case8
+    };
+    s32 index = (s16)(*(u16 *)(D_801A3774 + 0x40) - 2);
+    func_801A2A88_Child *child1;
+    func_801A2A88_Child *child2;
+
+    if ((u32)index >= 9) {
+        goto done;
+    }
+    goto *jtbl_801A3710[index];
+case0:
+    func_8019C868(arg0, &func_8019CDF0, D_801CDD54_INIT->unk128, 0x44C, 1, 0);
+    func_8019125C(D_801D3AA8, func_801A1494, 0xB0, arg0);
+    goto done;
+case2:
+    func_8019C868(arg0, &func_8019CFD4, D_801CDD54_INIT->unk12C, 0x170, 2, 0);
+    goto done;
+case3:
+    func_8019C868(arg0, &func_8019D16C, D_801CDD54_INIT->unk130, 0xB0, 3, 0);
+    func_8019125C(D_801D3AA8, func_801A1710, 0xB0, arg0);
+    func_8019125C(D_801D3AA8, func_801A0828, 0xB0, arg0);
+    func_8019125C(D_801D3AA8, func_801A0BC8, 0xB0, arg0);
+    goto done;
+case5:
+    func_8019125C(D_801D3AA8, func_801A2088, 0xB0, arg0);
+    goto done;
+case6:
+    func_8019125C(D_801D4198, func_801A1C48, 0x58, arg0);
+    func_8019125C(D_801D4198, func_801A1D74, 0x58, arg0);
+    func_8019C868(arg0, &func_8019D6C4, D_801CDD54_INIT->unk134, 0x2C, 4, 0);
+    func_8019C868(arg0, &func_8019D820, D_801CDD54_INIT->unk138, 0x194, 5, 0);
+    func_8019C868(arg0, &func_8019D98C, D_801CDD54_INIT->unk13C, 0x30, 6, 0);
+    func_8019C868(arg0, &func_8019DAF8, D_801CDD54_INIT->unk140, 0x1E8, 7, 0);
+    goto done;
+case7:
+    func_8019125C(D_801D3AA8, func_801A1ED8, 0xB0, arg0);
+    goto done;
+case8:
+    func_8019B16C(arg0, &func_8019F794, D_801CDD54_INIT->unk108, 4, 0x2D, 2);
+    child1 = (func_801A2A88_Child *)func_8019125C(D_801CE1A8, func_80192198, 0x40, arg0);
+    child1->unk34 = D_801CDBA4;
+    child1->unk38 = 8;
+    child2 = (func_801A2A88_Child *)func_8019125C(D_801CE1A8, func_80192544, 0x40, arg0);
+    child2->unk34 = D_801CDBB8;
+    child2->unk38 = 9;
+    goto done;
+done:
+}
 
 void func_801A2D8C(u8 *arg0) {
     extern u8 D_801CDDC8[];
