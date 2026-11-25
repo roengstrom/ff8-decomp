@@ -938,7 +938,16 @@ void func_801A2588(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A25C4\nfunc_801A25C4:\n\t.word 0x94820058\n\t.word 0x9483005A\n\t.word 0x2442FFB4\n\t.word 0xA4820058\n\t.word 0x94820062\n\t.word 0x24630040\n\t.word 0xA483005A\n\t.word 0x84830024\n\t.word 0x2442FFDA\n\t.word 0x28630015\n\t.word 0x14600008\n\t.word 0xA4820062\n\t.word 0x24020001\n\t.word 0xA482005C\n\t.word 0x90820029\n\t.word 0x24030010\n\t.word 0xA4830060\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A2610:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
+void func_801A25C4(u8 *arg0) {
+    *(u16 *)(arg0 + 0x58) -= 0x4C;
+    *(u16 *)(arg0 + 0x5A) += 0x40;
+    *(u16 *)(arg0 + 0x62) -= 0x26;
+    if (*(s16 *)(arg0 + 0x24) >= 0x15) {
+        *(u16 *)(arg0 + 0x5C) = 1;
+        *(u16 *)(arg0 + 0x60) = 0x10;
+        arg0[0x29]++;
+    }
+}
 
 extern void func_800BFE1C(void *part);
 

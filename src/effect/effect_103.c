@@ -24,7 +24,14 @@ s32 func_801A0050(u8* arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg3;
 }
 
-__asm__(".globl func_801A0080\nfunc_801A0080:\n\t.word 0x8C85000C\n\t.word 0x00000000\n\t.word 0x8CA30000\n\t.word 0x8C860010\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x24420004\n\t.word 0x00A22821\n\t.word 0xAC85000C\n\t.word 0x8CC30000\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x24420004\n\t.word 0x00C23021\n\t.word 0x00E01021\n\t.word 0x03E00008\n\t.word 0xAC860010"); /* 0x50 */
+s32 func_801A0080(u8* arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u8* temp = *(u8**)(arg0 + 0xC);
+    u8* temp2 = *(u8**)(arg0 + 0x10);
+
+    *(u8**)(arg0 + 0xC) = temp + (*(s32*)temp * 20 + 4);
+    *(u8**)(arg0 + 0x10) = temp2 + (*(s32*)temp2 * 20 + 4);
+    return arg3;
+}
 
 s32 func_801A00D0(u8* arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8* temp = *(u8**)(arg0 + 0xC);
