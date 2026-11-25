@@ -1815,7 +1815,64 @@ void func_801A3130(s32 arg0, s32 arg1, s16 *out) {
     out[1] = (-rcos(arg1) * s) >> 12;
 }
 
-__asm__(".globl func_801A31B4\nfunc_801A31B4:\n\t.word 0x24860018\n\t.word 0x84C70004\n\t.word 0x8C820004\n\t.word 0x00E04021\n\t.word 0x2445FFFF\n\t.L801A31C8:\n\t.word 0x84C30004\n\t.word 0x00000000\n\t.word 0x0068102A\n\t.word 0x10400003\n\t.word 0x00E3102A\n\t.word 0x08068C7C\n\t.word 0x00604021\n\t.L801A31E4:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00603821\n\t.L801A31F0:\n\t.word 0x24A5FFFF\n\t.word 0x14A0FFF4\n\t.word 0x24C60008\n\t.word 0x00E83823\n\t.word 0x8C850004\n\t.word 0x2484000E\n\t.L801A3208:\n\t.word 0x8482FFFE\n\t.word 0x00000000\n\t.word 0x00481023\n\t.word 0x00021300\n\t.word 0x0047001A\n\t.word 0x00001012\n\t.word 0x24A5FFFF\n\t.word 0xA4820000\n\t.word 0x14A0FFF7\n\t.word 0x24840008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+typedef struct {
+    s16 value;
+    s16 out;
+    s16 unk4;
+    s16 unk6;
+} func_801A31B4_Elem;
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 key;
+    s16 unk6;
+} func_801A31B4_Key;
+
+typedef struct {
+    s32 unk000;
+    s32 count;
+    s32 unk008;
+    union {
+        func_801A31B4_Elem values[1];
+        struct {
+            s16 pad[6];
+            func_801A31B4_Key keys[1];
+        } keyView;
+    } data;
+} func_801A31B4_arg0;
+
+void func_801A31B4(func_801A31B4_arg0 *arg0) {
+    func_801A31B4_Key *kp;
+    s16 *outp;
+    s32 min;
+    s32 max;
+    s32 v;
+    s32 i;
+
+    kp = &arg0->data.keyView.keys[0];
+    min = kp->key;
+    max = min;
+    i = arg0->count - 1;
+    do {
+        v = kp->key;
+        if (v < min) {
+            min = v;
+        } else if (max < v) {
+            max = v;
+        }
+        i--;
+        kp++;
+    } while (i != 0);
+    max -= min;
+    i = arg0->count;
+    outp = &arg0->data.values[0].out;
+    do {
+        *outp = ((outp[-1] - min) << 12) / max;
+        outp += 4;
+        i--;
+    } while (i != 0);
+}
 
 extern s32 D_801A8CAC[];
 extern s32 D_801D76F8;
