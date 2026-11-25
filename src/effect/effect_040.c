@@ -3858,7 +3858,14 @@ loop_end:
 
 __asm__(".globl func_801A9DB4\nfunc_801A9DB4:\n\t.word 0x27BDFFA8\n\t.word 0xAFB60050\n\t.word 0x0080B021\n\t.word 0x3C02800F\n\t.word 0x2442D148\n\t.word 0x00161840\n\t.word 0x00761821\n\t.word 0x00031880\n\t.word 0x00761821\n\t.word 0x00031900\n\t.word 0x00621821\n\t.word 0xAFBF0054\n\t.word 0xAFB5004C\n\t.word 0xAFB40048\n\t.word 0xAFB30044\n\t.word 0xAFB20040\n\t.word 0xAFB1003C\n\t.word 0xAFB00038\n\t.word 0x8C62008C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400045\n\t.word 0x00009821\n\t.word 0x27B50010\n\t.word 0x3C02801D\n\t.L801A9E18:\n\t.word 0x24427064\n\t.word 0x24100008\n\t.word 0x26A30020\n\t.L801A9E24:\n\t.word 0xAC620000\n\t.word 0x2610FFFF\n\t.word 0x0601FFFD\n\t.word 0x2463FFFC\n\t.word 0x02C02021\n\t.word 0x0C06A72B\n\t.word 0x02602821\n\t.word 0x00409021\n\t.word 0x12400032\n\t.word 0x00000000\n\t.word 0x0C0083E1\n\t.word 0x26640025\n\t.word 0xAFA20010\n\t.word 0x1A40000D\n\t.word 0x00008021\n\t.word 0x3C02801E\n\t.word 0x2454E450\n\t.word 0x26B10004\n\t.L801A9E6C:\n\t.word 0x02141021\n\t.word 0x90440000\n\t.word 0x26100001\n\t.word 0x0C0083E1\n\t.word 0x24840065\n\t.word 0xAE220000\n\t.word 0x0212102A\n\t.word 0x1440FFF8\n\t.word 0x26310004\n\t.L801A9E90:\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x24100002\n\t.word 0x8FA40010\n\t.word 0x90450000\n\t.word 0x8FA60014\n\t.word 0x0C02C092\n\t.word 0x26B20008\n\t.word 0x00408821\n\t.L801A9EB4:\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x02202021\n\t.word 0x8E460000\n\t.word 0x26520004\n\t.word 0x90450000\n\t.word 0x0C02C092\n\t.word 0x26100001\n\t.word 0x00408821\n\t.word 0x2A020009\n\t.word 0x1440FFF5\n\t.word 0x00000000\n\t.word 0x0C02C0AB\n\t.word 0x02202021\n\t.word 0x3C06801E\n\t.word 0x3C03801E\n\t.word 0x8CC5E448\n\t.word 0x2463E428\n\t.word 0x00052080\n\t.word 0x24A50001\n\t.word 0x00832021\n\t.word 0xAC820000\n\t.word 0xACC5E448\n\t.L801A9F10:\n\t.word 0x26730001\n\t.word 0x2A620005\n\t.word 0x1440FFBF\n\t.word 0x3C02801D\n\t.L801A9F20:\n\t.word 0x8FBF0054\n\t.word 0x8FB60050\n\t.word 0x8FB5004C\n\t.word 0x8FB40048\n\t.word 0x8FB30044\n\t.word 0x8FB20040\n\t.word 0x8FB1003C\n\t.word 0x8FB00038\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x198 */
 
-__asm__(".globl func_801A9F4C\nfunc_801A9F4C:\n\t.word 0x00803821\n\t.word 0x28E20003\n\t.word 0x1440001A\n\t.word 0x3C02800F\n\t.word 0x2448E9E8\n\t.word 0x24E3FFFD\n\t.word 0x000310C0\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00481021\n\t.word 0x904200B0\n\t.word 0x00000000\n\t.word 0x1040000F\n\t.word 0x3C06801E\n\t.word 0x3C02801E\n\t.word 0x2442E428\n\t.word 0x8CC4E448\n\t.word 0x2503FFDB\n\t.word 0x00042880\n\t.word 0x24840001\n\t.word 0x00A22821\n\t.word 0x000710C0\n\t.word 0x00471021\n\t.word 0x000210C0\n\t.word 0x00471023\n\t.word 0x00431021\n\t.word 0xACA20000\n\t.word 0xACC4E448\n\t.L801A9FC0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
+extern u8 *D_801DE428[];
+extern s32 D_801DE448;
+
+void func_801A9F4C(s32 arg0) {
+    if (arg0 >= 3 && D_800EE9E8.subEntries[arg0 - 3].unk10) {
+        D_801DE428[D_801DE448++] = &D_800EE9E8.subEntries[arg0 - 3].unk10;
+    }
+}
 
 __asm__(".globl func_801A9FC8\nfunc_801A9FC8:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x309000FF\n\t.word 0x02002021\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0xAFBF0018\n\t.word 0x0C06A66D\n\t.word 0xAE20E448\n\t.word 0x02002021\n\t.word 0x3C03801E\n\t.word 0x8E26E448\n\t.word 0x2463E428\n\t.word 0x00062880\n\t.word 0x24C60001\n\t.word 0x00A32821\n\t.word 0xACA20000\n\t.word 0x0C06A6D0\n\t.word 0xAE26E448\n\t.word 0x0C06A76D\n\t.word 0x02002021\n\t.word 0x0C06A7D3\n\t.word 0x02002021\n\t.word 0x9222E448\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
 
@@ -3882,8 +3889,6 @@ u8 func_801AA0C4(s32 arg0) {
     u8 (*p)[0xD0] = (u8 (*)[0xD0])&D_800ED148;
     return p[arg0 & 0xFF][0xCB];
 }
-
-extern s32 D_801DE428;
 
 s32 func_801AA0F4(s32 arg0, s32 arg1) {
     return *(s32 *)((u8 *)&D_801DE428 + (arg1 & 0xFF) * 4);

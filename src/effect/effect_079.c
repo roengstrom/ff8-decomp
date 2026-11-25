@@ -7308,7 +7308,40 @@ void func_801B1A20(u8 *arg0, void *arg1) {
     memcpy(bytes + 0x1C, savedPos, 8);
 }
 
-__asm__(".globl func_801B1B94\nfunc_801B1B94:\n\t.word 0x9083002C\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431821\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x34420800\n\t.word 0xA4620000\n\t.word 0x94820024\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400002\n\t.word 0x240200FF\n\t.word 0x24020040\n\t.L801B1BE4:\n\t.word 0xA062002A\n\t.word 0xA0620029\n\t.word 0xA0620028\n\t.word 0x848200AE\n\t.word 0x00000000\n\t.word 0x28421000\n\t.word 0x14400002\n\t.word 0x24021000\n\t.word 0xA48200AE\n\t.L801B1C08:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
+typedef struct {
+    u8 pad0[0x24];
+    u16 unk24;
+    u8 pad26[0x2C - 0x26];
+    u8 unk2C;
+    u8 pad2D[0xAE - 0x2D];
+    u16 unkAE;
+} func_801B1B94_arg0;
+
+typedef struct {
+    u16 flags;
+    u8 pad2[0x28 - 0x2];
+    u8 unk28;
+    u8 unk29;
+    u8 unk2A;
+    u8 pad2B[0x9C - 0x2B];
+} func_801B1B94_slot;
+
+#define BATTLE_SLOT_FLAG_UNK800 0x800
+
+void func_801B1B94(func_801B1B94_arg0 *arg0) {
+    // The byte view keeps the original's three separate packed color stores.
+    func_801B1B94_slot *slot = (func_801B1B94_slot *)&D_800EF2D0[arg0->unk2C];
+
+    slot->flags |= BATTLE_SLOT_FLAG_UNK800;
+    if (!(arg0->unk24 & 1)) {
+        slot->unk28 = slot->unk29 = slot->unk2A = 0x40;
+    } else {
+        slot->unk28 = slot->unk29 = slot->unk2A = 0xFF;
+    }
+    if ((s16)arg0->unkAE >= 0x1000) {
+        arg0->unkAE = 0x1000;
+    }
+}
 
 extern u8 D_801EA26C[];
 
