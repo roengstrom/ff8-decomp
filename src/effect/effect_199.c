@@ -153,7 +153,18 @@ s16 func_80190598(s16 **arg0) {
     return v;
 }
 
-__asm__(".globl func_801905CC\nfunc_801905CC:\n\t.word 0x3C03801A\n\t.word 0x8C820000\n\t.word 0x8C638E68\n\t.word 0x84460000\n\t.word 0x00000000\n\t.word 0x00C30018\n\t.word 0x24420002\n\t.word 0x00003812\n\t.word 0xA4A70000\n\t.word 0xAC820000\n\t.word 0x94430000\n\t.word 0x00000000\n\t.word 0xA4A30002\n\t.word 0x24430002\n\t.word 0xAC830000\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xA4A30004\n\t.word 0x03E00008\n\t.word 0xAC820000"); /* 0x50 */
+extern s32 D_80198E68;
+void func_801905CC(s16 **arg0, s16 *arg1) {
+    s16 *p = *arg0;
+
+    arg1[0] = p[0] * D_80198E68;
+    ++p;
+    *arg0 = p;
+    arg1[1] = *(u16 *)p;
+    *arg0 = p + 1;
+    arg1[2] = *(u16 *)(p + 1);
+    *arg0 = p + 2;
+}
 
 extern s32 rsin(s32);
 
@@ -194,7 +205,6 @@ __asm__(".section .rodata\n\t.align 3\n\tjtbl_80194600:\n\t.word .L8019082C\n\t.
 
 extern void func_80190714(void);
 extern u16 D_80198C24;
-extern s32 D_80198E68;
 extern void *func_800B2A84__init(s32, s32) __asm__("func_800B2A84");
 
 void func_801915F4(s32 arg0, s32 arg1, s32 arg2) {
