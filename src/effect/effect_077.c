@@ -758,9 +758,20 @@ void func_801A17B8(void) {
 void func_801A17C0(void) {
 }
 
-__asm__(".globl func_801A17C8\nfunc_801A17C8:\n\t.word 0x3C02801C\n\t.word 0x8C427418\n\t.word 0x3C03801C\n\t.word 0x8C4200AC\n\t.word 0x24636EAC\n\t.word 0x00442821\n\t.word 0x90A20000\n\t.word 0x00042080\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C450000\n\t.word 0x3C02801C\n\t.word 0x8CA3000C\n\t.word 0x8C427410\n\t.word 0x00A31821\n\t.word 0x00832821\n\t.word 0xAC4300FC\n\t.word 0x8CA20004\n\t.word 0x03E00008\n\t.word 0x00431021"); /* 0x50 */
+s32 *func_801A17C8(u32 arg0) {
+    extern u8 *D_801C7410__17C8 __asm__("D_801C7410");
+    extern u8 *D_801C7418__17C8 __asm__("D_801C7418");
+    extern u32 D_801C6EAC__17C8[] __asm__("D_801C6EAC");
+    s32 *temp_a1;
+    u32 temp_v1;
 
-s32 *func_801A17C8(u32);
+    temp_a1 = (s32 *)(*(u8 **)((u8 *)D_801C7418__17C8 + 0xAC) + arg0);
+    temp_a1 = *(s32 **)(*(u8 *)temp_a1 * 4 + (u8 *)D_801C6EAC__17C8);
+    temp_v1 = (u32)temp_a1 + *(s32 *)((u8 *)temp_a1 + 0xC);
+    *(u32 *)((u8 *)D_801C7410__17C8 + 0xFC) = temp_v1;
+    temp_a1 = (s32 *)(arg0 * 4 + temp_v1);
+    return (s32 *)(*(s32 *)((u8 *)temp_a1 + 4) + temp_v1);
+}
 
 void func_801A1818(s32 arg0) {
     extern u8 *D_801C742C__b2_1818_p __asm__("D_801C742C");
