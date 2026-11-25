@@ -2719,7 +2719,18 @@ void func_8019B898(void) {
     } else *p += 6;
 }
 
-__asm__(".globl func_8019B8F8\nfunc_8019B8F8:\n\t.word 0x3C03801A\n\t.word 0x3C04801A\n\t.word 0x8C8275A4\n\t.word 0x8C6575A0\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC8275A4\n\t.word 0x03E00008\n\t.word 0xA4A30012"); /* 0x24 */
+typedef struct { u8 pad[2]; u16 unk2; } func_8019B8F8_Script;
+typedef struct { u8 pad[0x12]; u16 unk12; } func_8019B8F8_State;
+
+extern func_8019B8F8_Script *D_801A75A4__b8f8 __asm__("D_801A75A4");
+extern func_8019B8F8_State *D_801A75A0__b8f8 __asm__("D_801A75A0");
+
+void func_8019B8F8(void) {
+    func_8019B8F8_State *s = D_801A75A0__b8f8;
+    u16 v = D_801A75A4__b8f8->unk2;
+    D_801A75A4__b8f8++;
+    s->unk12 = v;
+}
 
 void func_8019B91C(void) {
     u8 *p = D_801A75A0;

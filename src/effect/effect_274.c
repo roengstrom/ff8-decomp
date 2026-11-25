@@ -1830,7 +1830,12 @@ noAnimKey:
 }
 
 
-__asm__(".globl func_801A32B4\nfunc_801A32B4:\n\t.word 0x00051840\n\t.word 0x8C820064\n\t.word 0x00651821\n\t.word 0x8C420000\n\t.word 0x00031900\n\t.word 0x00431021\n\t.word 0x03E00008\n\t.word 0x24420020"); /* 0x20 */
+u8 *func_801A32B4(u8 *arg0, s32 arg1) {
+    u8 *base;
+
+    base = **(u8 ***)(arg0 + 0x64);
+    return base + arg1 * 0x30 + 0x20;
+}
 
 extern s16 D_801D3A80;
 extern u8 D_801D3A7C[];
