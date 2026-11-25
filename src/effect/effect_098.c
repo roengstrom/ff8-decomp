@@ -6666,7 +6666,22 @@ void func_8019EAD4(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     ((void (*)(u8 *, u8 *, u16))func_8019E438)(v0, arg2, arg3);
 }
 
-__asm__(".globl func_8019EB2C\nfunc_8019EB2C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801A\n\t.word 0x8E040A44\n\t.word 0xAFBF0014\n\t.word 0x0C064631\n\t.word 0x24050054\n\t.word 0x8E020A44\n\t.word 0x24030800\n\t.word 0x24440008\n\t.word 0xA4400000\n\t.word 0xA4400002\n\t.word 0x0C06463F\n\t.word 0xA4430004\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+typedef struct {
+    u16 unk00;
+    u16 unk02;
+    u16 unk04;
+    u16 unk06;
+    u16 unk08[3];
+    u8 pad0E[0x54 - 0x0E];
+} func_8019EB2C_state;
+
+void func_8019EB2C(void) {
+    func_801918C4((s32 *)D_801A0A44, 0x54);
+    ((func_8019EB2C_state *)D_801A0A44)->unk00 = 0;
+    ((func_8019EB2C_state *)D_801A0A44)->unk02 = 0;
+    ((func_8019EB2C_state *)D_801A0A44)->unk04 = 0x800;
+    func_801918FC(((func_8019EB2C_state *)D_801A0A44)->unk08);
+}
 
 extern void func_8019DBE4__eb78(u8 *, u8 *, s32) __asm__("func_8019DBE4");
 extern u8 D_801CA1FC__eb78[] __asm__("D_801CA1FC");

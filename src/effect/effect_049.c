@@ -3203,7 +3203,13 @@ void func_801A888C(Arg *arg0) {
     func_801A7B50();
 }
 
-__asm__(".globl func_801A88F4\nfunc_801A88F4:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x84820024\n\t.word 0x00000000\n\t.word 0x28420039\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A8920:\n\t.word 0x0C06A18A\n\t.word 0x24050005\n\t.word 0x0C069ED4\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_801A88F4(EffectEntity *arg0) {
+    if (arg0->unk024 >= 0x39) {
+        arg0->pc++;
+    }
+    func_801A8628((s32)arg0, 5);
+    func_801A7B50();
+}
 
 
 void func_801A8940(Arg *arg0) {

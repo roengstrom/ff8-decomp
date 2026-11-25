@@ -6269,7 +6269,16 @@ void func_8019E660(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     ((void (*)(u8 *, u8 *, u16))func_8019DFC4)(v0, arg2, arg3);
 }
 
-__asm__(".globl func_8019E6B8\nfunc_8019E6B8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801A\n\t.word 0x8E04053C\n\t.word 0xAFBF0014\n\t.word 0x0C064631\n\t.word 0x24050054\n\t.word 0x8E02053C\n\t.word 0x24030800\n\t.word 0x24440008\n\t.word 0xA4400000\n\t.word 0xA4400002\n\t.word 0x0C06463F\n\t.word 0xA4430004\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+void func_8019E6B8(u8 *arg0) {
+    u8 *p;
+
+    func_801918C4(D_801A053C, 0x54);
+    p = D_801A053C;
+    *(u16 *)p = 0;
+    *(u16 *)(p + 2) = 0;
+    *(u16 *)(p + 4) = 0x800;
+    func_801918FC((u16 *)(p + 8));
+}
 
 extern void func_8019D770__e704(u8 *, u8 *, s32) __asm__("func_8019D770");
 extern u8 D_801C9C2C[] __asm__("D_801C9C2C");

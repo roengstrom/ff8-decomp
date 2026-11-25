@@ -179,7 +179,18 @@ void func_801A073C(MATRIX *m, s32 angle) {
     func_800B36B8(sizeof(EffectRotScratch));
 }
 
-__asm__(".globl func_801A08C8\nfunc_801A08C8:\n\t.word 0x00801821\n\t.word 0x00042400\n\t.word 0x00042403\n\t.word 0x2882000C\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0806823D\n\t.word 0x2403000B\n\t.L801A08E8:\n\t.word 0x04810003\n\t.word 0x00031C00\n\t.word 0x00001821\n\t.L801A08F4:\n\t.word 0x00031C00\n\t.L801A08F8:\n\t.word 0x3C02801C\n\t.word 0x24427C54\n\t.word 0x00031BC3\n\t.word 0x00621821\n\t.word 0x84620000\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x4C */
+extern s16 D_801C7C54[];
+
+s16 func_801A08C8(s16 arg0) {
+    s16 v = arg0;
+
+    if (arg0 >= 12) {
+        v = 11;
+    } else if (arg0 < 0) {
+        v = 0;
+    }
+    return D_801C7C54[v];
+}
 
 void func_801A0914(u8 *arg0, s16 arg1, s16 arg2) {
     s32 rem = rand() % arg1;
