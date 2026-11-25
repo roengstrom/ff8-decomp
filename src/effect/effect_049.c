@@ -3421,7 +3421,27 @@ s32 func_801A8F2C(u8 *arg0) {
 void func_801A8FE4(void) {
 }
 
-__asm__(".globl func_801A8FEC\nfunc_801A8FEC:\n\t.word 0x3C02801B\n\t.word 0x8C4297AC\n\t.word 0x27BDFFD8\n\t.word 0xAFB20020\n\t.word 0xAFBF0024\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x84500040\n\t.word 0x24020001\n\t.word 0x1602004A\n\t.word 0x00809021\n\t.word 0x3C04801D\n\t.word 0x24843ACC\n\t.word 0x3C05801B\n\t.word 0x24A589C4\n\t.word 0x24060080\n\t.word 0x0C06847F\n\t.word 0x02403821\n\t.word 0x02402021\n\t.word 0x3C05801A\n\t.word 0x24A57828\n\t.word 0x3C06801D\n\t.word 0x24C6465C\n\t.word 0x240702D4\n\t.word 0xAFA00010\n\t.word 0x0C069CF9\n\t.word 0xAFA00014\n\t.word 0x02402021\n\t.word 0x3C05801A\n\t.word 0x24A579D4\n\t.word 0x3C06801D\n\t.word 0x24C6792C\n\t.word 0x240702C8\n\t.word 0x24030003\n\t.word 0xA043002C\n\t.word 0xAFB00010\n\t.word 0x0C069CF9\n\t.word 0xAFA00014\n\t.word 0x24030004\n\t.word 0xA043002C\n\t.word 0x9243002A\n\t.word 0x8E44000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x8C830004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x00000000\n\t.word 0x10400022\n\t.word 0x00008021\n\t.word 0x02008821\n\t.L801A90BC:\n\t.word 0x3C04801D\n\t.word 0x24843ACC\n\t.word 0x3C05801B\n\t.word 0x24A58D58\n\t.word 0x24060080\n\t.word 0x0C06847F\n\t.word 0x02403821\n\t.word 0x9244002A\n\t.word 0x8E45000C\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x8CA40004\n\t.word 0x00031880\n\t.word 0x00641821\n\t.word 0x8C630008\n\t.word 0x00000000\n\t.word 0x02231821\n\t.word 0x90630000\n\t.word 0xA050002B\n\t.word 0xA043002D\n\t.word 0x9244002A\n\t.word 0x8E43000C\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x8C630004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x90420010\n\t.word 0x26100001\n\t.word 0x0202102A\n\t.word 0x1440FFE1\n\t.word 0x26310018\n\t.L801A913C:\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x16C */
+extern s32 D_801D465C __asm__("D_801D465C");
+extern s32 D_801D792C __asm__("D_801D792C");
+
+void func_801A8FEC(u8 *arg0) {
+    s16 value;
+    s32 i;
+    u8 *child;
+
+    value = *(s16 *)(D_801A97AC + 0x40);
+    if (value == 1) {
+        spawn__b049(D_801D8AE0__b049, func_801A89C4, 0x80, arg0);
+        func_801A73E4(arg0, func_801A7828, (s32)&D_801D465C, 0x2D4, 0, 0)[0x2C] = 3;
+        func_801A73E4(arg0, func_801A79D4, (s32)&D_801D792C, 0x2C8, value, 0)[0x2C] = 4;
+        for (i = 0; i < ((EffectEntity *)arg0)->animSet->anims[((EffectEntity *)arg0)->unk02A].unk010; i++) {
+            child = spawn__b049(D_801D8AE0__b049, func_801A8D58, 0x80, arg0);
+            child[0x2D] =
+                ((EffectEntity *)arg0)->animSet->anims[((EffectEntity *)arg0)->unk02A].parts[i].unk000;
+            child[0x2B] = i;
+        }
+    }
+}
 
 extern void func_801A7A74(u8*);
 extern void func_801A11FC(u8*, void*, s32, u8*);
