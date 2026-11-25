@@ -1005,9 +1005,31 @@ void func_801A70BC(void) {
 
 __asm__(".globl func_801A7168\nfunc_801A7168:\n\t.word 0x3C05801C\n\t.word 0x8CA43C48\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90830003\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x1462000D\n\t.word 0x00000000\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x90820002\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x90820001\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00001021\n\t.L801A71BC:\n\t.word 0x0C069C2F\n\t.word 0x00000000\n\t.word 0x08069C78\n\t.word 0x24020001\n\t.L801A71CC:\n\t.word 0xA0800004\n\t.word 0xA0800003\n\t.word 0x8CA43C48\n\t.word 0x24030001\n\t.word 0xA0830002\n\t.L801A71E0:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
 
-__asm__(".globl func_801A71F0\nfunc_801A71F0:\n\t.word 0x3C02801C\n\t.word 0x8C433C48\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x0082102A\n\t.word 0x10400009\n\t.word 0x00008021\n\t.word 0x90620002\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801C\n\t.word 0x90620001\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.L801A7238:\n\t.word 0x3C02801C\n\t.L801A723C:\n\t.word 0x8C423C48\n\t.word 0x00000000\n\t.word 0x90430004\n\t.word 0x24820001\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.L801A7258:\n\t.word 0x24100001\n\t.L801A725C:\n\t.word 0x16000004\n\t.word 0x02001021\n\t.word 0x0C069C2F\n\t.word 0x00000000\n\t.word 0x02001021\n\t.L801A7270:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+s32 func_801A71F0(s32 arg0) {
+    s32 flag = 0;
 
-__asm__(".globl func_801A7284\nfunc_801A7284:\n\t.word 0x3C02801C\n\t.word 0x8C433C48\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x0082102A\n\t.word 0x10400009\n\t.word 0x00008021\n\t.word 0x90620002\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801C\n\t.word 0x90620001\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.L801A72CC:\n\t.word 0x3C02801C\n\t.L801A72D0:\n\t.word 0x8C423C48\n\t.word 0x00000000\n\t.word 0x90430004\n\t.word 0x24820001\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.L801A72EC:\n\t.word 0x24100001\n\t.L801A72F0:\n\t.word 0x16000004\n\t.word 0x02001021\n\t.word 0x0C069C2F\n\t.word 0x00000000\n\t.word 0x02001021\n\t.L801A7304:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+    if (((arg0 < D_801C3C48[4]) && (D_801C3C48[2] != 0) && (D_801C3C48[1] == 0)) ||
+        ((arg0 + 1) < D_801C3C48[4])) {
+        flag = 1;
+    }
+    if (flag == 0) {
+        func_801A70BC();
+    }
+    return flag;
+}
+
+s32 func_801A7284(s32 arg0) {
+    s32 flag = 0;
+
+    if (((arg0 < D_801C3C48[4]) && (D_801C3C48[2] != 0) && (D_801C3C48[1] == 0)) ||
+        ((arg0 + 1) < D_801C3C48[4])) {
+        flag = 1;
+    }
+    if (flag == 0) {
+        func_801A70BC();
+    }
+    return flag;
+}
 
 typedef struct {
     u8 pad0[0x64];
