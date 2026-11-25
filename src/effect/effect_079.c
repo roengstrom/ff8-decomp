@@ -6177,7 +6177,19 @@ void func_801AE0A0(void) {
     *(u16 *)(((u8 *)D_801DE2D8) + 0x164) = 0;
 }
 
-__asm__(".globl func_801AE0D4\nfunc_801AE0D4:\n\t.word 0x3C02801E\n\t.word 0x3C04801E\n\t.word 0x8C43E2D8\n\t.word 0x8C84E2DC\n\t.word 0x8C620100\n\t.word 0x8C840008\n\t.word 0xA4600164\n\t.word 0x00441021\n\t.word 0x03E00008\n\t.word 0xAC620100"); /* 0x28 */
+typedef struct {
+    u8 pad000[8];
+    s32 unk8;
+} func_801AE0D4_arg0;
+extern func_801AE0D4_arg0 *func_801AE0D4_src __asm__("D_801DE2DC");
+
+void func_801AE0D4(void) {
+    UnkStruct *p = D_801DE2D8;
+    func_801AE0D4_arg0 *q = func_801AE0D4_src;
+
+    p->unk100 += q->unk8;
+    p->unk164 = 0;
+}
 
 void func_801AE0FC(void) {
     extern u8 *D_801DE2DC;
