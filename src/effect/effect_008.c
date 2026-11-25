@@ -6916,7 +6916,21 @@ void func_801B1ACC(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801B1B8C\nfunc_801B1B8C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x26020114\n\t.word 0xAFBF0014\n\t.word 0xAE020060\n\t.word 0x3C02801B\n\t.word 0x8C43376C\n\t.word 0x00000000\n\t.word 0x00601021\n\t.word 0x88650003\n\t.word 0x98650000\n\t.word 0x88660007\n\t.word 0x98660004\n\t.word 0xAA05004F\n\t.word 0xBA05004C\n\t.word 0xAA060053\n\t.word 0xBA060050\n\t.word 0x9443004A\n\t.word 0x24021000\n\t.word 0x00002821\n\t.word 0xAE02011C\n\t.word 0xAE020118\n\t.word 0xAE020114\n\t.word 0x0C06BFA5\n\t.word 0xA603003E\n\t.word 0x0C06C698\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+typedef struct { u32 a, b; } __attribute__((packed)) func_801B1B8C_Pair;
+extern func_801B1B8C_Pair *source_801B1B8C __asm__("D_801B376C");
+extern void func_801B1A60(u8 *);
+
+void func_801B1B8C(u8 *arg0) {
+    *(u8 **)(arg0 + 0x60) = arg0 + 0x114;
+    *(func_801B1B8C_Pair *)(arg0 + 0x4C) = *source_801B1B8C;
+    *(u16 *)(arg0 + 0x3E) = ((View008 *)source_801B1B8C)->unk4A;
+    *(u32 *)(arg0 + 0x11C) = 0x1000;
+    *(u32 *)(arg0 + 0x118) = 0x1000;
+    *(u32 *)(arg0 + 0x114) = 0x1000;
+    func_801AFE94(arg0, 0);
+    func_801B1A60(arg0);
+    arg0[0x29]++;
+}
 
 void func_801B1C20(u8 *arg0) {
     extern u8 D_801E9A9C[];
