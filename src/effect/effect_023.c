@@ -6007,11 +6007,46 @@ s32 func_801AE948(EffectEntity *entity) {
     return 0;
 }
 
-__asm__(".globl func_801AE9E0\nfunc_801AE9E0:\n\t.word 0x27BDFFA8\n\t.word 0x00802821\n\t.word 0x27A40010\n\t.word 0x3C03800F\n\t.word 0xAFBF0054\n\t.word 0xAFB40050\n\t.word 0xAFB3004C\n\t.word 0xAFB20048\n\t.word 0xAFB10044\n\t.word 0xAFB00040\n\t.word 0x90A2002C\n\t.word 0x2463F2D0\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x90A2002D\n\t.word 0x02038021\n\t.word 0x00028880\n\t.word 0x02228821\n\t.word 0x001188C0\n\t.word 0x02228823\n\t.word 0x00118880\n\t.word 0x0C0682F6\n\t.word 0x02238821\n\t.word 0x8605000E\n\t.word 0x0C068368\n\t.word 0x27A40010\n\t.word 0x27A40010\n\t.word 0x27B20030\n\t.word 0x02402821\n\t.word 0x02403021\n\t.word 0x2414F200\n\t.word 0x2402FC00\n\t.word 0xA7A00030\n\t.word 0xA7B40032\n\t.word 0x0C010135\n\t.word 0xA7A20034\n\t.word 0x3C13801E\n\t.word 0x8E628754\n\t.word 0x00000000\n\t.word 0x00403821\n\t.word 0x8A03001F\n\t.word 0x9A03001C\n\t.word 0x8A040023\n\t.word 0x9A040020\n\t.word 0xA8430023\n\t.word 0xB8430020\n\t.word 0xA8440027\n\t.word 0xB8440024\n\t.word 0x94E20020\n\t.word 0x97A30030\n\t.word 0x27A40010\n\t.word 0x00431021\n\t.word 0xA4E20020\n\t.word 0x94E20022\n\t.word 0x97A30032\n\t.word 0x02402821\n\t.word 0x00431021\n\t.word 0xA4E20022\n\t.word 0x94E20024\n\t.word 0x97A30034\n\t.word 0x00A03021\n\t.word 0x00431021\n\t.word 0xA4E20024\n\t.word 0x2402F688\n\t.word 0xA7A00030\n\t.word 0xA7B40032\n\t.word 0x0C010135\n\t.word 0xA7A20034\n\t.word 0x8E628754\n\t.word 0x00000000\n\t.word 0x00403821\n\t.word 0x8A03001F\n\t.word 0x9A03001C\n\t.word 0x8A040023\n\t.word 0x9A040020\n\t.word 0xA843002B\n\t.word 0xB8430028\n\t.word 0xA844002F\n\t.word 0xB844002C\n\t.word 0x94E20028\n\t.word 0x97A30030\n\t.word 0x02202021\n\t.word 0x00431021\n\t.word 0xA4E20028\n\t.word 0x94E2002A\n\t.word 0x97A30032\n\t.word 0x240500F0\n\t.word 0x00431021\n\t.word 0xA4E2002A\n\t.word 0x94E2002C\n\t.word 0x97A30034\n\t.word 0x00003021\n\t.word 0x00431021\n\t.word 0xA4E2002C\n\t.word 0x0C02CE58\n\t.word 0x24E70030\n\t.word 0x8E648754\n\t.word 0x00000000\n\t.word 0x24850028\n\t.word 0x0C06847D\n\t.word 0x24860030\n\t.word 0x8FBF0054\n\t.word 0x8FB40050\n\t.word 0x8FB3004C\n\t.word 0x8FB20048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1C4 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8_801AE9E0;
+typedef struct {
+    MATRIX m;
+    SVECTOR v;
+    u8 pad[8]; // frame space needed for the original stack layout
+} Work_801AE9E0;
+
+void func_801AE9E0(EffectEntity *arg0) {
+    Work_801AE9E0 sp10;
+    BattleEffectSlot *slot = &D_800EF2D0[arg0->unk02C];
+    BattleEffectSlot *slot2 = &D_800EF2D0[arg0->unk02D];
+
+    func_801A0BD8((u16 *)&sp10.m);
+    func_801A0DA0(&sp10.m, slot->facing);
+    sp10.v.vx = 0;
+    sp10.v.vy = -3584;
+    sp10.v.vz = -1024;
+    ApplyMatrixSV(&sp10.m, &sp10.v, &sp10.v);
+    *(Unaligned8_801AE9E0 *)(D_801D8754 + 0x20) = *(Unaligned8_801AE9E0 *)((u8 *)slot + 0x1C);
+    *(u16 *)(D_801D8754 + 0x20) += sp10.v.vx;
+    *(u16 *)(D_801D8754 + 0x22) += sp10.v.vy;
+    *(u16 *)(D_801D8754 + 0x24) += sp10.v.vz;
+    sp10.v.vx = 0;
+    sp10.v.vy = -3584;
+    sp10.v.vz = -2424;
+    ApplyMatrixSV(&sp10.m, &sp10.v, &sp10.v);
+    *(Unaligned8_801AE9E0 *)(D_801D8754 + 0x28) = *(Unaligned8_801AE9E0 *)((u8 *)slot + 0x1C);
+    *(u16 *)(D_801D8754 + 0x28) += sp10.v.vx;
+    *(u16 *)(D_801D8754 + 0x2A) += sp10.v.vy;
+    *(u16 *)(D_801D8754 + 0x2C) += sp10.v.vz;
+    func_800B3960(slot2, 0xF0, 0, (SVECTOR *)(D_801D8754 + 0x30));
+    {
+        u8 *p = D_801D8754;
+
+        func_801A11F4(p, (s16 *)(p + 0x28), (s16 *)(p + 0x30));
+    }
+}
 
 void func_801AEBA4(EffectEntity *e) {
     extern s32 func_801A0244(s32);
-    extern void func_801AE9E0(EffectEntity *e);
 
     if (func_801A0244(1)) {
         func_801AE9E0(e);
