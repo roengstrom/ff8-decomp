@@ -2795,7 +2795,27 @@ void func_801A627C(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A62D4\nfunc_801A62D4:\n\t.word 0x27BDFFE8\n\t.word 0x00802821\n\t.word 0xAFBF0010\n\t.word 0x94A2006E\n\t.word 0x00000000\n\t.word 0x2442FFF8\n\t.word 0xA4A2006E\n\t.word 0x00021400\n\t.word 0x1C400008\n\t.word 0x00000000\n\t.word 0x94A20026\n\t.word 0x90A30029\n\t.word 0xA4A0006E\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4A20026\n\t.word 0xA0A30029\n\t.L801A6318:\n\t.word 0x84A40024\n\t.word 0x90A5006E\n\t.word 0x0C06981D\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+typedef struct {
+    u8 pad000[0x24];
+    s16 unk024;
+    u16 flags;
+    u8 wait;
+    u8 pc;
+    u8 pad02A[0x44];
+    u16 unk06E;
+} func_801A62D4_arg0;
+
+void func_801A62D4(func_801A62D4_arg0 *arg0) {
+    u16 v = arg0->unk06E - 8;
+
+    arg0->unk06E = v;
+    if ((s16)v <= 0) {
+        arg0->flags |= EFFECT_FLAG_STOP;
+        arg0->pc++;
+        arg0->unk06E = 0;
+    }
+    func_801A6074(arg0->unk024, arg0->unk06E);
+}
 
 void func_801A6338(void) {
 }

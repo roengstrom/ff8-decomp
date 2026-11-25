@@ -1862,7 +1862,27 @@ void func_801A5AD4(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A5B2C\nfunc_801A5B2C:\n\t.word 0x94820048\n\t.word 0x84830024\n\t.word 0x24420020\n\t.word 0x28630008\n\t.word 0x14600012\n\t.word 0xA4820048\n\t.word 0x8C820038\n\t.word 0x00000000\n\t.word 0x2442FF40\n\t.word 0x1C400009\n\t.word 0xAC820038\n\t.word 0x24020010\n\t.word 0xAC820038\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L801A5B78:\n\t.word 0x8C820038\n\t.word 0x00000000\n\t.word 0xAC820034\n\t.word 0xAC820030\n\t.L801A5B88:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_801A5B2C(u8 *arg0) {
+    s32 count;
+    s32 delta;
+    s32 copy;
+
+    count = *(s16 *)(arg0 + 0x24);
+    *(u16 *)(arg0 + 0x48) = *(u16 *)(arg0 + 0x48) + 0x20;
+    if (count < 8) {
+        return;
+    }
+    delta = *(s32 *)(arg0 + 0x38) - 0xC0;
+    *(s32 *)(arg0 + 0x38) = delta;
+    if (delta <= 0) {
+        *(s32 *)(arg0 + 0x38) = 0x10;
+        *(u16 *)(arg0 + 0x26) |= EFFECT_FLAG_STOP;
+        arg0[0x29]++;
+    }
+    copy = *(s32 *)(arg0 + 0x38);
+    *(s32 *)(arg0 + 0x34) = copy;
+    *(s32 *)(arg0 + 0x30) = copy;
+}
 
 void func_801A5B90(void) {
 }
