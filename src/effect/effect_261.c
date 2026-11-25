@@ -1680,7 +1680,40 @@ void func_801A49F0(void) {
     D_801F8948 += 4;
 }
 
-__asm__(".globl func_801A4A48\nfunc_801A4A48:\n\t.word 0x3C088020\n\t.word 0x3C028020\n\t.word 0x3C038020\n\t.word 0x8C42892C\n\t.word 0x8D068948\n\t.word 0x9442004A\n\t.word 0x84C70002\n\t.word 0x00022302\n\t.word 0x8C628944\n\t.word 0x24030001\n\t.word 0x8C4500BC\n\t.word 0x1083000D\n\t.word 0x24C20002\n\t.word 0x28820002\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x10800012\n\t.word 0x00073827\n\t.word 0x080692BA\n\t.word 0x00000000\n\t.L801A4A98:\n\t.word 0x24020008\n\t.word 0x10820009\n\t.word 0x24C30004\n\t.word 0x080692BA\n\t.word 0x00000000\n\t.L801A4AAC:\n\t.word 0xACA2007C\n\t.word 0x94A20002\n\t.word 0x24C30006\n\t.word 0xAD038948\n\t.word 0x080692B9\n\t.word 0x34420004\n\t.L801A4AC4:\n\t.word 0x94A20002\n\t.word 0xAD038948\n\t.word 0x080692B9\n\t.word 0x00471025\n\t.L801A4AD4:\n\t.word 0x94A20002\n\t.word 0x24C30004\n\t.word 0xAD038948\n\t.word 0x00471024\n\t.L801A4AE4:\n\t.word 0xA4A20002\n\t.L801A4AE8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA8 */
+void func_801A4A48(void) {
+    extern u8 *D_801F892C;
+    extern u8 *D_801F8944;
+    extern s32 D_801F8948;
+    s32 arg = *(s16 *)(D_801F8948 + 2);
+    u16 mode = *(u16 *)(D_801F892C + 0x4A) >> 12;
+    u8 *ent = *(u8 **)(D_801F8944 + 0xBC);
+    u32 val;
+    s32 next;
+
+    switch (mode) {
+    case 1:
+        val = D_801F8948 + 2;
+        *(u32 *)(ent + 0x7C) = val;
+        val = *(u16 *)(ent + 2);
+        next = D_801F8948 + 6;
+        D_801F8948 = next;
+        *(u16 *)(ent + 2) = val | 4;
+        break;
+    case 8:
+        val = *(u16 *)(ent + 2);
+        next = D_801F8948 + 4;
+        D_801F8948 = next;
+        *(u16 *)(ent + 2) = val | arg;
+        break;
+    case 0:
+        arg = ~arg;
+        val = *(u16 *)(ent + 2);
+        next = D_801F8948 + 4;
+        D_801F8948 = next;
+        *(u16 *)(ent + 2) = val & arg;
+        break;
+    }
+}
 
 void func_801A4AF0(void) {
     typedef struct {
