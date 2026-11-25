@@ -788,12 +788,12 @@ void func_801A1C98(func_801A1C98_Particle *particle, func_801A1C98_Step *step) {
     }
 }
 
-__asm__(".globl func_801A1E2C\nfunc_801A1E2C:\n\t.word 0x00802821\n\t.word 0x8CA2001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x8CA20000\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xACA20004\n\t.L801A1E54:\n\t.word 0x8CA20000\n\t.word 0x8CA3001C\n\t.word 0x8C440000\n\t.word 0x30631000\n\t.word 0x00441021\n\t.word 0x14600002\n\t.word 0xACA20020\n\t.word 0xACA00018\n\t.L801A1E74:\n\t.word 0x90A60008\n\t.word 0x90A80009\n\t.word 0x90A9000A\n\t.word 0x00066100\n\t.word 0x00086900\n\t.word 0x00097100\n\t.word 0x48CCA800\n\t.word 0x48CDB000\n\t.word 0x48CEB800\n\t.word 0x8CA20020\n\t.word 0x00000000\n\t.word 0x24420020\n\t.word 0xACA20020\n\t.word 0x03E00008\n\t.word 0x00E01021"); /* 0x84 */
-
 #define EFFECT_EMIT_TWO_SIDED 0x10
 #define EFFECT_EMIT_G_TWO_SIDED 0x20
 #define EFFECT_EMIT_DEPTH_CUE 0x40
 #define EFFECT_EMIT_G_DEPTH_CUE 0x80
+#define EFFECT_EMIT_VERTS_SET 0x2000
+#define EFFECT_EMIT_KEEP_DEPTH 0x1000
 
 typedef struct {
     u8 r, g, b, code;
@@ -804,10 +804,25 @@ typedef struct {
     /* 0x04 */ u32 *verts;
     /* 0x08 */ func_801A1EB0_Color color;
     /* 0x0C */ s32 depth;
-    /* 0x10 */ u8 pad010[0x1C - 0x10];
+    /* 0x10 */ u8 pad010[0x18 - 0x10];
+    /* 0x18 */ s32 unk018;
     /* 0x1C */ u32 flags;
-    /* 0x20 */ u8 pad020[0x58 - 0x20];
+    /* 0x20 */ s32 *cursor;
+    /* 0x24 */ u8 pad024[0x58 - 0x24];
 } func_801A1EB0_PrimBuild; /* 0x58 */
+
+void *func_801A1E2C(func_801A1EB0_PrimBuild *prim, u32 *ot, s32 otShift, void *head) {
+    if (!(prim->flags & EFFECT_EMIT_VERTS_SET)) {
+        prim->verts = (u32 *)(prim->stream + 2);
+    }
+    prim->cursor = (s32 *)((u8 *)prim->stream + prim->stream[0]);
+    if (!(prim->flags & EFFECT_EMIT_KEEP_DEPTH)) {
+        prim->unk018 = 0;
+    }
+    gte_ldfcb(prim->color.r, prim->color.g, prim->color.b);
+    prim->cursor += 8;
+    return head;
+}
 
 typedef struct {
     u8 pad000[0xAC];
@@ -829,7 +844,6 @@ typedef struct {
 } func_801A1EB0_Step;
 
 extern u8 *D_801DEB58__b046 __asm__("D_801DEB58");
-extern void *func_801A1EB0_Emit(func_801A1EB0_PrimBuild *, u32 *, s32, void *) __asm__("func_801A1E2C");
 
 void func_801A1EB0(func_801A1EB0_Particle *particle, func_801A1EB0_Step *step) {
     func_801A1EB0_PrimBuild *prim;
@@ -849,7 +863,7 @@ void func_801A1EB0(func_801A1EB0_Particle *particle, func_801A1EB0_Step *step) {
     if (particle->copies == 1) {
         gte_SetRotMatrix(&particle->mtx);
         gte_SetTransMatrix(&particle->mtx);
-        D_801DF61C = (s32)func_801A1EB0_Emit(prim, D_800FA5E8->ot, 2, (void *)D_801DF61C);
+        D_801DF61C = (s32)func_801A1E2C(prim, D_800FA5E8->ot, 2, (void *)D_801DF61C);
     } else {
         s32 i;
 
@@ -859,7 +873,7 @@ void func_801A1EB0(func_801A1EB0_Particle *particle, func_801A1EB0_Step *step) {
             particle->mtx.t[2] = particle->offsets[i].vz;
             gte_SetRotMatrix(&particle->mtx);
             gte_SetTransMatrix(&particle->mtx);
-            D_801DF61C = (s32)func_801A1EB0_Emit(prim, D_800FA5E8->ot, 2, (void *)D_801DF61C);
+            D_801DF61C = (s32)func_801A1E2C(prim, D_800FA5E8->ot, 2, (void *)D_801DF61C);
         }
     }
     D_801DEB58__b046 += sizeof(func_801A1EB0_PrimBuild);

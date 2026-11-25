@@ -2284,7 +2284,13 @@ void func_801A45E8(P5B5_Entity *a) {
 
 __asm__(".globl func_801A46B0\nfunc_801A46B0:\n\t.word 0x27BDFF88\n\t.word 0x00803021\n\t.word 0xAFBF0070\n\t.word 0x88C2001F\n\t.word 0x98C2001C\n\t.word 0x88C30023\n\t.word 0x98C30020\n\t.word 0xABA20033\n\t.word 0xBBA20030\n\t.word 0xABA30037\n\t.word 0xBBA30034\n\t.word 0x3C02801D\n\t.word 0x244230F4\n\t.word 0xAFA20058\n\t.word 0x84C30082\n\t.word 0x24020001\n\t.word 0x14620002\n\t.word 0x3C05801A\n\t.word 0xAFA30050\n\t.L801A46FC:\n\t.word 0x24C40094\n\t.word 0x24A536D8\n\t.word 0x0C068FBB\n\t.word 0x27A60010\n\t.word 0x8FBF0070\n\t.word 0x27BD0078\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
-__asm__(".globl func_801A471C\nfunc_801A471C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x26250094\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8E240074\n\t.word 0x9222002D\n\t.word 0x8E260078\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C068EAB\n\t.word 0x02028021\n\t.word 0x02002021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2627001C\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+void func_801A471C(u8 *arg0) {
+    BattleEffectSlot *slot = &D_800EF2D0[arg0[0x2D]];
+
+    func_801A3AAC(*(func_801A3AAC_Model **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    func_800B3960(slot, 0xF1, 0, (SVECTOR *)(arg0 + 0x1C));
+    arg0[0x29]++;
+}
 
 void func_801A47A0(P5B5_Entity *a) {
     P5B5_Draw s;
@@ -2322,7 +2328,13 @@ s32 func_801A483C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A48DC\nfunc_801A48DC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x26250094\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8E240074\n\t.word 0x9222002D\n\t.word 0x8E260078\n\t.word 0x00028080\n\t.word 0x02028021\n\t.word 0x001080C0\n\t.word 0x02028023\n\t.word 0x00108080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C068EAB\n\t.word 0x02028021\n\t.word 0x02002021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2627001C\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+void func_801A48DC(u8 *arg0) {
+    BattleEffectSlot *slot = &D_800EF2D0[arg0[0x2D]];
+
+    func_801A3AAC(*(func_801A3AAC_Model **)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    func_800B3960(slot, 0xF1, 0, (SVECTOR *)(arg0 + 0x1C));
+    arg0[0x29]++;
+}
 
 void func_801A4960(P5B5_Entity *a) {
     P5B5_Draw s;
