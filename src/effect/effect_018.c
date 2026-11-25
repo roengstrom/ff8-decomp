@@ -3605,7 +3605,15 @@ void func_801ADE18(void) {
     D_801DE438 += 2;
 }
 
-__asm__(".globl func_801ADE30\nfunc_801ADE30:\n\t.word 0x27BDFFE8\n\t.word 0x3C04801E\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x8E02E438\n\t.word 0x8C83E434\n\t.word 0xAFBF0014\n\t.word 0x90420002\n\t.word 0x00000000\n\t.word 0xA0620018\n\t.word 0x8C82E434\n\t.word 0x3C03801B\n\t.word 0x90420018\n\t.word 0x246338DC\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E02E438\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE02E438\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+void func_801ADE30(void) {
+    extern u8 *D_801DE434;
+    extern s32 D_801DE438__de30 __asm__("D_801DE438");
+    extern void (*D_801B38DC__de30[])(void) __asm__("D_801B38DC");
+
+    D_801DE434[0x18] = *(u8 *)(D_801DE438__de30 + 2);
+    D_801B38DC__de30[D_801DE434[0x18]]();
+    D_801DE438__de30 += 4;
+}
 
 __asm__(".globl func_801ADEA4\nfunc_801ADEA4:\n\t.word 0x27BDFFE8\n\t.word 0x00002021\n\t.word 0x3C02801E\n\t.word 0x8C42E434\n\t.word 0x24030005\n\t.word 0xAFBF0010\n\t.word 0x24420050\n\t.L801ADEC0:\n\t.word 0xAC440000\n\t.word 0x2463FFFF\n\t.word 0x0461FFFD\n\t.word 0x24420004\n\t.word 0x3C02801E\n\t.word 0x8C42E434\n\t.word 0x3C03801B\n\t.word 0x90440018\n\t.word 0x246338DC\n\t.word 0x00041080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x0C068D04\n\t.word 0x00000000\n\t.word 0x3C03801E\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x8FBF0010\n\t.word 0xAC62E438\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x80 */
 

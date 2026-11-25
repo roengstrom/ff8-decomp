@@ -2489,12 +2489,19 @@ s32 func_801A6200(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A62EC\nfunc_801A62EC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x2842000A\n\t.word 0x1040000A\n\t.word 0x3C04801E\n\t.word 0x3C05801A\n\t.word 0x24848960\n\t.word 0x24A551EC\n\t.word 0x24060068\n\t.word 0x0C068E8A\n\t.word 0x02003821\n\t.word 0x96030024\n\t.word 0x080698D3\n\t.word 0xA4430062\n\t.L801A6334:\n\t.word 0x92020029\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x34630001\n\t.word 0xA2020029\n\t.word 0xA6030026\n\t.L801A634C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+typedef struct { u8 pad[0x62]; s16 unk62; } Func_801A62EC_Child;
+
+void func_801A62EC(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x24) < 10) {
+        ((Func_801A62EC_Child *)func_801A3A28__ret(D_801D8960, func_801A51EC, 0x68, arg0))->unk62 = *(u16 *)(arg0 + 0x24);
+    } else {
+        arg0[0x29]++;
+        *(u16 *)(arg0 + 0x26) |= 1;
+    }
+}
 
 void func_801A6360(void) {
 }
-
-extern void func_801A62EC(u8 *);
 
 s32 func_801A6368(u8 *arg0) {
     void (*t[2])(u8 *) = { func_801A62EC, (void (*)(u8 *))func_801A6360 };
