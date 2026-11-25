@@ -34,6 +34,8 @@ extern u8 D_801A9950[];
 extern u8 D_801A9AFC[];
 extern u8 D_801AA234[];
 extern u8 D_801AA0D4[];
+extern u8 D_801E3D48[];
+extern u8 D_801E3D68[];
 
 typedef struct {
     u8 pad0[0x26];
@@ -726,7 +728,58 @@ void func_801A7964(EffectEntity *arg0) {
     arg0->pc++;
 }
 
-__asm__(".globl func_801A79A0\nfunc_801A79A0:\n\t.word 0x27BDFFD0\n\t.word 0xAFB60028\n\t.word 0x0080B021\n\t.word 0xAFBF002C\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x86C30024\n\t.word 0x00000000\n\t.word 0x28620015\n\t.word 0x104000AA\n\t.word 0x3C02801E\n\t.word 0x24423D48\n\t.word 0x00621021\n\t.word 0x90550000\n\t.word 0x8ED40014\n\t.word 0x12A00043\n\t.word 0x00009821\n\t.L801A79F4:\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x0C011F3D\n\t.word 0x30520FFF\n\t.word 0x3C032AAA\n\t.word 0x3463AAAB\n\t.word 0x00430018\n\t.word 0x00021FC3\n\t.word 0x00004010\n\t.word 0x00082183\n\t.word 0x00832023\n\t.word 0x00041840\n\t.word 0x00641821\n\t.word 0x000319C0\n\t.word 0x00431023\n\t.word 0x86830086\n\t.word 0x24420380\n\t.word 0x00430018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A7A4C:\n\t.word 0x3C04801F\n\t.word 0x2484C688\n\t.word 0x3C05801A\n\t.word 0x24A570A0\n\t.word 0x24060070\n\t.word 0x02C03821\n\t.word 0x0C0687D9\n\t.word 0x00028303\n\t.word 0x0C011F3D\n\t.word 0x00408821\n\t.word 0x30420001\n\t.word 0xA6220068\n\t.word 0x0C00FB59\n\t.word 0x02402021\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x02402021\n\t.word 0x24630FFF\n\t.L801A7AA0:\n\t.word 0x9622001C\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0x0C00FB8D\n\t.word 0xA622001C\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630FFF\n\t.L801A7AC8:\n\t.word 0x96220020\n\t.word 0x00031B03\n\t.word 0xA620001E\n\t.word 0x00431021\n\t.word 0xA6220020\n\t.word 0x86820086\n\t.word 0x26730001\n\t.word 0xAE220038\n\t.word 0xAE220034\n\t.word 0xAE220030\n\t.word 0x0275102A\n\t.word 0x1440FFBF\n\t.word 0x00000000\n\t.L801A7AFC:\n\t.word 0x3C02801E\n\t.word 0x86C30024\n\t.word 0x24423D68\n\t.word 0x00621821\n\t.word 0x90750000\n\t.word 0x00000000\n\t.word 0x12A00060\n\t.word 0x00009821\n\t.L801A7B1C:\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x0C011F3D\n\t.word 0x30520FFF\n\t.word 0x3C032AAA\n\t.word 0x3463AAAB\n\t.word 0x00430018\n\t.word 0x00021FC3\n\t.word 0x00004010\n\t.word 0x00082183\n\t.word 0x00832023\n\t.word 0x00041840\n\t.word 0x00641821\n\t.word 0x000319C0\n\t.word 0x00431023\n\t.word 0x86830086\n\t.word 0x24420380\n\t.word 0x00430018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A7B74:\n\t.word 0x3C04801F\n\t.word 0x2484C688\n\t.word 0x3C05801A\n\t.word 0x24A56F20\n\t.word 0x24060070\n\t.word 0x02C03821\n\t.word 0x0C0687D9\n\t.word 0x00028303\n\t.word 0x0C011F3D\n\t.word 0x00408821\n\t.word 0x30420001\n\t.word 0xA6220068\n\t.word 0x0C00FB59\n\t.word 0x02402021\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x02402021\n\t.word 0x24630FFF\n\t.L801A7BC8:\n\t.word 0x9622001C\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0x0C00FB8D\n\t.word 0xA622001C\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x02C02021\n\t.word 0x24630FFF\n\t.L801A7BF0:\n\t.word 0x96220020\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0x0C068A2D\n\t.word 0xA6220020\n\t.word 0x0C011F3D\n\t.word 0x00408021\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x30420FFF\n\t.word 0x02020018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A7C2C:\n\t.word 0x00021303\n\t.word 0x0C011F3D\n\t.word 0xA622001E\n\t.word 0x86830086\n\t.word 0x304207FF\n\t.word 0x00620018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801A7C54:\n\t.word 0x26730001\n\t.word 0x00021303\n\t.word 0x00621023\n\t.word 0xAE220038\n\t.word 0xAE220034\n\t.word 0xAE220030\n\t.word 0x0275102A\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x08069EC7\n\t.word 0x00000000\n\t.L801A7C80:\n\t.word 0x96C20026\n\t.word 0x92C30029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6C20026\n\t.word 0xA2C30029\n\t.L801A7C98:\n\t.word 0x8FBF002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x324 */
+void func_801A79A0(EffectEntity *arg0) {
+    EffectEntity *child;
+    EffectModel *model;
+    s32 count;
+    s32 i;
+    s32 angle;
+    s16 amplitude;
+
+    if (arg0->unk024 < 21) {
+        count = D_801E3D48[arg0->unk024];
+        model = arg0->unk014;
+        for (i = 0; i < count; i++) {
+            s32 value;
+
+            angle = rand() & 0xFFF;
+            amplitude = (s16)(((rand() % 384) + 0x380) * model->unk086 / 4096);
+            child = effectSpawnTask(&D_801EC688, func_801A70A0, 0x70, arg0);
+            child->unk068 = rand() & 1;
+            child->pos.vx += rsin(angle) * amplitude / 4096;
+            child->pos.vz += rcos(angle) * amplitude / 4096;
+            child->pos.vy = 0;
+            value = model->unk086;
+            ((s32 *)&child->unk030)[2] = value;
+            ((s32 *)&child->unk030)[1] = value;
+            ((s32 *)&child->unk030)[0] = value;
+        }
+
+        count = D_801E3D68[arg0->unk024];
+        for (i = 0; i < count; i++) {
+            s16 bottom;
+            s32 value;
+            s32 vyOffset;
+
+            angle = rand() & 0xFFF;
+            amplitude = (s16)(((rand() % 384) + 0x380) * model->unk086 / 4096);
+            child = effectSpawnTask(&D_801EC688, func_801A6F20, 0x70, arg0);
+            child->unk068 = rand() & 1;
+            child->pos.vx += rsin(angle) * amplitude / 4096;
+            child->pos.vz += rcos(angle) * amplitude / 4096;
+            bottom = effectModelBottom(arg0);
+            vyOffset = bottom * (rand() & 0xFFF) / 4096;
+            child->pos.vy = vyOffset;
+            value = model->unk086 - model->unk086 * (rand() & 0x7FF) / 4096;
+            ((s32 *)&child->unk030)[2] = value;
+            ((s32 *)&child->unk030)[1] = value;
+            ((s32 *)&child->unk030)[0] = value;
+        }
+    } else {
+        arg0->flags |= EFFECT_FLAG_STOP;
+        arg0->pc++;
+    }
+}
 
 void func_801A7CC4(void) {
 }
