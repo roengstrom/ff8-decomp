@@ -226,10 +226,10 @@
     },
     "func_801913B4+func_80191414+func_801A13B4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 57,
-      "note": "",
-      "status": "queued",
+      "note": "Committed in 9a9e47bb (5 copies); overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 35
     },
     "func_80191414+func_8019143C+func_801A126C": {
@@ -25650,10 +25650,10 @@
     },
     "func_801A89A0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Committed in 681c944e; effect_086 verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 33
     },
     "func_801A89B0": {
