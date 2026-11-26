@@ -4019,7 +4019,18 @@ void func_8019C31C(void) {
     D_801B1878 += 2;
 }
 
-__asm__(".globl func_8019C344\nfunc_8019C344:\n\t.word 0x3C02801B\n\t.word 0x3C04801B\n\t.word 0x8C451874\n\t.word 0x8C821878\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC821878\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+typedef struct {
+    u8 pad0[0xCA];
+    u16 unkCA;
+} func_8019C344_State;
+
+extern func_8019C344_State *D_801B1874__c344 __asm__("D_801B1874");
+extern s32 D_801B1878;
+
+void func_8019C344(void) {
+    D_801B1874__c344->unkCA &= 0x7FFF;
+    D_801B1878 += 2;
+}
 
 extern u8 *D_801B185C;
 extern s32 D_801B1878;

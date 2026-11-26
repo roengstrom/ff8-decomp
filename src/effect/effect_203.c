@@ -4217,7 +4217,12 @@ void func_8019E358(void) {
     p[0x65] |= 0x8000;
 }
 
-__asm__(".globl func_8019E380\nfunc_8019E380:\n\t.word 0x3C02801C\n\t.word 0x3C04801C\n\t.word 0x8C453BF0\n\t.word 0x8C823BF4\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC823BF4\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+void func_8019E380(void) {
+    u16 *p = (u16 *)D_801C3BF0;
+
+    D_801C3BF4 += 2;
+    p[0x65] &= 0x7FFF;
+}
 
 extern u8 *D_801C3BD8;
 extern s32 D_801C3BF4;
