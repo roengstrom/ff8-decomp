@@ -103,7 +103,10 @@ __asm__(".globl SpuQuit\nSpuQuit:\n\t.word 0x27BDFFE8\n\t.word 0x3C038005\n\t.wo
 
 __asm__(".globl SpuInitMalloc\nSpuInitMalloc:\n\t.word 0x00801021\n\t.word 0x1C400003\n\t.word 0x3C034000\n\t.word 0x0800F7C4\n\t.word 0x00001021\n\t.L8003DED8:\n\t.word 0x3C048005\n\t.word 0x8C8466C4\n\t.word 0x34631010\n\t.word 0xACA30000\n\t.word 0x3C030001\n\t.word 0x3C018005\n\t.word 0xAC256704\n\t.word 0x3C018005\n\t.word 0xAC206700\n\t.word 0x3C018005\n\t.word 0xAC2266FC\n\t.word 0x00831804\n\t.word 0x2463EFF0\n\t.word 0xACA30004"); /* 0x4C */
 
-__asm__(".globl S_M_INIT_OBJ_4C\nS_M_INIT_OBJ_4C:\n\t.word 0x03E00008\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0x14 */
+void S_M_INIT_OBJ_4C(void) {
+}
+
+__attribute__((section(".text"))) u8 S_M_INIT_OBJ_4C_pad[0xC] = {0};
 
 s32 SpuSetNoiseClock(s32 a) {
     register s32 v0 asm("$2");
@@ -152,7 +155,10 @@ __asm__(".globl _SpuIsInAllocateArea_\n_SpuIsInAllocateArea_:\n\t.word 0x3C02800
 
 __asm__(".globl S_M_UTIL_OBJ_B8\nS_M_UTIL_OBJ_B8:\n\t.word 0x8CA30000\n\t.word 0x00000000\n\t.word 0x00681024\n\t.word 0x1440000C\n\t.word 0x00671024\n\t.word 0x1440000C\n\t.word 0x00661824\n\t.word 0x0064102B\n\t.word 0x1040000A\n\t.word 0x24020001\n\t.word 0x8CA20004\n\t.word 0x00000000\n\t.word 0x00621021\n\t.word 0x0082102B\n\t.word 0x14400004\n\t.word 0x24020001\n\t.L8003E13C:\n\t.word 0x0800F83F\n\t.word 0x24A50008\n\t.L8003E144:\n\t.word 0x00001021"); /* 0x4C */
 
-__asm__(".globl S_M_UTIL_OBJ_104\nS_M_UTIL_OBJ_104:\n\t.word 0x03E00008\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0xC */
+void S_M_UTIL_OBJ_104(void) {
+}
+
+__attribute__((section(".text"))) u8 S_M_UTIL_OBJ_104_pad[4] = {0};
 
 __asm__(".section .rodata\n\t.align 2\n\tD_800109DC:\n\t.asciz \"SPU:T/O [%s]\\n\"\n\t.align 2\n\t.align 2\n\tD_800109EC:\n\t.asciz \"wait (IRQ/ON)\"\n\t.align 2\n\t.align 2\n\tD_800109FC:\n\t.asciz \"wait (IRQ/OFF)\"\n\t.align 2\n\t.section .text\n\t.globl SpuSetIRQ\n\tSpuSetIRQ:\n\t.word 0x27BDFFE8\n\t.word 0x10800004\n\t.word 0xAFBF0010\n\t.word 0x24020003\n\t.word 0x14820020\n\t.word 0x24020001\n\t.L8003E16C:\n\t.word 0x3C028005\n\t.word 0x8C42669C\n\t.word 0x00000000\n\t.word 0x944301AA\n\t.word 0x00000000\n\t.word 0x3063FFBF\n\t.word 0xA44301AA\n\t.word 0x944201AA\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x10400013\n\t.word 0x00001821\n\t.word 0x24630001\n\t.L8003E1A0:\n\t.word 0x2C620F01\n\t.word 0x14400006\n\t.word 0x00000000\n\t.word 0x3C048001\n\t.word 0x248409DC\n\t.word 0x3C058001\n\t.word 0x0800F892\n\t.word 0x24A509EC\n\t.L8003E1C0:\n\t.word 0x3C028005\n\t.word 0x8C42669C\n\t.word 0x00000000\n\t.word 0x944201AA\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x1440FFF1\n\t.word 0x24630001\n\t.word 0x2463FFFF\n\t.L8003E1E4:\n\t.word 0x24020001\n\t.L8003E1E8:\n\t.word 0x10820003\n\t.word 0x24020003\n\t.word 0x14820023\n\t.word 0x00801021\n\t.L8003E1F8:\n\t.word 0x3C028005\n\t.word 0x8C42669C\n\t.word 0x00000000\n\t.word 0x944301AA\n\t.word 0x00000000\n\t.word 0x34630040\n\t.word 0xA44301AA\n\t.word 0x944201AA\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x14400016\n\t.word 0x00001821\n\t.word 0x24630001\n\t.L8003E22C:\n\t.word 0x2C620F01\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x3C048001\n\t.word 0x248409DC\n\t.word 0x3C058001\n\t.word 0x24A509FC"); /* 0x110 + table */
 

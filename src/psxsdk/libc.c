@@ -76,4 +76,7 @@ __asm__(".globl memchr\nmemchr:\n\t.word 0x240A00A0\n\t.word 0x01400008\n\t.word
 
 __asm__(".globl memmove\nmemmove:\n\t.word 0x00803821\n\t.word 0x00E5102B\n\t.word 0x1440000C\n\t.word 0x00C01021\n\t.word 0x18400013\n\t.word 0x24C6FFFF\n\t.L800485DC:\n\t.word 0x00E62021\n\t.word 0x00A61021\n\t.word 0x00C01821\n\t.word 0x90420000\n\t.word 0x24C6FFFF\n\t.word 0x1C60FFFA\n\t.word 0xA0820000\n\t.word 0x0801218A\n\t.word 0x00E01021\n\t.L80048600:\n\t.word 0x18400008\n\t.word 0x24C6FFFF\n\t.L80048608:\n\t.word 0x90A20000\n\t.word 0x24A50001\n\t.word 0x00C01821\n\t.word 0x24C6FFFF\n\t.word 0xA0E20000\n\t.word 0x1C60FFFA\n\t.word 0x24E70001\n\t.L80048624:\n\t.word 0x00E01021"); /* 0x64 */
 
-__asm__(".globl MEMMOVE_OBJ_64\nMEMMOVE_OBJ_64:\n\t.word 0x03E00008\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0xC */
+void MEMMOVE_OBJ_64(void) {
+}
+
+__attribute__((section(".text"))) u8 MEMMOVE_OBJ_64_pad[4] = {0};

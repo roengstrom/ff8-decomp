@@ -9,7 +9,10 @@ __asm__(".globl GEO_00_OBJ_2C\nGEO_00_OBJ_2C:\n\t.word 0x8FBF0010\n\t.word 0x27B
 
 __asm__(".globl sin_1\nsin_1:\n\t.word 0x28820801\n\t.word 0x10400010\n\t.word 0x28820401\n\t.word 0x10400006\n\t.word 0x00041040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x84226DEC\n\t.word 0x0800FB8A\n\t.word 0x00000000\n\t.L8003EDC8:\n\t.word 0x24020800\n\t.word 0x00441023\n\t.word 0x00021040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x84226DEC\n\t.word 0x0800FB8A\n\t.word 0x00000000\n\t.L8003EDE8:\n\t.word 0x28820C01\n\t.word 0x14400009\n\t.word 0x00041040\n\t.word 0x24021000\n\t.word 0x00441023\n\t.word 0x00021040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x84226DEC\n\t.word 0x0800FB8A\n\t.word 0x00021023\n\t.L8003EE14:\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x84225DEC\n\t.word 0x00000000\n\t.word 0x00021023"); /* 0x88 */
 
-__asm__(".globl GEO_00_OBJ_C4\nGEO_00_OBJ_C4:\n\t.word 0x03E00008\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0xC */
+void GEO_00_OBJ_C4(void) {
+}
+
+__attribute__((section(".text"))) u8 GEO_00_OBJ_C4_pad[4] = {0};
 
 __asm__(".globl rcos\nrcos:\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x00042023\n\t.L8003EE40:\n\t.word 0x30840FFF\n\t.word 0x28820801\n\t.word 0x10400010\n\t.word 0x28820401\n\t.word 0x10400008\n\t.word 0x24020400\n\t.word 0x00441023\n\t.word 0x00021040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x84226DEC\n\t.word 0x0800FBB3\n\t.word 0x00000000\n\t.L8003EE74:\n\t.word 0x00041040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x842265EC\n\t.word 0x0800FBB3\n\t.word 0x00021023\n\t.L8003EE8C:\n\t.word 0x28820C01\n\t.word 0x14400007\n\t.word 0x24020C00\n\t.word 0x00041040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x842255EC\n\t.word 0x0800FBB3\n\t.word 0x00000000\n\t.L8003EEB0:\n\t.word 0x00441023\n\t.word 0x00021040\n\t.word 0x3C018005\n\t.word 0x00220821\n\t.word 0x84226DEC\n\t.word 0x00000000\n\t.word 0x00021023"); /* 0x98 */
 

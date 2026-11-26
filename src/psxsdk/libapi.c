@@ -133,7 +133,10 @@ s32 StopRCnt(s32 arg) {
 
 __asm__(".globl ResetRCnt\nResetRCnt:\n\t.word 0x3083FFFF\n\t.word 0x28620003\n\t.word 0x10400007\n\t.word 0x24020001\n\t.word 0x3C048006\n\t.word 0x8C84E960\n\t.word 0x00031900\n\t.word 0x00641821\n\t.word 0x08011D4A\n\t.word 0xA4600000\n\t.L80047524:\n\t.word 0x00001021"); /* 0x2C */
 
-__asm__(".globl COUNTER_OBJ_164\nCOUNTER_OBJ_164:\n\t.word 0x03E00008\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0xC */
+void COUNTER_OBJ_164(void) {
+}
+
+__attribute__((section(".text"))) u8 COUNTER_OBJ_164_pad[4] = {0};
 
 __asm__(".globl firstfile\nfirstfile:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB3001C\n\t.word 0x00A09821\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x82420000\n\t.word 0x3C048009\n\t.word 0x2484CB28\n\t.word 0x2842003B\n\t.word 0x14400009\n\t.word 0x02401821\n\t.L8004756C:\n\t.word 0x90620000\n\t.word 0x24630001\n\t.word 0xA0820000\n\t.word 0x80620000\n\t.word 0x00000000\n\t.word 0x2842003B\n\t.word 0x1040FFF9\n\t.word 0x24840001\n\t.L8004758C:\n\t.word 0xA0800000\n\t.word 0x8C030154\n\t.word 0x3C02CCCC\n\t.word 0x3442CCCD\n\t.word 0x00620019\n\t.word 0x8C100150\n\t.word 0x00003010\n\t.word 0x00061982\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x02021821\n\t.word 0x0203102B\n\t.word 0x1040000F\n\t.word 0x00000000\n\t.word 0x00608821\n\t.L800475CC:\n\t.word 0x8E040000\n\t.word 0x00000000\n\t.word 0x10800006\n\t.word 0x00000000\n\t.word 0x3C058009\n\t.word 0x0C011F21\n\t.word 0x24A5CB28\n\t.word 0x1040000A\n\t.word 0x00000000\n\t.L800475F0:\n\t.word 0x26100050\n\t.word 0x0211102B\n\t.word 0x1440FFF4\n\t.word 0x00000000\n\t.L80047600:\n\t.word 0x00001821"); /* 0xD0 */
 
