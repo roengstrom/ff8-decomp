@@ -2668,9 +2668,25 @@ void func_801A6208(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801A621C\nfunc_801A621C:\n\t.word 0x27BDFFE8\n\t.word 0x00802821\n\t.word 0xAFBF0010\n\t.word 0x94A2006E\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xA4A2006E\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28420080\n\t.word 0x14400005\n\t.word 0x24030080\n\t.word 0x90A20029\n\t.word 0xA4A3006E\n\t.word 0x24420001\n\t.word 0xA0A20029\n\t.L801A625C:\n\t.word 0x84A40024\n\t.word 0x90A5006E\n\t.word 0x0C06981D\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
-
 extern void func_801A6074(s16, u8);
+
+typedef struct {
+    u8 pad000[0x24]; s16 unk024;
+    u8 pad026[0x29 - 0x26]; u8 pc;
+    u8 pad02A[0x6E - 0x2A]; u16 unk06E;
+} UnkStruct621C;
+
+void func_801A621C(UnkStruct621C *arg0) {
+    u16 v = arg0->unk06E + 8;
+    u8 *byte = (u8 *)&arg0->unk06E;
+
+    arg0->unk06E = v;
+    if ((s16)v >= 0x80) {
+        arg0->unk06E = 0x80;
+        arg0->pc++;
+    }
+    func_801A6074(arg0->unk024, *byte);
+}
 
 void func_801A627C(u8 *arg0) {
     func_801A6074(*(s16 *)(arg0 + 0x24), arg0[0x6E]);
