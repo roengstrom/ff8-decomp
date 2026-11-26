@@ -6369,9 +6369,16 @@ void func_8019DC04(s32 arg0) {
 }
 
 typedef struct {
-    u8 pad[0x164];
+    u8 pad[0x100];
+    s32 unk100;
+    u8 pad104[0x60];
     u16 unk164;
 } UnkStruct;
+
+typedef struct {
+    u8 pad[8];
+    s32 unk8;
+} UnkStruct58;
 
 extern u8 *D_801CDD58; extern UnkStruct *D_801CDD54;
 void func_8019DC4C(void) {
@@ -6379,7 +6386,11 @@ void func_8019DC4C(void) {
     *(u16 *)((u8 *)D_801CDD54 + 0x164) = 0;
 }
 
-__asm__(".globl func_8019DC80\nfunc_8019DC80:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C43DD54\n\t.word 0x8C84DD58\n\t.word 0x8C620100\n\t.word 0x8C840008\n\t.word 0xA4600164\n\t.word 0x00441021\n\t.word 0x03E00008\n\t.word 0xAC620100"); /* 0x28 */
+extern UnkStruct58 *D_801CDD58_UNK __asm__("D_801CDD58");
+void func_8019DC80(void) {
+    D_801CDD54->unk100 += D_801CDD58_UNK->unk8;
+    D_801CDD54->unk164 = 0;
+}
 
 void func_8019DCA8(void) {
     extern u8 *D_801CDD58;

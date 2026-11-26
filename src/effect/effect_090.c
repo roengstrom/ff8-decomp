@@ -4094,7 +4094,29 @@ s32 func_8019BA84(EffectEntity *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019BB3C\nfunc_8019BB3C:\n\t.word 0x3C02801A\n\t.word 0x2442E000\n\t.word 0xAC82004C\n\t.word 0x90820029\n\t.word 0x24030006\n\t.word 0xA4800056\n\t.word 0xA4830052\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x28 */
+typedef struct {
+    u8 pad0[0x1C];
+    u16 unk1C;
+    u16 unk1E;
+    u16 unk20;
+    u8 pad22[7];
+    u8 unk29;
+    u8 pad2A[0x22];
+    void *unk4C;
+    u8 pad50[2];
+    u16 unk52;
+    u16 unk54;
+    u16 unk56;
+} func_8019BB3C_Entity;
+
+extern u8 D_8019E000[];
+
+void func_8019BB3C(func_8019BB3C_Entity *arg0) {
+    arg0->unk4C = &D_8019E000;
+    arg0->unk56 = 0;
+    arg0->unk52 = 6;
+    arg0->unk29++;
+}
 
 void func_8019BB64(u8 *a) {
     if (((s32 (*)(void))func_80195CA8)()) {
