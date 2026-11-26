@@ -3095,7 +3095,17 @@ s32 func_801A8900(u8 *arg0) {
 
 
 
-__asm__(".globl func_801A89A0\nfunc_801A89A0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C069E51\n\t.word 0x26050094\n\t.word 0x3C02801B\n\t.word 0x8C42DEFC\n\t.word 0x02002021\n\t.word 0x8843000B\n\t.word 0x98430008\n\t.word 0x8845000F\n\t.word 0x9845000C\n\t.word 0xAA03001F\n\t.word 0xBA03001C\n\t.word 0xAA050023\n\t.word 0xBA050020\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C06A10E\n\t.word 0xAE020050\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+typedef struct { u32 a, b; } __attribute__((packed)) A89A0_Unaligned;
+extern void *D_801ADEFC__89a0 __asm__("D_801ADEFC");
+void func_801A89A0(u8 *arg0) {
+    func_801A7944(*(s32 *)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    *(A89A0_Unaligned *)(arg0 + 0x1C) = *(A89A0_Unaligned *)((u8 *)D_801ADEFC__89a0 + 8);
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_801A8438(arg0);
+    arg0[0x29]++;
+}
 
 void func_801A8A24(u8 *arg0) {
     if (func_801A8438(arg0) == 0) {
@@ -3109,7 +3119,7 @@ void func_801A8A6C(void) {
 
 typedef void (*OpFn)(u8 *);
 typedef struct { OpFn f0, f1, f2; } OT3;
-extern void func_801A89A0(void);
+
 extern void func_801A8A6C(void);
 __asm__(".section .rodata\n\t.globl D_801ADDB8\nD_801ADDB8:\n\t.word func_801A89A0\n\t.word func_801A8A24\n\t.word func_801A8A6C\n\t.section .text\n");
 extern OT3 D_801ADDB8;
