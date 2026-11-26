@@ -3938,7 +3938,16 @@ void func_801ABFD8(void) {
     D_801C7ABC += 0x4;
 }
 
-__asm__(".globl func_801AC01C\nfunc_801AC01C:\n\t.word 0x3C02801C\n\t.word 0x3C04801C\n\t.word 0x8C457AB8\n\t.word 0x8C827ABC\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC827ABC\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+extern s32 D_801C7ABC__ac01c __asm__("D_801C7ABC");
+extern u8 *D_801C7AB8__ac01c __asm__("D_801C7AB8");
+
+void func_801AC01C(void) {
+    u8 *p = D_801C7AB8__ac01c;
+    u16 v = *(u16 *)(p + 0xCA);
+
+    D_801C7ABC__ac01c += 2;
+    *(u16 *)(p + 0xCA) = v | 0x8000;
+}
 
 typedef struct {
     u8 pad0[0xCA];

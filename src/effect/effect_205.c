@@ -4190,7 +4190,16 @@ void func_8019D578(void) {
     D_801B552C += 0x4;
 }
 
-__asm__(".globl func_8019D5BC\nfunc_8019D5BC:\n\t.word 0x3C02801B\n\t.word 0x3C04801B\n\t.word 0x8C455528\n\t.word 0x8C82552C\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC82552C\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+extern s32 D_801B552C__d5bc __asm__("D_801B552C");
+extern u8 *D_801B5528__d5bc __asm__("D_801B5528");
+
+void func_8019D5BC(void) {
+    u8 *p = D_801B5528__d5bc;
+    u16 v = *(u16 *)(p + 0xCA);
+
+    D_801B552C__d5bc += 2;
+    *(u16 *)(p + 0xCA) = v | 0x8000;
+}
 
 void func_8019D5E4(void) {
     extern func_80190FB4_Fields *D_801B5528__90fb4 __asm__("D_801B5528");
