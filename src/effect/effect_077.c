@@ -259,7 +259,16 @@ block_2:
     *(s16 *)(D_801C7414 + 0x3E) = *(u16 *)(D_801C742C + 0xC8);
 }
 
-__asm__(".globl func_801A098C\nfunc_801A098C:\n\t.word 0x3C02801C\n\t.word 0x8C427418\n\t.word 0x00000000\n\t.word 0x904200A3\n\t.word 0x00000000\n\t.word 0x14400008\n\t.word 0x3C03801C\n\t.word 0x3C03801C\n\t.word 0x3C02801C\n\t.word 0x8C42742C\n\t.word 0x8C637414\n\t.word 0x944200C8\n\t.word 0x08068275\n\t.word 0xA462003E\n\t.L801A09C4:\n\t.word 0x8C627430\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0xAC627430\n\t.L801A09D4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801A098C(void) {
+    extern u8 *D_801C7414;
+    extern s32 D_801C7430;
+
+    if (*(u8 *)((u8 *)D_801C7418 + 0xA3) == 0) {
+        *(u16 *)(D_801C7414 + 0x3E) = *(u16 *)(D_801C742C + 0xC8);
+    } else {
+        D_801C7430 += 2;
+    }
+}
 
 void func_801A09DC(void) {
     extern u8 *D_801C7414;
