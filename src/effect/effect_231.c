@@ -4018,7 +4018,12 @@ void func_801AC24C(void) {
 
 __asm__(".globl func_801AC290\nfunc_801AC290:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C4577F0\n\t.word 0x8C8277F4\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8277F4\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
 
-__asm__(".globl func_801AC2B8\nfunc_801AC2B8:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C4577F0\n\t.word 0x8C8277F4\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8277F4\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+void func_801AC2B8(void) {
+    extern s32 D_801D77F4;
+    u16 v = *(u16 *)(D_801D77F0 + 0xCA);
+    D_801D77F4 += 2;
+    *(u16 *)(D_801D77F0 + 0xCA) = v & 0x7FFF;
+}
 
 extern u8 *D_801D77D8;
 extern s32 D_801D77F4;
