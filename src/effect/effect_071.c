@@ -4586,7 +4586,19 @@ void func_801A9F10(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A9F70\nfunc_801A9F70:\n\t.word 0x00803021\n\t.word 0x24020800\n\t.word 0xA4C20046\n\t.word 0x88C20077\n\t.word 0x98C20074\n\t.word 0x88C3007B\n\t.word 0x98C30078\n\t.word 0xA8C2001F\n\t.word 0xB8C2001C\n\t.word 0xA8C30023\n\t.word 0xB8C30020\n\t.word 0x94C2008C\n\t.word 0x00000000\n\t.word 0x24420400\n\t.word 0xA4C2008C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400005\n\t.word 0x24031000\n\t.word 0x90C20029\n\t.word 0xA4C3008C\n\t.word 0x24420001\n\t.word 0xA0C20029\n\t.L801A9FD0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+typedef struct { u32 a, b; } __attribute__((packed)) func_801A9F70_unaligned8;
+void func_801A9F70(u8 *arg0) {
+    u8 *p = arg0;
+    u16 v;
+
+    *(u16 *)(p + 0x46) = 0x800;
+    *(func_801A9F70_unaligned8 *)(p + 0x1C) = *(func_801A9F70_unaligned8 *)(p + 0x74);
+    v = *(u16 *)(p + 0x8C) + 0x400;
+    *(u16 *)(p + 0x8C) = v;
+    if ((s16)v < 0x1000) return;
+    *(u16 *)(p + 0x8C) = 0x1000;
+    p[0x29]++;
+}
 
 typedef struct { u32 a, b; } __attribute__((packed)) func_801A9FD8_unaligned8;
 

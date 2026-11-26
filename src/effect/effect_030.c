@@ -4853,7 +4853,14 @@ __asm__(".globl func_801A9CFC\nfunc_801A9CFC:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_801A9EAC\nfunc_801A9EAC:\n\t.word 0x94820026\n\t.word 0x24030800\n\t.word 0xA4830046\n\t.word 0x34420004\n\t.word 0xA4820026\n\t.word 0x88820077\n\t.word 0x98820074\n\t.word 0x8883007B\n\t.word 0x98830078\n\t.word 0xA882001F\n\t.word 0xB882001C\n\t.word 0xA8830023\n\t.word 0xB8830020\n\t.word 0x3C02801D\n\t.word 0x90830029\n\t.word 0x24424120\n\t.word 0xAC82004C\n\t.word 0x24021000\n\t.word 0xAC820038\n\t.word 0xAC820034\n\t.word 0xAC820030\n\t.word 0x24630001\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x60 */
 
-__asm__(".globl func_801A9F0C\nfunc_801A9F0C:\n\t.word 0x00803021\n\t.word 0x24020800\n\t.word 0xA4C20046\n\t.word 0x88C20077\n\t.word 0x98C20074\n\t.word 0x88C3007B\n\t.word 0x98C30078\n\t.word 0xA8C2001F\n\t.word 0xB8C2001C\n\t.word 0xA8C30023\n\t.word 0xB8C30020\n\t.word 0x84C20024\n\t.word 0x00000000\n\t.word 0x28420004\n\t.word 0x14400007\n\t.word 0x00000000\n\t.word 0x94C20026\n\t.word 0x90C30029\n\t.word 0x3042FFFB\n\t.word 0x24630001\n\t.word 0xA4C20026\n\t.word 0xA0C30029\n\t.L801A9F64:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+typedef struct { u32 a, b; } __attribute__((packed)) func_801A9F0C_unaligned8;
+void func_801A9F0C(u8 *arg0) {
+    *(u16 *)(arg0 + 0x46) = 0x800;
+    *(func_801A9F0C_unaligned8 *)(arg0 + 0x1C) = *(func_801A9F0C_unaligned8 *)(arg0 + 0x74);
+    if (*(s16 *)(arg0 + 0x24) < 4) return;
+    *(u16 *)(arg0 + 0x26) &= ~EFFECT_FLAG_DONE;
+    arg0[0x29]++;
+}
 
 typedef struct { u32 a, b; } __attribute__((packed)) func_801A9F6C_unaligned8;
 
