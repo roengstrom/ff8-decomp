@@ -4845,7 +4845,42 @@ s32 func_801ACA74(u8* arg0) {
     return 0;
 }
 
-__asm__(".globl func_801ACB14\nfunc_801ACB14:\n\t.word 0x27BDFFF8\n\t.word 0x00803821\n\t.word 0x00C04021\n\t.word 0x3C09800E\n\t.word 0x25263D10\n\t.word 0x88C20003\n\t.word 0x98C20000\n\t.word 0x00000000\n\t.word 0xABA20003\n\t.word 0xBBA20000\n\t.word 0x00A03021\n\t.word 0x00052C00\n\t.word 0x00052C03\n\t.word 0x14A0000A\n\t.word 0x00081400\n\t.word 0x25253D10\n\t.word 0x88A20003\n\t.word 0x98A20000\n\t.word 0x00000000\n\t.word 0xA8E2002B\n\t.word 0xB8E20028\n\t.word 0xA0E0002B\n\t.word 0x0806B31F\n\t.word 0xA0E00007\n\t.L801ACB74:\n\t.word 0x00021C03\n\t.word 0x24020001\n\t.word 0x10620013\n\t.word 0x28620002\n\t.word 0x1440001E\n\t.word 0x24040002\n\t.word 0x1064001B\n\t.word 0x24020003\n\t.word 0x1462001A\n\t.word 0x00051200\n\t.word 0x00451023\n\t.word 0x04410002\n\t.word 0xA0E4002B\n\t.word 0x24420FFF\n\t.L801ACBAC:\n\t.word 0x00021303\n\t.word 0x00021027\n\t.word 0xA0E20007\n\t.word 0x90E20007\n\t.word 0x00000000\n\t.word 0x00021082\n\t.word 0x0806B300\n\t.word 0xA0E20007\n\t.L801ACBCC:\n\t.word 0x24020002\n\t.word 0xA0E2002B\n\t.word 0x93A20000\n\t.word 0x93A30002\n\t.word 0x00021042\n\t.word 0xA3A20000\n\t.word 0x93A20001\n\t.word 0x00031842\n\t.word 0xA3A30002\n\t.word 0x00021042\n\t.word 0x0806B300\n\t.word 0xA3A20001\n\t.L801ACBFC:\n\t.word 0xA0E3002B\n\t.L801ACC00:\n\t.word 0x93A40000\n\t.word 0x00061400\n\t.word 0x00021C03\n\t.word 0x00830018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801ACC20:\n\t.word 0x00021303\n\t.word 0x00821023\n\t.word 0xA0E20028\n\t.word 0x93A40001\n\t.word 0x00000000\n\t.word 0x00830018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801ACC48:\n\t.word 0x00021303\n\t.word 0x00821023\n\t.word 0xA0E20029\n\t.word 0x93A40002\n\t.word 0x00000000\n\t.word 0x00830018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.L801ACC70:\n\t.word 0x00021303\n\t.word 0x00821023\n\t.word 0xA0E2002A\n\t.L801ACC7C:\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x174 */
+typedef struct { u32 value; } __attribute__((packed)) func_801ACB14_Color;
+
+extern func_801ACB14_Color func_801ACB14_color __asm__("D_800E3D10");
+
+void func_801ACB14(s16 *arg0, s16 arg1, s16 arg2) {
+    func_801ACB14_Color color = func_801ACB14_color;
+
+    if (arg1 == 0) {
+        *(func_801ACB14_Color *)((u8 *)arg0 + 0x28) = func_801ACB14_color;
+        ((u8 *)arg0)[0x2B] = 0;
+        ((u8 *)arg0)[7] = 0;
+        return;
+    }
+    switch (arg2) {
+    case 3:
+        ((u8 *)arg0)[0x2B] = 2;
+        ((u8 *)arg0)[7] = ~(arg1 * 255 / ONE);
+        ((u8 *)arg0)[7] /= 4;
+        break;
+    case 1:
+        ((u8 *)arg0)[0x2B] = 2;
+        ((u8 *)&color)[0] >>= 1;
+        ((u8 *)&color)[1] >>= 1;
+        ((u8 *)&color)[2] >>= 1;
+        break;
+    case 2:
+        ((u8 *)arg0)[0x2B] = 2;
+        break;
+    case 0:
+    default:
+        break;
+    }
+    ((u8 *)arg0)[0x28] = ((u8 *)&color)[0] - ((u8 *)&color)[0] * arg1 / ONE;
+    ((u8 *)arg0)[0x29] = ((u8 *)&color)[1] - ((u8 *)&color)[1] * arg1 / ONE;
+    ((u8 *)arg0)[0x2A] = ((u8 *)&color)[2] - ((u8 *)&color)[2] * arg1 / ONE;
+}
 
 extern void func_801ACB14(s16 *arg0, s16 arg1, s16 arg2);
 
