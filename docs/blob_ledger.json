@@ -23868,8 +23868,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "18-word double-advance helper, 4 copies: gcc allocates reload to a1 vs target v1; u16 vs lh mismatch; no pin-free C form found",
+      "status": "blocked",
       "words": 65
     },
     "func_801A7E0C": {
