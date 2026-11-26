@@ -4020,7 +4020,15 @@ void func_801AC130(void) {
     D_801DF5A0 += 2;
 }
 
-__asm__(".globl func_801AC16C\nfunc_801AC16C:\n\t.word 0x3C03801E\n\t.word 0x3C04801E\n\t.word 0x8C82F5A0\n\t.word 0x8C65F59C\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC82F5A0\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x24 */
+void func_801AC16C(void) {
+    extern u8 *D_801DF59C;
+    extern s32 D_801DF5A0;
+    u8 *s = D_801DF59C;
+    u16 v = *(u16 *)(D_801DF5A0 + 2);
+
+    D_801DF5A0 += 4;
+    *(u16 *)(s + 0xCA) = v;
+}
 
 void func_801AC190(void) {
 }
