@@ -1850,10 +1850,10 @@
     },
     "func_801955B0+func_801A4944+func_801A4E14": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 6,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 530ee940f (func_801955B0,func_801A4944,func_801A4E14,func_801A5240,func_801A56B4,func_801A5924); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 29
     },
     "func_801955D8+func_80195A9C+func_801A12E4": {
@@ -7690,10 +7690,10 @@
     },
     "func_8019F538": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via c478337f7 (func_8019F538); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 25
     },
     "func_8019F5C0": {
@@ -8386,10 +8386,10 @@
     },
     "func_801A03FC+func_801A20AC+func_801B1ED0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 3,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 0a0726e6b/5126dc77e (func_801A03FC,func_801A20AC); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 204
     },
     "func_801A0400": {
@@ -8962,10 +8962,10 @@
     },
     "func_801A098C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 407cdb0a9 (func_801A098C); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 20
     },
     "func_801A0994": {
@@ -10786,10 +10786,10 @@
     },
     "func_801A1918": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via c478337f7 (func_801A1918); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 35
     },
     "func_801A1924": {
@@ -11170,10 +11170,10 @@
     },
     "func_801A1BE0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via c478337f7 (func_801A1BE0); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 31
     },
     "func_801A1BF0": {
@@ -11692,8 +11692,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "requires multi-line struct definitions from template overlay (func_801A5754_prim/_src, func_801A5A28_slot); not imported",
+      "status": "blocked",
       "words": 40
     },
     "func_801A207C": {
@@ -12338,10 +12338,10 @@
     },
     "func_801A2598": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via c478337f7 (func_801A2598); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 21
     },
     "func_801A25AC": {
@@ -12818,10 +12818,10 @@
     },
     "func_801A2A48": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 34b0aff33/fa92523dd/c6c273bd6 (func_801A2A48); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 91
     },
     "func_801A2A64": {
@@ -14098,10 +14098,10 @@
     },
     "func_801A3460": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 551d5a0b7/0f5cbd4e7 (func_801A3460); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 25
     },
     "func_801A346C": {
@@ -16450,10 +16450,10 @@
     },
     "func_801A4508": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via c478337f7 (func_801A4508); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 20
     },
     "func_801A4514": {
@@ -16610,18 +16610,18 @@
     },
     "func_801A4630": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 3ccfbc50c (func_801A4630); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 15
     },
     "func_801A4650": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 667e9362e (func_801A4650); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 10
     },
     "func_801A4658": {
@@ -16644,8 +16644,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "mixed-width field access: 3-arg variant reduces raw diff to 42 bytes but gcc uses a2/a4 vs target a0/a1; not verified; not integrated",
+      "status": "blocked",
       "words": 26
     },
     "func_801A4674": {
@@ -17938,10 +17938,10 @@
     },
     "func_801A5240": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 530ee940f (func_801A5240); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 120
     },
     "func_801A5244": {
@@ -19682,10 +19682,10 @@
     },
     "func_801A621C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 32681defb (func_801A621C); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 24
     },
     "func_801A6234": {
@@ -21082,10 +21082,10 @@
     },
     "func_801A6BCC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 41f7e09cb (func_801A6BCC); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 21
     },
     "func_801A6BD8": {
@@ -21882,10 +21882,10 @@
     },
     "func_801A70DC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via e13a12c0f (func_801A70DC); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 364
     },
     "func_801A70EC": {
@@ -22994,10 +22994,10 @@
     },
     "func_801A7898": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via e0d2347cd (func_801A7898); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 76
     },
     "func_801A789C": {
@@ -24218,10 +24218,10 @@
     },
     "func_801A8058": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via c478337f7 (func_801A8058); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 36
     },
     "func_801A805C": {
@@ -26924,8 +26924,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "switch jump tables: .text matches modulo relocations but compiler emits new .rodata tables, linked overlay +48 bytes -> verify MISMATCH; computed-goto via jtbl_801AD190/1A8 changes register allocation (428 byte diff); reverted",
+      "status": "blocked",
       "words": 141
     },
     "func_801A90C0": {
@@ -29482,10 +29482,10 @@
     },
     "func_801A9F0C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 407535fb9 (func_801A9F0C); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 24
     },
     "func_801A9F10": {
@@ -29554,10 +29554,10 @@
     },
     "func_801A9F70": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via 407535fb9 (func_801A9F70); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 26
     },
     "func_801A9F88": {
@@ -31922,10 +31922,10 @@
     },
     "func_801AB020": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted via e13a12c0f (func_801AB020); overlay verify MATCH; full gate 369/369",
+      "status": "converted",
       "words": 17
     },
     "func_801AB074": {
