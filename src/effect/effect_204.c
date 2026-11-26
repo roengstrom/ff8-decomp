@@ -2888,7 +2888,27 @@ void func_8019A9E4(void) {
     } else *p += 6;
 }
 
-__asm__(".globl func_8019AA44\nfunc_8019AA44:\n\t.word 0x3C03801B\n\t.word 0x3C04801B\n\t.word 0x8C824980\n\t.word 0x8C65497C\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC824980\n\t.word 0x03E00008\n\t.word 0xA4A30012"); /* 0x24 */
+typedef struct {
+    u8 unk0[0x12];
+    u16 unk12;
+} func_8019AA44_Buffer;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+} func_8019AA44_Script;
+
+void func_8019AA44(void) {
+    extern func_8019AA44_Buffer *D_801B497C__aa44 __asm__("D_801B497C");
+    extern func_8019AA44_Script *D_801B4980__aa44 __asm__("D_801B4980");
+    func_8019AA44_Buffer *p;
+    u16 v;
+
+    p = D_801B497C__aa44;
+    v = D_801B4980__aa44->unk2;
+    D_801B4980__aa44++;
+    p->unk12 = v;
+}
 
 extern u8 *D_801B497C;
 extern s32 D_801B4980;

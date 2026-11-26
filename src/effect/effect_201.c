@@ -4029,7 +4029,26 @@ void func_8019C3E4(void) {
     D_801B1878 += 0x2;
 }
 
-__asm__(".globl func_8019C420\nfunc_8019C420:\n\t.word 0x3C03801B\n\t.word 0x3C04801B\n\t.word 0x8C821878\n\t.word 0x8C651874\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC821878\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x24 */
+typedef struct {
+    u8 pad0[0x2];
+    u16 unk2;
+} func_8019C420_Cursor;
+
+typedef struct {
+    u8 pad0[0xCA];
+    u16 unkCA;
+} func_8019C420_State;
+
+extern func_8019C420_Cursor *D_801B1878__c420 __asm__("D_801B1878");
+extern func_8019C420_State *D_801B1874__c420 __asm__("D_801B1874");
+
+void func_8019C420(void) {
+    func_8019C420_State *state = D_801B1874__c420;
+    u16 value = D_801B1878__c420->unk2;
+
+    D_801B1878__c420++;
+    state->unkCA = value;
+}
 
 void func_8019C444(void) {
 }
