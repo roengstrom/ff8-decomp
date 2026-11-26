@@ -22020,8 +22020,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "26-word decrement/wrap family, 4 copies: all opcodes/registers match but target has 2 extra labeled nops at words 19/21; no C form reproduces them",
+      "status": "blocked",
       "words": 24
     },
     "func_801A7250": {
