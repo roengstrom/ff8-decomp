@@ -4637,7 +4637,67 @@ void func_801996A8(func_801996A8_arg0 *arg0) {
     list->trail[1] = list->trail[2];
 }
 
-__asm__(".globl func_80199784\nfunc_80199784:\n\t.word 0x3C02801D\n\t.word 0x8C44A734\n\t.word 0x27BDFFE0\n\t.word 0xAFBF001C\n\t.word 0xAFB00018\n\t.word 0x8483001E\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00438021\n\t.word 0x84830024\n\t.word 0x24020002\n\t.word 0x1462000E\n\t.word 0x02002021\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x00000000\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88440007\n\t.word 0x98440004\n\t.word 0xABA30013\n\t.word 0xBBA30010\n\t.word 0xABA40017\n\t.word 0xBBA40014\n\t.word 0x08066605\n\t.word 0x00000000\n\t.L80199804:\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x27A70010\n\t.L80199814:\n\t.word 0x96020024\n\t.word 0x3C03801D\n\t.word 0xA7A20012\n\t.word 0x87A20010\n\t.word 0x8C63A734\n\t.word 0x00021400\n\t.word 0xAC6201C4\n\t.word 0x87A20012\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0xAC6201C8\n\t.word 0x87A20014\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0xAC6201CC\n\t.word 0x8C6201C4\n\t.word 0x8C6401CC\n\t.word 0xAC6001D8\n\t.word 0xAC6201D4\n\t.word 0xAC6401DC\n\t.word 0x84630024\n\t.word 0x24020002\n\t.word 0x1462000E\n\t.word 0x02002021\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x00000000\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88440007\n\t.word 0x98440004\n\t.word 0xABA30013\n\t.word 0xBBA30010\n\t.word 0xABA40017\n\t.word 0xBBA40014\n\t.word 0x0806662F\n\t.word 0x3C03801D\n\t.L801998A8:\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x27A70010\n\t.word 0x3C03801D\n\t.L801998BC:\n\t.word 0x87A20010\n\t.word 0x8C63A734\n\t.word 0x00021400\n\t.word 0xAC6201E4\n\t.word 0x87A20012\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0xAC6201E8\n\t.word 0x87A20014\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0xAC6201EC\n\t.word 0x84630024\n\t.word 0x24020002\n\t.word 0x1462000E\n\t.word 0x02002021\n\t.word 0x3C02801A\n\t.word 0x8C420A44\n\t.word 0x00000000\n\t.word 0x88430003\n\t.word 0x98430000\n\t.word 0x88440007\n\t.word 0x98440004\n\t.word 0xABA30013\n\t.word 0xBBA30010\n\t.word 0xABA40017\n\t.word 0xBBA40014\n\t.word 0x08066651\n\t.word 0x3C03801D\n\t.L80199930:\n\t.word 0x240500F0\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x27A70010\n\t.word 0x3C03801D\n\t.L80199944:\n\t.word 0x87A20010\n\t.word 0x8C63A734\n\t.word 0x00021400\n\t.word 0xAC6201F4\n\t.word 0x87A20012\n\t.word 0x8C6401C4\n\t.word 0x00021400\n\t.word 0xAC6201F8\n\t.word 0x87A20014\n\t.word 0xAC640204\n\t.word 0x8C6401CC\n\t.word 0x00021400\n\t.word 0xAC6201FC\n\t.word 0x8602003C\n\t.word 0xAC64020C\n\t.word 0x00021400\n\t.word 0xAC620208\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x218 */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} func_80199784_vec;
+
+typedef struct {
+    u8 pad00[0x1E];
+    s16 unk1E;
+    u8 pad20[4];
+    s16 unk24;
+    u8 pad26[0x19E];
+    func_80199784_vec unk1C4;
+    func_80199784_vec unk1D4;
+    func_80199784_vec unk1E4;
+    func_80199784_vec unk1F4;
+    func_80199784_vec unk204;
+} func_80199784_bank;
+
+typedef struct { u32 a, b; } __attribute__((packed)) func_80199784_Pair;
+
+extern func_80199784_bank *func_80199784_bank_ptr __asm__("D_801CA734");
+extern func_80199784_Pair *func_80199784_src __asm__("D_801A0A44");
+
+void func_80199784(void) {
+    BattleEffectSlot *slot = &D_800EF2D0[func_80199784_bank_ptr->unk1E];
+    SVECTOR pt;
+
+    if (func_80199784_bank_ptr->unk24 == 2) {
+        *(func_80199784_Pair *)&pt = *func_80199784_src;
+    } else {
+        func_800B3960(slot, 0xF1, 0, &pt);
+    }
+    pt.vy = slot->unk024;
+    func_80199784_bank_ptr->unk1C4.unk0 = pt.vx << 0x10;
+    func_80199784_bank_ptr->unk1C4.unk4 = pt.vy << 0x10;
+    func_80199784_bank_ptr->unk1C4.unk8 = pt.vz << 0x10;
+    func_80199784_bank_ptr->unk1D4.unk4 = 0;
+    func_80199784_bank_ptr->unk1D4.unk0 = func_80199784_bank_ptr->unk1C4.unk0;
+    func_80199784_bank_ptr->unk1D4.unk8 = func_80199784_bank_ptr->unk1C4.unk8;
+    if (func_80199784_bank_ptr->unk24 == 2) {
+        *(func_80199784_Pair *)&pt = *func_80199784_src;
+    } else {
+        func_800B3960(slot, 0xF1, 0, &pt);
+    }
+    func_80199784_bank_ptr->unk1E4.unk0 = pt.vx << 0x10;
+    func_80199784_bank_ptr->unk1E4.unk4 = pt.vy << 0x10;
+    func_80199784_bank_ptr->unk1E4.unk8 = pt.vz << 0x10;
+    if (func_80199784_bank_ptr->unk24 == 2) {
+        *(func_80199784_Pair *)&pt = *func_80199784_src;
+    } else {
+        func_800B3960(slot, 0xF0, 0, &pt);
+    }
+    func_80199784_bank_ptr->unk1F4.unk0 = pt.vx << 0x10;
+    func_80199784_bank_ptr->unk1F4.unk4 = pt.vy << 0x10;
+    func_80199784_bank_ptr->unk1F4.unk8 = pt.vz << 0x10;
+    func_80199784_bank_ptr->unk204.unk0 = func_80199784_bank_ptr->unk1C4.unk0;
+    func_80199784_bank_ptr->unk204.unk4 = slot->unk03C << 0x10;
+    func_80199784_bank_ptr->unk204.unk8 = func_80199784_bank_ptr->unk1C4.unk8;
+}
 
 void func_8019999C(void) {
     typedef struct {
