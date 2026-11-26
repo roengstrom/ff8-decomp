@@ -4538,10 +4538,10 @@
     },
     "func_8019A358": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_8019A368": {
@@ -5002,10 +5002,10 @@
     },
     "func_8019AE98": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_8019AEA0+func_8019BCE8": {
@@ -21338,10 +21338,10 @@
     },
     "func_801A6D8C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801A6D90": {
@@ -21906,10 +21906,10 @@
     },
     "func_801A7120": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 217
     },
     "func_801A7140": {
@@ -22586,10 +22586,10 @@
     },
     "func_801A75F4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801A7604": {
@@ -22634,10 +22634,10 @@
     },
     "func_801A7648": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801A7650": {
@@ -22866,10 +22866,10 @@
     },
     "func_801A77A0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 30
     },
     "func_801A77A4": {
@@ -23098,10 +23098,10 @@
     },
     "func_801A7908": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801A7910": {
@@ -23610,10 +23610,10 @@
     },
     "func_801A7CA8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801A7CAC": {
@@ -23850,10 +23850,10 @@
     },
     "func_801A7DDC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 38
     },
     "func_801A7DEC": {
@@ -25042,10 +25042,10 @@
     },
     "func_801A858C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801A85A4": {
@@ -26026,10 +26026,10 @@
     },
     "func_801A8BFC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 30
     },
     "func_801A8C04": {
@@ -30290,10 +30290,10 @@
     },
     "func_801AA4A0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 109
     },
     "func_801AA4CC": {
@@ -31218,10 +31218,10 @@
     },
     "func_801AAB24": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801AAB40": {
@@ -32842,10 +32842,10 @@
     },
     "func_801AB7A4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 32
     },
     "func_801AB7C4": {
@@ -34538,10 +34538,10 @@
     },
     "func_801AC5AC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 10
     },
     "func_801AC5B0": {
@@ -35682,10 +35682,10 @@
     },
     "func_801ACEF4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801ACEF8": {
@@ -36234,10 +36234,10 @@
     },
     "func_801AD3B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801AD3B8": {
@@ -37482,10 +37482,10 @@
     },
     "func_801ADBF8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801ADC00": {
@@ -37674,18 +37674,18 @@
     },
     "func_801ADD28": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801ADD28+func_801ADD60": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 3,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 141
     },
     "func_801ADD2C": {
@@ -41786,10 +41786,10 @@
     },
     "func_801B0BB0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801B0BD0": {
@@ -42674,10 +42674,10 @@
     },
     "func_801B21D8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "converted and verified",
+      "status": "converted",
       "words": 9
     },
     "func_801B2214": {
@@ -43260,7 +43260,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
+      "note": "20-word multiply-scale family, 23 copies: needs lh loads via s16 struct field, gcc emits lhu from casts; revisit with named struct",
       "status": "queued",
       "words": 20
     },
