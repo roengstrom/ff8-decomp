@@ -22380,8 +22380,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "24-word call+slot helper, 4 copies: target keeps base address in s0 across call; gcc needs s1+s0 (3 extra words); no pin-free form found",
+      "status": "blocked",
       "words": 24
     },
     "func_801A74E0": {
