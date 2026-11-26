@@ -6213,7 +6213,15 @@ void func_8019EDE0(void) {
     *(u16 *)(((u8 *)D_801C38AC) + 0x164) = 0;
 }
 
-__asm__(".globl func_8019EE14\nfunc_8019EE14:\n\t.word 0x3C02801C\n\t.word 0x3C04801C\n\t.word 0x8C4338AC\n\t.word 0x8C8438B0\n\t.word 0x8C620100\n\t.word 0x8C840008\n\t.word 0xA4600164\n\t.word 0x00441021\n\t.word 0x03E00008\n\t.word 0xAC620100"); /* 0x28 */
+extern u8 *D_801C38AC__ee14 __asm__("D_801C38AC");
+extern u8 *D_801C38B0__ee14 __asm__("D_801C38B0");
+
+void func_8019EE14(void) {
+    u8 *p = D_801C38AC__ee14;
+
+    *(s32 *)(p + 0x100) += *(s32 *)(D_801C38B0__ee14 + 8);
+    *(u16 *)(p + 0x164) = 0;
+}
 
 void func_8019EE3C(void) {
     extern u8 *D_801C38B0;
