@@ -1991,7 +1991,23 @@ s32 func_801A4448(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A4508\nfunc_801A4508:\n\t.word 0x8C820030\n\t.word 0x94830050\n\t.word 0x24420200\n\t.word 0xAC820030\n\t.word 0x8C820038\n\t.word 0x2463FC00\n\t.word 0xA4830050\n\t.word 0x00031C00\n\t.word 0x24420200\n\t.word 0x1C600008\n\t.word 0xAC820038\n\t.word 0x90830029\n\t.word 0x24020800\n\t.word 0xAC820030\n\t.word 0xAC820038\n\t.word 0xA4800050\n\t.word 0x24630001\n\t.word 0xA0830029\n\t.L801A4550:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801A4508(u8 *arg0) {
+    s32 v = *(s32 *)(arg0 + 0x30) + 0x200; // unused, but the compiled code only matches with it
+    s16 w = *(u16 *)(arg0 + 0x50) - 0x400;
+    s32 x;
+
+    *(s32 *)(arg0 + 0x30) += 0x200;
+    x = *(s32 *)(arg0 + 0x38) + 0x200;
+    *(s32 *)(arg0 + 0x38) = x;
+    *(u16 *)(arg0 + 0x50) = w;
+    if (w > 0) {
+        return;
+    }
+    *(s32 *)(arg0 + 0x30) = 0x800;
+    *(s32 *)(arg0 + 0x38) = 0x800;
+    *(u16 *)(arg0 + 0x50) = 0;
+    arg0[0x29]++;
+}
 
 typedef struct { u8 pad0[0x29]; u8 unk29; u8 pad2A[0x34 - 0x2A]; s32 unk34; } func_801A4558_Ent;
 

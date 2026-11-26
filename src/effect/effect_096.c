@@ -6746,7 +6746,17 @@ void func_8019F4F4(s32 a) {
     }
 }
 
-__asm__(".globl func_8019F538\nfunc_8019F538:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x9482001C\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xA482001C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x2842007F\n\t.word 0x14400008\n\t.word 0x2402007F\n\t.word 0xA482001C\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0xA0830029\n\t.L8019F580:\n\t.word 0x8485001C\n\t.word 0x0C004DC4\n\t.word 0x00002021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+void func_8019F538(u8 *arg0) {
+    s16 v = *(u16 *)(arg0 + 0x1C) + 8;
+
+    *(u16 *)(arg0 + 0x1C) = v;
+    if (v >= 0x7F) {
+        *(u16 *)(arg0 + 0x1C) = 0x7F;
+        *(u16 *)(arg0 + 0x26) |= 1;
+        arg0[0x29]++;
+    }
+    sndCmdC0(0, *(s16 *)(arg0 + 0x1C));
+}
 
 void func_8019F59C(void) {
 }

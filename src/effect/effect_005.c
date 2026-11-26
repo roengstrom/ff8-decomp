@@ -674,7 +674,17 @@ void func_801A1880(u8 *arg0, s16 arg1) {
     }
 }
 
-__asm__(".globl func_801A1918\nfunc_801A1918:\n\t.word 0x27BDFFD8\n\t.word 0x00801021\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x00C09821\n\t.word 0xAFB10014\n\t.word 0x00E08821\n\t.word 0x3C04801D\n\t.word 0x2484FBE8\n\t.word 0x3C05801A\n\t.word 0x24A5245C\n\t.word 0x24060070\n\t.word 0x00403821\n\t.word 0xAFBF0020\n\t.word 0x0C068160\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C068210\n\t.word 0x2605001C\n\t.word 0x02001021\n\t.word 0x24031000\n\t.word 0xAC52004C\n\t.word 0xA4510054\n\t.word 0xA4530052\n\t.word 0xA4430068\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+extern s32 func_801A245C(u8 *arg0);
+u8 *func_801A1918(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+    u8 *v = func_801A0580(&D_801CFBE8, func_801A245C, 0x70, arg0);
+
+    func_801A0840(v, v + 0x1C);
+    *(void **)(v + 0x4C) = arg1;
+    *(s16 *)(v + 0x54) = arg3;
+    *(s16 *)(v + 0x52) = arg2;
+    *(s16 *)(v + 0x68) = 0x1000;
+    return v;
+}
 extern s32 D_801A302C;
 
 void func_801A19A4(u8 *arg0) {
@@ -944,7 +954,16 @@ void func_801A255C(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A2598\nfunc_801A2598:\n\t.word 0x94820058\n\t.word 0x9483005A\n\t.word 0x2442FFB4\n\t.word 0xA4820058\n\t.word 0x94820062\n\t.word 0x24630040\n\t.word 0xA483005A\n\t.word 0x84830024\n\t.word 0x2442FFDA\n\t.word 0x28630015\n\t.word 0x14600008\n\t.word 0xA4820062\n\t.word 0x24020001\n\t.word 0xA482005C\n\t.word 0x90820029\n\t.word 0x24030010\n\t.word 0xA4830060\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A25E4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
+void func_801A2598(u8 *arg0) {
+    *(u16 *)(arg0 + 0x58) -= 0x4C;
+    *(u16 *)(arg0 + 0x5A) += 0x40;
+    *(u16 *)(arg0 + 0x62) -= 0x26;
+    if (*(s16 *)(arg0 + 0x24) >= 0x15) {
+        *(u16 *)(arg0 + 0x5C) = 1;
+        *(u16 *)(arg0 + 0x60) = 0x10;
+        arg0[0x29]++;
+    }
+}
 
 extern void func_800BFE1C(void *part);
 
