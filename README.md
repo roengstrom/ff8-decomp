@@ -225,6 +225,32 @@ The following distributions have been tested:
    ```
    then open the repository in objdiff. Re-run after `make split`.
 
+## Blob decompilation ledger
+
+Remaining function blobs are tracked in `docs/blob_ledger.json`. Each record
+covers one signature family (a blob shape shared by one or more overlays) and
+holds its copy count, word count, status, and best verified raw diff count.
+`permuter/` and `build/` are scratch directories excluded from git, so a
+fresh checkout would otherwise lose all prior measurements.
+
+```bash
+python3 tools/blob_ledger.py --refresh              # add newly found families
+python3 tools/blob_ledger.py --show                 # priority queue
+python3 tools/blob_ledger.py --status KEY blocked --note "why"
+python3 tools/blob_ledger.py --record KEY 12 permuter/func_X/output-N
+```
+
+Only record raw objdump word differences. `build/helpers/asmcmp.py` has a known
+false positive: it reports zero differences for functions whose register
+allocation differs. A `diff` of 0 marks the family converted and must be
+confirmed with `make verify-<overlay>` before the C is committed.
+
+Work the queue top-down: queued entries are ordered by `copies * words`.
+Exact clones with an already matching C twin are found by
+`python3 tools/clone_matching_functions.py --dry-run` and applied by
+`--apply` in small waves. Check the ledger before starting a family: a
+`blocked` status records the compiler-allocation technique already tried.
+
 ## References
 This project stands on the shoulders of giants. A lot of work has already been put into figuring out the inner workings of FF8 which I have liberally used when starting with this project. A shoutout to the decomp community as well, this project wouldn't be possible without all the work that has been put in and the tools that have developed.
 
