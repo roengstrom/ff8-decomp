@@ -984,7 +984,20 @@ finish:
     return flag;
 }
 
-__asm__(".globl func_80194B8C\nfunc_80194B8C:\n\t.word 0x3C02801B\n\t.word 0x8C4328C0\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x90620004\n\t.word 0x00000000\n\t.word 0x0082102A\n\t.word 0x10400009\n\t.word 0x00008021\n\t.word 0x90620002\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801B\n\t.word 0x90620001\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.L80194BD4:\n\t.word 0x3C02801B\n\t.L80194BD8:\n\t.word 0x8C4228C0\n\t.word 0x00000000\n\t.word 0x90430004\n\t.word 0x24820001\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.L80194BF4:\n\t.word 0x24100001\n\t.L80194BF8:\n\t.word 0x16000004\n\t.word 0x02001021\n\t.word 0x0C06525A\n\t.word 0x00000000\n\t.word 0x02001021\n\t.L80194C0C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+s32 func_80194B8C(s32 arg0) {
+    s32 var_s0;
+
+    var_s0 = 0;
+    if (arg0 < D_801B28C0[4] && D_801B28C0[2] != 0 && D_801B28C0[1] == 0) {
+        var_s0 = 1;
+    } else if (arg0 + 1 < D_801B28C0[4]) {
+        var_s0 = 1;
+    }
+    if (var_s0 == 0) {
+        func_80194968();
+    }
+    return var_s0;
+}
 
 typedef struct {
     s32 m[4];
