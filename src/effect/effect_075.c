@@ -4146,7 +4146,15 @@ void func_801ADBF4(void) {
     D_801D7530 += 2;
 }
 
-__asm__(".globl func_801ADC30\nfunc_801ADC30:\n\t.word 0x3C03801D\n\t.word 0x3C04801D\n\t.word 0x8C827530\n\t.word 0x8C65752C\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC827530\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x24 */
+extern u8 *D_801D752C__adc30 __asm__("D_801D752C");
+extern u8 *D_801D7530__adc30 __asm__("D_801D7530");
+void func_801ADC30(void) {
+    u8 *p = D_801D752C__adc30;
+    u16 v = *(u16 *)(D_801D7530__adc30 + 2);
+
+    D_801D7530__adc30 += 4;
+    *(u16 *)(p + 0xCA) = v;
+}
 
 void func_801ADC54(void) {
 }
