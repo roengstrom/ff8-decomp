@@ -25772,8 +25772,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "23-word conditional helper, 4 copies: gcc scheduling puts lui in branch delay slot vs target addiu; bnez register differs; no pin-free C form found",
+      "status": "blocked",
       "words": 21
     },
     "func_801A8A50": {
