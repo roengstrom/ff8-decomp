@@ -1256,9 +1256,30 @@ search:
 
 __asm__(".globl func_801A4BD0\nfunc_801A4BD0:\n\t.word 0x00805021\n\t.word 0x00007021\n\t.word 0x8D430004\n\t.word 0x8D4B0000\n\t.word 0x24620004\n\t.word 0x8C780000\n\t.word 0x00406821\n\t.word 0x1B000086\n\t.word 0xAD4D0004\n\t.word 0x3C0F00FF\n\t.word 0x35EFFFFF\n\t.word 0x3C19FF00\n\t.word 0x2469001C\n\t.word 0x24E8001C\n\t.L801A4C08:\n\t.word 0x9524FFEC\n\t.word 0x9523FFEE\n\t.word 0x9522FFF0\n\t.word 0x00042080\n\t.word 0x01642021\n\t.word 0x00031880\n\t.word 0x01631821\n\t.word 0x00021080\n\t.word 0x01621021\n\t.word 0xC8800000\n\t.word 0xC8810004\n\t.word 0xC8620000\n\t.word 0xC8630004\n\t.word 0xC8440000\n\t.word 0xC8450004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A280030\n\t.word 0x24020009\n\t.word 0xA102FFE7\n\t.word 0x8DA20000\n\t.word 0x00000000\n\t.word 0xAD02FFE8\n\t.word 0x8D22FFF4\n\t.word 0x00000000\n\t.word 0xAD02FFF0\n\t.word 0x8D22FFF8\n\t.word 0x00000000\n\t.word 0xAD02FFFC\n\t.word 0x9522FFF2\n\t.word 0x00000000\n\t.word 0xAD020008\n\t.word 0x25420014\n\t.word 0x484CF800\n\t.word 0x00000000\n\t.word 0xAC4C0000\n\t.word 0x8D420014\n\t.word 0x3C030006\n\t.word 0x00431024\n\t.word 0x14400053\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B400006\n\t.word 0x25420008\n\t.word 0xE8580000\n\t.word 0x8D420008\n\t.word 0x00000000\n\t.word 0x0440004A\n\t.word 0x24E40008\n\t.word 0x24E30014\n\t.word 0x24E20020\n\t.word 0xE88C0000\n\t.word 0xE86D0000\n\t.word 0xE84E0000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B58002D\n\t.word 0x9502FFEC\n\t.word 0x9503FFF8\n\t.word 0x2C420141\n\t.word 0x2C630141\n\t.word 0x14600002\n\t.word 0x38440001\n\t.word 0x34840002\n\t.L801A4D0C:\n\t.word 0x95020004\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34840004\n\t.L801A4D24:\n\t.word 0x9502FFEE\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34840010\n\t.L801A4D3C:\n\t.word 0x9502FFFA\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x34840020\n\t.L801A4D54:\n\t.word 0x95020006\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400003\n\t.word 0x30830007\n\t.word 0x34840040\n\t.word 0x30830007\n\t.L801A4D70:\n\t.word 0x24020007\n\t.word 0x1062001F\n\t.word 0x30830070\n\t.word 0x24020070\n\t.word 0x1062001C\n\t.word 0x25420010\n\t.word 0xE8470000\n\t.word 0x8D22FFFC\n\t.word 0x00000000\n\t.word 0xAD02FFF4\n\t.word 0x8D220000\n\t.word 0x00EF2024\n\t.word 0xAD020000\n\t.word 0x8D420010\n\t.word 0x8CE30000\n\t.word 0x00C21007\n\t.word 0x00021080\n\t.word 0x00451021\n\t.word 0x8C420000\n\t.word 0x00791824\n\t.word 0x004F1024\n\t.word 0x00621825\n\t.word 0xACE30000\n\t.word 0x8D430010\n\t.word 0x25080028\n\t.word 0x00C31807\n\t.word 0x00031880\n\t.word 0x00651821\n\t.word 0x8C620000\n\t.word 0x24E70028\n\t.word 0x00591024\n\t.word 0x00441025\n\t.word 0xAC620000\n\t.L801A4DF4:\n\t.word 0x25CE0001\n\t.word 0x2529001C\n\t.word 0x01D8102A\n\t.word 0x1440FF81\n\t.word 0x25AD001C\n\t.L801A4E08:\n\t.word 0xAD4D0004\n\t.word 0x03E00008\n\t.word 0x00E01021"); /* 0x244 */
 
-__asm__(".globl func_801A4E14\nfunc_801A4E14:\n\t.word 0x00C03821\n\t.word 0x24020005\n\t.L801A4E1C:\n\t.word 0xACE00000\n\t.word 0x2442FFFF\n\t.word 0x1440FFFD\n\t.word 0x24E70004\n\t.word 0x30830FFF\n\t.word 0x00031880\n\t.word 0x3C02801B\n\t.word 0x24425C7C\n\t.word 0x00621821\n\t.word 0x00051400\n\t.word 0x84640002\n\t.word 0x00021403\n\t.word 0x00820018\n\t.word 0x00002012\n\t.word 0x84630000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0xA4C50000\n\t.word 0x00042303\n\t.word 0xA4C40008\n\t.word 0xA4C40010\n\t.word 0x00001012\n\t.word 0x00021B03\n\t.word 0x00031023\n\t.word 0xA4C2000E\n\t.word 0x03E00008\n\t.word 0xA4C3000A"); /* 0x74 */
-
+typedef struct { s16 field0; s16 field2; } func_801A4E14_Table;
 extern Pair_b1_3 D_801B5C7C__b3alias[] __asm__("D_801B5C7C");
+
+void func_801A4E14(s32 arg0, s16 arg1, MATRIX *m) {
+    s32 *p = (s32 *)m;
+    s32 i;
+    s32 idx;
+    func_801A4E14_Table *entry;
+    s16 sin;
+    s16 cos;
+
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
+    }
+    idx = (arg0 & 0xFFF) << 2;
+    entry = (func_801A4E14_Table *)((u8 *)D_801B5C7C__b3alias + idx);
+    sin = (entry->field0 * arg1) >> 12;
+    cos = (entry->field2 * arg1) >> 12;
+    m->m[0][0] = arg1;
+    m->m[1][1] = cos;
+    m->m[2][1] = -sin;
+    m->m[2][2] = cos;
+    m->m[1][2] = sin;
+}
 
 void func_801A4E88(s32 arg0, u8 *arg1) {
     register s32 i asm("v1");

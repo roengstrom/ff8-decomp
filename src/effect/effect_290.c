@@ -2139,10 +2139,31 @@ u8 *func_801A5120(func_801A5120_Args *arg0, u8 *arg1, u8 *arg2) {
     return (u8 *)arg0;
 }
 
-__asm__(".globl func_801A5240\nfunc_801A5240:\n\t.word 0x00C03821\n\t.word 0x24020005\n\t.L801A5248:\n\t.word 0xACE00000\n\t.word 0x2442FFFF\n\t.word 0x1440FFFD\n\t.word 0x24E70004\n\t.word 0x30830FFF\n\t.word 0x00031880\n\t.word 0x3C02801B\n\t.word 0x2442A760\n\t.word 0x00621821\n\t.word 0x00051400\n\t.word 0x84640002\n\t.word 0x00021403\n\t.word 0x00820018\n\t.word 0x00002012\n\t.word 0x84630000\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0xA4C50000\n\t.word 0x00042303\n\t.word 0xA4C40008\n\t.word 0xA4C40010\n\t.word 0x00001012\n\t.word 0x00021B03\n\t.word 0x00031023\n\t.word 0xA4C2000E\n\t.word 0x03E00008\n\t.word 0xA4C3000A"); /* 0x74 */
-
+typedef struct { s16 field0; s16 field2; } func_801A5240_Table;
 typedef struct { u16 field0; u16 field2; } Pair_b1_3;
 extern Pair_b1_3 D_801AA760[];
+
+void func_801A5240(s32 arg0, s16 arg1, MATRIX *m) {
+    s32 *p = (s32 *)m;
+    s32 i;
+    s32 idx;
+    func_801A5240_Table *entry;
+    s16 sin;
+    s16 cos;
+
+    for (i = 5; i != 0; i--) {
+        *p++ = 0;
+    }
+    idx = (arg0 & 0xFFF) << 2;
+    entry = (func_801A5240_Table *)((u8 *)D_801AA760 + idx);
+    sin = (entry->field0 * arg1) >> 12;
+    cos = (entry->field2 * arg1) >> 12;
+    m->m[0][0] = arg1;
+    m->m[1][1] = cos;
+    m->m[2][1] = -sin;
+    m->m[2][2] = cos;
+    m->m[1][2] = sin;
+}
 void func_801A52B4(s32 arg0, u8 *arg1) {
     register s32 i asm("v1");
     register u8 *p asm("a2");
