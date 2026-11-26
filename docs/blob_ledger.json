@@ -14180,8 +14180,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "31-word call+halfword-update family, ~50 copies: target has extra load-delay nops and different s0/v0 scheduling; gcc produces 26 words vs 31",
+      "status": "blocked",
       "words": 31
     },
     "func_801A34C8": {
