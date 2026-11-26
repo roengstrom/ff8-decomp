@@ -4192,7 +4192,12 @@ void func_8019D578(void) {
 
 __asm__(".globl func_8019D5BC\nfunc_8019D5BC:\n\t.word 0x3C02801B\n\t.word 0x3C04801B\n\t.word 0x8C455528\n\t.word 0x8C82552C\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC82552C\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
 
-__asm__(".globl func_8019D5E4\nfunc_8019D5E4:\n\t.word 0x3C02801B\n\t.word 0x3C04801B\n\t.word 0x8C455528\n\t.word 0x8C82552C\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC82552C\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+void func_8019D5E4(void) {
+    extern func_80190FB4_Fields *D_801B5528__90fb4 __asm__("D_801B5528");
+
+    D_801B5528__90fb4->unkCA = D_801B5528__90fb4->unkCA & 0x7FFF;
+    D_801B552C += 2;
+}
 
 extern u8 *D_801B5510;
 void func_8019D60C(void) {
