@@ -20060,8 +20060,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "25-word state-scaling helper, 4 copies: do-while(0) block needed for gcc scheduling",
+      "status": "converted",
       "words": 25
     },
     "func_801A6518": {
@@ -20788,8 +20788,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "21-word byte-store family, 4 copies: target uses sra v0,v0,8 after lhu; gcc always emits srl; no pin-free source form found (do-while needed for rest)",
+      "status": "blocked",
       "words": 21
     },
     "func_801A69F8": {
