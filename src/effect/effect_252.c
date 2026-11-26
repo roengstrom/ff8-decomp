@@ -3857,7 +3857,23 @@ void func_801AB484(void) {
     D_801B8AB4 += 0x2;
 }
 
-__asm__(".globl func_801AB4C0\nfunc_801AB4C0:\n\t.word 0x3C03801C\n\t.word 0x3C04801C\n\t.word 0x8C828AB4\n\t.word 0x8C658AB0\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC828AB4\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x24 */
+typedef struct {
+    u8 pad0[0xCA];
+    u16 unkCA;
+} func_801AB4C0_State;
+
+typedef struct {
+    u8 pad0[2];
+    u16 unk2;
+} func_801AB4C0_Script;
+
+void func_801AB4C0(void) {
+    extern func_801AB4C0_State *D_801B8AB0__ab4c0 __asm__("D_801B8AB0");
+    extern func_801AB4C0_Script *D_801B8AB4__ab4c0 __asm__("D_801B8AB4");
+
+    D_801B8AB0__ab4c0->unkCA = D_801B8AB4__ab4c0->unk2;
+    D_801B8AB4__ab4c0++;
+}
 
 void func_801AB4E4(void) {
 }
