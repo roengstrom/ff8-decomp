@@ -268,8 +268,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
-      "status": "queued",
+      "note": "12-word rand()-scale family, 58 copies: target uses a3 temp + mflo v0; gcc 2.7.2 always saves s0 or needs register pin (forbidden)",
+      "status": "blocked",
       "words": 12
     },
     "func_80191748": {
@@ -476,8 +476,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
-      "status": "queued",
+      "note": "33-word GTE NCCS color transform, 58 copies: requires nccs macro absent from C headers; raw inline asm word unavoidable",
+      "status": "blocked",
       "words": 33
     },
     "func_801920B0": {
@@ -1260,7 +1260,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
+      "note": "P0 clone tool: 103 candidates attempted, 0 verified; same bytes across overlays use different ABIs/symbols, clone reuse unsound",
       "status": "queued",
       "words": 296
     },
