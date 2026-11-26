@@ -2867,7 +2867,12 @@ void func_801AC00C(void) {
     D_801C5FC4 += 4;
 }
 
-__asm__(".globl func_801AC03C\nfunc_801AC03C:\n\t.word 0x3C03801C\n\t.word 0x3C04801C\n\t.word 0x8C825FC4\n\t.word 0x8C655FC0\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC825FC4\n\t.word 0x03E00008\n\t.word 0xA4A30048"); /* 0x24 */
+void func_801AC03C(void) {
+    u8 *p = D_801C5FC0;
+    u16 temp = *(u16 *)(D_801C5FC4 + 2);
+    D_801C5FC4 += 4;
+    *(u16 *)(p + 0x48) = temp;
+}
 
 void func_801AC060(void) {
 }
