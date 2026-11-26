@@ -2569,7 +2569,13 @@ void func_801A9568(void) {
     } else *p += 6;
 }
 
-__asm__(".globl func_801A95C8\nfunc_801A95C8:\n\t.word 0x3C03801C\n\t.word 0x3C04801C\n\t.word 0x8C82FD98\n\t.word 0x8C65FD94\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC82FD98\n\t.word 0x03E00008\n\t.word 0xA4A30012"); /* 0x24 */
+void func_801A95C8(void) {
+    u8 *p = D_801BFD94;
+    u16 v = *(u16 *)(D_801BFD98 + 2);
+
+    D_801BFD98 += 4;
+    *(u16 *)(p + 0x12) = v;
+}
 
 extern u8 *D_801BFD94;
 extern s32 D_801BFD98;
