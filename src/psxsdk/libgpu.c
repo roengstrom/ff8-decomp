@@ -3,6 +3,9 @@
 
 extern u8 D_8005E9EE;
 extern s32 *D_8005EAF4;
+extern s32 *D_8005EAF8;
+extern s32 *D_8005EAFC;
+extern s32 *D_8005EB00;
 typedef struct { u8 pad[0x38]; s32 (*fn)(void); } GpuOdeCtx;
 extern GpuOdeCtx *D_8005E9E4;
 
@@ -188,7 +191,12 @@ __asm__(".globl SYS_OBJ_2100\nSYS_OBJ_2100:\n\t.word 0x3C028009\n\t.word 0x00441
 
 __asm__(".globl SYS_OBJ_2114\nSYS_OBJ_2114:\n\t.word 0x24A6FFFF\n\t.word 0x3C038006\n\t.word 0x8C63EAF4\n\t.word 0x3C020400\n\t.word 0x10A00009\n\t.word 0xAC620000\n\t.word 0x2405FFFF\n\t.L8004AA04:\n\t.word 0x8C830000\n\t.word 0x24840004\n\t.word 0x3C028006\n\t.word 0x8C42EAF0\n\t.word 0x24C6FFFF\n\t.word 0x14C5FFFA\n\t.word 0xAC430000\n\t.L8004AA20:\n\t.word 0x03E00008\n\t.word 0x00001021"); /* 0x40 */
 
-__asm__(".globl SYS_OBJ_2154\nSYS_OBJ_2154:\n\t.word 0x3C030400\n\t.word 0x3C028006\n\t.word 0x8C42EAF4\n\t.word 0x34630002\n\t.word 0xAC430000\n\t.word 0x3C028006\n\t.word 0x8C42EAF8\n\t.word 0x00000000\n\t.word 0xAC440000\n\t.word 0x3C028006\n\t.word 0x8C42EAFC\n\t.word 0x3C030100\n\t.word 0xAC400000\n\t.word 0x3C028006\n\t.word 0x8C42EB00\n\t.word 0x34630401\n\t.word 0x03E00008\n\t.word 0xAC430000"); /* 0x48 */
+void SYS_OBJ_2154(s32 arg0) {
+    *D_8005EAF4 = 0x04000002;
+    *D_8005EAF8 = arg0;
+    *D_8005EAFC = 0;
+    *D_8005EB00 = 0x01000401;
+}
 
 __asm__(".globl SYS_OBJ_219C\nSYS_OBJ_219C:\n\t.word 0x3C021000\n\t.word 0x3C038006\n\t.word 0x8C63EAF4\n\t.word 0x00822025\n\t.word 0xAC640000\n\t.word 0x3C028006\n\t.word 0x8C42EAF0\n\t.word 0x3C0300FF\n\t.word 0x8C420000\n\t.word 0x3463FFFF\n\t.word 0x03E00008\n\t.word 0x00431024"); /* 0x30 */
 
