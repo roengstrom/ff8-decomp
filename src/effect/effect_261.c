@@ -3915,7 +3915,13 @@ void func_801ADB58(void) {
     *(u16 *)(p + 0xCA) = v | 0x8000;
 }
 
-__asm__(".globl func_801ADB80\nfunc_801ADB80:\n\t.word 0x3C028020\n\t.word 0x3C048020\n\t.word 0x8C458944\n\t.word 0x8C828948\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC828948\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+void func_801ADB80(void) {
+    u8 *p = D_801F8944;
+    u16 v = *(u16 *)(p + 0xCA);
+
+    D_801DA3B8__b4 += 2;
+    *(u16 *)(p + 0xCA) = v & 0x7FFF;
+}
 
 extern u8 *D_801F892C;
 extern s32 D_801F8948;
