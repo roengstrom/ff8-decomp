@@ -3807,7 +3807,18 @@ void func_801AB1FC(void) {
 
 __asm__(".globl func_801AB240\nfunc_801AB240:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C4543DC\n\t.word 0x8C8243E0\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8243E0\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
 
-__asm__(".globl func_801AB268\nfunc_801AB268:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C4543DC\n\t.word 0x8C8243E0\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8243E0\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+typedef struct {
+    u8 pad0[0xCA];
+    u16 unkCA;
+} func_801AB268_State;
+
+extern func_801AB268_State *D_801D43DC__ab268 __asm__("D_801D43DC");
+extern s32 D_801D43E0;
+
+void func_801AB268(void) {
+    D_801D43DC__ab268->unkCA &= 0x7FFF;
+    D_801D43E0 += 2;
+}
 
 extern u8 *D_801D43C4;
 extern s32 D_801D43E0;
