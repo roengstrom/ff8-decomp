@@ -4516,7 +4516,13 @@ void func_801B01E8(void) {
     D_801DE438 += 0x4;
 }
 
-__asm__(".globl func_801B022C\nfunc_801B022C:\n\t.word 0x3C02801E\n\t.word 0x3C04801E\n\t.word 0x8C45E434\n\t.word 0x8C82E438\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC82E438\n\t.word 0x34638000\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+void func_801B022C(void) {
+    extern s32 D_801DE438;
+    u16 *p = (u16 *)D_801DE434; // u16 view reproduces the original instruction order
+
+    D_801DE438 += 2;
+    p[0x65] |= 0x8000;
+}
 
 __asm__(".globl func_801B0254\nfunc_801B0254:\n\t.word 0x3C02801E\n\t.word 0x3C04801E\n\t.word 0x8C45E434\n\t.word 0x8C82E438\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC82E438\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
 

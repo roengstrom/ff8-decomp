@@ -4210,7 +4210,17 @@ void func_8019F6C0(void) {
     D_801A75A4 += 2;
 }
 
-__asm__(".globl func_8019F6E8\nfunc_8019F6E8:\n\t.word 0x3C02801A\n\t.word 0x3C04801A\n\t.word 0x8C4575A0\n\t.word 0x8C8275A4\n\t.word 0x94A300CA\n\t.word 0x24420002\n\t.word 0xAC8275A4\n\t.word 0x30637FFF\n\t.word 0x03E00008\n\t.word 0xA4A300CA"); /* 0x28 */
+typedef struct {
+    u8 pad0[0xCA];
+    u16 unkCA;
+} func_8019F6E8_State;
+
+extern func_8019F6E8_State *D_801A75A0__f6e8 __asm__("D_801A75A0");
+
+void func_8019F6E8(void) {
+    D_801A75A0__f6e8->unkCA &= 0x7FFF;
+    D_801A75A4 += 2;
+}
 
 extern u8 *D_801A7588;
 extern void func_801910EC(s32);

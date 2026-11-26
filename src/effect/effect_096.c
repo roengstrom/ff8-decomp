@@ -5721,7 +5721,14 @@ void func_8019C374(void) {
     *(s16 *)(((u8 *)D_801D1774) + 0x164) = 0;
 }
 
-__asm__(".globl func_8019C3A8\nfunc_8019C3A8:\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C431774\n\t.word 0x8C841778\n\t.word 0x8C620100\n\t.word 0x8C840008\n\t.word 0xA4600164\n\t.word 0x00441021\n\t.word 0x03E00008\n\t.word 0xAC620100"); /* 0x28 */
+void func_8019C3A8(void) {
+    UnkStruct *v1 = D_801D1774;
+    u8 *a0 = D_801D1778;
+    s32 x = *(s32 *)((u8 *)v1 + 0x100);
+    s32 y = *(s32 *)(a0 + 8);
+    v1->unk164 = 0;
+    *(s32 *)((u8 *)v1 + 0x100) = x + y;
+}
 
 void func_8019C3D0(void) {
     extern u8 *D_801D1778;
