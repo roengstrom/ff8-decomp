@@ -2648,7 +2648,17 @@ void func_801A82BC(void) {
     D_801E13F8 += 4;
 }
 
-__asm__(".globl func_801A82EC\nfunc_801A82EC:\n\t.word 0x3C03801E\n\t.word 0x3C04801E\n\t.word 0x8C8213F8\n\t.word 0x8C6513F4\n\t.word 0x94430002\n\t.word 0x24420004\n\t.word 0xAC8213F8\n\t.word 0x03E00008\n\t.word 0xA4A30048"); /* 0x24 */
+typedef struct {
+    /* 0x00 */ u8 pad[0x48];
+    /* 0x48 */ u16 unk48;
+} func_801A82EC_Data;
+
+extern func_801A82EC_Data *D_801E13F4__82EC __asm__("D_801E13F4");
+
+void func_801A82EC(void) {
+    D_801E13F4__82EC->unk48 = *(u16 *)(D_801E13F8 + 2);
+    D_801E13F8 += 4;
+}
 
 void func_801A8310(void) {
 }
