@@ -5,6 +5,7 @@
 #include "common.h"
 #include "psxsdk/libgte.h"
 #include "effect/lib/emit_texquad.h"
+#include "psxsdk/inline_c.h"
 
 typedef struct {
     u8 pad0[0xC];
