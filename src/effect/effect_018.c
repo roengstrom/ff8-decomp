@@ -1600,7 +1600,7 @@ void func_801A3184(void) {
 
     gte_SetRotMatrix(v0);
     gte_SetTransMatrix(v0);
-    __asm__ volatile ("mtc2 $zero, $0; mtc2 $zero, $1");
+    gte_ldv0z();
     gte_mvmva(1, 0, 0, 0, 0);
     gte_mov3d2c();
 }

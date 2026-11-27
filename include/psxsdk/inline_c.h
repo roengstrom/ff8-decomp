@@ -197,4 +197,10 @@
     :                                                    \
     :                                                    \
     : "$12", "$13", "$14")
+
+/* Load V0 with a zero vector (both packed GTE words cleared). */
+#define gte_ldv0z() __asm__ volatile (                   \
+    "mtc2 $zero, $0;"                                    \
+    "mtc2 $zero, $1"                                     \
+    : : )
 #endif /* INLINE_C_H */
