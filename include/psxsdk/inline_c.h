@@ -185,4 +185,16 @@
     "nop;"                                               \
     ".word  0x4B98003D"                                  \
     : : )
+
+/* Copy the three packed GTE results (D25..D27) into control regs 5..7. */
+#define gte_mov3d2c() __asm__ volatile (                 \
+    "mfc2 $12, $25;"                                     \
+    "mfc2 $13, $26;"                                     \
+    "mfc2 $14, $27;"                                     \
+    "ctc2 $12, $5;"                                      \
+    "ctc2 $13, $6;"                                      \
+    "ctc2 $14, $7"                                       \
+    :                                                    \
+    :                                                    \
+    : "$12", "$13", "$14")
 #endif /* INLINE_C_H */

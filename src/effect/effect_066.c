@@ -1336,9 +1336,9 @@ MATRIX *func_801AB164(u8 *arg0, s16 arg1, s32 arg2) {
     D_801B3754.m[0][0] = arg1;
     SetRotMatrix(&D_800F02C8);
     SetTransMatrix(&D_800F02C8);
-    __asm__ volatile ("lwc2 $0,0(%0); lwc2 $1,4(%0)" : : "r"(arg0));
+    gte_ldv0(arg0);
     gte_rtps();
-    __asm__ volatile ("swc2 $14,0(%0)" : : "r"(&sxy) : "memory");
+    gte_stsxy(&sxy);
     D_801B3754.t[0] = sxy.x - 0xA0;
     D_801B3754.t[1] = sxy.y - 0x6C;
     D_801B3754.t[2] = D_800FA500 + arg2;
