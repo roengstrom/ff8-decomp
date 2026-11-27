@@ -95,7 +95,13 @@ void func_801A083C(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-__asm__(".globl func_801A0860\nfunc_801A0860:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x86040002\n\t.word 0x0C00FB59\n\t.word 0x00A08821\n\t.word 0x86040002\n\t.word 0x0C00FB8D\n\t.word 0x00409021\n\t.word 0xA6220004\n\t.word 0x86040004\n\t.word 0x0C00FB59\n\t.word 0x00000000\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220002\n\t.word 0x86040004\n\t.word 0x0C00FB8D\n\t.word 0x00000000\n\t.word 0x00021023\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220000\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+void func_801A0860(u8 *arg0, u8 *arg1) {
+    s32 s = rsin(*(s16 *)(arg0 + 2));
+
+    *(s16 *)(arg1 + 4) = rcos(*(s16 *)(arg0 + 2));
+    *(s16 *)(arg1 + 2) = (rsin(*(s16 *)(arg0 + 4)) * s) >> 12;
+    *(s16 *)(arg1 + 0) = (-rcos(*(s16 *)(arg0 + 4)) * s) >> 12;
+}
 
 extern s32 rsin(s32);
 extern s32 rcos(s32);
