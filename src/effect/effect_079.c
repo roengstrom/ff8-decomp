@@ -7690,7 +7690,21 @@ void func_801B22E0(B22Entity *arg0) {
     unk->unkAC = (unk->unkB0 = unk->unkB4);
 }
 
-__asm__(".globl func_801B23E4\nfunc_801B23E4:\n\t.word 0x27BDFFE8\n\t.word 0x00802821\n\t.word 0xAFBF0010\n\t.word 0x94A400AC\n\t.word 0x90A3002D\n\t.word 0x2484FE00\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0xA4A400AC\n\t.word 0x00042400\n\t.word 0x1C800008\n\t.word 0x00433021\n\t.word 0x94A20026\n\t.word 0x90A30029\n\t.word 0xA4A000AC\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4A20026\n\t.word 0xA0A30029\n\t.L801B2444:\n\t.word 0x00C02021\n\t.word 0x84A500AC\n\t.word 0x0C06BB12\n\t.word 0x00003021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern u8 D_800EF2D0__b23e4[] __asm__("D_800EF2D0");
+extern void func_801AEC48__b23e4(u8 *, s16, s32) __asm__("func_801AEC48");
+void func_801B23E4(u8 *arg0) {
+    u8 *p = D_800EF2D0__b23e4 + arg0[0x2D] * 0x9C;
+    s32 v = *(u16 *)(arg0 + 0xAC);
+    v -= 0x200;
+    *(u16 *)(arg0 + 0xAC) = (u16)v;
+    if ((v << 16) <= 0) {
+        *(u16 *)(arg0 + 0xAC) = 0;
+        *(u16 *)(arg0 + 0x26) = *(u16 *)(arg0 + 0x26) | 1;
+        arg0[0x29] = (u8)(arg0[0x29] + 1);
+    }
+    func_801AEC48__b23e4(p, *(s16 *)(arg0 + 0xAC), 0);
+}
+
 
 void func_801B2464(void) {
 }
