@@ -44421,6 +44421,13 @@
       "words": 586
     }
   },
+  "final_state": {
+    "all_gates": "make verify EFFECTS=all 369/369 Match; make verify 38/38 Match",
+    "head": "2cca7b13",
+    "note": "Multiple full agent waves exhausted: historical cloning, m2c batches, GTE macro families, permuter 70k iterations/family. Remaining families are documented compiler-codegen blockers (GTE prologue interleaving, register allocation, nop scheduling, raw offsets, cross-overlay symbols).",
+    "progress": "44678 C / 10011 ASM / 54689 = 81.7%",
+    "remaining_blobs": 9045
+  },
   "gte_macro_wave": {
     "additional": {
       "color_family_copies": 54,
