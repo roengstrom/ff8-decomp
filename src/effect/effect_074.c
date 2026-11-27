@@ -5523,6 +5523,7 @@ void func_801AEB88(u8 *arg0) {
     }
     func_800BC420__eb88(s3);
 }
+
 extern char D_801E6720[];
 extern char D_801E47E0[];
 extern char D_801E47B0[];
