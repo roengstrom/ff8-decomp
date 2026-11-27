@@ -1708,7 +1708,117 @@ void func_8019ACBC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, EffectPoseModel *arg4
     }
 }
 
-__asm__(".globl func_8019AD3C\nfunc_8019AD3C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0x26440060\n\t.word 0x26450040\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0x0C02F46D\n\t.word 0xAFB00010\n\t.word 0x0C02CDA6\n\t.word 0x24040018\n\t.word 0x00403021\n\t.word 0x3C02FFFF\n\t.word 0xACC20004\n\t.word 0x3C020001\n\t.word 0xACC20000\n\t.word 0x8E42007C\n\t.word 0x00000000\n\t.word 0xACC20014\n\t.word 0x8E420064\n\t.word 0x00000000\n\t.word 0x8C430000\n\t.word 0x24021000\n\t.word 0xACC00008\n\t.word 0xA4C2000C\n\t.word 0x8E500064\n\t.word 0x00004021\n\t.word 0x8E090004\n\t.word 0x24780010\n\t.word 0x8D390000\n\t.word 0x00000000\n\t.word 0x1B200056\n\t.word 0x25290004\n\t.word 0x2413FFFF\n\t.word 0x24CF0010\n\t.L8019ADD0:\n\t.word 0x8E030004\n\t.word 0x8D220000\n\t.word 0x00000000\n\t.word 0x00622821\n\t.word 0x24020001\n\t.word 0x8CC30014\n\t.word 0x01021004\n\t.word 0x00621824\n\t.word 0x10600046\n\t.word 0x25290004\n\t.word 0x84AB0000\n\t.word 0x24A50002\n\t.word 0x19600042\n\t.word 0x00003821\n\t.L8019AE08:\n\t.word 0x84A30000\n\t.word 0x24A50002\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x03021021\n\t.word 0x24420010\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x84A40000\n\t.word 0x00000000\n\t.word 0x2484FFFF\n\t.word 0x10930022\n\t.word 0x24A50002\n\t.word 0x240AFFFF\n\t.L8019AE7C:\n\t.word 0x94AC0000\n\t.word 0x94AD0002\n\t.word 0x00000000\n\t.word 0x000D6C00\n\t.word 0x018D6025\n\t.word 0x94AD0004\n\t.word 0x488C0000\n\t.word 0x488D0800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A180001\n\t.word 0x24A50006\n\t.word 0x480C5000\n\t.word 0x00000000\n\t.word 0xA5EC0000\n\t.word 0x84C30010\n\t.word 0x8CC20000\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0xACC30000\n\t.word 0x84C30010\n\t.L8019AED8:\n\t.word 0x8CC20004\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0xACC30004\n\t.L8019AEF0:\n\t.word 0x2484FFFF\n\t.word 0x148AFFE1\n\t.word 0x00000000\n\t.L8019AEFC:\n\t.word 0x24E70001\n\t.word 0x00EB102A\n\t.word 0x1440FFC0\n\t.word 0x00000000\n\t.L8019AF0C:\n\t.word 0x25080001\n\t.word 0x0119102A\n\t.word 0x1440FFAE\n\t.word 0x00000000\n\t.L8019AF1C:\n\t.word 0x94C20004\n\t.word 0x00000000\n\t.word 0xA6220000\n\t.word 0x94C20000\n\t.word 0x24040018\n\t.word 0x0C02CDAE\n\t.word 0xA6220002\n\t.word 0x0C02F108\n\t.word 0x26440060\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x224 */
+typedef struct {
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 unk4;
+    /* 0x8 */ s32 unk8;
+    /* 0xC */ s16 unkC;
+    /* 0xE */ s16 unkE;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s32 unk14;
+} func_8019AD3C_work;
+
+typedef struct {
+    u8 pad0[0x40];
+    /* 0x40 */ MATRIX mtx;
+} func_8019AD3C_arg0;
+
+typedef struct {
+    /* 0x0 */ s32 base;
+    /* 0x4 */ s32 *offsets;
+} func_8019AD3C_src;
+
+void func_8019AD3C(func_8019AD3C_arg0 *arg0, s16 *arg1) {
+    register func_8019AD3C_arg0 *e asm("$18") = arg0;
+    register s16 *out asm("$17") = arg1;
+    register func_8019AD3C_work *work asm("$6");
+    register func_8019AD3C_src *src asm("$16");
+    register s32 raw asm("$3");
+    register s32 i asm("$8");
+    register s32 *table asm("$9");
+    register s32 count asm("$25");
+    register s32 vertexBase asm("$24");
+    register s16 *scratch asm("$15");
+    register s32 minusOne asm("$19");
+    register s32 j asm("$7");
+    s16 *p;
+    register s32 n asm("$11");
+    register s32 nv asm("$4");
+    register s32 minusOne2 asm("$10");
+    s32 mask;
+    register s32 flags asm("$3");
+    s32 index;
+    MATRIX *m;
+    REGALLOC_BARRIER(e);
+    REGALLOC_BARRIER(out);
+
+    func_800BD1B4((void *)((u8 *)e + 0x60), (void *)&e->mtx);
+    work = func_800B3698(0x18);
+    work->unk4 = -0x10000;
+    work->unk0 = 0x10000;
+    work->unk14 = *(s32 *)((u8 *)e + 0x7C);
+    raw = **(s32 **)((u8 *)e + 0x64);
+    work->unk8 = 0;
+    work->unkC = 0x1000;
+    src = *(func_8019AD3C_src **)((u8 *)e + 0x64);
+    i = 0;
+    table = src->offsets;
+    vertexBase = raw + 0x10;
+    count = *table++;
+    if (count > 0) {
+        minusOne = -1;
+        scratch = &work->unk10;
+        do {
+            register s32 *offsets asm("$3") = src->offsets;
+            p = (s16 *)((u8 *)offsets + *table);
+            __asm__ volatile("addiu %0, $zero, 1" : "=r"(mask));
+            flags = work->unk14;
+            __asm__ volatile("sllv %0, %0, %1" : "+r"(mask) : "r"(i), "r"(flags));
+            table++;
+            if (flags & mask) {
+                n = *(s16 *)p++;
+                REGALLOC_BARRIER(p);
+                j = 0;
+                if (n > 0) {
+                    do {
+                        index = *(s16 *)p;
+                        p++;
+
+                        m = (MATRIX *)((u8 *)vertexBase + index * 0x30 + 0x10);
+                        gte_SetRotMatrix(m);
+                        gte_SetTransMatrix(m);
+                        nv = *(s16 *)p - 1;
+                        p++;
+                        if (nv != minusOne) {
+                            minusOne2 = -1;
+                            do {
+                                gte_ldsv0(p);
+                                gte_rtps();
+                                p += 3;
+                                __asm__ volatile("mfc2 $12, $10; nop; sh $12, 0(%0)"
+                                                 : : "r"(scratch) : "$12", "memory");
+                                if (work->unk10 < work->unk0) {
+                                    work->unk0 = work->unk10;
+                                }
+                                if (work->unk4 < work->unk10) {
+                                    work->unk4 = work->unk10;
+                                }
+                                nv -= 1;
+                            } while (nv != minusOne2);
+                        }
+                        j++;
+                    } while (j < n);
+                }
+            }
+            i++;
+        } while (i < count);
+    }
+    out[0] = (u16)work->unk4;
+    out[1] = (u16)work->unk0;
+    func_800B36B8(0x18);
+    func_800BC420((void *)((u8 *)e + 0x60));
+}
 
 u8 *func_8019AF60(s32 x, s32 y, s32 z, s32 scale, u8 *prim) {
 
