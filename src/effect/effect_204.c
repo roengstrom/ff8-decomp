@@ -3198,7 +3198,32 @@ void func_8019AC14(void) {
 
 __asm__(".globl func_8019AC1C\nfunc_8019AC1C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x8E024980\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C064462\n\t.word 0x00000000\n\t.word 0x3C02801B\n\t.word 0x8E054980\n\t.word 0x8C42497C\n\t.word 0x84A40004\n\t.word 0x24A30006\n\t.word 0xAC4300B8\n\t.word 0xAC4000BC\n\t.word 0xAC4000C0\n\t.word 0xAC4000C4\n\t.word 0x00042040\n\t.word 0x24840006\n\t.word 0x00A42821\n\t.word 0xAE054980\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
 
-__asm__(".globl func_8019AC84\nfunc_8019AC84:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x8E024980\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C064462\n\t.word 0x00000000\n\t.word 0x3C02801B\n\t.word 0x8E044980\n\t.word 0x8C45497C\n\t.word 0x84830004\n\t.word 0x24820006\n\t.word 0xACA200B8\n\t.word 0xACA000BC\n\t.word 0x00031840\n\t.word 0x24630006\n\t.word 0x00832021\n\t.word 0xAE044980\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+typedef struct {
+    u8 pad0[2];
+    s16 unk2;
+    s16 unk4;
+} func_8019AC84_Cursor;
+
+typedef struct {
+    u8 pad0[0xB8];
+    s32 unkB8;
+    s32 unkBC;
+} func_8019AC84_Dest;
+
+extern u8 *D_801B4980__ac84 __asm__("D_801B4980");
+extern u8 *D_801B497C__ac84 __asm__("D_801B497C");
+extern void func_80191188(s32);
+
+void func_8019AC84(void) {
+    s32 step = ((func_8019AC84_Cursor *)D_801B4980__ac84)->unk2;
+    u8 *cur;
+
+    func_80191188(step);
+    cur = D_801B4980__ac84;
+    D_801B4980__ac84 += ((func_8019AC84_Cursor *)D_801B4980__ac84)->unk4 * 2 + 6;
+    ((func_8019AC84_Dest *)D_801B497C__ac84)->unkB8 = (s32)(cur + 6);
+    ((func_8019AC84_Dest *)D_801B497C__ac84)->unkBC = 0;
+}
 
 void func_8019ACE4(void) {
 }
