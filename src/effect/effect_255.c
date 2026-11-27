@@ -2374,7 +2374,71 @@ void func_801A7E4C(void) {
 
 __asm__(".globl func_801A7E6C\nfunc_801A7E6C:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801D\n\t.word 0x8C424068\n\t.word 0x3C03801D\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9444004A\n\t.word 0x8C624064\n\t.word 0x00000000\n\t.word 0x8C500044\n\t.word 0x0C06859D\n\t.word 0x00042202\n\t.word 0x000211C0\n\t.word 0x3C05801D\n\t.word 0x8CA44084\n\t.word 0x96030002\n\t.word 0x24840002\n\t.word 0xACA44084\n\t.word 0x00621821\n\t.word 0xA6030002\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
 
-__asm__(".globl func_801A7ED0\nfunc_801A7ED0:\n\t.word 0x3C02801D\n\t.word 0x8C424068\n\t.word 0x00000000\n\t.word 0x9448004A\n\t.word 0x3C02801D\n\t.word 0x8C424064\n\t.word 0x31030300\n\t.word 0x8C440044\n\t.word 0x14600005\n\t.word 0x24020100\n\t.word 0x24830010\n\t.word 0x24070004\n\t.word 0x08069FC7\n\t.word 0x24090008\n\t.L801A7F08:\n\t.word 0x14620002\n\t.word 0x24830028\n\t.word 0x24830020\n\t.L801A7F14:\n\t.word 0x24070002\n\t.word 0x00004821\n\t.L801A7F1C:\n\t.word 0x3C02801D\n\t.word 0x8C424084\n\t.word 0x00002821\n\t.word 0x00075080\n\t.word 0x11400016\n\t.word 0x24460002\n\t.word 0x240C7654\n\t.word 0x240B0002\n\t.word 0x00602021\n\t.L801A7F40:\n\t.word 0x00081400\n\t.word 0x0441000B\n\t.word 0x00000000\n\t.word 0x84C30000\n\t.word 0x00000000\n\t.word 0x106C0006\n\t.word 0x00000000\n\t.word 0x10EB0003\n\t.word 0x01231004\n\t.word 0x08069FDC\n\t.word 0xAC820000\n\t.L801A7F6C:\n\t.word 0xA4820000\n\t.L801A7F70:\n\t.word 0x24C60002\n\t.L801A7F74:\n\t.word 0x00084040\n\t.word 0x00A72821\n\t.word 0x00AA102A\n\t.word 0x1440FFEF\n\t.word 0x00872021\n\t.L801A7F88:\n\t.word 0x3C02801D\n\t.word 0x03E00008\n\t.word 0xAC464084"); /* 0xC4 */
+void func_801A7ED0__impl(void) __asm__("func_801A7ED0");
+extern u8 *D_801D4064__a9040 __asm__("D_801D4064");
+extern u8 *D_801D4068__a9040 __asm__("D_801D4068");
+extern s32 D_801D4084__a9040 __asm__("D_801D4084");
+
+void func_801A7ED0__impl(void) {
+    register s16 *var_a2 asm("a2"); // script cursor
+    register s32 temp_v1_2 asm("v1"); // script word
+    register s32 *var_a0 asm("a0"); // destination pointer
+    register s32 *var_v1 asm("v1"); // base pointer reuses v1
+    s32 temp_a0;
+    register s32 temp_t2 asm("t2"); // loop bound
+    s32 temp_v0;
+    register s32 sentinel asm("t4"); // unused-script marker
+    register s32 two asm("t3"); // word stride
+    register s32 temp_v1 asm("v1"); // flag mask
+    register s32 var_a1 asm("a1"); // offset counter
+    register s32 var_a3 asm("a3"); // element step
+    register s32 var_t1 asm("t1"); // value shift
+    register s32 var_t0 asm("t0"); // flag word
+
+    var_t0 = *(u16 *)((u8 *)D_801D4068__a9040 + 0x4A);
+    temp_v1 = var_t0 & 0x300;
+    temp_a0 = *(s32 *)((u8 *)D_801D4064__a9040 + 0x44);
+    if (temp_v1 == 0) {
+        var_v1 = (s32 *)(temp_a0 + 0x10);
+        var_a3 = 4;
+        var_t1 = 8;
+    } else {
+        if (temp_v1 == 0x100) {
+            var_v1 = (s32 *)(temp_a0 + 0x20);
+        } else {
+            var_v1 = (s32 *)(temp_a0 + 0x28);
+        }
+        var_a3 = 2;
+        var_t1 = 0;
+    }
+    var_a1 = 0;
+    temp_v0 = D_801D4084__a9040;
+    var_a2 = (s16 *)(temp_v0 + 2);
+    temp_t2 = var_a3 * 4;
+    if (temp_t2 != 0) {
+        sentinel = 0x7654;
+        two = 2;
+        var_a0 = var_v1;
+        do {
+            if ((s16)var_t0 < 0) {
+                temp_v1_2 = *(s16 *)var_a2;
+                if (temp_v1_2 != sentinel) {
+                    temp_v0 = temp_v1_2 << var_t1;
+                    if (var_a3 != two) {
+                        *var_a0 = temp_v0;
+                    } else {
+                        *(s16 *)var_a0 = (s16)temp_v0;
+                    }
+                }
+                var_a2 += 1;
+            }
+            var_t0 *= 2;
+            var_a1 += var_a3;
+            var_a0 = (s32 *)((u8 *)var_a0 + var_a3);
+        } while (var_a1 < temp_t2);
+    }
+    D_801D4084__a9040 = (s32)var_a2;
+}
 
 void func_801A7F94(void) {
     extern u8 *BITS_pA53 __asm__("D_801D4068");
