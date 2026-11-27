@@ -34,7 +34,23 @@ __asm__(".globl SPRINTF_OBJ_1C0\nSPRINTF_OBJ_1C0:\n\t.word 0x14A2002E\n\t.word 0
 
 __asm__(".globl SPRINTF_OBJ_25C\nSPRINTF_OBJ_25C:\n\t.word 0x8FA20218\n\t.word 0x00000000\n\t.word 0x04400005\n\t.word 0x00000000\n\t.word 0x8FA20210\n\t.word 0x00000000\n\t.word 0x34420010\n\t.word 0xAFA20210\n\t.L80047FA0:\n\t.word 0x8FA30210\n\t.word 0x00000000\n\t.word 0x30620001\n\t.word 0x10400004\n\t.word 0x27B10210\n\t.word 0x2402FFF7\n\t.word 0x00621024\n\t.word 0xAFA20210\n\t.L80047FC0:\n\t.word 0x24A3FFB4"); /* 0x44 */
 
-__asm__(".section .rodata\n\t.align 3\n\tjtbl_80011014:\n\t.word SPRINTF_OBJ_2DC\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_594\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_6A8\n\t.word SPRINTF_OBJ_308\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_2C4\n\t.word SPRINTF_OBJ_308\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_2D0\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_754\n\t.word SPRINTF_OBJ_480\n\t.word SPRINTF_OBJ_580\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_6C8\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_360\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_788\n\t.word SPRINTF_OBJ_5A0\n\t.word 0x00000000\n\t.section .text\n\t.globl SPRINTF_OBJ_2A0\n\tSPRINTF_OBJ_2A0:\n\t.word 0x2C62002D\n\t.word 0x10400138\n\t.word 0x00031080\n\t.word 0x3C018001\n\t.word 0x00220821\n\t.word 0x8C221014\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000"); /* 0x24 + table */
+extern char SPRINTF_OBJ_2DC__libc[] __asm__("SPRINTF_OBJ_2DC");
+extern char SPRINTF_OBJ_788__libc[] __asm__("SPRINTF_OBJ_788");
+extern char SPRINTF_OBJ_594__libc[] __asm__("SPRINTF_OBJ_594");
+extern char SPRINTF_OBJ_6A8__libc[] __asm__("SPRINTF_OBJ_6A8");
+extern char SPRINTF_OBJ_308__libc[] __asm__("SPRINTF_OBJ_308");
+extern char SPRINTF_OBJ_2C4__libc[] __asm__("SPRINTF_OBJ_2C4");
+extern char SPRINTF_OBJ_2D0__libc[] __asm__("SPRINTF_OBJ_2D0");
+extern char SPRINTF_OBJ_754__libc[] __asm__("SPRINTF_OBJ_754");
+extern char SPRINTF_OBJ_480__libc[] __asm__("SPRINTF_OBJ_480");
+extern char SPRINTF_OBJ_580__libc[] __asm__("SPRINTF_OBJ_580");
+extern char SPRINTF_OBJ_6C8__libc[] __asm__("SPRINTF_OBJ_6C8");
+extern char SPRINTF_OBJ_360__libc[] __asm__("SPRINTF_OBJ_360");
+extern char SPRINTF_OBJ_5A0__libc[] __asm__("SPRINTF_OBJ_5A0");
+void *const jtbl_80011014__tbl[] __asm__("jtbl_80011014") = {
+    &SPRINTF_OBJ_2DC__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_594__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_6A8__libc, &SPRINTF_OBJ_308__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_2C4__libc, &SPRINTF_OBJ_308__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_2D0__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_754__libc, &SPRINTF_OBJ_480__libc, &SPRINTF_OBJ_580__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_6C8__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_360__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_788__libc, &SPRINTF_OBJ_5A0__libc, 0,
+};
+__asm__(".section .text\n\t.globl SPRINTF_OBJ_2A0\n\tSPRINTF_OBJ_2A0:\n\t.word 0x2C62002D\n\t.word 0x10400138\n\t.word 0x00031080\n\t.word 0x3C018001\n\t.word 0x00220821\n\t.word 0x8C221014\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000"); /* 0x24 */
 
 __asm__(".globl SPRINTF_OBJ_2C4\nSPRINTF_OBJ_2C4:\n\t.word 0x8FA20210\n\t.word 0x08012003\n\t.word 0x34420020"); /* 0xC */
 
