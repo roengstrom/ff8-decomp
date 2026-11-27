@@ -3294,7 +3294,22 @@ void func_801AA1A4(void) {
 }
 
 
-__asm__(".globl func_801AA204\nfunc_801AA204:\n\t.word 0x3C05801C\n\t.word 0x8CA385EC\n\t.word 0x00000000\n\t.word 0x9464004A\n\t.word 0x00000000\n\t.word 0x30828000\n\t.word 0x10400002\n\t.word 0x2402FFFF\n\t.word 0xA0620045\n\t.L801AA228:\n\t.word 0x30824000\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x8CA285EC\n\t.word 0x00000000\n\t.word 0xA0400045\n\t.L801AA240:\n\t.word 0x8CA285EC\n\t.word 0x3C03801C\n\t.word 0x90440044\n\t.word 0x24638614\n\t.word 0x00831821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x34420080\n\t.word 0xA0620000\n\t.word 0x3C03801C\n\t.word 0x8C628608\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC628608"); /* 0x78 */
+typedef struct { u8 pad0[0x44]; u8 unk44; s8 unk45; u8 pad46[4]; u16 unk4A; } func_801AA204_Flags;
+typedef struct { u8 unk0; } func_801AA204_Entry;
+
+extern func_801AA204_Flags *D_801B85EC__c814_801AA204 __asm__("D_801B85EC");
+extern u8 D_801B8614__c814_801AA204[] __asm__("D_801B8614");
+extern u8 *D_801B8608__c814_801AA204 __asm__("D_801B8608");
+
+void func_801AA204(void) {
+    func_801AA204_Flags *flags = D_801B85EC__c814_801AA204;
+    s32 value = flags->unk4A;
+    if (value & 0x8000) flags->unk45 = -1;
+    if (value & 0x4000) D_801B85EC__c814_801AA204->unk45 = 0;
+    value = D_801B85EC__c814_801AA204->unk44;
+    ((func_801AA204_Entry *)(D_801B8614__c814_801AA204 + value))->unk0 |= 0x80;
+    D_801B8608__c814_801AA204 += 2;
+}
 
 extern u16 D_800EF724;
 
