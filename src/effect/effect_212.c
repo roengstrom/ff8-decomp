@@ -1282,6 +1282,7 @@ void func_801A62C4(s16 *a, s16 *b, s32 t) {
 
 extern void func_800BD1B4(s32 *, MATRIX *);
 extern void *func_800B3698(s32);
+extern void func_800BC420(u8 *);
 extern void func_800B36B8(s32);
 
 typedef struct {
@@ -1396,7 +1397,6 @@ void func_801A63BC(func_801A63BC_arg0 *arg0, s16 *arg1) {
     func_800BC420((u8 *)e + 0x60);
 }
 
-extern void func_800BC420(u8 *);
 
 void func_801A65E0(u8 *arg0, SVECTOR *arg1) {
     MATRIX sp10;
