@@ -13,6 +13,29 @@ s32 func_800BD3A0(void);
 void func_800BD230(void);
 void func_800C2AB0(BattleEffectSlot *, s32);
 void func_800C63D4(BattleEffectSlot *, s32);
+void func_800C550C(u8 *a0, s32 a1, s32 a2);
+
+typedef struct {
+    /* 0x00 */ u8 flags;
+    /* 0x01 */ u8 pad001[0x2C - 0x1];
+    /* 0x2C */ u16 unk2C;
+} func_800C0BB8_Effect;
+
+typedef struct {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ u8 pad002[0x74 - 0x2];
+    /* 0x74 */ func_800C0BB8_Effect *unk74;
+} func_800C0BB8_Cmd;
+
+typedef struct {
+    /* 0x000 */ u8 pad000[0xC];
+    /* 0x00C */ func_800C0BB8_Cmd *unkC;
+    /* 0x010 */ u8 *unk10;
+    /* 0x014 */ u8 unk14;
+    /* 0x015 */ u8 unk15;
+    /* 0x016 */ u16 unk16;
+    /* 0x018 */ u8 pad018[0x74 - 0x18];
+} func_800C0BB8_Arg;
 
 /**
  * @brief Process render state machine for an entity.
@@ -228,7 +251,26 @@ s32 func_800C0B3C(s32 a0, s32 a1) {
     return 0;
 }
 
-__asm__(".globl func_800C0BB8\nfunc_800C0BB8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x8E020010\n\t.word 0x00000000\n\t.word 0x90430000\n\t.word 0x240200FF\n\t.word 0x10620015\n\t.word 0x00000000\n\t.word 0x96020016\n\t.word 0x8E030010\n\t.word 0x24420001\n\t.word 0xA6020016\n\t.word 0x90630000\n\t.word 0x3042FFFF\n\t.word 0x0043102B\n\t.word 0x1440000C\n\t.word 0x00000000\n\t.word 0x8E04000C\n\t.word 0x92060014\n\t.word 0x0C031543\n\t.word 0x00002821\n\t.word 0x8E020010\n\t.word 0x92030014\n\t.word 0x24420001\n\t.word 0x38630001\n\t.word 0x0003182B\n\t.word 0xAE020010\n\t.word 0xA2030014\n.L800C0C30:\n\t.word 0x8E03000C\n\t.word 0x00000000\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x1040000D\n\t.word 0x00000000\n\t.word 0x8C630074\n\t.word 0x00000000\n\t.word 0x9462002C\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x14400006\n\t.word 0x00000000\n\t.word 0x90630000\n\t.word 0x92020015\n\t.word 0x00000000\n\t.word 0x1062000B\n\t.word 0x00001021\n.L800C0C7C:\n\t.word 0x00002821\n\t.word 0x8E04000C\n\t.word 0x0C031543\n\t.word 0x00A03021\n\t.word 0x8E04000C\n\t.word 0x00000000\n\t.word 0x94830000\n\t.word 0x24020002\n\t.word 0x34630400\n\t.word 0xA4830000\n.L800C0CA4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x100 */
+s32 func_800C0BB8(func_800C0BB8_Arg *arg0) {
+    u16 next;
+
+    if (*arg0->unk10 != 0xFF) {
+        next = arg0->unk16 + 1;
+        arg0->unk16 = next;
+        if ((u32)next >= (u8)*arg0->unk10) {
+            func_800C550C((u8 *)arg0->unkC, 0, arg0->unk14);
+            arg0->unk10++;
+            arg0->unk14 = (arg0->unk14 ^ 1) != 0;
+        }
+    }
+    if (!(arg0->unkC->flags & 0x2) || (arg0->unkC->unk74->unk2C & 0x40) != 0 ||
+        (arg0->unkC->unk74->flags != arg0->unk15)) {
+        func_800C550C((u8 *)arg0->unkC, 0, 0);
+        arg0->unkC->flags |= 0x400;
+        return 2;
+    }
+    return 0;
+}
 
 /**
  * @brief Check if a table entry at the given index is valid.

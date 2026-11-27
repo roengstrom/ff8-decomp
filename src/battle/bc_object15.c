@@ -19,12 +19,52 @@ extern u8 D_800E6658[];
 #define BATTLE_SPRITE_UV_MAX 0xFF
 
 static void *func_800C97E4(BattleSpritePrim *prim, u32 *ot, s32 otShift, void *head);
+typedef struct {
+    /* 0x00 */ u8 pad000[0x2];
+    /* 0x02 */ s16 scale;
+    /* 0x04 */ u8 pad004[0xC];
+    /* 0x10 */ MATRIX mtx;
+} func_800C7354_Joint;
+
+typedef struct {
+    /* 0x00 */ u8 count;
+    /* 0x01 */ u8 pad001;
+    /* 0x02 */ s16 scale;
+    /* 0x04 */ u8 pad004[0xC];
+    /* 0x10 */ func_800C7354_Joint joints[1];
+} func_800C7354_Skeleton;
+
+typedef struct {
+    /* 0x00 */ func_800C7354_Skeleton *skeleton;
+} func_800C7354_Mesh;
+
+typedef struct {
+    /* 0x00 */ u8 pad000[0x4];
+    /* 0x04 */ func_800C7354_Mesh *mesh;
+} func_800C7354_Attachment;
 
 __asm__(".globl func_800C7294\nfunc_800C7294:\n\t.word 0xAD640184\n\t.word 0x8C6200C8\n\t.word 0x01003821\n\t.word 0x05200023\n\t.word 0xAD620188\n\t.word 0x00091100\n\t.word 0x004B2021\n.L800C72B0:\n\t.word 0x8C8200C0\n\t.word 0x00000000\n\t.word 0x00480018\n\t.word 0x8D620180\n\t.word 0x00001812\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xAD620180\n\t.word 0x8C8200C4\n\t.word 0x00000000\n\t.word 0x00480018\n\t.word 0x00001812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x01070018\n"); /* 0x58 */
 
 __asm__(".globl func_800C72EC\nfunc_800C72EC:\n\t.word 0x8D620184\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xAD620184\n\t.word 0x00002812\n\t.word 0x8C8200C8\n\t.word 0x00000000\n\t.word 0x00480018\n\t.word 0x2529FFFF\n\t.word 0x2484FFF0\n\t.word 0x00054303\n\t.word 0x8D620188\n\t.word 0x00001812\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0x0521FFE1\n\t.word 0xAD620188\n.L800C7330:\n\t.word 0x95620180\n\t.word 0x00000000\n\t.word 0xA4C20000\n\t.word 0x95620184\n\t.word 0x00000000\n\t.word 0xA4C20002\n\t.word 0x95620188\n\t.word 0x03E00008\n\t.word 0xA4C20004\n"); /* 0x68 */
 
-__asm__(".globl func_800C7354\nfunc_800C7354:\n\t.word 0x27BDFFB0\n\t.word 0xAFBF0048\n\t.word 0xAFB10044\n\t.word 0xAFB00040\n\t.word 0x8C820004\n\t.word 0x00000000\n\t.word 0x8C510000\n\t.word 0x8CA20000\n\t.word 0x8CA30004\n\t.word 0x8CA40008\n\t.word 0x8CA6000C\n\t.word 0xAFA20010\n\t.word 0xAFA30014\n\t.word 0xAFA40018\n\t.word 0xAFA6001C\n\t.word 0x8CA20010\n\t.word 0x8CA30014\n\t.word 0x8CA40018\n\t.word 0x8CA6001C\n\t.word 0xAFA20020\n\t.word 0xAFA30024\n\t.word 0xAFA40028\n\t.word 0xAFA6002C\n\t.word 0x27A40010\n\t.word 0x27A50030\n\t.word 0x86220002\n\t.word 0x26300010\n\t.word 0xAFA20038\n\t.word 0xAFA20034\n\t.word 0x0C010159\n\t.word 0xAFA20030\n\t.word 0x92220000\n\t.word 0x00000000\n\t.word 0x10400016\n\t.word 0x00003021\n.L800C73E0:\n\t.word 0x8FA20010\n\t.word 0x8FA30014\n\t.word 0x8FA40018\n\t.word 0x8FA5001C\n\t.word 0xAE020010\n\t.word 0xAE030014\n\t.word 0xAE040018\n\t.word 0xAE05001C\n\t.word 0x8FA20020\n\t.word 0x8FA30024\n\t.word 0x8FA40028\n\t.word 0x8FA5002C\n\t.word 0xAE020020\n\t.word 0xAE030024\n\t.word 0xAE040028\n\t.word 0xAE05002C\n\t.word 0x92220000\n\t.word 0x24C60001\n\t.word 0x00C2102A\n\t.word 0x1440FFEC\n\t.word 0x26100030\n.L800C7434:\n\t.word 0x8FBF0048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000\n"); /* 0xF8 */
+void func_800C7354(func_800C7354_Attachment *arg0, MATRIX *arg1) {
+    func_800C7354_Skeleton *skeleton = arg0->mesh->skeleton;
+    func_800C7354_Joint *joint = skeleton->joints;
+    MATRIX mtx = *arg1;
+    VECTOR scale;
+    s16 scaleValue = skeleton->scale;
+    s32 i;
+
+    scale.vz = scaleValue;
+    scale.vy = scaleValue;
+    scale.vx = scaleValue;
+    ScaleMatrix(&mtx, &scale);
+    /* Walking the joint pointer is needed for the match. */
+    for (i = 0; i < skeleton->count; i++) {
+        joint->mtx = mtx;
+        joint++;
+    }
+}
 
 /**
  * @brief Register a particle effect with a callback from D_800E6658 table.

@@ -293,7 +293,25 @@ s32 func_801A5E54(EffectEntity *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A60B8\nfunc_801A60B8:\n\t.word 0x27BDFFA8\n\t.word 0xAFB10044\n\t.word 0x00808821\n\t.word 0xAFBF0050\n\t.word 0xAFB3004C\n\t.word 0xAFB20048\n\t.word 0xAFB00040\n\t.word 0x8E330014\n\t.word 0x8A22005F\n\t.word 0x9A22005C\n\t.word 0x8A230063\n\t.word 0x9A230060\n\t.word 0xABA20013\n\t.word 0xBBA20010\n\t.word 0xABA30017\n\t.word 0xBBA30014\n\t.word 0x86220054\n\t.word 0x8623005C\n\t.word 0x86240092\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x27B20010\n\t.word 0x24630FFF\n\t.L801A611C:\n\t.word 0x97A20010\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xA7A20010\n\t.word 0x86220056\n\t.word 0x8623005E\n\t.word 0x86240092\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630FFF\n\t.L801A6150:\n\t.word 0x97A20012\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xA7A20012\n\t.word 0x86220058\n\t.word 0x86230060\n\t.word 0x86240092\n\t.word 0x00431023\n\t.word 0x00440018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x27B00020\n\t.word 0x24630FFF\n\t.L801A6184:\n\t.word 0x02002021\n\t.word 0x97A20014\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0x0C068168\n\t.word 0xA7A20014\n\t.word 0x86250078\n\t.word 0x0C0681DA\n\t.word 0x02002021\n\t.word 0x02002021\n\t.word 0x02402821\n\t.word 0x0C010135\n\t.word 0x27A60018\n\t.word 0x8A62007B\n\t.word 0x9A620078\n\t.word 0x8A63007F\n\t.word 0x9A63007C\n\t.word 0xAA22001F\n\t.word 0xBA22001C\n\t.word 0xAA230023\n\t.word 0xBA230020\n\t.word 0x9622001C\n\t.word 0x97A30018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA622001C\n\t.word 0x9622001E\n\t.word 0x97A3001A\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA622001E\n\t.word 0x96220020\n\t.word 0x97A3001C\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA6220020\n\t.word 0x8FBF0050\n\t.word 0x8FB3004C\n\t.word 0x8FB20048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x17C */
+void func_801A60B8(EffectEntity *arg0) {
+    SVECTOR sp10;
+    SVECTOR sp18;
+    MATRIX sp20;
+    EffectModel *model;
+
+    model = arg0->unk014;
+    sp10 = *(SVECTOR *)&arg0->unk05C;
+    sp10.vx = (u16)sp10.vx + (s16)(((arg0->unk054 - arg0->unk05C) * arg0->unk092) / 4096);
+    sp10.vy = (u16)sp10.vy + (s16)(((*(s16 *)&arg0->pad056[0] - arg0->unk05E) * arg0->unk092) / 4096);
+    sp10.vz = (u16)sp10.vz + (s16)(((arg0->unk058 - *(s16 *)&arg0->unk060[0]) * arg0->unk092) / 4096);
+    effectMatrixIdentity(&sp20);
+    effectMatrixRotY(&sp20, arg0->unk078);
+    ApplyMatrixSV(&sp20, &sp10, &sp18);
+    arg0->pos = model->unk078;
+    arg0->pos.vx = (u16)arg0->pos.vx + (u16)sp18.vx;
+    arg0->pos.vy = (u16)arg0->pos.vy + (u16)sp18.vy;
+    arg0->pos.vz = (u16)arg0->pos.vz + (u16)sp18.vz;
+}
 
 extern char lbl_L801A6290__t801A8E78[] __asm__(".L801A6290");
 extern char lbl_L801A632C__t801A8E78[] __asm__(".L801A632C");

@@ -3755,7 +3755,50 @@ void func_8019AE24(s32 arg0) {
     func_8019ADEC(arg0, (s16)D_8019E298, (s16)D_8019E29A);
 }
 
-__asm__(".globl func_8019AF38\nfunc_8019AF38:\n\t.word 0x27BDFFB0\n\t.word 0xAFB00040\n\t.word 0x00808021\n\t.word 0xAFBF004C\n\t.word 0xAFB20048\n\t.word 0xAFB10044\n\t.word 0x96020034\n\t.word 0x00000000\n\t.word 0xA7A20010\n\t.word 0x96020036\n\t.word 0x00000000\n\t.word 0xA7A20012\n\t.word 0x96020038\n\t.word 0x00000000\n\t.word 0xA7A20014\n\t.word 0x9602003A\n\t.word 0x00A09021\n\t.word 0xA7A20018\n\t.word 0x9602003C\n\t.word 0x27B10020\n\t.word 0xA7A2001A\n\t.word 0x9602003E\n\t.word 0x02202021\n\t.word 0x0C0642F8\n\t.word 0xA7A2001C\n\t.word 0x8605000E\n\t.word 0x0C06436A\n\t.word 0x02202021\n\t.word 0x02202021\n\t.word 0x27A50010\n\t.word 0x0C010135\n\t.word 0x00A03021\n\t.word 0x02202021\n\t.word 0x27A50018\n\t.word 0x0C010135\n\t.word 0x00A03021\n\t.word 0x97A40010\n\t.word 0x9602001C\n\t.word 0x00000000\n\t.word 0x00822021\n\t.word 0x97A20012\n\t.word 0xA7A40010\n\t.word 0x9603001E\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA7A20012\n\t.word 0x97A20014\n\t.word 0x96030020\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA7A20014\n\t.word 0x9602001C\n\t.word 0x00000000\n\t.word 0x00822021\n\t.word 0x97A20018\n\t.word 0xA7A40010\n\t.word 0x9603001C\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA7A20018\n\t.word 0x97A2001A\n\t.word 0x9603001E\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA7A2001A\n\t.word 0x97A2001C\n\t.word 0x96030020\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xA7A2001C\n\t.word 0xA6440000\n\t.word 0x97A20012\n\t.word 0x00000000\n\t.word 0xA6420002\n\t.word 0x97A20014\n\t.word 0x00000000\n\t.word 0xA6420004\n\t.word 0x97A20018\n\t.word 0x00000000\n\t.word 0xA6420006\n\t.word 0x97A2001A\n\t.word 0x00000000\n\t.word 0xA6420008\n\t.word 0x97A2001C\n\t.word 0x00000000\n\t.word 0xA642000A\n\t.word 0x8FBF004C\n\t.word 0x8FB20048\n\t.word 0x8FB10044\n\t.word 0x8FB00040\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x174 */
+typedef struct {
+    u8 pad0[0xE];
+    s16 unk0E;
+    u8 pad10[0x1C - 0x10];
+    u16 unk1C, unk1E, unk20;
+    u8 pad22[0x34 - 0x22];
+    u16 unk34, unk36, unk38, unk3A, unk3C, unk3E;
+} func_8019AF38_arg0;
+
+typedef struct {
+    u16 unk0, unk2, unk4, unk6, unk8, unkA;
+} func_8019AF38_arg1;
+
+void func_8019AF38(func_8019AF38_arg0 *arg0, func_8019AF38_arg1 *arg1) {
+    SVECTOR sp10;
+    SVECTOR sp18;
+    MATRIX sp20;
+    MATRIX *m;
+
+    sp10.vx = arg0->unk34;
+    sp10.vy = arg0->unk36;
+    sp10.vz = arg0->unk38;
+    sp18.vx = arg0->unk3A;
+    sp18.vy = arg0->unk3C;
+    sp18.vz = arg0->unk3E;
+    m = &sp20;
+    func_80190BE0((u16 *)m);
+    func_80190DA8(m, arg0->unk0E);
+    ApplyMatrixSV(m, &sp10, &sp10);
+    ApplyMatrixSV(m, &sp18, &sp18);
+    sp10.vx += arg0->unk1C;
+    sp10.vy += arg0->unk1E;
+    sp10.vz += arg0->unk20;
+    sp10.vx += arg0->unk1C;
+    sp18.vx += arg0->unk1C;
+    sp18.vy += arg0->unk1E;
+    sp18.vz += arg0->unk20;
+    arg1->unk0 = sp10.vx;
+    arg1->unk2 = sp10.vy;
+    arg1->unk4 = sp10.vz;
+    arg1->unk6 = sp18.vx;
+    arg1->unk8 = sp18.vy;
+    arg1->unkA = sp18.vz;
+}
 
 extern void *D_8019DADC;
 
