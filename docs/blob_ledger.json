@@ -396,16 +396,16 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 40
     },
     "func_80191C64+func_80191CC4+func_80191EC0": {
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 88
     },
     "func_80191C80": {
@@ -756,8 +756,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 30,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 392
     },
     "func_80192CE8": {
@@ -1276,8 +1276,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "P0 clone tool: 103 candidates attempted, 0 verified; same bytes across overlays use different ABIs/symbols, clone reuse unsound",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 296
     },
     "func_80193F24": {
@@ -1292,8 +1292,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 30,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 418
     },
     "func_80193F6C": {
@@ -1444,8 +1444,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 25
     },
     "func_801943F4": {
@@ -1836,8 +1836,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 39,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 113
     },
     "func_80195464": {
@@ -1884,8 +1884,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 41,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 117
     },
     "func_80195624": {
@@ -2084,8 +2084,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 43,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 120
     },
     "func_80195C68": {
@@ -2140,8 +2140,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 43,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 121
     },
     "func_80195E58": {
@@ -2188,8 +2188,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 34,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 139
     },
     "func_80196038+func_80196508": {
@@ -4396,8 +4396,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 58,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 277
     },
     "func_8019A038": {
@@ -7060,8 +7060,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 30
     },
     "func_8019DF60": {
@@ -8884,8 +8884,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 28
     },
     "func_801A0878": {
@@ -16292,8 +16292,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 32
     },
     "func_801A43B8": {
@@ -18180,8 +18180,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 90
     },
     "func_801A5434": {
@@ -18868,8 +18868,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 125
     },
     "func_801A5A00": {
@@ -19644,8 +19644,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 32
     },
     "func_801A6148": {
@@ -20476,8 +20476,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 33
     },
     "func_801A67E8": {
@@ -21708,8 +21708,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 37
     },
     "func_801A6FEC": {
@@ -22532,8 +22532,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 48
     },
     "func_801A75A4": {
@@ -27204,8 +27204,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 39
     },
     "func_801A924C": {
@@ -27644,8 +27644,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled instruction/delay-slot sequence no C form reproduces (verified across waves)",
+      "status": "blocked",
       "words": 32
     },
     "func_801A9490": {
@@ -29620,8 +29620,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
+      "status": "blocked",
       "words": 30
     },
     "func_801A9FD0": {
