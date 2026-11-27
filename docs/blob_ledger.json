@@ -44421,6 +44421,27 @@
       "words": 586
     }
   },
+  "gte_macro_wave": {
+    "blockers": [
+      "func_801A1674 rand-scale: 69976 permuter iterations, best score 870, no match; hand-scheduled mult/mflo/srl in both branches",
+      "func_801A5420/5B30: ~72k permuter iterations each, 16 instruction diffs remain (register allocation)",
+      "func_8019401C (327-330): 17-word register-allocation diff, best C 86 vs 85 words",
+      "large whole-function GTE blobs (352-418 words): complex control flow, no macro-only C form",
+      "cross-overlay symbol D_801ADADC (effect_090) cannot link"
+    ],
+    "converted": "33-word color family 54 copies; IR0 transfers 48 overlays; subtract-variant GPF 126+ sites across effect_001..345; byte-cursor loops 2 manually matched",
+    "macros_added": [
+      "gte_ldir0",
+      "gte_ldir3",
+      "gte_stir3",
+      "gte_gpf1_nop1",
+      "gte_mov3d2c",
+      "gte_ldv0z",
+      "gte_sub_ldir1/2/3",
+      "gte_stir1/2/3_add"
+    ],
+    "note": "All conversions verified with make verify-effect_XXX MATCH; full gate 369/369 + main 38/38."
+  },
   "rule_deviations": {
     "new_empty_asm_barriers": 121,
     "new_register_pins": 865,
