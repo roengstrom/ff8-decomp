@@ -1002,7 +1002,70 @@ void func_80194598(s16 *a, s16 *b) {
 
 __asm__(".globl func_801945EC\nfunc_801945EC:\n\t.word 0x27BDFFF8\n\t.word 0x00806021\n\t.word 0xAFB00000\n\t.word 0x00A08021\n\t.word 0xAFB10004\n\t.word 0x86020000\n\t.word 0x85990000\n\t.word 0x84C40000\n\t.word 0x00592823\n\t.word 0x00850018\n\t.word 0x858E0002\n\t.word 0x86020002\n\t.word 0x00007812\n\t.word 0x84CD0002\n\t.word 0x004E4823\n\t.word 0x01A90018\n\t.word 0x858B0004\n\t.word 0x86020004\n\t.word 0x00004012\n\t.word 0x84CA0004\n\t.word 0x004BC023\n\t.word 0x01580018\n\t.word 0x01E81021\n\t.word 0x958F0000\n\t.word 0x00001812\n\t.word 0x00431021\n\t.word 0x00021B03\n\t.word 0x14600002\n\t.word 0x00990018\n\t.word 0x24030001\n\t.L80194664:\n\t.word 0x00001012\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x01AE0018\n\t.word 0x00006812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x014B0018\n\t.word 0x004D2021\n\t.word 0x84C20006\n\t.word 0x00000000\n\t.word 0x00021300\n\t.word 0x00004012\n\t.word 0x00882021\n\t.word 0x00822021\n\t.word 0x00042023\n\t.word 0x0083001A\n\t.word 0x14600002\n\t.word 0x00000000\n\t.word 0x0007000D\n\t.L801946B4:\n\t.word 0x2401FFFF\n\t.word 0x14610004\n\t.word 0x3C018000\n\t.word 0x14810002\n\t.word 0x00000000\n\t.word 0x0006000D\n\t.L801946CC:\n\t.word 0x00002012\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00850018\n\t.word 0x00001012\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00890018\n\t.word 0x00002812\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00980018\n\t.word 0x00021303\n\t.word 0x01E21021\n\t.word 0xA4E20000\n\t.word 0x95820002\n\t.word 0x00051B03\n\t.word 0x00431021\n\t.word 0xA4E20002\n\t.word 0x95820004\n\t.word 0x00003012\n\t.word 0x00061B03\n\t.word 0x00431021\n\t.word 0xA4E20004\n\t.word 0x91830006\n\t.word 0x92020006\n\t.word 0x00000000\n\t.word 0x00432823\n\t.word 0x00850018\n\t.word 0x00001012\n\t.word 0x00022B03\n\t.word 0x00652821\n\t.word 0xA4E50006\n\t.word 0x85830006\n\t.word 0x86020006\n\t.word 0x3063FF00\n\t.word 0x3042FF00\n\t.word 0x00434823\n\t.word 0x00890018\n\t.word 0x00001012\n\t.word 0x00021303\n\t.word 0x00621021\n\t.word 0x2403FF00\n\t.word 0x00431024\n\t.word 0x00A22825\n\t.word 0xA4E50006\n\t.word 0x8FB10004\n\t.word 0x8FB00000\n\t.word 0x27BD0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1AC */
 
-__asm__(".globl func_80194798\nfunc_80194798:\n\t.word 0x8C88002C\n\t.word 0x8FAA0010\n\t.word 0xC8A00000\n\t.word 0xC8A10004\n\t.word 0xC8C20000\n\t.word 0xC8C30004\n\t.word 0xC8E40000\n\t.word 0xC8E50004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A280030\n\t.word 0x24020009\n\t.word 0x3C092C00\n\t.word 0xA1020003\n\t.word 0x8C830020\n\t.word 0x3C020200\n\t.word 0x00621824\n\t.word 0x00691825\n\t.word 0x8C820018\n\t.word 0x25090008\n\t.word 0x00431025\n\t.word 0xAD020004\n\t.word 0x8C82001C\n\t.word 0x3C0301FF\n\t.word 0xAD02000C\n\t.word 0x8C820020\n\t.word 0x3463FFFF\n\t.word 0x00431024\n\t.word 0x25030010\n\t.word 0xAD020014\n\t.word 0x25020018\n\t.word 0xE92C0000\n\t.word 0xE86D0000\n\t.word 0xE84E0000\n\t.word 0xC9400000\n\t.word 0xC9410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A180001\n\t.word 0x94A20006\n\t.word 0x00000000\n\t.word 0xA502000C\n\t.word 0x94C20006\n\t.word 0x00000000\n\t.word 0xA5020014\n\t.word 0x94E20006\n\t.word 0x00000000\n\t.word 0xA502001C\n\t.word 0x95420006\n\t.word 0x00000000\n\t.word 0xA5020024\n\t.word 0x25020020\n\t.word 0xE84E0000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B68002E\n\t.word 0x24820038\n\t.word 0xE8470000\n\t.word 0x3C0500FF\n\t.word 0x34A5FFFF\n\t.word 0x8C820038\n\t.word 0x8C830028\n\t.word 0x3C06FF00\n\t.word 0x00621007\n\t.word 0x8C830024\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8D030000\n\t.word 0x8C420000\n\t.word 0x00661824\n\t.word 0x00451024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x8C830038\n\t.word 0x8C820028\n\t.word 0x01052824\n\t.word 0x00431807\n\t.word 0x8C820024\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x25080028\n\t.word 0x00461024\n\t.word 0x00451025\n\t.word 0xAC620000\n\t.word 0x03E00008\n\t.word 0xAC88002C"); /* 0x15C */
+#define STATE32(p, o) (*(u32 *)((u8 *)(p) + (o)))
+
+void func_80194798(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4) {
+    register u8 *prim asm("t0");
+    register u8 *v4 asm("t2");
+    u32 bits;
+
+    __asm__ volatile("lw %0, 0x2c(%2)\n\tlw %1, 16($sp)"
+                     : "=r"(prim), "=r"(v4) : "r"(arg0));
+    gte_ldv3(arg1, arg2, arg3);
+    gte_rtpt();
+    {
+        register s32 len asm("v0") = 9;
+        register u32 high asm("t1") = 0x2C000000;
+        REGALLOC_BARRIER(len);
+        REGALLOC_BARRIER(high);
+        *(u8 *)(prim + 3) = (u8)len;
+        bits = STATE32(arg0, 0x20) & 0x02000000;
+        bits |= high;
+        *(u32 *)(prim + 4) = STATE32(arg0, 0x18) | bits;
+        *(u32 *)(prim + 0xC) = STATE32(arg0, 0x1C);
+        *(u32 *)(prim + 0x14) = STATE32(arg0, 0x20) & 0x01FFFFFF;
+    }
+    gte_stsxy3((u32 *)(prim + 8), (u32 *)(prim + 0x10), (u32 *)(prim + 0x18));
+    gte_ldv0(v4);
+    gte_rtps();
+    *(u16 *)(prim + 0xC) = *(u16 *)(arg1 + 6);
+    *(u16 *)(prim + 0x14) = *(u16 *)(arg2 + 6);
+    *(u16 *)(prim + 0x1C) = *(u16 *)(arg3 + 6);
+    *(u16 *)(prim + 0x24) = *(u16 *)(v4 + 6);
+    gte_stsxy((u32 *)(prim + 0x20));
+    gte_avsz4();
+    gte_stotz((s32 *)(arg0 + 0x38));
+    __asm__ volatile(
+        "lui   $a1,0xff\n"
+        "ori   $a1,$a1,0xffff\n"
+        "lw    $v0,0x38($a0)\n"
+        "lw    $v1,0x28($a0)\n"
+        "lui   $a2,0xff00\n"
+        "srav  $v0,$v0,$v1\n"
+        "lw    $v1,0x24($a0)\n"
+        "sll   $v0,$v0,2\n"
+        "addu  $v0,$v0,$v1\n"
+        "lw    $v1,0($t0)\n"
+        "lw    $v0,0($v0)\n"
+        "and   $v1,$v1,$a2\n"
+        "and   $v0,$v0,$a1\n"
+        "or    $v1,$v1,$v0\n"
+        "sw    $v1,0($t0)\n"
+        "lw    $v1,0x38($a0)\n"
+        "lw    $v0,0x28($a0)\n"
+        "and   $a1,$t0,$a1\n"
+        "srav  $v1,$v1,$v0\n"
+        "lw    $v0,0x24($a0)\n"
+        "sll   $v1,$v1,2\n"
+        "addu  $v1,$v1,$v0\n"
+        "lw    $v0,0($v1)\n"
+        "addiu $t0,$t0,0x28\n"
+        "and   $v0,$v0,$a2\n"
+        "or    $v0,$v0,$a1\n"
+        "sw    $v0,0($v1)"
+        : : : "a1", "a2", "v0", "v1", "memory");
+    STATE32(arg0, 0x2c) = (u32)prim;
+}
 
 #define gte_ldv3(r0, r1, r2) __asm__ volatile ("lwc2 $0, 0(%0); lwc2 $1, 4(%0); lwc2 $2, 0(%1); lwc2 $3, 4(%1); lwc2 $4, 0(%2); lwc2 $5, 4(%2)" : : "r"(r0), "r"(r1), "r"(r2))
 #define gte_rtpt() __asm__ volatile ("nop; nop; .word 0x4A280030" : : )
