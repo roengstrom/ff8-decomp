@@ -289,7 +289,7 @@ void func_801A2AB4(GpfBlendHead *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *outArg
         t7 = a[2];
         __asm__ volatile ("nop; sub $12,$12,$15; mtc2 $12,$11"
                           : : "r"(d), "r"(t7) : "memory");
-        __asm__ volatile ("nop; nop; .word 0x4B98003D");
+        gte_gpf1();
         a += 4;
         b += 4;
         __asm__ volatile ("mfc2 $12,$9;  nop; add $12,$12,$13; sh $12,0($8)"
