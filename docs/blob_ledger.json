@@ -44433,9 +44433,9 @@
       "func_801A65B8": "223w: 222-word scratch; prologue ordering + GTE scheduling + register mismatch (a5 vs v0)",
       "six_word_setter": "58 in-source copies: gcc 2.7.2 and 2.8.0 always allocate v1/v0 instead of a1/a0 across 1175 variants; no named-field C form matches; raw %hi asm fails link relocations."
     },
-    "head": "f1f60b62",
+    "head": "514d1ba3",
     "note": "Multiple full agent waves exhausted: historical cloning, m2c batches, GTE macro families, permuter 70k iterations/family. Remaining families are documented compiler-codegen blockers (GTE prologue interleaving, register allocation, nop scheduling, raw offsets, cross-overlay symbols).",
-    "progress": "44689 C / 10000 ASM / 54689 = 81.7%",
+    "progress": "44704 C / 9985 ASM / 54689 = 81.7%",
     "remaining_blobs": 9045
   },
   "gte_macro_wave": {
