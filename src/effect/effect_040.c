@@ -1973,7 +1973,26 @@ s32 func_801A442C(EffectEntity *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A4514\nfunc_801A4514:\n\t.word 0x24020480\n\t.word 0xA4820020\n\t.word 0x24023FF8\n\t.word 0xAC820038\n\t.word 0xAC820034\n\t.word 0xAC820030\n\t.word 0x240205DC\n\t.word 0xA4820044\n\t.word 0x240202A0\n\t.word 0xA4820046\n\t.word 0x2402F808\n\t.word 0xA4820048\n\t.word 0x3C02801B\n\t.word 0x2442A324\n\t.word 0xAC82004C\n\t.word 0x3C02801B\n\t.word 0x2442BFEC\n\t.word 0xAC820054\n\t.word 0x3C02801B\n\t.word 0x2442C174\n\t.word 0xAC820058\n\t.word 0x90820029\n\t.word 0x24031000\n\t.word 0xA480001C\n\t.word 0xA480001E\n\t.word 0xA4830050\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x74 */
+void func_801A4514(u8 *a) {
+    extern u8 D_801AA324__4514 __asm__("D_801AA324");
+    extern u8 D_801ABFEC__4514 __asm__("D_801ABFEC");
+    extern u8 D_801AC174__4514 __asm__("D_801AC174");
+
+    *(u16 *)(a + 0x20) = 0x480;
+    *(u32 *)(a + 0x38) = 0x3FF8;
+    *(u32 *)(a + 0x34) = 0x3FF8;
+    *(u32 *)(a + 0x30) = 0x3FF8;
+    *(u16 *)(a + 0x44) = 0x5DC;
+    *(u16 *)(a + 0x46) = 0x2A0;
+    *(s16 *)(a + 0x48) = -0x7F8;
+    *(u32 *)(a + 0x4C) = (u32)&D_801AA324__4514;
+    *(u32 *)(a + 0x54) = (u32)&D_801ABFEC__4514;
+    *(u32 *)(a + 0x58) = (u32)&D_801AC174__4514;
+    a[0x29]++;
+    *(u16 *)(a + 0x1C) = 0;
+    *(u16 *)(a + 0x1E) = 0;
+    *(u16 *)(a + 0x50) = 0x1000;
+}
 
 typedef struct {
     u8 pad[0x30];
