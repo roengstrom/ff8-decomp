@@ -44422,6 +44422,19 @@
     }
   },
   "gte_macro_wave": {
+    "additional": {
+      "color_family_copies": 54,
+      "family_137_copies": 6,
+      "family_33_copies": 2,
+      "family_34_copies": 4,
+      "gpf_sites": 126,
+      "note": "All verified MATCH; full gate 369/369 + main 38/38 at HEAD e33e619e.",
+      "remaining_blockers": [
+        "func_80194170 (87w, 4 copies): 13-byte register-allocation diff ($a3 vs $v1 for OT-link pointer)",
+        "func_80193E9C (96w, 4 copies): 35-byte diff from GCC hoisting constant setup",
+        "func_801A0658 and 352-418 word emitter families: 39+ word diff in tpage/clut-adjust path"
+      ]
+    },
     "blockers": [
       "func_801A1674 rand-scale: 69976 permuter iterations, best score 870, no match; hand-scheduled mult/mflo/srl in both branches",
       "func_801A5420/5B30: ~72k permuter iterations each, 16 instruction diffs remain (register allocation)",
