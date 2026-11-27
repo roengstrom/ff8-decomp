@@ -44423,6 +44423,7 @@
   },
   "final_state": {
     "all_gates": "make verify EFFECTS=all 369/369 Match; make verify 38/38 Match",
+    "clone_finder_bug": "clone_matching_functions.py --dry-run matches same-named handwritten asm in asm/**/matchings, not C compiled bodies; 4 candidates in effect_022/090 verified as false positives (0 diffs none), 0 conversions. Do not trust its candidates without raw-byte verification.",
     "clone_scan": "relaxed clone scan now returns only func_801A73D0 false positive; all func_801A2CE8 copies converted",
     "documented_blockers": {
       "func_80191E20": "byte-exact scratch candidate exists but emits whole body in one inline-asm block = build hack, not applied",
