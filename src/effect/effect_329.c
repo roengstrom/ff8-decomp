@@ -536,7 +536,75 @@ void func_80193E9C(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4) {
     STATE32(state, 0x34) = (u32)prim;
 }
 
-__asm__(".globl func_8019401C\nfunc_8019401C:\n\t.word 0x00804821\n\t.word 0x8D280034\n\t.word 0xC8A00000\n\t.word 0xC8A10004\n\t.word 0xC8C20000\n\t.word 0xC8C30004\n\t.word 0xC8E40000\n\t.word 0xC8E50004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A280030\n\t.word 0x3C03019F\n\t.word 0x8D220020\n\t.word 0x3C040200\n\t.word 0x00441024\n\t.word 0x10400003\n\t.word 0x3463FFFF\n\t.word 0x3C0301FF\n\t.word 0x3463FFFF\n\t.L80194068:\n\t.word 0x24020007\n\t.word 0xAD23003C\n\t.word 0xA1020003\n\t.word 0x8D230028\n\t.word 0x8D220020\n\t.word 0x00641824\n\t.word 0x3C042400\n\t.word 0x00641825\n\t.word 0x00431025\n\t.word 0xAD020004\n\t.word 0x8D220024\n\t.word 0x00000000\n\t.word 0xAD02000C\n\t.word 0x8D220028\n\t.word 0x8D23003C\n\t.word 0x25040008\n\t.word 0x00431024\n\t.word 0x25030010\n\t.word 0xAD020014\n\t.word 0x25020018\n\t.word 0xE88C0000\n\t.word 0xE86D0000\n\t.word 0xE84E0000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B58002D\n\t.word 0x94A20006\n\t.word 0x00000000\n\t.word 0xA502000C\n\t.word 0x94C20006\n\t.word 0x00000000\n\t.word 0xA5020014\n\t.word 0x94E20006\n\t.word 0x00000000\n\t.word 0xA502001C\n\t.word 0x25220040\n\t.word 0xE8470000\n\t.word 0x3C0400FF\n\t.word 0x3484FFFF\n\t.word 0x8D220040\n\t.word 0x8D230030\n\t.word 0x3C05FF00\n\t.word 0x00621007\n\t.word 0x8D23002C\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8D030000\n\t.word 0x8C420000\n\t.word 0x00651824\n\t.word 0x00441024\n\t.word 0x00621825\n\t.word 0xAD030000\n\t.word 0x8D230040\n\t.word 0x8D220030\n\t.word 0x01042024\n\t.word 0x00431807\n\t.word 0x8D22002C\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x25080020\n\t.word 0x00451024\n\t.word 0x00441025\n\t.word 0xAC620000\n\t.word 0x03E00008\n\t.word 0xAD280034"); /* 0x154 */
+void func_8019401C(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
+    register u8 *state asm("t1") = arg0;
+    register u8 *prim asm("t0");
+
+    __asm__ volatile("lw %0,0x34(%1)" : "=r"(prim) : "r"(state));
+    gte_ldv3(arg1, arg2, arg3);
+    gte_rtpt();
+    __asm__ volatile(
+        "lui   $v1,0x19f\n"
+        "lw    $v0,0x20($t1)\n"
+        "lui   $a0,0x200\n"
+        "and   $v0,$v0,$a0\n"
+        "beqz  $v0,1f\n"
+        "ori   $v1,$v1,0xffff\n"
+        "lui   $v1,0x1ff\n"
+        "ori   $v1,$v1,0xffff\n"
+        "1:\n"
+        "addiu $v0,$zero,7\n"
+        "sw    $v1,0x3c($t1)\n"
+        "sb    $v0,3($t0)\n"
+        "lw    $v1,0x28($t1)\n"
+        "lw    $v0,0x20($t1)\n"
+        "and   $v1,$v1,$a0\n"
+        "lui   $a0,0x2400\n"
+        "or    $v1,$v1,$a0\n"
+        "or    $v0,$v0,$v1\n"
+        "sw    $v0,4($t0)\n"
+        "lw    $v0,0x24($t1)\n"
+        "nop\n"
+        "sw    $v0,0xc($t0)"
+        : : : "a0", "v0", "v1", "memory");
+    *(u32 *)(prim + 0x14) = STATE32(state, 0x28) & STATE32(state, 0x3C);
+    gte_stsxy3((u32 *)(prim + 8), (u32 *)(prim + 0x10), (u32 *)(prim + 0x18));
+    gte_avsz3();
+    *(u16 *)(prim + 0xC) = *(u16 *)(arg1 + 6);
+    *(u16 *)(prim + 0x14) = *(u16 *)(arg2 + 6);
+    *(u16 *)(prim + 0x1C) = *(u16 *)(arg3 + 6);
+    gte_stotz((s32 *)(state + 0x40));
+    __asm__ volatile(
+        "lui   $a0,0xff\n"
+        "ori   $a0,$a0,0xffff\n"
+        "lw    $v0,0x40($t1)\n"
+        "lw    $v1,0x30($t1)\n"
+        "lui   $a1,0xff00\n"
+        "srav  $v0,$v0,$v1\n"
+        "lw    $v1,0x2c($t1)\n"
+        "sll   $v0,$v0,2\n"
+        "addu  $v0,$v0,$v1\n"
+        "lw    $v1,0($t0)\n"
+        "lw    $v0,0($v0)\n"
+        "and   $v1,$v1,$a1\n"
+        "and   $v0,$v0,$a0\n"
+        "or    $v1,$v1,$v0\n"
+        "sw    $v1,0($t0)\n"
+        "lw    $v1,0x40($t1)\n"
+        "lw    $v0,0x30($t1)\n"
+        "and   $a0,$t0,$a0\n"
+        "srav  $v1,$v1,$v0\n"
+        "lw    $v0,0x2c($t1)\n"
+        "sll   $v1,$v1,2\n"
+        "addu  $v1,$v1,$v0\n"
+        "lw    $v0,0($v1)\n"
+        "addiu $t0,$t0,0x20\n"
+        "and   $v0,$v0,$a1\n"
+        "or    $v0,$v0,$a0\n"
+        "sw    $v0,0($v1)"
+        : : : "a0", "a1", "v0", "v1", "memory");
+    STATE32(state, 0x34) = (u32)prim;
+}
 
 void func_80194170(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4) {
     register u8 *prim asm("t0");
