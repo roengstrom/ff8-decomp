@@ -3949,7 +3949,97 @@ void func_801A9654(void) {
     D_801D508A = 0;
 }
 
-__asm__(".globl func_801A96AC\nfunc_801A96AC:\n\t.word 0x27BDFFC8\n\t.word 0xAFB10024\n\t.word 0x00808821\n\t.word 0xAFBF0030\n\t.word 0xAFB3002C\n\t.word 0xAFB20028\n\t.word 0xAFB00020\n\t.word 0x8E300030\n\t.word 0x9233002C\n\t.word 0x9622029A\n\t.word 0x26230034\n\t.word 0xA4620022\n\t.word 0x9624029C\n\t.word 0x26020004\n\t.word 0xAC620224\n\t.word 0x26020044\n\t.word 0xAC620228\n\t.word 0x26020084\n\t.word 0xAC62022C\n\t.word 0x260200C4\n\t.word 0xAC620230\n\t.word 0xA4640024\n\t.word 0x8E020000\n\t.word 0x3C12801D\n\t.word 0x14400005\n\t.word 0xAE43507C\n\t.word 0x0C06A4D0\n\t.word 0x02002021\n\t.word 0x24020001\n\t.word 0xAE020000\n\t.L801A9724:\n\t.word 0x8E45507C\n\t.word 0x24020001\n\t.word 0xA4B3001E\n\t.word 0xA4A2001C\n\t.word 0x9222002A\n\t.word 0x00000000\n\t.word 0x00021880\n\t.word 0x00621821\n\t.word 0x8E22000C\n\t.word 0x9224002B\n\t.word 0x8C420004\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x00041040\n\t.word 0x00441021\n\t.word 0x8C630008\n\t.word 0x000210C0\n\t.word 0x00431021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0xACA20004\n\t.word 0x9622029E\n\t.word 0x0C06A338\n\t.word 0xA4A2001A\n\t.word 0x8E42507C\n\t.word 0x00000000\n\t.word 0x84430024\n\t.word 0x24020004\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x0C06A301\n\t.word 0x02202021\n\t.L801A97A4:\n\t.word 0x0C06A41E\n\t.word 0x02202021\n\t.word 0x8E42507C\n\t.word 0x00000000\n\t.word 0x84430024\n\t.word 0x24020001\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x0C06A395\n\t.word 0x02202021\n\t.L801A97CC:\n\t.word 0x8E42507C\n\t.word 0x00000000\n\t.word 0x84430024\n\t.word 0x24020003\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x0C06A3D8\n\t.word 0x02202021\n\t.L801A97EC:\n\t.word 0x8E42507C\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8E43507C\n\t.word 0x8845001F\n\t.word 0x9845001C\n\t.word 0x88460023\n\t.word 0x98460020\n\t.word 0xABA50013\n\t.word 0xBBA50010\n\t.word 0xABA60017\n\t.word 0xBBA60014\n\t.word 0x8C630004\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8843001F\n\t.word 0x9843001C\n\t.word 0x88440023\n\t.word 0x98440020\n\t.word 0xABA3001B\n\t.word 0xBBA30018\n\t.word 0xABA4001F\n\t.word 0xBBA4001C\n\t.word 0x97A50010\n\t.word 0x97A20018\n\t.word 0x00000000\n\t.word 0x00A22823\n\t.word 0x00051400\n\t.word 0x00021403\n\t.word 0x00420018\n\t.word 0x97A40012\n\t.word 0x97A2001A\n\t.word 0x00000000\n\t.word 0x00822023\n\t.word 0x00003812\n\t.word 0x00041400\n\t.word 0x00021403\n\t.word 0x00420018\n\t.word 0x97A30014\n\t.word 0x97A2001C\n\t.word 0x00000000\n\t.word 0x00621823\n\t.word 0x00003012\n\t.word 0x00031400\n\t.word 0x00021403\n\t.word 0x00420018\n\t.word 0xA7A50010\n\t.word 0xA7A40012\n\t.word 0xA7A30014\n\t.word 0x00E62021\n\t.word 0x00004812\n\t.word 0x0C00FD29\n\t.word 0x00892021\n\t.word 0x8E43507C\n\t.word 0x00000000\n\t.word 0xAC620000\n\t.word 0x8FBF0030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x270 */
+typedef struct {
+    /* 0x00 */ s32 ready;
+    /* 0x04 */ void *sources[16];
+    /* 0x44 */ void *unk044[16];
+    /* 0x84 */ void *targets[16];
+    /* 0xC4 */ void *frames[16];
+} func_801A96AC_Tables;
+
+typedef struct {
+    /* 0x000 */ s32 spread;
+    /* 0x004 */ s32 parts[4];
+    /* 0x014 */ u16 count;
+    /* 0x016 */ u16 live;
+    /* 0x018 */ s16 age;
+    /* 0x01A */ s16 span;
+    /* 0x01C */ s16 strandLen;
+    /* 0x01E */ s16 slot;
+    /* 0x020 */ s16 phase;
+    /* 0x022 */ u16 held;
+    /* 0x024 */ s16 unk024;
+    /* 0x026 */ u8 pad026[0x224 - 0x26];
+    /* 0x224 */ void **sources;
+    /* 0x228 */ void **unk228;
+    /* 0x22C */ void **targets;
+    /* 0x230 */ void **frames;
+} func_801A96AC_List; /* 0x234 */
+
+extern func_801A96AC_List *D_801D507C__801A96AC __asm__("D_801D507C");
+
+typedef struct {
+    /* 0x000 */ u8 pad000[0xC];
+    /* 0x00C */ EffectAnimSet *animSet;
+    /* 0x010 */ u8 pad010[0x2A - 0x10];
+    /* 0x02A */ u8 unk02A;
+    /* 0x02B */ u8 unk02B;
+    /* 0x02C */ u8 unk02C;
+    /* 0x02D */ u8 pad02D[0x30 - 0x2D];
+    /* 0x030 */ func_801A96AC_Tables *tables;
+    /* 0x034 */ func_801A96AC_List list;
+    /* 0x268 */ u8 pad268[0x29A - 0x268];
+    /* 0x29A */ u16 unk29A;
+    /* 0x29C */ s16 unk29C;
+    /* 0x29E */ s16 unk29E;
+} func_801A96AC_Script;
+
+void func_801A96AC(func_801A96AC_Script *script) {
+    func_801A96AC_Tables *tables = script->tables;
+    s32 slot = script->unk02C;
+    func_801A96AC_List *list = &script->list;
+    SVECTOR from;
+    SVECTOR to;
+    u16 held;
+    s16 unk024;
+
+    held = script->unk29A;
+    list->held = held;
+    unk024 = script->unk29C;
+    list->sources = tables->sources;
+    list->unk228 = tables->unk044;
+    list->targets = tables->targets;
+    list->frames = tables->frames;
+    list->unk024 = unk024;
+    D_801D507C__801A96AC = list;
+    if (tables->ready == 0) {
+        func_801A9340(tables);
+        tables->ready = 1;
+    }
+    D_801D507C__801A96AC->slot = slot;
+    D_801D507C__801A96AC->strandLen = 1;
+    D_801D507C__801A96AC->parts[0] =
+        script->animSet->anims[script->unk02A].parts[script->unk02B].unk000;
+    D_801D507C__801A96AC->span = script->unk29E;
+    func_801A8CE0();
+    if (D_801D507C__801A96AC->unk024 == 4) {
+        func_801A8C04((func_801A8C04_arg0 *)script);
+    }
+    func_801A9078(script);
+    if (D_801D507C__801A96AC->unk024 == 1) {
+        ((void (*)())func_801A8E54)(script);
+    }
+    if (D_801D507C__801A96AC->unk024 == 3) {
+        func_801A8F60((func_801A8F60_globals *)script);
+    }
+    from = D_800EF2D0[D_801D507C__801A96AC->slot].pos;
+    to = D_800EF2D0[D_801D507C__801A96AC->parts[0]].pos;
+    from.vx -= to.vx;
+    from.vy -= to.vy;
+    from.vz -= to.vz;
+    D_801D507C__801A96AC->spread =
+        SquareRoot0(from.vx * from.vx + from.vy * from.vy + from.vz * from.vz);
+}
 
 typedef struct {
     u8 pad00[0x14];
@@ -4132,7 +4222,7 @@ s32 func_801A9CB0(u8 *arg0) {
 
 void func_801A9D50(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {
-        func_801A96AC(arg0);
+        func_801A96AC((func_801A96AC_Script *)arg0);
         func_801A991C(arg0);
         arg0[0x29] = arg0[0x29] + 1;
     }
