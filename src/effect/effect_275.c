@@ -608,7 +608,12 @@ noAnimKey:
 }
 
 
-__asm__(".globl func_801A118C\nfunc_801A118C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x86040000\n\t.word 0x0C00FB8D\n\t.word 0x00A08821\n\t.word 0x86040000\n\t.word 0x0C00FB59\n\t.word 0x00409021\n\t.word 0x00021023\n\t.word 0xA6220002\n\t.word 0x86040002\n\t.word 0x0C00FB59\n\t.word 0x00000000\n\t.word 0x00021023\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220000\n\t.word 0x86040002\n\t.word 0x0C00FB8D\n\t.word 0x00000000\n\t.word 0x00520018\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220004\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+void func_801A118C(u8 *arg0, u8 *arg1) {
+    s32 c = rcos(*(s16 *)arg0);
+    *(s16 *)(arg1 + 2) = -rsin(*(s16 *)arg0);
+    *(s16 *)arg1 = (-rsin(*(s16 *)(arg0 + 2)) * c) >> 12;
+    *(s16 *)(arg1 + 4) = (rcos(*(s16 *)(arg0 + 2)) * c) >> 12;
+}
 
 __asm__(".globl func_801A121C\nfunc_801A121C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801E\n\t.word 0x8C4490EC\n\t.word 0xAFBF0024\n\t.word 0x0C031B7B\n\t.word 0x27A50010\n\t.word 0x2604000C\n\t.word 0x3C05801A\n\t.word 0x24A503E0\n\t.word 0x97A20012\n\t.word 0x3403C2DC\n\t.word 0x244200C8\n\t.word 0xA7A20012\n\t.word 0x3C02801E\n\t.word 0x8C429144\n\t.word 0x27A60010\n\t.word 0x00431021\n\t.word 0x0C0682F4\n\t.word 0xAFA20018\n\t.word 0x2C420001\n\t.word 0x00021040\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
 
