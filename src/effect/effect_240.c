@@ -3230,22 +3230,21 @@ void func_801A93CC(void) {
 }
 
 
-void func_801A942C(void) {
-    register s32 *p asm("a0");
-    s16 a;
-    u8 *dst;
-    u8 v;
-    s16 add;
+typedef struct { u8 pad0[0x14]; u8 unk14; } func_801A942C_Table;
+typedef struct { u8 pad0[0x2]; s16 unk2; s16 unk4; } func_801A942C_Cursor;
 
-    p = &D_801D7484;
-    a = *(s16 *)(*p + 2);
-    dst = D_801D7474 + a;
-    v = *(u8 *)(dst + 0x14) - 1;
-    *(u8 *)(dst + 0x14) = v;
-    if ((v << 24) != 0) {
-        add = *(s16 *)(*p + 4);
-        *p += add;
-    } else *p += 6;
+extern u8 *D_801D7474__a942c __asm__("D_801D7474");
+extern u8 *D_801D7484__a942c __asm__("D_801D7484");
+
+void func_801A942C(void) {
+    s8 v = ((func_801A942C_Table *)(D_801D7474__a942c + ((func_801A942C_Cursor *)D_801D7484__a942c)->unk2))->unk14;
+    v--;
+    ((func_801A942C_Table *)(D_801D7474__a942c + ((func_801A942C_Cursor *)D_801D7484__a942c)->unk2))->unk14 = v;
+    if (v != 0) {
+        D_801D7484__a942c += ((func_801A942C_Cursor *)D_801D7484__a942c)->unk4;
+    } else {
+        D_801D7484__a942c += 6;
+    }
 }
 
 extern u8 *D_801D7480;
