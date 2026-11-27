@@ -910,7 +910,7 @@ __asm__(".globl func_8019527C\nfunc_8019527C:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
 
 void func_80195524(u8 *arg0, u8 *arg1, u8 *arg2) {
 
-    s32 func_8019527C(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+    s32 func_8019527C(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4);
 
     extern s32 D_800F02C8;
     extern u32 *D_800F085C;
