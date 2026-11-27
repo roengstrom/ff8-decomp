@@ -207,7 +207,15 @@ void func_801A0764(MATRIX *m, s32 angle) {
     func_800B36B8(sizeof(EffectRotScratch));
 }
 
-__asm__(".globl func_801A08F0\nfunc_801A08F0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0x00063400\n\t.word 0xAFB10014\n\t.word 0x00068C03\n\t.word 0xAFBF001C\n\t.word 0x0C00FB59\n\t.word 0x02202021\n\t.word 0x00108400\n\t.word 0x00108403\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x02202021\n\t.word 0x24630FFF\n\t.L801A0938:\n\t.word 0x9642001C\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0x0C00FB8D\n\t.word 0xA642001C\n\t.word 0x00500018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630FFF\n\t.L801A0960:\n\t.word 0x96420020\n\t.word 0x00031B03\n\t.word 0x00431021\n\t.word 0xA6420020\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+
+void func_801A08F0(u8 *arg0, s16 arg1, s16 arg2) {
+    s32 v = rsin(arg2) * arg1;
+    if (v < 0) v += 0xFFF;
+    *(u16 *)(arg0 + 0x1C) += (v >> 12);
+    v = rcos(arg2) * arg1;
+    if (v < 0) v += 0xFFF;
+    *(u16 *)(arg0 + 0x20) += (v >> 12);
+}
 
 void func_801A098C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x18);
