@@ -758,7 +758,246 @@ func_801A0124_prim *func_801A130C(func_801A0AC0_arg0 *s, u32 *ot, s32 otShift, f
     return (func_801A0124_prim *)prim;
 }
 
-__asm__(".globl func_801A185C\nfunc_801A185C:\n\t.word 0x27BDFFE0\n\t.word 0x00804821\n\t.word 0xAFB3000C\n\t.word 0x00A09821\n\t.word 0xAFB40010\n\t.word 0x00C0A021\n\t.word 0x00003021\n\t.word 0xAFB60018\n\t.word 0xAFB50014\n\t.word 0xAFB20008\n\t.word 0xAFB10004\n\t.word 0xAFB00000\n\t.word 0x8D230024\n\t.word 0x8D390004\n\t.word 0x24620004\n\t.word 0x8C710000\n\t.word 0x00402821\n\t.word 0x1A200126\n\t.word 0xAD250024\n\t.word 0x3C1000FF\n\t.word 0x3610FFFF\n\t.word 0x3C12FF00\n\t.word 0x246D001C\n\t.word 0x24EA001C\n\t.L801A18BC:\n\t.word 0x95A4FFEC\n\t.word 0x95A3FFEE\n\t.word 0x95A2FFF0\n\t.word 0x00042080\n\t.word 0x03242021\n\t.word 0x00031880\n\t.word 0x03231821\n\t.word 0x00021080\n\t.word 0x03221021\n\t.word 0xC8800000\n\t.word 0xC8810004\n\t.word 0xC8620000\n\t.word 0xC8630004\n\t.word 0xC8440000\n\t.word 0xC8450004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A280030\n\t.word 0x24020009\n\t.word 0xA142FFE7\n\t.word 0x8D22001C\n\t.word 0x8CA30000\n\t.word 0x30420002\n\t.word 0x10400004\n\t.word 0xAD23005C\n\t.word 0x3C020200\n\t.word 0x00621025\n\t.word 0xAD22005C\n\t.L801A192C:\n\t.word 0x8D22001C\n\t.word 0x00000000\n\t.word 0x30420008\n\t.word 0x10400005\n\t.word 0x3C03FDFF\n\t.word 0x8D22005C\n\t.word 0x3463FFFF\n\t.word 0x00431024\n\t.word 0xAD22005C\n\t.L801A1950:\n\t.word 0x8DA2FFF4\n\t.word 0x8D230018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAD42FFF0\n\t.word 0x8DA2FFF8\n\t.word 0x8D230018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAD42FFFC\n\t.word 0x95A2FFF2\n\t.word 0x8D230018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAD420008\n\t.word 0x8DA2FFFC\n\t.word 0x00000000\n\t.word 0xAD220060\n\t.word 0x8DA20000\n\t.word 0x00000000\n\t.word 0xAD220064\n\t.word 0x25220034\n\t.word 0x484CF800\n\t.word 0x00000000\n\t.word 0xAC4C0000\n\t.word 0x8D220034\n\t.word 0x3C030006\n\t.word 0x00431024\n\t.word 0x144000D9\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B400006\n\t.word 0x8D23001C\n\t.word 0x00000000\n\t.word 0x30620400\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x9542FFFE\n\t.word 0x95230010\n\t.word 0x08068682\n\t.word 0x00431021\n\t.L801A19F8:\n\t.word 0x30620100\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x95220010\n\t.L801A1A08:\n\t.word 0x00000000\n\t.word 0xA542FFFE\n\t.L801A1A10:\n\t.word 0x8D23001C\n\t.word 0x00000000\n\t.word 0x30620800\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x9542FFF2\n\t.word 0x95230014\n\t.word 0x08068691\n\t.word 0x00431021\n\t.L801A1A34:\n\t.word 0x30620200\n\t.word 0x10400005\n\t.word 0x00004021\n\t.word 0x95220014\n\t.L801A1A44:\n\t.word 0x00000000\n\t.word 0xA542FFF2\n\t.word 0x00004021\n\t.L801A1A50:\n\t.word 0x25220028\n\t.word 0xE8580000\n\t.word 0x8D220028\n\t.word 0x00000000\n\t.word 0x104000B1\n\t.word 0x00000000\n\t.word 0x04410006\n\t.word 0x24E40008\n\t.word 0x8D22001C\n\t.word 0x00000000\n\t.word 0x30420020\n\t.word 0x104000AA\n\t.word 0x00000000\n\t.L801A1A84:\n\t.word 0x24E30014\n\t.word 0x24E20020\n\t.word 0xE88C0000\n\t.word 0xE86D0000\n\t.word 0xE84E0000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4B58002D\n\t.word 0x9542FFEC\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24080001\n\t.L801A1ABC:\n\t.word 0x9542FFF8\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x35080002\n\t.L801A1AD4:\n\t.word 0x95420004\n\t.word 0x00000000\n\t.word 0x2C420141\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x35080004\n\t.L801A1AEC:\n\t.word 0x9542FFEE\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x35080010\n\t.L801A1B04:\n\t.word 0x9542FFFA\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x35080020\n\t.L801A1B1C:\n\t.word 0x95420006\n\t.word 0x00000000\n\t.word 0x2C4200D9\n\t.word 0x14400003\n\t.word 0x31030007\n\t.word 0x35080040\n\t.word 0x31030007\n\t.L801A1B38:\n\t.word 0x24020007\n\t.word 0x1062007A\n\t.word 0x31030070\n\t.word 0x24020070\n\t.word 0x10620077\n\t.word 0x25220030\n\t.word 0xE8470000\n\t.word 0x8D220020\n\t.word 0x9123005C\n\t.word 0xAD220058\n\t.word 0x91220058\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x9123005D\n\t.word 0x00002012\n\t.word 0x91220059\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x9123005E\n\t.word 0x0000B012\n\t.word 0x9122005A\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x91230060\n\t.word 0x00007812\n\t.word 0x91220058\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x91230061\n\t.word 0x0000C012\n\t.word 0x91220059\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x91230062\n\t.word 0x00007012\n\t.word 0x9122005A\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x91230064\n\t.word 0x00006012\n\t.word 0x91220058\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x91230065\n\t.word 0x00005812\n\t.word 0x91220059\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x000411C3\n\t.word 0xA122005C\n\t.word 0x001611C3\n\t.word 0xA122005D\n\t.word 0x000F11C3\n\t.word 0x91240066\n\t.word 0x9123005A\n\t.word 0x00004012\n\t.word 0xA122005E\n\t.word 0x001811C3\n\t.word 0x00830018\n\t.word 0xA1220060\n\t.word 0x000E11C3\n\t.word 0xA1220061\n\t.word 0x000C11C3\n\t.word 0xA1220062\n\t.word 0x000B11C3\n\t.word 0xA1220064\n\t.word 0x8D23001C\n\t.word 0x000811C3\n\t.word 0xA1220065\n\t.word 0x30630080\n\t.word 0x00007812\n\t.word 0x000F11C3\n\t.word 0x10600015\n\t.word 0xA1220066\n\t.word 0x25240060\n\t.word 0x25230064\n\t.word 0x2522005C\n\t.word 0xC8940000\n\t.word 0xC8750000\n\t.word 0xC8560000\n\t.word 0xC8460000\n\t.word 0x8D35000C\n\t.word 0x00000000\n\t.word 0x48954000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4AF8002A\n\t.word 0x24E30010\n\t.word 0x24E20004\n\t.word 0xE8740000\n\t.word 0xE9550000\n\t.word 0xE8560000\n\t.word 0x08068736\n\t.word 0x254A0028\n\t.L801A1CB0:\n\t.word 0x8D22005C\n\t.word 0x00000000\n\t.word 0xAD42FFE8\n\t.word 0x8D220060\n\t.word 0x00000000\n\t.word 0xAD42FFF4\n\t.word 0x8D220064\n\t.word 0x00000000\n\t.word 0xAD420000\n\t.word 0x254A0028\n\t.L801A1CD8:\n\t.word 0x8D220030\n\t.word 0x8CE30000\n\t.word 0x02821007\n\t.word 0x00021080\n\t.word 0x00531021\n\t.word 0x8C420000\n\t.word 0x00721824\n\t.word 0x00501024\n\t.word 0x00621825\n\t.word 0xACE30000\n\t.word 0x8D230030\n\t.word 0x00F02024\n\t.word 0x02831807\n\t.word 0x00031880\n\t.word 0x00731821\n\t.word 0x8C620000\n\t.word 0x24E70028\n\t.word 0x00521024\n\t.word 0x00441025\n\t.word 0xAC620000\n\t.L801A1D28:\n\t.word 0x24C60001\n\t.word 0x25AD001C\n\t.word 0x00D1102A\n\t.word 0x1440FEE1\n\t.word 0x24A5001C\n\t.L801A1D3C:\n\t.word 0xAD250024\n\t.word 0x00E01021\n\t.word 0x8FB60018\n\t.word 0x8FB50014\n\t.word 0x8FB40010\n\t.word 0x8FB3000C\n\t.word 0x8FB20008\n\t.word 0x8FB10004\n\t.word 0x8FB00000\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x510 */
+typedef struct {
+    u8 pad00[4];
+    u32 *verts;
+    u8 pad08[4];
+    s32 depth;
+    u16 tpage;
+    u8 pad12[2];
+    u16 clut;
+    u8 pad16[2];
+    s32 unk018;
+    u32 flags;
+    s32 unk020;
+    s32 *cursor;
+    s32 nclip;
+    u8 pad2C[4];
+    s32 otz;
+    u32 gteFlag;
+    u8 pad038[0x20];
+    struct { u8 b, g, r, code; } shade[4];
+} S878;
+
+void *func_801A185C(void *arg0p, void *arg1p, s32 arg2, void *arg3prim) {
+    S878 *arg0 = (S878 *)arg0p;
+    s32 arg1 = (s32)arg1p;
+    s32 *arg3p = (s32 *)arg3prim;
+    register S878 *t1 asm("t1") = arg0;
+    register s32 a2 asm("a2");
+    register s32 s4 asm("s4") = arg2;
+    register s32 s3 asm("s3") = arg1;
+    register s32 *v1 asm("v1");
+    register s32 *v0 asm("v0");
+    register u32 *t9 asm("t9");
+    register s32 *a1 asm("a1");
+    register u8 *t5 asm("t5");
+    register u8 *t2 asm("t2");
+    register s32 s1 asm("s1");
+    register s32 t0 asm("t0");
+    register s32 *a3 asm("a3") = arg3p;
+
+    REGALLOC_BARRIER(t1);
+    REGALLOC_BARRIER(s3);
+    a2 = 0;
+    v1 = t1->cursor;
+    t9 = (u32 *)t1->verts;
+    v0 = v1 + 1;
+    s1 = *v1;
+    a1 = v0;
+    t1->cursor = a1;
+    if (s1 > 0) {
+        register u32 s0 asm("s0") = 0x00FFFFFF;
+        register u32 s2 asm("s2") = 0xFF000000;
+
+        t5 = (u8 *)(v1 + 7);
+        t2 = (u8 *)(a3 + 7);
+        do {
+            __asm__ volatile(
+                "lhu   $a0,-0x14($t5)\n\t"
+                "lhu   $v1,-0x12($t5)\n\t"
+                "lhu   $v0,-0x10($t5)\n\t"
+                "sll   $a0,$a0,2\n\t"
+                "addu  $a0,$t9,$a0\n\t"
+                "sll   $v1,$v1,2\n\t"
+                "addu  $v1,$t9,$v1\n\t"
+                "sll   $v0,$v0,2\n\t"
+                "addu  $v0,$t9,$v0\n\t"
+                "lwc2  $0,($a0)\n\t"
+                "lwc2  $1,4($a0)\n\t"
+                "lwc2  $2,($v1)\n\t"
+                "lwc2  $3,4($v1)\n\t"
+                "lwc2  $4,($v0)\n\t"
+                "lwc2  $5,4($v0)"
+                : : "r"(t5), "r"(t9)
+                : "a0", "v0", "v1", "memory");
+            gte_rtpt();
+            *(u8 *)(t2 - 0x19) = 9;
+            *(u32 *)&t1->shade[1] = *a1;
+            if (t1->flags & 0x2) {
+                *(u32 *)&t1->shade[1] |= 0x02000000;
+            }
+            if (t1->flags & 0x8) {
+                *(u32 *)&t1->shade[1] &= 0xFDFFFFFF;
+            }
+            *(u32 *)(t2 - 0x10) = *(u32 *)(t5 - 0xC) + t1->unk018;
+            *(u32 *)(t2 - 4) = *(u32 *)(t5 - 8) + t1->unk018;
+            *(u32 *)(t2 + 8) = *(u16 *)(t5 - 0xE) + t1->unk018;
+            *(u32 *)&t1->shade[2] = *(u32 *)(t5 - 4);
+            *(u32 *)&t1->shade[3] = *(u32 *)t5;
+            gte_stflg(&t1->gteFlag);
+            if (!(t1->gteFlag & 0x60000)) {
+                gte_nclip();
+                if (t1->flags & 0x400) {
+                    *(u16 *)(t2 - 2) = *(u16 *)(t2 - 2) + t1->tpage;
+                } else if (t1->flags & 0x100) {
+                    *(u16 *)(t2 - 2) = t1->tpage;
+                }
+                if (t1->flags & 0x800) {
+                    *(u16 *)(t2 - 0xE) = *(u16 *)(t2 - 0xE) + t1->clut;
+                } else if (t1->flags & 0x200) {
+                    *(u16 *)(t2 - 0xE) = t1->clut;
+                }
+                t0 = 0;
+                gte_stopz(&t1->nclip);
+                if (t1->nclip != 0 && (t1->nclip >= 0 || (t1->flags & 0x20))) {
+                    gte_stsxy3((s16 *)((u8 *)a3 + 8), (s16 *)((u8 *)a3 + 0x14), (s16 *)((u8 *)a3 + 0x20));
+                    gte_avsz3();
+                    if (*(u16 *)(t2 - 0x14) >= 0x141) {
+                        t0 = 1;
+                    }
+                    if (*(u16 *)(t2 - 8) >= 0x141) {
+                        t0 |= 2;
+                    }
+                    if (*(u16 *)(t2 + 4) >= 0x141) {
+                        t0 |= 4;
+                    }
+                    if (*(u16 *)(t2 - 0x12) >= 0xD9) {
+                        t0 |= 0x10;
+                    }
+                    if (*(u16 *)(t2 - 6) >= 0xD9) {
+                        t0 |= 0x20;
+                    }
+                    if (*(u16 *)(t2 + 6) >= 0xD9) {
+                        t0 |= 0x40;
+                    }
+                    {
+                        register s32 v1tmp asm("v1");
+                        if ((t0 & 7) == 7) goto skip;
+                        v1tmp = t0 & 0x70;
+                        if (v1tmp == 0x70) goto skip;
+                    }
+                    {
+                        register s32 flag asm("v1");
+                        register s32 shade3r asm("v0");
+                        register s32 depth asm("s5");
+                        gte_stotz(&t1->otz);
+                        __asm__ volatile(
+                            "lw   $v0,0x20($t1)\n\t"
+                            "lbu  $v1,0x5c($t1)\n\t"
+                            "sw   $v0,0x58($t1)\n\t"
+                            "lbu  $v0,0x58($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x5d($t1)\n\t"
+                            "mflo $a0\n\t"
+                            "lbu  $v0,0x59($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x5e($t1)\n\t"
+                            "mflo $s6\n\t"
+                            "lbu  $v0,0x5a($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x60($t1)\n\t"
+                            "mflo $t7\n\t"
+                            "lbu  $v0,0x58($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x61($t1)\n\t"
+                            "mflo $t8\n\t"
+                            "lbu  $v0,0x59($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x62($t1)\n\t"
+                            "mflo $t6\n\t"
+                            "lbu  $v0,0x5a($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x64($t1)\n\t"
+                            "mflo $t4\n\t"
+                            "lbu  $v0,0x58($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "lbu  $v1,0x65($t1)\n\t"
+                            "mflo $t3\n\t"
+                            "lbu  $v0,0x59($t1)\n\t"
+                            "nop\n\t"
+                            "mult $v1,$v0\n\t"
+                            "sra  $v0,$a0,7\n\t"
+                            "sb   $v0,0x5c($t1)\n\t"
+                            "sra  $v0,$s6,7\n\t"
+                            "sb   $v0,0x5d($t1)\n\t"
+                            "sra  $v0,$t7,7\n\t"
+                            "lbu  $a0,0x66($t1)\n\t"
+                            "lbu  $v1,0x5a($t1)\n\t"
+                            "mflo $t0\n\t"
+                            "sb   $v0,0x5e($t1)\n\t"
+                            "sra  $v0,$t8,7\n\t"
+                            "mult $a0,$v1\n\t"
+                            "sb   $v0,0x60($t1)\n\t"
+                            "sra  $v0,$t6,7\n\t"
+                            "sb   $v0,0x61($t1)\n\t"
+                            "sra  $v0,$t4,7\n\t"
+                            "sb   $v0,0x62($t1)\n\t"
+                            "sra  $v0,$t3,7\n\t"
+                            "sb   $v0,0x64($t1)\n\t"
+                            "lw   $v1,0x1c($t1)\n\t"
+                            "sra  $v0,$t0,7\n\t"
+                            "sb   $v0,0x65($t1)\n\t"
+                            "andi $v1,$v1,0x80\n\t"
+                            "mflo $t7\n\t"
+                            "sra  $v0,$t7,7"
+                            : "=r"(flag), "=r"(shade3r)
+                            : "r"(t1)
+                            : "a0", "s6", "t7", "t8", "t6", "t4", "t3", "t0", "memory");
+                        t1->shade[3].r = shade3r;
+                        if (flag) {
+                            gte_ldrgb3(&t1->shade[2], &t1->shade[3], &t1->shade[1]);
+                            depth = t1->depth;
+                            gte_lddp(depth);
+                            gte_dpct();
+                            gte_strgb3((u32 *)((u8 *)a3 + 0x10), (u32 *)t2, (u32 *)((u8 *)a3 + 4));
+                        } else {
+                            *(u32 *)(t2 - 0x18) = *(u32 *)&t1->shade[1];
+                            *(u32 *)(t2 - 0xC) = *(u32 *)&t1->shade[2];
+                            *(u32 *)t2 = *(u32 *)&t1->shade[3];
+                        }
+                        t2 += 0x28;
+                        v0 = (s32 *)((t1->otz >> s4) * 4 + s3);
+                        *a3 = (*a3 & s2) | (*v0 & s0);
+                        {
+                            register s32 a0 asm("a0");
+                            v1 = (s32 *)t1->otz;
+                            __asm__ volatile("" ::: "memory");
+                            __asm__ volatile("and %0,%1,%2" : "=r"(a0) : "r"(a3), "r"(s0));
+                            v1 = (s32 *)(((s32)v1 >> s4) * 4 + s3);
+                            a3 += 10;
+                            *v1 = (*v1 & s2) | a0;
+                            __asm__ volatile("" ::: "memory");
+                        }
+                    }
+                }
+            }
+            skip:
+            a2++;
+            t5 += 0x1C;
+            a1 += 7;
+        } while (a2 < s1);
+    }
+    t1->cursor = a1;
+    return a3;
+}
 
 typedef union { u32 word; struct { u16 uv, id; } h; } func_801A1D6C_UV;
 typedef struct {
@@ -932,7 +1171,6 @@ extern func_801A0124_prim *func_801A03FC__stream(func_801A237C_arg0 *, u32 *, s3
 extern func_801A0124_prim *func_801A0AC0__stream(func_801A237C_arg0 *, u32 *, s32, func_801A0124_prim *) __asm__("func_801A0AC0");
 extern func_801A0124_prim *func_801A0EB0__stream(func_801A237C_arg0 *, u32 *, s32, func_801A0124_prim *) __asm__("func_801A0EB0");
 extern func_801A0124_prim *func_801A130C__stream(func_801A237C_arg0 *, u32 *, s32, func_801A0124_prim *) __asm__("func_801A130C");
-extern func_801A0124_prim *func_801A185C__stream(func_801A237C_arg0 *, u32 *, s32, func_801A0124_prim *) __asm__("func_801A185C");
 extern func_801A0AC0_prim *func_801A1D6C(func_801A0AC0_arg0 *, u32 *, s32, func_801A0AC0_prim *);
 
 func_801A0124_prim *func_801A237C(func_801A237C_arg0 *prim, u32 *ot, s32 otShift, func_801A0124_prim *head) {
@@ -975,7 +1213,7 @@ func_801A0124_prim *func_801A237C(func_801A237C_arg0 *prim, u32 *ot, s32 otShift
         prim->cursor++;
     }
     if (*prim->cursor != 0) {
-        head = func_801A185C__stream(prim, ot, otShift, head);
+        head = func_801A185C(prim, ot, otShift, head);
     } else {
         prim->cursor++;
     }
