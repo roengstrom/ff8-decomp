@@ -3,6 +3,7 @@
  * @brief Eden Summon (Eternal Breath)
  */
 #include "common.h"
+#include "psxsdk/inline_c.h"
 void SetTransMatrix(void *);
 
 extern void *func_80191414(u16);
@@ -1191,7 +1192,35 @@ void func_80191E24(void) {
 
 __asm__(".globl func_80191F44\nfunc_80191F44:\n\t.word 0x3C04801C\n\t.word 0x8C835B20\n\t.word 0x00000000\n\t.word 0x8C6200F4\n\t.word 0x00000000\n\t.word 0x28420100\n\t.word 0x14400003\n\t.word 0x24020100\n\t.word 0xAC6200F4\n\t.word 0x8C835B20\n\t.L80191F6C:\n\t.word 0x00000000\n\t.word 0x8C6200F4\n\t.word 0x00000000\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0xAC6000F4\n\t.L80191F84:\n\t.word 0x8C825B20\n\t.word 0x00000000\n\t.word 0x8C4600F0\n\t.word 0x8C4200F4\n\t.word 0x30C300FF\n\t.word 0x00620018\n\t.word 0x30C2FF00\n\t.word 0x00022A03\n\t.word 0x00061402\n\t.word 0x304400FF\n\t.word 0x3C02FF00\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00C23024\n\t.word 0x246300FF\n\t.L80191FC0:\n\t.word 0x00031A03\n\t.word 0x28620100\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x080647F9\n\t.word 0x240300FF\n\t.L80191FD8:\n\t.word 0x1C600003\n\t.word 0x3C02801C\n\t.word 0x00001821\n\t.L80191FE4:\n\t.word 0x3C02801C\n\t.L80191FE8:\n\t.word 0x8C425B20\n\t.word 0x00000000\n\t.word 0x8C4200F4\n\t.word 0x00000000\n\t.word 0x00A20018\n\t.word 0x00001012\n\t.word 0x04410003\n\t.word 0x00022A03\n\t.word 0x244200FF\n\t.word 0x00022A03\n\t.L80192010:\n\t.word 0x28A20100\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0806480C\n\t.word 0x240500FF\n\t.L80192024:\n\t.word 0x1CA00003\n\t.word 0x3C02801C\n\t.word 0x00002821\n\t.L80192030:\n\t.word 0x3C02801C\n\t.L80192034:\n\t.word 0x8C425B20\n\t.word 0x00000000\n\t.word 0x8C4200F4\n\t.word 0x00000000\n\t.word 0x00820018\n\t.word 0x00001012\n\t.word 0x04410003\n\t.word 0x00022203\n\t.word 0x244200FF\n\t.word 0x00022203\n\t.L8019205C:\n\t.word 0x28820100\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0806481F\n\t.word 0x240400FF\n\t.L80192070:\n\t.word 0x1C800002\n\t.word 0x00000000\n\t.word 0x00002021\n\t.L8019207C:\n\t.word 0x00052A00\n\t.word 0x00042400\n\t.word 0x3C02801C\n\t.word 0x00651825\n\t.word 0x00641825\n\t.word 0x8C425B20\n\t.word 0x00661825\n\t.word 0x03E00008\n\t.word 0xAC4300FC"); /* 0x15C */
 
-__asm__(".globl func_801920A0\nfunc_801920A0:\n\t.word 0x00803021\n\t.word 0x00052900\n\t.word 0x48854000\n\t.word 0x00C00821\n\t.word 0x00C01021\n\t.word 0x00C01821\n\t.word 0x00C02021\n\t.word 0x302100FF\n\t.word 0x00021202\n\t.word 0x304200FF\n\t.word 0x00031C02\n\t.word 0x306300FF\n\t.word 0x48814800\n\t.word 0x48825000\n\t.word 0x48835800\n\t.word 0x00042602\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x00042600\n\t.word 0x48014800\n\t.word 0x48025000\n\t.word 0x48035800\n\t.word 0x302100FF\n\t.word 0x304200FF\n\t.word 0x00021200\n\t.word 0x306300FF\n\t.word 0x00031C00\n\t.word 0x00203021\n\t.word 0x00C23025\n\t.word 0x00C33025\n\t.word 0x00C43025\n\t.word 0x03E00008\n\t.word 0x00C01021"); /* 0x84 */
+u32 func_801920A0_impl(u32 arg0, u32 arg1) __asm__("func_801920A0");
+u32 func_801920A0_impl(u32 arg0, u32 arg1) {
+    register u32 result asm("$6") = arg0;
+    register u32 ir0 asm("$5") = arg1;
+    register u32 r asm("$1");
+    register u32 g asm("$2");
+    register u32 b asm("$3");
+    register u32 a asm("$4");
+
+    /* Pin the result register ahead of the IR0 shift (GCC reorders it otherwise). */
+    __asm__ volatile ("" : "+r"(result));
+    ir0 <<= 4;
+    gte_ldir0(ir0);
+    /* Non-GTE bit extraction: GCC coalesces these moves when written in C. */
+    __asm__ volatile ("addu $1, $6, $0; addu $2, $6, $0; addu $3, $6, $0; "
+                      "addu $4, $6, $0; andi $1, $1, 0xff; srl $2, $2, 8; "
+                      "andi $2, $2, 0xff; srl $3, $3, 16; andi $3, $3, 0xff"
+                      : : : "$1", "$2", "$3", "$4");
+    gte_ldir3(r, g, b);
+    __asm__ volatile ("srl $4, $4, 24" : : : "$4");
+    gte_gpf1_nop1();
+    __asm__ volatile ("sll $4, $4, 24" : : : "$4");
+    gte_stir3(r, g, b);
+    __asm__ volatile ("andi $1, $1, 0xff; andi $2, $2, 0xff; sll $2, $2, 8; "
+                      "andi $3, $3, 0xff; sll $3, $3, 16; addu $6, $1, $0; "
+                      "or $6, $6, $2; or $6, $6, $3; or $6, $6, $4"
+                      : : : "$1", "$2", "$3", "$4");
+    return result;
+}
 
 void func_80192124(void) {
     extern u8 *D_801C5B20;
