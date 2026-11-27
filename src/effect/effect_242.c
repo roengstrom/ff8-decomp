@@ -5079,7 +5079,27 @@ void func_801AD988(void) {
 
 __asm__(".globl func_801AD9D0\nfunc_801AD9D0:\n\t.word 0x27BDFFE0\n\t.word 0x3C050080\n\t.word 0xAFB10014\n\t.word 0x3C11801B\n\t.word 0x34A58080\n\t.word 0x8E247020\n\t.word 0x3C030200\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x3C10801B\n\t.word 0x00431024\n\t.word 0x8E037024\n\t.word 0x00451025\n\t.word 0xAC8200CC\n\t.word 0x84640004\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E237020\n\t.word 0x8E047024\n\t.word 0xAC6200D8\n\t.word 0x84820006\n\t.word 0xAC6000BC\n\t.word 0x00021100\n\t.word 0xAC6200B8\n\t.word 0x84840002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x8E027024\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE027024\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
 
-__asm__(".globl func_801ADA68\nfunc_801ADA68:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801B\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x8E237020\n\t.word 0x8E047024\n\t.word 0x3C0502FF\n\t.word 0xAFBF0018\n\t.word 0x8C6200CC\n\t.word 0x34A5FFFF\n\t.word 0xAC6000BC\n\t.word 0x00451024\n\t.word 0xAC6200CC\n\t.word 0x84840002\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x3C03801B\n\t.word 0x8E247020\n\t.word 0x8C637008\n\t.word 0xAC8200D8\n\t.word 0x9464004A\n\t.word 0x0C068462\n\t.word 0x00042242\n\t.word 0x8E027024\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE027024\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+typedef struct { u8 pad0[0xBC]; u32 unkBC; u8 padC0[0xC]; u32 unkCC; u8 padD0[8]; u32 unkD8; } func_801ADA68_A;
+typedef struct { u8 pad0[2]; s16 unk2; } func_801ADA68_B;
+typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801ADA68_C;
+
+extern func_801ADA68_A *D_801B7020__801ada68 __asm__("D_801B7020");
+extern func_801ADA68_B *D_801B7024__801ada68 __asm__("D_801B7024");
+extern func_801ADA68_C *D_801B7008__801ada68 __asm__("D_801B7008");
+extern s32 func_801A16FC__801ada68(s32) __asm__("func_801A16FC");
+extern void func_801A1188__801ada68(s32) __asm__("func_801A1188");
+
+void func_801ADA68(void) {
+    func_801ADA68_B *b = D_801B7024__801ada68;
+    s32 v;
+
+    D_801B7020__801ada68->unkBC = 0;
+    D_801B7020__801ada68->unkCC = D_801B7020__801ada68->unkCC & 0x02FFFFFF;
+    v = func_801A16FC__801ada68(b->unk2);
+    D_801B7020__801ada68->unkD8 = v;
+    func_801A1188__801ada68(D_801B7008__801ada68->unk4A >> 9);
+    D_801B7024__801ada68 = (func_801ADA68_B *)((u8 *)D_801B7024__801ada68 + 4);
+}
 
 extern u8 *D_801B7020;
 extern s32 D_801B7024;
