@@ -818,7 +818,24 @@ void func_801A2230(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A225C\nfunc_801A225C:\n\t.word 0x27BDFFE8\n\t.word 0x3C03800F\n\t.word 0xAFBF0010\n\t.word 0x9482004C\n\t.word 0x00000000\n\t.word 0x2442FE00\n\t.word 0xA482004C\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x2463F738\n\t.word 0x90820029\n\t.word 0xA480004C\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A2294:\n\t.word 0x24050003\n\t.L801A2298:\n\t.word 0x9482004C\n\t.word 0x24A5FFFF\n\t.word 0xA4620002\n\t.word 0x04A1FFFC\n\t.word 0x2463002C\n\t.word 0x8484004C\n\t.word 0x0C0686F7\n\t.word 0x00002821\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_801A225C(u8 *arg0) {
+    u16 v = *(u16 *)(arg0 + 0x4C) - 0x200;
+    BattleTint *tint = D_800EF738;
+    s32 i;
+
+    *(u16 *)(arg0 + 0x4C) = v;
+    if ((s16)v <= 0) {
+        *(u16 *)(arg0 + 0x4C) = 0;
+        arg0[0x29]++;
+    }
+    i = 3;
+    do {
+        i--;
+        tint->level = *(s16 *)(arg0 + 0x4C);
+        tint = (BattleTint *)((u8 *)tint + 0x2C);
+    } while (i >= 0);
+    func_801A1BDC(*(s16 *)(arg0 + 0x4C), 0);
+}
 
 void func_801A22C8(u8 *arg0) {
     u8 *p = (u8 *)D_800EF2D0;
