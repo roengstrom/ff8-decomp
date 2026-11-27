@@ -3060,7 +3060,53 @@ void func_801A8CB0(void) {
     *g = cond ? (u8 *)p + (off = 6) : (u8 *)p + (v = p[2]);
 }
 
-__asm__(".globl func_801A8D0C\nfunc_801A8D0C:\n\t.word 0x3C02801D\n\t.word 0x8C427468\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x00022202\n\t.word 0x3C02801D\n\t.word 0x8C427464\n\t.word 0x30830080\n\t.word 0x8C500044\n\t.word 0x10600004\n\t.word 0x00000000\n\t.word 0x0C0685B3\n\t.word 0x3084007F\n\t.word 0x00402021\n\t.L801A8D50:\n\t.word 0x8E03000C\n\t.word 0x000410C0\n\t.word 0x00621821\n\t.word 0xAE030008\n\t.word 0x8C640000\n\t.word 0x8E02004C\n\t.word 0x00000000\n\t.word 0x00821021\n\t.word 0x3C04801D\n\t.word 0xAE020030\n\t.word 0x8C827484\n\t.word 0x94630004\n\t.word 0x24420002\n\t.word 0xAC827484\n\t.word 0xA6030034\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+typedef struct {
+    u8 pad0[0x4A];
+    u16 unk4A;
+} func_801A8D0C_Flags;
+
+typedef struct {
+    u8 pad0[0x44];
+    u32 unk44;
+} func_801A8D0C_Holder;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u8 pad10[0x20];
+    u32 unk30;
+    u16 unk34;
+    u8 pad36[0x16];
+    u32 unk4C;
+} func_801A8D0C_Record;
+
+typedef struct {
+    u32 unk0;
+    u16 unk4;
+} func_801A8D0C_Entry;
+
+extern u8 *D_801D7468__8d0c __asm__("D_801D7468");
+extern u8 *D_801D7464__8d0c __asm__("D_801D7464");
+extern s32 D_801D7484__8d0c __asm__("D_801D7484");
+extern s32 func_801A16CC(s32);
+
+void func_801A8D0C(void) {
+    s32 index = ((func_801A8D0C_Flags *)D_801D7468__8d0c)->unk4A >> 8;
+    func_801A8D0C_Record *rec = (func_801A8D0C_Record *)((func_801A8D0C_Holder *)D_801D7464__8d0c)->unk44;
+    func_801A8D0C_Entry *entry;
+
+    if (index & 0x80) {
+        index = func_801A16CC(index & 0x7F);
+    }
+    rec->unk8 = rec->unkC + index * 8;
+    entry = (func_801A8D0C_Entry *)rec->unk8;
+    index = entry->unk0;
+    rec->unk30 = index + rec->unk4C;
+    D_801D7484__8d0c += 2;
+    rec->unk34 = entry->unk4;
+}
 
 void func_801A8DA0(void) {
     extern u8 *D_base_n5_8da0 __asm__("D_801D7464");
