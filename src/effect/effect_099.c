@@ -7013,7 +7013,24 @@ void func_8019FED0(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     ((void (*)(u8 *, u8 *, u16))func_8019F834)(v0, arg2, arg3);
 }
 
-__asm__(".globl func_8019FF28\nfunc_8019FF28:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801A\n\t.word 0x8E043774\n\t.word 0xAFBF0014\n\t.word 0x0C06475B\n\t.word 0x24050054\n\t.word 0x8E023774\n\t.word 0x24030800\n\t.word 0x24440008\n\t.word 0xA4400000\n\t.word 0xA4400002\n\t.word 0x0C064769\n\t.word 0xA4430004\n\t.word 0x8E033774\n\t.word 0x00000000\n\t.word 0x84620008\n\t.word 0x00000000\n\t.word 0x1C400002\n\t.word 0x00000000\n\t.word 0xA4600008\n\t.L8019FF7C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+void func_8019FF28() {
+    register u8 *p asm("$2");
+    register s32 big asm("$3");
+    register u8 *q asm("$3");
+    func_80191D6C((s32 *)D_801A3774, 0x54);
+    p = D_801A3774;
+    __asm__ volatile("" : "+r"(p));
+    big = 0x800;
+    __asm__ volatile("" : "+r"(big));
+    *(s16 *)p = 0;
+    *(s16 *)(p + 2) = 0;
+    *(s16 *)(p + 4) = big;
+    func_80191DA4((u16 *)(p + 8));
+    q = D_801A3774;
+    if (*(s16 *)(q + 8) <= 0) {
+        *(s16 *)(q + 8) = 0;
+    }
+}
 
 void func_8019FF90(u8 *arg0) {
     extern void func_8019EFE0(u8 *, u8 *, s32);

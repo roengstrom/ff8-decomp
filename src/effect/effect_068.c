@@ -2964,7 +2964,22 @@ void func_801A6B00(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801A6B4C\nfunc_801A6B4C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0x24020010\n\t.word 0xA7A20010\n\t.word 0x240200B4\n\t.word 0xA7A20012\n\t.word 0x24020128\n\t.word 0xA7A20014\n\t.word 0x2402001C\n\t.word 0xAFBF001C\n\t.word 0xA7A20016\n\t.word 0x9204002D\n\t.word 0x9205006C\n\t.word 0x0C06A821\n\t.word 0x00000000\n\t.word 0x24040001\n\t.word 0x0C00B5AB\n\t.word 0x00402821\n\t.word 0x24040001\n\t.word 0x0C00B77F\n\t.word 0x00002821\n\t.word 0x24040001\n\t.word 0x0C00B819\n\t.word 0x27A50010\n\t.word 0x24040001\n\t.word 0x0C00B296\n\t.word 0x00002821\n\t.word 0x0C00B73D\n\t.word 0x24040001\n\t.word 0x92020029\n\t.word 0x2403002D\n\t.word 0xA6030066\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
+void func_801A6B4C(u8 *arg0) {
+    extern s32 func_801AA084(s32, s32) __asm__("func_801AA084");
+    RECT rect;
+
+    rect.x = 0x10;
+    rect.y = 0xB4;
+    rect.w = 0x128;
+    rect.h = 0x1C;
+    setDialogMessage(1, (u8 *)func_801AA084(arg0[0x2D], arg0[0x6C]));
+    setDialogEntityType(1, 0);
+    setDialogRect(1, &rect);
+    setDialogTextSpeed(1, 0);
+    openDialogInstant(1);
+    *(u16 *)(arg0 + 0x66) = 0x2D;
+    arg0[0x29]++;
+}
 
 __asm__(".globl func_801A6BEC\nfunc_801A6BEC:\n\t.word 0x8C83005C\n\t.word 0x00000000\n\t.word 0x30620010\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x90820029\n\t.word 0x08069B1E\n\t.word 0x24420001\n\t.L801A6C0C:\n\t.word 0x8C820060\n\t.word 0x00000000\n\t.word 0x30420040\n\t.word 0x14400003\n\t.word 0x30620040\n\t.word 0x14400008\n\t.word 0x00000000\n\t.L801A6C28:\n\t.word 0x94820066\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4820066\n\t.word 0x00021400\n\t.word 0x1C40000F\n\t.word 0x00000000\n\t.L801A6C44:\n\t.word 0x9482006C\n\t.word 0x8483006A\n\t.word 0x24420001\n\t.word 0xA482006C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x0043102A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA480006C\n\t.L801A6C6C:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.L801A6C78:\n\t.word 0xA0820029\n\t.L801A6C7C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
 
