@@ -1357,9 +1357,7 @@ void *func_801A29FC(void) {
     gte_SetTransMatrix(v0);
     gte_ldv0(D_801C742C + 0x94);
     gte_mvmva(1, 0, 0, 0, 0);
-    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
-                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
-                      : : : "$12", "$13", "$14");
+    gte_mov3d2c();
     return D_801C742C + 0x94;
 }
 
@@ -1376,9 +1374,7 @@ void func_801A2C14(void) {
     gte_SetTransMatrix(v0);
     gte_ldv0(D_801C742C + 0x94);
     gte_mvmva(1, 0, 0, 0, 0);
-    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
-                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
-                      : : : "$12", "$13", "$14");
+    gte_mov3d2c();
     {
         u8 *dst = D_801C7410 + 0xD0;
         u8 *p = D_801C7410;
@@ -1463,9 +1459,7 @@ void func_801A3054(void) {
     gte_SetTransMatrix(v);
     gte_ldv0(p + 0x94);
     gte_mvmva(1, 0, 0, 0, 0);
-    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
-                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
-                      : : : "$12", "$13", "$14");
+    gte_mov3d2c();
 }
 
 
@@ -1493,9 +1487,7 @@ void func_801A3100(void) {
     gte_SetTransMatrix(v0);
     gte_ldv0(D_801C742C__b50 + 0x94);
     gte_mvmva(1, 0, 0, 0, 0);
-    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
-                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
-                      : : : "$12", "$13", "$14");
+    gte_mov3d2c();
 }
 
 void func_801A31E4(void) {
@@ -1505,9 +1497,7 @@ void func_801A31E4(void) {
     gte_SetTransMatrix(v0);
     __asm__ volatile ("mtc2 $zero, $0; mtc2 $zero, $1");
     gte_mvmva(1, 0, 0, 0, 0);
-    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
-                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
-                      : : : "$12", "$13", "$14");
+    gte_mov3d2c();
 }
 
 __asm__(".globl func_801A327C\nfunc_801A327C:\n\t.word 0x3C02801C\n\t.word 0x8C427414\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0xA0400044\n\t.L801A3290:\n\t.word 0x3C06801C\n\t.word 0x8CC47414\n\t.word 0x3C02801C\n\t.word 0x90830044\n\t.word 0x2442743C\n\t.word 0x00621821\n\t.word 0x90680000\n\t.word 0x240200FF\n\t.word 0x1102006B\n\t.word 0x00000000\n\t.word 0x80820045\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x31020080\n\t.word 0x1040005E\n\t.word 0x3C02801C\n\t.L801A32D0:\n\t.word 0x3102007F\n\t.word 0x3C05801C\n\t.word 0xA0820042\n\t.word 0x3C02801C\n\t.word 0x8CC37414\n\t.word 0x8C447418\n\t.word 0x90620042\n\t.word 0x8C830090\n\t.word 0x00021200\n\t.word 0x00432021\n\t.word 0xACA4742C\n\t.word 0x9088001A\n\t.word 0x00000000\n\t.word 0x31020001\n\t.word 0x10400011\n\t.word 0x31020008\n\t.word 0x84820080\n\t.word 0x8C830068\n\t.word 0x00021300\n\t.word 0x00621821\n\t.word 0x84820082\n\t.word 0xAC830068\n\t.word 0x8C83006C\n\t.word 0x00021300\n\t.word 0x00621821\n\t.word 0x84820084\n\t.word 0xAC83006C\n\t.word 0x8C830070\n\t.word 0x00021300\n\t.word 0x00621821\n\t.word 0xAC830070\n\t.word 0x31020008\n\t.L801A3350:\n\t.word 0x10400012\n\t.word 0x00000000\n\t.word 0x8CA4742C\n\t.word 0x00000000\n\t.word 0x84820086\n\t.word 0x8C830074\n\t.word 0x00021300\n\t.word 0x00621821\n\t.word 0x84820088\n\t.word 0xAC830074\n\t.word 0x8C830078\n\t.word 0x00021300\n\t.word 0x00621821\n\t.word 0x8482008A\n\t.word 0xAC830078\n\t.word 0x8C83007C\n\t.word 0x00021300\n\t.word 0x00621821\n\t.word 0xAC83007C\n\t.L801A339C:\n\t.word 0x8CA2742C\n\t.word 0x00000000\n\t.word 0x8C430050\n\t.word 0x8C440068\n\t.word 0x90480018\n\t.word 0x8C45006C\n\t.word 0x8C460070\n\t.word 0x00641821\n\t.word 0xAC430050\n\t.word 0x8C430054\n\t.word 0x8C440058\n\t.word 0x00651821\n\t.word 0xAC430054\n\t.word 0x8C43005C\n\t.word 0x8C450074\n\t.word 0x00862021\n\t.word 0xAC440058\n\t.word 0x8C440060\n\t.word 0x8C460078\n\t.word 0x8447005A\n\t.word 0x00651821\n\t.word 0xAC43005C\n\t.word 0x8C430064\n\t.word 0x00862021\n\t.word 0xAC440060\n\t.word 0x8C44007C\n\t.word 0x84450052\n\t.word 0x84460056\n\t.word 0xA4470090\n\t.word 0x00641821\n\t.word 0xAC430064\n\t.word 0x3C03801B\n\t.word 0x2463487C\n\t.word 0xA445008C\n\t.word 0xA446008E\n\t.word 0x00081080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x3C02801C\n\t.L801A3444:\n\t.word 0x8C437414\n\t.word 0x00000000\n\t.word 0x90620044\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x08068CA4\n\t.word 0xA0620044\n\t.L801A3460:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1F4 */
@@ -2481,9 +2471,7 @@ void func_801A9B94(void) {
     SetTransMatrix(D_801C75BC);
     gte_ldv0(D_801C742C + 0x94);
     gte_mvmva(1, 0, 0, 0, 0);
-    __asm__ volatile ("mfc2 $12, $25; mfc2 $13, $26; mfc2 $14, $27; "
-                      "ctc2 $12, $5; ctc2 $13, $6; ctc2 $14, $7"
-                      : : : "$12", "$13", "$14");
+    gte_mov3d2c();
     rot = D_801C7410 + 0x20;
     RotMatrix(D_801C742C + 0x8C, rot);
     MulMatrix2(D_801C75BC, rot);
