@@ -4993,7 +4993,16 @@ void func_801AB4E0(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801AB5DC\nfunc_801AB5DC:\n\t.word 0x9082002D\n\t.word 0x00000000\n\t.word 0x00021880\n\t.word 0x00621821\n\t.word 0x000318C0\n\t.word 0x00621823\n\t.word 0x00031880\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00621821\n\t.word 0x94650000\n\t.word 0x3C02801E\n\t.word 0x30A5EFFF\n\t.word 0xA4650000\n\t.word 0x94422C70\n\t.word 0x00000000\n\t.word 0x30421000\n\t.word 0x00A22825\n\t.word 0xA4650000\n\t.word 0x94820026\n\t.word 0x90830029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA4820026\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x68 */
+extern u16 D_801E2C70 __asm__("D_801E2C70");
+void func_801AB5DC(u8 *arg0) {
+    u8 *slot = (u8 *)D_800EF2D0 + *(u8 *)(arg0 + 0x2D) * 0x9C;
+    u16 v = *(u16 *)slot & 0xEFFF;
+
+    *(u16 *)slot = v;
+    *(u16 *)slot = v | (D_801E2C70 & 0x1000);
+    *(u16 *)(arg0 + 0x26) |= 1;
+    arg0[0x29]++;
+}
 
 void func_801AB644(void) {
 }
