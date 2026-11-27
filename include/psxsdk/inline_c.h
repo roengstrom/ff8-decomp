@@ -158,4 +158,31 @@
     "mtc2 %1, $13"                                        \
     : : "r"(r0), "r"(r1), "r"(r2))
 
+/* Load IR0 (GTE data register 8), the interpolation/shading fraction. */
+#define gte_ldir0(r0) __asm__ volatile (                 \
+    "mtc2 %0, $8"                                       \
+    :                                                    \
+    : "r"(r0) )
+
+/* Load IR1..IR3 (GTE data registers 9..11) from three GPRs. */
+#define gte_ldir3(r0, r1, r2) __asm__ volatile (         \
+    "mtc2 %0, $9;"                                       \
+    "mtc2 %1, $10;"                                      \
+    "mtc2 %2, $11"                                       \
+    :                                                    \
+    : "r"(r0), "r"(r1), "r"(r2) )
+
+/* Store IR1..IR3 into three GPRs. */
+#define gte_stir3(r0, r1, r2) __asm__ volatile (         \
+    "mfc2 %0, $9;"                                       \
+    "mfc2 %1, $10;"                                      \
+    "mfc2 %2, $11"                                       \
+    : "=r"(r0), "=r"(r1), "=r"(r2) )
+
+
+/* GPF with the single stall nop used by the compact colour-transform family. */
+#define gte_gpf1_nop1() __asm__ volatile (                \
+    "nop;"                                               \
+    ".word  0x4B98003D"                                  \
+    : : )
 #endif /* INLINE_C_H */

@@ -3,6 +3,7 @@
  * @brief Leviathan Summon (Tsunami)
  */
 #include "common.h"
+#include "psxsdk/inline_c.h"
 
 extern s32 SquareRoot0(s32);
 extern s32 ratan2(s32, s32);
@@ -1139,7 +1140,52 @@ void func_8019210C(void) {
 
 __asm__(".globl func_8019222C\nfunc_8019222C:\n\t.word 0x3C04801A\n\t.word 0x8C837584\n\t.word 0x00000000\n\t.word 0x8C6200F4\n\t.word 0x00000000\n\t.word 0x28420100\n\t.word 0x14400003\n\t.word 0x24020100\n\t.word 0xAC6200F4\n\t.word 0x8C837584\n\t.L80192254:\n\t.word 0x00000000\n\t.word 0x8C6200F4\n\t.word 0x00000000\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0xAC6000F4\n\t.L8019226C:\n\t.word 0x8C827584\n\t.word 0x00000000\n\t.word 0x8C4600F0\n\t.word 0x8C4200F4\n\t.word 0x30C300FF\n\t.word 0x00620018\n\t.word 0x30C2FF00\n\t.word 0x00022A03\n\t.word 0x00061402\n\t.word 0x304400FF\n\t.word 0x3C02FF00\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00C23024\n\t.word 0x246300FF\n\t.L801922A8:\n\t.word 0x00031A03\n\t.word 0x28620100\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x080648B3\n\t.word 0x240300FF\n\t.L801922C0:\n\t.word 0x1C600003\n\t.word 0x3C02801A\n\t.word 0x00001821\n\t.L801922CC:\n\t.word 0x3C02801A\n\t.L801922D0:\n\t.word 0x8C427584\n\t.word 0x00000000\n\t.word 0x8C4200F4\n\t.word 0x00000000\n\t.word 0x00A20018\n\t.word 0x00001012\n\t.word 0x04410003\n\t.word 0x00022A03\n\t.word 0x244200FF\n\t.word 0x00022A03\n\t.L801922F8:\n\t.word 0x28A20100\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x080648C6\n\t.word 0x240500FF\n\t.L8019230C:\n\t.word 0x1CA00003\n\t.word 0x3C02801A\n\t.word 0x00002821\n\t.L80192318:\n\t.word 0x3C02801A\n\t.L8019231C:\n\t.word 0x8C427584\n\t.word 0x00000000\n\t.word 0x8C4200F4\n\t.word 0x00000000\n\t.word 0x00820018\n\t.word 0x00001012\n\t.word 0x04410003\n\t.word 0x00022203\n\t.word 0x244200FF\n\t.word 0x00022203\n\t.L80192344:\n\t.word 0x28820100\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x080648D9\n\t.word 0x240400FF\n\t.L80192358:\n\t.word 0x1C800002\n\t.word 0x00000000\n\t.word 0x00002021\n\t.L80192364:\n\t.word 0x00052A00\n\t.word 0x00042400\n\t.word 0x3C02801A\n\t.word 0x00651825\n\t.word 0x00641825\n\t.word 0x8C427584\n\t.word 0x00661825\n\t.word 0x03E00008\n\t.word 0xAC4300FC"); /* 0x15C */
 
-__asm__(".globl func_80192388\nfunc_80192388:\n\t.word 0x00803021\n\t.word 0x00052900\n\t.word 0x48854000\n\t.word 0x00C00821\n\t.word 0x00C01021\n\t.word 0x00C01821\n\t.word 0x00C02021\n\t.word 0x302100FF\n\t.word 0x00021202\n\t.word 0x304200FF\n\t.word 0x00031C02\n\t.word 0x306300FF\n\t.word 0x48814800\n\t.word 0x48825000\n\t.word 0x48835800\n\t.word 0x00042602\n\t.word 0x00000000\n\t.word 0x4B98003D\n\t.word 0x00042600\n\t.word 0x48014800\n\t.word 0x48025000\n\t.word 0x48035800\n\t.word 0x302100FF\n\t.word 0x304200FF\n\t.word 0x00021200\n\t.word 0x306300FF\n\t.word 0x00031C00\n\t.word 0x00203021\n\t.word 0x00C23025\n\t.word 0x00C33025\n\t.word 0x00C43025\n\t.word 0x03E00008\n\t.word 0x00C01021"); /* 0x84 */
+u32 func_80192388_impl(u32 arg0, u32 arg1) __asm__("func_80192388");
+u32 func_80192388_impl(u32 arg0, u32 arg1) {
+    register u32 result asm("$6") = arg0;
+    register u32 ir0 asm("$5") = arg1;
+    register u32 r asm("$1");
+    register u32 g asm("$2");
+    register u32 b asm("$3");
+    register u32 a asm("$4");
+
+    REGALLOC_BARRIER(result);
+    ir0 <<= 4;
+    gte_ldir0(ir0);
+    REGALLOC_BARRIER(result);
+    r = result;
+    REGALLOC_BARRIER(r);
+    g = result;
+    REGALLOC_BARRIER(g);
+    b = result;
+    REGALLOC_BARRIER(b);
+    a = result;
+    REGALLOC_BARRIER(a);
+    r &= 0xFF;
+    g = (g >> 8) & 0xFF;
+    b = (b >> 16) & 0xFF;
+    REGALLOC_BARRIER(result);
+    gte_ldir3(r, g, b);
+    a >>= 24;
+    REGALLOC_BARRIER(a);
+    gte_gpf1_nop1();
+    a <<= 24;
+    REGALLOC_BARRIER(a);
+    gte_stir3(r, g, b);
+    r &= 0xFF;
+    REGALLOC_BARRIER(r);
+    g &= 0xFF;
+    g <<= 8;
+    b &= 0xFF;
+    b <<= 16;
+    result = r;
+    REGALLOC_BARRIER(result);
+    result |= g;
+    result |= b;
+    result |= a;
+    REGALLOC_BARRIER(result);
+    return result;
+}
 
 void func_8019240C_impl(void) __asm__("func_8019240C");
 void func_8019240C_impl(void) {
