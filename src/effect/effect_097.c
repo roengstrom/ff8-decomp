@@ -4905,25 +4905,19 @@ void func_8019A9D4(GpfBlendHead *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *outArg
     for (n = (u32)arg0->count - 1; n != off; n--) {
         d = b[0];
         t5 = a[0];
-        __asm__ volatile ("nop; sub $12,$12,$13; mtc2 $12,$9"
-                          : : "r"(d), "r"(t5) : "memory");
+        gte_sub_ldir1(d, t5);
         d = b[1];
         t6 = a[1];
-        __asm__ volatile ("nop; sub $12,$12,$14; mtc2 $12,$10"
-                          : : "r"(d), "r"(t6) : "memory");
+        gte_sub_ldir2(d, t6);
         d = b[2];
         t7 = a[2];
-        __asm__ volatile ("nop; sub $12,$12,$15; mtc2 $12,$11"
-                          : : "r"(d), "r"(t7) : "memory");
+        gte_sub_ldir3(d, t7);
         gte_gpf1();
         a += 4;
         b += 4;
-        __asm__ volatile ("mfc2 $12,$9;  nop; add $12,$12,$13; sh $12,0($8)"
-                          : : "r"(out), "r"(d), "r"(t5) : "memory");
-        __asm__ volatile ("mfc2 $12,$10; nop; add $12,$12,$14; sh $12,2($8)"
-                          : : "r"(out), "r"(d), "r"(t6) : "memory");
-        __asm__ volatile ("mfc2 $12,$11; nop; add $12,$12,$15; sh $12,4($8)"
-                          : : "r"(out), "r"(d), "r"(t7) : "memory");
+        gte_stir1_add(out, d, t5);
+        gte_stir2_add(out, d, t6);
+        gte_stir3_add(out, d, t7);
         out += 4;
         __asm__ volatile ("" : : : "memory");
     }
