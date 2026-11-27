@@ -2655,7 +2655,31 @@ void func_801A8418(void) {
     *g = cond ? (u8 *)p + (off = 6) : (u8 *)p + (v = p[2]);
 }
 
-__asm__(".globl func_801A8474\nfunc_801A8474:\n\t.word 0x3C02801D\n\t.word 0x8C424180\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x00022202\n\t.word 0x3C02801D\n\t.word 0x8C42417C\n\t.word 0x30830080\n\t.word 0x8C500044\n\t.word 0x10600004\n\t.word 0x00000000\n\t.word 0x0C0685B3\n\t.word 0x3084007F\n\t.word 0x00402021\n\t.L801A84B8:\n\t.word 0x8E03000C\n\t.word 0x000410C0\n\t.word 0x00621821\n\t.word 0xAE030008\n\t.word 0x8C640000\n\t.word 0x8E02004C\n\t.word 0x00000000\n\t.word 0x00821021\n\t.word 0x3C04801D\n\t.word 0xAE020030\n\t.word 0x8C82419C\n\t.word 0x94630004\n\t.word 0x24420002\n\t.word 0xAC82419C\n\t.word 0xA6030034\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801A8474_Flags;
+typedef struct { u8 pad0[0x44]; u8 *ptr44; } func_801A8474_Holder;
+typedef struct { u32 unk0, unk4, unk8, unkC; u8 pad10[0x20]; u32 unk30; u16 unk34; u8 pad36[0x16]; u32 unk4C; } func_801A8474_Record;
+typedef struct { u32 unk0; u16 unk4; } func_801A8474_Entry;
+
+extern u8 *D_801D4180__801a8474 __asm__("D_801D4180");
+extern u8 *D_801D417C__801a8474 __asm__("D_801D417C");
+extern u8 *D_801D419C__801a8474 __asm__("D_801D419C");
+extern s32 func_801A16CC(s32);
+
+void func_801A8474(void) {
+    s32 index = ((func_801A8474_Flags *)D_801D4180__801a8474)->unk4A >> 8;
+    func_801A8474_Record *rec = (func_801A8474_Record *)((func_801A8474_Holder *)D_801D417C__801a8474)->ptr44;
+    func_801A8474_Entry *entry;
+
+    if (index & 0x80) {
+        index = func_801A16CC(index & 0x7F);
+    }
+    rec->unk8 = rec->unkC + index * 8;
+    entry = (func_801A8474_Entry *)rec->unk8;
+    index = entry->unk0;
+    rec->unk30 = index + rec->unk4C;
+    D_801D419C__801a8474 += 2;
+    rec->unk34 = entry->unk4;
+}
 
 extern u8 *D_801D417C__a8508 __asm__("D_801D417C");
 extern s32 D_801D419C__a8508 __asm__("D_801D419C");
