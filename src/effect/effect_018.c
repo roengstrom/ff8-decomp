@@ -3177,7 +3177,53 @@ void func_801ABAFC(void) {
     *g = cond ? (u8 *)p + (off = 6) : (u8 *)p + (v = p[2]);
 }
 
-__asm__(".globl func_801ABB58\nfunc_801ABB58:\n\t.word 0x3C02801E\n\t.word 0x8C42E41C\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x00022202\n\t.word 0x3C02801E\n\t.word 0x8C42E418\n\t.word 0x30830080\n\t.word 0x8C500044\n\t.word 0x10600004\n\t.word 0x00000000\n\t.word 0x0C0685B3\n\t.word 0x3084007F\n\t.word 0x00402021\n\t.L801ABB9C:\n\t.word 0x8E03000C\n\t.word 0x000410C0\n\t.word 0x00621821\n\t.word 0xAE030008\n\t.word 0x8C640000\n\t.word 0x8E02004C\n\t.word 0x00000000\n\t.word 0x00821021\n\t.word 0x3C04801E\n\t.word 0xAE020030\n\t.word 0x8C82E438\n\t.word 0x94630004\n\t.word 0x24420002\n\t.word 0xAC82E438\n\t.word 0xA6030034\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+typedef struct {
+    u8 pad0[0x4A];
+    u16 unk4A;
+} func_801ABB58_Flags;
+
+typedef struct {
+    u8 pad0[0x44];
+    u8 *ptr44;
+} func_801ABB58_Holder;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u8 pad10[0x20];
+    u32 unk30;
+    u16 unk34;
+    u8 pad36[0x16];
+    u32 unk4C;
+} func_801ABB58_Record;
+
+typedef struct {
+    u32 unk0;
+    u16 unk4;
+} func_801ABB58_Entry;
+
+extern u8 *D_801DE41C__abb58 __asm__("D_801DE41C");
+extern u8 *D_801DE418__abb58 __asm__("D_801DE418");
+extern u8 *D_801DE438__abb58 __asm__("D_801DE438");
+extern s32 func_801A16CC(s32);
+
+void func_801ABB58(void) {
+    s32 index = ((func_801ABB58_Flags *)D_801DE41C__abb58)->unk4A >> 8;
+    func_801ABB58_Record *rec = (func_801ABB58_Record *)((func_801ABB58_Holder *)D_801DE418__abb58)->ptr44;
+    func_801ABB58_Entry *entry;
+
+    if (index & 0x80) {
+        index = func_801A16CC(index & 0x7F);
+    }
+    rec->unk8 = rec->unkC + index * 8;
+    entry = (func_801ABB58_Entry *)rec->unk8;
+    index = entry->unk0;
+    rec->unk30 = index + rec->unk4C;
+    D_801DE438__abb58 += 2;
+    rec->unk34 = entry->unk4;
+}
 
 void func_801ABBEC(void) {
     extern u8 *D_801DE418;
@@ -3959,7 +4005,24 @@ __asm__(".globl func_801ADCBC\nfunc_801ADCBC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801ADD44\nfunc_801ADD44:\n\t.word 0x3C02801E\n\t.word 0x3C06801E\n\t.word 0x8CC4E438\n\t.word 0x8C42E434\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801E\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806B76A\n\t.word 0xACC2E438\n\t.L801ADD94:\n\t.word 0x3C03801E\n\t.L801ADD98:\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC62E438\n\t.L801ADDA8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
-__asm__(".globl func_801ADDB0\nfunc_801ADDB0:\n\t.word 0x3C06801E\n\t.word 0x3C02801E\n\t.word 0x8C42E41C\n\t.word 0x8CC3E438\n\t.word 0x9442004A\n\t.word 0x84650002\n\t.word 0x30428000\n\t.word 0x10400007\n\t.word 0x3C02801E\n\t.word 0x8C43E434\n\t.word 0x00000000\n\t.word 0x9462004C\n\t.word 0x00052827\n\t.word 0x00451024\n\t.word 0xA462004C\n\t.L801ADDEC:\n\t.word 0x3C02801E\n\t.word 0x8C44E434\n\t.word 0x8CC2E438\n\t.word 0x9483004C\n\t.word 0x24420004\n\t.word 0xACC2E438\n\t.word 0x00651825\n\t.word 0x03E00008\n\t.word 0xA483004C"); /* 0x60 */
+typedef struct { u8 pad0[2]; s16 unk2; } func_801ADDB0_Cursor;
+typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801ADDB0_Flags;
+typedef struct { u8 pad0[0x4C]; u16 unk4C; } func_801ADDB0_State;
+
+extern u8 *D_801DE41C__801addb0 __asm__("D_801DE41C");
+extern u8 *D_801DE434__801addb0 __asm__("D_801DE434");
+extern u8 *D_801DE438__801addb0 __asm__("D_801DE438");
+
+void func_801ADDB0(void) {
+    s32 v = ((func_801ADDB0_Cursor *)D_801DE438__801addb0)->unk2;
+
+    if (((func_801ADDB0_Flags *)D_801DE41C__801addb0)->unk4A & 0x8000) {
+        v = ~v;
+        ((func_801ADDB0_State *)D_801DE434__801addb0)->unk4C &= v;
+    }
+    ((func_801ADDB0_State *)D_801DE434__801addb0)->unk4C |= v;
+    D_801DE438__801addb0 += 4;
+}
 
 void func_801ADE10(void) {
 }

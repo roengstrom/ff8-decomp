@@ -3280,7 +3280,24 @@ __asm__(".globl func_801A8CD0\nfunc_801A8CD0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801A8D58\nfunc_801A8D58:\n\t.word 0x3C02801D\n\t.word 0x3C06801D\n\t.word 0x8CC443E8\n\t.word 0x8C4243E4\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801D\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806A36F\n\t.word 0xACC243E8\n\t.L801A8DA8:\n\t.word 0x3C03801D\n\t.L801A8DAC:\n\t.word 0x8C6243E8\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC6243E8\n\t.L801A8DBC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
-__asm__(".globl func_801A8DC4\nfunc_801A8DC4:\n\t.word 0x3C06801D\n\t.word 0x3C02801D\n\t.word 0x8C4243CC\n\t.word 0x8CC343E8\n\t.word 0x9442004A\n\t.word 0x84650002\n\t.word 0x30428000\n\t.word 0x10400007\n\t.word 0x3C02801D\n\t.word 0x8C4343E4\n\t.word 0x00000000\n\t.word 0x9462004C\n\t.word 0x00052827\n\t.word 0x00451024\n\t.word 0xA462004C\n\t.L801A8E00:\n\t.word 0x3C02801D\n\t.word 0x8C4443E4\n\t.word 0x8CC243E8\n\t.word 0x9483004C\n\t.word 0x24420004\n\t.word 0xACC243E8\n\t.word 0x00651825\n\t.word 0x03E00008\n\t.word 0xA483004C"); /* 0x60 */
+typedef struct { u8 pad0[2]; s16 unk2; } func_801A8DC4_Cursor;
+typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801A8DC4_Flags;
+typedef struct { u8 pad0[0x4C]; u16 unk4C; } func_801A8DC4_State;
+
+extern u8 *D_801D43CC__801a8dc4 __asm__("D_801D43CC");
+extern u8 *D_801D43E4__801a8dc4 __asm__("D_801D43E4");
+extern u8 *D_801D43E8__801a8dc4 __asm__("D_801D43E8");
+
+void func_801A8DC4(void) {
+    s32 v = ((func_801A8DC4_Cursor *)D_801D43E8__801a8dc4)->unk2;
+
+    if (((func_801A8DC4_Flags *)D_801D43CC__801a8dc4)->unk4A & 0x8000) {
+        v = ~v;
+        ((func_801A8DC4_State *)D_801D43E4__801a8dc4)->unk4C &= v;
+    }
+    ((func_801A8DC4_State *)D_801D43E4__801a8dc4)->unk4C |= v;
+    D_801D43E8__801a8dc4 += 4;
+}
 
 void func_801A8E24(void) {
 }
