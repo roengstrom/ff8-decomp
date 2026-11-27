@@ -3171,17 +3171,30 @@ void func_801A92CC(void) {
     D_801D7484 = *(s32 *)(D_801D7480 + D_801D7468[0x43] * 8 + ((s32)(v << 24) >> 22) + 0x24);
 }
 
-void func_801A9328(void) {
-    extern u8 *D_801D7468;
-    extern u8 *D_801D7480;
-    extern s32 D_801D7484;
-    u16 shift = *(u16 *)((u8 *)D_801D7468 + 0x4A);
-    u8 *dst = D_801D7480 + (shift >> 14);
-    register s32 val asm("a0");
+typedef struct {
+    u8 pad0[0x4A];
+    u16 unk4A;
+} func_801A9328_Src;
 
-    val = *(s16 *)((u8 *)D_801D7484 + 0x2);
-    *(s8 *)(dst + 0x20) = val;
-    D_801D7484 += 4;
+typedef struct {
+    u8 pad0[0x20];
+    s8 unk20;
+} func_801A9328_Dst;
+
+typedef struct {
+    u8 pad0[0x2];
+    s16 unk2;
+} func_801A9328_Cursor;
+
+extern func_801A9328_Src *D_801D7468__a9328 __asm__("D_801D7468");
+extern u8 *D_801D7480__a9328 __asm__("D_801D7480");
+extern u8 *D_801D7484__a9328 __asm__("D_801D7484");
+
+void func_801A9328(void) {
+    s32 val = ((func_801A9328_Cursor *)D_801D7484__a9328)->unk2;
+    u8 *dst = D_801D7480__a9328 + (D_801D7468__a9328->unk4A >> 14);
+    ((func_801A9328_Dst *)dst)->unk20 = val;
+    D_801D7484__a9328 += 4;
 }
 
 extern s32 D_801D7484;
