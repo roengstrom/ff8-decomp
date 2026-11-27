@@ -9,7 +9,8 @@
       "Continuation fragments with no prologue; PsyQ 4.3-only epilogues; syscall thunks",
       "libcd D_80010EA8: GCC 4-byte aligns u16 arrays at unaligned offsets (+4 bytes)"
     ],
-    "remaining_data_blobs": 639,
+    "note": "Non-func globl blobs are mostly named psxsdk functions (DecDCT*, LIBPRESS_OBJ*); effect overlays have 0 true data blobs after rodata waves.",
+    "remaining_data_blobs": 453,
     "remaining_function_blobs": 9143,
     "rodata_tables_converted": 329,
     "rodata_tables_note": "effect_001..170 (228) + effect_185..345 (101) + psxsdk (40 incl strings), all overlay/main verify MATCH; commits c4a4fa90, 03367f44, f5fb6d9b, aa72a387, ce0b9dae, 4e7a7a67"
