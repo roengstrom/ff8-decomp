@@ -1080,7 +1080,9 @@ void func_801A2298(func_801A22B4_TintScript *script) {
 void func_801A2554(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AFD80:\n\t.word func_801A2250\n\t.word func_801A2298\n\t.word func_801A2554\n\t.section .text\n");
+void *const D_801AFD80__tbl[] __asm__("D_801AFD80") = {
+    func_801A2250, func_801A2298, func_801A2554,
+};
 
 typedef void (*Fn3_801A255C)(u8 *);
 typedef struct { Fn3_801A255C f0, f1, f2; } FnTable3_801A255C;
@@ -1207,7 +1209,9 @@ void func_801A2934(void) {
 void func_801A2954(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AFD8C:\n\t.word func_801A28DC\n\t.word func_801A2934\n\t.word func_801A2954\n\t.section .text\n");
+void *const D_801AFD8C__tbl[] __asm__("D_801AFD8C") = {
+    func_801A28DC, func_801A2934, func_801A2954,
+};
 
 typedef void (*Fn3_801A295C)(u8 *);
 typedef struct { Fn3_801A295C f0, f1, f2; } FnTable3_801A295C;

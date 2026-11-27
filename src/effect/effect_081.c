@@ -1198,7 +1198,12 @@ void func_801A28FC(void) {
 void func_801A291C(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AD3C0:\n\t.word func_801A28A4\n\t.word func_801A28FC\n\t.word func_801A291C\n\t.section .text\n");
+extern char func_801A28A4__t801AD3C0[] __asm__("func_801A28A4");
+extern char func_801A28FC__t801AD3C0[] __asm__("func_801A28FC");
+extern char func_801A291C__t801AD3C0[] __asm__("func_801A291C");
+void *const D_801AD3C0__tbl[] __asm__("D_801AD3C0") = {
+    &func_801A28A4__t801AD3C0, &func_801A28FC__t801AD3C0, &func_801A291C__t801AD3C0,
+};
 typedef void (*func_801A2924_OpFn)(u8 *);
 typedef struct { func_801A2924_OpFn f0, f1, f2; } func_801A2924_OpTable;
 extern func_801A2924_OpTable D_801AD3C0;

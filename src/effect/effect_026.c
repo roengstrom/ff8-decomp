@@ -1903,7 +1903,15 @@ void func_801A3ED4(u8 *arg0) {
 void func_801A3F10(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E00:\n\t.word func_801A3A10\n\t.word func_801A3B30\n\t.word func_801A3C88\n\t.word func_801A3DE0\n\t.word func_801A3ED4\n\t.word func_801A3F10\n\t.section .text\n");
+extern char func_801A3A10__t801A5E00[] __asm__("func_801A3A10");
+extern char func_801A3B30__t801A5E00[] __asm__("func_801A3B30");
+extern char func_801A3C88__t801A5E00[] __asm__("func_801A3C88");
+extern char func_801A3DE0__t801A5E00[] __asm__("func_801A3DE0");
+extern char func_801A3ED4__t801A5E00[] __asm__("func_801A3ED4");
+extern char func_801A3F10__t801A5E00[] __asm__("func_801A3F10");
+void *const D_801A5E00__tbl[] __asm__("D_801A5E00") = {
+    &func_801A3A10__t801A5E00, &func_801A3B30__t801A5E00, &func_801A3C88__t801A5E00, &func_801A3DE0__t801A5E00, &func_801A3ED4__t801A5E00, &func_801A3F10__t801A5E00,
+};
 
 typedef void (*OpFn)(u8 *);
 typedef struct { OpFn f0, f1, f2, f3, f4, f5; } OpTable6;
@@ -1965,7 +1973,12 @@ extern UnkFuncTable D_801A5E24;
 extern UnkFuncTable D_801A5E30;
 extern UnkFuncTable D_801A5E3C;
 
-__asm__(".section .rodata\n\tD_801A5E18:\n\t.word func_801A3FD8\n\t.word func_801A4004\n\t.word func_801A4094\n\t.section .text");
+extern char func_801A3FD8__t801A5E18[] __asm__("func_801A3FD8");
+extern char func_801A4004__t801A5E18[] __asm__("func_801A4004");
+extern char func_801A4094__t801A5E18[] __asm__("func_801A4094");
+void *const D_801A5E18__tbl[] __asm__("D_801A5E18") = {
+    &func_801A3FD8__t801A5E18, &func_801A4004__t801A5E18, &func_801A4094__t801A5E18,
+};
 
 s32 func_801A409C(u8 *arg0) {
     UnkFuncTable table;
@@ -2012,7 +2025,12 @@ void func_801A4198(u8 *arg0) {
 void func_801A4228(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E24:\n\t.word func_801A4144\n\t.word func_801A4198\n\t.word func_801A4228\n\t.section .text");
+extern char func_801A4144__t801A5E24[] __asm__("func_801A4144");
+extern char func_801A4198__t801A5E24[] __asm__("func_801A4198");
+extern char func_801A4228__t801A5E24[] __asm__("func_801A4228");
+void *const D_801A5E24__tbl[] __asm__("D_801A5E24") = {
+    &func_801A4144__t801A5E24, &func_801A4198__t801A5E24, &func_801A4228__t801A5E24,
+};
 
 s32 func_801A4230(u8 *arg0) {
     UnkFuncTable table;
@@ -2056,7 +2074,12 @@ void func_801A4310(u8 *arg0) {
 void func_801A4374(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E30:\n\t.word func_801A42D8\n\t.word func_801A4310\n\t.word func_801A4374\n\t.section .text");
+extern char func_801A42D8__t801A5E30[] __asm__("func_801A42D8");
+extern char func_801A4310__t801A5E30[] __asm__("func_801A4310");
+extern char func_801A4374__t801A5E30[] __asm__("func_801A4374");
+void *const D_801A5E30__tbl[] __asm__("D_801A5E30") = {
+    &func_801A42D8__t801A5E30, &func_801A4310__t801A5E30, &func_801A4374__t801A5E30,
+};
 
 s32 func_801A437C(u8 *arg0) {
     UnkFuncTable table;
@@ -2100,7 +2123,12 @@ void func_801A445C(u8 *arg0) {
 void func_801A44B4(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E3C:\n\t.word func_801A4424\n\t.word func_801A445C\n\t.word func_801A44B4\n\t.section .text");
+extern char func_801A4424__t801A5E3C[] __asm__("func_801A4424");
+extern char func_801A445C__t801A5E3C[] __asm__("func_801A445C");
+extern char func_801A44B4__t801A5E3C[] __asm__("func_801A44B4");
+void *const D_801A5E3C__tbl[] __asm__("D_801A5E3C") = {
+    &func_801A4424__t801A5E3C, &func_801A445C__t801A5E3C, &func_801A44B4__t801A5E3C,
+};
 
 s32 func_801A44BC(u8 *arg0) {
     UnkFuncTable table;
@@ -2165,7 +2193,13 @@ void func_801A46D8(u8 *arg0) {
 void func_801A4784(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E48:\n\t.word func_801A4564\n\t.word func_801A469C\n\t.word func_801A46D8\n\t.word func_801A4784\n\t.section .text\n");
+extern char func_801A4564__t801A5E48[] __asm__("func_801A4564");
+extern char func_801A469C__t801A5E48[] __asm__("func_801A469C");
+extern char func_801A46D8__t801A5E48[] __asm__("func_801A46D8");
+extern char func_801A4784__t801A5E48[] __asm__("func_801A4784");
+void *const D_801A5E48__tbl[] __asm__("D_801A5E48") = {
+    &func_801A4564__t801A5E48, &func_801A469C__t801A5E48, &func_801A46D8__t801A5E48, &func_801A4784__t801A5E48,
+};
 
 typedef void (*THandler)(u8 *);
 typedef struct { THandler f0, f1, f2, f3; } THandlers4;
@@ -2353,7 +2387,13 @@ void func_801A4C58(u8 *arg0) {
 void func_801A4D04(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E70:\n\t.word func_801A4ADC\n\t.word func_801A4C1C\n\t.word func_801A4C58\n\t.word func_801A4D04\n\t.section .text\n");
+extern char func_801A4ADC__t801A5E70[] __asm__("func_801A4ADC");
+extern char func_801A4C1C__t801A5E70[] __asm__("func_801A4C1C");
+extern char func_801A4C58__t801A5E70[] __asm__("func_801A4C58");
+extern char func_801A4D04__t801A5E70[] __asm__("func_801A4D04");
+void *const D_801A5E70__tbl[] __asm__("D_801A5E70") = {
+    &func_801A4ADC__t801A5E70, &func_801A4C1C__t801A5E70, &func_801A4C58__t801A5E70, &func_801A4D04__t801A5E70,
+};
 
 typedef struct { OpFn f0, f1, f2, f3; } Handlers4_801A4D0C;
 extern Handlers4_801A4D0C D_801A5E70;
@@ -2407,7 +2447,13 @@ void func_801A4E78(u8 *arg0) {
 void func_801A4EC0(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E80:\n\t.word func_801A4DC4\n\t.word func_801A4E3C\n\t.word func_801A4E78\n\t.word func_801A4EC0\n\t.section .text\n");
+extern char func_801A4DC4__t801A5E80[] __asm__("func_801A4DC4");
+extern char func_801A4E3C__t801A5E80[] __asm__("func_801A4E3C");
+extern char func_801A4E78__t801A5E80[] __asm__("func_801A4E78");
+extern char func_801A4EC0__t801A5E80[] __asm__("func_801A4EC0");
+void *const D_801A5E80__tbl[] __asm__("D_801A5E80") = {
+    &func_801A4DC4__t801A5E80, &func_801A4E3C__t801A5E80, &func_801A4E78__t801A5E80, &func_801A4EC0__t801A5E80,
+};
 
 typedef void (*OpFn4_801A4EC8)(u8 *);
 typedef struct { OpFn4_801A4EC8 f0, f1, f2, f3; } OT4_801A4EC8;
@@ -2476,7 +2522,14 @@ void func_801A54C0(u8 *arg0) {
 void func_801A5644(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5E90:\n\t.word func_801A4F80\n\t.word func_801A50EC\n\t.word func_801A53DC\n\t.word func_801A54C0\n\t.word func_801A5644\n\t.section .text\n");
+extern char func_801A4F80__t801A5E90[] __asm__("func_801A4F80");
+extern char func_801A50EC__t801A5E90[] __asm__("func_801A50EC");
+extern char func_801A53DC__t801A5E90[] __asm__("func_801A53DC");
+extern char func_801A54C0__t801A5E90[] __asm__("func_801A54C0");
+extern char func_801A5644__t801A5E90[] __asm__("func_801A5644");
+void *const D_801A5E90__tbl[] __asm__("D_801A5E90") = {
+    &func_801A4F80__t801A5E90, &func_801A50EC__t801A5E90, &func_801A53DC__t801A5E90, &func_801A54C0__t801A5E90, &func_801A5644__t801A5E90,
+};
 
 typedef void (*OpFn5)(u8 *);
 typedef struct { OpFn5 f0, f1, f2, f3, f4; } OpTable5;
@@ -2544,7 +2597,14 @@ void func_801A59DC(u8 *a) {
 void func_801A5A10(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A5EA4:\n\t.word func_801A5868\n\t.word func_801A58A4\n\t.word func_801A59DC\n\t.word func_801A5A10\n\t.section .text\n\t.globl func_801A5A18\n\tfunc_801A5A18:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0x24465EA4\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C06832A\n\t.word 0x02002021\n\t.word 0x0C06840E\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0x14400030\n\t.word 0x24110004\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x14510005\n\t.word 0x3C04801A\n\t.word 0x24845EC8\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801A5AB8:\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0x14400024\n\t.word 0x00000000\n\t.word 0x86030024\n\t.word 0x00000000\n\t.word 0x1071000F\n\t.word 0x24020011\n\t.word 0x14620005\n\t.word 0x24020014\n\t.word 0x02002021\n\t.word 0x24050036\n\t.word 0x080696D3\n\t.word 0x00003021\n\t.L801A5AF0:\n\t.word 0x14620005\n\t.word 0x24020028\n\t.word 0x02002021\n\t.word 0x24050034\n\t.word 0x080696D3\n\t.word 0x00003021\n\t.L801A5B08:\n\t.word 0x14620012\n\t.word 0x00000000\n\t.L801A5B10:\n\t.word 0x02002021\n\t.word 0x24050034\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050035\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050036\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050033\n\t.word 0x24060001\n\t.L801A5B4C:\n\t.word 0x0C0695BF\n\t.word 0x00000000\n\t.L801A5B54:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682BD\n\t.word 0x02002021\n\t.word 0x080696E4\n\t.word 0x24020002\n\t.L801A5B8C:\n\t.word 0x00001021\n\t.L801A5B90:\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1B0 + table */
+extern char func_801A5868__t801A5EA4[] __asm__("func_801A5868");
+extern char func_801A58A4__t801A5EA4[] __asm__("func_801A58A4");
+extern char func_801A59DC__t801A5EA4[] __asm__("func_801A59DC");
+extern char func_801A5A10__t801A5EA4[] __asm__("func_801A5A10");
+void *const D_801A5EA4__tbl[] __asm__("D_801A5EA4") = {
+    &func_801A5868__t801A5EA4, &func_801A58A4__t801A5EA4, &func_801A59DC__t801A5EA4, &func_801A5A10__t801A5EA4,
+};
+__asm__("\t.section .text\n\t.globl func_801A5A18\n\tfunc_801A5A18:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0xAFBF0028\n\t.word 0xAFB10024\n\t.word 0x24465EA4\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x00000000\n\t.word 0xAFA3001C\n\t.word 0x0C06832A\n\t.word 0x02002021\n\t.word 0x0C06840E\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x27A30010\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0x14400030\n\t.word 0x24110004\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x14510005\n\t.word 0x3C04801A\n\t.word 0x24845EC8\n\t.word 0x00002821\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.L801A5AB8:\n\t.word 0x9202002B\n\t.word 0x00000000\n\t.word 0x14400024\n\t.word 0x00000000\n\t.word 0x86030024\n\t.word 0x00000000\n\t.word 0x1071000F\n\t.word 0x24020011\n\t.word 0x14620005\n\t.word 0x24020014\n\t.word 0x02002021\n\t.word 0x24050036\n\t.word 0x080696D3\n\t.word 0x00003021\n\t.L801A5AF0:\n\t.word 0x14620005\n\t.word 0x24020028\n\t.word 0x02002021\n\t.word 0x24050034\n\t.word 0x080696D3\n\t.word 0x00003021\n\t.L801A5B08:\n\t.word 0x14620012\n\t.word 0x00000000\n\t.L801A5B10:\n\t.word 0x02002021\n\t.word 0x24050034\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050035\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050036\n\t.word 0x0C0695BF\n\t.word 0x24060001\n\t.word 0x02002021\n\t.word 0x24050033\n\t.word 0x24060001\n\t.L801A5B4C:\n\t.word 0x0C0695BF\n\t.word 0x00000000\n\t.L801A5B54:\n\t.word 0x96020024\n\t.word 0x96030026\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C0682BD\n\t.word 0x02002021\n\t.word 0x080696E4\n\t.word 0x24020002\n\t.L801A5B8C:\n\t.word 0x00001021\n\t.L801A5B90:\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000");
 
 typedef struct {
     u8 pad[0x29];
