@@ -793,7 +793,12 @@ extern EffectStepTable D_801A432C;
 extern EffectStepTable D_801A4388;
 extern EffectStepTable D_801A4394;
 
-__asm__(".section .rodata\n\tD_801A4290:\n\t.word func_80191C90\n\t.word func_80191CC4\n\t.word func_80191D20\n\t.section .text");
+extern char _80191C90__r100[] __asm__("func_80191C90");
+extern char _80191CC4__r100[] __asm__("func_80191CC4");
+extern char _80191D20__r100[] __asm__("func_80191D20");
+void *const D_801A4290__tbl[] __asm__("D_801A4290") = {
+    &_80191C90__r100, &_80191CC4__r100, &_80191D20__r100,
+};
 
 s32 func_80191D28(u8 *arg0) {
     EffectStepTable t = D_801A4290;
@@ -6237,7 +6242,18 @@ void func_801A0E28(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A0E84\nfunc_801A0E84:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C067CE9\n\t.word 0x00808021\n\t.word 0x0C0640DC\n\t.word 0x24040008\n\t.word 0x1040000C\n\t.word 0x3C04801D\n\t.word 0x3C02801A\n\t.word 0x2484DF9C\n\t.word 0x8C4544D0\n\t.word 0x00003021\n\t.word 0x0C067E3C\n\t.word 0x24A50008\n\t.word 0x92020029\n\t.word 0x24030009\n\t.word 0xA603006C\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801A0ED4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+extern void func_8019F3A4__e84(void) __asm__("func_8019F3A4");
+extern s32 func_80190370__e84(s16) __asm__("func_80190370");
+extern void func_8019F8F0__e84(void *, u8 *, s32) __asm__("func_8019F8F0");
+extern u8 D_801CDF9C__e84[] __asm__("D_801CDF9C");
+void func_801A0E84(u8 *arg0) {
+    func_8019F3A4__e84();
+    if (func_80190370__e84(8) != 0) {
+        func_8019F8F0__e84(&D_801CDF9C__e84, (u8 *)D_801A44D0 + 8, 0);
+        *(u16 *)(arg0 + 0x6C) = 9;
+        arg0[0x29]++;
+    }
+}
 
 void func_801A0EE8(u8 *a) {
     u16 v;

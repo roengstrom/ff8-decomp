@@ -1081,7 +1081,9 @@ void func_801A2260(func_801A2260_TintScript *script) {
 void func_801A251C(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AD3B4:\n\t.word func_801A2218\n\t.word func_801A2260\n\t.word func_801A251C\n\t.section .text");
+void *const D_801AD3B4__tbl[] __asm__("D_801AD3B4") = {
+    func_801A2218, func_801A2260, func_801A251C,
+};
 
 typedef void (*OpFn_801A2524)(u8 *);
 typedef struct { OpFn_801A2524 f0, f1, f2; } OpTable_801A2524;

@@ -137,4 +137,17 @@ s32 func_801A0E84(u8 *arg0) {
     return (color < shifted) * 2;
 }
 
-__asm__(".globl func_801A0FBC\nfunc_801A0FBC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801A\n\t.word 0x24432308\n\t.word 0xAFBF0014\n\t.word 0x9602000C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400002\n\t.word 0x3C020001\n\t.word 0x00621821\n\t.L801A0FEC:\n\t.word 0x3C02801C\n\t.word 0x3C04801A\n\t.word 0x248422F8\n\t.word 0x0C02CADA\n\t.word 0xAC432308\n\t.word 0x2C420001\n\t.word 0x9603000C\n\t.word 0x00021040\n\t.word 0x24630001\n\t.word 0xA603000C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+typedef struct { u8 pad000[0xC]; u16 frame; } func_801A0FBC_Task__f1810;
+extern u8 D_801A2308__f1810[] __asm__("D_801A2308");
+extern u8 *D_801C2308__f1810 __asm__("D_801C2308");
+extern s32 D_801A22F8__f1810 __asm__("D_801A22F8");
+extern s32 func_800B2B68__f1810(void *) __asm__("func_800B2B68");
+s32 func_801A0FBC__impl(func_801A0FBC_Task__f1810 *task) __asm__("func_801A0FBC");
+s32 func_801A0FBC__impl(func_801A0FBC_Task__f1810 *task) {
+    s32 done;
+
+    D_801C2308__f1810 = (task->frame & 1) ? D_801A2308__f1810 + 0x10000 : D_801A2308__f1810;
+    done = (func_800B2B68__f1810(&D_801A22F8__f1810) == 0) * 2;
+    task->frame++;
+    return done;
+}

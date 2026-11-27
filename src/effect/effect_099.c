@@ -997,7 +997,12 @@ typedef struct {
 
 extern func_80192198_Table D_801A34B0;
 
-__asm__(".section .rodata\n\tD_801A34B0:\n\t.word func_80192100\n\t.word func_80192134\n\t.word func_80192190\n\t.section .text\n");
+extern char _80192100__r99[] __asm__("func_80192100");
+extern char _80192134__r99[] __asm__("func_80192134");
+extern char _80192190__r99[] __asm__("func_80192190");
+void *const D_801A34B0__tbl[] __asm__("D_801A34B0") = {
+    &_80192100__r99, &_80192134__r99, &_80192190__r99,
+};
 
 s32 func_80192198(u8 *arg0) {
     func_80192198_Table t = D_801A34B0;
@@ -1103,7 +1108,12 @@ void func_80192280(func_80192280_TintScript *script) {
 void func_8019253C(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A34BC:\n\t.word func_80192238\n\t.word func_80192280\n\t.word func_8019253C\n\t.section .text\n");
+extern char _80192238__r99[] __asm__("func_80192238");
+extern char _80192280__r99[] __asm__("func_80192280");
+extern char _8019253C__r99[] __asm__("func_8019253C");
+void *const D_801A34BC__tbl[] __asm__("D_801A34BC") = {
+    &_80192238__r99, &_80192280__r99, &_8019253C__r99,
+};
 
 typedef void (*Handler)(u8 *);
 typedef struct { Handler f0, f1, f2; } Handlers3;
@@ -1218,7 +1228,12 @@ void func_8019291C(void) {
 void func_8019293C(void) {
 }
 
-__asm__(".section .rodata\n\tD_801A34C8:\n\t.word func_801928C4\n\t.word func_8019291C\n\t.word func_8019293C\n\t.section .text\n");
+extern char _801928C4__r99[] __asm__("func_801928C4");
+extern char _8019291C__r99[] __asm__("func_8019291C");
+extern char _8019293C__r99[] __asm__("func_8019293C");
+void *const D_801A34C8__tbl[] __asm__("D_801A34C8") = {
+    &_801928C4__r99, &_8019291C__r99, &_8019293C__r99,
+};
 
 extern Handlers3 D_801A34C8;
 

@@ -1060,7 +1060,12 @@ void func_801A22B4(func_801A22B4_TintScript *script) {
 void func_801A2570(void) {
 }
 
-__asm__(".section .rodata\n\tD_801B2338:\n\t.word func_801A226C\n\t.word func_801A22B4\n\t.word func_801A2570\n\t.section .text");
+extern char _801A226C__r91[] __asm__("func_801A226C");
+extern char _801A22B4__r91[] __asm__("func_801A22B4");
+extern char _801A2570__r91[] __asm__("func_801A2570");
+void *const D_801B2338__tbl[] __asm__("D_801B2338") = {
+    &_801A226C__r91, &_801A22B4__r91, &_801A2570__r91,
+};
 
 typedef void (*OpFn2578)(u8 *);
 typedef struct { OpFn2578 f0, f1, f2; } OpTable2578;
@@ -1171,7 +1176,12 @@ void func_801A2950(void) {
 void func_801A2970(void) {
 }
 
-__asm__(".section .rodata\n\t.globl D_801B2344\n\tD_801B2344:\n\t.word func_801A28F8\n\t.word func_801A2950\n\t.word func_801A2970\n\t.section .text\n");
+extern char _801A28F8__r91[] __asm__("func_801A28F8");
+extern char _801A2950__r91[] __asm__("func_801A2950");
+extern char _801A2970__r91[] __asm__("func_801A2970");
+void *const D_801B2344__tbl[] __asm__("D_801B2344") = {
+    &_801A28F8__r91, &_801A2950__r91, &_801A2970__r91,
+};
 
 typedef void (*OpFn3)(u8 *);
 typedef struct { OpFn3 f0, f1, f2; } OpTable3;

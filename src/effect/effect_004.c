@@ -2016,7 +2016,22 @@ void func_801A4570(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A45A4\nfunc_801A45A4:\n\t.word 0x8C820034\n\t.word 0x8C830030\n\t.word 0x2442FC00\n\t.word 0xAC820034\n\t.word 0x8C820038\n\t.word 0x24630400\n\t.word 0xAC830030\n\t.word 0x8C830034\n\t.word 0x24420400\n\t.word 0x28631001\n\t.word 0x10600011\n\t.word 0xAC820038\n\t.word 0x8483005E\n\t.word 0x24021000\n\t.word 0xAC820030\n\t.word 0xAC820034\n\t.word 0x14600004\n\t.word 0xAC820038\n\t.word 0x24020001\n\t.word 0x08069181\n\t.word 0xA4820060\n\t.L801A45F8:\n\t.word 0x8C830014\n\t.word 0x24020001\n\t.word 0xA4620058\n\t.L801A4604:\n\t.word 0x90820029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0820029\n\t.L801A4614:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801A45A4(u8 *arg0) {
+    *(s32 *)(arg0 + 0x34) -= 0x400;
+    *(s32 *)(arg0 + 0x30) += 0x400;
+    *(s32 *)(arg0 + 0x38) += 0x400;
+    if ((s32)*(s32 *)(arg0 + 0x34) < 0x1001) {
+        *(s32 *)(arg0 + 0x30) = 0x1000;
+        *(s32 *)(arg0 + 0x34) = 0x1000;
+        *(s32 *)(arg0 + 0x38) = 0x1000;
+        if (*(s16 *)(arg0 + 0x5E) == 0) {
+            *(u16 *)(arg0 + 0x60) = 1;
+        } else {
+            *(u16 *)(*(u8 **)(arg0 + 0x14) + 0x58) = 1;
+        }
+        arg0[0x29]++;
+    }
+}
 
 void func_801A461C(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x14);

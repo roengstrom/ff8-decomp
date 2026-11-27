@@ -1085,7 +1085,12 @@ void func_801A2298(func_801A22B4_TintScript *script) {
 void func_801A2554(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA6D4:\n\t.word func_801A2250\n\t.word func_801A2298\n\t.word func_801A2554\n\t.section .text\n");
+extern char _801A2250__r92[] __asm__("func_801A2250");
+extern char _801A2298__r92[] __asm__("func_801A2298");
+extern char _801A2554__r92[] __asm__("func_801A2554");
+void *const D_801AA6D4__tbl[] __asm__("D_801AA6D4") = {
+    &_801A2250__r92, &_801A2298__r92, &_801A2554__r92,
+};
 
 typedef void (*OpFn3_801A255C)(u8 *);
 typedef struct { OpFn3_801A255C f0, f1, f2; } OT3_801A255C;
@@ -1199,7 +1204,12 @@ void func_801A2934(void) {
 void func_801A2954(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA6E0:\n\t.word func_801A28DC\n\t.word func_801A2934\n\t.word func_801A2954\n\t.section .text\n");
+extern char _801A28DC__r92[] __asm__("func_801A28DC");
+extern char _801A2934__r92[] __asm__("func_801A2934");
+extern char _801A2954__r92[] __asm__("func_801A2954");
+void *const D_801AA6E0__tbl[] __asm__("D_801AA6E0") = {
+    &_801A28DC__r92, &_801A2934__r92, &_801A2954__r92,
+};
 
 typedef void (*func_801A295C_Handler)(u8 *);
 typedef struct { func_801A295C_Handler f0, f1, f2; } func_801A295C_Table;
@@ -3018,7 +3028,12 @@ void func_801A7C28(u8 *a) {
 void func_801A7C70(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA6EC:\n\t.word func_801A7B9C\n\t.word func_801A7C28\n\t.word func_801A7C70\n\t.section .text\n");
+extern char _801A7B9C__r92[] __asm__("func_801A7B9C");
+extern char _801A7C28__r92[] __asm__("func_801A7C28");
+extern char _801A7C70__r92[] __asm__("func_801A7C70");
+void *const D_801AA6EC__tbl[] __asm__("D_801AA6EC") = {
+    &_801A7B9C__r92, &_801A7C28__r92, &_801A7C70__r92,
+};
 
 typedef void (*func_801A7C78_Fn)(u8 *);
 typedef struct { func_801A7C78_Fn f0, f1, f2; } func_801A7C78_Table;
@@ -3505,7 +3520,12 @@ __asm__(".globl func_801A8BFC\nfunc_801A8BFC:\n\t.word 0x94820048\n\t.word 0x848
 void func_801A8C74(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA6F8:\n\t.word func_801A8BA4\n\t.word func_801A8BFC\n\t.word func_801A8C74\n\t.section .text");
+extern char _801A8BA4__r92[] __asm__("func_801A8BA4");
+extern char _801A8BFC__r92[] __asm__("func_801A8BFC");
+extern char _801A8C74__r92[] __asm__("func_801A8C74");
+void *const D_801AA6F8__tbl[] __asm__("D_801AA6F8") = {
+    &_801A8BA4__r92, &_801A8BFC__r92, &_801A8C74__r92,
+};
 typedef struct {
     u8 pad000[0x1C];
     u16 unk1C;
@@ -3569,7 +3589,12 @@ void func_801A8E04(u8 *a) {
 void func_801A8E4C(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA704:\n\t.word func_801A8DD8\n\t.word func_801A8E04\n\t.word func_801A8E4C\n\t.section .text");
+extern char _801A8DD8__r92[] __asm__("func_801A8DD8");
+extern char _801A8E04__r92[] __asm__("func_801A8E04");
+extern char _801A8E4C__r92[] __asm__("func_801A8E4C");
+void *const D_801AA704__tbl[] __asm__("D_801AA704") = {
+    &_801A8DD8__r92, &_801A8E04__r92, &_801A8E4C__r92,
+};
 typedef struct {
     u8 pad000[0x1C];
     u16 unk1C;
@@ -3691,7 +3716,12 @@ void func_801A8FC4(u8 *arg0) {
 void func_801A9298(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA710:\n\t.word func_801A8F98\n\t.word func_801A8FC4\n\t.word func_801A9298\n\t.section .text\n");
+extern char _801A8F98__r92[] __asm__("func_801A8F98");
+extern char _801A8FC4__r92[] __asm__("func_801A8FC4");
+extern char _801A9298__r92[] __asm__("func_801A9298");
+void *const D_801AA710__tbl[] __asm__("D_801AA710") = {
+    &_801A8F98__r92, &_801A8FC4__r92, &_801A9298__r92,
+};
 
 typedef void (*func_801A92A0_Fn)(u8 *);
 typedef struct { func_801A92A0_Fn f0, f1, f2; } func_801A92A0_Table;
@@ -3879,7 +3909,16 @@ void func_801A99B0(u8 *arg0) {
 void func_801A9AE4(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA71C:\n\t.word func_801A9340\n\t.word func_801A9494\n\t.word func_801A960C\n\t.word func_801A9710\n\t.word func_801A98A8\n\t.word func_801A99B0\n\t.word func_801A9AE4\n\t.section .text\n");
+extern char _801A9340__r92[] __asm__("func_801A9340");
+extern char _801A9494__r92[] __asm__("func_801A9494");
+extern char _801A960C__r92[] __asm__("func_801A960C");
+extern char _801A9710__r92[] __asm__("func_801A9710");
+extern char _801A98A8__r92[] __asm__("func_801A98A8");
+extern char _801A99B0__r92[] __asm__("func_801A99B0");
+extern char _801A9AE4__r92[] __asm__("func_801A9AE4");
+void *const D_801AA71C__tbl[] __asm__("D_801AA71C") = {
+    &_801A9340__r92, &_801A9494__r92, &_801A960C__r92, &_801A9710__r92, &_801A98A8__r92, &_801A99B0__r92, &_801A9AE4__r92,
+};
 
 typedef struct {
     u8 pad000[0x24];
@@ -3989,7 +4028,14 @@ void func_801A9D78(EffectEntity *arg0) {
 void func_801A9DD4(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA738:\n\t.word func_801A9C90\n\t.word func_801A9CF0\n\t.word func_801A9D4C\n\t.word func_801A9D78\n\t.word func_801A9DD4\n\t.section .text\n");
+extern char _801A9C90__r92[] __asm__("func_801A9C90");
+extern char _801A9CF0__r92[] __asm__("func_801A9CF0");
+extern char _801A9D4C__r92[] __asm__("func_801A9D4C");
+extern char _801A9D78__r92[] __asm__("func_801A9D78");
+extern char _801A9DD4__r92[] __asm__("func_801A9DD4");
+void *const D_801AA738__tbl[] __asm__("D_801AA738") = {
+    &_801A9C90__r92, &_801A9CF0__r92, &_801A9D4C__r92, &_801A9D78__r92, &_801A9DD4__r92,
+};
 typedef void (*OpFn5)(u8 *);
 typedef struct { OpFn5 f0, f1, f2, f3, f4; } OpTable5;
 extern OpTable5 D_801AA738;
@@ -4038,7 +4084,14 @@ void func_801A9F54(u8 *a) {
 void func_801A9F98(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA74C:\n\t.word func_801A9E8C\n\t.word func_801A9ECC\n\t.word func_801A9F10\n\t.word func_801A9F54\n\t.word func_801A9F98\n\t.section .text\n");
+extern char _801A9E8C__r92[] __asm__("func_801A9E8C");
+extern char _801A9ECC__r92[] __asm__("func_801A9ECC");
+extern char _801A9F10__r92[] __asm__("func_801A9F10");
+extern char _801A9F54__r92[] __asm__("func_801A9F54");
+extern char _801A9F98__r92[] __asm__("func_801A9F98");
+void *const D_801AA74C__tbl[] __asm__("D_801AA74C") = {
+    &_801A9E8C__r92, &_801A9ECC__r92, &_801A9F10__r92, &_801A9F54__r92, &_801A9F98__r92,
+};
 
 extern OpTable5 D_801AA74C;
 extern void func_801A02A4(u8 *);
@@ -4117,7 +4170,14 @@ void func_801AA1D0(u8 *arg0) {
 void func_801AA1F8(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA760:\n\t.word func_801AA0BC\n\t.word func_801AA110\n\t.word func_801AA190\n\t.word func_801AA1D0\n\t.word func_801AA1F8\n\t.section .text"); /* preserved handler table */
+extern char _801AA0BC__r92[] __asm__("func_801AA0BC");
+extern char _801AA110__r92[] __asm__("func_801AA110");
+extern char _801AA190__r92[] __asm__("func_801AA190");
+extern char _801AA1D0__r92[] __asm__("func_801AA1D0");
+extern char _801AA1F8__r92[] __asm__("func_801AA1F8");
+void *const D_801AA760__tbl[] __asm__("D_801AA760") = {
+    &_801AA0BC__r92, &_801AA110__r92, &_801AA190__r92, &_801AA1D0__r92, &_801AA1F8__r92,
+};
 typedef struct { EffectHandler handlers[5]; } func_801AA200_table;
 extern func_801AA200_table func_801AA200_tbl __asm__("D_801AA760");
 extern void func_801A18C8(u8 *arg0);
@@ -4233,7 +4293,20 @@ void func_801AA470(UnkStruct29b *arg0) {
 void func_801AA48C(void) {
 }
 
-__asm__(".section .rodata\n\tD_801AA774:\n\t.word func_801AA2C0\n\t.word func_801AA2D4\n\t.word func_801AA2E8\n\t.word func_801AA310\n\t.word func_801AA368\n\t.word func_801AA3C8\n\t.word func_801AA3DC\n\t.word func_801AA404\n\t.word func_801AA448\n\t.word func_801AA470\n\t.word func_801AA48C\n\t.section .text"); /* preserved handler table */
+extern char _801AA2C0__r92[] __asm__("func_801AA2C0");
+extern char _801AA2D4__r92[] __asm__("func_801AA2D4");
+extern char _801AA2E8__r92[] __asm__("func_801AA2E8");
+extern char _801AA310__r92[] __asm__("func_801AA310");
+extern char _801AA368__r92[] __asm__("func_801AA368");
+extern char _801AA3C8__r92[] __asm__("func_801AA3C8");
+extern char _801AA3DC__r92[] __asm__("func_801AA3DC");
+extern char _801AA404__r92[] __asm__("func_801AA404");
+extern char _801AA448__r92[] __asm__("func_801AA448");
+extern char _801AA470__r92[] __asm__("func_801AA470");
+extern char _801AA48C__r92[] __asm__("func_801AA48C");
+void *const D_801AA774__tbl[] __asm__("D_801AA774") = {
+    &_801AA2C0__r92, &_801AA2D4__r92, &_801AA2E8__r92, &_801AA310__r92, &_801AA368__r92, &_801AA3C8__r92, &_801AA3DC__r92, &_801AA404__r92, &_801AA448__r92, &_801AA470__r92, &_801AA48C__r92,
+};
 
 typedef void (*AA494Handler)(u8 *);
 extern s32 D_801AA774[];

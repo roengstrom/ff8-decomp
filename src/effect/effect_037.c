@@ -5494,7 +5494,17 @@ void func_801AD4AC(func_801AD4AC_arg0 *arg0) {
     arg0->pc++;
 }
 
-__asm__(".globl func_801AD5F0\nfunc_801AD5F0:\n\t.word 0x27BDFFE8\n\t.word 0x00803821\n\t.word 0xAFBF0010\n\t.word 0x84E20124\n\t.word 0x00000000\n\t.word 0x2842000A\n\t.word 0x10400008\n\t.word 0x3C04801E\n\t.word 0x3C05801B\n\t.word 0x248435A8\n\t.word 0x24A5CC84\n\t.word 0x0C06837F\n\t.word 0x24060130\n\t.word 0x0806B593\n\t.word 0x00000000\n\t.L801AD62C:\n\t.word 0x2402000A\n\t.word 0xA4E20124\n\t.word 0x94E20026\n\t.word 0x90E30029\n\t.word 0x34420005\n\t.word 0x24630001\n\t.word 0xA4E20026\n\t.word 0xA0E30029\n\t.L801AD64C:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern u8 D_801E35A8[] __asm__("D_801E35A8");
+extern s32 func_801ACC84(u8 *);
+void func_801AD5F0(u8 *arg0) {
+    if (*(s16 *)(arg0 + 0x124) < 0xA) {
+        func_801A0DFC(&D_801E35A8, func_801ACC84, 0x130, arg0);
+        return;
+    }
+    *(s16 *)(arg0 + 0x124) = 0xA;
+    *(u16 *)(arg0 + 0x26) |= 5;
+    arg0[0x29]++;
+}
 
 void func_801AD65C(void) {
 }

@@ -2819,7 +2819,14 @@ void func_80198304(u8 *arg0) {
 void func_80198360(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D934:\n\t.word func_80198188\n\t.word func_80198274\n\t.word func_801982B8\n\t.word func_80198304\n\t.word func_80198360\n\t.section .text\n");
+extern char _80198188__r90[] __asm__("func_80198188");
+extern char _80198274__r90[] __asm__("func_80198274");
+extern char _801982B8__r90[] __asm__("func_801982B8");
+extern char _80198304__r90[] __asm__("func_80198304");
+extern char _80198360__r90[] __asm__("func_80198360");
+void *const D_8019D934__tbl[] __asm__("D_8019D934") = {
+    &_80198188__r90, &_80198274__r90, &_801982B8__r90, &_80198304__r90, &_80198360__r90,
+};
 
 typedef void (*func_80198368_OpFn)(u8 *);
 typedef struct { func_80198368_OpFn f0, f1, f2, f3, f4; } func_80198368_OpTable;
@@ -2889,7 +2896,12 @@ void func_80198530(u8 *arg0) {
 void func_801985D8(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D948:\n\t.word func_8019849C\n\t.word func_80198530\n\t.word func_801985D8\n\t.section .text");
+extern char _8019849C__r90[] __asm__("func_8019849C");
+extern char _80198530__r90[] __asm__("func_80198530");
+extern char _801985D8__r90[] __asm__("func_801985D8");
+void *const D_8019D948__tbl[] __asm__("D_8019D948") = {
+    &_8019849C__r90, &_80198530__r90, &_801985D8__r90,
+};
 
 typedef void (*EffectOp)(u8 *);
 typedef struct { EffectOp f0, f1, f2; } EffectOpTable;
@@ -3078,7 +3090,12 @@ void func_80198C3C(u8 *arg0) {
 void func_80198CE0(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D954:\n\t.word func_80198A04\n\t.word func_80198C3C\n\t.word func_80198CE0\n\t.section .text");
+extern char _80198A04__r90[] __asm__("func_80198A04");
+extern char _80198C3C__r90[] __asm__("func_80198C3C");
+extern char _80198CE0__r90[] __asm__("func_80198CE0");
+void *const D_8019D954__tbl[] __asm__("D_8019D954") = {
+    &_80198A04__r90, &_80198C3C__r90, &_80198CE0__r90,
+};
 
 extern EffectOpTable D_8019D954;
 
@@ -3118,7 +3135,12 @@ void func_80198F78(u8 *arg0) {
 void func_8019901C(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D960:\n\t.word func_80198D88\n\t.word func_80198F78\n\t.word func_8019901C\n\t.section .text");
+extern char _80198D88__r90[] __asm__("func_80198D88");
+extern char _80198F78__r90[] __asm__("func_80198F78");
+extern char _8019901C__r90[] __asm__("func_8019901C");
+void *const D_8019D960__tbl[] __asm__("D_8019D960") = {
+    &_80198D88__r90, &_80198F78__r90, &_8019901C__r90,
+};
 
 extern EffectOpTable D_8019D960;
 
@@ -3951,7 +3973,25 @@ void func_8019B67C(u8 *arg0) {
 void func_8019B6BC(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D96C:\n\t.word func_8019B1D0\n\t.word func_8019B208\n\t.word func_8019B260\n\t.word func_8019B2B0\n\t.word func_8019B30C\n\t.word func_8019B350\n\t.word func_8019B3C0\n\t.word func_8019B404\n\t.word func_8019B44C\n\t.word func_8019B4A8\n\t.word func_8019B528\n\t.word func_8019B56C\n\t.word func_8019B5B4\n\t.word func_8019B634\n\t.word func_8019B67C\n\t.word func_8019B6BC\n\t.section .text");
+extern char _8019B1D0__r90[] __asm__("func_8019B1D0");
+extern char _8019B208__r90[] __asm__("func_8019B208");
+extern char _8019B260__r90[] __asm__("func_8019B260");
+extern char _8019B2B0__r90[] __asm__("func_8019B2B0");
+extern char _8019B30C__r90[] __asm__("func_8019B30C");
+extern char _8019B350__r90[] __asm__("func_8019B350");
+extern char _8019B3C0__r90[] __asm__("func_8019B3C0");
+extern char _8019B404__r90[] __asm__("func_8019B404");
+extern char _8019B44C__r90[] __asm__("func_8019B44C");
+extern char _8019B4A8__r90[] __asm__("func_8019B4A8");
+extern char _8019B528__r90[] __asm__("func_8019B528");
+extern char _8019B56C__r90[] __asm__("func_8019B56C");
+extern char _8019B5B4__r90[] __asm__("func_8019B5B4");
+extern char _8019B634__r90[] __asm__("func_8019B634");
+extern char _8019B67C__r90[] __asm__("func_8019B67C");
+extern char _8019B6BC__r90[] __asm__("func_8019B6BC");
+void *const D_8019D96C__tbl[] __asm__("D_8019D96C") = {
+    &_8019B1D0__r90, &_8019B208__r90, &_8019B260__r90, &_8019B2B0__r90, &_8019B30C__r90, &_8019B350__r90, &_8019B3C0__r90, &_8019B404__r90, &_8019B44C__r90, &_8019B4A8__r90, &_8019B528__r90, &_8019B56C__r90, &_8019B5B4__r90, &_8019B634__r90, &_8019B67C__r90, &_8019B6BC__r90,
+};
 
 extern u32 D_8019D96C[];
 
@@ -4018,7 +4058,14 @@ void func_8019B878(u8 *a) {
 void func_8019B8C0(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D9AC:\n\t.word func_8019B780\n\t.word func_8019B7D8\n\t.word func_8019B810\n\t.word func_8019B878\n\t.word func_8019B8C0\n\t.section .text");
+extern char _8019B780__r90[] __asm__("func_8019B780");
+extern char _8019B7D8__r90[] __asm__("func_8019B7D8");
+extern char _8019B810__r90[] __asm__("func_8019B810");
+extern char _8019B878__r90[] __asm__("func_8019B878");
+extern char _8019B8C0__r90[] __asm__("func_8019B8C0");
+void *const D_8019D9AC__tbl[] __asm__("D_8019D9AC") = {
+    &_8019B780__r90, &_8019B7D8__r90, &_8019B810__r90, &_8019B878__r90, &_8019B8C0__r90,
+};
 
 extern u32 D_8019D9AC[];
 
@@ -4074,7 +4121,13 @@ void func_8019BA0C(u8 *arg0) {
 void func_8019BA7C(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D9C0:\n\t.word func_8019B984\n\t.word func_8019B9D8\n\t.word func_8019BA0C\n\t.word func_8019BA7C\n\t.section .text");
+extern char _8019B984__r90[] __asm__("func_8019B984");
+extern char _8019B9D8__r90[] __asm__("func_8019B9D8");
+extern char _8019BA0C__r90[] __asm__("func_8019BA0C");
+extern char _8019BA7C__r90[] __asm__("func_8019BA7C");
+void *const D_8019D9C0__tbl[] __asm__("D_8019D9C0") = {
+    &_8019B984__r90, &_8019B9D8__r90, &_8019BA0C__r90, &_8019BA7C__r90,
+};
 
 extern u32 D_8019D9C0[];
 
@@ -4128,7 +4181,12 @@ void func_8019BB64(u8 *a) {
 void func_8019BBAC(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D9D0:\n\t.word func_8019BB3C\n\t.word func_8019BB64\n\t.word func_8019BBAC\n\t.section .text");
+extern char _8019BB3C__r90[] __asm__("func_8019BB3C");
+extern char _8019BB64__r90[] __asm__("func_8019BB64");
+extern char _8019BBAC__r90[] __asm__("func_8019BBAC");
+void *const D_8019D9D0__tbl[] __asm__("D_8019D9D0") = {
+    &_8019BB3C__r90, &_8019BB64__r90, &_8019BBAC__r90,
+};
 
 typedef void (*Fn)(u8 *);
 typedef struct { Fn f0, f1, f2; } FT;
@@ -4169,7 +4227,14 @@ __asm__(".globl func_8019BEF0\nfunc_8019BEF0:\n\t.word 0x27BDFFE8\n\t.word 0xAFB
 void func_8019BF80(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D9DC:\n\t.word func_8019BDD4\n\t.word func_8019BE40\n\t.word func_8019BEC0\n\t.word func_8019BEF0\n\t.word func_8019BF80\n\t.section .text\n");
+extern char _8019BDD4__r90[] __asm__("func_8019BDD4");
+extern char _8019BE40__r90[] __asm__("func_8019BE40");
+extern char _8019BEC0__r90[] __asm__("func_8019BEC0");
+extern char _8019BEF0__r90[] __asm__("func_8019BEF0");
+extern char _8019BF80__r90[] __asm__("func_8019BF80");
+void *const D_8019D9DC__tbl[] __asm__("D_8019D9DC") = {
+    &_8019BDD4__r90, &_8019BE40__r90, &_8019BEC0__r90, &_8019BEF0__r90, &_8019BF80__r90,
+};
 
 typedef void (*OpFn5)(u8 *);
 typedef struct { OpFn5 f0, f1, f2, f3, f4; } OpTable5;
@@ -4236,7 +4301,12 @@ void func_8019C128(u8 *arg0) {
 void func_8019C228(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019D9F0:\n\t.word func_8019C038\n\t.word func_8019C128\n\t.word func_8019C228\n\t.section .text");
+extern char _8019C038__r90[] __asm__("func_8019C038");
+extern char _8019C128__r90[] __asm__("func_8019C128");
+extern char _8019C228__r90[] __asm__("func_8019C228");
+void *const D_8019D9F0__tbl[] __asm__("D_8019D9F0") = {
+    &_8019C038__r90, &_8019C128__r90, &_8019C228__r90,
+};
 
 extern FT D_8019D9F0;
 
@@ -4430,7 +4500,12 @@ void func_8019CBE4(func_8019CBE4_Entity *arg0) {
 void func_8019CC4C(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019DA34:\n\t.word func_8019CB98\n\t.word func_8019CBE4\n\t.word func_8019CC4C\n\t.section .text");
+extern char _8019CB98__r90[] __asm__("func_8019CB98");
+extern char _8019CBE4__r90[] __asm__("func_8019CBE4");
+extern char _8019CC4C__r90[] __asm__("func_8019CC4C");
+void *const D_8019DA34__tbl[] __asm__("D_8019DA34") = {
+    &_8019CB98__r90, &_8019CBE4__r90, &_8019CC4C__r90,
+};
 
 extern EffectOpTable D_8019DA34;
 
@@ -4476,7 +4551,12 @@ void func_8019CD20(u8 *arg0) {
 void func_8019CD7C(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019DA40:\n\t.word func_8019CCF4\n\t.word func_8019CD20\n\t.word func_8019CD7C\n\t.section .text");
+extern char _8019CCF4__r90[] __asm__("func_8019CCF4");
+extern char _8019CD20__r90[] __asm__("func_8019CD20");
+extern char _8019CD7C__r90[] __asm__("func_8019CD7C");
+void *const D_8019DA40__tbl[] __asm__("D_8019DA40") = {
+    &_8019CCF4__r90, &_8019CD20__r90, &_8019CD7C__r90,
+};
 
 extern EffectOpTable D_8019DA40;
 
@@ -4695,7 +4775,14 @@ void func_8019D448(u8 *arg0) {
 void func_8019D470(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019DA9C:\n\t.word func_8019D310\n\t.word func_8019D388\n\t.word func_8019D408\n\t.word func_8019D448\n\t.word func_8019D470\n\t.section .text\n");
+extern char _8019D310__r90[] __asm__("func_8019D310");
+extern char _8019D388__r90[] __asm__("func_8019D388");
+extern char _8019D408__r90[] __asm__("func_8019D408");
+extern char _8019D448__r90[] __asm__("func_8019D448");
+extern char _8019D470__r90[] __asm__("func_8019D470");
+void *const D_8019DA9C__tbl[] __asm__("D_8019DA9C") = {
+    &_8019D310__r90, &_8019D388__r90, &_8019D408__r90, &_8019D448__r90, &_8019D470__r90,
+};
 
 typedef void (*Handler)(u8 *);
 typedef struct { Handler f0, f1, f2, f3, f4; } Handlers5;
@@ -4805,7 +4892,20 @@ void func_8019D6E8(UnkStruct29b *arg0) {
 void func_8019D704(void) {
 }
 
-__asm__(".section .rodata\n\tD_8019DAB0:\n\t.word func_8019D538\n\t.word func_8019D54C\n\t.word func_8019D560\n\t.word func_8019D588\n\t.word func_8019D5E0\n\t.word func_8019D640\n\t.word func_8019D654\n\t.word func_8019D67C\n\t.word func_8019D6C0\n\t.word func_8019D6E8\n\t.word func_8019D704\n\t.section .text");
+extern char _8019D538__r90[] __asm__("func_8019D538");
+extern char _8019D54C__r90[] __asm__("func_8019D54C");
+extern char _8019D560__r90[] __asm__("func_8019D560");
+extern char _8019D588__r90[] __asm__("func_8019D588");
+extern char _8019D5E0__r90[] __asm__("func_8019D5E0");
+extern char _8019D640__r90[] __asm__("func_8019D640");
+extern char _8019D654__r90[] __asm__("func_8019D654");
+extern char _8019D67C__r90[] __asm__("func_8019D67C");
+extern char _8019D6C0__r90[] __asm__("func_8019D6C0");
+extern char _8019D6E8__r90[] __asm__("func_8019D6E8");
+extern char _8019D704__r90[] __asm__("func_8019D704");
+void *const D_8019DAB0__tbl[] __asm__("D_8019DAB0") = {
+    &_8019D538__r90, &_8019D54C__r90, &_8019D560__r90, &_8019D588__r90, &_8019D5E0__r90, &_8019D640__r90, &_8019D654__r90, &_8019D67C__r90, &_8019D6C0__r90, &_8019D6E8__r90, &_8019D704__r90,
+};
 
 extern u32 D_8019DAB0[];
 extern u8 *D_801A5CBC__d70c __asm__("D_801A5CBC");
