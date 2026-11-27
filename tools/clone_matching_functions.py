@@ -834,7 +834,7 @@ def find_relaxed_candidates(root: Path) -> list[tuple[Blob, CFunc]]:
             deleted = sum(i2 - i1 for tag, i1, i2, _, _ in ops if tag == 'delete')
             replaced = sum(max(i2 - i1, j2 - j1)
                            for tag, i1, i2, j1, j2 in ops if tag == 'replace')
-            if replaced or inserted + deleted > 2:
+            if replaced > 3 or inserted + deleted > 4:
                 continue
             relmap: dict[int, int] = {}
             consts: list[tuple[int, int]] = []
