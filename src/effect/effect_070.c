@@ -2043,7 +2043,24 @@ void func_801A5580(void) {
 
 
 
-__asm__(".globl func_801A562C\nfunc_801A562C:\n\t.word 0x3C05801C\n\t.word 0x8CA48CDC\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90830003\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x1462000D\n\t.word 0x00000000\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x90820002\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x90820001\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00001021\n\t.L801A5680:\n\t.word 0x0C069560\n\t.word 0x00000000\n\t.word 0x080695A9\n\t.word 0x24020001\n\t.L801A5690:\n\t.word 0xA0800004\n\t.word 0xA0800003\n\t.word 0x8CA48CDC\n\t.word 0x24030001\n\t.word 0xA0830002\n\t.L801A56A4:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+typedef struct { u8 unk0, unk1, unk2, unk3, unk4; } func_801A562C_State;
+extern func_801A562C_State *D_801B8CDC__func_801A562C __asm__("D_801B8CDC");
+extern void func_801A5580__func_801A562C(void) __asm__("func_801A5580");
+s32 func_801A562C(void) {
+    func_801A562C_State *p = D_801B8CDC__func_801A562C;
+    if ((p->unk3 != p->unk4) || (p->unk0 != 0) || (p->unk2 == 0) || (p->unk1 != 0)) {
+        func_801A5580__func_801A562C();
+        return 1;
+    }
+    p->unk4 = 0;
+    p->unk3 = 0;
+    {
+        func_801A562C_State *volatile *pp = &D_801B8CDC__func_801A562C;
+        (*pp)->unk2 = 1;
+    }
+    return 0;
+}
+
 
 
 
