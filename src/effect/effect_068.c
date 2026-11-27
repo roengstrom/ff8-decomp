@@ -1878,7 +1878,23 @@ void func_801A4630(u8 *a) {
     }
 }
 
-__asm__(".globl func_801A466C\nfunc_801A466C:\n\t.word 0x94830048\n\t.word 0x9482006A\n\t.word 0x246300AA\n\t.word 0x30630FFF\n\t.word 0x24420200\n\t.word 0xA482006A\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x1440000E\n\t.word 0xA4830048\n\t.word 0x3C02801B\n\t.word 0x2442A69C\n\t.word 0xAC82004C\n\t.word 0x3C02801B\n\t.word 0x2442C28C\n\t.word 0xAC820054\n\t.word 0x3C02801B\n\t.word 0x90830029\n\t.word 0x2442C794\n\t.word 0xA480006A\n\t.word 0xAC820058\n\t.word 0x24630001\n\t.word 0xA0830029\n\t.L801A46CC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+extern u8 D_801AA69C__466c __asm__("D_801AA69C");
+extern u8 D_801AC28C__466c __asm__("D_801AC28C");
+extern u8 D_801AC794__466c __asm__("D_801AC794");
+void func_801A466C(u8 *a) {
+    u16 temp = *(u16 *)(a + 0x6A) + 0x200;
+    u32 h = *(u16 *)(a + 0x48);
+    h = (h + 0xAA) & 0xFFF;
+    *(u16 *)(a + 0x6A) = temp;
+    *(u16 *)(a + 0x48) = h;
+    if ((s16)temp >= 0x1000) {
+        *(u32 *)(a + 0x4C) = (u32)&D_801AA69C__466c;
+        *(u32 *)(a + 0x54) = (u32)&D_801AC28C__466c;
+        *(u16 *)(a + 0x6A) = 0;
+        *(u32 *)(a + 0x58) = (u32)&D_801AC794__466c;
+        a[0x29]++;
+    }
+}
 
 void func_801A46D4(EffectEntity *arg0) {
     s16 temp = arg0->unk06A + 0x400;

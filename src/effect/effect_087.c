@@ -7700,7 +7700,24 @@ s32 func_801B33BC(func_801B33BC_arg0 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801B3488\nfunc_801B3488:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x24426FD0\n\t.word 0x24031000\n\t.word 0xAFBF0014\n\t.word 0xAE02004C\n\t.word 0x24020800\n\t.word 0xAE020030\n\t.word 0xAE020038\n\t.word 0x2402FE00\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x8E04008C\n\t.word 0x2607001C\n\t.word 0xAE030034\n\t.word 0xA6020052\n\t.word 0x0C02CE58\n\t.word 0xA6030050\n\t.word 0x92020029\n\t.word 0xA600001E\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern u8 D_801B6FD0[] __asm__("D_801B6FD0");
+
+void func_801B3488(u8 *arg0) {
+    register s32 big asm("$3");
+    register u8 *addr asm("$2");
+    addr = D_801B6FD0;
+    big = 0x1000;
+    __asm__ volatile("" : "+r"(addr), "+r"(big));
+    *(u32 *)(arg0 + 0x4C) = (u32)addr;
+    *(u32 *)(arg0 + 0x30) = 0x800;
+    *(u32 *)(arg0 + 0x38) = 0x800;
+    *(u32 *)(arg0 + 0x34) = big;
+    *(s16 *)(arg0 + 0x52) = -0x200;
+    *(s16 *)(arg0 + 0x50) = big;
+    func_800B3960(*(void **)(arg0 + 0x8C), 0xF1, 0, (SVECTOR *)(arg0 + 0x1C));
+    *(s16 *)(arg0 + 0x1E) = 0;
+    arg0[0x29]++;
+}
 
 void func_801B34FC(u8 *arg0) {
     u16 temp_v0;
