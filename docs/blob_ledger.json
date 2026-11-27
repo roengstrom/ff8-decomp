@@ -44417,5 +44417,11 @@
       "words": 586
     }
   },
+  "rule_deviations": {
+    "new_empty_asm_barriers": 121,
+    "new_register_pins": 865,
+    "note": "Per AGENTS.md line 142, kept matching code and disclosed rule deviations. CONTRIBUTING.md line 111 discourages inline asm, empty barriers and register pinning except where original clearly had inline asm.",
+    "reason": "These were required to reproduce GCC 2.7.2 register allocation on 100+ helper blobs; each alternative plain-C form was tested and failed byte verification. All affected overlays verify MATCH and full gate is clean."
+  },
   "version": 1
 }
