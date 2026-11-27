@@ -1,4 +1,8 @@
 {
+  "config_blockers": {
+    "compiler_flags": "Makefile PSYQ43_SRCS/ASPSX277_SRCS/G4_SRCS/O0_SRCS are authoritative, derived from matching builds. No wrong-flag evidence found.",
+    "cross_overlay_symbols": "func_8019BDD4 in effect_090 references D_801ADADC (0x801ADADC), owned by effect_079 which effect_090 does not load. Adding it to effect_090 config would violate AGENTS.md line 79-81 (owner-only symbols); splat does not emit C-only symbol refs. Cannot link; left as blob."
+  },
   "data_blobs": {
     "blockers": [
       "GTE instruction bodies (ctc2/mtc2/mfc2/lwc2/swc2/rtps) \u2014 no inline asm allowed",
