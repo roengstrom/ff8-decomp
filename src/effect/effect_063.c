@@ -248,7 +248,7 @@ void func_801A2A20(GpfBlendHead *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *outArg
     } else {
         b = (u16 *)((u8 *)arg0 + 0xC);
     }
-    __asm__ volatile ("mtc2 %0, $8" : : "r"(arg3));
+    gte_ldir0(arg3);
     off = 0xFFFFFFFFu;
     for (n = (u32)arg0->count - 1; n != off; n--) {
         d = b[0];
