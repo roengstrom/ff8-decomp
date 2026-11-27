@@ -3770,29 +3770,23 @@ __asm__(".globl func_801AC3E4\nfunc_801AC3E4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB
 
 __asm__(".globl func_801AC46C\nfunc_801AC46C:\n\t.word 0x3C02801F\n\t.word 0x3C06801F\n\t.word 0x8CC493F8\n\t.word 0x8C4293F4\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801F\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806B134\n\t.word 0xACC293F8\n\t.L801AC4BC:\n\t.word 0x3C03801F\n\t.L801AC4C0:\n\t.word 0x8C6293F8\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC6293F8\n\t.L801AC4D0:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
-extern s32 D_801E93F8__a244 __asm__("D_801E93F8");
-extern u8 *D_801E93DC__a244 __asm__("D_801E93DC");
-extern u8 *D_801E93F4__a244 __asm__("D_801E93F4");
+typedef struct { u8 pad0[2]; s16 unk2; } func_801AC4D8_Cursor;
+typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801AC4D8_Flags;
+typedef struct { u8 pad0[0x4C]; u16 unk4C; } func_801AC4D8_State;
+
+extern u8 *D_801E93F4__c4d8 __asm__("D_801E93F4");
+extern u8 *D_801E93DC__c4d8 __asm__("D_801E93DC");
+extern u8 *D_801E93F8__c4d8 __asm__("D_801E93F8");
 void func_801AC4D8__impl(void) __asm__("func_801AC4D8");
 void func_801AC4D8__impl(void) {
-    register s32 *p asm("a2");
-    u16 x;
-    register s32 v asm("a1");
-    s32 step;
-    u16 *field;
+    s32 v = ((func_801AC4D8_Cursor *)D_801E93F8__c4d8)->unk2;
 
-    p = &D_801E93F8__a244;
-    v = *(s16 *)(*p + 2);
-    if (*(u16 *)(0x4A + D_801E93DC__a244) & 0x8000) {
+    if (((func_801AC4D8_Flags *)D_801E93DC__c4d8)->unk4A & 0x8000) {
         v = ~v;
-        field = (u16 *)(D_801E93F4__a244 + 0x4C);
-        *field &= v;
+        ((func_801AC4D8_State *)D_801E93F4__c4d8)->unk4C &= v;
     }
-    x = v;
-    step = 4;
-    field = (u16 *)D_801E93F4__a244;
-    field[0x26] |= x;
-    *p += step;
+    ((func_801AC4D8_State *)D_801E93F4__c4d8)->unk4C |= v;
+    D_801E93F8__c4d8 += 4;
 }
 
 void func_801AC538(void) {
