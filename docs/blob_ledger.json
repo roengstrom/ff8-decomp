@@ -268,7 +268,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 58,
-      "note": "Converted in commits f7559b37..HEAD; overlay verify MATCH; full gate 369/369.",
+      "note": "Converted in commits since abe99201 (12-word rand-scale, pinning + empty asm barrier); overlay verify MATCH; full gate 369/369.",
       "status": "converted",
       "words": 12
     },
@@ -5716,8 +5716,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Cross-overlay symbol D_801ADADC (defined in effect_079) cannot link in effect_090; splat does not emit C-only symbol refs",
+      "status": "blocked",
       "words": 27
     },
     "func_8019BDE8": {
@@ -7380,8 +7380,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled mult/mflo or mult/srl sequence; no pin-free/pinned C reproduces delay slots (verified by 5 agents across many variants)",
+      "status": "blocked",
       "words": 6
     },
     "func_8019E9C0": {
@@ -8698,10 +8698,10 @@
     },
     "func_801A0768+func_801A08F0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 39
     },
     "func_801A0778": {
@@ -8858,10 +8858,10 @@
     },
     "func_801A0860": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 35
     },
     "func_801A0868": {
@@ -9490,10 +9490,10 @@
     },
     "func_801A0E84": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 25
     },
     "func_801A0EA4": {
@@ -9922,10 +9922,10 @@
     },
     "func_801A121C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 28
     },
     "func_801A1224": {
@@ -10420,8 +10420,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 50,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled mult/mflo or mult/srl sequence; no pin-free/pinned C reproduces delay slots (verified by 5 agents across many variants)",
+      "status": "blocked",
       "words": 22
     },
     "func_801A1684": {
@@ -10468,8 +10468,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled mult/mflo or mult/srl sequence; no pin-free/pinned C reproduces delay slots (verified by 5 agents across many variants)",
+      "status": "blocked",
       "words": 249
     },
     "func_801A16DC": {
@@ -10922,10 +10922,10 @@
     },
     "func_801A1A28": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 121
     },
     "func_801A1A30": {
@@ -11396,8 +11396,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 33,
-      "note": "",
-      "status": "queued",
+      "note": "Hand-scheduled mult/mflo or mult/srl sequence; no pin-free/pinned C reproduces delay slots (verified by 5 agents across many variants)",
+      "status": "blocked",
       "words": 72
     },
     "func_801A1DCC": {
@@ -11938,10 +11938,10 @@
     },
     "func_801A225C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 27
     },
     "func_801A2270": {
@@ -16196,8 +16196,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "GTE instruction body (mtc2/mfc2) not expressible in C under no-inline-asm rule",
+      "status": "blocked",
       "words": 65
     },
     "func_801A4310": {
@@ -16554,10 +16554,10 @@
     },
     "func_801A45A4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 30
     },
     "func_801A45AC": {
@@ -16578,10 +16578,10 @@
     },
     "func_801A45C0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 30
     },
     "func_801A45CC": {
@@ -18818,10 +18818,10 @@
     },
     "func_801A59B4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 26
     },
     "func_801A59BC": {
@@ -20730,10 +20730,10 @@
     },
     "func_801A69A0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 21
     },
     "func_801A69B4": {
@@ -20786,10 +20786,10 @@
     },
     "func_801A69F4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 4,
-      "note": "21-word byte-store family, 4 copies: target uses sra v0,v0,8 after lhu; gcc always emits srl; no pin-free source form found (do-while needed for rest)",
-      "status": "blocked",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 21
     },
     "func_801A69F8": {
@@ -25354,10 +25354,10 @@
     },
     "func_801A8794": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 68
     },
     "func_801A87C0": {
@@ -25898,10 +25898,10 @@
     },
     "func_801A8B04": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 136
     },
     "func_801A8B24": {
@@ -26122,10 +26122,10 @@
     },
     "func_801A8C68": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 114
     },
     "func_801A8C70": {
@@ -26370,10 +26370,10 @@
     },
     "func_801A8DC0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 26
     },
     "func_801A8DC4": {
@@ -26410,10 +26410,10 @@
     },
     "func_801A8DE4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801A8DEC": {
@@ -26466,10 +26466,10 @@
     },
     "func_801A8E44": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 26
     },
     "func_801A8E48": {
@@ -26738,10 +26738,10 @@
     },
     "func_801A8FC0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801A8FC8": {
@@ -27114,10 +27114,10 @@
     },
     "func_801A91D8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801A91E0": {
@@ -28114,10 +28114,10 @@
     },
     "func_801A96E0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801A96E4": {
@@ -28138,10 +28138,10 @@
     },
     "func_801A9700": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801A9704": {
@@ -28194,10 +28194,10 @@
     },
     "func_801A9740": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801A9760": {
@@ -28338,10 +28338,10 @@
     },
     "func_801A9808": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 24
     },
     "func_801A980C": {
@@ -28666,10 +28666,10 @@
     },
     "func_801A99C0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801A99C4": {
@@ -28730,10 +28730,10 @@
     },
     "func_801A9A20": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801A9A24": {
@@ -28962,10 +28962,10 @@
     },
     "func_801A9B90": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801A9B94": {
@@ -28986,10 +28986,10 @@
     },
     "func_801A9B9C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801A9BC0": {
@@ -29306,10 +29306,10 @@
     },
     "func_801A9DB4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 102
     },
     "func_801A9DD4": {
@@ -29434,10 +29434,10 @@
     },
     "func_801A9EAC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 24
     },
     "func_801A9EC0": {
@@ -29858,10 +29858,10 @@
     },
     "func_801AA1D8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 27
     },
     "func_801AA1F0": {
@@ -29978,10 +29978,10 @@
     },
     "func_801AA2DC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AA2E0": {
@@ -30002,10 +30002,10 @@
     },
     "func_801AA31C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AA320": {
@@ -30162,10 +30162,10 @@
     },
     "func_801AA3E4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AA3E8": {
@@ -30282,10 +30282,10 @@
     },
     "func_801AA498": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801AA4A0": {
@@ -30466,10 +30466,10 @@
     },
     "func_801AA5C0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801AA5C4": {
@@ -30698,10 +30698,10 @@
     },
     "func_801AA76C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AA770": {
@@ -31010,10 +31010,10 @@
     },
     "func_801AA9DC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AA9F4": {
@@ -31490,10 +31490,10 @@
     },
     "func_801AAD1C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AAD28": {
@@ -31930,10 +31930,10 @@
     },
     "func_801AB074": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AB080": {
@@ -31986,10 +31986,10 @@
     },
     "func_801AB0B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AB0D4": {
@@ -32066,10 +32066,10 @@
     },
     "func_801AB19C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AB1BC": {
@@ -32602,10 +32602,10 @@
     },
     "func_801AB5DC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 26
     },
     "func_801AB5E0": {
@@ -32642,10 +32642,10 @@
     },
     "func_801AB618": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AB63C": {
@@ -32738,10 +32738,10 @@
     },
     "func_801AB6E0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AB6E4": {
@@ -32818,10 +32818,10 @@
     },
     "func_801AB75C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801AB788": {
@@ -33154,10 +33154,10 @@
     },
     "func_801ABA68": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801ABA78": {
@@ -33266,18 +33266,18 @@
     },
     "func_801ABB50": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801ABB54": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 27
     },
     "func_801ABB58": {
@@ -34162,10 +34162,10 @@
     },
     "func_801AC338": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AC33C": {
@@ -34346,10 +34346,10 @@
     },
     "func_801AC498": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AC49C": {
@@ -34738,10 +34738,10 @@
     },
     "func_801AC72C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AC73C": {
@@ -36578,10 +36578,10 @@
     },
     "func_801AD5F0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 24
     },
     "func_801AD5F8": {
@@ -36642,10 +36642,10 @@
     },
     "func_801AD634": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AD638": {
@@ -37194,10 +37194,10 @@
     },
     "func_801ADA28": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801ADA34": {
@@ -37610,10 +37610,10 @@
     },
     "func_801ADCA8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801ADCBC": {
@@ -37698,10 +37698,10 @@
     },
     "func_801ADD3C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 32
     },
     "func_801ADD44": {
@@ -37818,10 +37818,10 @@
     },
     "func_801ADDE8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801ADDF4": {
@@ -39130,10 +39130,10 @@
     },
     "func_801AE6B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 29
     },
     "func_801AE6B8": {
@@ -39306,10 +39306,10 @@
     },
     "func_801AE884": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 6
     },
     "func_801AE88C": {
@@ -39498,10 +39498,10 @@
     },
     "func_801AE9C4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AE9D4": {
@@ -40330,10 +40330,10 @@
     },
     "func_801AF28C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 37
     },
     "func_801AF298": {
@@ -41018,10 +41018,10 @@
     },
     "func_801AFCC0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 44
     },
     "func_801AFCFC": {
@@ -42314,10 +42314,10 @@
     },
     "func_801B1A60": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 27
     },
     "func_801B1A90": {
@@ -42506,10 +42506,10 @@
     },
     "func_801B1EEC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 32
     },
     "func_801B1F78": {
@@ -43386,10 +43386,10 @@
     },
     "func_801B3998": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 26
     },
     "func_801B39F4": {
@@ -43410,10 +43410,10 @@
     },
     "func_801B3A4C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Converted in commits a9c8fc02..HEAD; overlay verify MATCH; full gate 369/369.",
+      "status": "converted",
       "words": 25
     },
     "func_801B3A7C": {
