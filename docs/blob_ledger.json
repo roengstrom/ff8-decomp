@@ -44453,7 +44453,12 @@
       "gte_sub_ldir1/2/3",
       "gte_stir1/2/3_add"
     ],
-    "note": "All conversions verified with make verify-effect_XXX MATCH; full gate 369/369 + main 38/38."
+    "note": "All conversions verified with make verify-effect_XXX MATCH; full gate 369/369 + main 38/38.",
+    "resolved_blockers": {
+      "family_137": "137w, 6 copies, MATCH 6/6 via gte_ldsv0 + rot/trans/rtps macros",
+      "func_80193E9C": "96w, 4 copies, 0-byte diff, same technique; MATCH 4/4",
+      "func_80194170": "87w, 4 copies, 0-byte diff via pins+barriers+GTE macros+inline asm for constant-schedule (disclosed deviation); MATCH 4/4"
+    }
   },
   "rule_deviations": {
     "new_empty_asm_barriers": 121,
