@@ -89,7 +89,17 @@ void func_801A0160(void) {
 
 
 
-__asm__(".globl func_801A020C\nfunc_801A020C:\n\t.word 0x3C05801A\n\t.word 0x8CA47918\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x90830003\n\t.word 0x90820004\n\t.word 0x00000000\n\t.word 0x1462000D\n\t.word 0x00000000\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x90820002\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x90820001\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00001021\n\t.L801A0260:\n\t.word 0x0C068058\n\t.word 0x00000000\n\t.word 0x080680A1\n\t.word 0x24020001\n\t.L801A0270:\n\t.word 0xA0800004\n\t.word 0xA0800003\n\t.word 0x8CA47918\n\t.word 0x24030001\n\t.word 0xA0830002\n\t.L801A0284:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+s32 func_801A020C(void) {
+    u8 *p = D_801A7918;
+    if ((p[3] != p[4]) || (p[0] != 0) || (p[2] == 0) || (p[1] != 0)) {
+        func_801A0160();
+        return 1;
+    }
+    p[4] = 0;
+    p[3] = 0;
+    D_801A7918[2] = 1;
+    return 0;
+}
 
 s32 func_801A0294(s32 arg0) {
     s32 var_s0;
