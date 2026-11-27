@@ -1,4 +1,19 @@
 {
+  "data_blobs": {
+    "blockers": [
+      "GTE instruction bodies (ctc2/mtc2/mfc2/lwc2/swc2/rtps) \u2014 no inline asm allowed",
+      "Hand-scheduled mult/mflo/srl delay slots (rand-scale families) \u2014 no C form reproduces",
+      "GCC register allocation / delay-slot scheduling differences on ~30 isolated families",
+      "Switch jump tables: compiler emits fresh .rodata shifting overlays +48 bytes",
+      "Cross-overlay symbol refs (D_801ADADC) cannot link",
+      "Continuation fragments with no prologue; PsyQ 4.3-only epilogues; syscall thunks",
+      "libcd D_80010EA8: GCC 4-byte aligns u16 arrays at unaligned offsets (+4 bytes)"
+    ],
+    "remaining_data_blobs": 639,
+    "remaining_function_blobs": 9143,
+    "rodata_tables_converted": 329,
+    "rodata_tables_note": "effect_001..170 (228) + effect_185..345 (101) + psxsdk (40 incl strings), all overlay/main verify MATCH; commits c4a4fa90, 03367f44, f5fb6d9b, aa72a387, ce0b9dae, 4e7a7a67"
+  },
   "families": {
     "func_80190000": {
       "attempt_dirs": [],
