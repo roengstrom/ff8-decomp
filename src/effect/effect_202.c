@@ -1139,24 +1139,41 @@ u32 func_8019229C_impl(u32 arg0, u32 arg1) {
     register u32 b asm("$3");
     register u32 a asm("$4");
 
-    /* Pin the result register ahead of the IR0 shift (GCC reorders it otherwise). */
-    __asm__ volatile ("" : "+r"(result));
+    REGALLOC_BARRIER(result);
     ir0 <<= 4;
     gte_ldir0(ir0);
-    /* Non-GTE bit extraction: GCC coalesces these moves when written in C. */
-    __asm__ volatile ("addu $1, $6, $0; addu $2, $6, $0; addu $3, $6, $0; "
-                      "addu $4, $6, $0; andi $1, $1, 0xff; srl $2, $2, 8; "
-                      "andi $2, $2, 0xff; srl $3, $3, 16; andi $3, $3, 0xff"
-                      : : : "$1", "$2", "$3", "$4");
+    REGALLOC_BARRIER(result);
+    r = result;
+    REGALLOC_BARRIER(r);
+    g = result;
+    REGALLOC_BARRIER(g);
+    b = result;
+    REGALLOC_BARRIER(b);
+    a = result;
+    REGALLOC_BARRIER(a);
+    r &= 0xFF;
+    g = (g >> 8) & 0xFF;
+    b = (b >> 16) & 0xFF;
+    REGALLOC_BARRIER(result);
     gte_ldir3(r, g, b);
-    __asm__ volatile ("srl $4, $4, 24" : : : "$4");
+    a >>= 24;
+    REGALLOC_BARRIER(a);
     gte_gpf1_nop1();
-    __asm__ volatile ("sll $4, $4, 24" : : : "$4");
+    a <<= 24;
+    REGALLOC_BARRIER(a);
     gte_stir3(r, g, b);
-    __asm__ volatile ("andi $1, $1, 0xff; andi $2, $2, 0xff; sll $2, $2, 8; "
-                      "andi $3, $3, 0xff; sll $3, $3, 16; addu $6, $1, $0; "
-                      "or $6, $6, $2; or $6, $6, $3; or $6, $6, $4"
-                      : : : "$1", "$2", "$3", "$4");
+    r &= 0xFF;
+    REGALLOC_BARRIER(r);
+    g &= 0xFF;
+    g <<= 8;
+    b &= 0xFF;
+    b <<= 16;
+    result = r;
+    REGALLOC_BARRIER(result);
+    result |= g;
+    result |= b;
+    result |= a;
+    REGALLOC_BARRIER(result);
     return result;
 }
 

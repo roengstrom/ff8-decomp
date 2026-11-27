@@ -1980,19 +1980,17 @@ void func_801A3E08(GpfBlendHead *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *outArg
     }
     off = 0xFFFFFFFFu;
     for (n = (u32)arg0->count - 1; n != off; n--, b += 4) {
-        __asm__ volatile ("mtc2 %0, $8" : : "r"(weight));
+        gte_ldir0(weight);
         d = a[0];
         t5 = a[1];
         t6 = a[2];
-        __asm__ volatile ("mtc2 %0, $9; mtc2 %1, $10; mtc2 %2, $11"
-                          : : "r"(d), "r"(t5), "r"(t6) : "memory");
+        gte_ldir3(d, t5, t6);
         gte_gpf1();
-        __asm__ volatile ("mtc2 %0, $8" : : "r"(arg3));
+        gte_ldir0(arg3);
         d = b[0];
         t5 = b[1];
         t6 = b[2];
-        __asm__ volatile ("mtc2 %0, $9; mtc2 %1, $10; mtc2 %2, $11"
-                          : : "r"(d), "r"(t5), "r"(t6) : "memory");
+        gte_ldir3(d, t5, t6);
         gte_gpl1();
         __asm__ volatile ("mfc2 $12, $9; mfc2 $13, $10; mfc2 $14, $11; "
                           "sh $12, 0($8); sh $13, 2($8); sh $14, 4($8)"
