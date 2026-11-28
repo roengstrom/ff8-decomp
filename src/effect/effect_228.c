@@ -3484,7 +3484,36 @@ __asm__(".globl func_801A8EB8\nfunc_801A8EB8:\n\t.word 0x3C03801C\n\t.word 0x3C0
 
 __asm__(".globl func_801A8F54\nfunc_801A8F54:\n\t.word 0x3C03800F\n\t.word 0x3C02801C\n\t.word 0x8C42CC38\n\t.word 0x2463F738\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x30428000\n\t.word 0x1040000A\n\t.word 0x24040004\n\t.word 0x2405FDFF\n\t.L801A8F7C:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x00451024\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x0806A3EE\n\t.word 0x3C03801C\n\t.L801A8F9C:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x34420200\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x3C03801C\n\t.L801A8FB8:\n\t.word 0x8C62CC54\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC62CC54"); /* 0x78 */
 
-__asm__(".globl func_801A8FCC\nfunc_801A8FCC:\n\t.word 0x3C02801C\n\t.word 0x3C06801C\n\t.word 0x8C45CC50\n\t.word 0x3C02801C\n\t.word 0x8CC4CC54\n\t.word 0x8C42CC38\n\t.word 0x84830002\n\t.word 0x9442004A\n\t.word 0x00A32821\n\t.word 0x00021242\n\t.word 0x24030001\n\t.word 0x14430004\n\t.word 0x00000000\n\t.word 0x84820004\n\t.word 0x0806A406\n\t.word 0xA4A20000\n\t.L801A900C:\n\t.word 0x84820004\n\t.word 0x00000000\n\t.word 0xA0A20000\n\t.L801A9018:\n\t.word 0x8CC2CC54\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x03E00008\n\t.word 0xACC2CC54"); /* 0x60 */
+extern u8 *D_801BCC50__cm84 __asm__("D_801BCC50");
+extern s32 D_801BCC54__cm84 __asm__("D_801BCC54");
+extern u8 *D_801BCC38__cm84 __asm__("D_801BCC38");
+
+void func_801A8FCC(void) {
+    register s32 *p asm("a2");
+    s32 mode;
+    u8 *dst;
+    s32 a;
+    s32 step;
+
+    p = &D_801BCC54__cm84;
+    dst = D_801BCC50__cm84;
+    a = *p;
+    dst = dst + *(s16 *)(a + 2);
+    mode = *(u16 *)(D_801BCC38__cm84 + 0x4A) >> 9;
+    if (mode == 1) {
+        s32 v = *(s16 *)(a + 4);
+        __asm__ volatile("" : "+r"(v));
+        *(u16 *)dst = v;
+        step = 6;
+        *p += step;
+    } else {
+        s32 v = *(s16 *)(a + 4);
+        __asm__ volatile("" : "+r"(v));
+        *(u8 *)dst = v;
+        step = 6;
+        *p += step;
+    }
+}
 
 extern s32 D_801BCC54;
 

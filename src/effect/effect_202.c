@@ -3695,7 +3695,36 @@ __asm__(".globl func_8019C5FC\nfunc_8019C5FC:\n\t.word 0x3C03801C\n\t.word 0x3C0
 
 __asm__(".globl func_8019C698\nfunc_8019C698:\n\t.word 0x3C03800F\n\t.word 0x3C02801C\n\t.word 0x8C42BE04\n\t.word 0x2463F738\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x30428000\n\t.word 0x1040000A\n\t.word 0x24040004\n\t.word 0x2405FDFF\n\t.L8019C6C0:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x00451024\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x080671BF\n\t.word 0x3C03801C\n\t.L8019C6E0:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x34420200\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x3C03801C\n\t.L8019C6FC:\n\t.word 0x8C62BE20\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC62BE20"); /* 0x78 */
 
-__asm__(".globl func_8019C710\nfunc_8019C710:\n\t.word 0x3C02801C\n\t.word 0x3C06801C\n\t.word 0x8C45BE1C\n\t.word 0x3C02801C\n\t.word 0x8CC4BE20\n\t.word 0x8C42BE04\n\t.word 0x84830002\n\t.word 0x9442004A\n\t.word 0x00A32821\n\t.word 0x00021242\n\t.word 0x24030001\n\t.word 0x14430004\n\t.word 0x00000000\n\t.word 0x84820004\n\t.word 0x080671D7\n\t.word 0xA4A20000\n\t.L8019C750:\n\t.word 0x84820004\n\t.word 0x00000000\n\t.word 0xA0A20000\n\t.L8019C75C:\n\t.word 0x8CC2BE20\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x03E00008\n\t.word 0xACC2BE20"); /* 0x60 */
+extern u8 *D_801BBE1C__cm84 __asm__("D_801BBE1C");
+extern s32 D_801BBE20__cm84 __asm__("D_801BBE20");
+extern u8 *D_801BBE04__cm84 __asm__("D_801BBE04");
+
+void func_8019C710(void) {
+    register s32 *p asm("a2");
+    s32 mode;
+    u8 *dst;
+    s32 a;
+    s32 step;
+
+    p = &D_801BBE20__cm84;
+    dst = D_801BBE1C__cm84;
+    a = *p;
+    dst = dst + *(s16 *)(a + 2);
+    mode = *(u16 *)(D_801BBE04__cm84 + 0x4A) >> 9;
+    if (mode == 1) {
+        s32 v = *(s16 *)(a + 4);
+        __asm__ volatile("" : "+r"(v));
+        *(u16 *)dst = v;
+        step = 6;
+        *p += step;
+    } else {
+        s32 v = *(s16 *)(a + 4);
+        __asm__ volatile("" : "+r"(v));
+        *(u8 *)dst = v;
+        step = 6;
+        *p += step;
+    }
+}
 
 
 void func_8019C770(void) {
