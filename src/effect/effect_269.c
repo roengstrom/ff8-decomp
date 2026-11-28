@@ -5219,7 +5219,50 @@ void func_801B0F28(void) {
     *(u32 *)(b + 0xCC) = a1 | v1;
 }
 
-__asm__(".globl func_801B1004\nfunc_801B1004:\n\t.word 0x3C02801E\n\t.word 0x8C42BC50\n\t.word 0x00000000\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x00022A42\n\t.word 0x28A20004\n\t.word 0x1040000D\n\t.word 0x3C02801E\n\t.word 0x8C44BC68\n\t.word 0x00000000\n\t.word 0x94820092\n\t.word 0x00052940\n\t.word 0x3042019F\n\t.word 0x00A22825\n\t.word 0x8C8200CC\n\t.word 0x3C030200\n\t.word 0xA4850092\n\t.word 0x00431025\n\t.word 0x0806C420\n\t.word 0xAC8200CC\n\t.L801B1058:\n\t.word 0x3C04FDFF\n\t.word 0x8C43BC68\n\t.word 0x3484FFFF\n\t.word 0x84650092\n\t.word 0x8C6200CC\n\t.word 0x30A5FF9F\n\t.word 0x34A50020\n\t.word 0x00441024\n\t.word 0xAC6200CC\n\t.word 0xA4650092\n\t.L801B1080:\n\t.word 0x3C03801E\n\t.word 0x8C62BC6C\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC62BC6C"); /* 0x94 */
+extern u8 *D_801DBC50;
+extern u8 *D_801DBC68;
+extern s32 D_801DBC6C;
+extern u8 *D_801DBC50__801B1004 __asm__("D_801DBC50");
+extern u8 *D_801DBC68__801B1004 __asm__("D_801DBC68");
+extern s32 D_801DBC6C__801B1004 __asm__("D_801DBC6C");
+void func_801B1004(void) {
+    register u32 idx asm("a1");
+    register u32 flags asm("v0");
+    __asm__ volatile("lui $2,%%hi(D_801DBC50)\n\tlw $2,%%lo(D_801DBC50)($2)\n\tnop\n\tlhu $2,0x4A($2)"
+                     : "=r"(flags));
+    idx = flags >> 9;
+    __asm__ volatile("" : "+r"(idx));
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\tslti $2,$5,4\n"
+                     "\tbeq $2,$0,2f\n"
+                     "\tlui $2,%%hi(D_801DBC68)\n"
+                     "\tlw $4,%%lo(D_801DBC68)($2)\n"
+                     "\tlhu $2,0x92($4)\n"
+                     "\tsll $5,$5,5\n"
+                     "\tandi $2,$2,0x19F\n"
+                     "\tor $5,$5,$2\n"
+                     "\tlw $2,0xCC($4)\n"
+                     "\tlui $3,0x200\n"
+                     "\tsh $5,0x92($4)\n"
+                     "\tor $2,$2,$3\n"
+                     "\tj 1f\n"
+                     "\tsw $2,0xCC($4)\n"
+                     "2:\n"
+                     "\tlui $4,0xFDFF\n"
+                     "\tlw $3,%%lo(D_801DBC68)($2)\n"
+                     "\tori $4,$4,0xFFFF\n"
+                     "\tlh $5,0x92($3)\n"
+                     "\tlw $2,0xCC($3)\n"
+                     "\tandi $5,$5,0xFF9F\n"
+                     "\tor $5,$5,0x20\n"
+                     "\tand $2,$2,$4\n"
+                     "\tsw $2,0xCC($3)\n"
+                     "\tsh $5,0x92($3)\n"
+                     "1:\n"
+                     "\t.set\treorder"
+                     : : "r"(idx) : "$2", "$3", "$4");
+    D_801DBC6C__801B1004 += 2;
+}
 
 void func_801B1098(void) {
     extern s32 D_801DBC6C;
