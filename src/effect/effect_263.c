@@ -3961,7 +3961,31 @@ void func_801AA3E4(void) {
 void func_801AA478(void) {
 }
 
-__asm__(".globl func_801AA480\nfunc_801AA480:\n\t.word 0x27BDFFE8\n\t.word 0x3C05801F\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E02AAAC\n\t.word 0x8CA3AAA8\n\t.word 0xAFBF0014\n\t.word 0x94440002\n\t.word 0x24020007\n\t.word 0xA0620018\n\t.word 0x8CA2AAA8\n\t.word 0xA46400B0\n\t.word 0x3C03801B\n\t.word 0x90420018\n\t.word 0x2463EEF8\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E02AAAC\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE02AAAC\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+typedef struct {
+    u8 pad000[0x18];
+    u8 unk18;
+    u8 pad019[0x97];
+    u16 unkB0;
+} func_801AA480_Actor;
+typedef struct {
+    u8 pad000[2];
+    u16 unk2;
+} func_801AA480_Script;
+extern func_801AA480_Actor *D_801EAAA8__801AA480 __asm__("D_801EAAA8");
+extern func_801AA480_Script *D_801EAAAC__801AA480 __asm__("D_801EAAAC");
+extern void (*D_801AEEF8__801AA480[])(s32) __asm__("D_801AEEF8");
+void func_801AA480(void) {
+    func_801AA480_Actor *s;
+    func_801AA480_Actor *s2;
+    u16 value;
+    s = D_801EAAA8__801AA480;
+    value = D_801EAAAC__801AA480->unk2;
+    s->unk18 = 7;
+    s2 = D_801EAAA8__801AA480;
+    s->unkB0 = value;
+    D_801AEEF8__801AA480[s2->unk18](value);
+    D_801EAAAC__801AA480 = (func_801AA480_Script *)((u8 *)D_801EAAAC__801AA480 + 4);
+}
 
 void func_801AA4F8(void) {
 }
