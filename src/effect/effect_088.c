@@ -8346,7 +8346,20 @@ s32 func_801B4260(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801B4308\nfunc_801B4308:\n\t.word 0x94820026\n\t.word 0x9083002C\n\t.word 0x34420004\n\t.word 0xA4820026\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x8843001F\n\t.word 0x9843001C\n\t.word 0x88450023\n\t.word 0x98450020\n\t.word 0xA883004F\n\t.word 0xB883004C\n\t.word 0xA8850053\n\t.word 0xB8850050\n\t.word 0x90830029\n\t.word 0x24021000\n\t.word 0xAC82011C\n\t.word 0xAC820118\n\t.word 0xAC820114\n\t.word 0x24630001\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x70 */
+typedef struct { u32 value; } __attribute__((packed)) func_801B4308_Unaligned4;
+typedef struct { func_801B4308_Unaligned4 a, b; } func_801B4308_TwoU4;
+
+void func_801B4308(u8 *arg0) {
+    BattleEffectSlot *slot;
+
+    *(u16 *)(arg0 + 0x26) |= 4;
+    slot = &D_800EF2D0[*(u8 *)(arg0 + 0x2C)];
+    *(func_801B4308_TwoU4 *)(arg0 + 0x4C) = *(func_801B4308_TwoU4 *)((u8 *)slot + 0x1C);
+    *(s32 *)(arg0 + 0x11C) = 0x1000;
+    *(s32 *)(arg0 + 0x118) = 0x1000;
+    *(s32 *)(arg0 + 0x114) = 0x1000;
+    arg0[0x29]++;
+}
 
 void func_801B4378(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= 0xC) {
