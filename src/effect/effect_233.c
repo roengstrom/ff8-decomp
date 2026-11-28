@@ -2121,7 +2121,27 @@ void func_801A5594(void) {
     func_801A5708(0);
 }
 
-__asm__(".globl func_801A5678\nfunc_801A5678:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801B\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x8E223544\n\t.word 0x8E053528\n\t.word 0xAFBF0018\n\t.word 0x9443008C\n\t.word 0x00003821\n\t.word 0xA4A30090\n\t.word 0x9443008E\n\t.word 0x24A50090\n\t.word 0xA4A00004\n\t.word 0xA4A30002\n\t.word 0x84460090\n\t.word 0x24440094\n\t.word 0x0C068C5D\n\t.word 0x00063100\n\t.word 0x8E023528\n\t.word 0x8E233544\n\t.word 0xAC400048\n\t.word 0xAC400044\n\t.word 0xAC400040\n\t.word 0x8C6300BC\n\t.word 0x00002021\n\t.word 0x0C0695C2\n\t.word 0xAC43004C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+typedef struct { u8 pad0[0x8C]; u16 unk8C; u16 unk8E; u16 unk90; u8 pad92[0x2A]; u32 unkBC; } func_801A5C28_Src;
+typedef struct { u8 pad0[0x40]; u32 unk40; u32 unk44; u32 unk48; u32 unk4C; u8 pad50[0x40]; u16 unk90; u16 unk92; u16 unk94; u16 unk96; } func_801A5C28_Dst;
+extern func_801A5C28_Src *D_801B3544__801A5678 __asm__("D_801B3544");
+extern func_801A5C28_Dst *D_801B3528__801A5678 __asm__("D_801B3528");
+extern void func_801A3174__801A5678(void *, void *, s32, s32) __asm__("func_801A3174");
+extern void func_801A5708__801A5678(s32) __asm__("func_801A5708");
+void func_801A5678(void) {
+    func_801A5C28_Src *s = D_801B3544__801A5678;
+    u8 *q = (u8 *)D_801B3528__801A5678 + 0x90;
+    u8 *d = (u8 *)s;
+
+    *(u16 *)q = s->unk8C;
+    *(u16 *)(q + 2) = *(u16 *)(d + 0x8E);
+    *(u16 *)(q + 4) = 0;
+    func_801A3174__801A5678(d + 0x94, q, ((*(s16 *)(d + 0x90)) << 3) << 1, 0);
+    D_801B3528__801A5678->unk48 = 0;
+    D_801B3528__801A5678->unk44 = 0;
+    D_801B3528__801A5678->unk40 = 0;
+    D_801B3528__801A5678->unk4C = D_801B3544__801A5678->unkBC;
+    func_801A5708__801A5678(0);
+}
 
 void func_801A5700(void) {
 }
