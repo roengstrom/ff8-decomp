@@ -4161,7 +4161,22 @@ void func_801ADC20(void) {
     D_801DBD3C__fam = a + 6;
 }
 
-__asm__(".globl func_801ADC74\nfunc_801ADC74:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0x8E22BD3C\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x84440004\n\t.word 0x84500002\n\t.word 0x0C068477\n\t.word 0x00000000\n\t.word 0x3C03801E\n\t.word 0x00501021\n\t.word 0x8C64BD38\n\t.word 0x8442008C\n\t.word 0x00901821\n\t.word 0x8463008C\n\t.word 0x00000000\n\t.word 0x0062182A\n\t.word 0x14600005\n\t.word 0x3C02801E\n\t.word 0x8C43BD20\n\t.word 0x948200C8\n\t.word 0x0806B739\n\t.word 0xA462003E\n\t.L801ADCD4:\n\t.word 0x8E22BD3C\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0xAE22BD3C\n\t.L801ADCE4:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+extern u8 *D_801DBD3C__801ADC74 __asm__("D_801DBD3C");
+extern s32 func_801A11DC__801ADC74(s16) __asm__("func_801A11DC");
+extern u8 *D_801DBD38__801ADC74 __asm__("D_801DBD38");
+extern u8 *D_801DBD20__801ADC74 __asm__("D_801DBD20");
+
+void func_801ADC74(void) {
+    u8 *a = D_801DBD3C__801ADC74;
+    s32 v = *(s16 *)(a + 2);
+    s32 ret = func_801A11DC__801ADC74(*(s16 *)(a + 4));
+    u8 *b = D_801DBD38__801ADC74;
+    if (!(*(s16 *)(b + v + 0x8C) < *(s16 *)(ret + v + 0x8C))) {
+        *(u16 *)(D_801DBD20__801ADC74 + 0x3E) = *(u16 *)(b + 0xC8);
+        return;
+    }
+    D_801DBD3C__801ADC74 = D_801DBD3C__801ADC74 + 6;
+}
 
 __asm__(".globl func_801ADCFC\nfunc_801ADCFC:\n\t.word 0x3C02801E\n\t.word 0x3C06801E\n\t.word 0x8CC4BD3C\n\t.word 0x8C42BD38\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801E\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806B758\n\t.word 0xACC2BD3C\n\t.L801ADD4C:\n\t.word 0x3C03801E\n\t.L801ADD50:\n\t.word 0x8C62BD3C\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC62BD3C\n\t.L801ADD60:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
