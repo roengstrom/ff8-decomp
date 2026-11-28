@@ -807,7 +807,17 @@ s32 func_801A16D4(s32 arg0) {
     return v;
 }
 
-__asm__(".globl func_801A172C\nfunc_801A172C:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x00803821\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x000213C2\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x30 */
+s32 func_801A172C(s32 arg0) {
+    extern s32 rand(void);
+    register s32 a3 asm("$7") = arg0;
+    register s32 v asm("$2");
+
+    __asm__("" : : "r"(a3));
+    v = rand() * a3;
+    v = (u32)v >> 15;
+    __asm__("" : "+r"(v));
+    return v;
+}
 
 typedef struct {
     u8 pad0[0xC];
