@@ -3010,7 +3010,52 @@ void func_8019ABB0(void) {
     *(u16 *)(r + 0xB6) = v;
 }
 
-__asm__(".globl func_8019ABE8\nfunc_8019ABE8:\n\t.word 0x27BDFFE0\n\t.word 0x3C02801C\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x8C42BE04\n\t.word 0x8E23BE00\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9445004A\n\t.word 0x8C700044\n\t.word 0x30A200FF\n\t.word 0x2442FFF9\n\t.word 0x00052202\n\t.word 0x0C064671\n\t.word 0xA202004A\n\t.word 0x8E24BE00\n\t.word 0x00000000\n\t.word 0x8C8300FC\n\t.word 0x00402821\n\t.word 0xAE050008\n\t.word 0xAE05000C\n\t.word 0xAE03004C\n\t.word 0x8CA50000\n\t.word 0x8C8200FC\n\t.word 0x3C04801C\n\t.word 0x00A21021\n\t.word 0xAE020030\n\t.word 0x3C02801C\n\t.word 0x8C43BE1C\n\t.word 0x8C82BE20\n\t.word 0x946300CA\n\t.word 0x24420002\n\t.word 0xAC82BE20\n\t.word 0xA6030034\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
+extern u8 *D_801BBE04__cae1c __asm__("D_801BBE04");
+extern u8 *D_801BBE00__cae1c __asm__("D_801BBE00");
+extern u8 *D_801BBE1C__cae1c __asm__("D_801BBE1C");
+extern u8 *D_801BBE20__cae1c __asm__("D_801BBE20");
+extern s32 func_801919C4__cae1c(s32) __asm__("func_801919C4");
+extern s32 func_801919C4__cae1c(s32);
+void func_8019ABE8(void) {
+    register u8 **gp asm("s1");
+    register u8 *st asm("v1");
+    register u8 *p asm("s0");
+    register u32 mode asm("a1");
+    register s32 v0 asm("v0");
+    register s32 ret asm("a1");
+    register u8 *a0p asm("a0");
+    register u8 **baseA asm("a0");
+    register s32 v1 asm("v1");
+    register s32 arg0 asm("a0");
+
+    mode = *(u16 *)(D_801BBE04__cae1c + 0x4A);
+    gp = &D_801BBE00__cae1c;
+    st = *gp;
+    p = *(u8 **)(st + 0x44);
+    v0 = (mode & 0xFF) - 7;
+    __asm__ volatile("" : "+r"(v0));
+    arg0 = mode >> 8;
+    __asm__ volatile("" : "+r"(arg0));
+    *(u8 *)(p + 0x4A) = v0;
+    ret = func_801919C4__cae1c(arg0);
+    a0p = *gp;
+    __asm__ volatile("" : "+r"(a0p));
+    v1 = *(s32 *)(a0p + 0xFC);
+    __asm__("addu %0,%1,$0" : "=r"(ret) : "r"(v0));
+    *(s32 *)(p + 8) = ret;
+    *(s32 *)(p + 12) = ret;
+    *(s32 *)(p + 0x4C) = v1;
+    ret = *(s32 *)ret;
+    v0 = *(s32 *)(a0p + 0xFC);
+    __asm__ volatile("" : "+r"(ret));
+    v0 = ret + v0;
+    *(s32 *)(p + 0x30) = v0;
+    baseA = &D_801BBE20__cae1c;
+    v1 = *(u16 *)(D_801BBE1C__cae1c + 0xCA);
+    v0 = (s32)*baseA + 2;
+    *baseA = v0;
+    *(u16 *)(p + 0x34) = v1;
+}
 
 void func_8019AC88(void) {
     u8 *dst;
