@@ -1778,7 +1778,43 @@ void func_801A40D0(void) {
 void func_801A40D8(void) {
 }
 
-__asm__(".globl func_801A40E0\nfunc_801A40E0:\n\t.word 0x28820FFF\n\t.word 0x10400015\n\t.word 0x00A04021\n\t.word 0x3C02801F\n\t.word 0x8C42DAD0\n\t.word 0x00000000\n\t.word 0x8C43004C\n\t.word 0x00041080\n\t.word 0x00431021\n\t.word 0x3C0600FF\n\t.word 0x34C6FFFF\n\t.word 0x3C07FF00\n\t.word 0x8D050000\n\t.word 0x8C440000\n\t.word 0x00A72824\n\t.word 0x00862024\n\t.word 0x00A42825\n\t.word 0xAD050000\n\t.word 0x8C440000\n\t.word 0x01064024\n\t.word 0x00872024\n\t.word 0x00882025\n\t.word 0xAC440000\n\t.L801A413C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x64 */
+typedef struct {
+    u8 unk0[0x4C];
+    u32 *unk4C;
+} func_801A40E0_State;
+
+extern func_801A40E0_State *D_801EDAD0__801A40E0 __asm__("D_801EDAD0");
+
+void func_801A40E0(s32 arg0, u32 *arg1) {
+    register u32 *dst asm("t0");
+    register u32 *p asm("v0");
+    register u32 lowMask asm("a2");
+    register u32 highMask asm("a3");
+    register u32 dstVal asm("a1");
+    register u32 pVal asm("a0");
+
+    if (arg0 < 4095) {
+        dst = arg1;
+        __asm__ volatile("" : "+r"(dst));
+        p = (u32 *)((arg0 << 2) + (u32)D_801EDAD0__801A40E0->unk4C);
+        __asm__ volatile("" : "+r"(p));
+        __asm__ volatile("" ::: "memory");
+        lowMask = 0xFFFFFF;
+        highMask = 0xFF000000;
+        __asm__ volatile("" : "+r"(lowMask), "+r"(highMask));
+        __asm__ volatile("" ::: "memory");
+        dstVal = *dst;
+        pVal = *p;
+        __asm__ volatile("" : "+r"(dstVal), "+r"(pVal));
+        *dst = (dstVal & highMask) | (pVal & lowMask);
+        __asm__ volatile("" ::: "memory");
+        pVal = *p;
+        __asm__ volatile("" : "+r"(pVal));
+        dst = (u32 *)((u32)dst & lowMask);
+        __asm__ volatile("" : "+r"(dst));
+        *p = (pVal & highMask) | (u32)dst;
+    }
+}
 
 void func_801A4144(void) {
 }
