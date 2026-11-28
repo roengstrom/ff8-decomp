@@ -129,8 +129,8 @@ typedef struct {
     /** 0x00 */ s32 task[4];
     /** 0x10 */ u16 state;
     /** 0x12 */ u8 pad12[0xE];
-    /** 0x20 */ s32 helpMsg;
-    /** 0x24 */ s32 infoMsg;
+    /** 0x20 */ u8 *helpMsg;
+    /** 0x24 */ u8 *infoMsg;
     /** 0x28 */ s32 fileHandle;
     /** 0x2C */ u8 hasPocketStation[2];
     /** 0x2E */ u8 cardStatus[2];
@@ -246,8 +246,8 @@ typedef struct {
     /** 0x18 */ u16 unk18;
     /** 0x1A */ u16 unk1A;
     /** 0x1C */ u8 pad1C[4];
-    /** 0x20 */ s32 unk20;
-    /** 0x24 */ s32 unk24;
+    /** 0x20 */ u8 *unk20;
+    /** 0x24 */ u8 *unk24;
     /** 0x28 */ u8 pad28[4];
     /** 0x2C */ s16 unk2C;
     /** 0x2E */ s16 unk2E;
@@ -354,7 +354,7 @@ void func_801F7A08(void);
 static void func_801E73C0(void);
 static void func_801E73E8(void);
 static void func_801E7408(void);
-void func_801F728C(s32, s32);
+void func_801F728C(u8 *, s32);
 static s32 GetHeaderSize(void);
 static MemoryCardFileHeader *GetSaveErrorHeader(void);
 static void func_801E283C(void);
@@ -366,7 +366,7 @@ static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx);
 static void InitNewGameNamesAndParty(void);
 
 static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column);
-static s32 GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column);
+static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column);
 static s32 func_801E3098(SaveMenuCtx *ctx);
 static void func_801E7B18(s32 a0);
 static s32 func_801E7A84(func_801E7BE8_arg0 *a0, func_801E7BE8_D_801D1000 *a1);
@@ -554,11 +554,11 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
     return (sizeof(SaveFile) + MEMORY_CARD_FRAME_SIZE - 1) / MEMORY_CARD_FRAME_SIZE * MEMORY_CARD_FRAME_SIZE;
 }
 
-s32 GetSaveMenuLabel(SaveMenuText id) {
+u8 *GetSaveMenuLabel(SaveMenuText id) {
     return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_LABEL);
 }
 
-static s32 GetSaveMenuHelpText(SaveMenuText id) {
+static u8 *GetSaveMenuHelpText(SaveMenuText id) {
     return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_HELP);
 }
 
@@ -633,7 +633,7 @@ static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx) {
     return anyMemoryCardInserted;
 }
 
-static s32 GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column) {
+static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column) {
     s32 slot;
     s32 cardStatus;
 
@@ -882,7 +882,7 @@ dispatch:
         ctx->layout = 3;
         ctx->showProgress = 0;
         ctx->timer = 60;
-        ctx->helpMsg = 0;
+        ctx->helpMsg = NULL;
         initCardDataBlock();
         func_801EAE74();
         *stepPtr = SAVE_MENU_UNK_0A;
@@ -1863,7 +1863,7 @@ dispatch:
     case SAVE_MENU_UNK_26:
         *stepPtr = SAVE_MENU_UNK_27;
     case SAVE_MENU_UNK_27:
-        ctx->helpMsg = 0;
+        ctx->helpMsg = NULL;
         *stepPtr = SAVE_MENU_UNK_28;
     case SAVE_MENU_UNK_28:
         result = pollCardStatus(ctx->selectedCard << 4);
@@ -1889,7 +1889,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_UNK_29:
-        ctx->helpMsg = 0;
+        ctx->helpMsg = NULL;
         ctx->layout = 0xF;
         *stepPtr = SAVE_MENU_UNK_2A;
         break;
@@ -2023,8 +2023,8 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E579C); /* 0x124 */
  * @param a2 Y position for rendering
  */
 void func_801E58C0(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x26);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x26);
+    func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
 /**
@@ -2034,8 +2034,8 @@ void func_801E58C0(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E591C(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x0F);
-    func_801F4274(a1, a2, v0, 0xC0, 0x87, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x0F);
+    func_801F4274(a1, a2, text, 0xC0, 0x87, 0x1000);
 }
 
 /**
@@ -2045,8 +2045,8 @@ void func_801E591C(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5978(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x12);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x12);
+    func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
 /**
@@ -2056,8 +2056,8 @@ void func_801E5978(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E59D4(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x18);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x18);
+    func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
 /**
@@ -2067,8 +2067,8 @@ void func_801E59D4(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5A30(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x27);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x27);
+    func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
 /**
@@ -2078,8 +2078,8 @@ void func_801E5A30(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5A8C(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x13);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x13);
+    func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
 /**
@@ -2113,8 +2113,8 @@ s32 func_801E5AE8(u8 *a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5B70(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = GetSaveMenuLabel(0x17);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x17);
+    func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
 /**
@@ -2203,8 +2203,8 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6754); /* 0xB0 */
  * @param a1 Y position for rendering
  */
 void func_801E6804(s32 a0, s32 a1) {
-    s32 v0 = GetSaveMenuLabel(0x0D);
-    func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x0D);
+    func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
 /**
@@ -2213,8 +2213,8 @@ void func_801E6804(s32 a0, s32 a1) {
  * @param a1 Y position for rendering
  */
 void func_801E6860(s32 a0, s32 a1) {
-    s32 v0 = GetSaveMenuLabel(0x0E);
-    func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x0E);
+    func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
 /**
@@ -2223,8 +2223,8 @@ void func_801E6860(s32 a0, s32 a1) {
  * @param a1 Y position for rendering
  */
 void func_801E68BC(s32 a0, s32 a1) {
-    s32 v0 = GetSaveMenuLabel(0x16);
-    func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
+    u8 *text = GetSaveMenuLabel(0x16);
+    func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6918); /* 0x168 */
@@ -2308,12 +2308,12 @@ s32 func_801E74BC(void) {
 }
 
 /** @brief Draw inner panel with section id 0xE and clear flag. */
-s32 func_801E74CC(s32 a0) {
+u8 *func_801E74CC(s32 a0) {
     return func_801F08D4(1, 0xE, a0, 0);
 }
 
 /** @brief Draw inner panel with section id 0xE and set flag. */
-s32 func_801E74F8(s32 a0) {
+u8 *func_801E74F8(s32 a0) {
     return func_801F08D4(1, 0xE, a0, 1);
 }
 
@@ -2671,14 +2671,14 @@ loop_1:
         break;
     }
     case 0xC: {
-        s32 temp_s0;
+        u8 *text;
 
-        arg0->unk20 = 0;
+        arg0->unk20 = NULL;
         playSoundEffect(0x10);
-        temp_s0 = func_801E74CC(arg0->unk3C + 8);
+        text = func_801E74CC(arg0->unk3C + 8);
         func_801EAE74();
         arg0->unk3F = 1;
-        func_801F728C(temp_s0, 0x37);
+        func_801F728C(text, 0x37);
         arg0->unk3D = 1;
         *temp_s6 = 0xD;
     }
@@ -2788,7 +2788,7 @@ loop_1:
             }
             if (temp_v0 == 2 && readCardCreate(arg0->unk3C << 4, D_8005624C, &sp40, 0x80, 0) == 0x80 && compareBytes(sp40.unk52, "MCX0", 4) != 0) {
                 arg0->unk41 = 0;
-                arg0->unk20 = 0;
+                arg0->unk20 = NULL;
                 arg0->unk4A = 1;
                 loadOverlayWithTimCallback(9, 0x801D5000);
                 func_801EAE74();
@@ -2901,11 +2901,11 @@ loop_1:
         break;
     }
     case 0x1C: {
-        s32 temp_s0;
+        u8 *text;
 
-        temp_s0 = func_801E74CC(0x1A);
+        text = func_801E74CC(0x1A);
         arg0->unk4A = 1;
-        arg0->unk20 = temp_s0;
+        arg0->unk20 = text;
         if (D_801EC2F4 != 0) {
             loadOverlayWithTimCallback(9, 0x801D5000);
             D_801EC2F4 = 0;
@@ -2915,7 +2915,7 @@ loop_1:
     }
     case 0x1D:
         arg0->unk41 = 0;
-        arg0->unk20 = 0;
+        arg0->unk20 = NULL;
         arg0->unk24 = func_801E74CC(7);
         arg0->unk16 = 0x46;
         arg0->unk18 = 0x46;
@@ -2979,17 +2979,17 @@ loop_1:
     }
     case 0x21: {
         s32 var_s0;
-        s32 var_s1;
+        u8 *text;
 
         playSoundEffect(0x10);
-        var_s1 = func_801E74CC(5);
+        text = func_801E74CC(5);
         func_801EAE74();
         arg0->unk3F = 0;
         var_s0 = 0x42;
         if (GetGameVersion() == VERSION_SPAIN) {
             var_s0 = 0x38;
         }
-        func_801F728C(var_s1, var_s0);
+        func_801F728C(text, var_s0);
         arg0->unk3D = 1;
         *temp_s6 = 0x22;
         break;
@@ -3359,7 +3359,7 @@ loop_1:
         s32 var_s1;
 
         var_s0 = (u8 *)0x801D3100;
-        arg0->unk20 = 0;
+        arg0->unk20 = NULL;
         for (var_s1 = 0; var_s1 < arg0->unk48; var_s1++) {
             temp_a0 = *var_s0;
             var_s0++;
