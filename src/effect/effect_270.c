@@ -784,7 +784,21 @@ void func_801A1638(void) {
     (*(u32 *)((u8 *)((u8 *)D_801DC6EC) + 0x74)) = var_v1;
 }
 
-__asm__(".globl func_801A1674\nfunc_801A1674:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x00803821\n\t.word 0x0C011F3D\n\t.word 0x00000000\n\t.word 0x00022FC0\n\t.word 0x14A00006\n\t.word 0x00000000\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x000213C2\n\t.word 0x080685AF\n\t.word 0x00000000\n\t.L801A16A8:\n\t.word 0x00470018\n\t.word 0x00001012\n\t.word 0x000213C2\n\t.word 0x00021027\n\t.word 0x20420001\n\t.L801A16BC:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x58 */
+s32 func_801A1674(s32 arg0) {
+    register s32 a3 asm("$7") = arg0;
+    register s32 v asm("$2");
+    register s32 flag asm("$5");
+
+    __asm__("" : : "r"(a3));
+    v = rand();
+    flag = v << 31;
+    if (flag == 0) {
+        __asm__("mult $2,$7; mflo $2; srl $2,$2,15" : "+r"(v) : : "memory");
+    } else {
+        __asm__("mult $2,$7; mflo $2; srl $2,$2,15; nor $2,$0,$2; addi $2,$2,1" : "+r"(v) : : "memory");
+    }
+    return v;
+}
 
 s32 func_801A16CC(s32 arg0) {
     extern s32 rand(void);
