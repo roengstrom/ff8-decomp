@@ -10,7 +10,54 @@
 typedef struct { u32 a, b; } __attribute__((packed)) Two;
 
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801E\n\t.word 0xAFB20018\n\t.word 0x2452AD18\n\t.word 0x02402021\n\t.word 0x3C05801E\n\t.word 0x24A5AC48\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x8E020004\n\t.word 0x24060064\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90510000\n\t.word 0x0C02CA80\n\t.word 0x24070002\n\t.word 0x02402021\n\t.word 0x3C05801B\n\t.word 0x24A597EC\n\t.word 0x24060064\n\t.word 0x0C068A5C\n\t.word 0x00003821\n\t.word 0xAC50000C\n\t.word 0xA051002D\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630010\n\t.word 0x00000000\n\t.word 0xA443005A\n\t.word 0x8E030004\n\t.word 0x00000000\n\t.word 0x90630011\n\t.word 0x00000000\n\t.word 0xA4430058\n\t.word 0x92020001\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400003\n\t.word 0x3C04801B\n\t.word 0x0C02EC21\n\t.word 0x2484D228\n\t.L801A00AC:\n\t.word 0x3C04801E\n\t.word 0x2484AE88\n\t.word 0x3C05801E\n\t.word 0x24A5AD28\n\t.word 0x24060058\n\t.word 0x24070004\n\t.word 0x3C03801E\n\t.word 0x3C02801B\n\t.word 0x2442D228\n\t.word 0xAC62AC34\n\t.word 0x3C03801E\n\t.word 0x24424000\n\t.word 0x0C02CA80\n\t.word 0xAC62AC38\n\t.word 0x3C04801E\n\t.word 0x2484B7F8\n\t.word 0x3C05801E\n\t.word 0x24A5AE98\n\t.word 0x24060078\n\t.word 0x0C02CA80\n\t.word 0x24070014\n\t.word 0x3C04801E\n\t.word 0x2484DA68\n\t.word 0x3C05801E\n\t.word 0x24A5B808\n\t.word 0x24060058\n\t.word 0x0C02CA80\n\t.word 0x24070064\n\t.word 0x3C04801E\n\t.word 0x2484E2E8\n\t.word 0x3C05801E\n\t.word 0x24A5DA78\n\t.word 0x2406006C\n\t.word 0x0C02CA80\n\t.word 0x24070014\n\t.word 0x02401021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x158 */
+extern void func_800B2A00__a0000(void *, void *, s32, s32) __asm__("func_800B2A00");
+extern void func_800BB084__a0000(void *) __asm__("func_800BB084");
+extern void *func_801A985C__spawn(void *) __asm__("func_801A97EC");
+extern void *func_801A2970__a0000(void *, void *, s32, void *) __asm__("func_801A2970");
+extern u8 D_801DAD88__a0000[] __asm__("D_801DAD18");
+extern u8 D_801DACB8__a0000[] __asm__("D_801DAC48");
+extern void *D_801DACA4__a0000 __asm__("D_801DAC34");
+extern void *D_801DACA8__a0000 __asm__("D_801DAC38");
+extern u8 D_801DAEF8__a0000[] __asm__("D_801DAE88");
+extern u8 D_801DAD98__a0000[] __asm__("D_801DAD28");
+extern u8 D_801DB868__a0000[] __asm__("D_801DB7F8");
+extern u8 D_801DAF08__a0000[] __asm__("D_801DAE98");
+extern u8 D_801DDAD8__a0000[] __asm__("D_801DDA68");
+extern u8 D_801DB878__a0000[] __asm__("D_801DB808");
+extern u8 D_801DE358__a0000[] __asm__("D_801DE2E8");
+extern u8 D_801DDAE8__a0000[] __asm__("D_801DDA78");
+extern u8 D_801AD298__a0000[] __asm__("D_801AD228");
+
+typedef struct { u8 unk000; } A0000_Part;
+typedef struct { u8 pad8[8]; A0000_Part *parts; u8 padC[4]; u8 unk10, unk11; } A0000_Anim;
+typedef struct { u8 pad1; u8 flags; u8 pad4[2]; A0000_Anim *anims; } A0000_AnimSet;
+typedef struct {
+    u8 pad0[0xC]; void *animSet; u8 pad10[0x1D]; u8 unk02D;
+    u8 pad2E[0x2A]; u16 unk058, unk05A;
+} A0000_Ent;
+
+void *func_801A0000(A0000_AnimSet *animSet) {
+    A0000_Ent *entity;
+    u8 slot;
+
+    slot = animSet->anims->parts->unk000;
+    func_800B2A00__a0000(D_801DAD88__a0000, D_801DACB8__a0000, 0x64, 2);
+    entity = func_801A2970__a0000(D_801DAD88__a0000, (void *)func_801A985C__spawn, 0x64, (void *)0);
+    entity->animSet = animSet;
+    entity->unk02D = slot;
+    entity->unk05A = animSet->anims->unk10;
+    entity->unk058 = animSet->anims->unk11;
+    if (!(animSet->flags & 1)) {
+        func_800BB084__a0000(D_801AD298__a0000);
+    }
+    D_801DACA4__a0000 = D_801AD298__a0000;
+    D_801DACA8__a0000 = (void *)((u8 *)D_801AD298__a0000 + 0x4000);
+    func_800B2A00__a0000(D_801DAEF8__a0000, D_801DAD98__a0000, 0x58, 4);
+    func_800B2A00__a0000(D_801DB868__a0000, D_801DAF08__a0000, 0x78, 0x14);
+    func_800B2A00__a0000(D_801DDAD8__a0000, D_801DB878__a0000, 0x58, 0x64);
+    func_800B2A00__a0000(D_801DE358__a0000, D_801DDAE8__a0000, 0x6C, 0x14);
+    return D_801DAD88__a0000;
+}
 
 extern u8 D_801DE2F8[];
 extern s32 D_801DE30C, D_801DE310, D_801DE314;
