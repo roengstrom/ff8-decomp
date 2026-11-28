@@ -220,7 +220,33 @@ s32 func_801A0850(void) {
     return (*(u8 *)((u8 *)((u8 *)D_801DC6EC) + 0x61)) & 1;
 }
 
-__asm__(".globl func_801A0868\nfunc_801A0868:\n\t.word 0x27BDFFE8\n\t.word 0x3C03801E\n\t.word 0x3C02801E\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x8C42C6E8\n\t.word 0x8C63C6EC\n\t.word 0x24060080\n\t.word 0xAFBF0014\n\t.word 0x9442004A\n\t.word 0x8C6400C4\n\t.word 0x8E03C704\n\t.word 0x00021242\n\t.word 0x00021080\n\t.word 0x00821021\n\t.word 0x8C420000\n\t.word 0x84650002\n\t.word 0x0C0311D9\n\t.word 0x00822021\n\t.word 0x8E02C704\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE02C704\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+typedef struct {
+    u8 pad000[0x4A];
+    u16 unk4A;
+} func_801A0868_S60;
+typedef struct {
+    u8 pad000[0xC4];
+    u8 *unkC4;
+} func_801A0868_S64;
+typedef struct {
+    u8 pad000[2];
+    s16 unk2;
+} func_801A0868_Slot;
+extern func_801A0868_S60 *D_801DC6E8__801A0868 __asm__("D_801DC6E8");
+extern func_801A0868_S64 *D_801DC6EC__801A0868 __asm__("D_801DC6EC");
+extern func_801A0868_Slot *volatile D_801DC704__801A0868 __asm__("D_801DC704");
+extern void func_800C4764(u8 *, s32, s32);
+
+void func_801A0868(void) {
+    register u8 *table asm("a0");
+    register s32 offset asm("v0");
+    register func_801A0868_Slot *cur asm("v1");
+    table = D_801DC6EC__801A0868->unkC4;
+    offset = (D_801DC6E8__801A0868->unk4A >> 9) * 4;
+    cur = D_801DC704__801A0868;
+    func_800C4764(table + *(u32 *)(table + offset), cur->unk2, 128);
+    D_801DC704__801A0868 = (func_801A0868_Slot *)((u8 *)D_801DC704__801A0868 + 4);
+}
 
 void func_801A08D8(void) {
     extern u8 D_801DD5CC;
