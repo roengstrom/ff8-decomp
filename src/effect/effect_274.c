@@ -2118,7 +2118,13 @@ void func_801A472C(void) {
     D_801D4A8C = ((val << 7) - val - val - val) + 14 & 0x7FFF;
 }
 
-__asm__(".globl func_801A4758\nfunc_801A4758:\n\t.word 0x3C03801D\n\t.word 0x8C623A54\n\t.word 0x00000000\n\t.word 0x00442021\n\t.word 0x03E00008\n\t.word 0xAC643A54"); /* 0x18 */
+void func_801A4758(s32 arg0) {
+    extern s32 D_801D3A54;
+    register s32 d asm("a0");
+    d = D_801D3A54 + arg0;
+    __asm__ volatile("" : "+r"(d));
+    D_801D3A54 = d;
+}
 
 void func_801A4770(s32 angle, s32 scale, u16 *src, u16 *dst) {
     dst[0] = src[0] - ((rsin(angle) * scale) >> 12);
