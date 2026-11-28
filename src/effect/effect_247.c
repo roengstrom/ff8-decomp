@@ -3035,7 +3035,29 @@ void func_801A79E4(void) {
     D_801CCF7C__a7474__t7474 += step2 * 2 + 6;
 }
 
-__asm__(".globl func_801A7A4C\nfunc_801A7A4C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E0207FC\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x3C02801F\n\t.word 0x8E0407FC\n\t.word 0x8C4507F8\n\t.word 0x84830004\n\t.word 0x24820006\n\t.word 0xACA200B8\n\t.word 0xACA000BC\n\t.word 0x00031840\n\t.word 0x24630006\n\t.word 0x00832021\n\t.word 0xAE0407FC\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x60 */
+typedef struct {
+    u8 pad0[2];
+    s16 unk2;
+    s16 unk4;
+} func_801AB450_Cursor;
+typedef struct {
+    u8 pad0[0xB8];
+    s32 unkB8;
+    s32 unkBC;
+} func_801AB450_Dest;
+extern u8 *D_801F07FC__801A7A4C __asm__("D_801F07FC");
+extern u8 *D_801F07F8__801A7A4C __asm__("D_801F07F8");
+extern void func_801A1188__801A7A4C(s32) __asm__("func_801A1188");
+void func_801A7A4C(void) {
+    s32 step = ((func_801AB450_Cursor *)D_801F07FC__801A7A4C)->unk2;
+    u8 *cur;
+
+    func_801A1188__801A7A4C(step);
+    cur = D_801F07FC__801A7A4C;
+    D_801F07FC__801A7A4C += ((func_801AB450_Cursor *)D_801F07FC__801A7A4C)->unk4 * 2 + 6;
+    ((func_801AB450_Dest *)D_801F07F8__801A7A4C)->unkB8 = (s32)(cur + 6);
+    ((func_801AB450_Dest *)D_801F07F8__801A7A4C)->unkBC = 0;
+}
 
 void func_801A7AAC(void) {
 }
