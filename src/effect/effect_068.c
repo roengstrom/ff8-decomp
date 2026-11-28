@@ -3505,7 +3505,21 @@ s32 func_801A85B8(u8 *arg0) {
 }
 
 
-__asm__(".globl func_801A8658\nfunc_801A8658:\n\t.word 0x3C03800E\n\t.word 0x3C02800E\n\t.word 0x24483D88\n\t.word 0x24673D78\n\t.word 0x89050003\n\t.word 0x99050000\n\t.word 0x89060007\n\t.word 0x99060004\n\t.word 0xA8E50003\n\t.word 0xB8E50000\n\t.word 0xA8E60007\n\t.word 0xB8E60004\n\t.word 0x3C03800E\n\t.word 0x3C02800E\n\t.word 0x24483D80\n\t.word 0x24673D70\n\t.word 0x89050003\n\t.word 0x99050000\n\t.word 0x89060007\n\t.word 0x99060004\n\t.word 0xA8E50003\n\t.word 0xB8E50000\n\t.word 0xA8E60007\n\t.word 0xB8E60004\n\t.word 0x3C02800F\n\t.word 0x944302EA\n\t.word 0x3C028010\n\t.word 0xA443A500\n\t.word 0x90820029\n\t.word 0x24030001\n\t.word 0xA4830066\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x88 */
+typedef struct { u32 a, b; } __attribute__((packed)) func_801A8658_TwoU4;
+extern u8 D_800E3D70__8658[8] __asm__("D_800E3D70");
+extern u8 D_800E3D78__8658[8] __asm__("D_800E3D78");
+extern u8 D_800E3D80__8658[8] __asm__("D_800E3D80");
+extern u8 D_800E3D88__8658[8] __asm__("D_800E3D88");
+extern u16 D_800F02EA__8658 __asm__("D_800F02EA");
+extern u16 D_800FA500__8658 __asm__("D_800FA500");
+
+void func_801A8658(u8 *arg0) {
+    *(func_801A8658_TwoU4 *)D_800E3D78__8658 = *(func_801A8658_TwoU4 *)D_800E3D88__8658;
+    *(func_801A8658_TwoU4 *)D_800E3D70__8658 = *(func_801A8658_TwoU4 *)D_800E3D80__8658;
+    D_800FA500__8658 = D_800F02EA__8658;
+    *(u16 *)(arg0 + 0x66) = 1;
+    arg0[0x29]++;
+}
 
 void func_801A86E0(u8 *arg0) {
     u16 v = *(u16 *)(arg0 + 0x66);
