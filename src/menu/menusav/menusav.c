@@ -354,7 +354,6 @@ void func_801F7A08(void);
 static void func_801E73C0(void);
 static void func_801E73E8(void);
 static void func_801E7408(void);
-void func_801F728C(u8 *, s32);
 static s32 GetHeaderSize(void);
 static MemoryCardFileHeader *GetSaveErrorHeader(void);
 static void func_801E283C(void);

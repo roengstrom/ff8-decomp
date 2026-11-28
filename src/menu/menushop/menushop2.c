@@ -4,6 +4,7 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
 #include "menumain3.h"
 #include "btl_anim.h"
 #include "btl_anim_packet.h"
