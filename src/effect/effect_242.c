@@ -1417,7 +1417,7 @@ void func_801A22E8(s16 *arg0, s16 *arg1, u8 *arg2) {
 
 extern s32 SquareRoot0__t247c() __asm__("SquareRoot0");
 extern s32 OuterProduct12__t247c() __asm__("OuterProduct12");
-extern u8 *D_801E93D8__t247c __asm__("D_801B7024");
+extern u8 *D_801E93D8__t247c __asm__("D_801B7004");
 s32 func_801A247C__impl(u8 *arg0, s32 arg1) __asm__("func_801A247C");
 s32 func_801A247C__impl(u8 *arg0, s32 arg1) {
  extern s32 VectorNormal__t247c() __asm__("VectorNormal");
@@ -1436,7 +1436,6 @@ s32 func_801A247C__impl(u8 *arg0, s32 arg1) {
  VectorNormal__t247c(m, m);
  OuterProduct12__t247c(a, m, m + 0x10);
  VectorNormal__t247c(m + 0x10, m + 0x10);
- result = ((u16 *)m)[0] | (((u16 *)m)[1] << 0x10);
  *(u16 *)((u8 *)arg1 + 0x00) = *(u16 *)(m + 0x00);
  *(u16 *)((u8 *)arg1 + 0x02) = *(u16 *)(m + 0x04);
  *(u16 *)((u8 *)arg1 + 0x04) = *(u16 *)(m + 0x08);

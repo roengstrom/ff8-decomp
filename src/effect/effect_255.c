@@ -1316,7 +1316,6 @@ s32 func_801A247C__impl(u8 *arg0, s32 arg1) {
  VectorNormal__t247c(m, m);
  OuterProduct12__t247c(a, m, m + 0x10);
  VectorNormal__t247c(m + 0x10, m + 0x10);
- result = ((u16 *)m)[0] | (((u16 *)m)[1] << 0x10);
  *(u16 *)((u8 *)arg1 + 0x00) = *(u16 *)(m + 0x00);
  *(u16 *)((u8 *)arg1 + 0x02) = *(u16 *)(m + 0x04);
  *(u16 *)((u8 *)arg1 + 0x04) = *(u16 *)(m + 0x08);
