@@ -3719,7 +3719,8 @@ void func_8019D090(void) {
     D_801A75A4 += 4;
 }
 
-__asm__(".globl func_8019D0A8\nfunc_8019D0A8:\n\t.word 0x3C06801A\n\t.word 0x3C02801A\n\t.word 0x8CC475A4\n\t.word 0x8C4575A0\n\t.word 0x84820002\n\t.word 0x24A3008C\n\t.word 0x00431021\n\t.word 0x84420000\n\t.word 0x84830004\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x14400006\n\t.word 0x24820006\n\t.word 0x3C02801A\n\t.word 0x8C437588\n\t.word 0x94A200C8\n\t.word 0x0806743D\n\t.word 0xA462003E\n\t.L8019D0F0:\n\t.word 0xACC275A4\n\t.L8019D0F4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
+
+__asm__(".globl func_8019D0A8\nfunc_8019D0A8:\n\t.word 0x3C06801A\n\t.word 0x3C02801A\n\t.word 0x8CC475A4\n\t.word 0x8C4575A0\n\t.word 0x84820002\n\t.word 0x24A3008C\n\t.word 0x00431021\n\t.word 0x84420000\n\t.word 0x84830004\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x14400006\n\t.word 0x24820006\n\t.word 0x3C02801A\n\t.word 0x8C437588\n\t.word 0x94A200C8\n\t.word 0x0806743D\n\t.word 0xA462003E\n\t.L8019D0F0:\n\t.word 0xACC275A4\n\t.L8019D0F4:\n\t.word 0x03E00008\n\t.word 0x00000000");
 
 void func_8019D0FC(void) {
     register s32 idx asm("v0");
