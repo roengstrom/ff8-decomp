@@ -6182,7 +6182,21 @@ void func_8019D4AC(u8 *arg0) {
     func_801A0E80(arg0, 0xA);
 }
 
-__asm__(".globl func_8019D564\nfunc_8019D564:\n\t.word 0x00802821\n\t.word 0x94A20084\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA4A20084\n\t.word 0x00021400\n\t.word 0x1C400013\n\t.word 0x24020600\n\t.word 0x84A40068\n\t.word 0xA4A0001C\n\t.word 0xA4A2001E\n\t.word 0x94A2001C\n\t.word 0xA4A00084\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x84A4006A\n\t.word 0x00431023\n\t.word 0xA4A2001C\n\t.word 0x94A2001E\n\t.word 0x00041880\n\t.word 0x00641821\n\t.word 0x90A40029\n\t.word 0x00431023\n\t.word 0xA4A2001E\n\t.word 0x24840001\n\t.word 0xA0A40029\n\t.L8019D5CC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_8019D564(void *arg0) {
+    register u8 *p asm("$5") = arg0; // a5 keeps the pointer across the byte/halfword stores
+    u16 temp_v0;
+
+    temp_v0 = *(u16 *)(p + 0x84) - 1;
+    *(u16 *)(p + 0x84) = temp_v0;
+    if ((temp_v0 << 0x10) <= 0) {
+        *(u16 *)(p + 0x1C) = 0U;
+        *(u16 *)(p + 0x1E) = 0x600U;
+        *(u16 *)(p + 0x84) = 0U;
+        *(u16 *)(p + 0x1C) = (u16)(*(u16 *)(p + 0x1C) - (*(s16 *)(p + 0x68) * 5));
+        *(u16 *)(p + 0x1E) = (u16)(*(u16 *)(p + 0x1E) - (*(s16 *)(p + 0x6A) * 5));
+        *(u8 *)(p + 0x29) = (u8)(*(u8 *)(p + 0x29) + 1);
+    }
+}
 
 extern void func_801A1250(u8 *arg0, s32 arg1);
 extern s32 func_8019C8E0__b9alias(u8 *arg0) __asm__("func_8019C8E0");
