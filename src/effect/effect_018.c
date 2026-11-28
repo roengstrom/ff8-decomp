@@ -4702,7 +4702,35 @@ void func_801ADCBC(void) {
     D_801DE438__801ADCBC = D_801DE438__801ADCBC + 6;
 }
 
-__asm__(".globl func_801ADD44\nfunc_801ADD44:\n\t.word 0x3C02801E\n\t.word 0x3C06801E\n\t.word 0x8CC4E438\n\t.word 0x8C42E434\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801E\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806B76A\n\t.word 0xACC2E438\n\t.L801ADD94:\n\t.word 0x3C03801E\n\t.L801ADD98:\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC62E438\n\t.L801ADDA8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern u8 *D_801CCF7C__a8b7c __asm__("D_801DE438");
+extern u8 *D_801CCF78__a8b7c __asm__("D_801DE434");
+void func_801A8B7C__impl(void) __asm__("func_801ADD44");
+void func_801A8B7C__impl(void) {
+    register u8 *p asm("a0");
+    register u8 *base asm("v0");
+    register u32 h7c asm("a2");
+    register s32 idx asm("v1");
+    register s32 e asm("v0");
+    register s32 v asm("v1");
+    register s32 lo asm("v0");
+    register s32 hi asm("a1");
+    register s32 cmp asm("v0");
+    register s32 sum asm("v0");
+    __asm__ volatile("lui $2, %%hi(D_801DE434)\n\tlui $6, %%hi(D_801DE438)\n\tlw $4, %%lo(D_801DE438)($6)\n\tlw $2, %%lo(D_801DE434)($2)"
+                     : "=r"(base), "=r"(p), "=r"(h7c));
+    idx = *(s16 *)(p + 2);
+    __asm__ volatile("" : "+r"(p), "+r"(base), "+r"(idx));
+    e = (s32)base + idx;
+    __asm__ volatile("" : "+r"(e));
+    v = *(s16 *)(e + 0x8C);
+    lo = *(s16 *)(p + 4);
+    hi = *(s16 *)(p + 6);
+    __asm__ volatile("" : "+r"(v), "+r"(lo), "+r"(hi));
+    cmp = v < lo;
+    __asm__ volatile("" : "+r"(cmp), "+r"(hi), "+r"(v), "+r"(p), "+r"(h7c));
+    __asm__ volatile(".set\tnoreorder\n\tbnez $2,2f\n\tslt $2,$5,$3\n\tbnez $2,3f\n\tlui $3,%hi(D_801DE438)\n\tlh $3,8($4)\n\tnop\n\taddu $2,$4,$3\n\tj 1f\n\tsw $2,%lo(D_801DE438)($6)\n2:\n\tlui $3,%hi(D_801DE438)\n3:\n\tlw $2,%lo(D_801DE438)($3)\n\tnop\n\taddiu $2,$2,10\n\tsw $2,%lo(D_801DE438)($3)\n1:\n\t.set\treorder");
+    return;
+}
 
 typedef struct { u8 pad0[2]; s16 unk2; } func_801ADDB0_Cursor;
 typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801ADDB0_Flags;

@@ -4414,7 +4414,35 @@ void func_801AD6E8(void) {
     D_801C5FC4__801AD6E8 = D_801C5FC4__801AD6E8 + 6;
 }
 
-__asm__(".globl func_801AD770\nfunc_801AD770:\n\t.word 0x3C02801C\n\t.word 0x3C06801C\n\t.word 0x8CC45FC4\n\t.word 0x8C425FC0\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801C\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806B5F5\n\t.word 0xACC25FC4\n\t.L801AD7C0:\n\t.word 0x3C03801C\n\t.L801AD7C4:\n\t.word 0x8C625FC4\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC625FC4\n\t.L801AD7D4:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern u8 *D_801CCF7C__a8b7c __asm__("D_801C5FC4");
+extern u8 *D_801CCF78__a8b7c __asm__("D_801C5FC0");
+void func_801A8B7C__impl(void) __asm__("func_801AD770");
+void func_801A8B7C__impl(void) {
+    register u8 *p asm("a0");
+    register u8 *base asm("v0");
+    register u32 h7c asm("a2");
+    register s32 idx asm("v1");
+    register s32 e asm("v0");
+    register s32 v asm("v1");
+    register s32 lo asm("v0");
+    register s32 hi asm("a1");
+    register s32 cmp asm("v0");
+    register s32 sum asm("v0");
+    __asm__ volatile("lui $2, %%hi(D_801C5FC0)\n\tlui $6, %%hi(D_801C5FC4)\n\tlw $4, %%lo(D_801C5FC4)($6)\n\tlw $2, %%lo(D_801C5FC0)($2)"
+                     : "=r"(base), "=r"(p), "=r"(h7c));
+    idx = *(s16 *)(p + 2);
+    __asm__ volatile("" : "+r"(p), "+r"(base), "+r"(idx));
+    e = (s32)base + idx;
+    __asm__ volatile("" : "+r"(e));
+    v = *(s16 *)(e + 0x8C);
+    lo = *(s16 *)(p + 4);
+    hi = *(s16 *)(p + 6);
+    __asm__ volatile("" : "+r"(v), "+r"(lo), "+r"(hi));
+    cmp = v < lo;
+    __asm__ volatile("" : "+r"(cmp), "+r"(hi), "+r"(v), "+r"(p), "+r"(h7c));
+    __asm__ volatile(".set\tnoreorder\n\tbnez $2,2f\n\tslt $2,$5,$3\n\tbnez $2,3f\n\tlui $3,%hi(D_801C5FC4)\n\tlh $3,8($4)\n\tnop\n\taddu $2,$4,$3\n\tj 1f\n\tsw $2,%lo(D_801C5FC4)($6)\n2:\n\tlui $3,%hi(D_801C5FC4)\n3:\n\tlw $2,%lo(D_801C5FC4)($3)\n\tnop\n\taddiu $2,$2,10\n\tsw $2,%lo(D_801C5FC4)($3)\n1:\n\t.set\treorder");
+    return;
+}
 
 void func_801AD7DC(void) {
     register s32 *p asm("a2");
