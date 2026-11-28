@@ -3154,7 +3154,40 @@ void func_801AB5E8(void) {
 }
 ; /* 0x54 */
 
-__asm__(".globl func_801AB63C\nfunc_801AB63C:\n\t.word 0x27BDFFE0\n\t.word 0x3C03801C\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x8E225FC4\n\t.word 0x8C635FA4\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x94440002\n\t.word 0x8C700044\n\t.word 0x0C068477\n\t.word 0x00000000\n\t.word 0x84460094\n\t.word 0x8E040014\n\t.word 0x84470098\n\t.word 0x8E05001C\n\t.word 0x00063200\n\t.word 0x0C068865\n\t.word 0x00073A00\n\t.word 0x8E235FC4\n\t.word 0x00021100\n\t.word 0xAE02001C\n\t.word 0x24630004\n\t.word 0xAE235FC4\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801AB63C(void) {
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\taddiu $29,$29,-32\n"
+                     "\tlui $3,%%hi(D_801C5FA4)\n"
+                     "\tsw $17,20($29)\n"
+                     "\tlui $17,%%hi(D_801C5FC4)\n"
+                     "\tlw $2,%%lo(D_801C5FC4)($17)\n"
+                     "\tlw $3,%%lo(D_801C5FA4)($3)\n"
+                     "\tsw $31,24($29)\n"
+                     "\tsw $16,16($29)\n"
+                     "\tlhu $4,2($2)\n"
+                     "\tlw $16,68($3)\n"
+                     "\tjal func_801A11DC\n"
+                     "\tnop\n"
+                     "\tlh $6,148($2)\n"
+                     "\tlw $4,20($16)\n"
+                     "\tlh $7,152($2)\n"
+                     "\tlw $5,28($16)\n"
+                     "\tsll $6,$6,8\n"
+                     "\tjal func_801A2194\n"
+                     "\tsll $7,$7,8\n"
+                     "\tlw $3,%%lo(D_801C5FC4)($17)\n"
+                     "\tsll $2,$2,4\n"
+                     "\tsw $2,28($16)\n"
+                     "\taddiu $3,$3,4\n"
+                     "\tsw $3,%%lo(D_801C5FC4)($17)\n"
+                     "\tlw $31,24($29)\n"
+                     "\tlw $17,20($29)\n"
+                     "\tlw $16,16($29)\n"
+                     "\taddiu $29,$29,32\n"
+                     "\t.set\treorder"
+                     : : : "$2", "$3", "$4", "$5", "$6", "$7");
+    return;
+}
 
 void func_801AB6B4(void) {
     extern s32 func_801A1674(s32);
@@ -6263,7 +6296,40 @@ void func_801B2074(void) {
     D_801C5FC0[0x1C] = 0x3;
 }
 
-__asm__(".globl func_801B20A0\nfunc_801B20A0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x3C03801C\n\t.word 0x8E025FC4\n\t.word 0x8E245FC0\n\t.word 0x8C635FA8\n\t.word 0xAFBF0018\n\t.word 0x84420002\n\t.word 0x00000000\n\t.word 0xAC8200B8\n\t.word 0x90640042\n\t.word 0x0C068453\n\t.word 0x00000000\n\t.word 0x8E245FC0\n\t.word 0x2402000B\n\t.word 0xA082001C\n\t.word 0x8E025FC4\n\t.word 0x3C034000\n\t.word 0xAC8300CC\n\t.word 0x24420004\n\t.word 0xAE025FC4\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801B20A0(void) {
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\taddiu $29,$29,-32\n"
+                     "\tsw $17,20($29)\n"
+                     "\tlui $17,%%hi(D_801C5FC0)\n"
+                     "\tsw $16,16($29)\n"
+                     "\tlui $16,%%hi(D_801C5FC4)\n"
+                     "\tlui $3,%%hi(D_801C5FA8)\n"
+                     "\tlw $2,%%lo(D_801C5FC4)($16)\n"
+                     "\tlw $4,%%lo(D_801C5FC0)($17)\n"
+                     "\tlw $3,%%lo(D_801C5FA8)($3)\n"
+                     "\tsw $31,24($29)\n"
+                     "\tlh $2,2($2)\n"
+                     "\tnop\n"
+                     "\tsw $2,184($4)\n"
+                     "\tlbu $4,66($3)\n"
+                     "\tjal func_801A114C\n"
+                     "\tnop\n"
+                     "\tlw $4,%%lo(D_801C5FC0)($17)\n"
+                     "\taddiu $2,$0,11\n"
+                     "\tsb $2,28($4)\n"
+                     "\tlw $2,%%lo(D_801C5FC4)($16)\n"
+                     "\tlui $3,0x4000\n"
+                     "\tsw $3,204($4)\n"
+                     "\taddiu $2,$2,4\n"
+                     "\tsw $2,%%lo(D_801C5FC4)($16)\n"
+                     "\tlw $31,24($29)\n"
+                     "\tlw $17,20($29)\n"
+                     "\tlw $16,16($29)\n"
+                     "\taddiu $29,$29,32\n"
+                     "\t.set\treorder"
+                     : : : "$2", "$3", "$4");
+    return;
+}
 
 extern s32 D_801C5FC4;
 extern u8 *D_801C5FC0;
