@@ -3561,7 +3561,13 @@ void func_801A8DF8(void) {
     D_801BCC54 += 4;
 }
 
-__asm__(".globl func_801A8EB8\nfunc_801A8EB8:\n\t.word 0x3C03801C\n\t.word 0x3C02801C\n\t.word 0x3C04801C\n\t.word 0x8C42CC54\n\t.word 0x8C63CC50\n\t.word 0x8C84CC44\n\t.word 0x84450002\n\t.word 0x3C02801C\n\t.word 0x9063001B\n\t.word 0x8C42CC38\n\t.word 0x00031880\n\t.word 0x00641821\n\t.word 0x9442004A\n\t.word 0x8C630060\n\t.word 0x00021242\n\t.word 0x10400008\n\t.word 0x00000000\n\t.word 0x84620026\n\t.word 0x00000000\n\t.word 0x0045102A\n\t.word 0x14400008\n\t.word 0x3C03801C\n\t.word 0x0806A3D0\n\t.word 0x00000000\n\t.L801A8F18:\n\t.word 0x84620026\n\t.word 0x00000000\n\t.word 0x00A2102A\n\t.word 0x10400006\n\t.word 0x3C03801C\n\t.L801A8F2C:\n\t.word 0x8C62CC54\n\t.word 0x00000000\n\t.word 0x84450004\n\t.word 0x0806A3D3\n\t.word 0x00451021\n\t.L801A8F40:\n\t.word 0x8C62CC54\n\t.word 0x00000000\n\t.word 0x24420006\n\t.L801A8F4C:\n\t.word 0x03E00008\n\t.word 0xAC62CC54"); /* 0x9C */
+void func_801A8EB8(void) {
+    register u8 **gbase asm("v1");
+    register s32 result asm("v0");
+    __asm__ volatile("lui $3,0x801C\n\tlui $2,0x801C\n\tlui $4,0x801C\n\tlw $2,-13228($2)\n\tlw $3,-13232($3)\n\tlw $4,-13244($4)\n\tlh $5,2($2)\n\tlui $2,0x801C\n\tlbu $3,27($3)\n\tlw $2,-13256($2)\n\tsll $3,$3,2\n\taddu $3,$3,$4\n\tlhu $2,74($2)\n\tlw $3,96($3)\n\tsrl $2,$2,9\n\t.word 0x10400008\n\tnop\n\tlh $2,38($3)\n\tnop\n\tslt $2,$2,$5\n\t.word 0x14400008\n\tlui $3,0x801C\n\t.word 0x0806A3D0\n\tnop\n\tlh $2,38($3)\n\tnop\n\tslt $2,$5,$2\n\t.word 0x10400006\n\tlui $3,0x801C\n\tlw $2,-13228($3)\n\tnop\n\tlh $5,4($2)\n\t.word 0x0806A3D3\n\taddu $2,$2,$5\n\tlw $2,-13228($3)\n\tnop\n\taddiu $2,$2,6"
+                     : "+r"(result), "+r"(gbase));
+    *(u32 *)((u8 *)gbase + -13228) = result;
+}
 
 __asm__(".globl func_801A8F54\nfunc_801A8F54:\n\t.word 0x3C03800F\n\t.word 0x3C02801C\n\t.word 0x8C42CC38\n\t.word 0x2463F738\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x30428000\n\t.word 0x1040000A\n\t.word 0x24040004\n\t.word 0x2405FDFF\n\t.L801A8F7C:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x00451024\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x0806A3EE\n\t.word 0x3C03801C\n\t.L801A8F9C:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x34420200\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x3C03801C\n\t.L801A8FB8:\n\t.word 0x8C62CC54\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC62CC54"); /* 0x78 */
 
