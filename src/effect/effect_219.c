@@ -3946,7 +3946,52 @@ void func_801AC498(void) {
     D_801C9CBC += 6;
 }
 
-__asm__(".globl func_801AC4B0\nfunc_801AC4B0:\n\t.word 0x3C02801D\n\t.word 0x8C429CA0\n\t.word 0x00000000\n\t.word 0x9443004A\n\t.word 0x3C02801D\n\t.word 0x8C429CB8\n\t.word 0x30647000\n\t.word 0x00042283\n\t.word 0x00441021\n\t.word 0x84440052\n\t.word 0x3C02801D\n\t.word 0x8C429CBC\n\t.word 0x30638000\n\t.word 0x84420002\n\t.word 0x10600003\n\t.word 0x00000000\n\t.word 0x0806B13F\n\t.word 0x0044102A\n\t.L801AC4F8:\n\t.word 0x0082102A\n\t.L801AC4FC:\n\t.word 0x10400006\n\t.word 0x3C03801D\n\t.word 0x8C629CBC\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x0806B14D\n\t.word 0xAC629CBC\n\t.L801AC518:\n\t.word 0x3C02801D\n\t.word 0x8C439CBC\n\t.word 0x00000000\n\t.word 0x84640004\n\t.word 0x00000000\n\t.word 0x00641821\n\t.word 0xAC439CBC\n\t.L801AC534:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+extern u8 *D_801C9CA0__801AC4B0 __asm__("D_801C9CA0");
+extern u8 *D_801C9CB8__801AC4B0 __asm__("D_801C9CB8");
+extern u8 *D_801C9CBC__801AC4B0 __asm__("D_801C9CBC");
+void func_801AC4B0(void) {
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\tlui $2,%%hi(D_801C9CA0)\n"
+                     "\tlw $2,%%lo(D_801C9CA0)($2)\n"
+                     "\tnop\n"
+                     "\tlhu $3,0x4A($2)\n"
+                     "\tlui $2,%%hi(D_801C9CB8)\n"
+                     "\tlw $2,%%lo(D_801C9CB8)($2)\n"
+                     "\tandi $4,$3,0x7000\n"
+                     "\tsra $4,$4,10\n"
+                     "\taddu $2,$2,$4\n"
+                     "\tlh $4,0x52($2)\n"
+                     "\tlui $2,%%hi(D_801C9CBC)\n"
+                     "\tlw $2,%%lo(D_801C9CBC)($2)\n"
+                     "\tandi $3,$3,0x8000\n"
+                     "\tlh $2,2($2)\n"
+                     "\tbeq $3,$0,2f\n"
+                     "\tnop\n"
+                     "\tj 3f\n"
+                     "\tslt $2,$2,$4\n"
+                     "2:\n"
+                     "\tslt $2,$4,$2\n"
+                     "3:\n"
+                     "\tbeq $2,$0,4f\n"
+                     "\tlui $3,%%hi(D_801C9CBC)\n"
+                     "\tlw $2,%%lo(D_801C9CBC)($3)\n"
+                     "\tnop\n"
+                     "\taddiu $2,$2,6\n"
+                     "\tj 5f\n"
+                     "\tsw $2,%%lo(D_801C9CBC)($3)\n"
+                     "4:\n"
+                     "\tlui $2,%%hi(D_801C9CBC)\n"
+                     "\tlw $3,%%lo(D_801C9CBC)($2)\n"
+                     "\tnop\n"
+                     "\tlh $4,4($3)\n"
+                     "\tnop\n"
+                     "\taddu $3,$3,$4\n"
+                     "\tsw $3,%%lo(D_801C9CBC)($2)\n"
+                     "5:\n"
+                     "\t.set\treorder"
+                     : : : "$2", "$3", "$4");
+    return;
+}
 
 __asm__(".globl D_801D9CAC\nD_801D9CAC = D_801C9CAC");
 

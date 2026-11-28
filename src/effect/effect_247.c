@@ -3582,7 +3582,52 @@ void func_801A8A10(void) {
     D_801F07FC += 6;
 }
 
-__asm__(".globl func_801A8A28\nfunc_801A8A28:\n\t.word 0x3C02801F\n\t.word 0x8C4207E0\n\t.word 0x00000000\n\t.word 0x9443004A\n\t.word 0x3C02801F\n\t.word 0x8C4207F8\n\t.word 0x30647000\n\t.word 0x00042283\n\t.word 0x00441021\n\t.word 0x84440052\n\t.word 0x3C02801F\n\t.word 0x8C4207FC\n\t.word 0x30638000\n\t.word 0x84420002\n\t.word 0x10600003\n\t.word 0x00000000\n\t.word 0x0806A29D\n\t.word 0x0044102A\n\t.L801A8A70:\n\t.word 0x0082102A\n\t.L801A8A74:\n\t.word 0x10400006\n\t.word 0x3C03801F\n\t.word 0x8C6207FC\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x0806A2AB\n\t.word 0xAC6207FC\n\t.L801A8A90:\n\t.word 0x3C02801F\n\t.word 0x8C4307FC\n\t.word 0x00000000\n\t.word 0x84640004\n\t.word 0x00000000\n\t.word 0x00641821\n\t.word 0xAC4307FC\n\t.L801A8AAC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+extern u8 *D_801F07E0__801A8A28 __asm__("D_801F07E0");
+extern u8 *D_801F07F8__801A8A28 __asm__("D_801F07F8");
+extern u8 *D_801F07FC__801A8A28 __asm__("D_801F07FC");
+void func_801A8A28(void) {
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\tlui $2,%%hi(D_801F07E0)\n"
+                     "\tlw $2,%%lo(D_801F07E0)($2)\n"
+                     "\tnop\n"
+                     "\tlhu $3,0x4A($2)\n"
+                     "\tlui $2,%%hi(D_801F07F8)\n"
+                     "\tlw $2,%%lo(D_801F07F8)($2)\n"
+                     "\tandi $4,$3,0x7000\n"
+                     "\tsra $4,$4,10\n"
+                     "\taddu $2,$2,$4\n"
+                     "\tlh $4,0x52($2)\n"
+                     "\tlui $2,%%hi(D_801F07FC)\n"
+                     "\tlw $2,%%lo(D_801F07FC)($2)\n"
+                     "\tandi $3,$3,0x8000\n"
+                     "\tlh $2,2($2)\n"
+                     "\tbeq $3,$0,2f\n"
+                     "\tnop\n"
+                     "\tj 3f\n"
+                     "\tslt $2,$2,$4\n"
+                     "2:\n"
+                     "\tslt $2,$4,$2\n"
+                     "3:\n"
+                     "\tbeq $2,$0,4f\n"
+                     "\tlui $3,%%hi(D_801F07FC)\n"
+                     "\tlw $2,%%lo(D_801F07FC)($3)\n"
+                     "\tnop\n"
+                     "\taddiu $2,$2,6\n"
+                     "\tj 5f\n"
+                     "\tsw $2,%%lo(D_801F07FC)($3)\n"
+                     "4:\n"
+                     "\tlui $2,%%hi(D_801F07FC)\n"
+                     "\tlw $3,%%lo(D_801F07FC)($2)\n"
+                     "\tnop\n"
+                     "\tlh $4,4($3)\n"
+                     "\tnop\n"
+                     "\taddu $3,$3,$4\n"
+                     "\tsw $3,%%lo(D_801F07FC)($2)\n"
+                     "5:\n"
+                     "\t.set\treorder"
+                     : : : "$2", "$3", "$4");
+    return;
+}
 
 void func_801A8AB4(void) {
     extern u8 *D_801F07E4__b8AB4 __asm__("D_801F07E4");
