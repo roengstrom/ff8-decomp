@@ -3196,7 +3196,27 @@ void func_801AC048(void) {
 }
 
 
-__asm__(".globl func_801AC068\nfunc_801AC068:\n\t.word 0x3C08801C\n\t.word 0x3C05801C\n\t.word 0x8CA3E278\n\t.word 0x8D02E290\n\t.word 0x90630043\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x90440044\n\t.word 0x3C07801C\n\t.word 0x24830001\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0xA0430044\n\t.word 0x8CE3E294\n\t.word 0x8CA2E278\n\t.word 0x8D05E290\n\t.word 0x90420043\n\t.word 0x24660004\n\t.word 0x000210C0\n\t.word 0x00451021\n\t.word 0x84650002\n\t.word 0x00441021\n\t.word 0xAC460024\n\t.word 0x00651821\n\t.word 0x03E00008\n\t.word 0xACE3E294"); /* 0x68 */
+extern u8 *D_801BE278__ac068 __asm__("D_801BE278");
+extern s32 D_801BE290__ac068 __asm__("D_801BE290");
+extern s32 D_801BE294__ac068 __asm__("D_801BE294");
+void func_801AC068(void) {
+    register u8 *p asm("$2");
+    register u8 c asm("$4");
+    register s32 ptr asm("$3");
+    register s32 delta asm("$5");
+    register s32 val asm("$6");
+    register s32 packed asm("$4");
+    p = (u8 *)D_801BE290__ac068;
+    p += *(u8 *)(D_801BE278__ac068 + 0x43);
+    c = *(u8 *)(p + 0x44);
+    *(u8 *)(p + 0x44) = c + 1;
+    packed = (s32)(c << 0x18) >> 0x16;
+    ptr = D_801BE294__ac068;
+    delta = *(s16 *)(ptr + 2);
+    val = ptr + 4;
+    *(s32 *)((*(u8 *)(D_801BE278__ac068 + 0x43) << 3) + D_801BE290__ac068 + packed + 0x24) = val;
+    D_801BE294__ac068 = ptr + delta;
+}
 
 void func_801AC0D0(void) {
     u8 v;
