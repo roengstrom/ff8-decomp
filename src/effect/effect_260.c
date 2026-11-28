@@ -2041,7 +2041,16 @@ void func_801A57C8(void) {
     }
 }
 
-__asm__(".globl func_801A5820\nfunc_801A5820:\n\t.word 0x00003821\n\t.word 0x3C02800F\n\t.word 0x2442F738\n\t.word 0x24460028\n\t.word 0x00401821\n\t.L801A5834:\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00021202\n\t.word 0x30420001\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0xACC50000\n\t.word 0xA4640002\n\t.L801A5854:\n\t.word 0x24C6002C\n\t.word 0x24E70001\n\t.word 0x28E20003\n\t.word 0x1440FFF4\n\t.word 0x2463002C\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x50 */
+void func_801A5820(s16 arg0, s32 arg1) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if ((*(u32 *)&D_800EF738[i].unk000 >> 8) & 1) {
+            *(u32 *)&D_800EF738[i].r = (u32)arg1;
+            D_800EF738[i].level = arg0;
+        }
+    }
+}
 
 void func_801A5870(s16 arg0, s32 arg1) {
     BattleTint *tint = D_800EF738;
