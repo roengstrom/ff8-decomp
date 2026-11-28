@@ -2,6 +2,7 @@ GetSaveBlockHeader = 0x801E2800; // type:func
 SetChocoboWorldChanged = 0x801E2814; // type:func
 GetHeaderSize = 0x801E2824; // type:func
 GetSaveErrorHeader = 0x801E282C; // type:func
+ClearSaveMenuBuffer = 0x801E283C; // type:func
 LoadInitOut = 0x801E2860; // type:func
 WriteTwoDigitNumber = 0x801E28C8; // type:func
 IsSaveFullyWritten = 0x801E292C; // type:func

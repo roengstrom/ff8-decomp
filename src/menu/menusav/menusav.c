@@ -356,7 +356,7 @@ static void func_801E73E8(void);
 static void func_801E7408(void);
 static s32 GetHeaderSize(void);
 static MemoryCardFileHeader *GetSaveErrorHeader(void);
-static void func_801E283C(void);
+static void ClearSaveMenuBuffer(void);
 static void LoadInitOut(void);
 static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst);
 static s32 BuildSaveFile(s32 slot, u8 *dst);
@@ -398,7 +398,7 @@ static MemoryCardFileHeader *GetSaveErrorHeader(void) {
     return g_saveHeaderTemplates[0];
 }
 
-static void func_801E283C(void) {
+static void ClearSaveMenuBuffer(void) {
     u8 *buf = (u8 *)MENU_SUBOVERLAY_ADDR;
     s32 count;
 
@@ -411,7 +411,7 @@ static void LoadInitOut(void) {
     s32 id = DISC_FILE_INIT_OUT;
     s32 size;
 
-    func_801E283C();
+    ClearSaveMenuBuffer();
     LoadDiscFile(id, MENU_SUBOVERLAY_ADDR);
     while (pollCdReadStatus() != 0);
     size = D_80097424[id * 2];
@@ -502,7 +502,7 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
 
     // Clear the buffer, so the file is padded with zeros up to a whole card frame.
     src = g_saveHeaderTemplates[0];
-    func_801E283C();
+    ClearSaveMenuBuffer();
 
     // Start with the error header, which the second write replaces with the slot's own header.
     btlMemcpyForward((u8 *)src, dst, sizeof(MemoryCardFileHeader));
@@ -553,7 +553,7 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
     return (sizeof(SaveFile) + MEMORY_CARD_FRAME_SIZE - 1) / MEMORY_CARD_FRAME_SIZE * MEMORY_CARD_FRAME_SIZE;
 }
 
-u8 *GetSaveMenuLabel(SaveMenuText id) {
+static u8 *GetSaveMenuLabel(SaveMenuText id) {
     return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_LABEL);
 }
 
@@ -1781,8 +1781,8 @@ dispatch:
         if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
             *stepPtr = SAVE_MENU_LOAD_READ_FAILED;
         }
-        func_801E283C();
-        func_801E283C();
+        ClearSaveMenuBuffer();
+        ClearSaveMenuBuffer();
         poll15 = readCardFileSync(ctx->selectedCard << 4, slotName5, (u8 *)MENU_SUBOVERLAY_ADDR, 0x1400, 0x180);
         ctx->timer = 300;
         ctx->fileHandle = poll15;
