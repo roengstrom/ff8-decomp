@@ -4375,7 +4375,19 @@ void func_801AA090(UnkStruct29 *arg0) {
     arg0->unk29 = arg0->unk29 + 1;
 }
 
-__asm__(".globl func_801AA0A4\nfunc_801AA0A4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400017\n\t.word 0x3C04801D\n\t.word 0x8C8279F4\n\t.word 0x3C03801D\n\t.word 0xAC627C94\n\t.word 0x24420A8C\n\t.word 0x3C03801D\n\t.word 0xAC627C98\n\t.word 0x3403D200\n\t.word 0xAC8279F4\n\t.word 0x00431021\n\t.word 0x0C06A590\n\t.word 0xAC8279F4\n\t.word 0x3C04801D\n\t.word 0x3C05801B\n\t.word 0x24847C84\n\t.word 0x24A59B7C\n\t.word 0x24060040\n\t.word 0x0C068C8F\n\t.word 0x02003821\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801AA11C:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+#include "psxsdk/libgte.h"
+
+void func_801AA0A4(EffectEntity *entity) {
+    if (entity->wait == 0) {
+        emitterBank__b58 = D_801D8264__b58;
+        D_801D8264__b58 += 0xA8C;
+        particleBank__b58 = D_801D8264__b58;
+        D_801D8264__b58 += 0xD200;
+        func_801A9640();
+        func_801A323C(D_801D84F4__b58, func_801A9B7C, 0x40, entity);
+        entity->pc++;
+    }
+}
 
 extern u8 D_801D89B4__b3alias[] __asm__("D_801D89B4");
 extern void func_801A9FA0__b3alias(void) __asm__("func_801A9FA0");
