@@ -3434,7 +3434,36 @@ void func_801ABCE4(void) {
 
 __asm__(".globl func_801ABD64\nfunc_801ABD64:\n\t.word 0x3C03801E\n\t.word 0x3C02801E\n\t.word 0x8C42E438\n\t.word 0x8C63E418\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x84440002\n\t.word 0x8C700044\n\t.word 0x0C068477\n\t.word 0x00000000\n\t.word 0x3C03801E\n\t.word 0x8C63E41C\n\t.word 0x00402021\n\t.word 0x8462004A\n\t.word 0x00000000\n\t.word 0x00402821\n\t.word 0x30428000\n\t.word 0x10400004\n\t.word 0x24860094\n\t.word 0x26070010\n\t.word 0x0806AF72\n\t.word 0x2486008C\n\t.L801ABDC0:\n\t.word 0x26070014\n\t.word 0x00052840\n\t.L801ABDC8:\n\t.word 0x00002021\n\t.L801ABDCC:\n\t.word 0x00051400\n\t.word 0x04410005\n\t.word 0x00E41821\n\t.word 0x84C20000\n\t.word 0x00000000\n\t.word 0x00021200\n\t.word 0xAC620000\n\t.L801ABDE8:\n\t.word 0x24C60002\n\t.word 0x24840004\n\t.word 0x28820010\n\t.word 0x1440FFF5\n\t.word 0x00052840\n\t.word 0x3C03801E\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC62E438\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xC0 */
 
-__asm__(".globl func_801ABE24\nfunc_801ABE24:\n\t.word 0x3C03801E\n\t.word 0x3C02801E\n\t.word 0x8C42E438\n\t.word 0x8C63E418\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x84440002\n\t.word 0x8C700044\n\t.word 0x0C068477\n\t.word 0x26100022\n\t.word 0x3C03801E\n\t.word 0x8C63E41C\n\t.word 0x24460094\n\t.word 0x9462004A\n\t.word 0x00002021\n\t.word 0x00022840\n\t.L801ABE68:\n\t.word 0x00051400\n\t.word 0x04410004\n\t.word 0x00C41021\n\t.word 0x84430000\n\t.word 0x02041021\n\t.word 0xA4430000\n\t.L801ABE80:\n\t.word 0x24840002\n\t.word 0x28820006\n\t.word 0x1440FFF7\n\t.word 0x00052840\n\t.word 0x3C03801E\n\t.word 0x8C62E438\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAC62E438\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+extern u8 *D_801DE418__801ABE24 __asm__("D_801DE418");
+extern u8 *D_801DE41C__801ABE24 __asm__("D_801DE41C");
+extern s32 D_801DE438__801ABE24 __asm__("D_801DE438");
+extern s32 func_801A11DC__801ABE24(s16) __asm__("func_801A11DC");
+
+void func_801ABE24(void) {
+    s32 base;
+    s32 ret;
+    s16 *src;
+    s16 *dst;
+    s32 flags;
+    s32 i;
+    s32 t;
+
+    base = *(s32 *)(D_801DE418__801ABE24 + 0x44);
+    ret = func_801A11DC__801ABE24(*(s16 *)(D_801DE438__801ABE24 + 2));
+    dst = (s16 *)(base + 0x22);
+    src = (s16 *)(ret + 0x94);
+    flags = *(u16 *)(D_801DE41C__801ABE24 + 0x4A) * 2;
+    i = 0;
+    do {
+        if ((flags << 16) < 0) {
+            t = *(s16 *)((u8 *)src + i);
+            *(s16 *)((u8 *)dst + i) = t;
+        }
+        i += 2;
+        flags *= 2;
+    } while (i < 6);
+    D_801DE438__801ABE24 += 4;
+}
 
 void func_801ABEB8(void) {
 }
