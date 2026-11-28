@@ -3810,7 +3810,24 @@ void func_8019BD28(void) {
     D_801C3BF4 += 4;
 }
 
-__asm__(".globl func_8019BD40\nfunc_8019BD40:\n\t.word 0x3C06801C\n\t.word 0x3C02801C\n\t.word 0x8CC43BF4\n\t.word 0x8C453BF0\n\t.word 0x84820002\n\t.word 0x24A3008C\n\t.word 0x00431021\n\t.word 0x84420000\n\t.word 0x84830004\n\t.word 0x00000000\n\t.word 0x0062102A\n\t.word 0x14400006\n\t.word 0x24820006\n\t.word 0x3C02801C\n\t.word 0x8C433BD8\n\t.word 0x94A200C8\n\t.word 0x08066F63\n\t.word 0xA462003E\n\t.L8019BD88:\n\t.word 0xACC23BF4\n\t.L8019BD8C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x54 */
+void func_8019BD40(void) {
+    register s32 idx asm("v0");
+    register u8 *p asm("v1");
+    register s32 cur asm("v0");
+    register s32 st asm("v1");
+    s32 a = D_801C3BF4;
+    u8 *b = D_801C3BF0;
+    __asm__ volatile("" : "=r"(idx) : "0"((s32)*(s16 *)(a + 2)));
+    p = b + 0x8C;
+    __asm__ volatile("" : "=r"(p) : "0"(p));
+    cur = *(s16 *)((u32)idx + (u32)p);
+    st = *(s16 *)(a + 4);
+    if (st >= cur) {
+        *(u16 *)(D_801C3BD8 + 0x3E) = *(u16 *)(D_801C3BF0 + 0xC8);
+        return;
+    }
+    D_801C3BF4 = a + 6;
+}
 
 void func_8019BD94(void) {
     register s32 idx asm("v0");
