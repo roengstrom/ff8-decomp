@@ -1368,7 +1368,38 @@ void func_801A22E8(s16 *arg0, s16 *arg1, u8 *arg2) {
     ApplyMatrixLV((s32)arg2, (s16 *)m, arg2 + 0x14);
 }
 
-__asm__(".globl func_801A247C\nfunc_801A247C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0x3C02801B\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C870000\n\t.word 0x8C880004\n\t.word 0x8C426F90\n\t.word 0x8C860008\n\t.word 0x0806893B\n\t.word 0x245100D0\n\t.L801A24B4:\n\t.word 0x000717C2\n\t.L801A24B8:\n\t.word 0x00E21021\n\t.word 0x00021043\n\t.word 0x00623821\n\t.word 0x31030001\n\t.word 0x000817C2\n\t.word 0x01021021\n\t.word 0x00021043\n\t.word 0x00624021\n\t.word 0x30C30001\n\t.word 0x000617C2\n\t.word 0x00C21021\n\t.word 0x00021043\n\t.word 0x00623021\n\t.L801A24EC:\n\t.word 0x04E10002\n\t.word 0x00E01021\n\t.word 0x00021023\n\t.L801A24F8:\n\t.word 0x28422711\n\t.word 0x1040FFED\n\t.word 0x30E30001\n\t.word 0x05010002\n\t.word 0x01001021\n\t.word 0x00021023\n\t.L801A2510:\n\t.word 0x28422711\n\t.word 0x1040FFE8\n\t.word 0x000717C2\n\t.word 0x04C10002\n\t.word 0x00C01021\n\t.word 0x00021023\n\t.L801A2528:\n\t.word 0x28422711\n\t.word 0x1040FFE2\n\t.word 0x000717C2\n\t.word 0x26300020\n\t.word 0x02002021\n\t.word 0x02002821\n\t.word 0xAE270020\n\t.word 0xAE280024\n\t.word 0x0C00FD75\n\t.word 0xAE260028\n\t.word 0x0C00FD29\n\t.word 0x00402021\n\t.word 0x02202021\n\t.word 0x8E230028\n\t.word 0x8E220020\n\t.word 0x02202821\n\t.word 0xAE200004\n\t.word 0x00021023\n\t.word 0xAE230000\n\t.word 0x0C00FD75\n\t.word 0xAE220008\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x26300010\n\t.word 0x0C010306\n\t.word 0x02003021\n\t.word 0x02002021\n\t.word 0x0C00FD75\n\t.word 0x00802821\n\t.word 0x96220000\n\t.word 0x00000000\n\t.word 0xA6420000\n\t.word 0x96220004\n\t.word 0x00000000\n\t.word 0xA6420002\n\t.word 0x96220008\n\t.word 0x00000000\n\t.word 0xA6420004\n\t.word 0x96220010\n\t.word 0x00000000\n\t.word 0xA6420006\n\t.word 0x96220014\n\t.word 0x00000000\n\t.word 0xA6420008\n\t.word 0x96220018\n\t.word 0x00000000\n\t.word 0xA642000A\n\t.word 0x96220020\n\t.word 0x00000000\n\t.word 0xA642000C\n\t.word 0x96220024\n\t.word 0x00000000\n\t.word 0xA642000E\n\t.word 0x96230028\n\t.word 0x02601021\n\t.word 0xA6430010\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1AC */
+extern s32 SquareRoot0__t247c() __asm__("SquareRoot0");
+extern s32 OuterProduct12__t247c() __asm__("OuterProduct12");
+extern u8 *D_801E93D8__t247c __asm__("D_801B6F90");
+s32 func_801A247C__impl(u8 *arg0, s32 arg1) __asm__("func_801A247C");
+s32 func_801A247C__impl(u8 *arg0, s32 arg1) {
+    extern s32 VectorNormal__t247c() __asm__("VectorNormal");
+    u8 *m; u8 *a; s32 x; s32 y; s32 z; s32 result;
+    m = D_801E93D8__t247c + 0xD0;
+    x = ((s32 *)arg0)[0]; y = ((s32 *)arg0)[1]; z = ((s32 *)arg0)[2];
+    while ((x < 0 ? -x : x) > 10000 || (y < 0 ? -y : y) > 10000 || (z < 0 ? -z : z) > 10000) {
+        x = (x & 1) + x / 2; y = (y & 1) + y / 2; z = (z & 1) + z / 2;
+    }
+    *(s32 *)(m + 0x20) = x; *(s32 *)(m + 0x24) = y; *(s32 *)(m + 0x28) = z;
+    a = m + 0x20;
+    SquareRoot0__t247c(VectorNormal__t247c(a, a, z, x));
+    *(s32 *)(m + 0x00) = *(s32 *)(m + 0x28);
+    *(s32 *)(m + 0x08) = -*(s32 *)(m + 0x20);
+    *(s32 *)(m + 0x04) = 0;
+    VectorNormal__t247c(m, m);
+    OuterProduct12__t247c(a, m, m + 0x10);
+    VectorNormal__t247c(m + 0x10, m + 0x10);
+    *(u16 *)((u8 *)arg1 + 0x00) = *(u16 *)(m + 0x00);
+    *(u16 *)((u8 *)arg1 + 0x02) = *(u16 *)(m + 0x04);
+    *(u16 *)((u8 *)arg1 + 0x04) = *(u16 *)(m + 0x08);
+    *(u16 *)((u8 *)arg1 + 0x06) = *(u16 *)(m + 0x10);
+    *(u16 *)((u8 *)arg1 + 0x08) = *(u16 *)(m + 0x14);
+    *(u16 *)((u8 *)arg1 + 0x0A) = *(u16 *)(m + 0x18);
+    *(u16 *)((u8 *)arg1 + 0x0C) = *(u16 *)(m + 0x20);
+    *(u16 *)((u8 *)arg1 + 0x0E) = *(u16 *)(m + 0x24);
+    *(u16 *)((u8 *)arg1 + 0x10) = *(u16 *)(m + 0x28);
+    return result;
+}
 
 s32 func_801A247C(s16 *, s32);
 s32 ApplyMatrixLV(s32, s16 *, u8 *);
