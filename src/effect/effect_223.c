@@ -4346,7 +4346,16 @@ void func_801ACF6C(void) {
     *(u8 *)(p + n + 0x44) = 0;
 }
 
-__asm__(".globl func_801ACF98\nfunc_801ACF98:\n\t.word 0x27BDFFE8\n\t.word 0x3C04801C\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x8E02FD98\n\t.word 0x8C83FD94\n\t.word 0xAFBF0014\n\t.word 0x90420002\n\t.word 0x00000000\n\t.word 0xA0620018\n\t.word 0x8E02FD98\n\t.word 0x8C84FD94\n\t.word 0x94420004\n\t.word 0x3C03801B\n\t.word 0xA48200B0\n\t.word 0x90820018\n\t.word 0x246308C0\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E02FD98\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0xAE02FD98\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern u8 *D_801BFD94__801ACF98 __asm__("D_801BFD94");
+extern s32 D_801BFD98__801ACF98 __asm__("D_801BFD98");
+extern void (*D_801B08C0__801ACF98[])(void) __asm__("D_801B08C0");
+
+void func_801ACF98(void) {
+    *(u8 *)(D_801BFD94__801ACF98 + 0x18) = *(u8 *)(D_801BFD98__801ACF98 + 2);
+    *(u16 *)(D_801BFD94__801ACF98 + 0xB0) = *(u16 *)((u8 *)D_801BFD98__801ACF98 + 4);
+    D_801B08C0__801ACF98[*(u8 *)(D_801BFD94__801ACF98 + 0x18)]();
+    D_801BFD98__801ACF98 += 6;
+}
 
 typedef struct {
     u8 pad0[0x18];
