@@ -39,7 +39,7 @@ typedef enum {
     SAVE_MENU_UNK_04 = 0x04,
     SAVE_MENU_UNK_05 = 0x05,
     SAVE_MENU_TITLE_INPUT = 0x06,
-    SAVE_MENU_UNK_07 = 0x07,
+    SAVE_MENU_START_NEW_GAME = 0x07,
     SAVE_MENU_CARD_SELECT_ENTER = 0x08,
     SAVE_MENU_CARD_CHECK_FAILED = 0x09,
     SAVE_MENU_UNK_0A = 0x0A,
@@ -219,6 +219,13 @@ typedef struct {
 #define SAVE_MARKER_COMPLETE 0x08FF
 #define SAVE_MARKER_INCOMPLETE 0xFFFF
 
+#define memoryCardPort(slot) ((slot) << 4)
+
+#define CARD_STATUS_NOT_READY (-1)
+#define CARD_STATUS_UNCHANGED 0
+#define CARD_STATUS_CHANGED 1
+#define MEMORY_CARD_STATUS_POCKETSTATION 0x10
+
 #define SJIS_DIGIT_ZERO 0x824F // https://en.wikipedia.org/wiki/Shift_JIS
 
 typedef struct {
@@ -299,7 +306,7 @@ typedef struct {
     /** 0x18 */ u8 pad18[0x2C];
 } D_801EBD5C_Entry;
 
-extern u8 D_80085148[];
+extern u8 g_mostRecentSaveBlock[];
 extern u32 g_highestSaveSequence;
 extern u8 g_memoryCardBlockStatus[];
 extern MemoryCardFileHeader *g_saveHeaderTemplates[16];
@@ -354,12 +361,12 @@ static void func_801E283C(void);
 static void LoadInitOut(void);
 static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst);
 static s32 BuildSaveFile(s32 slot, u8 *dst);
-void func_801E2DDC(SaveMenuCtx *);
-s32 func_801E2E9C(SaveMenuCtx *);
-void func_801E2F6C(void);
+static void PollMemoryCardSlots(SaveMenuCtx *ctx);
+static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx);
+static void InitNewGameNamesAndParty(void);
 
 static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column);
-static s32 func_801E2ECC(SaveMenuCtx *a0, s32 a1);
+static s32 GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column);
 static s32 func_801E3098(SaveMenuCtx *ctx);
 static void func_801E7B18(s32 a0);
 static s32 func_801E7A84(func_801E7BE8_arg0 *a0, func_801E7BE8_D_801D1000 *a1);
@@ -578,82 +585,102 @@ static void DrawHandPointerAtMemoryCardBlock(s32 block) {
     func_801F0994(0, 34, (block % 3) * 53 + 60);
 }
 
-/**
- * @brief Process memory card read result and update save slot status.
- *
- * Reads card data via func_801EAE98 using a0[0x57] as the read mode.
- * If read succeeds, extracts status bits and stores them:
- * - Mode 0 (first read): stores to a0[0x2E], a0[0x2C], clears
- *   D_80085148 if no data, sets a0[0x57] to 0x10
- * - Mode != 0 (second read): stores to a0[0x2F], a0[0x2D], clears
- *   D_80085149 if no data, sets a0[0x57] to 0
- *
- * @param a0 Save context pointer.
- */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2DDC); /* 0xC0 */
+static void PollMemoryCardSlots(SaveMenuCtx *ctx) {
+    s32 status;
 
-/**
- * @brief Check save slot validity flags and store result.
- *
- * Sets a0[0x4B] to 1 if either a0[0x2E] or a0[0x2F] is less than 2,
- * otherwise stores (a0[0x2E] < 2).
- *
- * @param a0 Save context pointer.
- * @return The stored flag value.
- */
-/**
- * @brief Check if either save slot flag indicates availability.
- *
- * If byte at a0+0x2F >= 2, result is 1. Otherwise result is
- * whether byte at a0+0x2E < 2. Stores and returns the result.
- *
- * @param a0 Save context pointer.
- * @return 1 if available, 0 otherwise.
- */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2E9C); /* 0x30 */
-
-/**
- * @brief Select and decode a string ID based on save slot status.
- *
- * Reads the active slot index from a0[0x58], checks the status byte
- * at offset 0x2E of that slot. Depending on a1 (mode selector):
- * - a1 != 0: checks slot status and sub-status byte at 0x2C
- *   to determine string ID (0x20 or 0x25)
- * - a1 == 0: checks slot status and flag at a0[0x49]
- *   to determine string ID (0x28, 0x1F, or 0x0A)
- *
- * @param a0 Save context pointer.
- * @param a1 Mode selector (0 or non-zero).
- * @return Decoded string pointer.
- */
-static s32 func_801E2ECC(SaveMenuCtx *a0, s32 a1) {
-    s32 idx;
-    s32 v0;
-
-    idx = a0->selectedCard;
-    v0 = a0->cardStatus[idx];
-
-    if (a1 != 0) {
-        if ((u32)v0 < 2) {
-            if (a0->hasPocketStation[idx] == 1) {
-                return GetSaveMenuHelpText(0x20);
+    status = func_801EAE98(ctx->pollPort);
+    if (status != CARD_STATUS_NOT_READY) {
+        if (ctx->pollPort == memoryCardPort(0)) {
+            ctx->cardStatus[0] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
+            if (ctx->cardStatus[0] != CARD_STATUS_UNCHANGED) {
+                // Memory card has changed, so clear which block has most recent save
+                g_mostRecentSaveBlock[0] = 0;
             }
-            return GetSaveMenuLabel(0x25);
-        }
-        return GetSaveMenuLabel(0x25);
-    } else {
-        if ((u32)v0 < 2) {
-            s32 id = 0x1F;
-            if (a0->isLoading == 1) {
-                id = 0x28;
+            if (status & MEMORY_CARD_STATUS_POCKETSTATION) {
+                ctx->hasPocketStation[0] = 1;
+            } else {
+                ctx->hasPocketStation[0] = 0;
             }
-            return GetSaveMenuHelpText(id);
+            ctx->pollPort = memoryCardPort(1);
+        } else {
+            ctx->cardStatus[1] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
+            if (ctx->cardStatus[1] != CARD_STATUS_UNCHANGED) {
+                // Memory card has changed, so clear which block has most recent save
+                g_mostRecentSaveBlock[1] = 0;
+            }
+            if (status & MEMORY_CARD_STATUS_POCKETSTATION) {
+                ctx->hasPocketStation[1] = 1;
+            } else {
+                ctx->hasPocketStation[1] = 0;
+            }
+            ctx->pollPort = memoryCardPort(0);
         }
-        return GetSaveMenuLabel(0x0A);
     }
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E2F6C); /* 0x12C */
+static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx) {
+    s32 anyMemoryCardInserted;
+    u32 cardStatus;
+
+    cardStatus = ctx->cardStatus[0];
+    anyMemoryCardInserted = cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED;
+    cardStatus = ctx->cardStatus[1];
+    if (cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED) {
+        anyMemoryCardInserted = 1;
+    }
+    ctx->anyCardReady = anyMemoryCardInserted;
+
+    return anyMemoryCardInserted;
+}
+
+static s32 GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column) {
+    s32 slot;
+    s32 cardStatus;
+
+    slot = ctx->selectedCard;
+    cardStatus = ctx->cardStatus[slot];
+
+    if (column != 0) {
+        if (cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED) {
+            if (ctx->hasPocketStation[slot] == 1) {
+                return GetSaveMenuHelpText(SAVE_TEXT_CHOCOBO_WORLD);
+            }
+            return GetSaveMenuLabel(SAVE_TEXT_NO_POCKETSTATION);
+        }
+        return GetSaveMenuLabel(SAVE_TEXT_NO_POCKETSTATION);
+    } else {
+        if (cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED) {
+            s32 id = SAVE_TEXT_FINAL_FANTASY_SAVE;
+            if (ctx->isLoading == 1) {
+                id = SAVE_TEXT_FINAL_FANTASY_LOAD;
+            }
+            return GetSaveMenuHelpText(id);
+        }
+        return GetSaveMenuLabel(SAVE_TEXT_NO_MEMORY_CARD);
+    }
+}
+
+static void InitNewGameNamesAndParty(void) {
+    s32 i;
+    s32 id;
+
+    copyString(g_gameState.squallName, GetSaveMenuLabel(SAVE_TEXT_SQUALL));
+    copyString(g_gameState.rinoaName, GetSaveMenuLabel(SAVE_TEXT_RINOA));
+    copyString(g_gameState.angeloName, GetSaveMenuLabel(SAVE_TEXT_ANGELO));
+    copyString(g_gameState.bokoName, GetSaveMenuLabel(SAVE_TEXT_BOKO));
+    copyString(g_gameState.mainData.party.grieverName, GetSaveMenuLabel(SAVE_TEXT_GRIEVER));
+    for (i = 0; i < 3; i++) {
+        id = g_gameState.mainData.party.partyMembers[i];
+        if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
+            g_gameState.mainData.party.partyMembers[i] = PARTY_SLOT_EMPTY;
+        }
+        id = g_gameState.battleParty[i];
+        if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
+            g_gameState.battleParty[i] = PARTY_SLOT_EMPTY;
+        }
+    }
+    g_gameState.writeMarker = SAVE_MARKER_COMPLETE;
+}
 
 static s32 func_801E3098(SaveMenuCtx *ctx) {
     struct DIRENTRY dirEntry;
@@ -751,8 +778,8 @@ dispatch:
     case SAVE_MENU_CARD_SELECT_FADE_IN:
         ctx->layout = 1;
         ctx->brightness += 0x199;
-        func_801E2DDC(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        PollMemoryCardSlots(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (ctx->brightness >= 0x1000) {
             ctx->brightness = 0x1000;
             *stepPtr = SAVE_MENU_CARD_SELECT_ENTER;
@@ -775,16 +802,16 @@ dispatch:
         *stepPtr = SAVE_MENU_UNK_03;
         break;
     case SAVE_MENU_UNK_03:
-        func_801E2DDC(ctx);
-        func_801E2E9C(ctx);
+        PollMemoryCardSlots(ctx);
+        IsAnyMemoryCardInserted(ctx);
         if (pollCdReadStatus() == 0) {
             *stepPtr = SAVE_MENU_UNK_04;
         }
         DrawTitleHandPointer(0, ctx->titleMenuX, ctx->titleCursor);
         break;
     case SAVE_MENU_UNK_04:
-        func_801E2DDC(ctx);
-        func_801E2E9C(ctx);
+        PollMemoryCardSlots(ctx);
+        IsAnyMemoryCardInserted(ctx);
         ctx->brightness += 0x199;
         if (ctx->brightness >= 0x1000) {
             ctx->brightness = 0x1000;
@@ -794,13 +821,13 @@ dispatch:
         DrawTitleHandPointer(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
         break;
     case SAVE_MENU_UNK_05:
-        func_801E2DDC(ctx);
-        func_801E2E9C(ctx);
+        PollMemoryCardSlots(ctx);
+        IsAnyMemoryCardInserted(ctx);
         *stepPtr = SAVE_MENU_TITLE_INPUT;
     case SAVE_MENU_TITLE_INPUT:
-        func_801E2DDC(ctx);
-        slotAvailable = func_801E2E9C(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        PollMemoryCardSlots(ctx);
+        slotAvailable = IsAnyMemoryCardInserted(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (inputRepeat & (PADLup | PADLdown)) {
             ctx->unk4C = 0xFF;
             ctx->titleCursor = func_801F6768(inputRepeat, 2, ctx->titleCursor);
@@ -817,11 +844,11 @@ dispatch:
                     sendSpuCommand(5);
                 }
             } else {
-                *stepPtr = SAVE_MENU_UNK_07;
+                *stepPtr = SAVE_MENU_START_NEW_GAME;
             }
         }
         break;
-    case SAVE_MENU_UNK_07:
+    case SAVE_MENU_START_NEW_GAME:
         playSoundEffect(0xC);
         playSoundEffect(0xD);
         playSoundEffect(0xE);
@@ -830,14 +857,14 @@ dispatch:
         func_801E73E8();
         LoadInitOut();
         func_801E7408();
-        func_801E2F6C();
+        InitNewGameNamesAndParty();
         setModeBit(1);
         func_801F7954();
         func_801F798C();
         func_801F7928();
         DrawTitleHandPointer(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
-        D_80085148[0] = 0;
-        D_80085148[1] = 0;
+        g_mostRecentSaveBlock[0] = 0;
+        g_mostRecentSaveBlock[1] = 0;
         *stepPtr = SAVE_MENU_EXIT_START;
         break;
     case SAVE_MENU_CARD_SELECT_ENTER:
@@ -860,7 +887,7 @@ dispatch:
         func_801EAE74();
         *stepPtr = SAVE_MENU_UNK_0A;
     case SAVE_MENU_UNK_0A:
-        func_801E2DDC(ctx);
+        PollMemoryCardSlots(ctx);
         ctx->timer--;
         if (inputNew & (PADRup | PADRdown)) {
             func_801F7BEC(inputNew);
@@ -874,13 +901,13 @@ dispatch:
         ctx->layout = 1;
         ctx->cardStatus[ctx->selectedCard] = 3;
         ctx->hasPocketStation[ctx->selectedCard] = 0;
-        D_80085148[ctx->selectedCard] = 0;
+        g_mostRecentSaveBlock[ctx->selectedCard] = 0;
         ctx->selectedBlock = 0xFF;
-        func_801E2DDC(ctx);
+        PollMemoryCardSlots(ctx);
         state = SAVE_MENU_CARD_SELECT_ENTER;
         goto dispatch;
     case SAVE_MENU_CARD_SELECT_INPUT:
-        func_801E2DDC(ctx);
+        PollMemoryCardSlots(ctx);
         // The mask is redundant on a u16, but the original has this andi.
         repeat = inputRepeat & 0xFFFF;
         ctx->selectedCard = func_801F6768(repeat, 2, ctx->selectedCard);
@@ -888,7 +915,7 @@ dispatch:
             ctx->columnCursor = func_801F6800(repeat, 2, ctx->columnCursor);
         }
         DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (inputNew & PADRup) {
             sendSpuCommand(3);
             if (ctx->isLoading == 0) {
@@ -952,8 +979,8 @@ dispatch:
         break;
     case SAVE_MENU_UNK_11:
         ctx->brightness += 0x199;
-        func_801E2DDC(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        PollMemoryCardSlots(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (ctx->brightness >= 0x1000) {
             ctx->brightness = 0x1000;
             if (pollCdReadStatus() == 0) {
@@ -972,7 +999,7 @@ dispatch:
         ctx->infoMsg = GetSaveMenuLabel(ctx->selectedCard + 0x22);
         if (slotStatus == 1) {
             ctx->helpMsg = GetSaveMenuLabel(0x19);
-            D_80085148[ctx->selectedCard] = 0;
+            g_mostRecentSaveBlock[ctx->selectedCard] = 0;
             ctx->selectedBlock = 0xFF;
         } else {
             ctx->helpMsg = GetSaveMenuLabel(0x10);
@@ -1172,7 +1199,7 @@ dispatch:
 
                 if (g_highestSaveSequence < header->saveSequence) {
                     g_highestSaveSequence = header->saveSequence;
-                    D_80085148[ctx->selectedCard] = ctx->scanBlock;
+                    g_mostRecentSaveBlock[ctx->selectedCard] = ctx->scanBlock;
                 }
                 if (IsSaveFullyWritten(ctx->scanBlock) == 0) {
                     g_memoryCardBlockStatus[ctx->scanBlock] = BLOCK_DAMAGED;
@@ -1267,7 +1294,7 @@ dispatch:
         initCardEventHandlers();
         initCardDataBlock();
         if (ctx->selectedBlock == 0xFF) {
-            ctx->selectedBlock = D_80085148[ctx->selectedCard];
+            ctx->selectedBlock = g_mostRecentSaveBlock[ctx->selectedCard];
         }
         *stepPtr = SAVE_MENU_UNK_1C;
     case SAVE_MENU_UNK_1C:
@@ -1295,7 +1322,7 @@ dispatch:
         for (fillSlot = 0; fillSlot < 15; fillSlot++) {
             g_memoryCardBlockStatus[fillSlot] = BLOCK_NO_CARD;
         }
-        D_80085148[ctx->selectedCard] = 0;
+        g_mostRecentSaveBlock[ctx->selectedCard] = 0;
         markCardBusy(ctx->selectedCard << 4);
         *stepPtr = SAVE_MENU_NO_CARD_WAIT;
     case SAVE_MENU_NO_CARD_WAIT:
@@ -1932,8 +1959,8 @@ dispatch:
         *stepPtr = SAVE_MENU_UNK_4E;
         break;
     case SAVE_MENU_UNK_4E:
-        func_801E2DDC(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        PollMemoryCardSlots(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (inputNew & (PADRup | PADRdown)) {
             func_801F7BEC(inputNew);
             g_chocoboWorldChanged = 0;
