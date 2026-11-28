@@ -3650,7 +3650,29 @@ void func_80199FFC(void) {
     D_801B552C += w;
 }
 
-__asm__(".globl func_8019A044\nfunc_8019A044:\n\t.word 0x3C02801B\n\t.word 0x8C42552C\n\t.word 0x00000000\n\t.word 0x84440002\n\t.word 0x00000000\n\t.word 0x30828000\n\t.word 0x10400007\n\t.word 0x3C02801B\n\t.word 0x8C435524\n\t.word 0x30847FFF\n\t.word 0x94620008\n\t.word 0x00042027\n\t.word 0x08066824\n\t.word 0x00441024\n\t.L8019A07C:\n\t.word 0x8C435524\n\t.word 0x00000000\n\t.word 0x94620008\n\t.word 0x30847FFF\n\t.word 0x00441025\n\t.L8019A090:\n\t.word 0xA4620008\n\t.word 0x3C03801B\n\t.word 0x8C62552C\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0x03E00008\n\t.word 0xAC62552C"); /* 0x68 */
+typedef struct {
+    u8 pad000[8];
+    u16 unk8;
+} func_8019A044_State;
+extern s8 *D_801B552C__8019A044 __asm__("D_801B552C");
+extern func_8019A044_State *D_801B5524__8019A044 __asm__("D_801B5524");
+
+void func_8019A044(void) {
+    register s32 value asm("a0");
+    register func_8019A044_State *state asm("v1");
+    register u32 result asm("v0");
+    value = *(s16 *)(D_801B552C__8019A044 + 2);
+    if (value & 0x8000) {
+        state = D_801B5524__8019A044;
+        result = state->unk8 & ~(value & 0x7FFF);
+        state->unk8 = result;
+    } else {
+        state = D_801B5524__8019A044;
+        result = state->unk8 | (value & 0x7FFF);
+        state->unk8 = result;
+    }
+    D_801B552C__8019A044 += 4;
+}
 
 typedef struct { u8 pad[0x94]; u16 unk94; u16 unk96; u16 unk98; } UnkEntity;
 
