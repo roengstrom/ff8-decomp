@@ -4052,7 +4052,84 @@ void func_801A9550(void) {
 
 __asm__(".globl func_801A9558\nfunc_801A9558:\n\t.word 0x3C0E801C\n\t.word 0x8DCE7AA0\n\t.word 0x00000000\n\t.word 0x8DCF0000\n\t.word 0x3C0D801C\n\t.word 0x8DAD7ABC\n\t.word 0x95CC004A\n\t.word 0x8DCB0010\n\t.word 0x85AA0002\n\t.word 0x85690002\n\t.word 0x000C1283\n\t.word 0x3C03801B\n\t.word 0x246395A0\n\t.word 0x00431020\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x801A95B8\n\t.word 0x801A95C8\n\t.word 0x801A95DC\n\t.word 0x801A95F8\n\t.word 0x801A9614\n\t.word 0x801A9644\n\t.word 0x012A1025\n\t.word 0xA5620002\n\t.word 0x0806A596\n\t.word 0x21AD0004\n\t.word 0x000A5027\n\t.word 0x012A1024\n\t.word 0xA5620002\n\t.word 0x0806A596\n\t.word 0x21AD0004\n\t.word 0x012A1024\n\t.word 0x1040001D\n\t.word 0x21AD0006\n\t.word 0x85A2FFFE\n\t.word 0x21ADFFFA\n\t.word 0x0806A596\n\t.word 0x004D6820\n\t.word 0x012A1024\n\t.word 0x14400016\n\t.word 0x21AD0006\n\t.word 0x85A2FFFE\n\t.word 0x21ADFFFA\n\t.word 0x0806A596\n\t.word 0x004D6820\n\t.word 0x012A1024\n\t.word 0x1040000F\n\t.word 0x21AD0004\n\t.L801A9620:\n\t.word 0x3C04801C\n\t.word 0x8C847AB8\n\t.word 0x00000000\n\t.word 0x21ADFFFC\n\t.word 0x848200C8\n\t.word 0x00000000\n\t.word 0xA5C2003E\n\t.word 0x0806A596\n\t.word 0x00000000\n\t.word 0x012A1024\n\t.word 0x14400003\n\t.word 0x21AD0004\n\t.word 0x0806A588\n\t.word 0x00000000\n\t.L801A9658:\n\t.word 0x3C01801C\n\t.word 0xAC2D7ABC\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x110 */
 
-__asm__(".globl func_801A9668\nfunc_801A9668:\n\t.word 0x3C02801C\n\t.word 0x3C03801C\n\t.word 0x8C467AB8\n\t.word 0x3C02801C\n\t.word 0x8C427AA0\n\t.word 0x8C637ABC\n\t.word 0x94C5004A\n\t.word 0x9442004A\n\t.word 0x84640002\n\t.word 0x00021302\n\t.word 0x2443FFFF\n\t.word 0x2C620005\n\t.word 0x10400022\n\t.word 0x3C02801B\n\t.word 0x2442F178\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x00A41024\n\t.word 0x1440002A\n\t.word 0x3C03801C\n\t.word 0x0806A5D4\n\t.word 0x3C03801C\n\t.word 0x00A41024\n\t.word 0x1440001E\n\t.word 0x3C03801C\n\t.word 0x0806A5DB\n\t.word 0x3C03801C\n\t.word 0x00A41024\n\t.word 0x14400016\n\t.word 0x3C03801C\n\t.word 0x0806A5CC\n\t.word 0x00000000\n\t.word 0x00A41024\n\t.word 0x1440000C\n\t.word 0x3C03801C\n\t.word 0x0806A5D1\n\t.word 0x00000000\n\t.word 0x00042027\n\t.word 0x3C02801C\n\t.word 0x8C427AB8\n\t.word 0x00A42824\n\t.word 0x0806A5DA\n\t.word 0xA445004A\n\t.L801A9724:\n\t.word 0x00A42825\n\t.word 0x0806A5DA\n\t.word 0xA4C5004A\n\t.L801A9730:\n\t.word 0x8C627ABC\n\t.word 0x00000000\n\t.word 0x84450004\n\t.word 0x0806A5DE\n\t.word 0x00451021\n\t.L801A9744:\n\t.word 0x8C627ABC\n\t.word 0x0806A5DE\n\t.word 0x24420006\n\t.L801A9750:\n\t.word 0x3C02801C\n\t.word 0x8C427AB8\n\t.word 0x8C637AA0\n\t.word 0x944200C8\n\t.word 0x0806A5DF\n\t.word 0xA462003E\n\t.L801A9768:\n\t.word 0x3C03801C\n\t.L801A976C:\n\t.word 0x8C627ABC\n\t.word 0x00000000\n\t.word 0x24420004\n\t.L801A9778:\n\t.word 0xAC627ABC\n\t.L801A977C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x11C */
+
+extern u8 *D_801C5FC0__ad460 __asm__("D_801C7AB8");
+extern s32 D_801C5FC4__ad460 __asm__("D_801C7ABC");
+extern u8 *D_801C5FA8__ad460 __asm__("D_801C7AA0");
+extern void *const jtbl_801AF178[] __asm__("jtbl_801AF178");
+
+void func_801AD460__impl(void) __asm__("func_801A9668");
+void func_801AD460__impl(void) {
+    static void *const labelAnchor[] __attribute__((section(".discard.jtbl"))) = { &&case1, &&case2, &&case3, &&case4, &&case5 };
+    register s32 index asm("v1");
+    register u8 *params asm("a2");
+    register u8 *actor asm("v0");
+    register s32 script asm("v1");
+    register s32 paramFlags asm("a1");
+    register s32 value asm("a0");
+    register s32 mask asm("v0");
+    register s32 delta asm("a1");
+    register s32 tailScript asm("v0");
+    u32 actorFlags;
+
+    __asm__("" :: "i"(labelAnchor));
+    // Pin the global loads into the registers the jump table expects.
+    __asm__("lui $2, %%hi(D_801C7AB8)\n\t"
+            "lui $3, %%hi(D_801C7ABC)\n\t"
+            "lw $6, %%lo(D_801C7AB8)($2)\n\t"
+            "lui $2, %%hi(D_801C7AA0)\n\t"
+            "lw $2, %%lo(D_801C7AA0)($2)\n\t"
+            "lw $3, %%lo(D_801C7ABC)($3)"
+            : "=r"(params), "=r"(script), "=r"(actor));
+    paramFlags = *(u16 *)(params + 0x4A);
+    __asm__("" : "+r"(paramFlags));
+    actorFlags = *(u16 *)(actor + 0x4A);
+    value = *(s16 *)(script + 2);
+    index = (actorFlags >> 12) - 1;
+    __asm__("" : "+r"(index));
+    if ((u32)index >= 5) goto caseDefault;
+    goto *jtbl_801AF178[index];
+case1:
+    mask = paramFlags & value;
+    if (mask) goto add4;
+    goto setField;
+case2:
+    mask = paramFlags & value;
+    if (mask) goto setField;
+    goto add4;
+case3:
+    mask = paramFlags & value;
+    if (mask) goto add6;
+    goto addDelta;
+case4:
+    mask = paramFlags & value;
+    if (mask) goto addDelta;
+    goto add6;
+case5:
+    paramFlags &= ~value;
+    *(u16 *)(D_801C5FC0__ad460 + 0x4A) = paramFlags;
+    goto add4;
+caseDefault:
+    paramFlags |= value;
+    *(u16 *)(params + 0x4A) = paramFlags;
+    goto add4;
+addDelta:
+    tailScript = D_801C5FC4__ad460;
+    delta = *(s16 *)(tailScript + 4);
+    __asm__("" : "+r"(tailScript), "+r"(delta));
+    D_801C5FC4__ad460 = tailScript + delta;
+    return;
+add6:
+    D_801C5FC4__ad460 += 6;
+    return;
+setField:
+    *(u16 *)(D_801C5FA8__ad460 + 0x3E) = *(u16 *)(D_801C5FC0__ad460 + 0xC8);
+    return;
+add4:
+    D_801C5FC4__ad460 += 4;
+}
+
+
 
 extern s32 func_801A11DC(s16);
 
@@ -4154,7 +4231,38 @@ void func_801A98F0(void) {
     D_801C7ABC__801A98F0 = D_801C7ABC__801A98F0 + 6;
 }
 
-__asm__(".globl func_801A9978\nfunc_801A9978:\n\t.word 0x3C02801C\n\t.word 0x3C06801C\n\t.word 0x8CC47ABC\n\t.word 0x8C427AB8\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801C\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806A677\n\t.word 0xACC27ABC\n\t.L801A99C8:\n\t.word 0x3C03801C\n\t.L801A99CC:\n\t.word 0x8C627ABC\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC627ABC\n\t.L801A99DC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+
+extern u8 *D_801CCF7C__a8b7c __asm__("D_801C7ABC");
+extern u8 *D_801CCF78__a8b7c __asm__("D_801C7AB8");
+void func_801A8B7C__impl(void) __asm__("func_801A9978");
+void func_801A8B7C__impl(void) {
+    register u8 *p asm("a0");
+    register u8 *base asm("v0");
+    register u32 h7c asm("a2");
+    register s32 idx asm("v1");
+    register s32 e asm("v0");
+    register s32 v asm("v1");
+    register s32 lo asm("v0");
+    register s32 hi asm("a1");
+    register s32 cmp asm("v0");
+    register s32 sum asm("v0");
+    __asm__ volatile("lui $2, %%hi(D_801C7AB8)\n\tlui $6, %%hi(D_801C7ABC)\n\tlw $4, %%lo(D_801C7ABC)($6)\n\tlw $2, %%lo(D_801C7AB8)($2)"
+                     : "=r"(base), "=r"(p), "=r"(h7c));
+    idx = *(s16 *)(p + 2);
+    __asm__ volatile("" : "+r"(p), "+r"(base), "+r"(idx));
+    e = (s32)base + idx;
+    __asm__ volatile("" : "+r"(e));
+    v = *(s16 *)(e + 0x8C);
+    lo = *(s16 *)(p + 4);
+    hi = *(s16 *)(p + 6);
+    __asm__ volatile("" : "+r"(v), "+r"(lo), "+r"(hi));
+    cmp = v < lo;
+    __asm__ volatile("" : "+r"(cmp), "+r"(hi), "+r"(v), "+r"(p), "+r"(h7c));
+    __asm__ volatile(".set\tnoreorder\n\tbnez $2,2f\n\tslt $2,$5,$3\n\tbnez $2,3f\n\tlui $3,%hi(D_801C7ABC)\n\tlh $3,8($4)\n\tnop\n\taddu $2,$4,$3\n\tj 1f\n\tsw $2,%lo(D_801C7ABC)($6)\n2:\n\tlui $3,%hi(D_801C7ABC)\n3:\n\tlw $2,%lo(D_801C7ABC)($3)\n\tnop\n\taddiu $2,$2,10\n\tsw $2,%lo(D_801C7ABC)($3)\n1:\n\t.set\treorder");
+    return;
+}
+
+
 
 void func_801A99E4(void) {
     register s32 *p asm("a2");
