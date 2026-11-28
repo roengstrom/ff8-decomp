@@ -10,8 +10,6 @@ extern void *func_801A13B4(s32);
 
 s32 func_801A0000__impl(void) __asm__("func_801A0000");
 s32 func_801A0000__impl(void) {
-    register s32 spv __asm__("sp");
-    __asm__ volatile("" : "+r"(spv));
     __asm__ volatile(".set\tnoreorder\n"
         "	addiu	$sp,$sp,-24\n"
         "	sw	$s0,16($sp)\n"
@@ -62,8 +60,8 @@ s32 func_801A0000__impl(void) {
         : : : "memory");
     __asm__ volatile(".set\tnoreorder\n"
         "	addiu	$sp,$sp,24\n"
+        ".set reorder\n"
         : : : "memory");
-    spv = spv + 24;
 }
 
 __asm__(".set\treorder");
