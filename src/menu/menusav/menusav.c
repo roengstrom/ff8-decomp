@@ -995,13 +995,13 @@ dispatch:
         ctx->readRetries = 0;
         slotStatus = ctx->cardStatus[ctx->selectedCard];
         g_highestSaveSequence = 0;
-        ctx->infoMsg = GetSaveMenuLabel(ctx->selectedCard + 0x22);
+        ctx->infoMsg = GetSaveMenuLabel(SAVE_TEXT_CARD_IN_USE_SLOT_1 + ctx->selectedCard);
         if (slotStatus == 1) {
-            ctx->helpMsg = GetSaveMenuLabel(0x19);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD_2);
             g_mostRecentSaveBlock[ctx->selectedCard] = 0;
             ctx->selectedBlock = 0xFF;
         } else {
-            ctx->helpMsg = GetSaveMenuLabel(0x10);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD);
         }
         *stepPtr = SAVE_MENU_LIST_PREPARE;
         break;
@@ -1031,7 +1031,7 @@ dispatch:
     case SAVE_MENU_LIST_READ_DIRECTORY:
         ctx->showProgress = 1;
         ctx->progress = 0;
-        ctx->helpMsg = GetSaveMenuLabel(0x10);
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD);
         ctx->progress = 0x100;
         if (ctx->cardReadyResult == 2) {
             for (i = 0; i < 15; i++) {
@@ -1305,9 +1305,9 @@ dispatch:
     case SAVE_MENU_LIST_SHOW:
         ctx->layout = 5;
         if (ctx->isLoading == 0) {
-            ctx->helpMsg = GetSaveMenuLabel(4);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHOOSE_BLOCK_TO_SAVE);
         } else {
-            ctx->helpMsg = GetSaveMenuLabel(0x1D);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHOOSE_BLOCK_TO_LOAD);
         }
         initCardEventHandlers();
         initCardDataBlock();
@@ -1317,7 +1317,7 @@ dispatch:
         break;
     case SAVE_MENU_NO_CARD:
         ctx->savedPopupTimer = 0;
-        ctx->helpMsg = GetSaveMenuLabel(0xA);
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_NO_MEMORY_CARD);
         for (fillSlot = 0; fillSlot < 15; fillSlot++) {
             g_memoryCardBlockStatus[fillSlot] = BLOCK_NO_CARD;
         }
@@ -1552,7 +1552,7 @@ dispatch:
     case SAVE_MENU_OVERWRITE_OPEN:
         ctx->layout = 4;
         ctx->yesNoCursor = 1;
-        func_801F728C(GetSaveMenuLabel(5), 0x54);
+        func_801F728C(GetSaveMenuLabel(SAVE_TEXT_OVERWRITE), 0x54);
         initCardDataBlock();
         ctx->noCardPolls = 0;
         *stepPtr = SAVE_MENU_OVERWRITE_INPUT;
@@ -1600,7 +1600,7 @@ dispatch:
             }
         }
         ctx->layout = 7;
-        ctx->helpMsg = GetSaveMenuLabel(9);
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_SAVING);
         *stepPtr = SAVE_MENU_UNK_37;
         break;
     case SAVE_MENU_UNK_37:
@@ -1770,7 +1770,7 @@ dispatch:
         break;
     case SAVE_MENU_LOAD_OPEN:
         ctx->layout = 6;
-        ctx->helpMsg = GetSaveMenuLabel(8);
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_LOADING);
         ctx->showProgress = 1;
         ctx->progress = 0;
         *stepPtr = SAVE_MENU_UNK_46;
@@ -1853,7 +1853,7 @@ dispatch:
         *stepPtr = SAVE_MENU_UNK_4C;
         break;
     case SAVE_MENU_FORMAT_PROMPT_OPEN:
-        func_801F728C(GetSaveMenuLabel(ctx->selectedCard + 0xB), 0x42);
+        func_801F728C(GetSaveMenuLabel(SAVE_TEXT_FORMAT_SLOT_1 + ctx->selectedCard), 0x42);
         ctx->layout = 8;
         ctx->yesNoCursor = 1;
         initCardDataBlock();
@@ -2022,7 +2022,7 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E579C); /* 0x124 */
  * @param a2 Y position for rendering
  */
 void func_801E58C0(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x26);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_CHECK_FAILED);
     func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
@@ -2033,7 +2033,7 @@ void func_801E58C0(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E591C(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x0F);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_DO_NOT_REMOVE);
     func_801F4274(a1, a2, text, 0xC0, 0x87, 0x1000);
 }
 
@@ -2044,7 +2044,7 @@ void func_801E591C(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5978(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x12);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_SAVE_FAILED);
     func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
@@ -2055,7 +2055,7 @@ void func_801E5978(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E59D4(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x18);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_NO_EMPTY_BLOCKS);
     func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
@@ -2066,7 +2066,7 @@ void func_801E59D4(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5A30(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x27);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD_CHANGED);
     func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
@@ -2077,7 +2077,7 @@ void func_801E5A30(s32 a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5A8C(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x13);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_LOAD_FAILED);
     func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
@@ -2112,7 +2112,7 @@ s32 func_801E5AE8(u8 *a0, s32 a1, s32 a2) {
  * @param a2 Y position for rendering
  */
 void func_801E5B70(s32 a0, s32 a1, s32 a2) {
-    u8 *text = GetSaveMenuLabel(0x17);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_SAVE_DAMAGED);
     func_801F4274(a1, a2, text, 0xC0, 0x6B, 0x1000);
 }
 
@@ -2202,7 +2202,7 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6754); /* 0xB0 */
  * @param a1 Y position for rendering
  */
 void func_801E6804(s32 a0, s32 a1) {
-    u8 *text = GetSaveMenuLabel(0x0D);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING);
     func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
@@ -2212,7 +2212,7 @@ void func_801E6804(s32 a0, s32 a1) {
  * @param a1 Y position for rendering
  */
 void func_801E6860(s32 a0, s32 a1) {
-    u8 *text = GetSaveMenuLabel(0x0E);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING_COMPLETE);
     func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
@@ -2222,7 +2222,7 @@ void func_801E6860(s32 a0, s32 a1) {
  * @param a1 Y position for rendering
  */
 void func_801E68BC(s32 a0, s32 a1) {
-    u8 *text = GetSaveMenuLabel(0x16);
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMAT_FAILED);
     func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
@@ -2699,7 +2699,7 @@ loop_1:
             if (arg0->unk3F != 0) {
                 *temp_s6 = 0x46;
             } else {
-                arg0->unk24 = GetSaveMenuLabel(0xD);
+                arg0->unk24 = GetSaveMenuLabel(SAVE_TEXT_FORMATTING);
                 arg0->unk30 = 1;
                 *temp_s6 = 0xE;
             }
@@ -2728,7 +2728,7 @@ loop_1:
         break;
     case 0x11:
         playSoundEffect(0x10);
-        arg0->unk24 = GetSaveMenuLabel(0xE);
+        arg0->unk24 = GetSaveMenuLabel(SAVE_TEXT_FORMATTING_COMPLETE);
         arg0->unk30 = 0x3C;
         *temp_s6 = 0x12;
         break;
