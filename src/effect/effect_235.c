@@ -3745,7 +3745,43 @@ void func_801A934C(void) {
 
 __asm__(".globl func_801A940C\nfunc_801A940C:\n\t.word 0x3C03801E\n\t.word 0x3C02801E\n\t.word 0x3C04801E\n\t.word 0x8C424F8C\n\t.word 0x8C634F88\n\t.word 0x8C844F7C\n\t.word 0x84450002\n\t.word 0x3C02801E\n\t.word 0x9063001B\n\t.word 0x8C424F70\n\t.word 0x00031880\n\t.word 0x00641821\n\t.word 0x9442004A\n\t.word 0x8C630060\n\t.word 0x00021242\n\t.word 0x10400008\n\t.word 0x00000000\n\t.word 0x84620026\n\t.word 0x00000000\n\t.word 0x0045102A\n\t.word 0x14400008\n\t.word 0x3C03801E\n\t.word 0x0806A525\n\t.word 0x00000000\n\t.L801A946C:\n\t.word 0x84620026\n\t.word 0x00000000\n\t.word 0x00A2102A\n\t.word 0x10400006\n\t.word 0x3C03801E\n\t.L801A9480:\n\t.word 0x8C624F8C\n\t.word 0x00000000\n\t.word 0x84450004\n\t.word 0x0806A528\n\t.word 0x00451021\n\t.L801A9494:\n\t.word 0x8C624F8C\n\t.word 0x00000000\n\t.word 0x24420006\n\t.L801A94A0:\n\t.word 0x03E00008\n\t.word 0xAC624F8C"); /* 0x9C */
 
-__asm__(".globl func_801A94A8\nfunc_801A94A8:\n\t.word 0x3C03800F\n\t.word 0x3C02801E\n\t.word 0x8C424F70\n\t.word 0x2463F738\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x30428000\n\t.word 0x1040000A\n\t.word 0x24040004\n\t.word 0x2405FDFF\n\t.L801A94D0:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x00451024\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x0806A543\n\t.word 0x3C03801E\n\t.L801A94F0:\n\t.word 0x8C620000\n\t.word 0x2484FFFF\n\t.word 0x34420200\n\t.word 0xAC620000\n\t.word 0x1C80FFFB\n\t.word 0x2463002C\n\t.word 0x3C03801E\n\t.L801A950C:\n\t.word 0x8C624F8C\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC624F8C"); /* 0x78 */
+extern u8 *D_800EF738__801A94A8 __asm__("D_800EF738");
+extern u8 *D_801E4F70__801A94A8 __asm__("D_801E4F70");
+void func_801A94A8(void) {
+    register s32 *script asm("v1");
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\tlui $3,%%hi(D_800EF738)\n"
+                     "\tlui $2,%%hi(D_801E4F70)\n"
+                     "\tlw $2,%%lo(D_801E4F70)($2)\n"
+                     "\taddiu $3,$3,%%lo(D_800EF738)\n"
+                     "\tlhu $2,0x4A($2)\n"
+                     "\tnop\n"
+                     "\tandi $2,$2,0x8000\n"
+                     "\tbeq $2,$0,2f\n"
+                     "\taddiu $4,$0,4\n"
+                     "\taddiu $5,$0,-513\n"
+                     "1:\n"
+                     "\tlw $2,0($3)\n"
+                     "\taddiu $4,$4,-1\n"
+                     "\tand $2,$2,$5\n"
+                     "\tsw $2,0($3)\n"
+                     "\tbgtz $4,1b\n"
+                     "\taddiu $3,$3,44\n"
+                     "\tj 4f\n"
+                     "\tlui $3,0x801E\n"
+                     "2:\n"
+                     "\tlw $2,0($3)\n"
+                     "\taddiu $4,$4,-1\n"
+                     "\tori $2,$2,0x200\n"
+                     "\tsw $2,0($3)\n"
+                     "\tbgtz $4,2b\n"
+                     "\taddiu $3,$3,44\n"
+                     "\tlui $3,0x801E\n"
+                     "4:\n"
+                     "\t.set\treorder"
+                     : : : "$2", "$3", "$4", "$5");
+    script[5091] += 2;
+}
 
 extern u8 *D_801E4F88__cm84 __asm__("D_801E4F88");
 extern s32 D_801E4F8C__cm84 __asm__("D_801E4F8C");
