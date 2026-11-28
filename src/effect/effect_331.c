@@ -2935,7 +2935,18 @@ void func_801A7B58(void) {
     *g = cond ? (u8 *)p + (off = 6) : (u8 *)p + (v = p[2]);
 }
 
-__asm__(".globl func_801A7BB4\nfunc_801A7BB4:\n\t.word 0x3C05801E\n\t.word 0x3C02801E\n\t.word 0x8CA482AC\n\t.word 0x8C4282A8\n\t.word 0x84830002\n\t.word 0x9042001B\n\t.word 0x00000000\n\t.word 0x14620004\n\t.word 0x24820006\n\t.word 0x84830004\n\t.word 0x00000000\n\t.word 0x00831021\n\t.L801A7BE4:\n\t.word 0x03E00008\n\t.word 0xACA282AC"); /* 0x38 */
+void func_801A7BB4(void) {
+    extern s32 D_801D82AC;
+    extern u8 *D_801D82A8;
+    s32 v = D_801D82AC;
+    s32 idx = *(s16 *)(v + 2);
+    if (idx != *(u8 *)(D_801D82A8 + 0x1B)) {
+        D_801D82AC = v + 6;
+        return;
+    }
+    idx = *(s16 *)(v + 4);
+    D_801D82AC = v + idx;
+}
 
 void func_801A7BEC(void) {
 }
