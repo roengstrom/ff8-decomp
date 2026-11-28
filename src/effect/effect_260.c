@@ -2135,7 +2135,22 @@ __asm__(".globl func_801A5ED8\nfunc_801A5ED8:\n\t.word 0x27BDFFD8\n\t.word 0x240
 
 __asm__(".globl func_801A60B0\nfunc_801A60B0:\n\t.word 0x3C02801C\n\t.word 0x8C44A84C\n\t.word 0x00000000\n\t.word 0x8082000F\n\t.word 0x00000000\n\t.word 0x1440000E\n\t.word 0x3C02801C\n\t.L801A60CC:\n\t.word 0x3C02801C\n\t.word 0x8C45A8FC\n\t.word 0x00000000\n\t.word 0x24A21AD0\n\t.word 0x0082102B\n\t.word 0x14400003\n\t.word 0x3C03801C\n\t.word 0x0806983D\n\t.word 0x24A212E0\n\t.L801A60F0:\n\t.word 0x24820010\n\t.L801A60F4:\n\t.word 0xAC62A84C\n\t.word 0x0806984A\n\t.word 0x00801021\n\t.L801A6100:\n\t.word 0x8C42A8FC\n\t.word 0x24030080\n\t.word 0x244412E0\n\t.L801A610C:\n\t.word 0x8082000F\n\t.word 0x00000000\n\t.word 0x1040FFED\n\t.word 0x2463FFFF\n\t.word 0x1460FFFB\n\t.word 0x24840010\n\t.word 0x00001021\n\t.L801A6128:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
 
-__asm__(".globl func_801A6130\nfunc_801A6130:\n\t.word 0x3C02801C\n\t.word 0x8C42A8FC\n\t.word 0x24060080\n\t.word 0x244512E8\n\t.L801A6140:\n\t.word 0x80A20007\n\t.word 0x90A40007\n\t.word 0x10400014\n\t.word 0x2482FFFF\n\t.word 0x90A30004\n\t.word 0xA0A20007\n\t.word 0x94A2FFFC\n\t.word 0x90A40005\n\t.word 0x00031E00\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0xA4A2FFFC\n\t.word 0x94A2FFFE\n\t.word 0x90A30006\n\t.word 0x00441021\n\t.word 0x00031E00\n\t.word 0xA4A2FFFE\n\t.word 0x94A20000\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0xA4A20000\n\t.L801A619C:\n\t.word 0x24C6FFFF\n\t.word 0x14C0FFE7\n\t.word 0x24A50010\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+void func_801A6130(void) {
+    register s32 i asm("$6") = 0x80; // fixed registers reproduce the original scheduling
+    register u8 *base asm("$2") = D_801BA8FC;
+    register u8 *p asm("$5") = base + 0x12E8;
+
+    __asm__(".set\tnoreorder\n.set\tnoat");
+    for (; i != 0; i--, p += 0x10) {
+        if (*(s8 *)(p + 7) != 0) {
+            *(s8 *)(p + 7) = *(u8 *)(p + 7) - 1;
+            *(u16 *)(p - 4) += (*(u8 *)(p + 4) << 24) >> 22;
+            *(u16 *)(p - 2) += (*(u8 *)(p + 5) << 24) >> 22;
+            *(u16 *)(p + 0) += (*(u8 *)(p + 6) << 24) >> 22;
+        }
+    }
+    __asm__(".set\treorder");
+}
 
 extern u8 * D_801BA850;
 void func_801A61B0(void) {

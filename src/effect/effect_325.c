@@ -1257,7 +1257,22 @@ __asm__(".globl func_80199710\nfunc_80199710:\n\t.word 0x27BDFFD8\n\t.word 0xAFB
 
 __asm__(".globl func_80199880\nfunc_80199880:\n\t.word 0x3C02801A\n\t.word 0x8C423E14\n\t.word 0x240700A0\n\t.word 0x24464C67\n\t.L80199890:\n\t.word 0x80C20004\n\t.word 0x90C40004\n\t.word 0x10400017\n\t.word 0x2482FFFF\n\t.word 0x90C30001\n\t.word 0xA0C20004\n\t.word 0x94C2FFF9\n\t.word 0x90C40002\n\t.word 0x90C50003\n\t.word 0x00031E00\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0x00052E00\n\t.word 0x00052D83\n\t.word 0xA4C2FFF9\n\t.word 0x94C2FFFB\n\t.word 0x90C30000\n\t.word 0x00441021\n\t.word 0xA4C2FFFB\n\t.word 0x94C2FFFD\n\t.word 0x2463FFFE\n\t.word 0xA0C30000\n\t.word 0x00451021\n\t.word 0xA4C2FFFD\n\t.L801998F8:\n\t.word 0x24E7FFFF\n\t.word 0x14E0FFE4\n\t.word 0x24C60010\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
 
-__asm__(".globl func_8019990C\nfunc_8019990C:\n\t.word 0x3C02801A\n\t.word 0x8C423E14\n\t.word 0x240600A0\n\t.word 0x24454C64\n\t.L8019991C:\n\t.word 0x80A20007\n\t.word 0x90A40007\n\t.word 0x10400014\n\t.word 0x2482FFFF\n\t.word 0x90A30004\n\t.word 0xA0A20007\n\t.word 0x94A2FFFC\n\t.word 0x90A40005\n\t.word 0x00031E00\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0xA4A2FFFC\n\t.word 0x94A2FFFE\n\t.word 0x90A30006\n\t.word 0x00441021\n\t.word 0x00031E00\n\t.word 0xA4A2FFFE\n\t.word 0x94A20000\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0xA4A20000\n\t.L80199978:\n\t.word 0x24C6FFFF\n\t.word 0x14C0FFE7\n\t.word 0x24A50010\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+void func_8019990C(void) {
+    register s32 i asm("$6") = 0xA0;
+    register u8 *base asm("$2") = D_801A3E14;
+    register u8 *p asm("$5") = base + 0x4C64;
+
+    __asm__(".set\tnoreorder\n.set\tnoat");
+    for (; i != 0; i--, p += 0x10) {
+        if (*(s8 *)(p + 7) != 0) {
+            *(s8 *)(p + 7) = *(u8 *)(p + 7) - 1;
+            *(u16 *)(p - 4) += (*(u8 *)(p + 4) << 24) >> 22;
+            *(u16 *)(p - 2) += (*(u8 *)(p + 5) << 24) >> 22;
+            *(u16 *)(p + 0) += (*(u8 *)(p + 6) << 24) >> 22;
+        }
+    }
+    __asm__(".set\treorder");
+}
 
 __asm__(".globl func_8019998C\nfunc_8019998C:\n\t.word 0x3C02801A\n\t.word 0x8C423E14\n\t.word 0x240600A0\n\t.word 0x24454C67\n\t.L8019999C:\n\t.word 0x80A20004\n\t.word 0x90A40004\n\t.word 0x1040001A\n\t.word 0x2482FFFF\n\t.word 0x90A30001\n\t.word 0xA0A20004\n\t.word 0x94A2FFF9\n\t.word 0x90A40002\n\t.word 0x00031E00\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0x00042600\n\t.word 0x00042583\n\t.word 0xA4A2FFF9\n\t.word 0x94A2FFFB\n\t.word 0x90A30003\n\t.word 0x00441021\n\t.word 0x00031E00\n\t.word 0xA4A2FFFB\n\t.word 0x94A2FFFD\n\t.word 0x00031D83\n\t.word 0x00431021\n\t.word 0xA4A2FFFD\n\t.word 0x90A20002\n\t.word 0x90A30000\n\t.word 0x2442FFFD\n\t.word 0x2463FFFE\n\t.word 0xA0A20002\n\t.word 0xA0A30000\n\t.L80199A10:\n\t.word 0x24C6FFFF\n\t.word 0x14C0FFE1\n\t.word 0x24A50010\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
 
