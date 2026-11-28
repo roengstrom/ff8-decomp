@@ -113,7 +113,30 @@ void func_801A0CD0(u8 *arg0, u8 *arg1) {
     }
 }
 
-__asm__(".globl func_801A0DA8\nfunc_801A0DA8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801C\n\t.word 0x3C05801A\n\t.word 0x2484D0C0\n\t.word 0xAFBF0014\n\t.word 0x0C02CAA1\n\t.word 0x24A516F4\n\t.word 0x3C0496F9\n\t.word 0x34846F97\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x02038023\n\t.word 0x02040018\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.word 0xA4400022\n\t.word 0x00003012\n\t.word 0x00061883\n\t.word 0xA4430020\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+typedef struct {
+    u8 pad0[0xC];
+    u16 frame;
+    s16 delay;
+    u8 pad10[0x10];
+    s16 scale;
+    s16 unk22;
+} func_801A0DA8_ent;
+
+extern u8 D_801BD0C0[];
+extern u8 D_800EF2D0[];
+extern void *func_800B2A84__0da8(void *, s32) __asm__("func_800B2A84");
+extern void func_801A16F4(void);
+
+void func_801A0DA8(u8 *arg0) {
+    s32 id;
+    func_801A0DA8_ent *e = func_800B2A84__0da8(&D_801BD0C0, (s32)func_801A16F4);
+
+    e->frame = 0;
+    e->delay = 0;
+    e->unk22 = 0;
+    id = (s32)(arg0 - D_800EF2D0) * (s32)0x96F96F97 >> 2;
+    e->scale = id;
+}
 
 typedef struct { s16 vx, vy, vz; } func_801A0E10_Vec;
 typedef struct {
