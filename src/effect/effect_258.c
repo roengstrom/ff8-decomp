@@ -6557,7 +6557,22 @@ void func_801AF7D0(void) {
     }
 }
 
-__asm__(".globl func_801AF828\nfunc_801AF828:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801C\n\t.word 0x8E027094\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C0685B3\n\t.word 0x00000000\n\t.word 0x3C03801C\n\t.word 0x8C637090\n\t.word 0x00000000\n\t.word 0x846300C8\n\t.word 0x00000000\n\t.word 0x00430018\n\t.word 0x8E027094\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0x00001812\n\t.word 0x10600005\n\t.word 0xAE027094\n\t.word 0x3C02801C\n\t.word 0x8C427078\n\t.word 0x00000000\n\t.word 0xA443003E\n\t.L801AF888:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern s32 D_801C7094__801AF828 __asm__("D_801C7094");
+extern u8 *D_801C7090__801AF828 __asm__("D_801C7090");
+extern u8 *D_801C7078__801AF828 __asm__("D_801C7078");
+extern s32 func_801A16CC__801AF828(s16) __asm__("func_801A16CC");
+void func_801AF828(void) {
+    register s32 script asm("v0");
+    register s32 v asm("v0");
+    register s32 r asm("v1");
+    script = D_801C7094__801AF828;
+    v = func_801A16CC__801AF828(*(s16 *)(script + 2));
+    r = v * *(s16 *)(D_801C7090__801AF828 + 0xC8);
+    D_801C7094__801AF828 = D_801C7094__801AF828 + 4;
+    if (r != 0) {
+        *(s16 *)(D_801C7078__801AF828 + 0x3E) = r;
+    }
+}
 
 void func_801AF89C(void) {
     extern u8 *D_801C7078;
