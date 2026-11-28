@@ -999,7 +999,79 @@ void func_801A19C4(s32 arg0, s32 arg1) {
     func_801A1938(arg0, arg1, 0x100);
 }
 
-__asm__(".globl func_801A19E4\nfunc_801A19E4:\n\t.word 0x3C02801E\n\t.word 0x3C03801E\n\t.word 0x8C4713E0\n\t.word 0x8C6613D8\n\t.word 0x8CE200A4\n\t.word 0x3C03801E\n\t.word 0x00441021\n\t.word 0x90420000\n\t.word 0x24630E74\n\t.word 0x3045007F\n\t.word 0x30420080\n\t.word 0xACC200F8\n\t.word 0x00051080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x8C450014\n\t.word 0x3C0300FF\n\t.word 0x00452821\n\t.word 0x00041080\n\t.word 0x00A21021\n\t.word 0x8C480000\n\t.word 0x3463FFFF\n\t.word 0x01031824\n\t.word 0x00651821\n\t.word 0xACC300FC\n\t.word 0x8CE20098\n\t.word 0x000420C0\n\t.word 0x00822021\n\t.word 0xACC400F0\n\t.word 0x94820000\n\t.word 0x94830002\n\t.word 0x30420FC0\n\t.word 0x00024182\n\t.word 0x30630100\n\t.word 0x00031C00\n\t.word 0x00031D03\n\t.word 0x3C02801E\n\t.word 0x00031C00\n\t.word 0x8C4213F4\n\t.word 0x00032C03\n\t.word 0x94420092\n\t.word 0x8CC300F8\n\t.word 0x30420060\n\t.word 0x00481025\n\t.word 0x00451025\n\t.word 0x00431025\n\t.word 0x03E00008\n\t.word 0xACC200F4"); /* 0xC4 */
+extern u32 D_801E0E74[];
+
+
+void func_801A19E4__impl(s32 arg0) __asm__("func_801A19E4");
+void func_801A19E4__impl(s32 arg0) {
+    register u8 *actor asm("a3");
+    register u8 *dest asm("a2");
+    register s32 idx asm("a1");
+    register u8 *entry asm("v0");
+    register u8 *base asm("a1");
+    register s32 x asm("t0");
+    register s32 mask asm("v1");
+    u32 *tableBase;
+    u8 v;
+
+    // Keep the two global loads in their original registers and order.
+    __asm__("lui $2, %%hi(D_801E13E0)\n\t"
+            "lui $3, %%hi(D_801E13D8)\n\t"
+            "lw $7, %%lo(D_801E13E0)($2)\n\t"
+            "lw $6, %%lo(D_801E13D8)($3)"
+            : "=r"(actor), "=r"(dest));
+    tableBase = D_801E0E74;
+    v = *(u8 *)(*(u8 **)(actor + 0xA4) + arg0);
+    idx = v & 0x7F;
+    __asm__("" : "+r"(idx), "+r"(tableBase));
+    *(u32 *)(dest + 0xF8) = v & 0x80;
+    __asm__("" ::: "memory");
+    // Keep the table lookup in the original registers.
+    __asm__("sll $2,%1,2\n\t"
+            "addu $2,$2,%2\n\t"
+            "lw %0,0($2)"
+            : "=r"(entry) : "r"(idx), "r"(tableBase));
+    base = *(s32 *)(entry + 0x14) + entry;
+    mask = 0xFF0000;
+    __asm__("" : "+r"(base), "+r"(mask));
+    // Keep the word load's address arithmetic in the original registers.
+    __asm__("sll $2,%1,2\n\t"
+            "addu $2,%2,$2\n\t"
+            "lw %0,0($2)"
+            : "=r"(x) : "r"(arg0), "r"(base));
+    __asm__("" : "+r"(x));
+    mask |= 0xFFFF;
+    *(u32 *)(dest + 0xFC) = (x & mask) + (u32)base;
+    __asm__("" ::: "memory");
+    {
+        register u32 finalVal asm("v0");
+        u8 *p = (u8 *)((u32)(arg0 * 8) + (u32)*(u8 **)(actor + 0x98));
+        *(u32 *)(dest + 0xF0) = (u32)p;
+        __asm__("" ::: "memory");
+        // Keep the final bit assembly in the original registers.
+        __asm__("lhu $2,0(%1)\n\t"
+                "lhu $3,2(%1)\n\t"
+                "andi $2,$2,0xFC0\n\t"
+                "srl $8,$2,6\n\t"
+                "andi $3,$3,0x100\n\t"
+                "sll $3,$3,16\n\t"
+                "sra $3,$3,20\n\t"
+                "lui $2,%%hi(D_801E13F4)\n\t"
+                "sll $3,$3,16\n\t"
+                "lw $2,%%lo(D_801E13F4)($2)\n\t"
+                "sra $5,$3,16\n\t"
+                "lhu $2,146($2)\n\t"
+                "lw $3,248(%2)\n\t"
+                "andi $2,$2,0x60\n\t"
+                "or $2,$2,$8\n\t"
+                "or $2,$2,$5\n\t"
+                "or $2,$2,$3"
+                : "=r"(finalVal) : "r"(p), "r"(dest));
+        *(u32 *)(dest + 0xF4) = finalVal;
+    }
+}
+
+
 
 typedef struct {
     u8 pad0[8];
@@ -4215,7 +4287,38 @@ void func_801A9A1C(void) {
     D_801E13F8__801A9A1C = D_801E13F8__801A9A1C + 6;
 }
 
-__asm__(".globl func_801A9AA4\nfunc_801A9AA4:\n\t.word 0x3C02801E\n\t.word 0x3C06801E\n\t.word 0x8CC413F8\n\t.word 0x8C4213F4\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801E\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806A6C2\n\t.word 0xACC213F8\n\t.L801A9AF4:\n\t.word 0x3C03801E\n\t.L801A9AF8:\n\t.word 0x8C6213F8\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC6213F8\n\t.L801A9B08:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+
+extern u8 *D_801CCF7C__a8b7c __asm__("D_801E13F8");
+extern u8 *D_801CCF78__a8b7c __asm__("D_801E13F4");
+void func_801A8B7C__impl(void) __asm__("func_801A9AA4");
+void func_801A8B7C__impl(void) {
+    register u8 *p asm("a0");
+    register u8 *base asm("v0");
+    register u32 h7c asm("a2");
+    register s32 idx asm("v1");
+    register s32 e asm("v0");
+    register s32 v asm("v1");
+    register s32 lo asm("v0");
+    register s32 hi asm("a1");
+    register s32 cmp asm("v0");
+    register s32 sum asm("v0");
+    __asm__ volatile("lui $2, %%hi(D_801E13F4)\n\tlui $6, %%hi(D_801E13F8)\n\tlw $4, %%lo(D_801E13F8)($6)\n\tlw $2, %%lo(D_801E13F4)($2)"
+                     : "=r"(base), "=r"(p), "=r"(h7c));
+    idx = *(s16 *)(p + 2);
+    __asm__ volatile("" : "+r"(p), "+r"(base), "+r"(idx));
+    e = (s32)base + idx;
+    __asm__ volatile("" : "+r"(e));
+    v = *(s16 *)(e + 0x8C);
+    lo = *(s16 *)(p + 4);
+    hi = *(s16 *)(p + 6);
+    __asm__ volatile("" : "+r"(v), "+r"(lo), "+r"(hi));
+    cmp = v < lo;
+    __asm__ volatile("" : "+r"(cmp), "+r"(hi), "+r"(v), "+r"(p), "+r"(h7c));
+    __asm__ volatile(".set\tnoreorder\n\tbnez $2,2f\n\tslt $2,$5,$3\n\tbnez $2,3f\n\tlui $3,%hi(D_801E13F8)\n\tlh $3,8($4)\n\tnop\n\taddu $2,$4,$3\n\tj 1f\n\tsw $2,%lo(D_801E13F8)($6)\n2:\n\tlui $3,%hi(D_801E13F8)\n3:\n\tlw $2,%lo(D_801E13F8)($3)\n\tnop\n\taddiu $2,$2,10\n\tsw $2,%lo(D_801E13F8)($3)\n1:\n\t.set\treorder");
+    return;
+}
+
+
 
 typedef struct { u8 pad0[2]; s16 unk2; } func_801A9B10_Cursor;
 typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801A9B10_Flags;
