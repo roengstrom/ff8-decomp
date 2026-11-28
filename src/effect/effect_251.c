@@ -33,7 +33,31 @@ void func_801A0000(void) {
     func_801A716C();
 }
 
-__asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801B\n\t.word 0x3C05801A\n\t.word 0x24842CEC\n\t.word 0xAFBF0014\n\t.word 0x0C02CAA1\n\t.word 0x24A5096C\n\t.word 0x3C0496F9\n\t.word 0x34846F97\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x02038023\n\t.word 0x02040018\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.word 0xA4400022\n\t.word 0x00003012\n\t.word 0x00061883\n\t.word 0xA4430020\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+typedef struct {
+    u8 pad0[0xC];
+    u16 frame;
+    s16 delay;
+    u8 pad10[0x10];
+    s16 scale;
+    s16 unk22;
+} func_801A0DA8_ent;
+
+extern u8 D_801BD0C0__t0da8[] __asm__("D_801B2CEC");
+extern u8 D_800EF2D0__t0da8[] __asm__("D_800EF2D0");
+extern void *func_800B2A84__0da8__t0da8(void *, s32) __asm__("func_800B2A84");
+extern void func_801A16F4__t0da8(void) __asm__("func_801A096C");
+
+void func_801A0020__impl(u8 *arg0) __asm__("func_801A0020");
+void func_801A0020__impl(u8 *arg0) {
+    s32 id;
+    func_801A0DA8_ent *e = func_800B2A84__0da8__t0da8(&D_801BD0C0__t0da8, (s32)func_801A16F4__t0da8);
+
+    e->frame = 0;
+    e->delay = 0;
+    e->unk22 = 0;
+    id = (s32)(arg0 - D_800EF2D0__t0da8) * (s32)0x96F96F97 >> 2;
+    e->scale = id;
+}
 
 typedef struct { s16 vx, vy, vz; } Vec3_0088;
 typedef struct { u8 pad0[0xC]; u16 frame; s16 delay; Vec3_0088 pos; u16 pad16; Vec3_0088 vel; u16 pad1E; s16 scale; } func_801A0088_ent;
