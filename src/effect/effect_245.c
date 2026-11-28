@@ -1122,7 +1122,46 @@ void func_801A1AA8(s32 arg0) {
     D_801CCF5C__aa8->unkF0 = (u8 *)(arg0 * 8 + (s32)D_801CCF64__aa8->unk9C);
 }
 
-__asm__(".globl func_801A1B14\nfunc_801A1B14:\n\t.word 0x3C02801D\n\t.word 0x8C42CF64\n\t.word 0x3C07801D\n\t.word 0x8C4300A4\n\t.word 0x8C420098\n\t.word 0x00641821\n\t.word 0x000420C0\n\t.word 0x00822021\n\t.word 0x3C02801D\n\t.word 0x8C48CF5C\n\t.word 0x80660000\n\t.word 0x94850000\n\t.word 0x8CE3CF78\n\t.word 0x94820002\n\t.word 0x30C60080\n\t.word 0x30A50FC0\n\t.word 0x00052982\n\t.word 0x30420100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x00021400\n\t.word 0x94630092\n\t.word 0x00021403\n\t.word 0xAD0000F8\n\t.word 0x30630060\n\t.word 0x00661825\n\t.word 0x00651825\n\t.word 0x00621825\n\t.word 0x03E00008\n\t.word 0xAD0300FC"); /* 0x78 */
+extern u8 *D_801CCF64__801A1B14 __asm__("D_801CCF64");
+extern u8 *D_801CCF5C__801A1B14 __asm__("D_801CCF5C");
+extern u8 *D_801CCF78__801A1B14 __asm__("D_801CCF78");
+typedef struct { u8 pad[0xFC]; u32 val; } S91E5C;
+s32 func_801A1B14(s16 arg0) {
+    register S91E5C *out asm("t0");
+    register u32 result asm("v1");
+    __asm__ volatile(".set\tnoreorder\n"
+                     "\tlui $2,%%hi(D_801CCF64)\n"
+                     "\tlw $2,%%lo(D_801CCF64)($2)\n"
+                     "\tlui $7,%%hi(D_801CCF64)\n"
+                     "\tlw $3,164($2)\n"
+                     "\tlw $2,152($2)\n"
+                     "\taddu $3,$3,$4\n"
+                     "\tsll $4,$4,3\n"
+                     "\taddu $4,$4,$2\n"
+                     "\tlui $2,%%hi(D_801CCF5C)\n"
+                     "\tlw $8,%%lo(D_801CCF5C)($2)\n"
+                     "\tlb $6,0($3)\n"
+                     "\tlhu $5,0($4)\n"
+                     "\tlw $3,%%lo(D_801CCF78)($7)\n"
+                     "\tlhu $2,2($4)\n"
+                     "\tandi $6,$6,0x80\n"
+                     "\tandi $5,$5,0xFC0\n"
+                     "\tsrl $5,$5,6\n"
+                     "\tandi $2,$2,0x100\n"
+                     "\tsll $2,$2,16\n"
+                     "\tsra $2,$2,20\n"
+                     "\tsll $2,$2,16\n"
+                     "\tlhu $3,146($3)\n"
+                     "\tsra $2,$2,16\n"
+                     "\tsw $0,248($8)\n"
+                     "\tandi $3,$3,0x60\n"
+                     "\tor $3,$3,$6\n"
+                     "\tor $3,$3,$5\n"
+                     "\tor $3,$3,$2\n"
+                     "\t.set\treorder"
+                     : "=r"(out), "=r"(result) : : "$2", "$3", "$4", "$5", "$6");
+    out->val = result;
+}
 
 s32 func_801A1B8C(s32 arg0) {
     void *temp_a0;
