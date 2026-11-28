@@ -3644,7 +3644,21 @@ void func_801AB568(void) {
     D_801D7530 = a + 6;
 }
 
-__asm__(".globl func_801AB5BC\nfunc_801AB5BC:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x8E227530\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x84440004\n\t.word 0x84500002\n\t.word 0x0C068477\n\t.word 0x00000000\n\t.word 0x3C03801D\n\t.word 0x00501021\n\t.word 0x8C64752C\n\t.word 0x8442008C\n\t.word 0x00901821\n\t.word 0x8463008C\n\t.word 0x00000000\n\t.word 0x0062182A\n\t.word 0x14600005\n\t.word 0x3C02801D\n\t.word 0x8C437514\n\t.word 0x948200C8\n\t.word 0x0806AD8B\n\t.word 0xA462003E\n\t.L801AB61C:\n\t.word 0x8E227530\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0xAE227530\n\t.L801AB62C:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+void func_801AB5BC(void) {
+    extern u8 *D_801D7530__g8b __asm__("D_801D7530");
+    extern u8 *D_801D752C__g8b __asm__("D_801D752C");
+    extern u8 *D_801D7514__g8b __asm__("D_801D7514");
+    extern s32 func_801A11DC(s16);
+    u8 *a = D_801D7530__g8b;
+    s32 v = *(s16 *)(a + 2);
+    s32 ret = func_801A11DC(*(s16 *)(a + 4));
+    u8 *b = D_801D752C__g8b;
+    if (!(*(s16 *)(b + v + 0x8C) < *(s16 *)(ret + v + 0x8C))) {
+        *(u16 *)(D_801D7514__g8b + 0x3E) = *(u16 *)(b + 0xC8);
+        return;
+    }
+    D_801D7530__g8b = D_801D7530__g8b + 6;
+}
 
 __asm__(".globl func_801AB644\nfunc_801AB644:\n\t.word 0x3C02801D\n\t.word 0x3C06801D\n\t.word 0x8CC47530\n\t.word 0x8C42752C\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801D\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806ADAA\n\t.word 0xACC27530\n\t.L801AB694:\n\t.word 0x3C03801D\n\t.L801AB698:\n\t.word 0x8C627530\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC627530\n\t.L801AB6A8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
 
