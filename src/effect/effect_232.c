@@ -5372,7 +5372,25 @@ void func_801ADC74(void) {
     { s32 p2=D_801D99F4; u8 *p1=D_801D99F0; u16 t=*(u16*)p2; *(u16*)(p1+0xC2)=t; D_801D99F4=p2+0x2; }
 }
 
-__asm__(".globl func_801ADCBC\nfunc_801ADCBC:\n\t.word 0x27BDFFE0\n\t.word 0x3C050080\n\t.word 0xAFB10014\n\t.word 0x3C11801E\n\t.word 0x34A58080\n\t.word 0x8E2499F0\n\t.word 0x3C030200\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x3C10801E\n\t.word 0x00431024\n\t.word 0x8E0399F4\n\t.word 0x00451025\n\t.word 0xAC8200CC\n\t.word 0x84640004\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E2399F0\n\t.word 0x8E0499F4\n\t.word 0xAC6200D8\n\t.word 0x84820006\n\t.word 0xAC6000BC\n\t.word 0x00021100\n\t.word 0xAC6200B8\n\t.word 0x84840002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x8E0299F4\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE0299F4\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef struct { u8 pad0[0xB8]; u32 unkB8; u32 unkBC; u8 padC0[0xC]; u32 unkCC; u8 padD0[8]; u32 unkD8; } func_801ADCBC_A;
+typedef struct { u8 pad0[2]; s16 unk2, unk4, unk6; } func_801ADCBC_B;
+
+extern func_801ADCBC_A *D_801D99F0__a16e4_801ADCBC __asm__("D_801D99F0");
+extern func_801ADCBC_B *D_801D99F4__a16e4_801ADCBC __asm__("D_801D99F4");
+extern s32 func_801A16FC__a16e4_801ADCBC(s32) __asm__("func_801A16FC");
+extern s32 func_801A1188__a16e4_801ADCBC(s32) __asm__("func_801A1188");
+
+void func_801ADCBC(void) {
+    s32 v;
+
+    D_801D99F0__a16e4_801ADCBC->unkCC = (D_801D99F0__a16e4_801ADCBC->unkCC & 0x02000000) | 0x00808080;
+    D_801D99F0__a16e4_801ADCBC->unkD8 = func_801A16FC__a16e4_801ADCBC(D_801D99F4__a16e4_801ADCBC->unk4);
+    v = D_801D99F4__a16e4_801ADCBC->unk6;
+    D_801D99F0__a16e4_801ADCBC->unkBC = 0;
+    D_801D99F0__a16e4_801ADCBC->unkB8 = v << 4;
+    func_801A1188__a16e4_801ADCBC(D_801D99F4__a16e4_801ADCBC->unk2);
+    D_801D99F4__a16e4_801ADCBC = (func_801ADCBC_B *)((u8 *)D_801D99F4__a16e4_801ADCBC + 8);
+}
 
 void func_801ADD54(void) {
     extern u8 *func_801A16FC(s32);

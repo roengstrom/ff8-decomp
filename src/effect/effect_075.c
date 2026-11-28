@@ -5186,7 +5186,25 @@ void func_801AF9B8(void) {
     { s32 p2=D_801D7530; u8 *p1=D_801D752C; u16 t=*(u16*)p2; *(u16*)(p1+0xC2)=t; D_801D7530=p2+0x2; }
 }
 
-__asm__(".globl func_801AFA00\nfunc_801AFA00:\n\t.word 0x27BDFFE0\n\t.word 0x3C050080\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0x34A58080\n\t.word 0x8E24752C\n\t.word 0x3C030200\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x3C10801D\n\t.word 0x00431024\n\t.word 0x8E037530\n\t.word 0x00451025\n\t.word 0xAC8200CC\n\t.word 0x84640004\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E23752C\n\t.word 0x8E047530\n\t.word 0xAC6200D8\n\t.word 0x84820006\n\t.word 0xAC6000BC\n\t.word 0x00021100\n\t.word 0xAC6200B8\n\t.word 0x84840002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE027530\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef struct { u8 pad0[0xB8]; u32 unkB8; u32 unkBC; u8 padC0[0xC]; u32 unkCC; u8 padD0[8]; u32 unkD8; } func_801AFA00_A;
+typedef struct { u8 pad0[2]; s16 unk2, unk4, unk6; } func_801AFA00_B;
+
+extern func_801AFA00_A *D_801D752C__a16e4_801AFA00 __asm__("D_801D752C");
+extern func_801AFA00_B *D_801D7530__a16e4_801AFA00 __asm__("D_801D7530");
+extern s32 func_801A16FC__a16e4_801AFA00(s32) __asm__("func_801A16FC");
+extern s32 func_801A1188__a16e4_801AFA00(s32) __asm__("func_801A1188");
+
+void func_801AFA00(void) {
+    s32 v;
+
+    D_801D752C__a16e4_801AFA00->unkCC = (D_801D752C__a16e4_801AFA00->unkCC & 0x02000000) | 0x00808080;
+    D_801D752C__a16e4_801AFA00->unkD8 = func_801A16FC__a16e4_801AFA00(D_801D7530__a16e4_801AFA00->unk4);
+    v = D_801D7530__a16e4_801AFA00->unk6;
+    D_801D752C__a16e4_801AFA00->unkBC = 0;
+    D_801D752C__a16e4_801AFA00->unkB8 = v << 4;
+    func_801A1188__a16e4_801AFA00(D_801D7530__a16e4_801AFA00->unk2);
+    D_801D7530__a16e4_801AFA00 = (func_801AFA00_B *)((u8 *)D_801D7530__a16e4_801AFA00 + 8);
+}
 
 typedef struct { u8 p0[0xBC]; s32 unkBC; u8 p1[0xC]; s32 unkCC; u8 p2[8]; s32 unkD8; } AFA98Ctx;
 typedef struct { u8 p0[2]; s16 unk2; } AFA98Slot;

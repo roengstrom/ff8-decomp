@@ -4930,7 +4930,25 @@ void func_801AD9C8(void) {
     { s32 p2=D_801EDAEC; u8 *p1=D_801EDAE8; u16 t=*(u16*)p2; *(u16*)(p1+0xC2)=t; D_801EDAEC=p2+0x2; }
 }
 
-__asm__(".globl func_801ADA10\nfunc_801ADA10:\n\t.word 0x27BDFFE0\n\t.word 0x3C050080\n\t.word 0xAFB10014\n\t.word 0x3C11801F\n\t.word 0x34A58080\n\t.word 0x8E24DAE8\n\t.word 0x3C030200\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x3C10801F\n\t.word 0x00431024\n\t.word 0x8E03DAEC\n\t.word 0x00451025\n\t.word 0xAC8200CC\n\t.word 0x84640004\n\t.word 0x0C0685BF\n\t.word 0x00000000\n\t.word 0x8E23DAE8\n\t.word 0x8E04DAEC\n\t.word 0xAC6200D8\n\t.word 0x84820006\n\t.word 0xAC6000BC\n\t.word 0x00021100\n\t.word 0xAC6200B8\n\t.word 0x84840002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x8E02DAEC\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE02DAEC\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef struct { u8 pad0[0xB8]; u32 unkB8; u32 unkBC; u8 padC0[0xC]; u32 unkCC; u8 padD0[8]; u32 unkD8; } func_801ADA10_A;
+typedef struct { u8 pad0[2]; s16 unk2, unk4, unk6; } func_801ADA10_B;
+
+extern func_801ADA10_A *D_801EDAE8__a16e4_801ADA10 __asm__("D_801EDAE8");
+extern func_801ADA10_B *D_801EDAEC__a16e4_801ADA10 __asm__("D_801EDAEC");
+extern s32 func_801A16FC__a16e4_801ADA10(s32) __asm__("func_801A16FC");
+extern s32 func_801A1188__a16e4_801ADA10(s32) __asm__("func_801A1188");
+
+void func_801ADA10(void) {
+    s32 v;
+
+    D_801EDAE8__a16e4_801ADA10->unkCC = (D_801EDAE8__a16e4_801ADA10->unkCC & 0x02000000) | 0x00808080;
+    D_801EDAE8__a16e4_801ADA10->unkD8 = func_801A16FC__a16e4_801ADA10(D_801EDAEC__a16e4_801ADA10->unk4);
+    v = D_801EDAEC__a16e4_801ADA10->unk6;
+    D_801EDAE8__a16e4_801ADA10->unkBC = 0;
+    D_801EDAE8__a16e4_801ADA10->unkB8 = v << 4;
+    func_801A1188__a16e4_801ADA10(D_801EDAEC__a16e4_801ADA10->unk2);
+    D_801EDAEC__a16e4_801ADA10 = (func_801ADA10_B *)((u8 *)D_801EDAEC__a16e4_801ADA10 + 8);
+}
 
 typedef struct { u8 pad0[0xBC]; u32 unkBC; u8 padC0[0xC]; u32 unkCC; u8 padD0[8]; u32 unkD8; } func_801ADAA8_A;
 typedef struct { u8 pad0[2]; s16 unk2; } func_801ADAA8_B;

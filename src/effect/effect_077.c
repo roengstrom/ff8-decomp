@@ -5278,7 +5278,25 @@ void func_801B3294(void) {
     { s32 p2=D_801C7430; u8 *p1=D_801C742C; u16 t=*(u16*)p2; *(u16*)(p1+0xC2)=t; D_801C7430=p2+0x2; }
 }
 
-__asm__(".globl func_801B32DC\nfunc_801B32DC:\n\t.word 0x27BDFFE0\n\t.word 0x3C050080\n\t.word 0xAFB10014\n\t.word 0x3C11801C\n\t.word 0x34A58080\n\t.word 0x8E24742C\n\t.word 0x3C030200\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8C8200CC\n\t.word 0x3C10801C\n\t.word 0x00431024\n\t.word 0x8E037430\n\t.word 0x00451025\n\t.word 0xAC8200CC\n\t.word 0x84640004\n\t.word 0x0C0685D7\n\t.word 0x00000000\n\t.word 0x8E23742C\n\t.word 0x8E047430\n\t.word 0xAC6200D8\n\t.word 0x84820006\n\t.word 0xAC6000BC\n\t.word 0x00021100\n\t.word 0xAC6200B8\n\t.word 0x84840002\n\t.word 0x0C06847A\n\t.word 0x00000000\n\t.word 0x8E027430\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE027430\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+typedef struct { u8 pad0[0xB8]; u32 unkB8; u32 unkBC; u8 padC0[0xC]; u32 unkCC; u8 padD0[8]; u32 unkD8; } func_801B32DC_A;
+typedef struct { u8 pad0[2]; s16 unk2, unk4, unk6; } func_801B32DC_B;
+
+extern func_801B32DC_A *D_801C742C__a16e4_801B32DC __asm__("D_801C742C");
+extern func_801B32DC_B *D_801C7430__a16e4_801B32DC __asm__("D_801C7430");
+extern s32 func_801A175C__a16e4_801B32DC(s32) __asm__("func_801A175C");
+extern s32 func_801A11E8__a16e4_801B32DC(s32) __asm__("func_801A11E8");
+
+void func_801B32DC(void) {
+    s32 v;
+
+    D_801C742C__a16e4_801B32DC->unkCC = (D_801C742C__a16e4_801B32DC->unkCC & 0x02000000) | 0x00808080;
+    D_801C742C__a16e4_801B32DC->unkD8 = func_801A175C__a16e4_801B32DC(D_801C7430__a16e4_801B32DC->unk4);
+    v = D_801C7430__a16e4_801B32DC->unk6;
+    D_801C742C__a16e4_801B32DC->unkBC = 0;
+    D_801C742C__a16e4_801B32DC->unkB8 = v << 4;
+    func_801A11E8__a16e4_801B32DC(D_801C7430__a16e4_801B32DC->unk2);
+    D_801C7430__a16e4_801B32DC = (func_801B32DC_B *)((u8 *)D_801C7430__a16e4_801B32DC + 8);
+}
 
 typedef struct { u8 p0[0xBC]; s32 unkBC; u8 p1[0xC]; s32 unkCC; u8 p2[8]; s32 unkD8; } B3374Ctx;
 typedef struct { u8 p0[2]; s16 unk2; } B3374Slot;
