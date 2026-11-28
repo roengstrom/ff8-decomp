@@ -3132,6 +3132,10 @@ typedef struct {
     s32 unkB8;
     s32 unkBC;
 } func_801AB450_Dest;
+typedef struct { u8 pad0[2]; s16 unk2; s16 unk4; } G74_Cursor;
+typedef struct { u8 pad0[0xB8]; s32 unkB8; s32 unkBC; } G74_Dest;
+typedef struct { u8 pad0[2]; s16 unk2; s16 unk4; } G74_Cursor;
+typedef struct { u8 pad0[0xB8]; s32 unkB8; s32 unkBC; } G74_Dest;
 __asm__(".globl func_801A74DC\nfunc_801A74DC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E02CF7C\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x3C02801D\n\t.word 0x8E04CF7C\n\t.word 0x8C45CF78\n\t.word 0x84830004\n\t.word 0x24820006\n\t.word 0xACA200B8\n\t.word 0xACA000BC\n\t.word 0x00031840\n\t.word 0x24630006\n\t.word 0x00832021\n\t.word 0xAE04CF7C\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000");
 
 void func_801A753C(void) {
@@ -4505,7 +4509,18 @@ void func_801AAF80(void) {
 }
 
 
-__asm__(".globl func_801AAFC0\nfunc_801AAFC0:\n\t.word 0x3C02801D\n\t.word 0x8C42CF60\n\t.word 0x00000000\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x00022242\n\t.word 0x30820003\n\t.word 0x10400004\n\t.word 0x3C02801D\n\t.word 0x8C42CF78\n\t.word 0x0806AC02\n\t.word 0xA04400DE\n\t.L801AAFF0:\n\t.word 0x8C43CF78\n\t.word 0x00000000\n\t.word 0x906200DE\n\t.word 0x00000000\n\t.word 0x00441025\n\t.word 0xA06200DE\n\t.L801AB008:\n\t.word 0x3C03801D\n\t.word 0x8C62CF7C\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0x03E00008\n\t.word 0xAC62CF7C");
+void func_801AAFC0(void) {
+    extern u8 *D_801CCF60__afc0 __asm__("D_801CCF60");
+    extern u8 *D_801CCF78__afc0 __asm__("D_801CCF78");
+    extern s32 D_801CCF7C__afc0 __asm__("D_801CCF7C");
+    register u32 h asm("v0");
+    register s32 v asm("a0");
+    h = *(u16 *)(D_801CCF60__afc0 + 0x4A);
+    v = h >> 9;
+    if (v & 3) *(s8 *)(D_801CCF78__afc0 + 0xDE) = v;
+    else *(s8 *)(D_801CCF78__afc0 + 0xDE) = *(u8 *)(D_801CCF78__afc0 + 0xDE) | v;
+    D_801CCF7C__afc0 += 2;
+}
 
 void func_801AB020(void) {
     extern u8 *D_801CCF60;
