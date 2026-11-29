@@ -18,11 +18,106 @@
 #include "world/we_object9.h"
 //#include "world/we_object6.h" // Deliberately not included for matching reasons, original code likely forgot to include this
 
+typedef struct {
+    s8 unk0;
+    s8 unk1;
+    s16 unk2;
+} ENTRY_D_800C97D0;
 
+typedef struct {
+    s32 count;
+    ENTRY_D_800C97D0 entries[1];
+} ST_D_800C97D0;
 
+extern s32 D_800C4D0C;
+extern u8 D_800C4FC8[];
+extern s16 D_800C4FD0;
+extern u8 D_800C4FD2;
+extern u8 *D_800C9734;
+extern u8 *D_800C97CC;
+extern ST_D_800C97D0 *D_800C97D0;
+extern u8 D_800C9884;
+extern u8 *D_800C9ED8;
+extern u16 (*D_800C9EE4)[8];
+extern u16 (*D_800D2124)[8];
+extern u8 D_800D2260;
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object1", func_800997E8);
+static u8 func_8009C870(void);
 
+s32 func_800997E8(u16 *arg0) {
+    ENTRY_D_800C97D0 *entries;
+    ENTRY_D_800C97D0 *end;
+    u32 type;
+    s8 *ptr;
+    s32 val1;
+    s8 val2;
+    s32 result;
+    s32 i;
+    s32 j;
+    
+    entries = D_800C97D0->entries;
+    end = (void *)D_800C97D0 + D_800C97D0->count;
+    ptr = D_800C9ED8;
+    result = 0;
+    if (g_battleChars.abilityFlags & 8) {
+        val1 = 2;
+    } else {
+        s32 tmp = g_battleChars.abilityFlags & 4;
+        val1 = 0 < tmp;
+    }
+    if (val1 == 2) {
+        return result;
+    }
+    if (D_800C4D38 >= 10U && D_800C4D38 != 128) {
+        return result;
+    }
+    if (D_800C4D50 == 0) {
+        return result;
+    }
+    val2 = ptr[(s16)func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
+    type = D_800C4D64->type;
+    if (type - 27 < 2U) {
+        return result;
+    }
+    for (i = 0; &entries[i] < end; i++) {
+        if (entries[i].unk0 != val2 || entries[i].unk1 != (s8)type) {
+            continue;
+        }
+        D_800C4FD0 += 16 >> val1 * 2;
+        if (D_800C4FD0 < 257) {
+            continue;
+        }
+        D_800C4FD0 = 0;
+        D_800C4FD2 += D_800C4D50 >> 3;
+        if ((D_800D23D8[104] & 0x1F) == 4 && entries[i].unk2 >= 81) {
+            D_800C4D0C = D_800D2260 = (&D_800C97CC[entries[i].unk2])[-81];
+        } else {
+            D_800C4D0C = D_800D2260 = D_800C9734[entries[i].unk2];
+        }
+        D_800C9884 = func_8009CC3C();
+        if (D_800C9884 >= D_800C4FD2 + D_800D2260) {
+            continue;
+        }
+        for (j = 0; j < 2; j++) {
+            s32 k;
+            u8 limit = func_8009C870();
+            for (k = 0; D_800C4FC8[k] < limit; k++) {
+                limit -= D_800C4FC8[k];
+            }
+            if ((D_800D23D8[104] & 0x1F) == 4 && entries[i].unk2 >= 80) {
+                *arg0 = D_800D2124[entries[i].unk2 - 80][k];
+            } else {
+                *arg0 = D_800C9EE4[entries[i].unk2][k];
+            }
+            if (D_800C8CEA != *arg0) {
+                break;
+            }
+        }
+        result = 1;
+        D_800C4FD2 = 0;
+    }
+    return result;
+}
 
 /**
  * @brief Walk an entity's world-engine script, blitting each entry's image(s),
@@ -1006,14 +1101,12 @@ void func_8009C834(void) {
 }
 
 /** Advances index and returns difference from table lookup. */
-u8 func_8009C870(void) {
-    u8 idx;
+static u8 func_8009C870(void) {
     D_800C4FD6++;
-    idx = D_800C4FD6;
-    if (idx == 0) {
+    if (D_800C4FD6 == 0) {
         D_800C4FD5 += 0xD;
     }
-    return (D_800C4DCC[D_800C4FD6] - D_800C4FD5) & 0xFF;
+    return D_800C4DCC[D_800C4FD6] - D_800C4FD5;
 }
 
 /** Sets two related byte values. */

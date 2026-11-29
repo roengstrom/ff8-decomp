@@ -35,7 +35,7 @@ extern s32             D_800C9E68;
 extern s32             D_800C9E70;
 extern s32             D_800C97EC;
 extern s32             D_800C97F0;
-extern s16             D_800C8CEA;
+extern u16             D_800C8CEA;
 extern BattleSceneCtx *D_800D244C;
 extern KeyBuffer      *D_800C9880;
 extern u32            *D_800C9728;        /* script offset-table blob (u32 offsets + byte records) */
