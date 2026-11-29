@@ -5434,7 +5434,188 @@ void func_801AD624(void) {
     }
 }
 
-__asm__(".globl func_801AD6AC\nfunc_801AD6AC:\n\t.word 0x3C02801F\n\t.word 0x8C438FEC\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801B\n\t.word 0x24425F54\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C068308\n\t.word 0x2604002C\n\t.word 0x0806B614\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068308\n\t.word 0x02202021\n\t.word 0x3C03801F\n\t.word 0x9202006B\n\t.word 0x8C638FEC\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x0806B60F\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068308\n\t.word 0x02202021\n\t.word 0x3C03801F\n\t.word 0x9202006B\n\t.word 0x8C638FEC\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x0806B60F\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x0806B614\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068308\n\t.word 0x02202021\n\t.word 0x3C02801F\n\t.word 0x8C428FEC\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L801AD83C:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C068385\n\t.word 0x00402821\n\t.L801AD850:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801B\n\t.word 0x24425F6C\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C06B120\n\t.word 0x02002021\n\t.word 0x0806B62E\n\t.word 0x00000000\n\t.word 0x0C06B1C2\n\t.word 0x02002021\n\t.word 0x0806B62E\n\t.word 0x00000000\n\t.word 0x0C06B244\n\t.word 0x02002021\n\t.word 0x0806B62E\n\t.word 0x00000000\n\t.word 0x0C06B2C8\n\t.word 0x02002021\n\t.L801AD8B8:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
+typedef struct {
+    u8 r, g, b, code;
+} func_801AD6AC_PrimColor;
+
+typedef struct func_801AD6AC_Particle {
+    struct func_801AD6AC_Particle *prev;
+    struct func_801AD6AC_Particle *next;
+    s16 unk008;
+    u8 pad00A[0xC - 0xA];
+    MATRIX poses[2];
+    u8 pad04C[0x60 - 0x4C];
+    u16 unk060;
+    s16 unk062;
+    s16 life;
+    u8 pad066[0x68 - 0x66];
+    u8 kind;
+    u8 unk069;
+    u8 unk06A;
+    u8 pad06B[0x8C - 0x6B];
+    MATRIX orient;
+    MATRIX mtx;
+    SVECTOR angle;
+    s16 scaleX, scaleY, scaleZ;
+    u8 pad0DA[0xDC - 0xDA];
+    VECTOR pos[4];
+    VECTOR lastPos;
+    VECTOR offset[4];
+    func_801AD6AC_PrimColor color;
+    void *stream;
+    s32 spin[4];
+    s32 spinRate[4];
+    SVECTOR angleBase;
+    SVECTOR offsets[1];
+    u8 pad1A4[0x1BC - 0x1A4];
+    struct func_801AD6AC_Emitter *owner;
+    u8 pad1C0[0x1C8 - 0x1C0];
+    s16 unk1C8, unk1CA, unk1CC, unk1CE;
+    u8 unk1D0, unk1D1, unk1D2, unk1D3, unk1D4, unk1D5, unk1D6;
+    u8 inUse, copies, unk1D9;
+    s16 unk1DA;
+    s32 unk1DC;
+    VECTOR vel[4], accel[4], jerk[4];
+} func_801AD6AC_Particle;
+
+typedef struct func_801AD6AC_Emitter {
+    struct func_801AD6AC_Particle *prev;
+    struct func_801AD6AC_Particle *next;
+    u16 unk008;
+    u8 pad00A[0x2C - 0xA];
+    MATRIX mtx;
+    VECTOR pos;
+    struct func_801AD6AC_Particle *owner;
+    s16 unk060, unk062, life;
+    u8 pad066[0x68 - 0x66];
+    u8 kind, inUse, unk06A, unk06B;
+} func_801AD6AC_Emitter;
+
+typedef struct {
+    s32 offsetX, offsetY, offsetZ;
+    u8 pad00C[0x11 - 0xC];
+    u8 unk011, unk012, unk013;
+    u8 pad014[0x16 - 0x14];
+    u8 mode, unk017, unk018, unk019, unk01A, unk01B, unk01C, unk01D;
+    u8 kind, unk01F, unk020, unk021, unk022;
+    u8 pad023[0x25 - 0x23];
+    u8 anchor, unk026, unk027, unk028, unk029, unk02A, unk02B;
+    u8 unk02C, unk02D, unk02E, unk02F, unk030, unk031;
+    u8 pad032;
+    u8 unk033, unk034, midpoint, unk036, unk037;
+    s16 unk038, unk03A;
+    SVECTOR unk03C, unk044;
+    s32 unk04C, unk050, unk054, unk058, unk05C, unk060;
+    u16 unk064;
+    u8 pad066[0x68 - 0x66];
+    VECTOR unk068, unk078, unk088, unk098, unk0A8, unk0B8;
+    u8 *unk0C8;
+    u16 *unk0CC, *unk0D0, *unk0D4, *unk0D8, *unk0DC, *unk0E0, *unk0E4, *unk0E8, *unk0EC;
+    u8 *unk0F0, *unk0F4, *unk0F8;
+    u16 *unk0FC;
+    u8 *unk100, *unk104, *unk108, *unk10C;
+    u16 *unk110, *unk114, *unk118, *unk11C, *unk120, *unk124;
+    s16 *unk128;
+    u8 *targets, *framesA, *framesB;
+    s16 *weights, *unk13C, *unk140, *unk144;
+    SVECTOR unk148, unk150;
+} func_801AD6AC_PoseStep;
+
+typedef struct {
+    s32 spread, parts[4];
+    u16 count, live;
+    s16 age, span, strandLen, slot, phase;
+    u16 held;
+    s16 unk024;
+    u8 pad026[0x2C - 0x26];
+    func_801AD6AC_Particle *head, *tail;
+    u8 pad034[0x54 - 0x34];
+    VECTOR strands[5][4];
+    VECTOR strandSeed, strandHead, trail[6];
+    s32 unk214, unk218, unk21C;
+    u8 pad220[0x224 - 0x220];
+    func_801AD6AC_PoseStep **sources;
+    void **unk228;
+    struct EffectPointSet **targets, **frames;
+} func_801AD6AC_DrawList;
+
+typedef struct EffectEmitter__1AD6AC {
+    struct func_801AD6AC_Particle *prev;
+    struct func_801AD6AC_Particle *next;
+    u16 unk008;
+    u8 pad00A[0x2C - 0xA];
+    MATRIX mtx;
+    VECTOR pos;
+    struct func_801AD6AC_Particle *owner;
+    s16 unk060, unk062, life;
+    u8 pad066[0x68 - 0x66];
+    u8 kind, inUse, unk06A, unk06B;
+} EffectEmitter__1AD6AC;
+
+extern BattleEffectSlot D_800EF2D0__801AD6AC[] __asm__("D_800EF2D0");
+extern func_801AD6AC_DrawList *D_801E8FEC__801AD6AC __asm__("D_801E8FEC");
+const u32 D_801B5F50__pad[] __asm__("D_801B5F50") = {0};
+void func_801AD6AC__impl(EffectEmitter__1AD6AC *emitter) __asm__("func_801AD6AC");
+void func_801AD6AC__impl(EffectEmitter__1AD6AC *emitter) {
+    func_801AD6AC_PoseStep *step = D_801E8FEC__801AD6AC->sources[emitter->unk06A];
+    func_801AD6AC_Particle *owner = emitter->owner;
+    s32 angle;
+
+    emitter->kind = step->unk011;
+    switch (step->unk01C) {
+    case 0:
+        func_801A0C20(&emitter->mtx);
+        break;
+    case 1:
+        func_801A0C20(&emitter->mtx);
+        angle = ratan2(
+            D_801E8FEC__801AD6AC->trail[1].vx - D_801E8FEC__801AD6AC->strands[0][emitter->unk06B].vx,
+            D_801E8FEC__801AD6AC->trail[1].vz - D_801E8FEC__801AD6AC->strands[0][emitter->unk06B].vz);
+        if (angle != 0) {
+            func_801A0E14(&emitter->mtx, angle);
+        }
+        break;
+    case 2:
+        func_801A0C20(&emitter->mtx);
+        angle = ratan2(
+            D_801E8FEC__801AD6AC->strands[0][emitter->unk06B].vx - D_801E8FEC__801AD6AC->trail[1].vx,
+            D_801E8FEC__801AD6AC->strands[0][emitter->unk06B].vz - D_801E8FEC__801AD6AC->trail[1].vz);
+        if (angle != 0) {
+            func_801A0E14(&emitter->mtx, angle);
+        }
+        break;
+    case 3:
+        emitter->mtx = owner->orient;
+        break;
+    case 4:
+        func_801A0C20(&emitter->mtx);
+        angle = D_800EF2D0__801AD6AC[D_801E8FEC__801AD6AC->slot].facing;
+        if (angle != 0) {
+            func_801A0E14(&emitter->mtx, angle);
+        }
+        break;
+    }
+    switch (emitter->kind) {
+    case 0:
+        func_801AC480(emitter);
+        break;
+    case 1:
+        func_801AC708(emitter);
+        break;
+    case 2:
+        func_801AC910(emitter);
+        break;
+    case 3:
+        func_801AC910(emitter);
+        break;
+    case 4:
+        func_801ACB20(emitter);
+        break;
+    }
+    emitter->life = step->unk012;
+}
+extern char func_801AFFC0__tail[] __asm__("func_801AFFC0");
+void *const D_801B5F84__tail[] __asm__("D_801B5F84") = {&func_801AFFC0__tail};
 
 extern void func_801AB6BC__d8e0(u8 *, u8, u8) __asm__("func_801AB6BC");
 void func_801AD8E0(u8 *arg0, u8 *arg1) {

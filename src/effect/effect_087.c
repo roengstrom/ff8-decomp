@@ -9,6 +9,13 @@
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 #include "game.h"
 #include "effect/lib/pose.h"
+#include "effect/params/effect_027/effect_params.h"
+#include "effect/lib/common.h"
+#include "effect/lib/emitteralloc.h"
+#include "effect/lib/draw.h"
+#include "effect/lib/spawn.h"
+#include "effect/lib/particle.h"
+#include "effect/lib/list.h"
 extern s16 D_801E31C4;
 extern SVECTOR D_801E31C0;
 extern void MatrixNormal(MATRIX *, MATRIX *);
@@ -5248,7 +5255,69 @@ void func_801AD610(void) {
     }
 }
 
-__asm__(".globl func_801AD698\nfunc_801AD698:\n\t.word 0x3C02801F\n\t.word 0x8C439D94\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801B\n\t.word 0x244267BC\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C068308\n\t.word 0x2604002C\n\t.word 0x0806B60F\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068308\n\t.word 0x02202021\n\t.word 0x3C03801F\n\t.word 0x9202006B\n\t.word 0x8C639D94\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x0806B60A\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068308\n\t.word 0x02202021\n\t.word 0x3C03801F\n\t.word 0x9202006B\n\t.word 0x8C639D94\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x0806B60A\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x0806B60F\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068308\n\t.word 0x02202021\n\t.word 0x3C02801F\n\t.word 0x8C429D94\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L801AD828:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C06837A\n\t.word 0x00402821\n\t.L801AD83C:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801B\n\t.word 0x244267D4\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C06B11B\n\t.word 0x02002021\n\t.word 0x0806B629\n\t.word 0x00000000\n\t.word 0x0C06B1BD\n\t.word 0x02002021\n\t.word 0x0806B629\n\t.word 0x00000000\n\t.word 0x0C06B23F\n\t.word 0x02002021\n\t.word 0x0806B629\n\t.word 0x00000000\n\t.word 0x0C06B2C3\n\t.word 0x02002021\n\t.L801AD8A4:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
+const u32 D_801B67B8__pad[] __asm__("D_801B67B8") = {0};
+extern EffectDrawList *D_801E9D94__ad698 __asm__("D_801E9D94");
+void effectEmitterSetup__impl(EffectEmitter *emitter) __asm__("func_801AD698");
+void effectEmitterSetup__impl(EffectEmitter *emitter) {
+    EffectPoseStep *step = D_801E9D94__ad698->sources[emitter->unk06A];
+    EffectParticle *owner = emitter->owner;
+    s32 angle;
+
+    emitter->kind = step->unk011;
+    switch (step->unk01C) {
+    case 0:
+        func_801A0C20(&emitter->mtx);
+        break;
+    case 1:
+        func_801A0C20(&emitter->mtx);
+        angle = ratan2(
+            D_801E9D94__ad698->trail[1].vx - D_801E9D94__ad698->strands[0][emitter->unk06B].vx,
+            D_801E9D94__ad698->trail[1].vz - D_801E9D94__ad698->strands[0][emitter->unk06B].vz);
+        if (angle != 0) {
+            func_801A0DE8(&emitter->mtx, angle);
+        }
+        break;
+    case 2:
+        func_801A0C20(&emitter->mtx);
+        angle = ratan2(
+            D_801E9D94__ad698->strands[0][emitter->unk06B].vx - D_801E9D94__ad698->trail[1].vx,
+            D_801E9D94__ad698->strands[0][emitter->unk06B].vz - D_801E9D94__ad698->trail[1].vz);
+        if (angle != 0) {
+            func_801A0DE8(&emitter->mtx, angle);
+        }
+        break;
+    case 3:
+        emitter->mtx = owner->orient;
+        break;
+    case 4:
+        func_801A0C20(&emitter->mtx);
+        angle = D_800EF2D0[D_801E9D94__ad698->slot].facing;
+        if (angle != 0) {
+            func_801A0DE8(&emitter->mtx, angle);
+        }
+        break;
+    }
+    switch (emitter->kind) {
+    case 0:
+        func_801AC46C(emitter);
+        break;
+    case 1:
+        func_801AC6F4(emitter);
+        break;
+    case 2:
+        func_801AC8FC(emitter);
+        break;
+    case 3:
+        func_801AC8FC(emitter);
+        break;
+    case 4:
+        func_801ACB0C(emitter);
+        break;
+    }
+    emitter->life = step->unk012;
+}
+extern char func_801AFFD4__tail[] __asm__("func_801AFFD4");
+void *const D_801B67EC__tail[] __asm__("D_801B67EC") = {&func_801AFFD4__tail};
 
 extern void func_801AB6A8__d8cc(u8 *, u8, u8) __asm__("func_801AB6A8");
 void func_801AD8CC(u8 *arg0, u8 *arg1) {

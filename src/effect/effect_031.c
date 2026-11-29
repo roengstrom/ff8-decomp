@@ -10,6 +10,14 @@
 #include "psxsdk/inline_c.h"
 #include "psxsdk/libgte.h"
 #include "effect/lib/entity.h"
+#include "effect/params/effect_027/effect_params.h"
+#include "effect/lib/common.h"
+#include "effect/lib/pose.h"
+#include "effect/lib/emitteralloc.h"
+#include "effect/lib/draw.h"
+#include "effect/lib/spawn.h"
+#include "effect/lib/particle.h"
+#include "effect/lib/list.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -2678,7 +2686,12 @@ typedef struct {
 } func_801A5A04_DrawList;
 
 extern func_801A5A04_DrawList *D_801EB3E8__5a04 __asm__("D_801EB3E8");
-extern void *const jtbl_801AD178[] __asm__("jtbl_801AD178");
+const u32 D_801AD174__pad[] __asm__("D_801AD174") = {0};
+void *const jtbl_801AD178[] __asm__("jtbl_801AD178") = {
+    (void *)0x801A5AB4, (void *)0x801A5BA4, (void *)0x801A5BC4,
+    (void *)0x801A5AD0, (void *)0x801A5C00
+};
+const u32 D_801AD18C__pad[] __asm__("D_801AD18C") = {0};
 
 void func_801A5A04(u8 *arg0, u8 *arg1) {
     func_801A5A04_Particle *particle = (func_801A5A04_Particle *)arg0;
@@ -4134,7 +4147,68 @@ void func_801A9024(void) {
         particle = particle->next;
     }
 }
-__asm__(".globl func_801A90AC\nfunc_801A90AC:\n\t.word 0x3C02801F\n\t.word 0x8C43B3E8\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x9202006A\n\t.word 0x8C630224\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C520000\n\t.word 0x00000000\n\t.word 0x92420011\n\t.word 0x00000000\n\t.word 0xA2020068\n\t.word 0x9243001C\n\t.word 0x8E06005C\n\t.word 0x2C620005\n\t.word 0x10400054\n\t.word 0x3C02801B\n\t.word 0x2442D190\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C068198\n\t.word 0x2604002C\n\t.word 0x0806A494\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068198\n\t.word 0x02202021\n\t.word 0x3C03801F\n\t.word 0x9202006B\n\t.word 0x8C63B3E8\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C6601C4\n\t.word 0x8C440054\n\t.word 0x8C6301CC\n\t.word 0x8C45005C\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00652823\n\t.word 0x0806A48F\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068198\n\t.word 0x02202021\n\t.word 0x3C03801F\n\t.word 0x9202006B\n\t.word 0x8C63B3E8\n\t.word 0x00021100\n\t.word 0x00621021\n\t.word 0x8C460054\n\t.word 0x8C6401C4\n\t.word 0x8C42005C\n\t.word 0x8C6501CC\n\t.word 0x00C42023\n\t.word 0x0C0107A1\n\t.word 0x00452823\n\t.word 0x0806A48F\n\t.word 0x00000000\n\t.word 0x8CC2008C\n\t.word 0x8CC30090\n\t.word 0x8CC40094\n\t.word 0x8CC50098\n\t.word 0xAE02002C\n\t.word 0xAE030030\n\t.word 0xAE040034\n\t.word 0xAE050038\n\t.word 0x8CC2009C\n\t.word 0x8CC300A0\n\t.word 0x8CC400A4\n\t.word 0x8CC500A8\n\t.word 0xAE02003C\n\t.word 0xAE030040\n\t.word 0xAE040044\n\t.word 0xAE050048\n\t.word 0x0806A494\n\t.word 0x00000000\n\t.word 0x2611002C\n\t.word 0x0C068198\n\t.word 0x02202021\n\t.word 0x3C02801F\n\t.word 0x8C42B3E8\n\t.word 0x3C04800F\n\t.word 0x8443001E\n\t.word 0x2484F2D0\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00441021\n\t.word 0x8442000E\n\t.L801A923C:\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0x02202021\n\t.word 0x0C06820A\n\t.word 0x00402821\n\t.L801A9250:\n\t.word 0x92030068\n\t.word 0x00000000\n\t.word 0x2C620005\n\t.word 0x10400016\n\t.word 0x3C02801B\n\t.word 0x2442D1A8\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.word 0x0C069FA0\n\t.word 0x02002021\n\t.word 0x0806A4AE\n\t.word 0x00000000\n\t.word 0x0C06A042\n\t.word 0x02002021\n\t.word 0x0806A4AE\n\t.word 0x00000000\n\t.word 0x0C06A0C4\n\t.word 0x02002021\n\t.word 0x0806A4AE\n\t.word 0x00000000\n\t.word 0x0C06A148\n\t.word 0x02002021\n\t.L801A92B8:\n\t.word 0x92420012\n\t.word 0x00000000\n\t.word 0xA6020064\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x234 */
+extern EffectDrawList *D_801EB3E8__a90ac __asm__("D_801EB3E8");
+void effectEmitterSetup__impl(EffectEmitter *emitter) __asm__("func_801A90AC");
+void effectEmitterSetup__impl(EffectEmitter *emitter) {
+    EffectPoseStep *step = D_801EB3E8__a90ac->sources[emitter->unk06A];
+    EffectParticle *owner = emitter->owner;
+    s32 angle;
+
+    emitter->kind = step->unk011;
+    switch (step->unk01C) {
+    case 0:
+        func_801A0660(&emitter->mtx);
+        break;
+    case 1:
+        func_801A0660(&emitter->mtx);
+        angle = ratan2(
+            D_801EB3E8__a90ac->trail[1].vx - D_801EB3E8__a90ac->strands[0][emitter->unk06B].vx,
+            D_801EB3E8__a90ac->trail[1].vz - D_801EB3E8__a90ac->strands[0][emitter->unk06B].vz);
+        if (angle != 0) {
+            func_801A0828(&emitter->mtx, angle);
+        }
+        break;
+    case 2:
+        func_801A0660(&emitter->mtx);
+        angle = ratan2(
+            D_801EB3E8__a90ac->strands[0][emitter->unk06B].vx - D_801EB3E8__a90ac->trail[1].vx,
+            D_801EB3E8__a90ac->strands[0][emitter->unk06B].vz - D_801EB3E8__a90ac->trail[1].vz);
+        if (angle != 0) {
+            func_801A0828(&emitter->mtx, angle);
+        }
+        break;
+    case 3:
+        emitter->mtx = owner->orient;
+        break;
+    case 4:
+        func_801A0660(&emitter->mtx);
+        angle = D_800EF2D0[D_801EB3E8__a90ac->slot].facing;
+        if (angle != 0) {
+            func_801A0828(&emitter->mtx, angle);
+        }
+        break;
+    }
+    switch (emitter->kind) {
+    case 0:
+        func_801A7E80(emitter);
+        break;
+    case 1:
+        func_801A8108(emitter);
+        break;
+    case 2:
+        func_801A8310(emitter);
+        break;
+    case 3:
+        func_801A8310(emitter);
+        break;
+    case 4:
+        func_801A8520(emitter);
+        break;
+    }
+    emitter->life = step->unk012;
+}
+extern char func_801AA3D8__tail[] __asm__("func_801AA3D8");
+void *const D_801AD1BC__tail[] __asm__("D_801AD1BC") = {&func_801AA3D8__tail};
 
 void func_801A92E0(u8 *arg0, u8 *arg1) {
     if (arg1[0x28] == 1) {

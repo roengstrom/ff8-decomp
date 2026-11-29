@@ -1318,7 +1318,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_031]
     - [0xD150, .rodata, effect_031]
-    - [0xD174, bin, effect_031]
+    - [0xD1C0, bin, effect_031]
   - [0x4B130]
 - name: effect_032
   sha1: ca5e5991cb91eda61813c277b7cfb3cf0cf90e83
@@ -2338,7 +2338,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_085]
     - [0x13AB0, .rodata, effect_085]
-    - [0x13ADC, bin, effect_085]
+    - [0x13B10, bin, effect_085]
   - [0x5174C]
 - name: effect_086
   sha1: ef09a37a160c9f809f30b4c907cf0d57244ee6d4
@@ -2370,7 +2370,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_087]
     - [0x1678C, .rodata, effect_087]
-    - [0x167B8, bin, effect_087]
+    - [0x167EC, bin, effect_087]
   - [0x5BB34]
 - name: effect_088
   sha1: c597a77e53c9ec8c10d886bf0fb9903590ec2593
@@ -2386,7 +2386,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_088]
     - [0x15F0C, .rodata, effect_088]
-    - [0x15F50, bin, effect_088]
+    - [0x15F84, bin, effect_088]
   - [0x5A9D8]
 - name: effect_089
   sha1: 0cc6050e91cda6ce91564b4a318aaef6dc0bc73a
