@@ -4,6 +4,7 @@
  */
 #include "common.h"
 #include "effect/lib/emit34.h"
+#include "effect/lib/matrix_family.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -677,7 +678,7 @@ noAnimKey:
     return frames - pose[1];
 }
 
-__asm__(".globl func_801A3824\nfunc_801A3824:\n\t.word 0x3C02801B\n\t.word 0x84860006\n\t.word 0x8C4205C4\n\t.word 0x00061840\n\t.word 0x8C420064\n\t.word 0x00661821\n\t.word 0x8C420000\n\t.word 0x00031900\n\t.word 0x00431021\n\t.word 0x24420020\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0xC8800000\n\t.word 0xC8810004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0xE8B90000\n\t.word 0xE8BA0004\n\t.word 0xE8BB0008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+DEFINE_MATRIX_FAMILY(func_801A3824, D_801B05C4);
 
 void func_801A38B4(s32 arg0, s32 arg1, s16 *out) {
     s32 c = rcos(arg0);
