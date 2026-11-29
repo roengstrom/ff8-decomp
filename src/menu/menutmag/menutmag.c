@@ -272,9 +272,7 @@ static void *func_801E5E2C(void *ot, void *head, MenuDisplayConfig *cfg, u32 col
     remainingWidth = magPage->windowWidth;
 
     twin = head;
-    setlen(twin, 2);
-    twin->code[0] = TEXWINDOW_OFF;
-    twin->code[1] = 0;
+    setTexWindowOff(twin);
     addPrimFast(ot, twin);
     head = twin + 1;
     prim = head;

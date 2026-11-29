@@ -136,9 +136,7 @@ static u8 *drawGauge(P_TAG *ot, void *pkt, s32 idx, u32 color) {
         p = drawIcon(ot, p, ICON_GAUGE_LEFT_CAP, x + 8, y, color);
         p = drawIcon(ot, p, ICON_GAUGE_RIGHT_CAP, x + gauge->width + 8, y, color);
         tw = (DR_TWIN *)p;
-        setlen(tw, 2);
-        tw->code[0] = TEXWINDOW_OFF;
-        tw->code[1] = 0;
+        setTexWindowOff(tw);
         addPrimFast(ot, tw);
         p = (ModeSprt *)(tw + 1);
 
