@@ -5788,7 +5788,7 @@ void func_801AD7A8(void) {
 }
 
 void func_801AD82C(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801C7090;
     extern u8 *D_801C7074;
     extern s16 *D_801C707C;

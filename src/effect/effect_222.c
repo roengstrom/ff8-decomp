@@ -5752,7 +5752,7 @@ s32 func_801ACE40(s32 arg0) {
 }
 
 void func_801ACEE0(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801C7AB8;
     extern s32 D_801C7C5C[];
     extern void MulMatrix2__acee0(void *, void *, void *) __asm__("MulMatrix2");

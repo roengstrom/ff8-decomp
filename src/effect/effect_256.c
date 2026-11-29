@@ -5752,7 +5752,7 @@ void func_801AC0F4(void) {
 }
 
 void func_801AC178(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801C07C0;
     extern u8 *D_801C07A4;
     extern s16 *D_801C07AC;

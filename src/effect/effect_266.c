@@ -6293,7 +6293,7 @@ void func_801B1178(void) {
 
 void func_801B122C(void) {
     extern void MulMatrix(void *, void *);
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern void *func_801A13B4__q3s(s16) __asm__("func_801A13B4");
     u8 *temp_s1;
     u8 *temp_s3;
@@ -6395,7 +6395,7 @@ void func_801B1488(void) {
 }
 
 extern s32 func_801A11DC(s16);
-extern s32 func_801A1324(void);
+extern u8 *func_801A1324(void);
 extern s32 D_801E773C;
 extern u8 *D_801E7738;
 

@@ -5906,7 +5906,7 @@ void func_801ACFEC(void) {
     extern u8 *D_801BCC3C__acfec __asm__("D_801BCC3C");
     extern u8 D_801BCDE0[];
     extern void *func_801A11DC__acfec(s16) __asm__("func_801A11DC");
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern void CompMatrix(void *, void *, void *);
     s16 h2 = *(s16 *)(D_801BCC54__acfec + 2);
     void *src = func_801A11DC__acfec(h2);

@@ -5948,7 +5948,7 @@ s32 func_801B0A7C(s32 arg0) {
 }
 
 void func_801B0B1C(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801C5FC0;
     extern s32 D_801C6164[];
     extern void MulMatrix2__b0b1c(void *, void *, void *) __asm__("MulMatrix2");
@@ -5966,7 +5966,7 @@ void func_801B0B1C(void) {
 }
 
 void func_801B0BA0(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801C5FC0;
     extern u8 *D_801C5FA4;
     extern s16 *D_801C5FAC;

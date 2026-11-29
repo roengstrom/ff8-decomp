@@ -5806,7 +5806,7 @@ void func_801AC9D4(void) {
 
 void func_801ACA88(void) {
     extern void MulMatrix(void *, void *);
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern void *func_801A13B4__q3s(s16) __asm__("func_801A13B4");
     u8 *temp_s1;
     u8 *temp_s3;
@@ -5909,7 +5909,7 @@ void func_801ACCE4(void) {
 }
 
 extern s32 func_801A11DC(s16);
-extern s32 func_801A1324(void);
+extern u8 *func_801A1324(void);
 extern void func_801A15C0(s32 *, s32 *);
 extern s32 D_801D82AC;
 extern u8 *D_801D82A8;
@@ -6025,7 +6025,7 @@ void func_801AD0DC(void) {
     extern void RotTrans(void *, void *, void *);
     extern void SetRotMatrix(void *);
     extern void SetTransMatrix(void *);
-    extern s32 func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern s32 func_801A1440(s32, u32);
     extern u8 *D_801D828C;
     extern u8 *D_801D8290;

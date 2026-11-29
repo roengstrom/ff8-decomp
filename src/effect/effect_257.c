@@ -5733,7 +5733,7 @@ void func_801ACB58(void) {
 }
 
 void func_801ACC10(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern void *func_801A1440(s32, u32);
     extern u8 *D_801EDAE8;
     extern u8 *D_801EDACC;
@@ -5754,7 +5754,7 @@ void func_801ACC10(void) {
 
 void func_801ACCC4(void) {
     typedef struct { s16 m[3][3]; s32 t[3]; } LocalMatrix;
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern void *func_801A13B4__s(s16) __asm__("func_801A13B4");
     extern u8 *D_801EDAE8;
     extern s32 D_801EDAEC;
@@ -5854,7 +5854,7 @@ void func_801ACF20(void) {
 }
 
 void func_801AD018(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern s32 D_801EDAEC;
     s32 v;
     s32 prev;

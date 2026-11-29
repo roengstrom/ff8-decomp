@@ -5802,7 +5802,7 @@ void func_801AC6A8(void) {
 void func_801AC75C(void) {
     extern void RotMatrix(void *, void *);
     extern void MulMatrix(void *, void *);
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern void *func_801A13B4_local(s16) __asm__("func_801A13B4");
     extern u8 *D_801F07F8;
     extern s32 D_801F07FC;

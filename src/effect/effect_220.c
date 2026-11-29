@@ -5732,7 +5732,7 @@ void func_801AC9C0(void) {
 }
 
 void func_801ACA44(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801B6FAC;
     extern u8 *D_801B6F90;
     extern s16 *D_801B6F98;
@@ -5921,7 +5921,7 @@ void func_801ACEE0(void) {
     D_801B6FB0__acee0 += 6;
 }
 
-extern s32 func_801A1324(void);
+extern u8 *func_801A1324(void);
 extern void func_801A15C0(s32 *, s32 *);
 
 void func_801ACFD8(void) {

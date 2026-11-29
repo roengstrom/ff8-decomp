@@ -5838,7 +5838,7 @@ s32 func_801AD7E0(s32 arg0) {
 }
 
 void func_801AD880(void) {
-    extern void *func_801A1324(void);
+    extern u8 *func_801A1324(void);
     extern u8 *D_801D4198;
     extern s32 D_801D433C[];
     extern void RotMatrix__ad880(s32, void *) __asm__("RotMatrix");
