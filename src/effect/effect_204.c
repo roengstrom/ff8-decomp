@@ -6465,7 +6465,42 @@ void func_801A00BC(void) {
 void func_801A00C4(void) {
 }
 
-__asm__(".globl func_801A00CC\nfunc_801A00CC:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801B\n\t.word 0x3C03801B\n\t.word 0x24674ABC\n\t.word 0x8E044980\n\t.word 0x84634ABC\n\t.word 0x3C05801B\n\t.word 0xAFBF0014\n\t.word 0x84E60002\n\t.word 0x84820002\n\t.word 0x8CA5497C\n\t.word 0x00431023\n\t.word 0x84830004\n\t.word 0x84840006\n\t.word 0x00021400\n\t.word 0xACA20050\n\t.word 0x84E20004\n\t.word 0x00661823\n\t.word 0x00031C00\n\t.word 0x00822023\n\t.word 0x00042400\n\t.word 0xACA30054\n\t.word 0x0C064D04\n\t.word 0xACA40058\n\t.word 0x8E024980\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAE024980\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+void func_801A00CC(void)
+{
+    typedef struct { s16 unk0, unk2, unk4, unk6; } TA4_e204_00CC;
+    typedef struct { u8 pad[0x50]; s32 f50, f54, f58; } TA0_e204_00CC;
+    typedef struct { s16 unk0, unk2, unk4; } TE0_e204_00CC;
+    extern u8 *D_801B4980__e204_00CC __asm__("D_801B4980");
+    extern TA0_e204_00CC *D_801B497C__e204_00CC __asm__("D_801B497C");
+    extern TE0_e204_00CC D_801B4ABC__e204_00CC[] __asm__("D_801B4ABC");
+    extern void func_80193410__e204_00CC(s32, TA0_e204_00CC *, s16, TE0_e204_00CC *) __asm__("func_80193410");
+    TA4_e204_00CC *p;
+    TA0_e204_00CC *out;
+    s16 ref0, r2, r4, t3, t5;
+    s32 d0, d2, d4, nv, nv4;
+    s16 *p4;
+
+    p = (TA4_e204_00CC *)D_801B4980__e204_00CC;
+    r4 = D_801B4ABC__e204_00CC[0].unk0;
+    ref0 = r4;
+    r2 = D_801B4ABC__e204_00CC[0].unk2;
+    p4 = &D_801B4ABC__e204_00CC[0].unk4;
+    t3 = *p4;
+    nv = (p->unk4 - r2) << 16;
+    r4 = t3;
+    out = D_801B497C__e204_00CC;
+    d0 = (p->unk2 - ref0) << 16;
+    nv4 = (p->unk6 - r4) << 16;
+    d2 = nv;
+    d4 = nv4;
+    out->f50 = d0;
+    out->f54 = d2;
+    out->f58 = d4;
+    t5 = r2;
+    d2 = t5;
+    func_80193410__e204_00CC(d4, out, d2, D_801B4ABC__e204_00CC);
+    D_801B4980__e204_00CC += 8;
+}
 
 extern u8 *D_801B4980__m1 __asm__("D_801B4980");
 extern u8 *D_801B497C__m1 __asm__("D_801B497C");
