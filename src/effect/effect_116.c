@@ -2223,9 +2223,35 @@ void func_80194D74(s32 arg0) {
     } while (a1 != a2);
 }
 
-__asm__(".globl func_80194DB8\nfunc_80194DB8:\n\t.word 0x3C0700FF\n\t.word 0x3C03801B\n\t.word 0x34E7FFFF\n\t.word 0x8C6517FC\n\t.word 0x3C06FF00\n\t.word 0x24A20018\n\t.word 0xAC6217FC\n\t.word 0x24020140\n\t.word 0xA4A20014\n\t.word 0xA4A2000C\n\t.word 0x240200D8\n\t.word 0xA4A00008\n\t.word 0xA4A00010\n\t.word 0xA4A0000E\n\t.word 0xA4A0000A\n\t.word 0xA4A20016\n\t.word 0xA4A20012\n\t.word 0x8C830000\n\t.word 0x24020005\n\t.word 0xA0A20003\n\t.word 0x2402002A\n\t.word 0xACA30004\n\t.word 0xA0A20007\n\t.word 0x3C028010\n\t.word 0x8C44A5E8\n\t.word 0x8CA30000\n\t.word 0x8C820020\n\t.word 0x00661824\n\t.word 0x00471024\n\t.word 0x00621825\n\t.word 0xACA30000\n\t.word 0x8C820020\n\t.word 0x00A72824\n\t.word 0x00461024\n\t.word 0x00451025\n\t.word 0x03E00008\n\t.word 0xAC820020"); /* 0x94 */
-
 extern void *D_801B17FC;
+
+void func_80194DB8(s32 *arg0) {
+    register s32 lowMask asm("$7") = 0xFFFFFF;
+    register s32 highMask asm("$6") = (s32)0xFF000000;
+    register s32 d8 asm("$2");
+    register s32 val asm("$3");
+    u8 *slot = D_801B17FC;
+    u8 *data;
+
+    D_801B17FC = slot + 0x18;
+    *(u16 *)(slot + 0x14) = 0x140;
+    *(u16 *)(slot + 0x0C) = 0x140;
+    *(u16 *)(slot + 0x08) = 0;
+    *(u16 *)(slot + 0x10) = 0;
+    *(u16 *)(slot + 0x0E) = 0;
+    *(u16 *)(slot + 0x0A) = 0;
+    __asm__ volatile("" : "=r"(d8) : "0"(0xD8));
+    *(u16 *)(slot + 0x16) = d8;
+    *(u16 *)(slot + 0x12) = d8;
+    __asm__ volatile("" : "=r"(val) : "0"(*arg0));
+    *(u8 *)(slot + 3) = 5;
+    *(s32 *)(slot + 4) = val;
+    *(u8 *)(slot + 7) = 0x2A;
+    data = D_800FA5E8;
+    *(s32 *)slot = (*(s32 *)slot & highMask) | (*(s32 *)(data + 0x20) & lowMask);
+    *(s32 *)(data + 0x20) = (*(s32 *)(data + 0x20) & highMask) | ((s32)slot & lowMask);
+}
+
 
 typedef struct {
     u8 pad0[0x14];

@@ -1750,7 +1750,24 @@ noAnimKey:
     return frames - pose[1];
 }
 
-__asm__(".globl func_801A2F48\nfunc_801A2F48:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x2605000C\n\t.word 0xAFBF003C\n\t.word 0x0C00FF09\n\t.word 0x27A60010\n\t.word 0x2604002C\n\t.word 0x3C05801A\n\t.word 0x24A521E4\n\t.word 0x3C02801D\n\t.word 0x8C422540\n\t.word 0x27A60010\n\t.word 0xAFA00030\n\t.word 0x24420C60\n\t.word 0x0C068A63\n\t.word 0xAFA20034\n\t.word 0x2C420001\n\t.word 0x00021040\n\t.word 0x8FBF003C\n\t.word 0x8FB00038\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+extern s32 *D_801D2540;
+
+typedef struct {
+    /* 0x00 */ MATRIX mat;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+} func_801A2F48_Req;
+extern s32 func_801A298C__2F48(u8 *, void *, func_801A2F48_Req *) __asm__("func_801A298C");
+extern void func_801A21E4(void);
+
+u32 func_801A2F48(u8 *arg0) {
+    func_801A2F48_Req req;
+
+    CompMatrix(&D_800F02C8, (MATRIX *)(arg0 + 0xC), &req.mat);
+    req.unk20 = 0;
+    req.unk24 = (s32)D_801D2540 + 0xC60;
+    return (func_801A298C__2F48(arg0 + 0x2C, func_801A21E4, &req) == 0) * 2;
+}
 
 typedef struct {
     /* 0x00 */ u8 pad0[0xC];
@@ -1833,7 +1850,6 @@ extern u8 *D_801D2514;
 extern BattleEffectSlot *D_801D2518;
 extern s32 D_801D2524;
 extern s32 D_801D253C;
-extern s32 *D_801D2540;
 extern s32 D_801A98E4;
 extern u8 D_801A98F4[];
 extern s32 func_801A3A6C;

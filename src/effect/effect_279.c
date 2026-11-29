@@ -1844,8 +1844,20 @@ s32 func_801A2FF8(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A309C\nfunc_801A309C:\n\t.word 0x27BDFFC0\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x2605000C\n\t.word 0xAFBF003C\n\t.word 0x0C00FF09\n\t.word 0x27A60010\n\t.word 0x2604002C\n\t.word 0x3C05801A\n\t.word 0x24A52274\n\t.word 0x27A60010\n\t.word 0x3C02801B\n\t.word 0x8C42C5A4\n\t.word 0x2403FF80\n\t.word 0xAFA30030\n\t.word 0x24427A6C\n\t.word 0x0C068A8F\n\t.word 0xAFA20034\n\t.word 0x2C420001\n\t.word 0x00021040\n\t.word 0x8FBF003C\n\t.word 0x8FB00038\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+typedef struct {
+    /* 0x00 */ MATRIX mat;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+} func_801A309C_Req;
+extern s32 D_801AC5A4;
+extern s32 func_801A2A3C__309C(u8 *, void *, func_801A309C_Req *) __asm__("func_801A2A3C");
+extern void func_801A2274(void);
 
+    func_801A309C_Req work;
+    CompMatrix(&D_800F02C8, (MATRIX *)(arg0 + 0xC), &work.mat);
+    work.unk20 = -0x80;
+    work.unk24 = D_801AC5A4 + 0x7A6C;
+    return (func_801A2A3C__309C(arg0 + 0x2C, func_801A2274, &work) == 0) * 2;
 extern s32 D_801AC5A4;
 void func_801A3108(void) {
     s32 i;
