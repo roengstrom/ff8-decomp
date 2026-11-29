@@ -12,7 +12,50 @@ extern s32 D_801DA3B8__b4 __asm__("D_801D419C");
 extern void (*D_801AFDA0[])(void);
 extern void func_801AC598__call(u8 *, u8 *, s32) __asm__("func_801AC598");
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C009B3C\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x24420650\n\t.word 0x3C03801D\n\t.word 0xAC623C18\n\t.word 0x3C02801B\n\t.word 0x24422998\n\t.word 0x02002021\n\t.word 0x24633C18\n\t.word 0x0C068023\n\t.word 0xAC620004\n\t.word 0x0C06BEFE\n\t.word 0x3C10801D\n\t.word 0x0C06BC45\n\t.word 0x26103C08\n\t.word 0x02002021\n\t.word 0x3C05801D\n\t.word 0x24A53BF8\n\t.word 0x24060010\n\t.word 0x0C02CA80\n\t.word 0x24070001\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A50BAC\n\t.word 0x02001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+#include "common.h"
+
+extern void func_80026CF0__e253(void) __asm__("func_80026CF0");
+extern void func_801A008C__e253(u8 *) __asm__("func_801A008C");
+extern void func_801AFBF8__e253(void) __asm__("func_801AFBF8");
+extern void func_801AF114__e253(void) __asm__("func_801AF114");
+extern void func_800B2A00__e253(u8 *, u8 *, s32, s32) __asm__("func_800B2A00");
+extern void *func_800B2A84__e253(u8 *, void *) __asm__("func_800B2A84");
+extern u8 D_801B0650__e253[] __asm__("D_801B0650");
+extern s32 D_801D3C18__e253 __asm__("D_801D3C18");
+extern u8 D_801B2998__e253[] __asm__("D_801B2998");
+extern u8 D_801D3C08__e253[] __asm__("D_801D3C08");
+extern u8 D_801D3BF8__e253[] __asm__("D_801D3BF8");
+extern void func_801A0BAC__e253(void) __asm__("func_801A0BAC");
+
+u8 *func_801A0000__impl(u8 *arg0) __asm__("func_801A0000");
+u8 *func_801A0000__impl(u8 *arg0) {
+    u8 *new_var;
+    register u8 *sreg asm("s0");
+    register u8 *areg asm("a0");
+    u8 *p;
+    s32 val2;
+
+    sreg = arg0;
+    func_80026CF0__e253();
+    new_var = D_801B0650__e253;
+    D_801D3C18__e253 = (s32)new_var;
+    {
+        register u8 *q asm("v1");
+        val2 = (s32)D_801B2998__e253;
+        do {
+            areg = sreg;
+            q = (u8 *)&D_801D3C18__e253;
+            *(s32 *)(q + 4) = val2;
+        } while (0);
+    }
+    func_801A008C__e253(areg);
+    func_801AFBF8__e253();
+    p = D_801D3C08__e253;
+    func_801AF114__e253();
+    func_800B2A00__e253(p, D_801D3BF8__e253, 16, 1);
+    func_800B2A84__e253(p, &func_801A0BAC__e253);
+    return p;
+}
 
 void func_801A008C(u8 *arg0) {
     extern void func_801A0184(void), func_801A00DC(void), func_801A0234(void), func_801A0214(void);
