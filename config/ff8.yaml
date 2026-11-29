@@ -1529,7 +1529,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_041]
     - [0xBECC, .rodata, effect_041]
-    - [0xBF10, bin, effect_041]
+    - [0xBFA8, bin, effect_041]
   - [0x3A23C]
 - name: effect_042
   sha1: c560c8343bde305260812182504c12c504045296
