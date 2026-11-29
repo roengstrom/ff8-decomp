@@ -221,9 +221,9 @@ typedef struct {
 
 #define memoryCardPort(slot) ((slot) << 4)
 
-#define CARD_STATUS_NOT_READY (-1)
-#define CARD_STATUS_UNCHANGED 0
-#define CARD_STATUS_CHANGED 1
+#define MEMORY_CARD_STATUS_NOT_READY (-1)
+#define MEMORY_CARD_STATUS_UNCHANGED 0
+#define MEMORY_CARD_STATUS_CHANGED 1
 #define MEMORY_CARD_STATUS_POCKETSTATION 0x10
 
 #define SJIS_DIGIT_ZERO 0x824F // https://en.wikipedia.org/wiki/Shift_JIS
@@ -588,10 +588,10 @@ static void PollMemoryCardSlots(SaveMenuCtx *ctx) {
     s32 status;
 
     status = func_801EAE98(ctx->pollPort);
-    if (status != CARD_STATUS_NOT_READY) {
+    if (status != MEMORY_CARD_STATUS_NOT_READY) {
         if (ctx->pollPort == memoryCardPort(0)) {
             ctx->cardStatus[0] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
-            if (ctx->cardStatus[0] != CARD_STATUS_UNCHANGED) {
+            if (ctx->cardStatus[0] != MEMORY_CARD_STATUS_UNCHANGED) {
                 // Memory card has changed, so clear which block has most recent save
                 g_mostRecentSaveBlock[0] = 0;
             }
@@ -603,7 +603,7 @@ static void PollMemoryCardSlots(SaveMenuCtx *ctx) {
             ctx->pollPort = memoryCardPort(1);
         } else {
             ctx->cardStatus[1] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
-            if (ctx->cardStatus[1] != CARD_STATUS_UNCHANGED) {
+            if (ctx->cardStatus[1] != MEMORY_CARD_STATUS_UNCHANGED) {
                 // Memory card has changed, so clear which block has most recent save
                 g_mostRecentSaveBlock[1] = 0;
             }
@@ -622,9 +622,9 @@ static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx) {
     u32 cardStatus;
 
     cardStatus = ctx->cardStatus[0];
-    anyMemoryCardInserted = cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED;
+    anyMemoryCardInserted = cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED;
     cardStatus = ctx->cardStatus[1];
-    if (cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED) {
+    if (cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED) {
         anyMemoryCardInserted = 1;
     }
     ctx->anyCardReady = anyMemoryCardInserted;
@@ -640,7 +640,7 @@ static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column) {
     cardStatus = ctx->cardStatus[slot];
 
     if (column != 0) {
-        if (cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED) {
+        if (cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED) {
             if (ctx->hasPocketStation[slot] == 1) {
                 return GetSaveMenuHelpText(SAVE_TEXT_CHOCOBO_WORLD);
             }
@@ -648,7 +648,7 @@ static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column) {
         }
         return GetSaveMenuLabel(SAVE_TEXT_NO_POCKETSTATION);
     } else {
-        if (cardStatus == CARD_STATUS_UNCHANGED || cardStatus == CARD_STATUS_CHANGED) {
+        if (cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED) {
             s32 id = SAVE_TEXT_FINAL_FANTASY_SAVE;
             if (ctx->isLoading == 1) {
                 id = SAVE_TEXT_FINAL_FANTASY_LOAD;
