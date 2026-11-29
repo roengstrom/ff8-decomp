@@ -1894,7 +1894,6 @@ s32 func_801A4320(func_801A4320_arg0 *arg0) {
     return (frame > 0xF) * 2;
 }
 
-__asm__(".globl func_801A440C\nfunc_801A440C:\n\t.word 0x3C03801A\n\t.word 0x8C626F84\n\t.word 0x27BDFFE0\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x84510000\n\t.word 0x24420002\n\t.word 0xAC626F84\n\t.word 0x2402FFFF\n\t.word 0x2631FFFF\n\t.word 0x12220042\n\t.word 0x00608021\n\t.L801A4440:\n\t.word 0x3C04801A\n\t.word 0x3C05801A\n\t.word 0x24846F24\n\t.word 0x0C02CAA1\n\t.word 0x24A54188\n\t.word 0x3C03801A\n\t.word 0x8E046F84\n\t.word 0x8C676F10\n\t.word 0x94830000\n\t.word 0x94E50054\n\t.word 0x24840002\n\t.word 0xAE046F84\n\t.word 0x00651821\n\t.word 0xA443000C\n\t.word 0x94850000\n\t.word 0x94E60058\n\t.word 0x24830002\n\t.word 0xAE036F84\n\t.word 0x00A62821\n\t.word 0xA445000E\n\t.word 0x94850002\n\t.word 0x94E6005C\n\t.word 0x24830004\n\t.word 0xAE036F84\n\t.word 0xA4400012\n\t.word 0x00A62821\n\t.word 0xA4450010\n\t.word 0x90830004\n\t.word 0x00000000\n\t.word 0xA0430014\n\t.word 0x24830006\n\t.word 0xAE036F84\n\t.word 0x90830006\n\t.word 0x00000000\n\t.word 0xA0430015\n\t.word 0x24830008\n\t.word 0xAE036F84\n\t.word 0x90830008\n\t.word 0x2484000A\n\t.word 0xA0430016\n\t.word 0x24030002\n\t.word 0xAE046F84\n\t.word 0xA0430017\n\t.word 0x8E046F84\n\t.word 0x00000000\n\t.word 0x90830000\n\t.word 0x24840002\n\t.word 0xA0430018\n\t.word 0xAE046F84\n\t.word 0x90830000\n\t.word 0x00000000\n\t.word 0xA0430019\n\t.word 0x24830002\n\t.word 0xAE036F84\n\t.word 0x90830002\n\t.word 0x2631FFFF\n\t.word 0xA043001A\n\t.word 0x24830004\n\t.word 0xAE036F84\n\t.word 0x90830004\n\t.word 0x24840006\n\t.word 0xA043001B\n\t.word 0x2402FFFF\n\t.word 0x1622FFC0\n\t.word 0xAE046F84\n\t.L801A4544:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x150 */
 
 typedef struct {
     u16 flags;
@@ -1909,6 +1908,54 @@ extern u8 D_801A6F14[];
 extern u8 *D_801A6F84;
 extern func_801A4B2C_Flags *D_801A6F10;
 extern void *func_800B2A84(void *pool, s32 task);
+extern u8 D_801A6F24[];
+extern s32 func_801A4188(void);
+
+void func_801A440C(void) {
+    s32 count = *(s16 *)D_801A6F84;
+    u16 *script;
+    u8 *out;
+    func_801A4B2C_Flags *base;
+    u16 v0;
+    u16 v1;
+    u16 v2;
+    u8 *p;
+
+    D_801A6F84 += 2;
+    for (count--; count != -1; count--) {
+        out = func_800B2A84(D_801A6F24, (s32)func_801A4188);
+        script = (u16 *)D_801A6F84;
+        base = D_801A6F10;
+        v0 = script[0];
+        script++;
+        D_801A6F84 = (u8 *)script;
+        *(u16 *)(out + 0xC) = v0 + base->unk54;
+        v1 = script[0];
+        D_801A6F84 = (u8 *)(script + 1);
+        *(u16 *)(out + 0xE) = v1 + base->unk58;
+        v2 = script[1];
+        D_801A6F84 = (u8 *)(script + 2);
+        *(u16 *)(out + 0x10) = v2 + base->unk5C;
+        *(u16 *)(out + 0x12) = 0;
+        *(u8 *)(out + 0x14) = *(u8 *)(script + 2);
+        D_801A6F84 = (u8 *)(script + 3);
+        *(u8 *)(out + 0x15) = *(u8 *)(script + 3);
+        D_801A6F84 = (u8 *)(script + 4);
+        *(u8 *)(out + 0x16) = *(u8 *)(script + 4);
+        D_801A6F84 = (u8 *)(script + 5);
+        *(u8 *)(out + 0x17) = 2;
+        p = D_801A6F84;
+        *(u8 *)(out + 0x18) = p[0];
+        p += 2;
+        D_801A6F84 = p;
+        *(u8 *)(out + 0x19) = p[0];
+        D_801A6F84 = p + 2;
+        *(u8 *)(out + 0x1A) = p[2];
+        D_801A6F84 = p + 4;
+        *(u8 *)(out + 0x1B) = p[4];
+        D_801A6F84 = p + 6;
+    }
+}
 
 void func_801A455C(void) {
     s32 count = *(s16 *)D_801A6F84;
