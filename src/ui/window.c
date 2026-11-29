@@ -605,9 +605,7 @@ DR_AREA *func_8002B3A0(void *ot, DR_AREA *prim, RECT *rect, s32 color, s32 sides
     color &= WINDOW_COLOUR_MASK;
     color |= SPRT_CODE;
     twin = (DR_TWIN *)pkt;
-    setlen(twin, 2);
-    twin->code[0] = TEXWINDOW_OFF;
-    twin->code[1] = 0;
+    setTexWindowOff(twin);
     link = linkPacket(link, twin);
     pkt += sizeof(DR_TWIN);
     if (tmp) {
@@ -639,9 +637,7 @@ DR_AREA *func_8002B3A0(void *ot, DR_AREA *prim, RECT *rect, s32 color, s32 sides
         link = linkPacket(link, p);
         pkt += sizeof(ModeSprt);
         twin = (DR_TWIN *)pkt;
-        setlen(twin, 2);
-        twin->code[0] = TEXWINDOW_OFF;
-        twin->code[1] = 0;
+        setTexWindowOff(twin);
         link = linkPacket(link, twin);
         pkt += sizeof(DR_TWIN);
         if (edgeH > 0) {
@@ -692,9 +688,7 @@ DR_AREA *func_8002B3A0(void *ot, DR_AREA *prim, RECT *rect, s32 color, s32 sides
         link = linkPacket(link, p);
         pkt += sizeof(ModeSprt);
         twin = (DR_TWIN *)pkt;
-        setlen(twin, 2);
-        twin->code[0] = TEXWINDOW_OFF;
-        twin->code[1] = 0;
+        setTexWindowOff(twin);
         link = linkPacket(link, twin);
         pkt += sizeof(DR_TWIN);
         if (edgeH > 0) {
@@ -844,9 +838,7 @@ DR_AREA *func_8002B8BC(void *ot, DR_AREA *prim, RECT *rect, s32 color, s32 bgOff
      * one gives a no-op word, and a zeroed one needs a stack slot the
      * original does not have. */
     twin = (DR_TWIN *)prim;
-    setlen(twin, 2);
-    twin->code[0] = TEXWINDOW_OFF;
-    twin->code[1] = 0;
+    setTexWindowOff(twin);
     link = linkPacket(link, twin);
     p = (ModeSprt *)(twin + 1);
     do {

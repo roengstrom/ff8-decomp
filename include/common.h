@@ -160,6 +160,11 @@ static inline u32 linkPacket(u32 head, void *p) {
 /** @brief GP0(E2h) word that turns the texture window off. */
 #define TEXWINDOW_OFF 0xE2000000
 
+#define setTexWindowOff(p) \
+    setlen(p, 2), \
+    (p)->code[0] = TEXWINDOW_OFF, \
+    (p)->code[1] = 0
+
 #define getTexWindow(x, y, w, h) \
     (0xE2000000 | ((((y) & 0xFF) >> 3) << 15) | ((((x) & 0xFF) >> 3) << 10) | \
      (((~((h) - 1) & 0xFF) >> 3) << 5) | ((~((w) - 1) & 0xFF) >> 3))
