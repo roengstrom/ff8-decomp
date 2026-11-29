@@ -4138,15 +4138,48 @@ void func_801A9790(EffectEntity *arg0) {
 void func_801A97E4(void) {
 }
 
-extern char func_801A96C4__t801AA288[] __asm__("func_801A96C4");
-extern char func_801A96D8__t801AA288[] __asm__("func_801A96D8");
-extern char func_801A9740__t801AA288[] __asm__("func_801A9740");
-extern char func_801A9790__t801AA288[] __asm__("func_801A9790");
-extern char func_801A97E4__t801AA288[] __asm__("func_801A97E4");
-void *const D_801AA288__tbl[] __asm__("D_801AA288") = {
-    &func_801A96C4__t801AA288, &func_801A96D8__t801AA288, &func_801A9740__t801AA288, &func_801A9790__t801AA288, &func_801A97E4__t801AA288,
-};
-__asm__("\t.section .text\n\t.globl func_801A97EC\n\tfunc_801A97EC:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00028\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0xAFBF002C\n\t.word 0x2446A288\n\t.word 0x8CC30000\n\t.word 0x8CC40004\n\t.word 0x8CC50008\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0xAFA50018\n\t.word 0x8CC3000C\n\t.word 0x8CC40010\n\t.word 0xAFA3001C\n\t.word 0xAFA40020\n\t.word 0x9602005C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400004\n\t.word 0x3C02801E\n\t.word 0x8C43AC34\n\t.word 0x0806A616\n\t.word 0x3C02801E\n\t.L801A984C:\n\t.word 0x3C02801E\n\t.word 0x8C43AC38\n\t.word 0x3C02801E\n\t.L801A9858:\n\t.word 0xAC43AC30\n\t.word 0x0C068B30\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x3C04801E\n\t.word 0x0C02CADA\n\t.word 0x2484AE88\n\t.word 0x3C04801E\n\t.word 0x2484B7F8\n\t.word 0x0C02CADA\n\t.word 0xA602005E\n\t.word 0x3C04801E\n\t.word 0x9603005E\n\t.word 0x2484DA68\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801E\n\t.word 0x9603005E\n\t.word 0x2484E2E8\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x9603005E\n\t.word 0x9604005C\n\t.word 0x00621821\n\t.word 0x96020024\n\t.word 0xA603005E\n\t.word 0x96030026\n\t.word 0x24840001\n\t.word 0xA604005C\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C068A52\n\t.word 0x02002021\n\t.word 0x0806A649\n\t.word 0x24020002\n\t.L801A9920:\n\t.word 0x00001021\n\t.L801A9924:\n\t.word 0x8FBF002C\n\t.word 0x8FB00028\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000");
+extern void *D_801DAC34__a97ec __asm__("D_801DAC34");
+extern void *D_801DAC38__a97ec __asm__("D_801DAC38");
+extern u8 D_801DAE88__a97ec[] __asm__("D_801DAE88");
+extern u8 D_801DB7F8__a97ec[] __asm__("D_801DB7F8");
+extern u8 D_801DDA68__a97ec[] __asm__("D_801DDA68");
+extern u8 D_801DE2E8__a97ec[] __asm__("D_801DE2E8");
+extern void *g_effectPrimCursor__a97ec __asm__("D_801DAC30");
+extern s32 aa97ec_h0(void) __asm__("func_801A96C4");
+extern s32 aa97ec_h1(void) __asm__("func_801A96D8");
+extern s32 aa97ec_h2(void) __asm__("func_801A9740");
+extern s32 aa97ec_h3(void) __asm__("func_801A9790");
+extern s32 aa97ec_h4(void) __asm__("func_801A97E4");
+s32 func_801A2890__impl(EffectEntity *entity) __asm__("func_801A97EC");
+s32 func_801A2890__impl(EffectEntity *entity) {
+    EffectHandler handlers[5] = {
+        (EffectHandler)aa97ec_h0, (EffectHandler)aa97ec_h1,
+        (EffectHandler)aa97ec_h2, (EffectHandler)aa97ec_h3,
+        (EffectHandler)aa97ec_h4
+    };
+
+    if (entity->unk05C & 1) {
+        g_effectPrimCursor__a97ec = D_801DAC34__a97ec;
+    } else {
+        g_effectPrimCursor__a97ec = D_801DAC38__a97ec;
+    }
+    func_801A2CC0(entity);
+    handlers[entity->pc](entity);
+    entity->unk05E = func_800B2B68(&D_801DAE88__a97ec);
+    entity->unk05E += func_800B2B68(&D_801DB7F8__a97ec);
+    entity->unk05E += func_800B2B68(&D_801DDA68__a97ec);
+    entity->unk05E += func_800B2B68(&D_801DE2E8__a97ec);
+    entity->unk05C++;
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait != 0) {
+            return 0;
+        }
+        func_801A2948((u8 *)entity);
+        return 2;
+    }
+    return 0;
+}
 
 s32 func_801A9938(s32 arg0, s32 arg1) {
     return (arg0 & 0xFFFF) + arg1;
