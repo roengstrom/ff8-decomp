@@ -2578,9 +2578,9 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB0F4);
  * @param xExtra    X offset from func_801EFBB4 (5th stack arg).
  * @return Updated packet cursor from func_801F0FEC, or @p arg1 if the item is null.
  */
-s32 func_801EB1A0(s32 ctx, s32 arg1, s32 index, s32 a3_unused, s32 xExtra) {
+void *func_801EB1A0(void *ctx, void *arg1, s32 index, s32 a3_unused, s32 xExtra) {
     u8 buf[0x80];
-    s32 result = arg1;
+    void *result = arg1;
     u8 *itemText = ((u8 **)g_menuDisplayCfg.dataPtr)[index];
 
     if (itemText != NULL) {
@@ -2607,7 +2607,7 @@ s32 func_801EB1A0(s32 ctx, s32 arg1, s32 index, s32 a3_unused, s32 xExtra) {
  * @param a3 Y position for menu display.
  * @param arg4 Y2 position for menu display.
  */
-void func_801EB250(u8 *a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
+void func_801EB250(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4) {
     u8 *cfg = (u8 *)&g_menuDisplayCfg;
 
     *(u8 *)(cfg + 0x10) = 0x55;

@@ -2,6 +2,9 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
+#include "btl_anim.h"
+#include "btl_anim_packet.h"
 #include "menutips.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
@@ -179,15 +182,15 @@ typedef struct {
 
 void func_801E597C(s32 a0) {
     TipsBufHeader *ret;
-    s32 buf;
+    u8 *buf;
 
-    buf = (s32)(ret = (TipsBufHeader *)func_801E5958(a0));
+    buf = (u8 *)(ret = (TipsBufHeader *)func_801E5958(a0));
     D_801EC410 = 0;
     D_801EC412 = ret->unk0;
     D_801EC414 = ret->unk2;
     D_801EC416 = ret->unk4;
     buf += 8;
-    copyString((s32)D_801E7B10, buf);
+    copyString(D_801E7B10, buf);
     buf += btlStrlen(buf);
     D_801EC410 = func_801E6018(buf + 1, (s32)D_801E8310, (s32)D_801EC310);
 }
@@ -334,8 +337,8 @@ void func_801E64B0(s32 a0) {
  * @param a1 OT pointer.
  * @return Updated OT pointer from DrawMenuWindow.
  */
-s32 func_801E6514(s32 a0, s32 a1) {
-    s32 ot = a1;
+void *func_801E6514(P_TAG *a0, SPRT *a1) {
+    SPRT *ot = a1;
     u8 *resource;
     s32 tw;
     s32 width;
@@ -383,10 +386,10 @@ s32 func_801E6514(s32 a0, s32 a1) {
  * @param arg1 OT pointer.
  * @return Updated OT pointer from DrawMenuWindow.
  */
-s32 func_801E6668(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+void *func_801E6668(P_TAG *arg0, void *arg1) {
+    void *temp_s0;
     s32 var_a3;
-    s32 var_s1;
+    void *var_s1;
 
     var_s1 = arg1;
     temp_s0 = getDisplayListHead();
@@ -421,23 +424,16 @@ s32 func_801E6668(s32 arg0, s32 arg1) {
  * @param a1 OT pointer.
  * @return Updated OT pointer from DrawMenuWindow.
  */
-s32 func_801E6768(s32 a0, s32 a1) {
-    u8 *new_var;
-    s32 ot;
-    s32 disp;
-    if (1) {
-        disp = a0;
-        ot = a1;
-        new_var = D_801E7B10;
-        drawMessageText(disp, 0x24, 0xC, (((s32)new_var) + ot) - ot);
-        g_menuDisplayCfg.iconType = 0;
-        g_menuDisplayCfg.iconSubType = 0;
-        g_menuDisplayCfg.windowBackgroundRect.x = 24;
-        g_menuDisplayCfg.windowBackgroundRect.y = 6;
-    }
+void *func_801E6768(P_TAG *a0, SPRT *a1) {
+    drawMessageText(a0, 0x24, 0xC, D_801E7B10);
+    g_menuDisplayCfg.iconType = 0;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 6;
     g_menuDisplayCfg.windowBackgroundRect.w = 244;
     g_menuDisplayCfg.windowBackgroundRect.h = 22;
-    return DrawMenuWindow(disp, ot, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    a1 = DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return a1;
 }
 
 /**
@@ -452,10 +448,10 @@ s32 func_801E6768(s32 a0, s32 a1) {
  * @param a2 OT pointer.
  * @return Updated OT pointer, or a2 if no active display.
  */
-s32 func_801E67F4(s32 a0, s32 a1, s32 a2) {
+void *func_801E67F4(s32 a0, P_TAG *a1, void *a2) {
     s32 state = a0;
-    s32 disp = a1;
-    s32 ot = a2;
+    P_TAG *disp = a1;
+    void *ot = a2;
 
     if (*(s16 *)(state + 0x2A) != 0) {
         func_801F1AFC();

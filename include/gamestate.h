@@ -287,18 +287,20 @@ typedef struct {
     /* 0x07 */ u8 move;               /**< Move type (1-6). */
     /* 0x08 */ u32 saveCount;         /**< Chocobo World save count. */
     /* 0x0C */ u16 idRelated;         /**< Unknown ID field. */
-    /* 0x0E */ u8 pad0E[6];           /**< Unknown. */
-    /* 0x14 */ u8 itemClassACount;    /**< Class A items found. */
-    /* 0x15 */ u8 itemClassBCount;    /**< Class B items found. */
-    /* 0x16 */ u8 itemClassCCount;    /**< Class C items found. */
-    /* 0x17 */ u8 itemClassDCount;    /**< Class D items found. */
-    /* 0x18 */ u8 pad18[16];          /**< Unknown. */
+    /* 0x0E */ u8 unk0E;
+    /* 0x0F */ u8 unk0F;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ u8 itemClassCounts[4]; /**< Items found per class: A, B, C, D. */
+    /* 0x18 */ u8 unk18[8][2];
     /* 0x28 */ u32 associatedSaveId;  /**< Associated main save ID. */
-    /* 0x2C */ u8 pad2C;              /**< Unknown. */
+    /* 0x2C */ u8 unk2C;
     /* 0x2D */ u8 bokoAttack;         /**< Boko attack level (star count bitfield). */
-    /* 0x2E */ u8 pad2E;              /**< Unknown. */
+    /* 0x2E */ u8 unk2E;
     /* 0x2F */ u8 homeWalking;        /**< Home walking distance. */
-    /* 0x30 */ u8 pad30[16];          /**< Unknown. */
+    /* 0x30 */ u8 pad30[2]; /**< Unknown. */
+    /* 0x32 */ u16 unk32;
+    /* 0x34 */ u8 pad34[12]; /**< Unknown. */
 } ChocoboWorldData; /* 0x40 = 64 bytes */
 
 #define CHOCOBO_FLAG_ENABLED 0x1
@@ -495,7 +497,7 @@ extern void setPartyLeader(s32 charId);
 extern u32 func_80036EC0(void);
 
 extern void func_800370AC(s32 arg0);
-extern u8 *getChocoboWorldPtr(void);
+extern ChocoboWorldData *getChocoboWorldPtr(void);
 extern void enableChocoboWorld(void);
 
 #endif /* GAMESTATE_H */

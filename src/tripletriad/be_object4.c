@@ -1720,8 +1720,8 @@ void *func_800A42D0(void *otBase, void *pkt)
  */
 s32 func_800A443C(s32 a0) {
     s32 saved = a0;
-    s32 lock = getDisplayListHead();
-    s32 result = (s32)func_800A42D0((void *)saved, (void *)lock);
+    void *lock = getDisplayListHead();
+    void *result = func_800A42D0((void *)saved, lock);
     return storeGpuPacket(result);
 }
 

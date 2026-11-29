@@ -14,17 +14,6 @@
 /** @brief The widest sprite a bar is drawn with; a longer bar takes several. */
 #define GAUGE_SPRITE_WIDTH 64
 
-/**
- * @brief GP0(E2h) texture-window words: the fill's 8x8 tile at (0, 16) and the track's
- * 8x16 tile at (184, 240).
- */
-#define GAUGE_FILL_TEXWINDOW 0xE20103FF
-#define GAUGE_TRACK_TEXWINDOW 0xE20F5FDF
-
-/** @brief Palette rows of the red fill and the grey track, in the font's CLUT column. */
-#define GAUGE_FILL_CLUT_Y 229
-#define GAUGE_TRACK_CLUT_Y 226
-
 /** @brief r, g and b at full: the white the fill blinks to. */
 #define GAUGE_BLINK_WHITE 0xFFFFFF
 
@@ -160,15 +149,12 @@ static u8 *drawGauge(P_TAG *ot, void *pkt, s32 idx, u32 color) {
             if (w > GAUGE_SPRITE_WIDTH) {
                 w = GAUGE_SPRITE_WIDTH;
             }
-            *(u32 *)&p->r0 = barColor; /* r, g, b and code in one store; the code is set again below */
-            setlen(p, 7);
-            p->drawMode = _get_mode(1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y));
-            p->texWindow[0] = GAUGE_FILL_TEXWINDOW;
-            p->texWindow[1] = 0;
-            p->code = SPRT_CODE >> SPRT_CODE_SHIFT;
+            setSprtRGBC(p, barColor);
+            setSprtMode(p, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(0, 16, 8, 8));
+            setSprtCode(p);
             setXY0(p, x, y);
             setWH(p, w, 8);
-            *(u32 *)&p->u0 = getClut(ICON_CLUT_X, GAUGE_FILL_CLUT_Y) << 16;
+            setSprtUVClut(p, 0, 0, getClut(ICON_CLUT_X, GAUGE_FILL_CLUT_Y));
             addPrimFast(ot, p);
             p++;
             x += GAUGE_SPRITE_WIDTH;
@@ -181,15 +167,12 @@ static u8 *drawGauge(P_TAG *ot, void *pkt, s32 idx, u32 color) {
             if (w > GAUGE_SPRITE_WIDTH) {
                 w = GAUGE_SPRITE_WIDTH;
             }
-            *(u32 *)&p->r0 = color;
-            setlen(p, 7);
-            p->drawMode = _get_mode(1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y));
-            p->texWindow[0] = GAUGE_TRACK_TEXWINDOW;
-            p->texWindow[1] = 0;
-            p->code = SPRT_CODE >> SPRT_CODE_SHIFT;
+            setSprtRGBC(p, color);
+            setSprtMode(p, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(184, 240, 8, 16));
+            setSprtCode(p);
             setXY0(p, x, y);
             setWH(p, w, 16);
-            *(u32 *)&p->u0 = getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y) << 16;
+            setSprtUVClut(p, 0, 0, getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y));
             addPrimFast(ot, p);
             p++;
             x += GAUGE_SPRITE_WIDTH;

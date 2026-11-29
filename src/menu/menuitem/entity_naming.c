@@ -84,12 +84,12 @@ static void func_801E9EA8(EntityNamingMenuState *, s32);
 static void func_801E9F94(EntityNamingMenuState *);
 static void *MenuDrawPortraitNormalTint(void *, void *, s32, s32, s32);
 static void *func_801EA538(EntityNamingMenuState *, void *, DR_TPAGE *, s32, s32);
-static void *func_801EA714(void *, void *, s32, s32);
+static void *func_801EA714(void *, P_TAG *, s32, s32);
 static void *func_801EA7E0(EntityNamingMenuState *, void *, void *, s32, s32);
 static void *func_801EA8F0(void *, DR_TPAGE *, s32, s32, u16, s32);
 static void *func_801EAA04(EntityNamingMenuState *, void *, void *, s32, s32);
 static void *func_801EAB00(EntityNamingMenuState *, void *, void *, s32, s32);
-static void *func_801EAB8C(void *, void *, s32, s32);
+static void *func_801EAB8C(void *, P_TAG *, s32, s32);
 static void *func_801EAC54(EntityNamingMenuState *, void *, void *);
 static void func_801EAD64(void);
 
@@ -568,7 +568,7 @@ static void *func_801EA538(EntityNamingMenuState *s, void *ot, DR_TPAGE *prim, s
  * @param y Y coordinate of the panel.
  * @return Updated next free address in the primitive buffer.
  */
-static void *func_801EA714(void *ot, void *prim, s32 x, s32 y) {
+static void *func_801EA714(void *ot, P_TAG *prim, s32 x, s32 y) {
     s32 strX = x + 8;
     s32 strY = y + 8;
     prim = func_801F0FEC(ot, prim, strX, strY, func_801E9E7C(STRING_NAME_THE_CHARACTER), DIALOG_COLOR_WHITE);
@@ -752,7 +752,7 @@ static void *func_801EAB00(EntityNamingMenuState *s, void *ot, void *prim, s32 x
  * @param y Y coordinate of the panel.
  * @return Updated next free address in the primitive buffer.
  */
-static void *func_801EAB8C(void *ot, void *prim, s32 x, s32 y) {
+static void *func_801EAB8C(void *ot, P_TAG *prim, s32 x, s32 y) {
     s32 strX = x + 7;
     s32 strY = y + 6;
     prim = func_801F0FEC(ot, prim, strX, strY, func_801E9E7C(STRING_NAME_INPUT), DIALOG_COLOR_WHITE);

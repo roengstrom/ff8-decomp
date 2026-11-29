@@ -19,6 +19,7 @@
 #include "ui/text.h"
 #include "input/gamepad.h"
 #include "psxsdk/libapi.h"
+#include "psxsdk/kernel.h"
 #include "psxsdk/r3000.h"
 #include "gamestate.h"
 
@@ -863,7 +864,7 @@ void closeFileDescriptorWrapper(s32 fd) {
  * @param dirEntry Directory entry buffer for firstfile result.
  * @return 0 if card not ready, otherwise the result of firstfile.
  */
-s32 openCardFirstFile(s32 cardId, char *filename, s32 dirEntry)
+s32 openCardFirstFile(s32 cardId, char *filename, struct DIRENTRY *dirEntry)
 {
     char pathBuf[32];
 
@@ -887,7 +888,7 @@ s32 openCardFirstFile(s32 cardId, char *filename, s32 dirEntry)
  * @param dirEntry Directory entry buffer.
  * @return Result of openCardFirstFile (nonzero on success, 0 on failure).
  */
-s32 openFirstFileRetry(s32 cardId, char *filename, s32 dirEntry)
+s32 openFirstFileRetry(s32 cardId, char *filename, struct DIRENTRY *dirEntry)
 {
     s32 retries = 4;
     s32 result;
@@ -903,7 +904,7 @@ s32 openFirstFileRetry(s32 cardId, char *filename, s32 dirEntry)
 
 
 /** @brief Advance to the next file in the memory card directory listing (PsyQ nextfile wrapper). */
-s32 cardNextFile(s32 *dirEntry)
+s32 cardNextFile(struct DIRENTRY *dirEntry)
 {
     return nextfile(dirEntry);
 }
@@ -920,13 +921,13 @@ s32 cardNextFile(s32 *dirEntry)
  */
 s32 sumCardFileSizes(s32 cardId)
 {
-    s32 dirEntry[10];
+    struct DIRENTRY dirEntry;
     s32 total = 0;
 
-    if (openFirstFileRetry(cardId, "*", dirEntry) != 0) {
+    if (openFirstFileRetry(cardId, "*", &dirEntry) != 0) {
         do {
-            total += ((dirEntry[6] + 0x1FFF) / 0x2000) * 0x2000;
-        } while (cardNextFile(dirEntry) != 0);
+            total += ((dirEntry.size + MEMORY_CARD_BLOCK_SIZE - 1) / MEMORY_CARD_BLOCK_SIZE) * MEMORY_CARD_BLOCK_SIZE;
+        } while (cardNextFile(&dirEntry) != 0);
     }
     return total;
 }
@@ -939,9 +940,9 @@ s32 sumCardFileSizes(s32 cardId)
  * @param filename File name to search for.
  * @return 1 if the file exists, 0 otherwise.
  */
-s32 checkCardFileExists(s32 cardId, s32 filename) {
-    s32 buf[10];
-    return openFirstFileRetry(cardId, filename, buf) != 0;
+s32 checkCardFileExists(s32 cardId, char *filename) {
+    struct DIRENTRY dirEntry;
+    return openFirstFileRetry(cardId, filename, &dirEntry) != 0;
 }
 
 
@@ -1213,7 +1214,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
  * @param offset File offset to write at.
  * @return Bytes written on success, -1 on failure.
  */
-s32 writeCardSector(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
+s32 writeCardSector(s32 cardId, char *filename, void *data, s32 size, s32 offset) {
     s32 fd;
     s32 neg1;
     s32 result;
@@ -1241,7 +1242,7 @@ s32 writeCardSector(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
  * @param offset File offset to seek to before writing.
  * @return File descriptor on success, -1 on failure.
  */
-s32 seekWriteReturnFd(s32 fd, s32 buf, s32 len, s32 offset) {
+s32 seekWriteReturnFd(s32 fd, void *buf, s32 len, s32 offset) {
     s32 result;
     if (lseek(fd, offset, 0) < 0) {
         return -1;
@@ -1268,7 +1269,7 @@ s32 seekWriteReturnFd(s32 fd, s32 buf, s32 len, s32 offset) {
  * @param offset File offset to write at.
  * @return File descriptor on success, -1 on failure.
  */
-s32 writeCardFileSync(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
+s32 writeCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offset) {
     s32 fd;
     s32 result;
 
@@ -1294,7 +1295,7 @@ s32 writeCardFileSync(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) 
  * @param offset File offset to seek to before reading.
  * @return File descriptor on success, -1 on failure.
  */
-s32 seekReadReturnFd(s32 fd, s32 buf, s32 len, s32 offset) {
+s32 seekReadReturnFd(s32 fd, void *buf, s32 len, s32 offset) {
     s32 result;
     if (lseek(fd, offset, 0) < 0) {
         return -1;
@@ -1320,7 +1321,7 @@ s32 seekReadReturnFd(s32 fd, s32 buf, s32 len, s32 offset) {
  * @param offset File offset to read from.
  * @return File descriptor on success, -1 on failure.
  */
-s32 readCardFileSync(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
+s32 readCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offset) {
     s32 fd;
     s32 result;
 
@@ -1352,7 +1353,7 @@ s32 readCardFileSync(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
  * @param offset File offset to read from.
  * @return Bytes read on success, -1 on failure.
  */
-s32 readCardCreate(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
+s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset) {
     s32 fd;
     s32 neg1;
     s32 result;
@@ -1383,14 +1384,14 @@ s32 readCardCreate(s32 cardId, s32 filename, s32 data, s32 size, s32 offset) {
  * @param filename File name parameter.
  * @return 1 if erase succeeded, -1 on failure.
  */
-s32 eraseCardFile(s32 cardId, s32 filename) {
-    s32 buf[8];
+s32 eraseCardFile(s32 cardId, char *filename) {
+    char path[32];
     initCardEventHandlers();
     if (checkCardFileExists(cardId, filename) == 0) {
         return -1;
     }
-    buildCardPath(cardId, filename, (s32)buf);
-    if (erase((s32)buf) != 0) {
+    buildCardPath(cardId, filename, path);
+    if (erase(path) != 0) {
         return 1;
     }
     markCardBusy(cardId);
@@ -1883,8 +1884,8 @@ void renderDisplay(s32 frameCount) {
  * @brief Read the current packet allocation pointer from the active display list buffer.
  * @return The pktAlloc field of the active display list buffer.
  */
-s32 getDisplayListHead(void) {
-    return (s32)g_engine.active->pktAlloc;
+void *getDisplayListHead(void) {
+    return g_engine.active->pktAlloc;
 }
 
 
@@ -1907,16 +1908,16 @@ static u8 *getDisplayListPacketPtr(void) {
  *
  * @param pkt GPU packet pointer to store.
  */
-void storeGpuPacket(u32 pkt) {
+void storeGpuPacket(void *pkt) {
     DisplayListBuf *buf;
-    u32 limit;
+    void *limit;
 
     buf = g_engine.active;
-    buf->pktAlloc = (u8 *)pkt;
-    limit = (u32)g_engine.active->pktLimit;
+    buf->pktAlloc = pkt;
+    limit = g_engine.active->pktLimit;
 
     if (limit < pkt) {
-        if (pkt <= 0x801AFFFFU) {
+        if (pkt <= (void *)0x801AFFFF) {
             printf("WARNING:MesCon required more memory.:%d\n", pkt - limit);
         }
     }
@@ -1950,13 +1951,13 @@ s32 renderBattleDisplayList(s32 *colorTag) {
 
     swapDisplayList();
     buf = g_engine.active;
-    head = (u8 *)getDisplayListHead();
+    head = getDisplayListHead();
     head = drawCountdown(&buf->ot[1], head);
     head = drawSeedRankNotification(&buf->ot[14], head);
     head = transformValueIfActive(&buf->ot[13], head);
     head = drawGauges(&buf->ot[13], head);
     ot = buf->ot;
-    storeGpuPacket((u32)(func_8002BF24(ot, head) + sizeof(buf->ot)));
+    storeGpuPacket(func_8002BF24(ot, head) + sizeof(buf->ot));
 
     setaddr(&ot[17], getaddr(colorTag));
     setaddr(colorTag, ot);
@@ -1984,9 +1985,9 @@ s32 addPrimitive(s32 *prim) {
     GP_SAVE_SCRATCH(savedGp);
 
     ot = g_engine.active->ot;
-    head = (u8 *)getDisplayListHead();
+    head = getDisplayListHead();
     head = func_8002BF24(ot, head);
-    storeGpuPacket((u32)head);
+    storeGpuPacket(head);
 
     setaddr(&ot[17], getaddr(prim));
     setaddr(prim, ot);
