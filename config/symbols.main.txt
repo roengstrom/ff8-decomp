@@ -1558,6 +1558,7 @@ g_vibrationTable = 0x80083878;
 g_resultsDisplay = 0x80083918;
 g_resultsDisplays = 0x80083920;
 g_threadStack = 0x80083938; // size:0x1800
+g_mostRecentSaveBlock = 0x80085148; // size:0x2
 g_ovlCmdQueue = 0x80085168;
 g_gameVersion = 0x80085218;
 g_fieldActors = 0x80085224;
