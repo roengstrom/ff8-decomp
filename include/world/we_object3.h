@@ -5,11 +5,6 @@
 #include "psxsdk/libgpu.h"
 #include "world.h"
 
-/** Fixed RAM staging buffer for streamed records. It has no symbol in the map,
-    so the address is spelled out; the @c Tim cast at the upload call is a real
-    reinterpretation of that buffer, not a type fix. */
-#define WORLD_STAGE_ADDR 0x801E8000
-
 /** One entry of the @c D_800D24A8 descriptor cache: a command descriptor and
     the cell key it was resolved for, kept in most-recently-used order. */
 typedef struct {

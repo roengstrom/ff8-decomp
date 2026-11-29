@@ -2,6 +2,7 @@
 #include "cd.h"
 #include "sound.h"
 #include "field.h"
+#include "memlayout.h"
 #include "world.h"
 #include "gamestate.h"
 #include "world/we_object0.h"
@@ -10,7 +11,7 @@
 #include "world/we_object3.h"
 #include "world/we_object4.h"
 #include "world/we_object7.h"
-#include "world/we_object10.h" // Deliberately not included for matching reasons, original code likely forgot to include this
+#include "world/we_object10.h"
 #include "psxsdk/libapi.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
@@ -22,8 +23,6 @@
 #include "btl_anim.h"
 #include "world/we_object9.h"
 //#include "world/we_object6.h" // Deliberately not included for matching reasons, original code likely forgot to include this
-
-#define WORLD_BLOB_ADDR ((s32 *)0x800E8000)
 
 typedef struct {
     s8 unk0;

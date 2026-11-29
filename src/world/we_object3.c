@@ -1,4 +1,5 @@
 #include "common.h"
+#include "memlayout.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libc.h"
