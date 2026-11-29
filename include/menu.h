@@ -102,7 +102,6 @@ typedef struct {
     /* 0x20 */ s32 dataPtr;       /**< Pointer to item data array */
 } MenuDisplayConfig; /* 0x24 bytes */
 
-// The original sets a RECT's width and height with a single 32-bit store.
 #define setRectWidthHeight(rect, width, height) (*(s32 *)&(rect)->w = (height) << 16 | (width))
 
 /**

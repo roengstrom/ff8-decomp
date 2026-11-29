@@ -160,12 +160,10 @@ static inline u32 linkPacket(u32 head, void *p) {
 /** @brief GP0(E2h) word that turns the texture window off. */
 #define TEXWINDOW_OFF 0xE2000000
 
-// GP0(E2h) word that repeats the w by h tile at (x, y) of the texture page, packed as the SDK's _get_tw packs a RECT.
 #define getTexWindow(x, y, w, h) \
     (0xE2000000 | ((((y) & 0xFF) >> 3) << 15) | ((((x) & 0xFF) >> 3) << 10) | \
      (((~((h) - 1) & 0xFF) >> 3) << 5) | ((~((w) - 1) & 0xFF) >> 3))
 
-// GP0(E1h) word that setDrawTPage writes, for packets that carry it in a word of their own.
 #define getDrawTPage(dfe, dtd, tpage) _get_mode(dfe, dtd, tpage)
 
 /** @brief A sprite that carries its own draw mode and texture window (tag length 7). */
