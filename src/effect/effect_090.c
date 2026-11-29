@@ -3892,10 +3892,10 @@ void func_8019B260(u8 *arg0) {
 }
 
 void func_8019B2B0(u8 *a0) {
-    extern void func_8019A100(u8 *);
+    extern void func_8019A100__b2b0(u8 *) __asm__("func_8019A100");
     extern u8 D_801A5760[];
     u16 v;
-    func_8019A100(D_801A5760);
+    func_8019A100__b2b0(D_801A5760);
     v = --*(u16 *)(a0 + 0x74);
     if ((s16)v > 0) return;
     a0[0x29]++;

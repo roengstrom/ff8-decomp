@@ -8320,9 +8320,9 @@ void func_801A6A28(u8 *arg0) {
 
 void func_801A6A78(u8 *arg0) {
     extern u8 D_801C34E0[];
-    extern void func_801A07F8(u8 *);
+    extern void func_801A07F8__a678(u8 *) __asm__("func_801A07F8");
     u16 temp;
-    func_801A07F8(D_801C34E0);
+    func_801A07F8__a678(D_801C34E0);
     temp = *(u16 *)(arg0 + 0xDC) - 1;
     *(u16 *)(arg0 + 0xDC) = temp;
     if ((temp << 16) <= 0) {
