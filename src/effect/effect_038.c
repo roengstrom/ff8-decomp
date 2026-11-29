@@ -1621,7 +1621,101 @@ void *func_801A37F8(w37f8_Prim *arg0) {
     return (u8 *)self + 0x30;
 }
 
-__asm__(".globl func_801A3940\nfunc_801A3940:\n\t.word 0x00C05021\n\t.word 0x3C06801B\n\t.word 0x00041400\n\t.word 0x00021403\n\t.word 0x000218C0\n\t.word 0x00621823\n\t.word 0x00031900\n\t.word 0x8CC2177C\n\t.word 0x24840190\n\t.word 0x00434821\n\t.word 0x24020002\n\t.word 0xA122006E\n\t.word 0x95430000\n\t.word 0x95460002\n\t.word 0x95470004\n\t.word 0x95480006\n\t.word 0x3C02801B\n\t.word 0xA524003C\n\t.word 0x94441824\n\t.word 0x30630FFF\n\t.word 0x00831021\n\t.word 0x30C60FFF\n\t.word 0xA5220034\n\t.word 0x00861021\n\t.word 0x30E70FFF\n\t.word 0xA5220036\n\t.word 0x00871021\n\t.word 0x31080FFF\n\t.word 0x00882021\n\t.word 0x000318C0\n\t.word 0x00651821\n\t.word 0xA5220038\n\t.word 0xA524003A\n\t.word 0x94620000\n\t.word 0x00000000\n\t.word 0xA5220000\n\t.word 0x94620002\n\t.word 0x000630C0\n\t.word 0xA5220002\n\t.word 0x94620004\n\t.word 0x00C53021\n\t.word 0xA5220004\n\t.word 0x94C20000\n\t.word 0x00000000\n\t.word 0xA5220008\n\t.word 0x94C20002\n\t.word 0x000738C0\n\t.word 0xA522000A\n\t.word 0x94C20004\n\t.word 0x00E53821\n\t.word 0xA522000C\n\t.word 0x94E20000\n\t.word 0x00000000\n\t.word 0xA5220010\n\t.word 0x94E20002\n\t.word 0x000840C0\n\t.word 0xA5220012\n\t.word 0x94E20004\n\t.word 0x01054021\n\t.word 0xA5220014\n\t.word 0x95020000\n\t.word 0x00000000\n\t.word 0xA5220018\n\t.word 0x95020002\n\t.word 0x27BDFFF0\n\t.word 0xA522001A\n\t.word 0x85220000\n\t.word 0x85230008\n\t.word 0x85240010\n\t.word 0x00431021\n\t.word 0x00441021\n\t.word 0x85230018\n\t.word 0x95040004\n\t.word 0x00431021\n\t.word 0x04410002\n\t.word 0xA524001C\n\t.word 0x24420003\n\t.L801A3A74:\n\t.word 0x85230002\n\t.word 0x8524000A\n\t.word 0x00021083\n\t.word 0xA5220020\n\t.word 0x85220012\n\t.word 0x00641821\n\t.word 0x8524001A\n\t.word 0x00621821\n\t.word 0x00641021\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A3AA4:\n\t.word 0x85230004\n\t.word 0x8524000C\n\t.word 0x00021083\n\t.word 0xA5220022\n\t.word 0x85220014\n\t.word 0x00641821\n\t.word 0x8524001C\n\t.word 0x00621821\n\t.word 0x00641021\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A3AD4:\n\t.word 0x00021083\n\t.word 0xA5220024\n\t.word 0x91420008\n\t.word 0x00000000\n\t.word 0xA1220064\n\t.word 0x91420009\n\t.word 0x00000000\n\t.word 0xA1220069\n\t.word 0x9142000C\n\t.word 0x00000000\n\t.word 0xA1220065\n\t.word 0x9142000D\n\t.word 0x91230065\n\t.word 0xA122006A\n\t.word 0x91420010\n\t.word 0x00000000\n\t.word 0xA1220066\n\t.word 0x91420011\n\t.word 0x00000000\n\t.word 0xA122006B\n\t.word 0x91420012\n\t.word 0x00000000\n\t.word 0xA1220067\n\t.word 0x91220064\n\t.word 0x91240066\n\t.word 0x00431021\n\t.word 0x00441021\n\t.word 0x91230067\n\t.word 0x91440013\n\t.word 0x00431021\n\t.word 0x04410002\n\t.word 0xA124006C\n\t.word 0x24420003\n\t.L801A3B58:\n\t.word 0x91230069\n\t.word 0x9124006A\n\t.word 0x00021083\n\t.word 0xA1220068\n\t.word 0x9122006B\n\t.word 0x00641821\n\t.word 0x9124006C\n\t.word 0x00621821\n\t.word 0x00641021\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A3B88:\n\t.word 0x00021083\n\t.word 0xA122006D\n\t.word 0x9542000A\n\t.word 0x00000000\n\t.word 0xA5220032\n\t.word 0x9542000E\n\t.word 0x00000000\n\t.word 0xA5220030\n\t.word 0x91420014\n\t.word 0x00000000\n\t.word 0xA1220028\n\t.word 0x91420015\n\t.word 0x3C046666\n\t.word 0xA1220029\n\t.word 0x91430016\n\t.word 0x24020024\n\t.word 0xA122002B\n\t.word 0xA123002A\n\t.word 0x91430014\n\t.word 0x34846667\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00440018\n\t.word 0x00005810\n\t.word 0x000B1043\n\t.word 0xA122002C\n\t.word 0x91430015\n\t.word 0x00000000\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00440018\n\t.word 0x00005810\n\t.word 0x000B1043\n\t.word 0xA122002D\n\t.word 0x91430016\n\t.word 0x00000000\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00440018\n\t.word 0x2402002C\n\t.word 0xA122002F\n\t.word 0x00005810\n\t.word 0x000B1043\n\t.word 0xA122002E\n\t.word 0x27BD0010\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x304 */
+typedef struct {
+    u16 unk0, unk2, unk4;
+    u16 pad6;
+} func_801A3940_vec;
+
+typedef struct {
+    u16 unk00, unk02, unk04, unk06;
+    u8 unk08, unk09;
+    u16 unk0A;
+    u8 unk0C, unk0D;
+    u16 unk0E;
+    u8 unk10, unk11, unk12, unk13, unk14, unk15, unk16;
+} func_801A3940_arg2;
+
+typedef struct {
+    u16 unk00, unk02, unk04, unk06;
+    u16 unk08, unk0A, unk0C, unk0E;
+    u16 unk10, unk12, unk14, unk16;
+    s16 unk18, unk1A, unk1C;
+    u8 pad1E[2];
+    u16 unk20, unk22, unk24;
+    u8 pad26[2];
+    u8 unk28, unk29, unk2A, unk2B;
+    s8 unk2C, unk2D, unk2E;
+    u8 unk2F;
+    u16 unk30, unk32, unk34, unk36, unk38, unk3A;
+    u16 unk3C;
+    u8 pad3E[0x64 - 0x3E];
+    u8 unk64, unk65, unk66;
+    u8 unk67;
+    s8 unk68;
+    u8 unk69, unk6A, unk6B;
+    u8 unk6C;
+    s8 unk6D;
+    u8 unk6E, pad6F;
+} func_801A3940_state;
+
+extern func_801A3940_state *D_801B177C__3940 __asm__("D_801B177C");
+extern u16 D_801B1824__3940 __asm__("D_801B1824");
+
+void func_801A3940(s16 arg0, func_801A3940_vec *arg1, func_801A3940_arg2 *arg2) {
+    func_801A3940_state *s = &D_801B177C__3940[arg0];
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 base;
+
+    s->unk6E = 2;
+    a = arg2->unk00 & 0xFFF;
+    b = arg2->unk02 & 0xFFF;
+    c = arg2->unk04 & 0xFFF;
+    d = arg2->unk06 & 0xFFF;
+    s->unk3C = arg0 + 0x190;
+    base = D_801B1824__3940;
+    s->unk34 = base + a;
+    s->unk36 = base + b;
+    s->unk38 = base + c;
+    s->unk3A = base + d;
+    s->unk00 = arg1[a].unk0;
+    s->unk02 = arg1[a].unk2;
+    s->unk04 = arg1[a].unk4;
+    s->unk08 = arg1[b].unk0;
+    s->unk0A = arg1[b].unk2;
+    s->unk0C = arg1[b].unk4;
+    s->unk10 = arg1[c].unk0;
+    s->unk12 = arg1[c].unk2;
+    s->unk14 = arg1[c].unk4;
+    s->unk18 = arg1[d].unk0;
+    s->unk1A = arg1[d].unk2;
+    s->unk1C = arg1[d].unk4;
+    s->unk20 = ((s16)s->unk00 + (s16)s->unk08 + (s16)s->unk10 + (s16)s->unk18) / 4;
+    s->unk22 = ((s16)s->unk02 + (s16)s->unk0A + (s16)s->unk12 + (s16)s->unk1A) / 4;
+    s->unk24 = ((s16)s->unk04 + (s16)s->unk0C + (s16)s->unk14 + (s16)s->unk1C) / 4;
+    s->unk64 = arg2->unk08;
+    s->unk69 = arg2->unk09;
+    s->unk65 = arg2->unk0C;
+    s->unk6A = arg2->unk0D;
+    s->unk66 = arg2->unk10;
+    s->unk6B = arg2->unk11;
+    s->unk67 = arg2->unk12;
+    s->unk6C = arg2->unk13;
+    s->unk68 = (s->unk64 + s->unk65 + s->unk66 + s->unk67) / 4;
+    s->unk6D = (s->unk69 + s->unk6A + s->unk6B + s->unk6C) / 4;
+    s->unk32 = arg2->unk0A;
+    s->unk30 = arg2->unk0E;
+    s->unk28 = arg2->unk14;
+    s->unk29 = arg2->unk15;
+    s->unk2A = arg2->unk16;
+    s->unk2B = 0x24;
+    s->unk2C = (s8)((arg2->unk14 * 3) / 5);
+    s->unk2D = (s8)((arg2->unk15 * 3) / 5);
+    s->unk2E = (s8)((arg2->unk16 * 3) / 5);
+    s->unk2F = 0x2C;
+}
 
 typedef struct {
     u16 unk00, unk02, unk04;

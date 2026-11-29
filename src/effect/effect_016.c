@@ -6287,7 +6287,18 @@ s32 func_801AEA04(EffectEntity *arg0) {
 void func_801AEAC4(void) {
 }
 
-__asm__(".globl func_801AEACC\nfunc_801AEACC:\n\t.word 0x3C02801B\n\t.word 0x8C42F214\n\t.word 0x27BDFFE0\n\t.word 0xAFB00018\n\t.word 0xAFBF001C\n\t.word 0x84430040\n\t.word 0x24020001\n\t.word 0x14620011\n\t.word 0x00808021\n\t.word 0x3C05801B\n\t.word 0x24A5E24C\n\t.word 0x3C06801E\n\t.word 0x24C6ABC4\n\t.word 0x24070004\n\t.word 0x2402000F\n\t.word 0xAFA20010\n\t.word 0x0C06B71E\n\t.word 0xAFA00014\n\t.word 0x3C04801E\n\t.word 0x2484AB94\n\t.word 0x3C05801B\n\t.word 0x24A5E818\n\t.word 0x2406008C\n\t.word 0x0C0684DD\n\t.word 0x02003821\n\t.L801AEB30:\n\t.word 0x8FBF001C\n\t.word 0x8FB00018\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+extern u8 D_801DABC4[];
+extern void func_801ADC78__eacc(u8 *, void *, u8 *, s32, s32, void *) __asm__("func_801ADC78");
+extern s32 func_801AE24C__eacc(u8 *) __asm__("func_801AE24C");
+extern void *func_801A1374__eacc(u8 *, void *, s32, u8 *) __asm__("func_801A1374");
+extern void func_801AE818__eacc(u8 *) __asm__("func_801AE818");
+
+void func_801AEACC(u8 *arg0) {
+    if (*(s16 *)((u8 *)D_801AF214 + 0x40) == 1) {
+        func_801ADC78__eacc(arg0, func_801AE24C__eacc, D_801DABC4, 4, 0xF, 0);
+        func_801A1374__eacc(&D_801DAB94, func_801AE818__eacc, 0x8C, arg0);
+    }
+}
 
 extern void func_801AE5C8(u8*);
 extern s32 func_801AEA04(EffectEntity *arg0);
