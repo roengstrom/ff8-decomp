@@ -2049,6 +2049,37 @@ typedef struct {
     s16 unk0, unk2, unk4;
 } w80e0_Vec;
 
+typedef struct {
+    u8 pad01C[0x1C];
+    s16 unk1C, unk1E, unk20;
+    u8 pad022[0x84];
+    u8 *unkA8;
+} w80e0_Out; /* 0xAC */
+
+extern s16 D_801B182A__80e0 __asm__("D_801B182A");
+extern u8 *D_801B1714__80e0 __asm__("D_801B1714");
+extern s32 func_801A8038__80e0(void) __asm__("func_801A8038");
+extern u8 D_801AFB74__80e0[] __asm__("D_801AFB74");
+
+void func_801A80E0(w80e0_Vec *arg0, w80e0_Vec *arg1, u8 *arg2) {
+    w80e0_Out *out;
+    s32 x, y;
+    u8 *owner = D_801B1714__80e0;
+
+    if (*arg2 != 0) return;
+    if (D_801B182A__80e0 >= 12) return;
+    if (rand() & 3) return;
+    D_801B171E++;
+    arg2++;
+    out = func_801A0920(&D_801AFB74__80e0, func_801A8038__80e0, 0xAC, owner);
+    out->unk1C = (arg0->unk0 + arg1->unk0) / 2;
+    out->unk1E = ((arg0->unk2 + arg1->unk2) / 2) - (rand() & 0x1FF);
+    x = arg0->unk4;
+    y = arg1->unk4;
+    out->unkA8 = arg2;
+    out->unk20 = (x + y) / 2;
+}
+
 void func_801A81F4(void) {
 }
 
