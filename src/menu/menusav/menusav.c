@@ -350,6 +350,8 @@ static void func_801EAE4C(void);
 static void func_801E73C0(void);
 static void func_801E73E8(void);
 static void func_801E7408(void);
+void func_801E7428(void);
+void func_801EB928(void);
 static s32 GetHeaderSize(void);
 static MemoryCardFileHeader *GetSaveErrorHeader(void);
 static void ClearSaveMenuBuffer(void);
@@ -370,7 +372,7 @@ static void *SaveFileDrawGilAmount(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot
 static void *SaveFileDrawLevel(void *ot, SPRT *prim, s32 x, s32 y, s32 slot);
 static void *SaveFileDrawPlaytime(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot);
 static void *SaveFileDrawLocationName(void *ot, void *prim, s32 x, s32 y, s32 slot);
-static void *SaveFileDrawBlockNumber(void *ot, void *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawBlockNumber(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot);
 static void *SaveFileDrawLocationBox(void *ot, void *prim, s32 x, s32 y);
 static void *SaveFileDrawBlock(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 block);
 static void *DrawSaveMenuCheckFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
@@ -2323,7 +2325,7 @@ static void *SaveFileDrawPartyLeaderName(void *ot, void *prim, s32 x, s32 y, s32
     return prim;
 }
 
-static void *SaveFileDrawBlockNumber(void *ot, void *prim, s32 x, s32 y, s32 slot) {
+static void *SaveFileDrawBlockNumber(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot) {
     u8 buf[16];
     s32 tx;
 
@@ -2412,9 +2414,9 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6754); /* 0xB0 */
  * @param a0 X position for rendering
  * @param a1 Y position for rendering
  */
-void func_801E6804(s32 a0, s32 a1) {
+void *func_801E6804(void *a0, void *a1) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING);
-    func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
+    return func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
 /**
@@ -2422,9 +2424,9 @@ void func_801E6804(s32 a0, s32 a1) {
  * @param a0 X position for rendering
  * @param a1 Y position for rendering
  */
-void func_801E6860(s32 a0, s32 a1) {
+void *func_801E6860(void *a0, void *a1) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING_COMPLETE);
-    func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
+    return func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
 /**
@@ -2432,9 +2434,9 @@ void func_801E6860(s32 a0, s32 a1) {
  * @param a0 X position for rendering
  * @param a1 Y position for rendering
  */
-void func_801E68BC(s32 a0, s32 a1) {
+void *func_801E68BC(void *a0, void *a1) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMAT_FAILED);
-    func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
+    return func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
 }
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6918); /* 0x168 */
@@ -3009,7 +3011,7 @@ loop_1:
             ((func_801E7BE8_D_801D1000 *)0x801D1000)->unk3 = 7;
             copyString(((func_801E7BE8_D_801D1000 *)0x801D1000)->unk4, D_80056260);
             func_801EB00C(1, arg0->unk3C << 4, 1, 0x36);
-            temp_v0 = writeCardSector(arg0->unk3C << 4, D_8005624C, 0x801D1000, temp_s0, 0);
+            temp_v0 = writeCardSector(arg0->unk3C << 4, D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR, temp_s0, 0);
             var_s3 -= temp_v0;
             if (temp_v0 != temp_s0) {
                 func_801EB054(1, arg0->unk3C << 4);
@@ -3018,7 +3020,7 @@ loop_1:
             }
             var_s5 += temp_v0;
         }
-        if (writeCardSector(arg0->unk3C << 4, D_8005624C, var_s5 + 0x801D1800, var_s3, var_s5) != var_s3) {
+        if (writeCardSector(arg0->unk3C << 4, D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR + 0x800 + var_s5, var_s3, var_s5) != var_s3) {
             func_801EB054(1, arg0->unk3C << 4);
             var_v0 = 0x1D;
             goto loop_1;
@@ -3026,12 +3028,12 @@ loop_1:
         if (arg0->unk4B == 2) {
             var_s3_2 = 0x80;
             temp_s0_2 = GetHeaderSize() - 0x80;
-            if (writeCardSector(arg0->unk3C << 4, D_8005624C, 0x801D1880, temp_s0_2, var_s3_2) != temp_s0_2) {
+            if (writeCardSector(arg0->unk3C << 4, D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR + 0x880, temp_s0_2, var_s3_2) != temp_s0_2) {
                 func_801EB054(1, arg0->unk3C << 4);
                 var_v0 = 0x1D;
                 goto loop_1;
             }
-            temp_s0_3 = writeCardSector(arg0->unk3C << 4, D_8005624C, 0x801D1800, 0x80, 0);
+            temp_s0_3 = writeCardSector(arg0->unk3C << 4, D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR + 0x800, 0x80, 0);
             func_801EB054(1, arg0->unk3C << 4);
             if (temp_s0_3 != var_s3_2) {
                 var_v0 = 0x1D;
@@ -3821,9 +3823,9 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E9988); /* 0xA8 */
  * @param a2 String pointer (null to skip rendering).
  * @return Render result from func_801F4274, or a1 if a2 is null.
  */
-s32 func_801E9A30(s32 a0, s32 a1, s32 a2) {
-    s32 s0 = a1;
-    if (a2 != 0) {
+void *func_801E9A30(void *a0, void *a1, u8 *a2) {
+    void *s0 = a1;
+    if (a2 != NULL) {
         s32 v0 = measureMessage(a2);
         v0 = func_801F7394((u32)v0 >> 16);
         s0 = func_801F4274(a0, s0, a2, 0xC0, (u32)(0xD8 - v0) >> 1, 0x1000);
