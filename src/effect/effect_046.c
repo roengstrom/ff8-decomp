@@ -3684,7 +3684,43 @@ void func_801A78EC(u8 *arg0) {
     func_800B36B8(0x58);
 }
 
-__asm__(".globl func_801A7A0C\nfunc_801A7A0C:\n\t.word 0x8C820000\n\t.word 0x00000000\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420003\n\t.L801A7A20:\n\t.word 0x00021083\n\t.word 0x00021080\n\t.word 0x00822021\n\t.word 0x2484001C\n\t.word 0x8C870000\n\t.word 0x24840004\n\t.word 0x18E00013\n\t.word 0x00003021\n\t.word 0x24830020\n\t.L801A7A44:\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0x24C60001\n\t.word 0xAC820000\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0x24840024\n\t.word 0xAC62FFF8\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0xAC62FFFC\n\t.word 0x8CA20000\n\t.word 0x24A50004\n\t.word 0xAC620000\n\t.word 0x00C7102A\n\t.word 0x1440FFF0\n\t.word 0x24630024\n\t.L801A7A88:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+void func_801A7A0C(s32 *arg0, s32 *arg1) {
+    s32 *dst;
+    register s32 *src asm("$5");
+    register s32 *sec asm("$3");
+    register s32 count asm("$7");
+    register s32 i asm("$6");
+    s32 v;
+
+    v = *arg0;
+    if (v < 0) {
+        v += 3;
+    }
+    dst = (s32 *)((u8 *)arg0 + (v >> 2) * 4);
+    __asm__ volatile("" : "+r"(dst));
+    dst = (s32 *)((u8 *)dst + 28);
+    __asm__ volatile("" : "+r"(dst));
+    count = dst[0];
+    dst = (s32 *)((u8 *)dst + 4);
+    __asm__ volatile("" : "+r"(dst));
+    i = 0;
+    if (count > 0) {
+        sec = (s32 *)((u8 *)dst + 32);
+        do {
+            *dst = *src;
+            src++;
+            i++;
+            *(sec - 2) = *src;
+            src++;
+            dst = (s32 *)((u8 *)dst + 36);
+            *(sec - 1) = *src;
+            src++;
+            *sec = *src;
+            src++;
+            sec = (s32 *)((u8 *)sec + 36);
+        } while (i < count);
+    }
+}
 
 extern void func_800BB140(s16 *, s16, s16);
 
