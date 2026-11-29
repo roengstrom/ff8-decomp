@@ -2754,7 +2754,29 @@ void func_801980A4(u8 *arg0) {
     func_801977B0(arg0 + 0x94, &func_80196F68, &sp10);
 }
 
-__asm__(".globl func_80198108\nfunc_80198108:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0xAFBF0024\n\t.word 0x8E020074\n\t.word 0x00000000\n\t.word 0x8C440024\n\t.word 0x00000000\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x24840003\n\t.L80198134:\n\t.word 0x00042083\n\t.word 0x00042080\n\t.word 0x00442021\n\t.word 0x27A50010\n\t.word 0x24027FFF\n\t.word 0xA7A20014\n\t.word 0xA7A20012\n\t.word 0xA7A20010\n\t.word 0x24028001\n\t.word 0xA7A2001A\n\t.word 0xA7A20018\n\t.word 0x0C0657A1\n\t.word 0xA7A20016\n\t.word 0x2604001C\n\t.word 0x0C065AFE\n\t.word 0x27A50010\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern void func_80195E84__98108(u8 *, s16 *) __asm__("func_80195E84");
+extern void func_80196BF8__98108(u8 *, s16 *) __asm__("func_80196BF8");
+
+void func_80198108(u8 *arg0) {
+    register u8 *s asm("$16") = arg0;
+    s16 bounds[6];
+    u8 *model;
+    s32 v;
+
+    model = *(u8 **)(s + 0x74);
+    v = *(s32 *)(model + 0x24);
+    if (v < 0) {
+        v += 3;
+    }
+    bounds[2] = 0x7FFF;
+    bounds[1] = 0x7FFF;
+    bounds[0] = 0x7FFF;
+    bounds[5] = -0x7FFF;
+    bounds[4] = -0x7FFF;
+    bounds[3] = -0x7FFF;
+    func_80195E84__98108(model + (v >> 2) * 4, bounds);
+    func_80196BF8__98108(s + 0x1C, bounds);
+}
 
 extern void *D_8019DADC;
 extern u8 D_8019E1DC[];

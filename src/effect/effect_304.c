@@ -1857,7 +1857,24 @@ s32 func_801A3150(func_801A3150_ent *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A3264\nfunc_801A3264:\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0x88820013\n\t.word 0x98820010\n\t.word 0x88830017\n\t.word 0x98830014\n\t.word 0xABA20013\n\t.word 0xBBA20010\n\t.word 0xABA30017\n\t.word 0xBBA30014\n\t.word 0x3C02801D\n\t.word 0x2403FF80\n\t.word 0x3C05801A\n\t.word 0x24840018\n\t.word 0x24A52274\n\t.word 0x8C4208C0\n\t.word 0x27A60010\n\t.word 0xAFA30018\n\t.word 0x24421558\n\t.word 0x0C068AB1\n\t.word 0xAFA2001C\n\t.word 0x2C420001\n\t.word 0x8FBF0020\n\t.word 0x00021040\n\t.word 0x03E00008\n\t.word 0x27BD0028"); /* 0x68 */
+typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8_3264;
+typedef struct {
+    /* 0x00 */ u8 data[8];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} func_801A3264_Req;
+extern void *D_801D08C0;
+extern s32 func_801A2AC4__3264(u8 *, void *, func_801A3264_Req *) __asm__("func_801A2AC4");
+extern void func_801A2274(void);
+
+u32 func_801A3264(u8 *arg0) {
+    func_801A3264_Req req;
+
+    *(Unaligned8_3264 *)req.data = *(Unaligned8_3264 *)(arg0 + 0x10);
+    req.unk08 = -0x80;
+    req.unk0C = (s32)D_801D08C0 + 0x1558;
+    return (func_801A2AC4__3264(arg0 + 0x18, func_801A2274, &req) == 0) * 2;
+}
 
 typedef struct {
     u8 pad0[0xC];
@@ -1917,7 +1934,6 @@ extern u8 D_801A6EC4[];
 extern u8 D_801A7068[];
 extern u8 D_801D08A8[];
 extern void *D_801D089C;
-extern void *D_801D08C0;
 extern u8 D_801A7078[];
 extern s32 func_801A3EE0;
 
