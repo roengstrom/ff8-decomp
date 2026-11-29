@@ -80,7 +80,7 @@ extern u8 D_801CEC2C[];
 extern u8 D_801CEC3C[];
 extern u8 D_801D013C[];
 extern void *func_80190DB4__c097(void *, void *, s32, void *) __asm__("func_80190DB4");
-extern void func_801A0148(void);
+extern s32 func_801A0148(EffectEntity *entity);
 
 
 void *func_80190000(EffectAnimSet *animSet) {
@@ -7166,4 +7166,66 @@ void func_801A0124(UnkStruct29b *arg0) {
 void func_801A0140(void) {
 }
 
-__asm__(".globl func_801A0148\nfunc_801A0148:\n\t.word 0x27BDFFB8\n\t.word 0xAFB00040\n\t.word 0x00808021\n\t.word 0x27A70010\n\t.word 0x3C02801A\n\t.word 0x24460510\n\t.word 0x24C80020\n\t.word 0xAFBF0044\n\t.L801A0168:\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0x3C041F80\n\t.word 0x348402E0\n\t.word 0x3C02800F\n\t.word 0x244702C8\n\t.word 0x8CE30000\n\t.word 0x8CE50004\n\t.word 0x8CE60008\n\t.word 0xAC830000\n\t.word 0xAC850004\n\t.word 0xAC860008\n\t.word 0x8CE3000C\n\t.word 0x8CE50010\n\t.word 0x8CE60014\n\t.word 0xAC83000C\n\t.word 0xAC850010\n\t.word 0xAC860014\n\t.word 0x8CE30018\n\t.word 0x8CE5001C\n\t.word 0xAC830018\n\t.word 0xAC85001C\n\t.word 0x3C02801D\n\t.word 0xAC449D78\n\t.word 0x9602005C\n\t.word 0x3C03801D\n\t.word 0x30420001\n\t.word 0x10400009\n\t.word 0xAC649D74\n\t.word 0x3C02801D\n\t.word 0x8C43A8F4\n\t.word 0x3C02801D\n\t.word 0xAC43A8EC\n\t.word 0x3C02801D\n\t.word 0x8C43A8FC\n\t.word 0x08068095\n\t.word 0x3C02801D\n\t.L801A0238:\n\t.word 0x3C02801D\n\t.word 0x8C43A8F8\n\t.word 0x3C02801D\n\t.word 0xAC43A8EC\n\t.word 0x3C02801D\n\t.word 0x8C43A900\n\t.word 0x3C02801D\n\t.L801A0254:\n\t.word 0xAC43A8F0\n\t.word 0x0C064441\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x00021080\n\t.word 0x03A21021\n\t.word 0x8C420010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02002021\n\t.word 0x3C04801D\n\t.word 0x2484AB4C\n\t.word 0x3C02801D\n\t.word 0xA440A0DC\n\t.word 0x3C02801D\n\t.word 0xA600005E\n\t.word 0x0C02CADA\n\t.word 0xA440A0DE\n\t.word 0x3C04801D\n\t.word 0x9603005E\n\t.word 0x2484A0BC\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801D\n\t.word 0x9603005E\n\t.word 0x24849F6C\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801D\n\t.word 0x9603005E\n\t.word 0x2484EC2C\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801D\n\t.word 0x9603005E\n\t.word 0x2484A8DC\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801D\n\t.word 0x9603005E\n\t.word 0x2484013C\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x3C04801D\n\t.word 0x9603005E\n\t.word 0x2484EADC\n\t.word 0x00621821\n\t.word 0x0C02CADA\n\t.word 0xA603005E\n\t.word 0x9603005E\n\t.word 0x9604005C\n\t.word 0x00621821\n\t.word 0x96020024\n\t.word 0xA603005E\n\t.word 0x96030026\n\t.word 0x24840001\n\t.word 0xA604005C\n\t.word 0x24420001\n\t.word 0x30630001\n\t.word 0x10600009\n\t.word 0xA6020024\n\t.word 0x92020028\n\t.word 0x00000000\n\t.word 0x14400006\n\t.word 0x00001021\n\t.word 0x0C064363\n\t.word 0x02002021\n\t.word 0x080680E1\n\t.word 0x24020002\n\t.L801A0380:\n\t.word 0x00001021\n\t.L801A0384:\n\t.word 0x8FBF0044\n\t.word 0x8FB00040\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x250 */
+#define EFFECT_SCRATCHPAD ((MATRIX *)EFFECT_SCRATCH_MATRIX)
+#define EFFECT_FRAME_ODD 0x1
+
+extern s32 pool_helper__func_801A0148(void *pool) __asm__("func_800B2B68");
+extern u8 *g_viewPtr__func_801A0148 __asm__("D_801C9D78");
+extern MATRIX *g_viewMat__func_801A0148 __asm__("D_801C9D74");
+extern void *g_dstA__func_801A0148 __asm__("D_801CA8EC");
+extern void *g_dstB__func_801A0148 __asm__("D_801CA8F0");
+extern void *g_srcEven__func_801A0148 __asm__("D_801CA8F4");
+extern void **g_srcOddA__func_801A0148 __asm__("D_801CA8FC");
+extern void *g_srcOddB__func_801A0148 __asm__("D_801CA8F8");
+extern void *g_srcOddC__func_801A0148 __asm__("D_801CA900");
+extern u16 g_flag__func_801A0148 __asm__("D_801CA0DC");
+extern u16 g_flag2__func_801A0148[] __asm__("D_801CA0DE");
+extern u8 g_pool0__func_801A0148[] __asm__("D_801CAB4C");
+extern u8 g_pool1__func_801A0148[] __asm__("D_801CA0BC");
+extern u8 g_pool2__func_801A0148[] __asm__("D_801C9F6C");
+extern u8 g_pool3__func_801A0148[] __asm__("D_801CEC2C");
+extern u8 g_pool4__func_801A0148[] __asm__("D_801CA8DC");
+extern u8 g_pool5__func_801A0148[] __asm__("D_801D013C");
+extern u8 g_pool6__func_801A0148[] __asm__("D_801CEADC");
+extern void func_80191104(EffectEntity *entity) __asm__("func_80191104");
+extern void func_80190D8C(u8 *arg0) __asm__("func_80190D8C");
+
+typedef struct { EffectHandler handlers[11]; } func_801A0148_table;
+extern func_801A0148_table g_table__func_801A0148 __asm__("D_801A0510");
+
+s32 func_801A0148(EffectEntity *entity) {
+    func_801A0148_table table = g_table__func_801A0148;
+    MATRIX *view = EFFECT_SCRATCHPAD;
+
+    *view = D_800F02C8;
+    g_viewPtr__func_801A0148 = (u8 *)view;
+    g_viewMat__func_801A0148 = view;
+    if (entity->unk05C & EFFECT_FRAME_ODD) {
+        g_dstA__func_801A0148 = g_srcEven__func_801A0148;
+        g_dstB__func_801A0148 = g_srcOddA__func_801A0148;
+    } else {
+        g_dstA__func_801A0148 = g_srcOddB__func_801A0148;
+        g_dstB__func_801A0148 = g_srcOddC__func_801A0148;
+    }
+    func_80191104(entity);
+    table.handlers[entity->pc](entity);
+    g_flag__func_801A0148 = 0;
+    entity->unk05E = 0;
+    g_flag2__func_801A0148[0] = 0;
+    entity->unk05E += pool_helper__func_801A0148(g_pool0__func_801A0148);
+    entity->unk05E += pool_helper__func_801A0148(g_pool1__func_801A0148);
+    entity->unk05E += pool_helper__func_801A0148(g_pool2__func_801A0148);
+    entity->unk05E += pool_helper__func_801A0148(g_pool3__func_801A0148);
+    entity->unk05E += pool_helper__func_801A0148(g_pool4__func_801A0148);
+    entity->unk05E += pool_helper__func_801A0148(g_pool5__func_801A0148);
+    entity->unk05E += pool_helper__func_801A0148(g_pool6__func_801A0148);
+    entity->unk05C++;
+    entity->unk024++;
+    if (entity->flags & EFFECT_FLAG_STOP) {
+        if (entity->wait == 0) {
+            func_80190D8C((u8 *)entity);
+            return 2;
+        }
+    }
+    return 0;
+}
