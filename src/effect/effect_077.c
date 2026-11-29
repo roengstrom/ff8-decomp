@@ -747,7 +747,52 @@ block_return:
     return (s32)var_v1;
 }
 
-__asm__(".globl func_801A1384\nfunc_801A1384:\n\t.word 0x24040002\n\t.word 0x3C02801C\n\t.word 0x3C03801C\n\t.word 0x8C42742C\n\t.word 0x24657DBC\n\t.word 0x94430012\n\t.word 0x00A41021\n\t.L801A13A0:\n\t.word 0x94420000\n\t.word 0x00000000\n\t.word 0x10430015\n\t.word 0x00000000\n\t.word 0x24840002\n\t.word 0x28820080\n\t.word 0x1440FFF9\n\t.word 0x00A41021\n\t.word 0x24040002\n\t.L801A13C4:\n\t.word 0x00A41021\n\t.word 0x94420000\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801C\n\t.word 0x24840002\n\t.word 0x28820080\n\t.word 0x1440FFF8\n\t.word 0x3C02801C\n\t.word 0x2404007E\n\t.L801A13EC:\n\t.word 0x8C42742C\n\t.word 0x00000000\n\t.word 0x94430012\n\t.word 0x00A41021\n\t.word 0xA4430000\n\t.L801A1400:\n\t.word 0x00042100\n\t.word 0x3C02801C\n\t.word 0x244375BC\n\t.word 0x03E00008\n\t.word 0x00831021"); /* 0x90 */
+extern u8 *D_801C742C__c801A1384 __asm__("D_801C742C");
+extern u16 D_801C7DBC__c801A1384[] __asm__("D_801C7DBC");
+extern u8 D_801C75BC__c801A1384[] __asm__("D_801C75BC");
+u8 *func_801A1384__impl(void) __asm__("func_801A1384");
+u8 *func_801A1384__impl(void) {
+    register s32 i asm("$4");
+    register u8 *base asm("$5");
+    register u8 *state asm("$2");
+    register s32 key asm("$3");
+    register u8 *out asm("$3");
+    register u8 *ret asm("$2");
+
+    i = 2;
+    __asm__ volatile("" : "+r"(i));
+    __asm__ volatile("lui $2,%%hi(D_801C742C)\n\t"
+                     "lui $3,%%hi(D_801C7DBC)\n\t"
+                     "lw $2,%%lo(D_801C742C)($2)\n\t"
+                     "addiu $5,$3,%%lo(D_801C7DBC)"
+                     : : : "$2", "$3", "$5");
+    key = *(u16 *)(state + 0x12);
+    while (1) {
+        if (*(u16 *)(base + i) == key) goto done;
+        i += 2;
+        if (i >= 128) {
+            i = 2;
+            break;
+        }
+    }
+    while (1) {
+        if (*(u16 *)(base + i) == 0) break;
+        i += 2;
+        if (i >= 128) {
+            i = 126;
+            break;
+        }
+    }
+    key = *(u16 *)((u8 *)D_801C742C__c801A1384 + 0x12);
+    *(u16 *)(base + i) = key;
+    __asm__ volatile("" : "+r"(base));
+done:
+    i <<= 4;
+    __asm__ volatile("" : "+r"(i));
+    __asm__ volatile("lui $2,%%hi(D_801C75BC)\n\taddiu $3,$2,%%lo(D_801C75BC)" : : : "$2", "$3");
+    ret = (u8 *)((u32)i + (u32)out);
+    return ret;
+}
 
 void *func_801A1414(s32 arg0) {
     extern u8 *func_801A123C__1414(s32) __asm__("func_801A123C");
