@@ -880,7 +880,45 @@ __asm__(".globl func_801A5B24\nfunc_801A5B24:\n\t.word 0x00805821\n\t.word 0x340
 
 __asm__(".globl func_801A5CA4\nfunc_801A5CA4:\n\t.word 0x27BDFFC0\n\t.word 0xAFB70034\n\t.word 0x0080B821\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0xAFB30024\n\t.word 0x00009821\n\t.word 0xAFBF0038\n\t.word 0xAFB60030\n\t.word 0xAFB5002C\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x8EF20004\n\t.word 0x8EE20000\n\t.word 0x8E560000\n\t.word 0x26520004\n\t.word 0x1AC00044\n\t.word 0x24550010\n\t.L801A5CF0:\n\t.word 0x8E420000\n\t.word 0x26520004\n\t.word 0x00008021\n\t.word 0x8EE30004\n\t.word 0x8E840004\n\t.word 0x00621821\n\t.word 0xAFA30010\n\t.word 0xAFA40014\n\t.word 0x84710000\n\t.word 0x24630002\n\t.word 0x1A200023\n\t.word 0xAFA30010\n\t.L801A5D20:\n\t.word 0x8FA20010\n\t.word 0x00000000\n\t.word 0x84430000\n\t.word 0x24420002\n\t.word 0xAFA20010\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021100\n\t.word 0x02A21021\n\t.word 0x24420010\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x27A40010\n\t.word 0x27A50014\n\t.word 0x0C06978B\n\t.word 0x02803021\n\t.word 0x26100001\n\t.word 0x0211102A\n\t.word 0x1440FFDF\n\t.word 0x00000000\n\t.L801A5DA8:\n\t.word 0x02802021\n\t.word 0x26730001\n\t.word 0x8FA30010\n\t.word 0x2402FFFC\n\t.word 0x24630003\n\t.word 0x00621824\n\t.word 0x24620004\n\t.word 0xAFA20010\n\t.word 0x94650004\n\t.word 0x24620006\n\t.word 0xAFA20010\n\t.word 0xA685000C\n\t.word 0x94620006\n\t.word 0x2463000C\n\t.word 0xAFA30010\n\t.word 0xAE830000\n\t.word 0x0C0696C9\n\t.word 0xA682000E\n\t.word 0x0276102A\n\t.word 0x1440FFBE\n\t.word 0x00000000\n\t.L801A5DFC:\n\t.word 0x8FBF0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x188 */
 
-__asm__(".globl func_801A5E2C\nfunc_801A5E2C:\n\t.word 0x2402FFFF\n\t.word 0x8C860000\n\t.word 0x8CA70000\n\t.word 0x84C30000\n\t.word 0x00000000\n\t.word 0x2463FFFF\n\t.word 0x1062001B\n\t.word 0x24C60002\n\t.L801A5E4C:\n\t.word 0x94CC0000\n\t.word 0x94CD0002\n\t.word 0x00000000\n\t.word 0x000D6C00\n\t.word 0x018D6025\n\t.word 0x94CD0004\n\t.word 0x488C0000\n\t.word 0x488D0800\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x24C60006\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4AA80428\n\t.word 0x4808C800\n\t.word 0x480CD000\n\t.word 0x00000000\n\t.word 0x010C4020\n\t.word 0x480CD800\n\t.word 0x00000000\n\t.word 0x010C4020\n\t.word 0xACE80000\n\t.word 0x2463FFFF\n\t.word 0x1462FFE7\n\t.word 0x24E70004\n\t.L801A5EB4:\n\t.word 0xAC860000\n\t.word 0x03E00008\n\t.word 0xACA70000"); /* 0x94 */
+#define gte_ldsv0_pipe(p) __asm__ volatile ( \
+    "lhu $t4, 0(%0); lhu $t5, 2(%0); nop;" \
+    "sll $t5, $t5, 16; or $t4, $t4, $t5;" \
+    "lhu $t5, 4(%0); mtc2 $t4, $0; mtc2 $t5, $1" \
+    : : "r"(p) : "$9", "$10")
+#define gte_rtv0() __asm__ volatile ("nop; nop; .word 0x4A480012" : : )
+#define gte_sqr12() __asm__ volatile ("nop; nop; .word 0x4AA80428" : : )
+#define gte_sum3(out) __asm__ volatile ( \
+    "mfc2 %0, $25; mfc2 $t4, $26; nop; add %0, %0, $t4;" \
+    "mfc2 $t4, $27; nop; add %0, %0, $t4" : "=r"(out) : : "$9")
+
+void func_801A5E2C(s16 **srcp, s32 **dstp) {
+    register s16 *src asm("a2");
+    register s32 *dst asm("a3");
+    register s32 n asm("v1");
+    register s32 lim asm("v0");
+    register s32 sum asm("t0");
+
+    src = *srcp;
+    dst = *dstp;
+    lim = -1;
+    n = *(s16 *)src - 1;
+    src += 1;
+    if (n != lim) {
+        do {
+            gte_ldsv0_pipe(src);
+            gte_rtv0();
+            src += 3;
+            gte_sqr12();
+            gte_sum3(sum);
+            *dst = sum;
+            __asm__ volatile("" ::: "memory");
+            n--;
+            dst++;
+        } while (n != lim);
+    }
+    *srcp = src;
+    *dstp = dst;
+}
 
 s32 func_801A5EC0(u8 *arg0, void *arg1, s32 arg2) {
     extern s32 D_800F085C__f5ec0 __asm__("D_800F085C");
