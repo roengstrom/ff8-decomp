@@ -772,7 +772,41 @@ noAnimKey:
     return frames - pose[1];
 }
 
-__asm__(".globl func_801A6408\nfunc_801A6408:\n\t.word 0x3C0700FF\n\t.word 0x3C03801B\n\t.word 0x8C651358\n\t.word 0x34E7FFFF\n\t.word 0x24A20018\n\t.word 0xAC621358\n\t.word 0x24020140\n\t.word 0xA4A20014\n\t.word 0xA4A2000C\n\t.word 0x240200D8\n\t.word 0xA4A20016\n\t.word 0xA4A20012\n\t.word 0x24020005\n\t.word 0xA0A20003\n\t.word 0x2402002A\n\t.word 0xACA40004\n\t.word 0xA0A20007\n\t.word 0x3C028010\n\t.word 0x8C44A5E8\n\t.word 0x8CA30000\n\t.word 0x3C06FF00\n\t.word 0xA4A00008\n\t.word 0xA4A00010\n\t.word 0xA4A0000E\n\t.word 0xA4A0000A\n\t.word 0x8C820020\n\t.word 0x00661824\n\t.word 0x00471024\n\t.word 0x00621825\n\t.word 0xACA30000\n\t.word 0x8C820020\n\t.word 0x00A72824\n\t.word 0x00461024\n\t.word 0x00451025\n\t.word 0x03E00008\n\t.word 0xAC820020"); /* 0x90 */
+typedef union {
+    u32 word;
+    u8 bytes[4];
+} w6408_Word;
+
+typedef struct {
+    w6408_Word unk0;
+    w6408_Word unk4;
+    u16 unk8, unkA, unkC, unkE, unk10, unk12, unk14, unk16;
+} w6408_Prim;
+
+extern w6408_Prim *D_801B1358__a6408 __asm__("D_801B1358");
+extern u32 *D_800FA5E8__a6408 __asm__("D_800FA5E8");
+
+void func_801A6408(s32 arg0) {
+    w6408_Prim *prim;
+    u32 *ot;
+
+    prim = D_801B1358__a6408;
+    D_801B1358__a6408 = prim + 1;
+    prim->unk14 = 0x140;
+    prim->unkC = 0x140;
+    prim->unk16 = 0xD8;
+    prim->unk12 = 0xD8;
+    prim->unk0.bytes[3] = 5;
+    prim->unk4.word = (u32)arg0;
+    prim->unk4.bytes[3] = 0x2A;
+    prim->unk8 = 0;
+    prim->unk10 = 0;
+    prim->unkE = 0;
+    prim->unkA = 0;
+    ot = D_800FA5E8__a6408;
+    prim->unk0.word = (prim->unk0.word & 0xFF000000) | (ot[8] & 0xFFFFFF);
+    ot[8] = (ot[8] & 0xFF000000) | ((u32)prim & 0xFFFFFF);
+}
 
 extern void *D_801B1358__6498 __asm__("D_801B1358");
 extern void *D_800FA5E8__6498 __asm__("D_800FA5E8");
