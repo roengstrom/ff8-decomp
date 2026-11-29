@@ -45,7 +45,96 @@ u8 *func_801A0000(u8 *arg0) {
     return D_801D63B0;
 }
 
-__asm__(".globl func_801A00F4\nfunc_801A00F4:\n\t.word 0x27BDFFA8\n\t.word 0xAFB1004C\n\t.word 0x00808821\n\t.word 0x27A40010\n\t.word 0xAFBF0050\n\t.word 0xAFB00048\n\t.word 0x9622001C\n\t.word 0x27B00018\n\t.word 0xA7A00012\n\t.word 0xA7A20010\n\t.word 0x96220020\n\t.word 0x02002821\n\t.word 0x0C0103F9\n\t.word 0xA7A20014\n\t.word 0x86220010\n\t.word 0x00000000\n\t.word 0xAFA2002C\n\t.word 0x86220012\n\t.word 0x00000000\n\t.word 0xAFA20030\n\t.word 0x86220014\n\t.word 0x02002021\n\t.word 0xAFA20034\n\t.word 0x8622001A\n\t.word 0x27A50038\n\t.word 0xAFA20040\n\t.word 0xAFA2003C\n\t.word 0x0C010159\n\t.word 0xAFA20038\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x02002821\n\t.word 0x0C00FF09\n\t.word 0x02003021\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x0C02CDA6\n\t.word 0x24040058\n\t.word 0x3C04801D\n\t.word 0x86230018\n\t.word 0x24846314\n\t.word 0x00031880\n\t.word 0x00641821\n\t.word 0x8C630000\n\t.word 0x00402021\n\t.word 0xAC80001C\n\t.word 0xAC830000\n\t.word 0x8622000E\n\t.word 0x8623000C\n\t.word 0x2442FFF8\n\t.word 0x0062182A\n\t.word 0x1460000D\n\t.word 0x24060002\n\t.word 0xA080000A\n\t.word 0xA0800009\n\t.word 0xA0800008\n\t.word 0x8622000C\n\t.word 0x8623000E\n\t.word 0x24420008\n\t.word 0x00431023\n\t.word 0x8C83001C\n\t.word 0x00021240\n\t.word 0xAC82000C\n\t.word 0x346300C3\n\t.word 0xAC83001C\n\t.L801A0200:\n\t.word 0x3C10801D\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x8E0771E4\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0x24040058\n\t.word 0x0C02CDAE\n\t.word 0xAE0271E4\n\t.word 0x3C02800F\n\t.word 0x8C42EC5C\n\t.word 0x00000000\n\t.word 0x30420201\n\t.word 0x14400022\n\t.word 0x00001021\n\t.word 0x3C0638E3\n\t.word 0x34C68E39\n\t.word 0x9629000C\n\t.word 0x8623000E\n\t.word 0x96280016\n\t.word 0x25290001\n\t.word 0x00091400\n\t.word 0x00021403\n\t.word 0x0043102A\n\t.word 0x38420001\n\t.word 0x00021040\n\t.word 0x00083C00\n\t.word 0x00072C03\n\t.word 0x01002021\n\t.word 0x00A60018\n\t.word 0x96230012\n\t.word 0x9625001E\n\t.word 0x96260022\n\t.word 0x00073FC3\n\t.word 0xA629000C\n\t.word 0x00641821\n\t.word 0xA6230012\n\t.word 0x9623001C\n\t.word 0x96240020\n\t.word 0x00651821\n\t.word 0x00862021\n\t.word 0xA623001C\n\t.word 0xA6240020\n\t.word 0x00005010\n\t.word 0x000A1843\n\t.word 0x00671823\n\t.word 0x01034023\n\t.word 0xA6280016\n\t.L801A02C0:\n\t.word 0x8FBF0050\n\t.word 0x8FB1004C\n\t.word 0x8FB00048\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x1E4 */
+typedef struct {
+    /* 0x0C */ u8 pad000[0xC];
+    /* 0x0C */ u16 unkC;
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ u16 unk16;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ u16 unk1C;
+    /* 0x1E */ u16 unk1E;
+    /* 0x20 */ u16 unk20;
+    /* 0x22 */ u16 unk22;
+} func_801A00F4_Arg;
+
+typedef struct {
+    /* 0x00 */ s32 *dispatch;
+    /* 0x04 */ u8 pad004[4];
+    /* 0x08 */ u8 bgR;
+    /* 0x09 */ u8 bgG;
+    /* 0x0A */ u8 bgB;
+    /* 0x0B */ u8 pad00B;
+    /* 0x0C */ s32 depth;
+    /* 0x10 */ u8 pad010[0xC];
+    /* 0x1C */ s32 flags;
+} func_801A00F4_Prim;
+
+typedef struct {
+    /* 0x00 */ u8 pad000[0x44];
+    /* 0x44 */ u32 ot[1];
+} func_801A00F4_Gfx;
+
+extern func_801A00F4_Gfx *D_800FA5E8__c00f4 __asm__("D_800FA5E8");
+extern s32 D_800EEC5C__c00f4 __asm__("D_800EEC5C");
+extern MATRIX D_800F02C8__c00f4 __asm__("D_800F02C8");
+extern s32 *D_801D6314__c00f4[] __asm__("D_801D6314");
+extern s32 D_801D71E4__c00f4 __asm__("D_801D71E4");
+extern void *func_800B3698__c00f4(s32) __asm__("func_800B3698");
+extern void func_800B36B8__c00f4(s32) __asm__("func_800B36B8");
+extern s32 func_800CBC68__c00f4(func_801A00F4_Prim *, u32 *, s32, s32) __asm__("func_800CBC68");
+
+s32 func_801A00F4(func_801A00F4_Arg *p) {
+    SVECTOR rot;
+    MATRIX m;
+    VECTOR scale;
+    func_801A00F4_Prim *prim;
+    s32 result;
+    s32 head;
+    s32 framePlus;
+    s16 newFrame;
+
+    rot.vx = p->unk1C;
+    rot.vy = 0;
+    rot.vz = p->unk20;
+    RotMatrix(&rot, &m);
+    m.t[0] = p->unk10;
+    m.t[1] = (s16)p->unk12;
+    m.t[2] = p->unk14;
+    scale.vx = (scale.vy = (scale.vz = p->unk1A));
+    ScaleMatrix(&m, &scale);
+    CompMatrix(&D_800F02C8__c00f4, &m, &m);
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    prim = (func_801A00F4_Prim *)func_800B3698__c00f4(0x58);
+    prim->dispatch = D_801D6314__c00f4[p->unk18];
+    prim->flags = 0;
+    if (((s16)p->unkC) >= (((s16)p->unkE) - 8)) {
+        prim->bgB = 0;
+        prim->bgG = 0;
+        prim->bgR = 0;
+        framePlus = ((s16)p->unkC) + 8;
+        prim->depth = (framePlus - ((s16)p->unkE)) << 9;
+        prim->flags |= 0xC3;
+    }
+    head = D_801D71E4__c00f4;
+    D_801D71E4__c00f4 = func_800CBC68__c00f4(prim, D_800FA5E8__c00f4->ot, 2, head);
+    func_800B36B8__c00f4(0x58);
+    if (D_800EEC5C__c00f4 & 0x201) {
+        return 0;
+    }
+    newFrame = p->unkC + 1;
+    result = (newFrame >= ((s16)p->unkE)) * 2;
+    p->unk12 += p->unk16;
+    p->unk1C += p->unk1E;
+    p->unk20 += p->unk22;
+    p->unkC = newFrame;
+    p->unk16 -= ((s16)p->unk16) / 9;
+    return result;
+}
 
 typedef struct {
     u8 pad000[0xC];
