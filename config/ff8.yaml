@@ -1927,7 +1927,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_059]
     - [0x9B70, .rodata, effect_059]
-    - [0x9BB4, bin, effect_059]
+    - [0x9C14, bin, effect_059]
   - [0x38254]
 - name: effect_060
   sha1: be641d0c6499e1cc9a05eb07655676eb51e85829
