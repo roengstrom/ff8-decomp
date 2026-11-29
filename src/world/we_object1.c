@@ -7,6 +7,7 @@
 #include "world/we_object1.h"
 #include "world/we_object2.h"
 #include "world/we_object3.h"
+#include "world/we_object4.h"
 #include "psxsdk/libapi.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
@@ -33,6 +34,10 @@ extern s32 D_800C4D0C;
 extern u8 D_800C4FC8[];
 extern s16 D_800C4FD0;
 extern u8 D_800C4FD2;
+extern s32 D_800C5258;
+extern s32 D_800C525C;
+extern s32 D_800C5260;
+extern s32 D_800C5264;
 extern u8 *D_800C9734;
 extern u8 *D_800C97CC;
 extern ST_D_800C97D0 *D_800C97D0;
@@ -41,6 +46,7 @@ extern u8 *D_800C9ED8;
 extern u16 (*D_800C9EE4)[8];
 extern u16 (*D_800D2124)[8];
 extern u8 D_800D2260;
+extern s16 D_800D2394;
 
 static u8 func_8009C870(void);
 
@@ -280,8 +286,156 @@ void func_80099EDC(s32 idx) {
     D_800C4FD8[idx].field12 = 1;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object1", func_80099F78);
+void func_80099F78(void) {
+    u32 best;
+    s32 bestIdx;
+    s32 i;
+    s32 slot;
+    s32 pan;
 
+    best = -1;
+
+    if ((D_800C4D38 < 10U || D_800C4D38 == 128) && D_800C4D54 == 1) {
+        if (D_800C4D58 >= 272) {
+            if (D_800C5258 == 0) {
+                func_80099EDC(0);
+            }
+            D_800C5258 = 1;
+        } else {
+            D_800C5258 = 0;
+        }
+        if (D_800C4D58 >= 112) {
+            if (D_800C525C == 0) {
+                func_80099EDC(1);
+            }
+            D_800C525C = 1;
+        } else {
+            D_800C525C = 0;
+        }
+    }
+
+    if (D_800C4D38 == 49 && D_800C4D54 == 6) {
+        if (D_800C4D58 >= 272) {
+            D_800C5260 = 1;
+        } else {
+            D_800C5260 = 0;
+        }
+        if (D_800C4D58 >= 112) {
+            D_800C5264 = 1;
+        } else {
+            D_800C5264 = 0;
+        }
+    }
+
+    if (D_800C4D38 - 32 < 9U || D_800C4D38 == 132) {
+        if (D_800C4D38 - 39 < 2U) {
+            slot = 12;
+        } else {
+            slot = 5;
+        }
+        func_8009D16C(slot);
+        pan = (D_800C4D4C >> 1) + 60;
+        if (pan > 127) {
+            pan = 127;
+        }
+        if (pan < 0) {
+            pan = 0;
+        }
+        sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 1, pan);
+    } else {
+        func_8009D1B8(5);
+        func_8009D1B8(12);
+    }
+
+    if (D_800C4D38 == 50) {
+        slot = 6;
+        func_8009D16C(slot);
+        pan = (D_800C4D4C >> 2) + 80;
+        if (pan > 127) {
+            pan = 127;
+        }
+        if (pan < 0) {
+            pan = 0;
+        }
+        sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 1, pan);
+    } else {
+        func_8009D1B8(6);
+    }
+
+    if (D_800C4D38 == 48) {
+        slot = 8;
+        func_8009D16C(slot);
+        pan = (D_800C4D4C >> 1) + 60;
+        if (pan > 127) {
+            pan = 127;
+        }
+        if (pan < 0) {
+            pan = 0;
+        }
+        sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 1, pan);
+        if (D_800C4D64->type - 33 < 2U) {
+            slot = 9;
+            func_8009D16C(slot);
+            pan = (D_800C9870.word >> 2) + 64;
+            if (pan > 127) {
+                pan = 127;
+            }
+            if (pan < 0) {
+                pan = 0;
+            }
+            sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 1, pan);
+        } else {
+            func_8009D1B8(9);
+        }
+    } else {
+        func_8009D1B8(8);
+        func_8009D1B8(9);
+    }
+
+    if (D_800C4D38 - 64 < 3U) {
+        s32 r;
+        s32 v;
+        func_8009D16C(4);
+        v = abs(D_800D2394) >> 6;
+        r = CLAMP(v, 0, 127);
+        pan = 127 - (r >> 1);
+        pan = CLAMP(pan, 90, 126);
+        if (pan > 127) {
+            pan = 127;
+        }
+        if (pan < 0) {
+            pan = 0;
+        }
+        slot = 4;
+        sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 1, pan);
+    } else {
+        func_8009D1B8(4);
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (D_800D23D8[i + 2] != 0xFF && D_800DD6A8[i].field18[48] == 1
+                && D_800DD6A8[i].field20 < best) {
+            best = D_800DD6A8[i].field20;
+            bestIdx = i;
+        }
+    }
+
+    slot = 7;
+    if (best <= 0x7FFFFFE) {
+        func_8009D16C(slot);
+        pan = SquareRoot0(0x7FFFFFF - best) >> 7;
+        pan -= (D_800DD6A8[bestIdx].field10 - D_800DD6A8[bestIdx].field14) >> 2;
+        if (pan > 127) {
+            pan = 127;
+        }
+        if (pan < 0) {
+            pan = 0;
+        }
+        sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 20, pan);
+    } else {
+        sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 20, 0);
+    }
+}
 
 /**
  * @brief Build a screen-covering dim overlay: @p count semi-transparent dark
