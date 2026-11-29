@@ -6554,7 +6554,27 @@ void func_801B0F08(func_801B0F08_Src *arg0) {
     func_801B0CE4__b0f08((u8 *)D_801DE1CC__b0f08 + 0x3C, (u8 *)D_801DE1CC__b0f08 + 0xDA);
 }
 
-__asm__(".globl func_801B0FA8\nfunc_801B0FA8:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x8E04E1CC\n\t.word 0xAFBF0014\n\t.word 0x0C06C39E\n\t.word 0x2485005E\n\t.word 0x8E05E1CC\n\t.word 0x00000000\n\t.word 0x24A40014\n\t.word 0x0C06C39E\n\t.word 0x24A500DE\n\t.word 0x8E05E1CC\n\t.word 0x00000000\n\t.word 0x24A40028\n\t.word 0x0C06C39E\n\t.word 0x24A500D8\n\t.word 0x8E05E1CC\n\t.word 0x00000000\n\t.word 0x24A4003C\n\t.word 0x0C06C39E\n\t.word 0x24A500DA\n\t.word 0x8E03E1CC\n\t.word 0x00000000\n\t.word 0x946200E6\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0C06C06B\n\t.word 0xA46200E6\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+extern u8 *D_801DE1CC__a0fa8 __asm__("D_801DE1CC");
+extern void func_801B0E78__a0fa8(u8 *, u8 *) __asm__("func_801B0E78");
+extern void func_801B01AC__a0fa8(s32) __asm__("func_801B01AC");
+
+void func_801B0FA8(void) {
+    register s32 v asm("$2");
+    register u8 *p1 asm("$3");
+
+    func_801B0E78__a0fa8(D_801DE1CC__a0fa8, D_801DE1CC__a0fa8 + 0x5E);
+    func_801B0E78__a0fa8(D_801DE1CC__a0fa8 + 0x14, D_801DE1CC__a0fa8 + 0xDE);
+    func_801B0E78__a0fa8(D_801DE1CC__a0fa8 + 0x28, D_801DE1CC__a0fa8 + 0xD8);
+    func_801B0E78__a0fa8(D_801DE1CC__a0fa8 + 0x3C, D_801DE1CC__a0fa8 + 0xDA);
+    p1 = D_801DE1CC__a0fa8;
+    v = *(u16 *)(p1 + 0xE6) + 1;
+    __asm__ volatile(".set\tnoreorder\n\t"
+                     "jal func_801B01AC\n\t"
+                     "sh $2,0xE6($3)\n\t"
+                     ".set\treorder"
+                     : : "r"(v), "r"(p1) : "$2", "$3", "$4", "memory");
+}
+
 
 void func_801B1030(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x24) >= *(s16 *)(arg0 + 0x298)) {

@@ -3631,7 +3631,27 @@ void func_801AA514(func_801AA514_Src *arg0) {
     func_801AA2F0__801aa514((u8 *)D_801DBDA0__801aa514 + 0x3C, (u8 *)D_801DBDA0__801aa514 + 0xDA);
 }
 
-__asm__(".globl func_801AA5B4\nfunc_801AA5B4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x8E04BDA0\n\t.word 0xAFBF0014\n\t.word 0x0C06A921\n\t.word 0x2485005E\n\t.word 0x8E05BDA0\n\t.word 0x00000000\n\t.word 0x24A40014\n\t.word 0x0C06A921\n\t.word 0x24A500DE\n\t.word 0x8E05BDA0\n\t.word 0x00000000\n\t.word 0x24A40028\n\t.word 0x0C06A921\n\t.word 0x24A500D8\n\t.word 0x8E05BDA0\n\t.word 0x00000000\n\t.word 0x24A4003C\n\t.word 0x0C06A921\n\t.word 0x24A500DA\n\t.word 0x8E03BDA0\n\t.word 0x00000000\n\t.word 0x946200E6\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0C06A5EE\n\t.word 0xA46200E6\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+extern u8 *D_801DBDA0__a0fa8 __asm__("D_801DBDA0");
+extern void func_801AA484__a0fa8(u8 *, u8 *) __asm__("func_801AA484");
+extern void func_801A97B8__a0fa8(s32) __asm__("func_801A97B8");
+
+void func_801AA5B4(void) {
+    register s32 v asm("$2");
+    register u8 *p1 asm("$3");
+
+    func_801AA484__a0fa8(D_801DBDA0__a0fa8, D_801DBDA0__a0fa8 + 0x5E);
+    func_801AA484__a0fa8(D_801DBDA0__a0fa8 + 0x14, D_801DBDA0__a0fa8 + 0xDE);
+    func_801AA484__a0fa8(D_801DBDA0__a0fa8 + 0x28, D_801DBDA0__a0fa8 + 0xD8);
+    func_801AA484__a0fa8(D_801DBDA0__a0fa8 + 0x3C, D_801DBDA0__a0fa8 + 0xDA);
+    p1 = D_801DBDA0__a0fa8;
+    v = *(u16 *)(p1 + 0xE6) + 1;
+    __asm__ volatile(".set\tnoreorder\n\t"
+                     "jal func_801A97B8\n\t"
+                     "sh $2,0xE6($3)\n\t"
+                     ".set\treorder"
+                     : : "r"(v), "r"(p1) : "$2", "$3", "$4", "memory");
+}
+
 
 typedef struct { u32 value; } __attribute__((packed)) func_801AA63C_Color;
 
