@@ -3,6 +3,7 @@
  * @brief LV Down
  */
 #include "common.h"
+#include "effect.h"
 typedef struct { s16 m[3][3]; s32 t[3]; } RotMatDecomp;
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -1917,7 +1918,98 @@ s32 func_801A4874(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A4968\nfunc_801A4968:\n\t.word 0x27BDFFD0\n\t.word 0xAFB10024\n\t.word 0x00808821\n\t.word 0xAFBF0028\n\t.word 0xAFB00020\n\t.word 0x8E220010\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x3C02801D\n\t.word 0x8C42A420\n\t.word 0x3C03801D\n\t.word 0xAE200010\n\t.word 0x08069270\n\t.word 0x244204FC\n\t.L801A49A0:\n\t.word 0x3C040001\n\t.word 0x348404FC\n\t.word 0x24020001\n\t.word 0xAE220010\n\t.word 0x3C02801D\n\t.word 0x8C42A420\n\t.word 0x3C03801D\n\t.word 0x00441021\n\t.L801A49C0:\n\t.word 0xAC62A3FC\n\t.word 0x8623000C\n\t.word 0x24020001\n\t.word 0x14620060\n\t.word 0x3C04800F\n\t.word 0x9222000F\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x3C04801B\n\t.word 0x24849EE0\n\t.word 0x240604FC\n\t.word 0x3C02801D\n\t.word 0xA223000F\n\t.word 0x8C45A420\n\t.word 0x0C02CA80\n\t.word 0x24070001\n\t.word 0x3C04801B\n\t.L801A4A04:\n\t.word 0x24849EE0\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A54874\n\t.word 0x00408021\n\t.word 0x2604000C\n\t.word 0x00002821\n\t.word 0x0C068C2F\n\t.word 0x2406013C\n\t.word 0x3C03801D\n\t.word 0x9224000E\n\t.word 0x8C63A400\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0xA604000E\n\t.word 0x8C630004\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420008\n\t.word 0x00000000\n\t.word 0x90420000\n\t.word 0x27A50010\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x00822021\n\t.word 0x0C0691ED\n\t.word 0xAE040010\n\t.word 0x8E040010\n\t.word 0x0C031B7B\n\t.word 0x26050014\n\t.word 0x87A20012\n\t.word 0x87A30018\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA6020016\n\t.word 0x87A20018\n\t.word 0x87A30012\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAE020020\n\t.word 0x87A20016\n\t.word 0x87A30010\n\t.word 0x00000000\n\t.word 0x00431023\n\t.word 0xAE02001C\n\t.word 0x87A3001A\n\t.word 0x87A20014\n\t.word 0x8E04001C\n\t.word 0x00621823\n\t.word 0x0083102A\n\t.word 0x10400003\n\t.word 0xAE030024\n\t.word 0x080692BE\n\t.word 0xAE03001C\n\t.L801A4AF4:\n\t.word 0xAE040024\n\t.L801A4AF8:\n\t.word 0x8E030020\n\t.word 0x8E02001C\n\t.word 0x00000000\n\t.word 0x0043102A\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0xAE030024\n\t.word 0xAE03001C\n\t.L801A4B18:\n\t.word 0x3C04801A\n\t.word 0x24844C7C\n\t.word 0x2605002C\n\t.word 0x0C068EEA\n\t.word 0x240604D0\n\t.word 0x3C04801B\n\t.word 0x248493B4\n\t.word 0x00002821\n\t.word 0x9222000E\n\t.word 0x24060080\n\t.word 0x24420001\n\t.word 0x0C0311D9\n\t.word 0xA222000E\n\t.word 0x3C04800F\n\t.L801A4B50:\n\t.word 0x248402C8\n\t.word 0x3C05801B\n\t.word 0x0C068CBA\n\t.word 0x24A59EC0\n\t.word 0x3C04801B\n\t.word 0x0C02CADA\n\t.word 0x24849EE0\n\t.word 0x9223000F\n\t.word 0x00000000\n\t.word 0x10600003\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x24020002\n\t.L801A4B84:\n\t.word 0x9623000C\n\t.word 0x00001021\n\t.word 0x24630001\n\t.word 0xA623000C\n\t.L801A4B94:\n\t.word 0x8FBF0028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x244 */
+typedef struct {
+    u8 pad0[2]; s16 unk2; u8 pad4[4]; s16 unk8; u8 padA[4]; s16 unkE;
+    u8 pad10[4]; s32 unk14, unk18, unk1C;
+} func_801A4968_Src;
+typedef struct {
+    u16 h[10];
+    s32 unk14, unk18, unk1C;
+} func_801A4968_Dst;
+typedef struct { s32 unk000; s32 partsOffset; } func_801A4968_Model;
+extern s32 func_801A4874(u8 *arg0);
+
+
+typedef struct {
+    /* 0x00 */ u8 pad000[0x0E];
+    /* 0x0E */ u16 unk0E;
+    /* 0x10 */ u8 *unk10;
+    /* 0x14 */ s16 unk14[4];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C[1232 / 4];
+} func_801A4968_Task;
+
+extern s32 D_801CA3FC;
+extern u8 D_801A9EE0[];
+extern u8 D_801A93B4[];
+extern func_801A4968_Dst D_801A9EC0;
+extern func_801A4968_Model D_801A4C7C;
+extern EffectAnimSet *D_801CA400__4968 __asm__("D_801CA400");
+extern u8 *D_801CA420__4968 __asm__("D_801CA420");
+extern void func_800C6DEC(u8 *, s16 *);
+
+s32 func_801A4968__impl(u8 *arg0) __asm__("func_801A4968");
+
+s32 func_801A4968__impl(u8 *arg0) {
+    func_801A4968_Task *task;
+    s16 point[6];
+    s32 live;
+    s32 edge;
+    u8 index;
+    register s32 v20 asm("$3");
+
+    if (*(s32 *)(arg0 + 0x10) != 0) {
+        u8 *p = D_801CA420__4968;
+        *(s32 *)(arg0 + 0x10) = 0;
+        D_801CA3FC = (s32)(p + 0x4FC);
+    } else {
+        *(s32 *)(arg0 + 0x10) = 1;
+        D_801CA3FC = (s32)(D_801CA420__4968 + 0x104FC);
+    }
+    if (*(s16 *)(arg0 + 0x0C) == 1) {
+        if (arg0[0x0F] == 0) {
+            arg0[0x0F] = 1;
+            func_800B2A00(D_801A9EE0, D_801CA420__4968, 0x4FC, 1);
+        }
+        task = func_800B2A84(D_801A9EE0, (s32)func_801A4874);
+        func_801A30BC((s32 *)task + 3, 0, 316);
+        index = arg0[0x0E];
+        task->unk0E = index;
+        task->unk10 = (u8 *)&D_800EF2D0[D_801CA400__4968->anims[index].parts->unk000];
+        func_801A47B4(task->unk10, (u8 *)point);
+        func_800C6DEC(task->unk10, task->unk14);
+        task->unk14[1] = (point[1] + point[4]) >> 1;
+        task->unk20 = point[4] - point[1];
+        task->unk1C = point[3] - point[0];
+        edge = point[5] - point[2];
+        task->unk24 = edge;
+        if (task->unk1C < edge) {
+            task->unk1C = edge;
+        } else {
+            task->unk24 = task->unk1C;
+        }
+        if (task->unk20 > task->unk1C) {
+            v20 = task->unk20;
+            task->unk24 = v20;
+            task->unk1C = v20;
+        }
+        func_801A3BA8(&D_801A4C7C, task->unk2C, 1232);
+        arg0[0x0E]++;
+        func_800C4764(D_801A93B4, 0, 128);
+    }
+    func_801A32E8((Fam1Src *)&D_800F02C8, (Fam1Dst *)&D_801A9EC0);
+    live = func_800B2B68(D_801A9EE0);
+    if (arg0[0x0F] != 0) {
+        if (live == 0) {
+            return 2;
+        }
+    }
+    *(u16 *)(arg0 + 0x0C) = *(u16 *)(arg0 + 0x0C) + 1;
+    return 0;
+}
 
 extern u8 D_801A9530[];
 extern u8 *D_801CA400;
