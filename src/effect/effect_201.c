@@ -2290,7 +2290,36 @@ void func_80193F60(void) {
 void func_80193F9C(void) {
 }
 
-__asm__(".globl func_80193FA4\nfunc_80193FA4:\n\t.word 0x27BDFFD8\n\t.word 0xAFBF0020\n\t.word 0xAFB1001C\n\t.word 0x0C064A92\n\t.word 0xAFB00018\n\t.word 0x3C10801B\n\t.word 0x8E021874\n\t.word 0x00000000\n\t.word 0x8C4400BC\n\t.word 0x0C064F38\n\t.word 0x3C11801B\n\t.word 0x3C03801B\n\t.word 0x8E021874\n\t.word 0x8E271860\n\t.word 0x8C63185C\n\t.word 0x8C4400BC\n\t.word 0x8CE20074\n\t.word 0x24850040\n\t.word 0x24840030\n\t.word 0xACA20004\n\t.word 0x8C66004C\n\t.word 0x8CE2007C\n\t.word 0x24070004\n\t.word 0x0C02EC6D\n\t.word 0xAFA20010\n\t.word 0x8E231860\n\t.word 0x00000000\n\t.word 0xAC62007C\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+#include "common.h"
+
+typedef struct { u8 pad[0xBC]; u8 *unkBC; } F2A_e201_3FA4;
+typedef struct { u8 pad[0x74]; s32 unk74; u8 pad2[4]; s32 unk7C; } F2B_e201_3FA4;
+typedef struct { u8 pad[0x4C]; s32 unk4C; } F2C_e201_3FA4;
+typedef struct { u8 pad[4]; s32 unk4; } F2R_e201_3FA4;
+extern void func_80192A48__e201_3FA4(void) __asm__("func_80192A48");
+extern void func_80193CE0__e201_3FA4(s32) __asm__("func_80193CE0");
+extern s32 func_800BB1B4__e201_3FA4(s32, void *, s32, s32, s32) __asm__("func_800BB1B4");
+extern F2A_e201_3FA4 *D_801B1874__e201_3FA4 __asm__("D_801B1874");
+extern F2B_e201_3FA4 *D_801B1860__e201_3FA4 __asm__("D_801B1860");
+extern F2C_e201_3FA4 *D_801B185C__e201_3FA4 __asm__("D_801B185C");
+
+void func_80193FA4__impl(void) __asm__("func_80193FA4");
+void func_80193FA4__impl(void) {
+    s32 new_var;
+    s32 new_var2;
+    u8 *temp_a0;
+    F2R_e201_3FA4 *temp_a1;
+
+    func_80192A48__e201_3FA4();
+    new_var = (s32)D_801B1874__e201_3FA4->unkBC;
+    func_80193CE0__e201_3FA4(new_var);
+    temp_a0 = D_801B1874__e201_3FA4->unkBC;
+    new_var = 4;
+    temp_a1 = (F2R_e201_3FA4 *)(temp_a0 + 0x40);
+    temp_a1->unk4 = D_801B1860__e201_3FA4->unk74;
+    new_var2 = D_801B185C__e201_3FA4->unk4C;
+    D_801B1860__e201_3FA4->unk7C = func_800BB1B4__e201_3FA4(temp_a0 + 0x30, (u8 *)temp_a1, new_var2, new_var, D_801B1860__e201_3FA4->unk7C);
+}
 
 void func_8019402C(void) {
 }
