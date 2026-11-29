@@ -1895,7 +1895,7 @@ binaries:
     subsegments:
     - [0x0, c, effect_057]
     - [0xA510, .rodata, effect_057]
-    - [0xA554, bin, effect_057]
+    - [0xA5B4, bin, effect_057]
   - [0x3B870]
 - name: effect_058
   sha1: b807d61db177307a411f058cf26065b065982519
