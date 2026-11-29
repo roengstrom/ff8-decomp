@@ -7364,7 +7364,23 @@ void func_801B111C(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801B1200\nfunc_801B1200:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0xAFBF0020\n\t.word 0x0C06BFF2\n\t.word 0x26110030\n\t.word 0x86020136\n\t.word 0x00000000\n\t.word 0x2842000C\n\t.word 0x1440000E\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x3C06801E\n\t.word 0x24A5F908\n\t.word 0x24C660E8\n\t.word 0x24070070\n\t.word 0xAFA00010\n\t.word 0x0C06BD2D\n\t.word 0xAFA00014\n\t.word 0xAC510104\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801B1264:\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x7C */
+extern void func_801AFFC8__b1200(u8 *) __asm__("func_801AFFC8");
+extern void *func_801AF4B4__b1200(u8 *, void *, void *, s32, s32, s32) __asm__("func_801AF4B4");
+extern void func_801AF908__b1200(void) __asm__("func_801AF908");
+extern u8 D_801E60E8__b1200[] __asm__("D_801E60E8");
+
+void func_801B1200(u8 *arg0) {
+    register u8 *s1 asm("s1");
+    void *p;
+
+    s1 = arg0 + 0x30;
+    func_801AFFC8__b1200(arg0);
+    if (*(s16 *)(arg0 + 0x136) >= 12) {
+        p = func_801AF4B4__b1200(arg0, &func_801AF908__b1200, D_801E60E8__b1200, 112, 0, 0);
+        *(u8 **)((u8 *)p + 0x104) = s1;
+        arg0[0x29]++;
+    }
+}
 
 void func_801B127C(u8 *arg0) {
     ((void (*)(void))func_801AFFC8)();
