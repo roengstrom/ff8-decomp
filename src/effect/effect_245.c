@@ -3890,7 +3890,44 @@ void func_801A80B8(void) {
     D_801CCF7C += 4;
 }
 
-__asm__(".globl func_801A80E8\nfunc_801A80E8:\n\t.word 0x27BDFFE8\n\t.word 0x3C02801D\n\t.word 0x9043DE45\n\t.word 0x2445DE45\n\t.word 0x14600008\n\t.word 0xAFBF0010\n\t.word 0x3C03801D\n\t.word 0x3C02801D\n\t.word 0x8C42CF78\n\t.word 0x8C63CF60\n\t.word 0x944200C8\n\t.word 0x0806A052\n\t.word 0xA462003E\n\t.L801A811C:\n\t.word 0x3C02801D\n\t.word 0x8C42CF64\n\t.word 0x00000000\n\t.word 0x8C4400B8\n\t.word 0x0C02CBFE\n\t.word 0x00000000\n\t.word 0x3C03801D\n\t.word 0x8C62CF7C\n\t.word 0x00000000\n\t.word 0x24420002\n\t.word 0xAC62CF7C\n\t.L801A8148:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 D_801CDE45__a9c744 __asm__("D_801CDE45");
+extern u8 *D_801CCF60__a9c744 __asm__("D_801CCF60");
+extern u8 *D_801CCF78__a9c744 __asm__("D_801CCF78");
+extern u8 *D_801CCF64__a9c744 __asm__("D_801CCF64");
+extern s32 D_801CCF7C__a9c744 __asm__("D_801CCF7C");
+extern void func_800B2FF8(s32);
+
+void func_801A80E8(void) {
+    register s32 flag asm("$3");
+    register u8 *addr asm("$5");
+    volatile u8 pad[24];
+
+    __asm__ volatile("" : "+m"(pad));
+    flag = D_801CDE45__a9c744;
+    __asm__ volatile("addiu $5,$2,%%lo(D_801CDE45)\n\t" : "=r"(addr) : : "$2");
+    __asm__ volatile(".set\tnoreorder\n\tbne $3,$0,%0\n\tsw $31,16($29)\n\t.set\treorder"
+                     : : "i"(&&f6_else), "r"(flag) : "memory");
+    *(u16 *)((u8 *)D_801CCF60__a9c744 + 0x3E) = *(u16 *)((u8 *)D_801CCF78__a9c744 + 0xC8);
+    goto f6_done;
+f6_else:
+    {
+        register u8 *p3 asm("$2");
+        register s32 arg asm("$4");
+        register u8 *cnt asm("$3");
+
+        p3 = D_801CCF64__a9c744;
+        __asm__ volatile("" : "+r"(p3));
+        arg = *(s32 *)((u8 *)p3 + 0xB8);
+        __asm__ volatile("" : "+r"(arg));
+        __asm__ volatile(".set\tnoreorder\n\tjal func_800B2FF8\n\tnop\n\t.set\treorder" : : : "memory");
+        cnt = (u8 *)&D_801CCF7C__a9c744;
+        *(s32 *)cnt += 2;
+    }
+f6_done:
+    __asm__ volatile("lw $31,16($29)" : : : "memory");
+    __asm__ volatile("" : "+r"(addr));
+}
+
 
 extern u8 D_801CDE44__8158 __asm__("D_801CDE44");
 extern u8 D_801CDE45__8158 __asm__("D_801CDE45");
