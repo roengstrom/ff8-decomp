@@ -1698,7 +1698,43 @@ void func_801A34D8(void) {
     ScaleMatrix(temp_a0, D_801DBC4C + 0xF0);
 }
 
-__asm__(".globl func_801A360C\nfunc_801A360C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801E\n\t.word 0x8E02BC68\n\t.word 0xAFBF0014\n\t.word 0x9444009C\n\t.word 0x0C0684ED\n\t.word 0x00000000\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x3C07801E\n\t.word 0x24E7BD78\n\t.word 0xC8E00000\n\t.word 0xC8E10004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x480CC800\n\t.word 0x480DD000\n\t.word 0x480ED800\n\t.word 0x48CC2800\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x8E06BC68\n\t.word 0x3C04801E\n\t.word 0x84C3008C\n\t.word 0x8C85BC4C\n\t.word 0x00031900\n\t.word 0xACA300D4\n\t.word 0x84C3008E\n\t.word 0x00000000\n\t.word 0x00031900\n\t.word 0xACA300D8\n\t.word 0x84C30090\n\t.word 0x00000000\n\t.word 0x00031900\n\t.word 0xACA300DC\n\t.word 0x8C430000\n\t.word 0x00000000\n\t.word 0xACA300E0\n\t.word 0x8C430004\n\t.word 0x24B000E0\n\t.word 0xAE030004\n\t.word 0x8C430008\n\t.word 0x00000000\n\t.word 0xAE030008\n\t.word 0x8C43000C\n\t.word 0x00000000\n\t.word 0xAE03000C\n\t.word 0x8C430010\n\t.word 0x00000000\n\t.word 0xAE030010\n\t.word 0x8C430014\n\t.word 0x00000000\n\t.word 0xAE030014\n\t.word 0x8C430018\n\t.word 0x02002021\n\t.word 0xAE030018\n\t.word 0x8C42001C\n\t.word 0x24A500D4\n\t.word 0x0C010159\n\t.word 0xAE02001C\n\t.word 0x8E0C0000\n\t.word 0x8E0D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8E0C0008\n\t.word 0x8E0D000C\n\t.word 0x8E0E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x16C */
+
+extern u8 *src_801a360c __asm__("D_801DBC68");
+extern u8 *helper_801a360c(u16) __asm__("func_801A13B4");
+extern u16 ldv_801a360c[] __asm__("D_801DBD78");
+extern u8 *state_801a360c __asm__("D_801DBC4C");
+extern void ScaleMatrix_801a360c(void *, void *) __asm__("ScaleMatrix");
+
+void func_801A360C__impl(void) __asm__("func_801A360C");
+void func_801A360C__impl(void) {
+    register u8 *m asm("v0");
+    register u8 *st asm("a1");
+    register u8 *prim asm("s0");
+    register u8 *sr asm("a2");
+
+    m = helper_801a360c(*(u16 *)(src_801a360c + 0x9C));
+    gte_SetRotMatrix(m);
+    gte_SetTransMatrix(m);
+    gte_ldv0(ldv_801a360c);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_mov3d2c();
+    st = state_801a360c;
+    prim = st + 0xE0;
+    sr = src_801a360c;
+    *(s32 *)(st + 0xD4) = *(s16 *)(sr + 0x8C) * 0x10;
+    *(s32 *)(st + 0xD8) = *(s16 *)(sr + 0x8E) * 0x10;
+    *(s32 *)(st + 0xDC) = *(s16 *)(sr + 0x90) * 0x10;
+    *(s32 *)(prim + 0x0) = *(s32 *)(m + 0x0);
+    *(s32 *)(prim + 0x4) = *(s32 *)(m + 0x4);
+    *(s32 *)(prim + 0x8) = *(s32 *)(m + 0x8);
+    *(s32 *)(prim + 0xC) = *(s32 *)(m + 0xC);
+    *(s32 *)(prim + 0x10) = *(s32 *)(m + 0x10);
+    *(s32 *)(prim + 0x14) = *(s32 *)(m + 0x14);
+    *(s32 *)(prim + 0x18) = *(s32 *)(m + 0x18);
+    *(s32 *)(prim + 0x1C) = *(s32 *)(m + 0x1C);
+    ScaleMatrix_801a360c((void *)prim, (void *)(st + 0xD4));
+    gte_SetRotMatrix(prim);
+}
 
 void func_801A3778(u8 *arg0, s32 arg1) {
     extern u8 *D_801DBC68;
