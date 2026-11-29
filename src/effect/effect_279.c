@@ -1853,12 +1853,15 @@ extern s32 D_801AC5A4;
 extern s32 func_801A2A3C__309C(u8 *, void *, func_801A309C_Req *) __asm__("func_801A2A3C");
 extern void func_801A2274(void);
 
+u32 func_801A309C(u8 *arg0) {
     func_801A309C_Req work;
+
     CompMatrix(&D_800F02C8, (MATRIX *)(arg0 + 0xC), &work.mat);
     work.unk20 = -0x80;
     work.unk24 = D_801AC5A4 + 0x7A6C;
     return (func_801A2A3C__309C(arg0 + 0x2C, func_801A2274, &work) == 0) * 2;
-extern s32 D_801AC5A4;
+}
+
 void func_801A3108(void) {
     s32 i;
     u8 *p;
