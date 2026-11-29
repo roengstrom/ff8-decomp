@@ -81,7 +81,6 @@ typedef enum {
    names them yet, so they are file-local declarations here rather than a
    header's public surface. */
 extern s32     D_800C4D08;   /**< Hand-off action code published on the way out. */
-extern s32     D_800C4D28;   /**< Map display mode; see MAP_DISPLAY_*. */
 extern s32     D_800C4D80;   /**< Last render-callback status. */
 extern s32     D_800C4F0C[];
 extern s32     D_800C4FC4;   /**< Frames left in the settle countdown. */

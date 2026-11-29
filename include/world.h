@@ -161,7 +161,9 @@ typedef struct {
     u8 val0;        /* 0x00 */
     u8 val1;        /* 0x01 */
     u8 key;         /* 0x02 */
-    u8 pad03[9];    /* 0x03 */
+    u8  pad03;      /* 0x03 */
+    s32 field04;    /* 0x04 */
+    s32 field08;    /* 0x08 */
 } Entry12;
 
 /**

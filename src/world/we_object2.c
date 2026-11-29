@@ -271,10 +271,10 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D214);
  * key equals the entry's @c key — appends the entry's @c val0 and @c val1 (as
  * halfwords) to @p out and counts it.
  *
- * @param out Destination halfword array; receives (val0, val1) pairs.
+ * @param out Destination vector array; receives (val0, val1) pairs.
  * @return Number of active entries written (low 8 bits).
  */
-u8 collectActiveKeyEntries(s16 *out) {
+u8 collectActiveKeyEntries(DVECTOR *out) {
     KeyBuffer *buf = D_800C9880;
     Entry12 *e   = &buf->entries[0];
     Entry12 *end = (Entry12 *)((u8 *)buf + buf->length);
@@ -288,10 +288,10 @@ u8 collectActiveKeyEntries(s16 *out) {
             D_800C4DA0 = e->val0 >> 1;
             D_800C4DA4 = e->val1 >> 1;
             if (func_800BEDF0(&keyOut) != 0 && keyOut == e->key) {
-                out[0] = e->val0;
-                out[1] = e->val1;
+                out->vx = e->val0;
+                out->vy = e->val1;
                 count++;
-                out += 2;
+                out++;
             }
         }
         e++;
@@ -407,7 +407,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D688);
  */
 
 /**
- * @brief Fill three adjacent @ref HalfwordPair slots from three lookup
+ * @brief Fill three adjacent @ref DVECTOR slots from three lookup
  *        helpers, defaulting each slot to @c (-1, @c -1) on lookup miss.
  *
  * Walks @p s through three consecutive slots, calling one of three
@@ -422,20 +422,20 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D688);
  *
  * @param s First slot of a three-slot array.
  */
-void func_8009D760(HalfwordPair *s) {
-    if (func_800BD380(&s->a, &s->b) == 0) {
-        s->b = -1;
-        s->a = -1;
+void func_8009D760(DVECTOR *s) {
+    if (func_800BD380(&s->vx, &s->vy) == 0) {
+        s->vy = -1;
+        s->vx = -1;
     }
     s++;
-    if (func_800BD2A0(&s->a, &s->b) == 0) {
-        s->b = -1;
-        s->a = -1;
+    if (func_800BD2A0(&s->vx, &s->vy) == 0) {
+        s->vy = -1;
+        s->vx = -1;
     }
     s++;
-    if (func_800BD460(&s->a, &s->b) == 0) {
-        s->b = -1;
-        s->a = -1;
+    if (func_800BD460(&s->vx, &s->vy) == 0) {
+        s->vy = -1;
+        s->vx = -1;
     }
 }
 

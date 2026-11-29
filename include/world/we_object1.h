@@ -8,6 +8,9 @@
 #include "psxsdk/libgte.h"
 #include "main.h"
 
+/** Analog axes sampled per frame: X, Y and the second stick's pair, per gamepad. */
+#define WORLD_PAD_AXES   8
+
 /* Projection scratch: worldPosToCell writes @c proj and returns @c angle. The
    trailing @c pad keeps the buffer 0x20 bytes (gcc reserves the full slot).
 
@@ -76,8 +79,10 @@ extern s32       D_800C4D54;
 extern CmdDesc  *D_800C4D68;
 extern s32       D_800C4D78;
 extern s32       D_800C4D7C;
+extern u32 D_800C4DB8;
 extern s32       D_800C4D90;
 extern s32       D_800C4D94;
+extern VECTOR D_800C9700;
 extern s32       D_800C9714;
 extern u8        D_800C9758[];        /* 15-byte light-matrix work buffer */
 extern u32      *D_800C97A0;
@@ -85,6 +90,9 @@ extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */
 extern s32       D_800C4F2C[];   /* destination slot table A */
+extern s32 D_800C96D8[WORLD_PAD_AXES]; /**< Analog axes sampled this frame;
+                                           element 0 is pad 0's X, compared against 0x7F
+                                           +- 0x2D/0x2E to pick a bank. */
 extern s32       D_800C97E0, D_800C97E4, D_800C9E58, D_800C9E80, D_800C4F14;
 extern s32       D_800C9FE0, D_800C97DC;
 extern s32       D_800C9FC8, D_800C9FB0, D_800C9FCC, D_800C9FB4, D_800C9FD0, D_800C9FB8;
@@ -124,7 +132,7 @@ extern s32  func_800997E8(u16 *out);
 extern void func_80099F78(void);
 extern void func_8009A954(void);
 extern s32 func_8009AEE4(s32 id);
-extern void func_8009B954(s32 a, s32 b, s32 c);
+extern void func_8009B954(s32 x, s32 y, s32 isInitializing);
 
 extern s32 func_8009B358(s32 slotIdx, s32 strIdx, u8 *text);
 

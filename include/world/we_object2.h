@@ -6,11 +6,6 @@
 #include "psxsdk/libgte.h"
 #include "psxsdk/libetc.h"
 
-typedef struct {
-    s16 a;
-    s16 b;
-} HalfwordPair;
-
 /**
  * @brief 16-byte world-map view/projection buffer (setupWorldMapView fills two).
  *
@@ -50,7 +45,12 @@ extern s32             D_800C9730;        /* GTE projection-plane distance (SetG
 extern s32             D_800D2448;        /* world-ready gate flag (func_8009F6EC bit 0x10). */
 
 extern void func_80099EDC(s32 idx);
+extern void func_8009D214(s16 x, s16 y, s16 count, DVECTOR *coords);
+extern u8 collectActiveKeyEntries(DVECTOR *out);
 extern void func_8009D630(void);
+extern void func_8009D688(s16 x, s16 y, DVECTOR *pair);
+extern void func_8009D760(DVECTOR *s);
+extern Entry12 *func_8009DA54(u8 key);
 extern s32  func_800BD380(s16 *outLow, s16 *outHigh);
 extern s32  func_800BD2A0(s16 *outLow, s16 *outHigh);
 extern s32  func_800BD460(s16 *outLow, s16 *outHigh);

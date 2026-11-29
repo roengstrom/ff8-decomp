@@ -4,6 +4,7 @@
 #include "field.h"
 #include "world.h"
 #include "gamestate.h"
+#include "world/we_object0.h"
 #include "world/we_object1.h"
 #include "world/we_object2.h"
 #include "world/we_object3.h"
@@ -14,6 +15,7 @@
 #include "psxsdk/libetc.h"
 #include "psxsdk/libc.h"
 #include "ui/dialog.h"
+#include "ui/icon.h"
 #include "ui/text.h"
 #include "btl_anim.h"
 #include "world/we_object9.h"
@@ -48,6 +50,14 @@ extern s32 D_800C525C;
 extern s32 D_800C5260;
 extern s32 D_800C5264;
 extern s32 D_800C5268;
+extern s8 D_800C52EC;
+extern u8 D_800C533C;
+extern u8 D_800C8CB8[];
+extern u8 D_800C8CE8;
+extern u8 D_800C8CF8[];
+extern u8 D_800C8D18[];
+extern DVECTOR D_800C8D58[];
+extern DVECTOR D_800C8E58[];
 extern u8 *D_800C9734;
 extern u8 *D_800C97CC;
 extern ST_D_800C97D0 *D_800C97D0;
@@ -959,7 +969,181 @@ void func_8009B840(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object1", func_8009B954);
+void func_8009B954(s32 x, s32 y, s32 isInitializing) {
+    void *prim;
+    u8 key;
+
+    prim = D_800C8CB8;
+    if (D_800D244C == &D_800CA040) {
+        prim += sizeof(TSPRT);
+    }
+
+    if (isInitializing) {
+        s32 cell = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+        D_800C8CE8 = collectActiveKeyEntries(D_800C8D58);
+        func_8009D760(D_800C8E58);
+        D_800C4DA0 = cell % 128;
+        D_800C4DA4 = cell / 128;
+        return;
+    }
+
+    if (D_800C4DB8 < 2) {
+        s16 stepX = 0;
+        s16 stepY = 0;
+        s8 ax;
+        s8 ay;
+        if (D_800C96D8[0] != -1) {
+            ax = D_800C96D8[0] - 128;
+        } else {
+            ax = 0;
+        }
+        if (D_800C96D8[1] != -1) {
+            ay = D_800C96D8[1] - 128;
+        } else {
+            ay = 0;
+        }
+
+        if (D_800D2278[D_800C4D04] & PADLleft) {
+            stepX = -2;
+        } else if (ax < -45) {
+            stepX = -1;
+        }
+        if (ax < -90) {
+            stepX--;
+        }
+        if (D_800D2278[D_800C4D04] & PADLright) {
+            stepX = 2;
+        } else if (ax >= 46) {
+            stepX = 1;
+        }
+        if (ax >= 91) {
+            stepX++;
+        }
+
+        if (D_800D2278[D_800C4D04] & PADLup) {
+            stepY = -2;
+        } else if (ay < -45) {
+            stepY = -1;
+        }
+        if (ay < -90) {
+            stepY--;
+        }
+        if (D_800D2278[D_800C4D04] & PADLdown) {
+            stepY = 2;
+        } else if (ay >= 46) {
+            stepY = 1;
+        }
+        if (ay >= 91) {
+            stepY++;
+        }
+
+        if (stepX == 0 && stepY == 0) {
+            func_8009BFA0(D_800C8D58, D_800C8CE8);
+        } else {
+            s32 nx = D_800C4DA0 + stepX;
+            s32 ny;
+            D_800C4DA0 = nx;
+            if (nx < 0) {
+                nx += 128;
+            }
+            D_800C4DA0 = nx;
+            if (nx >= 128) {
+                nx -= 128;
+            }
+            D_800C4DA0 = nx;
+            ny = D_800C4DA4 + stepY;
+            D_800C4DA4 = ny;
+            if (ny < 0) {
+                ny += 96;
+            }
+            D_800C4DA4 = ny;
+            if (ny >= 96) {
+                ny -= 96;
+            }
+            D_800C4DA4 = ny;
+        }
+        drawIcon(&D_800D244C->primList[1], prim, ICON_CHOICE_CURSOR,
+                D_800C4DA0 * 2 + x - 24,
+                D_800C4DA4 * 2 + y - 2, 0x74808080);
+    }
+
+    func_8009D688(x, y, D_800C8E58);
+    func_8009D214(x, y, D_800C8CE8, D_800C8D58);
+
+    if (func_800BEDF0(&key) != 0 && func_8009DA54(key) != NULL) {
+        u32 state;
+        u8 *rec = (u8 *)D_800C9728 + D_800C9728[key];
+        if (D_800C52EC == -1 || key != D_800C533C) {
+            if (rec[0] != 0 && func_8009DA54(key) != NULL) {
+                strcpy(D_800C8CF8, rec);
+                func_8009B358(8, -2, D_800C8CF8);
+                D_800C4DB8 = 1;
+            }
+        }
+        state = D_800C4DB8;
+        if (state == 1
+                && (D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & 0x40)
+                && D_800C4D38 == 50) {
+            D_800C4DB8 = 2;
+            strcpy(D_800C8D18, rec);
+            func_800BC744(D_800C8D18, 46);
+            func_8009B550(3, -2, D_800C8D18, 1, 2, state, 2);
+        } else if (D_800C4DB8 == 2) {
+            s32 mode;
+            s32 idx = 3;
+            if (D_800C526C[idx].field00 == -1) {
+                mode = -1;
+            } else {
+                mode = getDialogChoice(D_800C526C[idx].field02);
+            }
+            if (mode == 0) {
+                s32 voice00;
+                s32 voice02;
+                s32 amb00;
+                s32 amb02;
+                Entry12 *e = func_8009DA54(key);
+                D_800D23D8[0] = 13;
+                D_800C4D28 = 1;
+                voice00 = D_800C526C[3].field00;
+                voice02 = D_800C526C[3].field02;
+                if (voice00 != -1) {
+                    D_800C526C[3].field00 = -1;
+                    closeDialogAnimated(voice02);
+                }
+                amb00 = D_800C526C[8].field00;
+                amb02 = D_800C526C[8].field02;
+                if (amb00 != -1) {
+                    D_800C526C[8].field00 = -1;
+                    closeDialogAnimated(amb02);
+                }
+                D_800C9700.vx = e->field04;
+                D_800C9700.vz = e->field08;
+                D_800C9700.vy = 0;
+            } else if (mode == 1) {
+                s32 stop00;
+                s32 stop02;
+                stop00 = D_800C526C[3].field00;
+                stop02 = D_800C526C[3].field02;
+                if (stop00 != -1) {
+                    D_800C526C[3].field00 = -1;
+                    closeDialogAnimated(stop02);
+                }
+                D_800C4DB8 = 1;
+            }
+        }
+    } else {
+        s32 idle00;
+        s32 idle02;
+        D_800C4DB8 = 0;
+        idle00 = D_800C526C[8].field00;
+        idle02 = D_800C526C[8].field02;
+        if (idle00 != -1) {
+            D_800C526C[8].field00 = -1;
+            closeDialogAnimated(idle02);
+        }
+    }
+    D_800C533C = key;
+}
 
 /* Cached world-map scroll position, stored at HALF resolution (x, y). */
 
