@@ -1900,7 +1900,33 @@ void func_801A4048(u8 *arg0) {
     *(u16 *)(p + 0x76) = v76;
 }
 
-__asm__(".globl func_801A4134\nfunc_801A4134:\n\t.word 0x27BDFFE8\n\t.word 0x00803821\n\t.word 0x3C04801D\n\t.word 0x248461F4\n\t.word 0x3C05801A\n\t.word 0x24A542A0\n\t.word 0x2406007C\n\t.word 0xAFBF0014\n\t.word 0x0C06824D\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C0682FD\n\t.word 0x2605001C\n\t.word 0x3C02801A\n\t.word 0x9603001E\n\t.word 0x244266B0\n\t.word 0xAE02004C\n\t.word 0x24020800\n\t.word 0xA6020064\n\t.word 0x24021000\n\t.word 0xAE020030\n\t.word 0xAE020034\n\t.word 0xAE020038\n\t.word 0x240200FF\n\t.word 0xA6000046\n\t.word 0xA6000066\n\t.word 0xA202005C\n\t.word 0xA202005D\n\t.word 0xA202005E\n\t.word 0xA2000060\n\t.word 0xA2000061\n\t.word 0xA2000062\n\t.word 0x2463FD80\n\t.word 0xA603001E\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0xA0 */
+extern u8 *alloc_801A4134(void *, void *, s32, void *) __asm__("func_801A0934");
+extern void func_801A0BF4(u8 *, u8 *) __asm__("func_801A0BF4");
+extern u8 pool_4134[] __asm__("D_801D61F4");
+extern void task_4134(void) __asm__("func_801A42A0");
+extern u8 color_4134[] __asm__("D_801A66B0");
+
+void func_801A4134__impl(u8 *arg0) __asm__("func_801A4134");
+void func_801A4134__impl(u8 *arg0) {
+    u8 *p;
+
+    p = alloc_801A4134(pool_4134, &task_4134, 0x7C, arg0);
+    func_801A0BF4(p, p + 0x1C);
+    *(u32 *)(p + 0x4C) = (u32)color_4134;
+    *(u16 *)(p + 0x64) = 0x800;
+    *(u32 *)(p + 0x30) = 0x1000;
+    *(u32 *)(p + 0x34) = 0x1000;
+    *(u32 *)(p + 0x38) = 0x1000;
+    *(u16 *)(p + 0x46) = 0;
+    *(u16 *)(p + 0x66) = 0;
+    *(u8 *)(p + 0x5C) = 0xFF;
+    *(u8 *)(p + 0x5D) = 0xFF;
+    *(u8 *)(p + 0x5E) = 0xFF;
+    *(u8 *)(p + 0x60) = 0;
+    *(u8 *)(p + 0x61) = 0;
+    *(u8 *)(p + 0x62) = 0;
+    *(u16 *)(p + 0x1E) = *(u16 *)(p + 0x1E) - 0x280;
+}
 
 
 void func_801A41D4(u8 *a) {
