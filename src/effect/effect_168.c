@@ -340,7 +340,37 @@ TexTriPrim *func_801A0128(TexTriBuild *s, u32 *ot, s32 otShift,
     return (TexTriPrim *)prim;
 }
 
-__asm__(".globl func_801A0514\nfunc_801A0514:\n\t.word 0x27BDFFE8\n\t.word 0x00804021\n\t.word 0xAFBF0010\n\t.word 0x8D02001C\n\t.word 0x00000000\n\t.word 0x30422000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x8D020000\n\t.word 0x00000000\n\t.word 0x24420008\n\t.word 0xAD020004\n\t.L801A0544:\n\t.word 0x8D020000\n\t.word 0x8D03001C\n\t.word 0x8C440000\n\t.word 0x30631000\n\t.word 0x00441021\n\t.word 0x14600002\n\t.word 0xAD020020\n\t.word 0xAD000018\n\t.L801A0564:\n\t.word 0x91090008\n\t.word 0x910A0009\n\t.word 0x910B000A\n\t.word 0x00096100\n\t.word 0x000A6900\n\t.word 0x000B7100\n\t.word 0x48CCA800\n\t.word 0x48CDB000\n\t.word 0x48CEB800\n\t.word 0x8D020020\n\t.word 0x01002021\n\t.word 0x2442000C\n\t.word 0x0C06804A\n\t.word 0xAD020020\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x98 */
+#define UVB_SetFarColor_123(r0, r1, r2) __asm__ volatile ("sll $t4, %0, 4; sll $t5, %1, 4; sll $t6, %2, 4; ctc2 $t4, $21; ctc2 $t5, $22; ctc2 $t6, $23" : : "r"(r0), "r"(r1), "r"(r2) : "$12", "$13", "$14")
+extern void func_801A0128__a0514(u8 *) __asm__("func_801A0128");
+
+void func_801A0514(u8 *arg0) {
+    register u8 *p asm("t0");
+    register u8 red asm("t1");
+    register u8 green asm("t2");
+    register u8 blue asm("t3");
+    register s32 base asm("v0");
+    s32 flags;
+    s32 next;
+
+    __asm__("" : "=r"(p) : "0"(arg0));
+    if (!(*(s32 *)(p + 0x1C) & 0x2000)) {
+        *(s32 *)(p + 4) = *(s32 *)p + 8;
+    }
+    base = *(s32 *)p;
+    flags = *(s32 *)(p + 0x1C) & 0x1000;
+    next = base + *(s32 *)base;
+    *(s32 *)(p + 0x20) = next;
+    if (flags == 0) {
+        *(s32 *)(p + 0x18) = 0;
+    }
+    red = p[8];
+    green = p[9];
+    blue = p[10];
+    UVB_SetFarColor_123(red, green, blue);
+    next = *(s32 *)(p + 0x20) + 12;
+    *(s32 *)(p + 0x20) = next;
+    func_801A0128__a0514(p);
+}
 
 typedef struct {
     u32 unk0;
