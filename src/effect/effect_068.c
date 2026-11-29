@@ -1872,7 +1872,35 @@ void func_801A42C8(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801A43A4\nfunc_801A43A4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x96040068\n\t.word 0x00000000\n\t.word 0x24840200\n\t.word 0x30840FFF\n\t.word 0x0C00FB59\n\t.word 0xA6040068\n\t.word 0x24421000\n\t.word 0x00021C00\n\t.word 0x00032403\n\t.word 0x04810002\n\t.word 0xA602005E\n\t.word 0x24840003\n\t.L801A43E4:\n\t.word 0x3C02801E\n\t.word 0x8443AC08\n\t.word 0x00041083\n\t.word 0x14600007\n\t.word 0xA602005E\n\t.word 0x96020026\n\t.word 0x92030029\n\t.word 0x34420001\n\t.word 0x24630001\n\t.word 0xA6020026\n\t.word 0xA2030029\n\t.L801A4410:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern s32 rsin__a43a4(s32) __asm__("rsin");
+extern s16 D_801DAC08__a43a4 __asm__("D_801DAC08");
+
+void func_801A43A4(u8 *arg0) {
+    register s32 raw asm("v0");
+    register s32 scratch asm("v1");
+    register s32 sign asm("a0");
+    register s32 flag asm("v1");
+    register s32 t asm("v0");
+    u16 angle;
+
+    angle = *(u16 *)(arg0 + 0x68);
+    angle = (angle + 0x200) & 0xFFF;
+    *(u16 *)(arg0 + 0x68) = angle;
+    raw = rsin__a43a4(angle) + 0x1000;
+    scratch = raw << 16;
+    sign = scratch >> 16;
+    __asm__ volatile("" : : : "memory");
+    *(u16 *)(arg0 + 0x5E) = raw;
+    if (sign < 0) {
+        sign += 3;
+    }
+    flag = D_801DAC08__a43a4;
+    t = sign >> 2;
+    *(u16 *)(arg0 + 0x5E) = t;
+    if (flag != 0) return;
+    *(u16 *)(arg0 + 0x26) |= 1;
+    arg0[0x29]++;
+}
 
 void func_801A4424(void) {
 }

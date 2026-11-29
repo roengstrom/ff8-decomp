@@ -4680,7 +4680,24 @@ void func_801AC988(u8 *arg0) {
 
 __asm__(".globl func_801ACA34\nfunc_801ACA34:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x9203002C\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x0C06AAC4\n\t.word 0x00438821\n\t.word 0x86020136\n\t.word 0x00000000\n\t.word 0x28420012\n\t.word 0x1440000A\n\t.word 0x02002021\n\t.word 0x0C06AAB7\n\t.word 0x24050001\n\t.word 0x02202021\n\t.word 0x0C030AAC\n\t.word 0x24050002\n\t.word 0x92020029\n\t.word 0xA6000128\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801ACAAC:\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
 
-__asm__(".globl func_801ACAC4\nfunc_801ACAC4:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB1001C\n\t.word 0xAFBF0020\n\t.word 0x0C06AAEB\n\t.word 0x26110030\n\t.word 0x86030136\n\t.word 0x2402000C\n\t.word 0x14620012\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A587AC\n\t.word 0x3C06801F\n\t.word 0x24C69D84\n\t.word 0x24070038\n\t.word 0xAFA00010\n\t.word 0x0C06A0F0\n\t.word 0xAFA00014\n\t.word 0x02202021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2447001C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.L801ACB34:\n\t.word 0x8FBF0020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x88 */
+extern void func_801AABAC__acac4(u8 *) __asm__("func_801AABAC");
+extern void *func_801A83C0__acac4(u8 *, void *, void *, s32, s32, s32) __asm__("func_801A83C0");
+extern void func_800B3960__acac4(u8 *, s32, s32, void *) __asm__("func_800B3960");
+extern void func_801A87AC__acac4(void) __asm__("func_801A87AC");
+extern u8 D_801E9D84__acac4[] __asm__("D_801E9D84");
+
+void func_801ACAC4(u8 *arg0) {
+    register u8 *s1 asm("s1");
+    void *p;
+
+    s1 = arg0 + 0x30;
+    func_801AABAC__acac4(arg0);
+    if (*(s16 *)(arg0 + 0x136) == 12) {
+        p = func_801A83C0__acac4(arg0, &func_801A87AC__acac4, D_801E9D84__acac4, 0x38, 0, 0);
+        func_800B3960__acac4(s1, 0xF1, 0, (u8 *)p + 0x1C);
+        arg0[0x29]++;
+    }
+}
 
 __asm__(".globl func_801ACB4C\nfunc_801ACB4C:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB20020\n\t.word 0x26120030\n\t.word 0xAFBF0024\n\t.word 0x0C06AAEB\n\t.word 0xAFB1001C\n\t.word 0x00408821\n\t.word 0x24020001\n\t.word 0x16220041\n\t.word 0x00000000\n\t.word 0x0C0680D1\n\t.word 0x24040003\n\t.word 0x1040003B\n\t.word 0x00000000\n\t.word 0x0C06A2C9\n\t.word 0x00002021\n\t.word 0x3C04801B\n\t.word 0x2484E08C\n\t.word 0x24050001\n\t.word 0x0C0311D9\n\t.word 0x24060080\n\t.word 0x02002021\n\t.word 0x0C06AAB7\n\t.word 0x24050002\n\t.word 0x8A02004F\n\t.word 0x9A02004C\n\t.word 0x8A030053\n\t.word 0x9A030050\n\t.word 0xAA020143\n\t.word 0xBA020140\n\t.word 0xAA030147\n\t.word 0xBA030144\n\t.word 0x02002021\n\t.word 0x3C05801B\n\t.word 0x24A58900\n\t.word 0x3C06801F\n\t.word 0x24C6A6AC\n\t.word 0x3C02801B\n\t.word 0x8C42DEFC\n\t.word 0x240701A0\n\t.word 0x8843000B\n\t.word 0x98430008\n\t.word 0x8848000F\n\t.word 0x9848000C\n\t.word 0xAA03014B\n\t.word 0xBA030148\n\t.word 0xAA08014F\n\t.word 0xBA08014C\n\t.word 0x24020201\n\t.word 0xA6000154\n\t.word 0xA6020156\n\t.word 0xAFB10010\n\t.word 0x0C06A0F0\n\t.word 0xAFA00014\n\t.word 0x02402021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2447001C\n\t.word 0x3C04801E\n\t.word 0x248476E4\n\t.word 0x3C05801B\n\t.word 0x24A5BC1C\n\t.word 0x24060098\n\t.word 0x0C0684F2\n\t.word 0x02003821\n\t.word 0xAC52008C\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0x0806B31F\n\t.word 0xA2020029\n\t.L801ACC74:\n\t.word 0x0C06A2C9\n\t.word 0x24040001\n\t.L801ACC7C:\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x14C */
 
