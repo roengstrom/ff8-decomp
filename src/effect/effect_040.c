@@ -1954,7 +1954,7 @@ void func_801A43A4(u8 *arg0) {
     raw = rsin__a43a4(angle) + 0x1000;
     scratch = raw << 16;
     sign = scratch >> 16;
-    __asm__ volatile("" : : : "memory");
+    raw += sign * 0;
     *(u16 *)(arg0 + 0x5E) = raw;
     if (sign < 0) {
         sign += 3;

@@ -2240,10 +2240,10 @@ void func_80194DB8(s32 *arg0) {
     *(u16 *)(slot + 0x10) = 0;
     *(u16 *)(slot + 0x0E) = 0;
     *(u16 *)(slot + 0x0A) = 0;
-    __asm__ volatile("" : "=r"(d8) : "0"(0xD8));
+    d8 = 0xD8;
     *(u16 *)(slot + 0x16) = d8;
     *(u16 *)(slot + 0x12) = d8;
-    __asm__ volatile("" : "=r"(val) : "0"(*arg0));
+    val = *arg0;
     *(u8 *)(slot + 3) = 5;
     *(s32 *)(slot + 4) = val;
     *(u8 *)(slot + 7) = 0x2A;

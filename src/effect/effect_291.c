@@ -928,7 +928,7 @@ void func_8019406C(u8 *arg0, u8 *arg1, u8 *arg2) {
     arg0[0x6D] = 0;
     *(u32 *)(arg0 + 0x28) = 0x808080;
     *(u32 *)(arg0 + 0x2C) = 0x32808080;
-    __asm__ volatile("" : "=r"(d) : "0"(D_801B3BC8));
+    d = D_801B3BC8;
     *(s32 *)(arg0 + 0x7C) = -1;
     *(s32 *)(arg0 + 0x8C) = 0;
     *(s32 *)(arg0 + 0x78) = 0;

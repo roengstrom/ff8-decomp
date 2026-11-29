@@ -6588,33 +6588,7 @@ void func_801AFEDC(u8 *arg0) {
 
 __asm__(".globl func_801AFF40\nfunc_801AFF40:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x9082002D\n\t.word 0x00000000\n\t.word 0x00022080\n\t.word 0x00822021\n\t.word 0x000420C0\n\t.word 0x00822023\n\t.word 0x00042080\n\t.word 0x3C02800F\n\t.word 0x2442F2D0\n\t.word 0x0C02CDBA\n\t.word 0x00822021\n\t.word 0x84430026\n\t.word 0x00000000\n\t.word 0x28620800\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0x0806BFF0\n\t.word 0x24031000\n\t.L801AFF90:\n\t.word 0x2462F800\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0x24421000\n\t.word 0x00401821\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28422001\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24032000\n\t.L801AFFC0:\n\t.word 0x00031400\n\t.word 0x8FBF0010\n\t.word 0x00021403\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x94 */
 
-extern void func_801AF18C__affd4(s32, u8 *, s32) __asm__("func_801AF18C");
-extern void func_800B3960__affd4(void *, s32, s32, void *) __asm__("func_800B3960");
-extern void func_801AFC80__affd4(u8 *) __asm__("func_801AFC80");
-
-void func_801AFFD4(u8 *arg0) {
-    register s32 v asm("v0");
-    register u8 *arg asm("a0");
-    void *slot;
-
-    slot = *(void **)(arg0 + 0x240);
-    func_801AF18C__affd4(*(s32 *)(arg0 + 0x74), arg0 + 0x94, *(s32 *)(arg0 + 0x78));
-    func_800B3960__affd4(slot, 0xF1, 0, arg0 + 0x1C);
-    *(u16 *)(arg0 + 0x1E) = 0;
-    v = *(s16 *)(arg0 + 0x8A);
-    if (v == 0) {
-        v = 0xC00;
-    } else {
-        v = 0x1000;
-    }
-    *(s32 *)(arg0 + 0x58) = v;
-    *(s32 *)(arg0 + 0x54) = v;
-    *(s32 *)(arg0 + 0x50) = v;
-    __asm__ volatile("" : : : "memory");
-    arg = arg0;
-    func_801AFC80__affd4(arg);
-    arg0[0x29]++;
-}
+__asm__(".globl func_801AFFD4\nfunc_801AFFD4:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x8E240074\n\t.word 0x8E260078\n\t.word 0x8E300240\n\t.word 0x0C06BC63\n\t.word 0x26250094\n\t.word 0x02002021\n\t.word 0x240500F1\n\t.word 0x00003021\n\t.word 0x0C02CE58\n\t.word 0x2627001C\n\t.word 0x8622008A\n\t.word 0x00000000\n\t.word 0x14400003\n\t.word 0xA620001E\n\t.word 0x0806C00B\n\t.word 0x24020C00\n\t.L801B0028:\n\t.word 0x24021000\n\t.L801B002C:\n\t.word 0xAE220058\n\t.word 0xAE220054\n\t.word 0xAE220050\n\t.word 0x0C06BF20\n\t.word 0x02202021\n\t.word 0x92220029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2220029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
 
 extern s32 func_801AFC80__clone(u8 *arg0) __asm__("func_801AFC80");
 
