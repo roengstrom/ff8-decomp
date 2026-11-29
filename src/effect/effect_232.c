@@ -5848,7 +5848,30 @@ void func_801AC9A0(void) {
     func_801ACC0C();
 }
 
-__asm__(".globl func_801AC9C0\nfunc_801AC9C0:\n\t.word 0x3C02801E\n\t.word 0x9042A8BC\n\t.word 0x27BDFFE8\n\t.word 0x1440000D\n\t.word 0xAFBF0010\n\t.word 0x0C06B2E0\n\t.word 0x00000000\n\t.word 0x1440000A\n\t.word 0x3C03801E\n\t.word 0x3C03801E\n\t.word 0x8C6299F4\n\t.word 0x00000000\n\t.word 0x2442FFFC\n\t.word 0x0C06B303\n\t.word 0xAC6299F4\n\t.word 0x10400008\n\t.word 0x00000000\n\t.L801ACA04:\n\t.word 0x3C03801E\n\t.L801ACA08:\n\t.word 0x3C02801E\n\t.word 0x8C4299F0\n\t.word 0x8C6399D8\n\t.word 0x944200C8\n\t.word 0x00000000\n\t.word 0xA462003E\n\t.L801ACA20:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+extern u8 flag_801ac9c0 __asm__("D_801DA8BC");
+extern s32 check1_801ac9c0(void) __asm__("func_801ACB80");
+extern s32 cur_801ac9c0 __asm__("D_801D99F4");
+extern s32 check2_801ac9c0(void) __asm__("func_801ACC0C");
+extern u8 *g1_801ac9c0 __asm__("D_801D99F0");
+extern u8 *g2_801ac9c0 __asm__("D_801D99D8");
+
+void func_801AC9C0__impl(void) __asm__("func_801AC9C0");
+void func_801AC9C0__impl(void) {
+    register s32 *base asm("v1");
+    s32 v;
+
+    if (flag_801ac9c0 == 0) {
+        if (check1_801ac9c0() == 0) {
+            base = &cur_801ac9c0;
+            v = *base - 4;
+            *base = v;
+            if (check2_801ac9c0() == 0) {
+                return;
+            }
+        }
+    }
+    *(u16 *)(g2_801ac9c0 + 0x3E) = *(u16 *)(g1_801ac9c0 + 0xC8);
+}
 
 extern s32 D_801D99F4;
 
