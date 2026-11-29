@@ -1255,9 +1255,7 @@ void *func_801F4D70(void *ot, void *prim, s32 x, s32 y, u32 width, u32 clut) {
     prim = drawIcon(ot, prim, ICON_TINY_LEFT_CAP, x, y, color);
     prim = drawIcon(ot, prim, ICON_TINY_RIGHT_CAP, x + width + 8, y, color);
     tw = prim;
-    setlen(tw, 2);
-    tw->code[0] = TEXWINDOW_OFF;
-    tw->code[1] = 0;
+    setTexWindowOff(tw);
     addPrimFast(ot, tw);
     p = (void *)tw + sizeof(DR_TWIN);
     setlen(p, 7);
