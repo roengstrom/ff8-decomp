@@ -30,7 +30,16 @@ typedef struct {
     ENTRY_D_800C97D0 entries[1];
 } ST_D_800C97D0;
 
+typedef struct {
+    s32 field0;
+    s32 field4;
+    s32 field8;
+    u32 fieldC;
+} ST_D_800C4F4C;
+
 extern s32 D_800C4D0C;
+extern s32 D_800C4D8C;
+extern ST_D_800C4F4C D_800C4F4C[];   /* destination slot table B (0x10-byte stride records) */
 extern u8 D_800C4FC8[];
 extern s16 D_800C4FD0;
 extern u8 D_800C4FD2;
@@ -38,6 +47,7 @@ extern s32 D_800C5258;
 extern s32 D_800C525C;
 extern s32 D_800C5260;
 extern s32 D_800C5264;
+extern s32 D_800C5268;
 extern u8 *D_800C9734;
 extern u8 *D_800C97CC;
 extern ST_D_800C97D0 *D_800C97D0;
@@ -562,18 +572,18 @@ void func_8009A7C0(void) {
     D_800C4F2C[3] = D_800C97DC = *p; p += 1;
     D_800C9718 = *p; p += 1;
     D_800C9710 = *p; p += 1;
-    D_800C4F4C[2] = D_800C9FC8 = *p; p += 1;
-    D_800C4F4C[3] = D_800C9FB0 = *p; p += 1;
-    D_800C4F4C[6] = D_800C9FCC = *p; p += 1;
-    D_800C4F4C[7] = D_800C9FB4 = *p; p += 1;
-    D_800C4F4C[10] = D_800C9FD0 = *p; p += 1;
-    D_800C4F4C[11] = D_800C9FB8 = *p; p += 1;
-    D_800C4F4C[14] = D_800C9FD8 = *p; p += 1;
-    D_800C4F4C[15] = D_800C9FBC = *p; p += 1;
-    D_800C4F4C[18] = D_800C9FDC = *p; p += 1;
-    D_800C4F4C[19] = D_800C9FC0 = *p; p += 1;
-    D_800C4F4C[22] = D_800C9FE4 = *p;
-    D_800C4F4C[23] = D_800C9FC4 = p[1];
+    D_800C4F4C[0].field8 = D_800C9FC8 = *p; p += 1;
+    D_800C4F4C[0].fieldC = D_800C9FB0 = *p; p += 1;
+    D_800C4F4C[1].field8 = D_800C9FCC = *p; p += 1;
+    D_800C4F4C[1].fieldC = D_800C9FB4 = *p; p += 1;
+    D_800C4F4C[2].field8 = D_800C9FD0 = *p; p += 1;
+    D_800C4F4C[2].fieldC = D_800C9FB8 = *p; p += 1;
+    D_800C4F4C[3].field8 = D_800C9FD8 = *p; p += 1;
+    D_800C4F4C[3].fieldC = D_800C9FBC = *p; p += 1;
+    D_800C4F4C[4].field8 = D_800C9FDC = *p; p += 1;
+    D_800C4F4C[4].fieldC = D_800C9FC0 = *p; p += 1;
+    D_800C4F4C[5].field8 = D_800C9FE4 = *p;
+    D_800C4F4C[5].fieldC = D_800C9FC4 = p[1];
 }
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object1", func_8009A954);
@@ -623,7 +633,103 @@ void func_8009AD3C(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object1", func_8009AEE4);
+s32 func_8009AEE4(s32 mode) {
+    s32 buf1[2];
+    s16 buf2[4];
+    D_800C53AC = func_800C4558(1, buf1);
+    if (D_800C53AC != 0) {
+        D_800C53B0--;
+        if (D_800C53B0 > 0 && D_800C53AC != -1) {
+            return;
+        }
+        func_800C4450();
+        while (func_800C4480(D_800C4F4C[mode].field8 + (D_800C4D8C * 44), 44, D_800D34F0) == 0);
+        func_800C4558(1, buf1);
+        D_800C53B0 = 0x78;
+        return;
+    }
+
+    if (D_800C4D84 == 2) {
+        if (D_800C4D8C == 0) {
+            u8 *blob = (u8 *)WORLD_STAGE_ADDR;
+            u8 *src;
+            s32 start;
+            s32 end;
+            s32 bankSel;
+            s32 channelState;
+            sndCmd11(0);
+            sndResetState();
+            bankSel = g_fieldVars->soundBankSelector == 0;
+            if (bankSel == 0) {
+                src = D_8005F388;
+            } else {
+                src = D_80063388;
+            }
+            start = ((s32 *)blob)[0];
+            end = ((s32 *)blob)[1];
+            FastMemCpy(src, blob + start, end - start);
+            D_800C4FBC = (s32) src;
+            g_fieldVars->soundBankSelector = bankSel;
+            if (mode == 0) {
+                channelState = 41;
+            } else if (mode == 1) {
+                channelState = 24;
+            } else if (mode == 2) {
+                channelState = 81;
+            } else if (mode == 3) {
+                channelState = 35;
+            } else if (mode == 4) {
+                channelState = 59;
+            } else if (mode == 5) {
+                channelState = 89;
+            }
+            g_fieldVars->audioChannel0State = channelState;
+            sndStreamBank(blob + end, 0x16000 - end, 1);
+        } else {
+            sndStreamBank((u8 *)WORLD_STAGE_ADDR, 0x16000, 1);
+        }
+        D_800C4D8C++;
+        if ((D_800C4D8C * 11) << 13 > D_800C4F4C[mode].fieldC) {
+            if (D_800C4D38 == 50 && D_800C5268 < 0) {
+                func_8009FF70(50, D_800C4D3C, buf2);
+                if (D_800D2394 == buf2[2]) {
+                    D_800C5268 = 0;
+                }
+            }
+            if (D_800C5268 >= 0) {
+                D_800C5268++;
+            }
+            if (D_800D23D8[0] >= 5) {
+                return;
+            }
+            if (D_800C4D38 == 50 && D_800C5268 < 3) {
+                return;
+            }
+            D_800C4D84 = 0;
+            if (D_800C4D88 == 5) {
+                g_fieldVars->soundHandle0 = sndCmd12(D_800C4FBC, 13);
+                sndCmdC1(0, 60, 127);
+            } else {
+                g_fieldVars->soundHandle0 = sndCmd10(D_800C4FBC);
+                sndCmdC1(0, 60, 127);
+            }
+            D_800C4D88 = -1;
+            D_800C5268 = -1;
+        } else {
+            D_800D34F0[0] = WORLD_STAGE_ADDR;
+            D_800D34F0[1] = 0;
+            while (func_800C4480(D_800C4F4C[mode].field8 + (D_800C4D8C * 44), 44, D_800D34F0) == 0);
+            func_800C4558(1, buf1);
+        }
+    } else if (D_800C4D84 == 1) {
+        D_800C4D8C = 0;
+        D_800D34F0[0] = WORLD_STAGE_ADDR;
+        D_800C4D84 = 2;
+        D_800D34F0[1] = 0;
+        while (func_800C4480(D_800C4F4C[mode].field8 + (D_800C4D8C * 44), 44, D_800D34F0) == 0);        
+        func_800C4558(1, buf1);
+    }
+}
 
 /**
  * @brief Set up a positioned world-map dialog, skipping if already current.

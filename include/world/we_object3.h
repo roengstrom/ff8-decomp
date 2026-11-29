@@ -5,6 +5,11 @@
 #include "psxsdk/libgpu.h"
 #include "world.h"
 
+/** Fixed RAM staging buffer for streamed records. It has no symbol in the map,
+    so the address is spelled out; the @c Tim cast at the upload call is a real
+    reinterpretation of that buffer, not a type fix. */
+#define WORLD_STAGE_ADDR 0x801E8000
+
 /** One entry of the @c D_800D24A8 descriptor cache: a command descriptor and
     the cell key it was resolved for, kept in most-recently-used order. */
 typedef struct {
@@ -26,6 +31,10 @@ typedef struct {
     u16 x;
     u16 y;
 } ImageCoord;
+
+/** Countdown to the next stream retry; @c D_800C53AC caches the last tick. */
+extern s32 D_800C53AC;
+extern s32 D_800C53B0;
 
 /* func_800A6188 loads a TIM with two fixed-size, back-to-back image blocks
  * (the canonical Tim struct from tim.h, reached via world.h -> battle.h). */

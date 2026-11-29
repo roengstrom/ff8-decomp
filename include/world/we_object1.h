@@ -85,7 +85,6 @@ extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */
 extern s32       D_800C4F2C[];   /* destination slot table A */
-extern s32       D_800C4F4C[];   /* destination slot table B (0x10-byte stride records) */
 extern s32       D_800C97E0, D_800C97E4, D_800C9E58, D_800C9E80, D_800C4F14;
 extern s32       D_800C9FE0, D_800C97DC;
 extern s32       D_800C9FC8, D_800C9FB0, D_800C9FCC, D_800C9FB4, D_800C9FD0, D_800C9FB8;
@@ -124,7 +123,7 @@ extern void sndSeqPlayPan7bit(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32  func_800997E8(u16 *out);
 extern void func_80099F78(void);
 extern void func_8009A954(void);
-extern void func_8009AEE4(s32 id);
+extern s32 func_8009AEE4(s32 id);
 extern void func_8009B954(s32 a, s32 b, s32 c);
 
 extern s32 func_8009B358(s32 slotIdx, s32 strIdx, u8 *text);

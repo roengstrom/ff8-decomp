@@ -55,10 +55,6 @@
     axes wrap (the map is a torus). */
 #define WORLD_GRID_W        0x80
 #define WORLD_GRID_H        0x60
-/** Fixed RAM staging buffer for streamed records. It has no symbol in the map,
-    so the address is spelled out; the @c Tim cast at the upload call is a real
-    reinterpretation of that buffer, not a type fix. */
-#define WORLD_STAGE_ADDR    0x801E8000
 /** GTE-scratchpad slot where the caller stages the projected probe point for
     the descriptor hit tests (scratchpad RAM has no symbol in the map). It is an
     SVECTOR: func_800A26E8 stages it in halfwords, and it reaches func_800BF024
@@ -68,9 +64,6 @@
     entries are staged in scratchpad by func_800BF20C. */
 #define WORLD_STAGED_ENTRIES ((CmdDesc *)0x1F800000)
 
-/** Countdown to the next stream retry; @c D_800C53AC caches the last tick. */
-extern s32 D_800C53AC;
-extern s32 D_800C53B0;
 /** Staged per-object message address (the buffer itself is in the header). */
 extern s32 D_800D34E8;
 /** World-engine mode flags; bit 0 picks the alternate code table. */
