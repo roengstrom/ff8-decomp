@@ -349,7 +349,27 @@ void func_80190A20(void) {
 void func_80190A64(void) {
 }
 
-__asm__(".globl func_80190A6C\nfunc_80190A6C:\n\t.word 0x3C02801C\n\t.word 0x8C425B24\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0xAFB00010\n\t.word 0x9442004A\n\t.word 0x00000000\n\t.word 0x00021B02\n\t.word 0x24020001\n\t.word 0x1462000B\n\t.word 0x3C10801C\n\t.word 0x8E025B40\n\t.word 0x00000000\n\t.word 0x84440002\n\t.word 0x84450004\n\t.word 0x0C0050E6\n\t.word 0x00000000\n\t.word 0x8E025B40\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0xAE025B40\n\t.L80190AC0:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+typedef struct { u8 pad0[2]; s16 unk2, unk4; } func_80190A6C_Args;
+
+extern u8 *D_801C5B24__a6c __asm__("D_801C5B24");
+extern u8 *D_801C5B40__a6c __asm__("D_801C5B40");
+extern void sndCmdE5__a6c(s16, s16) __asm__("sndCmdE5");
+
+void func_80190A6C(void) {
+    register s32 raw asm("v0");
+    register s32 flag asm("v1");
+    u8 *e;
+    func_80190A6C_Args *p;
+
+    e = D_801C5B24__a6c;
+    raw = *(u16 *)(e + 0x4A);
+    __asm__ volatile("nop\n\tsrl $3,$2,12" : "+r"(raw), "=r"(flag));
+    if (flag == 1) {
+        p = (func_80190A6C_Args *)D_801C5B40__a6c;
+        sndCmdE5__a6c(p->unk2, p->unk4);
+        D_801C5B40__a6c += 6;
+    }
+}
 
 void func_80190AD4(void) {
     s32 v = *(s16 *)(D_801C5B40__nw38b1 + 2);
