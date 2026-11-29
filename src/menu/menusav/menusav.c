@@ -375,6 +375,7 @@ static void *SaveFileDrawLocationName(void *ot, void *prim, s32 x, s32 y, s32 sl
 static void *SaveFileDrawBlockNumber(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot);
 static void *SaveFileDrawLocationBox(void *ot, void *prim, s32 x, s32 y);
 static void *SaveFileDrawBlock(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 block);
+static void *SaveFileDrawList(SaveMenuCtx *ctx, void *ot, void *prim);
 static void *DrawSaveMenuCheckFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
 static void *DrawSaveMenuDoNotRemoveMessage(SaveMenuCtx *ctx, void *ot, void *prim);
 static void *DrawSaveMenuSaveFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
@@ -384,6 +385,13 @@ static void *DrawSaveMenuLoadFailedMessage(SaveMenuCtx *ctx, void *ot, void *pri
 static void *DrawSaveMenuNoSaveDataMessage(SaveMenuCtx *ctx, void *ot, void *prim);
 static void *DrawSaveMenuSaveDamagedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
 static void *DrawSaveMenuInfoWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *DrawTitleNewGameContinue(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuFormattingMessage(void *ot, void *prim);
+static void *DrawSaveMenuFormattingCompleteMessage(void *ot, void *prim);
+static void *DrawSaveMenuFormatFailedMessage(void *ot, void *prim);
+static void *DrawSaveMenuProgressBar(void *ot, void *prim, s32 progress);
+static void *DrawSaveMenuDataSavedMessage(void *ot, void *prim, s32 timer, s32 row);
+static TSPRT *DrawTitleArt(void *ot, TSPRT *prim, s32 brightness);
 
 static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column);
 static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column);
@@ -2060,7 +2068,7 @@ static void *DrawSaveMenuSlotLabelWindow(SaveMenuCtx *ctx, void *ot, P_TAG *prim
     x -= 4;
     y -= 8;
     prim = func_801F0FEC(ot, prim, x + 7, y + 6, GetSaveMenuLabel(SAVE_TEXT_SLOT_1 + card), DIALOG_COLOR_WHITE);
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
@@ -2084,7 +2092,7 @@ static void *DrawSaveMenuMemoryCardWindow(SaveMenuCtx *ctx, void *ot, void *prim
     textX = x + 7;
     textY = y + 16;
     prim = func_801F0FEC(ot, prim, textX, textY, GetSaveMenuLabel(SAVE_TEXT_FINAL_FANTASY_SAVE), color);
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
@@ -2111,7 +2119,7 @@ static void *DrawSaveMenuChocoboWorldWindow(SaveMenuCtx *ctx, void *ot, void *pr
     textX = x + 7;
     textY = y + 16;
     prim = func_801F0FEC(ot, prim, textX, textY, GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD), color);
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
@@ -2397,7 +2405,7 @@ static void *SaveFileDrawBlock(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s3
     if (showFrame) {
         prim = SaveFileDrawBlockNumber(ot, prim, x, y, block);
     }
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
@@ -2405,45 +2413,180 @@ static void *SaveFileDrawBlock(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s3
     return DrawMenuWindow(ot, prim, ONE, color);
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E653C); /* 0x218 */
+static void *SaveFileDrawList(SaveMenuCtx *ctx, void *ot, void *prim) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 slide;
+    s32 first;
+    s32 other;
+    s32 pos;
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6754); /* 0xB0 */
+    first = ctx->selectedBlock / 3 * 3;
+    x = 24;
+    y = 56;
+    pos = ctx->pageSlide;
+    if (pos != 0) {
+        slide = D_801FA3C8[ABS(pos) / 64];
+        if (pos < 0) {
+            other = first + 3;
+            other %= MEMORY_CARD_NUM_BLOCKS;
+            slide = -slide;
+        } else {
+            other = first - 3;
+            if (other < 0) {
+                other = first + MEMORY_CARD_NUM_BLOCKS - 3;
+            }
+        }
+        slide = slide * 384 / ONE;
+        x += slide;
+        if (pos > 0) {
+            x -= 384;
+        } else {
+            x += 384;
+        }
+        for (i = 0; i < 3; i++) {
+            prim = SaveFileDrawBlock(ctx, ot, prim, x, y, i + other);
+            y += 53;
+        }
+        x = slide + 24;
+        y = 56;
+    }
+    for (i = 0; i < 3; i++) {
+        prim = SaveFileDrawBlock(ctx, ot, prim, x, y, i + first);
+        y += 53;
+    }
+    if (g_memoryCardBlockStatus[0] != BLOCK_NO_CARD) {
+        cfg->iconType = ICON_NONE;
+        cfg->iconSubType = 0;
+        cfg->windowBackgroundRect.x = 16;
+        cfg->windowBackgroundRect.y = 56;
+        cfg->windowBackgroundRect.w = 352;
+        cfg->windowBackgroundRect.h = 79;
+        prim = func_801F5F60(ot, prim, g_menuTint[MENU_TINT_NORMAL], 3);
+    }
+    return prim;
+}
 
-/**
- * @brief Render save menu entry with string ID 0x0D.
- * @param a0 X position for rendering
- * @param a1 Y position for rendering
- */
-void *func_801E6804(void *a0, void *a1) {
+static void *DrawTitleNewGameContinue(SaveMenuCtx *ctx, void *ot, void *prim) {
+    s32 x;
+    s32 color;
+    u8 *text;
+
+    x = ctx->titleMenuX;
+    color = DIALOG_COLOR_WHITE;
+    prim = func_801F0FEC(ot, prim, x, 163, GetSaveMenuLabel(SAVE_TEXT_NEW_GAME), color);
+    text = GetSaveMenuLabel(SAVE_TEXT_CONTINUE);
+    if (!ctx->anyCardReady) {
+        color = DIALOG_COLOR_GRAY;
+    }
+    return func_801F0FEC(ot, prim, x, 187, text, color);
+}
+
+static void *DrawSaveMenuFormattingMessage(void *ot, void *prim) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING);
-    return func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
+    return func_801F4274(ot, prim, text, 192, 100, ONE);
 }
 
-/**
- * @brief Render save menu entry with string ID 0x0E.
- * @param a0 X position for rendering
- * @param a1 Y position for rendering
- */
-void *func_801E6860(void *a0, void *a1) {
+static void *DrawSaveMenuFormattingCompleteMessage(void *ot, void *prim) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING_COMPLETE);
-    return func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
+    return func_801F4274(ot, prim, text, 192, 100, ONE);
 }
 
-/**
- * @brief Render save menu entry with string ID 0x16.
- * @param a0 X position for rendering
- * @param a1 Y position for rendering
- */
-void *func_801E68BC(void *a0, void *a1) {
+static void *DrawSaveMenuFormatFailedMessage(void *ot, void *prim) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMAT_FAILED);
-    return func_801F4274(a0, a1, text, 0xC0, 0x64, 0x1000);
+    return func_801F4274(ot, prim, text, 192, 100, ONE);
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6918); /* 0x168 */
+static void *DrawSaveMenuProgressBar(void *ot, void *prim, s32 progress) {
+    MenuDisplayConfig *cfg;
+    DR_TWIN *texWindow;
+    ModeSprt *sprite;
+    u32 color;
+    s32 w;
+    s32 x;
+    s32 y;
+    s32 wx;
+    s32 wy;
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6A80); /* 0x9C */
+    w = progress * 160 / ONE;
+    w &= 0xFFFE;
+    x = 112;
+    y = 109;
+    color = g_menuTint[MENU_TINT_NORMAL];
+    texWindow = prim;
+    setTexWindowOff(texWindow);
+    cfg = &g_menuDisplayCfg;
+    wx = 104;
+    wy = 100;
+    addPrimFast(ot, texWindow);
+    prim = texWindow + 1;
+    sprite = prim;
+    setSprtMode(sprite, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(0, 16, 8, 8));
+    setSprtRGBC(sprite, color);
+    setSprtCode(sprite);
+    setXY0(sprite, x, y);
+    setWH(sprite, w, 8);
+    setSprtUVClut(sprite, 0, 0, getClut(ICON_CLUT_X, GAUGE_FILL_CLUT_Y));
+    addPrimFast(ot, sprite);
+    prim = sprite + 1;
+    sprite = prim;
+    x = 111;
+    y = 108;
+    setSprtRGBC(sprite, color);
+    setSprtMode(sprite, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(16, 24, 8, 8));
+    setSprtCode(sprite);
+    setXY0(sprite, x, y);
+    setSprtWH(sprite, 0x800A2);
+    setSprtUVClut(sprite, 0, 0, getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y));
+    addPrimFast(ot, sprite);
+    prim = sprite + 1;
+    cfg->iconType = ICON_INFO;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = wx;
+    cfg->windowBackgroundRect.y = wy;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 176, 24);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6B1C); /* 0xC4 */
+static void *DrawSaveMenuDataSavedMessage(void *ot, void *prim, s32 timer, s32 row) {
+    s32 scale;
+
+    row *= 53;
+    scale = ONE;
+    if (timer < 8) {
+        scale = timer << 9;
+    }
+    prim = func_801F4168(ot, prim, GetSaveMenuLabel(SAVE_TEXT_DATA_SAVED), 192, row + 68, scale, ICON_INFO);
+    return prim;
+}
+
+static TSPRT *DrawTitleArt(void *ot, TSPRT *prim, s32 brightness) {
+    s32 i;
+    s32 c;
+    s32 x;
+    s32 y;
+    s32 tx;
+    s32 ty;
+
+    c = brightness / 32;
+    tx = 0;
+    x = 0;
+    y = 0;
+    ty = 256;
+    for (i = 0; i < 384; i += 128, x += 128, tx += 64) {
+        setTSprtFull(prim, 1, 0, getTPage(1, 0, tx, ty));
+        setRGB0(prim, c, c, c);
+        setXY0(prim, x, y);
+        setWH(prim, 128, 145);
+        setUV0(prim, 0, 0);
+        prim->clut = getClut(512, 218);
+        addPrimFast(ot, prim);
+        prim++;
+    }
+    return prim;
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E6BE0); /* 0x42C */
 
