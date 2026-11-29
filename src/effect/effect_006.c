@@ -4914,7 +4914,52 @@ void func_8019E00C(void) {
     D_801A3230[t0]();
 }
 
-__asm__(".globl func_8019E104\nfunc_8019E104:\n\t.word 0x3C02801A\n\t.word 0x8C4275A4\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x84440004\n\t.word 0x0C064477\n\t.word 0x00000000\n\t.word 0x3C03801A\n\t.word 0x8C637588\n\t.word 0x00000000\n\t.word 0x9463004A\n\t.word 0x00000000\n\t.word 0x2464FF9F\n\t.word 0x14800006\n\t.word 0x00401821\n\t.word 0x3C02801A\n\t.word 0x8C4275A0\n\t.word 0x24650050\n\t.word 0x08067859\n\t.word 0x24430050\n\t.L8019E154:\n\t.word 0x3C02801A\n\t.word 0x8C4275A0\n\t.word 0x24650068\n\t.word 0x24430068\n\t.L8019E164:\n\t.word 0x24070001\n\t.word 0x3C02801A\n\t.word 0x8C4275A4\n\t.word 0x00003021\n\t.word 0x84440002\n\t.L8019E178:\n\t.word 0x00000000\n\t.word 0x00871024\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x8CA20000\n\t.word 0x00000000\n\t.word 0xAC620000\n\t.L8019E194:\n\t.word 0x00073840\n\t.word 0x24630004\n\t.word 0x24C60001\n\t.word 0x28C20006\n\t.word 0x1440FFF4\n\t.word 0x24A50004\n\t.word 0x0C064DD6\n\t.word 0x00000000\n\t.word 0x3C02801A\n\t.word 0x8C4275A0\n\t.word 0x3C03801A\n\t.word 0x90440018\n\t.word 0x24633230\n\t.word 0x00041080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x3C03801A\n\t.word 0x8C6275A4\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x8FBF0010\n\t.word 0xAC6275A4\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0xFC */
+extern u8 *flags_9e104 __asm__("D_801A7588");
+extern u8 *helper1_9e104(s16) __asm__("func_801911DC");
+extern void helper2_9e104(s32, s32, s32, s32) __asm__("func_80193758");
+extern s32 cursor_9e104 __asm__("D_801A75A4");
+extern u8 *base_9e104 __asm__("D_801A75A0");
+extern void (*table_9e104[])(void) __asm__("D_801A3230");
+void func_8019E104__impl(void) __asm__("func_8019E104");
+
+void func_8019E104__impl(void) {
+    extern u8 *flags_9e104 __asm__("D_801A7588");
+    extern u8 *helper1_9e104(s16) __asm__("func_801911DC");
+    extern void helper2_9e104(s32, s32, s32, s32) __asm__("func_80193758");
+    u8 *src;
+    u8 *p;
+    s32 dst;
+    s32 n;
+    s32 bit;
+    s32 i;
+
+    p = helper1_9e104(*(s16 *)(cursor_9e104 + 4));
+    __asm__("");
+    dst = *(u16 *)(flags_9e104 + 0x4A);
+    n = dst - 0x61;
+    dst = (s32)p;
+    if (n == 0) {
+        src = (u8 *)dst + 0x50;
+        dst = (s32)((u8 *)base_9e104 + 0x50);
+    } else {
+        src = (u8 *)dst + 0x68;
+        dst = (s32)((u8 *)base_9e104 + 0x68);
+    }
+    n = *(s16 *)(cursor_9e104 + 2);
+    bit = 1;
+    for (i = 0; i < 6; i++) {
+        if (n & bit) {
+            *(s32 *)dst = *(s32 *)src;
+        }
+        bit <<= 1;
+        dst += 4;
+        src += 4;
+    }
+    helper2_9e104(n, (s32)src, i, bit);
+    n = *(u8 *)((u8 *)base_9e104 + 0x18);
+    table_9e104[n]();
+    cursor_9e104 += 6;
+}
 
 extern s32 func_801911DC__e200(s16) __asm__("func_801911DC");
 extern void func_80193758__e200(s32, s32, s32, s32) __asm__("func_80193758");

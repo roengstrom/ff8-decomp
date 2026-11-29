@@ -5266,7 +5266,53 @@ void func_801AFC28(void) {
     D_801B487C_v2[x = D_801C742C_v2->unk18]();
 }
 
-__asm__(".globl func_801AFD20\nfunc_801AFD20:\n\t.word 0x3C02801C\n\t.word 0x8C427430\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x84440004\n\t.word 0x0C06848F\n\t.word 0x00000000\n\t.word 0x3C03801C\n\t.word 0x8C637414\n\t.word 0x00000000\n\t.word 0x9463004A\n\t.word 0x00000000\n\t.word 0x2464FF9F\n\t.word 0x14800006\n\t.word 0x00401821\n\t.word 0x3C02801C\n\t.word 0x8C42742C\n\t.word 0x24650050\n\t.word 0x0806BF60\n\t.word 0x24430050\n\t.L801AFD70:\n\t.word 0x3C02801C\n\t.word 0x8C42742C\n\t.word 0x24650068\n\t.word 0x24430068\n\t.L801AFD80:\n\t.word 0x24070001\n\t.word 0x3C02801C\n\t.word 0x8C427430\n\t.word 0x00003021\n\t.word 0x84440002\n\t.L801AFD94:\n\t.word 0x00000000\n\t.word 0x00871024\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x8CA20000\n\t.word 0x00000000\n\t.word 0xAC620000\n\t.L801AFDB0:\n\t.word 0x00073840\n\t.word 0x24630004\n\t.word 0x24C60001\n\t.word 0x28C20006\n\t.word 0x1440FFF4\n\t.word 0x24A50004\n\t.word 0x0C068D1C\n\t.word 0x00000000\n\t.word 0x3C02801C\n\t.word 0x8C42742C\n\t.word 0x3C03801B\n\t.word 0x90440018\n\t.word 0x2463487C\n\t.word 0x00041080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x3C03801C\n\t.word 0x8C627430\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0x8FBF0010\n\t.word 0xAC627430\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0xFC */
+
+extern u8 *flags_afd20 __asm__("D_801C7414");
+extern u8 *helper1_afd20(s16) __asm__("func_801A123C");
+extern void helper2_afd20(s32, s32, s32, s32) __asm__("func_801A3470");
+extern s32 cursor_afd20 __asm__("D_801C7430");
+extern u8 *base_afd20 __asm__("D_801C742C");
+extern void (*table_afd20[])(void) __asm__("D_801B487C");
+void func_801AFD20__impl(void) __asm__("func_801AFD20");
+
+void func_801AFD20__impl(void) {
+    extern u8 *flags_afd20 __asm__("D_801C7414");
+    extern u8 *helper1_afd20(s16) __asm__("func_801A123C");
+    extern void helper2_afd20(s32, s32, s32, s32) __asm__("func_801A3470");
+    u8 *src;
+    u8 *p;
+    s32 dst;
+    s32 n;
+    s32 bit;
+    s32 i;
+
+    p = helper1_afd20(*(s16 *)(cursor_afd20 + 4));
+    __asm__("");
+    dst = *(u16 *)(flags_afd20 + 0x4A);
+    n = dst - 0x61;
+    dst = (s32)p;
+    if (n == 0) {
+        src = (u8 *)dst + 0x50;
+        dst = (s32)((u8 *)base_afd20 + 0x50);
+    } else {
+        src = (u8 *)dst + 0x68;
+        dst = (s32)((u8 *)base_afd20 + 0x68);
+    }
+    n = *(s16 *)(cursor_afd20 + 2);
+    bit = 1;
+    for (i = 0; i < 6; i++) {
+        if (n & bit) {
+            *(s32 *)dst = *(s32 *)src;
+        }
+        bit <<= 1;
+        dst += 4;
+        src += 4;
+    }
+    helper2_afd20(n, (s32)src, i, bit);
+    n = *(u8 *)((u8 *)base_afd20 + 0x18);
+    table_afd20[n]();
+    cursor_afd20 += 6;
+}
 
 extern void (*D_801B487C__fe1c[])(void) __asm__("D_801B487C");
 extern void func_801A3470__fe1c(s32, s32, s32, s32) __asm__("func_801A3470");
