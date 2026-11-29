@@ -6002,7 +6002,22 @@ s32 func_801AE7B0(u8 * arg0) {
     return 0;
 }
 
-__asm__(".globl func_801AE850\nfunc_801AE850:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0xAFB10014\n\t.word 0x8E040074\n\t.word 0x8E060078\n\t.word 0x0C06B652\n\t.word 0x26050094\n\t.word 0x2611001C\n\t.word 0x02202021\n\t.word 0x9205002D\n\t.word 0x24021000\n\t.word 0xAE020058\n\t.word 0xAE020054\n\t.word 0x0C06B1CF\n\t.word 0xAE020050\n\t.word 0x86050454\n\t.word 0x0C06B2B7\n\t.word 0x02202021\n\t.word 0x0C06B90F\n\t.word 0x02002021\n\t.word 0x92020029\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern void func_801AD948__e850(s32, s32 *, s32) __asm__("func_801AD948");
+extern void func_801AC73C__e850(u8 *, s32) __asm__("func_801AC73C");
+
+void func_801AE850(u8 *arg0) {
+    u8 *vec;
+
+    func_801AD948__e850(*(s32 *)(arg0 + 0x74), (s32 *)(arg0 + 0x94), *(s32 *)(arg0 + 0x78));
+    vec = arg0 + 0x1C;
+    *(s32 *)(arg0 + 0x58) = 0x1000;
+    *(s32 *)(arg0 + 0x54) = 0x1000;
+    *(s32 *)(arg0 + 0x50) = 0x1000;
+    func_801AC73C__e850(vec, arg0[0x2D]);
+    func_801ACADC((SVECTOR *)vec, *(s16 *)(arg0 + 0x454));
+    func_801AE43C(arg0);
+    arg0[0x29]++;
+}
 
 void func_801AE8D0(u8 *arg0) {
     typedef struct { u32 a, b; } __attribute__((packed)) Unaligned8;
