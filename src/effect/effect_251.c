@@ -383,7 +383,49 @@ s32 func_801A3CA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     }
 }
 
-__asm__(".globl func_801A3D78\nfunc_801A3D78:\n\t.word 0x2486000C\n\t.word 0x84C70002\n\t.word 0x8C850004\n\t.word 0x00E04021\n\t.word 0x24A5FFFF\n\t.L801A3D8C:\n\t.word 0x84C30002\n\t.word 0x00000000\n\t.word 0x0067102A\n\t.word 0x10400003\n\t.word 0x0103102A\n\t.word 0x08068F6D\n\t.word 0x00603821\n\t.L801A3DA8:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00604021\n\t.L801A3DB4:\n\t.word 0x24A5FFFF\n\t.word 0x14A0FFF4\n\t.word 0x24C60008\n\t.word 0x01073823\n\t.word 0x8C850004\n\t.word 0x24840012\n\t.L801A3DCC:\n\t.word 0x8482FFFC\n\t.word 0x00000000\n\t.word 0x00481023\n\t.word 0x00021300\n\t.word 0x0047001A\n\t.word 0x00001012\n\t.word 0x24A5FFFF\n\t.word 0xA4820000\n\t.word 0x14A0FFF7\n\t.word 0x24840008\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x84 */
+typedef struct { s16 value; s16 pad[2]; s16 out; } Elem;
+typedef struct { s16 unk0; s16 key; s16 unk4; s16 unk6; } Key;
+typedef struct {
+    s32 unk000;
+    s32 count;
+    s32 unk008;
+    union {
+        Elem values[1];
+        struct {
+            s16 pad[0];
+            Key keys[1];
+        } keyView;
+    } data;
+} Arg;
+
+void func_801A3D78__impl(Arg *arg0) __asm__("func_801A3D78");
+void func_801A3D78__impl(Arg *arg0) {
+    register Key *kp asm("a2");
+    register s16 *outp asm("a0");
+    register s32 min asm("a3");
+    register s32 max asm("t0");
+    register s32 v asm("v1");
+    register s32 i asm("a1");
+
+    kp = &arg0->data.keyView.keys[0];
+    min = kp->key;
+    max = min;
+    i = arg0->count - 1;
+    do {
+        v = kp->key;
+        if (v < min) { min = v; } else if (max < v) { max = v; }
+        i--;
+        kp++;
+    } while (i != 0);
+    min = max - min;
+    i = arg0->count;
+    outp = &arg0->data.values[0].out;
+    do {
+        *outp = ((outp[-2] - max) << 12) / min;
+        outp += 4;
+        i--;
+    } while (i != 0);
+}
 
 extern s16 D_801B2CFC[];
 

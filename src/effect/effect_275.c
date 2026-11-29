@@ -180,7 +180,158 @@ void func_801A02DC(GpfBlendHead *arg0, s32 arg1, s32 arg2, s32 arg3, s16 *outArg
     }
 }
 
-__asm__(".globl func_801A03E0\nfunc_801A03E0:\n\t.word 0x27BDFF80\n\t.word 0xAFB10074\n\t.word 0x00808821\n\t.word 0xAFB00070\n\t.word 0x00A08021\n\t.word 0xAFBF007C\n\t.word 0xAFB20078\n\t.word 0x8603001C\n\t.word 0x8E020018\n\t.word 0x00000000\n\t.word 0x00431025\n\t.word 0x104000D9\n\t.word 0x00C09021\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x28421000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x8E020020\n\t.word 0x00000000\n\t.word 0x104000D0\n\t.word 0x00000000\n\t.L801A0438:\n\t.word 0x0C02CDA6\n\t.word 0x24040058\n\t.word 0x86030002\n\t.word 0x8E240000\n\t.word 0x00031880\n\t.word 0x00641821\n\t.word 0x8C630008\n\t.word 0x00408821\n\t.word 0x00832021\n\t.word 0xAE240000\n\t.word 0x86050028\n\t.word 0x8606002A\n\t.word 0x00000000\n\t.word 0x14A60005\n\t.word 0x00000000\n\t.word 0x10C00010\n\t.word 0x00000000\n\t.word 0x08068130\n\t.word 0x00000000\n\t.L801A0484:\n\t.word 0x86070026\n\t.word 0x00000000\n\t.word 0x14E00006\n\t.word 0x24021000\n\t.word 0x10A00008\n\t.word 0x00000000\n\t.word 0x8C820004\n\t.word 0x08068133\n\t.word 0x00A20018\n\t.L801A04A8:\n\t.word 0x14E2000E\n\t.word 0x00000000\n\t.word 0x14C00003\n\t.word 0x00000000\n\t.L801A04B8:\n\t.word 0x08068137\n\t.word 0x2484000C\n\t.L801A04C0:\n\t.word 0x8C820004\n\t.word 0x00000000\n\t.word 0x00C20018\n\t.L801A04CC:\n\t.word 0x00004012\n\t.word 0x000810C0\n\t.word 0x2442000C\n\t.word 0x00822021\n\t.L801A04DC:\n\t.word 0x08068142\n\t.word 0xAE240004\n\t.L801A04E4:\n\t.word 0x8E420008\n\t.word 0x00000000\n\t.word 0xAFA20010\n\t.word 0x8E240000\n\t.word 0x0C0680B7\n\t.word 0x00000000\n\t.word 0x8E420008\n\t.word 0x00000000\n\t.word 0xAE220004\n\t.L801A0508:\n\t.word 0x8E020004\n\t.word 0x3C030004\n\t.word 0x00431024\n\t.word 0x10400005\n\t.word 0x26040010\n\t.word 0x0C068093\n\t.word 0x27A50018\n\t.word 0x0806814D\n\t.word 0x00000000\n\t.L801A052C:\n\t.word 0x0C06806F\n\t.word 0x27A50018\n\t.L801A0534:\n\t.word 0x96030008\n\t.word 0x00000000\n\t.word 0xA7A30038\n\t.word 0x9604000A\n\t.word 0x00000000\n\t.word 0xA7A4003A\n\t.word 0x9605000C\n\t.word 0x00000000\n\t.word 0xA7A5003C\n\t.word 0x8E020004\n\t.word 0x00000000\n\t.word 0x30420200\n\t.word 0x10400022\n\t.word 0x3C08800F\n\t.word 0x250802C8\n\t.word 0x8D0C0000\n\t.word 0x8D0D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8D0C0008\n\t.word 0x8D0D000C\n\t.word 0x8D0E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0xCA400000\n\t.word 0xCA410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A486012\n\t.word 0x27A2002C\n\t.word 0xE8590000\n\t.word 0xE85A0004\n\t.word 0xE85B0008\n\t.word 0x87A30038\n\t.word 0x8FA2002C\n\t.word 0x87A4003A\n\t.word 0x87A5003C\n\t.word 0x00431021\n\t.word 0xAFA2002C\n\t.word 0x8FA20030\n\t.word 0x8FA30034\n\t.word 0x00441021\n\t.word 0x00651821\n\t.word 0xAFA20030\n\t.word 0x080681A0\n\t.word 0xAFA30034\n\t.L801A05F0:\n\t.word 0x96420000\n\t.word 0x00000000\n\t.word 0x00621021\n\t.word 0xA7A20038\n\t.word 0x96420002\n\t.word 0x00000000\n\t.word 0x00821021\n\t.word 0xA7A2003A\n\t.word 0x96420004\n\t.word 0x250802C8\n\t.word 0x00A21021\n\t.word 0xA7A2003C\n\t.word 0x8D0C0000\n\t.word 0x8D0D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8D0C0008\n\t.word 0x8D0D000C\n\t.word 0x8D0E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0x27A20038\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A486012\n\t.word 0x27A2002C\n\t.word 0xE8590000\n\t.word 0xE85A0004\n\t.word 0xE85B0008\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x0C0100DD\n\t.word 0x27A50018\n\t.L801A0680:\n\t.word 0x3C04800F\n\t.word 0x248402C8\n\t.word 0x8FA2002C\n\t.word 0x8C830014\n\t.word 0x3C061000\n\t.word 0x00431021\n\t.word 0xAFA2002C\n\t.word 0x8FA20030\n\t.word 0x8C850018\n\t.word 0x8FA30034\n\t.word 0x8C84001C\n\t.word 0x00451021\n\t.word 0x00641821\n\t.word 0xAFA20030\n\t.word 0xAFA30034\n\t.word 0x8E020018\n\t.word 0x34C61000\n\t.word 0x14460005\n\t.word 0x24021000\n\t.word 0x8603001C\n\t.word 0x00000000\n\t.word 0x1062000B\n\t.word 0x00000000\n\t.L801A06DC:\n\t.word 0x86020018\n\t.word 0x00000000\n\t.word 0xAFA20040\n\t.word 0x8602001A\n\t.word 0x27A40018\n\t.word 0xAFA20044\n\t.word 0x8602001C\n\t.word 0x27A50040\n\t.word 0x0C010159\n\t.word 0xAFA20048\n\t.L801A0704:\n\t.word 0x0C0101A9\n\t.word 0x27A40018\n\t.word 0x0C0101CD\n\t.word 0x27A40018\n\t.word 0x24022030\n\t.word 0xAE22001C\n\t.word 0x86020024\n\t.word 0x00000000\n\t.word 0x10400008\n\t.word 0xAE22000C\n\t.word 0x8E22001C\n\t.word 0x00000000\n\t.word 0x344200C0\n\t.word 0xAE22001C\n\t.word 0x8E020020\n\t.word 0x00000000\n\t.word 0xAE220008\n\t.L801A0748:\n\t.word 0x02202021\n\t.word 0x24060002\n\t.word 0x3C10801E\n\t.word 0x3C028010\n\t.word 0x8C45A5E8\n\t.word 0x8E079108\n\t.word 0x0C032F1A\n\t.word 0x24A50044\n\t.word 0x24040058\n\t.word 0x0C02CDAE\n\t.word 0xAE029108\n\t.L801A0774:\n\t.word 0x8FBF007C\n\t.word 0x8FB20078\n\t.word 0x8FB10074\n\t.word 0x8FB00070\n\t.word 0x27BD0080\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x3B0 */
+#ifndef ONE
+#define ONE 4096
+#endif
+#define gte_stlvnl(r0) __asm__ volatile ("swc2 $25, 0(%0);" "swc2 $26, 4(%0);" "swc2 $27, 8(%0)" : : "r"(r0) : "memory")
+
+typedef struct { s16 m[3][3]; s32 t[3]; } F275_Rot;
+typedef struct { s16 vx, vy, vz; } F275_Vector3;
+typedef struct { s32 vx, vy, vz, pad; } F275_Vector;
+typedef struct { s16 vx, vy, vz, pad; } F275_ShortVector;
+typedef struct { u8 pad[4]; s32 count; } F275_BlendHead;
+
+extern void ScaleMatrix(F275_Rot *, F275_Vector *) __asm__("ScaleMatrix");
+extern void SetRotMatrix(F275_Rot *) __asm__("SetRotMatrix");
+extern void SetTransMatrix(F275_Rot *) __asm__("SetTransMatrix");
+extern void MulMatrix2(F275_Rot *, F275_Rot *) __asm__("MulMatrix2");
+extern void *func_800B3698(s32) __asm__("func_800B3698");
+extern void func_800B36B8(s32) __asm__("func_800B36B8");
+extern s32 func_800CBC68(void *, void *, s32, s32) __asm__("func_800CBC68");
+extern void *D_800FA5E8_f275 __asm__("D_800FA5E8");
+extern F275_Rot D_800F02C8_f275 __asm__("D_800F02C8");
+
+typedef struct { u8 r, g, b, cd; } F275_Colour;
+typedef struct {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ s16 mesh;
+    /* 0x04 */ u32 unk004;
+    /* 0x08 */ s16 pos[3];
+    /* 0x0E */ u8 pad00E[2];
+    /* 0x10 */ s16 rot[3];
+    /* 0x16 */ u8 pad016[2];
+    /* 0x18 */ s16 scale[3];
+    /* 0x1E */ u8 pad01E[2];
+    /* 0x20 */ F275_Colour colour;
+    /* 0x24 */ s16 depth;
+    /* 0x26 */ s16 weight;
+    /* 0x28 */ s16 frameA;
+    /* 0x2A */ s16 frameB;
+} F275_Part; /* 0x2C */
+
+typedef struct { s16 unk0[3]; s16 pad6; void *unk8; } F275_Req;
+typedef struct {
+    /* 0x00 */ s32 unk000;
+    /* 0x04 */ s32 count;
+    /* 0x08 */ s32 unk008;
+    /* 0x0C */ F275_ShortVector frames[1];
+} F275_Anim;
+typedef struct {
+    /* 0x00 */ s32 *stream;
+    /* 0x04 */ u32 *verts;
+    /* 0x08 */ u32 colour;
+    /* 0x0C */ s32 depth;
+    /* 0x10 */ u8 pad010[0xC];
+    /* 0x1C */ u32 flags;
+} F275_Prim;
+
+extern s32 head_275 __asm__("D_801D9108");
+void func_801A03E0__impl(s32 *pose, F275_Part *part, F275_Req *req) __asm__("func_801A03E0");
+
+void func_801A03E0__impl(s32 *pose, F275_Part *part, F275_Req *req) {
+    F275_Prim *prim;
+    F275_Anim *anim;
+    F275_Rot m;
+    F275_ShortVector pos;
+    F275_Vector scale;
+    volatile F275_Rot unused; // never used, but the compiled code only matches with it
+    s32 depth;
+    s32 head;
+
+    if ((*(u32 *)&part->scale[0] | part->scale[2]) == 0) {
+        return;
+    }
+    if (part->depth >= ONE && *(u32 *)&part->colour == 0) {
+        return;
+    }
+    prim = func_800B3698(0x58);
+    anim = (F275_Anim *)((u8 *)pose[0] +
+                         ((s32 *)pose[0])[part->mesh + 2]);
+    prim->stream = (s32 *)anim;
+    if (part->frameA == part->frameB) {
+        if (part->frameB == 0) {
+            anim = (F275_Anim *)anim->frames;
+        } else {
+            anim = (F275_Anim *)&anim->frames[part->frameB * anim->count];
+        }
+        prim->verts = (u32 *)anim;
+    } else if (part->weight == 0) {
+        if (part->frameA == 0) {
+            anim = (F275_Anim *)anim->frames;
+        } else {
+            anim = (F275_Anim *)&anim->frames[part->frameA * anim->count];
+        }
+        prim->verts = (u32 *)anim;
+    } else if (part->weight == ONE) {
+        if (part->frameB == 0) {
+            anim = (F275_Anim *)anim->frames;
+        } else {
+            anim = (F275_Anim *)&anim->frames[part->frameB * anim->count];
+        }
+        prim->verts = (u32 *)anim;
+    } else {
+        func_801A02DC((F275_BlendHead *)prim->stream, part->frameA, part->frameB,
+                      part->weight, req->unk8);
+        prim->verts = (u32 *)req->unk8;
+    }
+    if (part->unk004 & 0x40000) {
+        func_801A024C((F275_Vector3 *)part->rot, &m);
+    } else {
+        func_801A01BC((F275_Vector3 *)part->rot, &m);
+    }
+    pos.vx = part->pos[0];
+    pos.vy = part->pos[1];
+    pos.vz = part->pos[2];
+    if (part->unk004 & 0x200) {
+        gte_SetRotMatrix(&D_800F02C8_f275);
+        gte_ldv0(req);
+        gte_mvmva(1, 0, 0, 3, 0);
+        gte_stlvnl(&m.t);
+        m.t[0] += pos.vx;
+        m.t[1] += pos.vy;
+        m.t[2] += pos.vz;
+    } else {
+        pos.vx += req->unk0[0];
+        pos.vy += req->unk0[1];
+        pos.vz += req->unk0[2];
+        gte_SetRotMatrix(&D_800F02C8_f275);
+        gte_ldv0(&pos);
+        gte_mvmva(1, 0, 0, 3, 0);
+        gte_stlvnl(&m.t);
+        MulMatrix2(&D_800F02C8_f275, &m);
+    }
+    m.t[0] += D_800F02C8_f275.t[0];
+    m.t[1] += D_800F02C8_f275.t[1];
+    m.t[2] += D_800F02C8_f275.t[2];
+    if (*(u32 *)&part->scale[0] != ((ONE << 16) | ONE) || part->scale[2] != ONE) {
+        scale.vx = part->scale[0];
+        scale.vy = part->scale[1];
+        scale.vz = part->scale[2];
+        ScaleMatrix(&m, &scale);
+    }
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    prim->flags = 0x2030;
+    depth = part->depth;
+    prim->depth = depth;
+    if (depth != 0) {
+        prim->flags |= 0xC0;
+        *(u32 *)&prim->colour = *(u32 *)&part->colour;
+    }
+    head = head_275;
+    head_275 = func_800CBC68(prim, (void *)((u8 *)D_800FA5E8_f275 + 0x44), 2, head);
+    func_800B36B8(0x58);
+}
 
 #ifndef ONE
 #define ONE 4096
