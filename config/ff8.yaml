@@ -588,6 +588,7 @@ binaries:
     - [0x2780C, c, we_object11]
     - [0x2C0F8, c, we_object13]
     - [0x2CCA4, bin]
+    - [0x30638, bss, world_bss_pad]
     - [0x30640, bss, world_bss]
     - [0x3B510, .bss, we_object4]
     - [0x3CE80, bss, world_bss2]
