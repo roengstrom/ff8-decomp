@@ -87,24 +87,15 @@ extern s32     D_800C4FC4;   /**< Frames left in the settle countdown. */
 extern SVECTOR D_800C5400;
 extern MATRIX  D_800C5408;
 extern s32     D_800C8638;   /**< Frames spent waiting for the streamer. */
-extern s32     D_800C973C;
 extern u8      D_800C9762;
-extern u8     *D_800C9768;
 extern s32     D_800C97D8;
 extern s32     D_800C9828[];
 extern SVECTOR D_800C9E60;   /**< Scratch copy of the camera's second angle triple. */
-extern u8     *D_800C9E74;
-extern u8     *D_800C9E78;
-extern s32     D_800C9E7C;
-extern s32    *D_800C9FEC;
 extern s32     D_800C9FF0[];
 extern s32     D_800D2130[];
-extern s32    *D_800D2230;
-extern s32    *D_800D2268;
 extern s32     D_800D2290[];
 extern u8      D_800D23DC;   /**< Same byte as @c D_800D23D8[4]. */
 extern SVECTOR D_800D2450;
-extern s32    *D_800D245C;
 
 s32 WorldMain(void)
 {

@@ -86,6 +86,11 @@ extern VECTOR D_800C9700;
 extern s32       D_800C9714;
 extern u8        D_800C9758[];        /* 15-byte light-matrix work buffer */
 extern u32      *D_800C97A0;
+extern void *D_800D2120;
+extern void *D_800CA034;
+extern void *D_800D228C;
+extern void *D_800C9E84;
+extern void *D_800C96FC;
 extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */
@@ -132,6 +137,7 @@ extern s32  func_800997E8(u16 *out);
 extern void func_80099F78(void);
 extern void func_8009A954(void);
 extern s32 func_8009AEE4(s32 id);
+extern void func_8009B550(s32 slotIdx, s32 strIdx, u8 *text, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 extern void func_8009B954(s32 x, s32 y, s32 isInitializing);
 
 extern s32 func_8009B358(s32 slotIdx, s32 strIdx, u8 *text);

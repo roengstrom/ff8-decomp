@@ -9,6 +9,8 @@
 #include "world/we_object2.h"
 #include "world/we_object3.h"
 #include "world/we_object4.h"
+#include "world/we_object7.h"
+#include "world/we_object10.h" // Deliberately not included for matching reasons, original code likely forgot to include this
 #include "psxsdk/libapi.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
@@ -20,6 +22,8 @@
 #include "btl_anim.h"
 #include "world/we_object9.h"
 //#include "world/we_object6.h" // Deliberately not included for matching reasons, original code likely forgot to include this
+
+#define WORLD_BLOB_ADDR ((s32 *)0x800E8000)
 
 typedef struct {
     s8 unk0;
@@ -59,14 +63,24 @@ extern u8 D_800C8D18[];
 extern DVECTOR D_800C8D58[];
 extern DVECTOR D_800C8E58[];
 extern u8 *D_800C9734;
+extern void *D_800C97B0;
+extern void *D_800C97B4;
+extern void *D_800C97B8;
+extern void *D_800C97BC;
+extern void *D_800C97C0;
+extern void *D_800C97C4;
+extern void *D_800C97C8;
 extern u8 *D_800C97CC;
 extern ST_D_800C97D0 *D_800C97D0;
 extern u8 D_800C9884;
 extern u8 *D_800C9ED8;
 extern u16 (*D_800C9EE4)[8];
 extern u16 (*D_800D2124)[8];
+extern void *D_800D2234;
 extern u8 D_800D2260;
 extern s16 D_800D2394;
+
+
 
 static u8 func_8009C870(void);
 
@@ -596,10 +610,63 @@ void func_8009A7C0(void) {
     D_800C4F4C[5].fieldC = D_800C9FC4 = p[1];
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object1", func_8009A954);
+void func_8009A954(void) {
+    u8 *base = (u8 *)WORLD_BLOB_ADDR;
+    u8 *p94;
 
-
-
+    D_800C97D0 = base + WORLD_BLOB_ADDR[0];
+    D_800C9ED8 = base + WORLD_BLOB_ADDR[1];
+    D_800C9734 = base + WORLD_BLOB_ADDR[2];
+    D_800C9EE4 = base + WORLD_BLOB_ADDR[3];
+    D_800C97CC = base + WORLD_BLOB_ADDR[4];
+    D_800D2124 = base + WORLD_BLOB_ADDR[5];
+    D_800C9E7C = base + WORLD_BLOB_ADDR[6];
+    D_800C96D0 = base + WORLD_BLOB_ADDR[7];
+    D_800D2120 = base + WORLD_BLOB_ADDR[8];
+    D_800D2288 = base + WORLD_BLOB_ADDR[9];
+    D_800D2128 = base + WORLD_BLOB_ADDR[10];
+    D_800C9E34 = base + WORLD_BLOB_ADDR[11];
+    D_800CA034 = base + WORLD_BLOB_ADDR[12];
+    D_800C97D4 = base + WORLD_BLOB_ADDR[13];
+    D_800D2234 = base + WORLD_BLOB_ADDR[14];
+    D_800C973C = base + WORLD_BLOB_ADDR[15];
+    D_800C9744 = base + WORLD_BLOB_ADDR[16];
+    D_800C976C = base + WORLD_BLOB_ADDR[17];
+    D_800D228C = base + WORLD_BLOB_ADDR[18];
+    D_800C97A8 = base + WORLD_BLOB_ADDR[19];
+    D_800C97AC = base + WORLD_BLOB_ADDR[20];
+    D_800C97B0 = base + WORLD_BLOB_ADDR[21];
+    D_800C97B4 = base + WORLD_BLOB_ADDR[22];
+    D_800C97B8 = base + WORLD_BLOB_ADDR[23];
+    D_800C97BC = base + WORLD_BLOB_ADDR[24];
+    D_800C97C0 = base + WORLD_BLOB_ADDR[25];
+    D_800C97C4 = base + WORLD_BLOB_ADDR[26];
+    D_800C97C8 = base + WORLD_BLOB_ADDR[27];
+    D_800C9740 = base + WORLD_BLOB_ADDR[28];
+    D_800C9E84 = base + WORLD_BLOB_ADDR[29];
+    D_800C9880 = base + WORLD_BLOB_ADDR[30];
+    D_800C9728 = base + WORLD_BLOB_ADDR[31];
+    D_800C9EE8 = base + WORLD_BLOB_ADDR[32];
+    D_800C9FE8 = base + WORLD_BLOB_ADDR[33];
+    D_800C96F8 = base + WORLD_BLOB_ADDR[34];
+    p94 = base + WORLD_BLOB_ADDR[37];
+    D_800C96FC = base + WORLD_BLOB_ADDR[35];
+    D_800C96C8 = base + WORLD_BLOB_ADDR[36];
+    D_800C9FEC = p94;
+    D_800D2268 = base + WORLD_BLOB_ADDR[38];
+    D_800D245C = base + WORLD_BLOB_ADDR[39];
+    D_800D2230 = base + WORLD_BLOB_ADDR[40];
+    D_800C9768 = base + WORLD_BLOB_ADDR[41];
+    D_800C9E68 = base + WORLD_BLOB_ADDR[42];
+    D_800C97EC = base + WORLD_BLOB_ADDR[43];
+    D_800C9E70 = base + WORLD_BLOB_ADDR[44];
+    D_800C97F0 = base + WORLD_BLOB_ADDR[45];
+    D_800C9EDC = base + WORLD_BLOB_ADDR[46];
+    D_800C9EE0 = base + WORLD_BLOB_ADDR[47];
+    D_800C9E74 = p94;
+    D_800C9E78 = p94 + 0x800;
+    D_800C96CC = p94 + 0x1000;
+}
 
 /**
  * @brief Install the world-map display/draw environment and (optionally) re-init the screen.

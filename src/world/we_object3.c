@@ -212,7 +212,6 @@ extern WorldSpriteBank  D_800D2BE8[]; /**< End marker: D_800D2508 + one bank. */
 extern WorldSpriteRec  *D_800D2478[10];/**< Records queued for this frame. */
 extern WorldSpriteRec   D_800D32C8[]; /**< End of both banks: D_800D2508 + 16 records. */
 extern GlyphHeader     *D_800D24A0;   /**< Glyph currently being dispatched, or NULL. */
-extern GlyphHeader     *D_800C9740;   /**< Glyph used when worldObjectById finds no object. */
 extern s32              D_800C53A4;   /**< Active pool bank (0 or 1). */
 extern s32              D_800C53A8;   /**< Cleared when a record is placed, bumped by the
                                            fallback; the pass loop stops below 4. */
