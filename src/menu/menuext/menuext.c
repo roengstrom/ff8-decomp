@@ -14,7 +14,7 @@
 extern u8 D_801E8C10[];
 extern u8 D_801E8C20[];
 extern u8 D_801E9600[];
-s32 func_801E7D88(s32, s32, s32, s32, s32);
+void *func_801E7D88(void *, void *, s32, s32, s32);
 
 /**
  * @brief Clear 8 bytes of extension state at D_801E8C10.
@@ -415,7 +415,7 @@ INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E7D88);
  * @param a3 X position for the display configuration
  * @param arg5 Y position for the display configuration
  */
-void func_801E7E38(u8 *a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
+void func_801E7E38(u8 *a0, void *a1, void *a2, s32 a3, s32 arg5) {
     s32 cfg = (s32)&g_menuDisplayCfg;
     *(u8 *)(cfg + 0x10) = 0x55;
     *(u8 *)(cfg + 0x11) = 0;
@@ -460,7 +460,7 @@ typedef struct {
  * @param y          Panel Y position (5th arg, on stack).
  * @return           Final OT cursor position from DrawMenuWindow.
  */
-s32 func_801E7EB4(ExtMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *func_801E7EB4(ExtMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
     if (ctx->state < 0xFF) {

@@ -47,7 +47,7 @@ extern s32 D_801EB2E8; /**< ID of the selected character at the junk shop. */
 
 void func_801E5C08(u32);
 s32 func_801E5D28(void);
-s32 func_801E77EC(s32, s32, s32, s32, s32);
+void *func_801E77EC(s32, void *, void *, s32, s32);
 u8* func_801E7CFC(s32);
 void func_801E7D30(u8*, u8*);
 u32 func_801E7E1C(s32);

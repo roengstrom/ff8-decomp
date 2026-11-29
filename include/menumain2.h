@@ -70,6 +70,7 @@ extern u8 D_801FAB88[];
 
 DR_AREA *func_801F03E8(P_TAG *, DR_AREA *);
 void func_801F04E8(s32, u32, s32, s32);
+void *func_801F0884(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color);
 u8 *func_801F08D4(s32, s32, s32, s32);
 void func_801F0948(s32);
 void func_801F0954(s32, s32, s32, s32);
@@ -83,7 +84,7 @@ void func_801F0C5C(s32, void *);
 s32 func_801F0D84(void);
 s32 func_801F0F20(s32, SPRT *, s32, u32, s32);
 void func_801F0FD0(s32, s32);
-u32 func_801F0FEC(void *ot, void *prim, s32 x, s32 y, u8 *iconIds, u32 clutFlags);
+void *func_801F0FEC(void *ot, void *prim, s32 x, s32 y, u8 *iconIds, u32 clutFlags);
 void *func_801F179C(MenuTickCallback, MenuDrawCallback);
 void func_801F12F0(void);
 void func_801F18FC(s32 *);

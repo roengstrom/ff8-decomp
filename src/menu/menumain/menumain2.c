@@ -30,14 +30,14 @@
 /**
  * @brief Queued text-glyph draw request (see func_801F0954).
  * @note Field meanings inferred from the render-call chain; @c code is the
- *       character/glyph code and @c color the D_801FAAE0 color/font parameter.
+ *       character/glyph code and @c brightness the D_801FAAE0 brightness.
  */
 typedef struct {
-    s16 x;      /**< 0x0: screen X (stored pre-offset by -26). */
-    s16 y;      /**< 0x2: screen Y (stored pre-offset by +3). */
-    s8  code;   /**< 0x4: character/glyph code. */
-    u8  pad05;
-    u16 color;  /**< 0x6: color/font parameter. */
+    /** 0x00 */ s16 x; // screen X (stored pre-offset by -26)
+    /** 0x02 */ s16 y; // screen Y (stored pre-offset by +3)
+    /** 0x04 */ s8 code; // character/glyph code
+    /** 0x05 */ u8 pad05;
+    /** 0x06 */ u16 brightness; // fixed point, ONE is full brightness
 } TextQueueEntry; /* 0x8 bytes */
 
 /**
@@ -115,7 +115,7 @@ extern s16 D_801FAB78;
 extern u16 g_menumain_partyMemberMask;
 
 static void func_801F0274(s32, u32, s32, s32);
-static void func_801F07D8(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color, s32 clut);
+static void *func_801F07D8(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color, s32 clut);
 static void *func_801F0AC8(void *ot, void *prim);
 static u8 *func_801F08AC(u8 *, s32);
 static s32 func_801F0DC0(EngineState *engine, GamePad *gamePad, s32 arg2, s32 index);
@@ -252,7 +252,7 @@ DR_AREA *func_801F03E8(P_TAG *ot, DR_AREA *prim) {
 
     r.x = *(u16 *)&env->clip.x;
     r.y = *(u16 *)&env->clip.y;
-    *(u32 *)&r.w = (216 << 16) | 384;
+    setRectWidthHeight(&r, 384, 216);
     SetDrawArea(prim, &r);
     addPrimFast(ot, prim);
     return ++prim;
@@ -346,7 +346,7 @@ void func_801F04E8(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     GP_RESTORE_RET(savedGp, tempGp);
 }
 
-static void func_801F07D8(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color, s32 clut) {
+static void *func_801F07D8(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color, s32 clut) {
     s32 x;
     s32 y;
 
@@ -366,12 +366,13 @@ static void func_801F07D8(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s
             prim = drawIconClut(ot, prim, iconId, x, y, color, clut);
         }
         x += 8;
-    }   
+    }
+    return prim;
 }
 
 /** @brief Render text string with default style (last param = 0). */
-void func_801F0884(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    func_801F07D8(a0, a1, a2, a3, a4, 0);
+void *func_801F0884(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color) {
+    return func_801F07D8(ot, prim, packedCoords, iconIds, color, 0);
 }
 
 /**
@@ -423,8 +424,8 @@ u8 *func_801F08D4(s32 a0, s32 a1, s32 a2, s32 a3) {
 /* ======================================================================== */
 
 /** @brief Set current text color/font parameter for rendering. */
-void func_801F0948(s32 a0) {
-    D_801FAAE0 = a0;
+void func_801F0948(s32 brightness) {
+    D_801FAAE0 = brightness;
 }
 
 /**
@@ -437,17 +438,17 @@ void func_801F0948(s32 a0) {
  * halves of the original's mixed-signedness access).
  *
  * @param code  Character/glyph code (stored as a byte).
- * @param color Color/font parameter (usually D_801FAAE0).
+ * @param brightness Brightness in fixed point, ONE is full brightness.
  * @param x     Screen X before the -26 anchor offset.
  * @param y     Screen Y before the +3 anchor offset.
  */
-void func_801F0954(s32 code, s32 color, s32 x, s32 y) {
+void func_801F0954(s32 code, s32 brightness, s32 x, s32 y) {
     TextQueueEntry *e = &D_801FAA20[D_801FAA1E];
 
     e->code = code;
     e->x = x - 26;
     e->y = y + 3;
-    e->color = color;
+    e->brightness = brightness;
     *(u16 *)&D_801FAA1E += 1;
 }
 
@@ -462,11 +463,11 @@ s32 func_801F0994(s32 a0, s32 a1, s32 a2) {
  * If (g_menuDisplayCfg.animCounter + D_801FAA1E) is odd, sets color to -1 (hidden),
  * creating a blinking text effect for highlighted menu items.
  */
-void func_801F09C4(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_801F09C4(s32 a0, s32 brightness, s32 a2, s32 a3) {
     if (!((g_menuDisplayCfg.animCounter + D_801FAA1E) & 1)) {
         a0 = -1;
     }
-    func_801F0954(a0, a1, a2, a3);
+    func_801F0954(a0, brightness, a2, a3);
 }
 
 /** @brief Render blinking text at stored Y with default color. */
@@ -484,11 +485,11 @@ void func_801F0A34(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 
 /** @brief Render text with explicit Y, normal if a0 nonzero, blinking otherwise. */
-void func_801F0A78(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_801F0A78(s32 a0, s32 a1, s32 brightness, s32 a3, s32 a4) {
     if (a0) {
-        func_801F0954(a1, a2, a3, a4);
+        func_801F0954(a1, brightness, a3, a4);
     } else {
-        func_801F09C4(a1, a2, a3, a4);
+        func_801F09C4(a1, brightness, a3, a4);
     }
 }
 
@@ -505,7 +506,7 @@ void *func_801F0AC8(void *ot, void *prim) {
     for (i = 0; i < D_801FAA1E; i++, entry++) {
         s32 tmp;
         s32 color;
-        tmp = entry->color;
+        tmp = entry->brightness;
         tmp /= 32;
         color = 0x64000000 | (tmp << 16) | (tmp << 8) | tmp;
         if (entry->code >= 0) {
@@ -713,7 +714,7 @@ void func_801F0FD0(s32 a0, s32 a1) {
     D_801FAA14 = a0;
 }
 
-u32 func_801F0FEC(void *ot, void *prim, s32 x, s32 y, u8 *iconIds, u32 clutFlags) {
+void *func_801F0FEC(void *ot, void *prim, s32 x, s32 y, u8 *iconIds, u32 clutFlags) {
     s32 startX;
     s32 rightClip;
     s32 leftClip;

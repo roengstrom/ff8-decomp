@@ -1,4 +1,5 @@
 #include "common.h"
+#include "memlayout.h"
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
@@ -198,24 +199,23 @@ INCLUDE_ASM("asm/ovl/menutest/nonmatchings/menutest", func_801E5D74);
  * @param a1 OT pointer
  * @return Result of DrawMenuWindow
  */
-s32 func_801E64B4(s32 a0, s32 a1) {
-    s32 disp = a0;
-    s32 ot = a1;
+void *func_801E64B4(P_TAG *a0, SPRT *a1) {
     u8 *text = g_testHeaderText;
     s32 maxW;
     s32 v0;
     s32 buf;
 
-    v0 = measureMessage(ot + text - ot); // liveness trick: the extra uses of ot put it in s1
+    v0 = measureMessage(text);
     CalcCenter(maxW, v0, 0xF4); // the macro's do/break/while(1) shape puts maxW in s3
-    drawMessageText(disp, v0 + 0x18, 0xC, text);
+    drawMessageText(a0, v0 + 0x18, 0xC, text);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 6;
     g_menuDisplayCfg.windowBackgroundRect.w = maxW;
     g_menuDisplayCfg.windowBackgroundRect.h = 22;
-    return DrawMenuWindow(disp, ot, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    a1 = DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return a1;
 }
 
 /**
@@ -230,11 +230,10 @@ s32 func_801E64B4(s32 a0, s32 a1) {
  * @param a2 OT pointer
  * @return Result of DrawMenuWindow
  */
-s32 func_801E6570(TestMenuState *state, s32 a1, s32 a2) {
-    s32 disp = a1;
+void *func_801E6570(TestMenuState *state, P_TAG *a1, DR_AREA *a2) {
     s32 x = 0x22;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    s32 scroll = a2 + state->scroll - a2; // liveness trick: the extra uses of a2 put it in s0
+    s32 scroll = state->scroll;
     s32 v0;
     s32 v1;
 
@@ -244,14 +243,14 @@ s32 func_801E6570(TestMenuState *state, s32 a1, s32 a2) {
     if (v0 < 0) v0 += 0xFFF;
     x -= v0 >> 12;
 
-    a2 = func_801EF8D8(disp, a2);
-    drawMessageText(disp, x, 0x23, g_testQuestionText);
+    a2 = func_801EF8D8(a1, a2);
+    drawMessageText(a1, x, 0x23, g_testQuestionText);
 
     cfg->windowBackgroundRect.x = 28;
     cfg->windowBackgroundRect.y = 33;
     cfg->windowBackgroundRect.w = 328;
     cfg->windowBackgroundRect.h = 159;
-    v0 = func_801EF800(disp, a2, cfg);
+    a2 = func_801EF800(a1, a2, &cfg->windowBackgroundRect);
 
     cfg->iconType = 0;
     cfg->iconSubType = 0;
@@ -259,7 +258,7 @@ s32 func_801E6570(TestMenuState *state, s32 a1, s32 a2) {
     cfg->windowBackgroundRect.y = 29;
     cfg->windowBackgroundRect.w = 336;
     cfg->windowBackgroundRect.h = 167;
-    return DrawMenuWindow(disp, v0, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
@@ -272,22 +271,21 @@ s32 func_801E6570(TestMenuState *state, s32 a1, s32 a2) {
  * @param a2 OT pointer
  * @return Result of DrawMenuWindow
  */
-s32 func_801E66A8(TestMenuState *state, s32 a1, s32 a2) {
-    s32 disp = a1;
-    s32 ot = a2;
+void *func_801E66A8(TestMenuState *state, P_TAG *a1, SPRT *a2) {
     s32 maxW;
     s32 v0;
 
-    v0 = measureMessage(ot + state->text - ot); // liveness trick: the extra uses of ot put it in s0
+    v0 = measureMessage(state->text);
     CalcCenter(maxW, v0, 0x150);
-    drawMessageText(disp, v0 + 0x18, 0xC8, state->text);
+    drawMessageText(a1, v0 + 0x18, 0xC8, state->text);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 196;
     g_menuDisplayCfg.windowBackgroundRect.w = maxW;
     g_menuDisplayCfg.windowBackgroundRect.h = 20;
-    return DrawMenuWindow(disp, ot, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    a2 = DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return a2;
 }
 
 /**
@@ -297,8 +295,8 @@ s32 func_801E66A8(TestMenuState *state, s32 a1, s32 a2) {
  * @param a2 Display buffer 2
  * @return Final display buffer pointer from func_801F1B10
  */
-s32 func_801E6760(TestMenuState *state, s32 a1, s32 a2) {
-    s32 v0;
+void *func_801E6760(TestMenuState *state, P_TAG *a1, void *a2) {
+    void *v0;
 
     func_801F1AFC();
     setMenuBrightness(state->intensity);

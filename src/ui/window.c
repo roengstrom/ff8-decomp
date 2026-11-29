@@ -557,7 +557,7 @@ DR_AREA *func_8002B3A0(void *ot, DR_AREA *prim, RECT *rect, s32 color, s32 sides
     u8 *pkt;
 
     pkt = (u8 *)prim;
-    drawMode = _get_mode(1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y));
+    drawMode = getDrawTPage(1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y));
     x = *(s32 *)&rect->x;
     w = *(s32 *)&rect->w;
     getAddrNewFast(ot, link);
@@ -831,7 +831,7 @@ DR_AREA *func_8002B8BC(void *ot, DR_AREA *prim, RECT *rect, s32 color, s32 bgOff
     u32 h;
     u32 v;
 
-    mode = _get_mode(1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y));
+    mode = getDrawTPage(1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y));
     getAddrNewFast(ot, link);
     tw = D_8005295C;
     v = bgOffset;
@@ -959,7 +959,7 @@ ModeSprt *func_8002BAA0(u32 *ot, ModeSprt *p, RECT *rect, u32 color) {
     y = clip.y;
     x = clip.x;
     ty = y / TPAGE_HEIGHT * TPAGE_HEIGHT;
-    mode = _get_mode(1, 0, getTPage(2, 0, x / TPAGE_WIDTH * TPAGE_WIDTH, ty));
+    mode = getDrawTPage(1, 0, getTPage(2, 0, x / TPAGE_WIDTH * TPAGE_WIDTH, ty));
     texWindow = TEXWINDOW_OFF; /* a variable: the original loads it before the OT read */
     uv = (x % TPAGE_WIDTH) | ((y - ty) << 8);
     getAddrNewFast(ot, link);

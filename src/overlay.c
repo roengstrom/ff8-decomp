@@ -230,7 +230,7 @@ void enqueueOverlayCmd(s32 cmd, s32 overlay_id, s32 param, s32 load_addr, s32 ca
  * @param a1 Destination load address.
  */
 void loadSubOverlay(s32 a0, s32 a1) {
-    enqueueOverlayCmd(0, 0x11, a0, a1, 0, 0);
+    enqueueOverlayCmd(0, DISC_FILE_MNGRP, a0, a1, 0, 0);
 }
 
 
@@ -287,7 +287,7 @@ void LoadDiscFile(s32 a0, s32 a1) {
  * @param a1 Destination load address (also used as callback2).
  */
 void loadOverlayWithTimCallback(s32 a0, s32 a1) {
-    enqueueOverlayCmd(0, 0x11, a0, a1, (s32)loadTimImage, a1);
+    enqueueOverlayCmd(0, DISC_FILE_MNGRP, a0, a1, (s32)loadTimImage, a1);
 }
 
 
@@ -374,7 +374,7 @@ void func_8003631C(s32 a0) {
 
 /** @brief Load overlay 0 (default/main module) with no callbacks. */
 void loadDefaultOverlay(void) {
-    loadOverlay(0, 0, 0);
+    loadOverlay(DISC_FILE_MENUMAIN, 0, 0);
 }
 
 

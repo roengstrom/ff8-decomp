@@ -1,6 +1,7 @@
 #include "common.h"
 #include "btl_anim.h"
 #include "btl_anim_packet.h"
+#include "memlayout.h"
 #include "menu.h"
 #include "menu_tint.h"
 #include "menumain2.h"
@@ -218,7 +219,7 @@ static void *func_801E5C34(void *ot, void *prim, MenuDisplayConfig *cfg, u32 col
 
 static void *func_801E5D1C(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color, MagazinePageEntry *magPage) {
     s32 i;
-    u32 pkt;
+    void *pkt;
     MagazinePageOverlay *textOverlay;
 
     textOverlay = magPage->textOverlays;
@@ -228,11 +229,11 @@ static void *func_801E5D1C(void *ot, void *prim, MenuDisplayConfig *cfg, u32 col
             s32 y = cfg->windowBackgroundRect.y + textOverlay->y;
             if (i & 1) {
                 pkt = getDisplayListHead();
-                storeGpuPacket((u32)prim);
+                storeGpuPacket(prim);
             }
             drawMessageText(ot, x, y, func_801E5C0C(textOverlay->id));
             if (i & 1) {
-                prim = (void *)getDisplayListHead();
+                prim = getDisplayListHead();
                 storeGpuPacket(pkt);
             }
         }
@@ -256,7 +257,7 @@ static void *func_801E5E2C(void *ot, void *head, MenuDisplayConfig *cfg, u32 col
 
     clut = getClut(512, 219);
     winXRaw = (magPage->paperBgParamA + 896) * 4;
-    drawModeCmd = _get_mode(1, 0, getTPage(1, 0, magPage->paperBgParamA + 896, 0));
+    drawModeCmd = getDrawTPage(1, 0, getTPage(1, 0, magPage->paperBgParamA + 896, 0));
     winXSignAdjust = winXRaw;
     sliceXOffset = magPage->paperBgParamB;
     if (winXSignAdjust < 0) {
@@ -327,7 +328,7 @@ static void *func_801E606C(void *ot, void *prim, MagazinePageEntry *magPage) {
     x = (336 - width) / 2;
     x += 24;
     y = 200;
-    prim = (void *)func_801F0FEC(ot, prim, x, y, navigationHint, DIALOG_COLOR_WHITE);
+    prim = func_801F0FEC(ot, prim, x, y, navigationHint, DIALOG_COLOR_WHITE);
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 196;
     g_menuDisplayCfg.windowBackgroundRect.w = 336;

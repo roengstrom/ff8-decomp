@@ -86,8 +86,7 @@ void *drawNumber(P_TAG *ot, SPRT *sprt, s32 x, u32 value, u32 color, s32 clut) {
         x += g->width & 0xF;
     }
 
-    setlen(sprt, 1);
-    ((DR_TPAGE *)sprt)->code[0] = _get_mode(1, 0, getTPage(0, 0, 960, 256));
+    setDrawTPage(sprt, 1, 0, getTPage(0, 0, 960, 256));
     addPrimFast(ot, sprt);
     return (DR_TPAGE *)sprt + 1;
 }
@@ -122,7 +121,7 @@ void *drawNumberDefault(P_TAG *ot, SPRT *sprt, s32 x, u32 value, u32 color) {
  * @param clut CLUT row; 8 added selects the blinking tint.
  * @return Packet cursor past the primitives.
  */
-s32 drawNumberMenuTint(s32 ot, s32 sprt, s32 x, s32 value, s32 clut) {
+void *drawNumberMenuTint(void *ot, void *sprt, s32 x, s32 value, s32 clut) {
     s32 idx;
     if (clut >= 8) {
         clut -= 8;
@@ -130,7 +129,7 @@ s32 drawNumberMenuTint(s32 ot, s32 sprt, s32 x, s32 value, s32 clut) {
     } else {
         idx = MENU_TINT_NORMAL;
     }
-    drawNumber((P_TAG *)ot, (SPRT *)sprt, x, value, g_menuTint[idx], clut);
+    return drawNumber(ot, sprt, x, value, g_menuTint[idx], clut);
 }
 
 
@@ -142,6 +141,6 @@ s32 drawNumberMenuTint(s32 ot, s32 sprt, s32 x, s32 value, s32 clut) {
  * @param x Packed position: the right edge x in the low half, y in the high half.
  * @param value Number to draw.
  */
-void drawNumberMenuTintDefault(s32 ot, s32 sprt, s32 x, s32 value) {
-    drawNumber((P_TAG *)ot, (SPRT *)sprt, x, value, g_menuTint[MENU_TINT_NORMAL], 7);
+void drawNumberMenuTintDefault(void *ot, void *sprt, s32 x, s32 value) {
+    drawNumber(ot, sprt, x, value, g_menuTint[MENU_TINT_NORMAL], 7);
 }

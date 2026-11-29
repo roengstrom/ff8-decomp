@@ -8,8 +8,10 @@
 #include "menumain3.h"
 #include "btl_anim.h"
 #include "btl_anim_packet.h"
+#include "battle_results/number.h"
 #include "menushop2.h"
 #include "ui/icon.h"
+#include "ui/font.h"
 #include "snd_sfx.h"
 #include "ui/dialog.h"
 #include "ui/text.h"
@@ -47,18 +49,18 @@ extern u8 D_801EB160[256]; /**< Temporary buffer for the weapon remodel confirma
 extern s32 D_801EB260[30]; /**< Strength per weapon id. */
 
 static void func_801E81A4(JunkShopMenuState*);
-static s32 func_801E8978(s32, s32, s32, s32, s32, s32);
-static s32 func_801E8AB0(s32, s32, s32, s32, s32);
-static s32 func_801E8B60(JunkShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E8BD8(JunkShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E8D84(JunkShopMenuState*, s32, s32, s32, s32);
+static void *func_801E8978(void *, void *, s32, s32, s32, s32);
+static void *func_801E8AB0(void *, void *, s32, s32, s32);
+static void *func_801E8B60(JunkShopMenuState*, void *, void *, s32, s32);
+static void *func_801E8BD8(JunkShopMenuState*, void *, void *, s32, s32);
+static void *func_801E8D84(JunkShopMenuState*, void *, void *, s32, s32);
 static s32 func_801E8FF8(s32, s32);
 static void func_801E9020(s32);
 static void func_801E90BC(void);
-static s32 func_801E90F8(JunkShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E9554(JunkShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E95DC(u8*, s32, s32, s32, s32);
-static s32 func_801E9684(JunkShopMenuState*, s32, s32);
+static void *func_801E90F8(JunkShopMenuState*, void *, void *, s32, s32);
+static void *func_801E9554(JunkShopMenuState*, void *, void *, s32, s32);
+static void *func_801E95DC(u8*, void *, void *, s32, s32);
+static void *func_801E9684(JunkShopMenuState*, void *, void *);
 
 /**
  * @brief Updates the junk shop menu state machine.
@@ -377,7 +379,7 @@ static void func_801E81A4(JunkShopMenuState *s) {
  * @param listedCharacters Bit mask of the listed characters.
  * @return The updated second callback parameter.
  */
-static s32 func_801E8978(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 availableCharacters, s32 listedCharacters) {
+static void *func_801E8978(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 availableCharacters, s32 listedCharacters) {
     MenuDisplayConfig *cfg;
     s32 x;
     s32 y;
@@ -430,7 +432,7 @@ static s32 func_801E8978(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 availableCh
  * 
  * @note Identical to func_801E6EB0, except for the Y offset.
  */
-static s32 func_801E8AB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E8AB0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 buffer[128];
     s32 msg;
     s32 x;
@@ -460,7 +462,7 @@ static s32 func_801E8AB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param a4 X position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E8B60(JunkShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
+static void *func_801E8B60(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32 a4) {
     g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = a3;
@@ -490,7 +492,7 @@ static s32 func_801E8B60(JunkShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
  * @param arg4 Y position of the panel.
  * @return The updated render cursor after drawing the list and panel.
  */
-static s32 func_801E8BD8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E8BD8(JunkShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     s32 x;
     s32 y;
@@ -551,7 +553,7 @@ static s32 func_801E8BD8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32
  * @param a4 Y position for the display configuration.
  * @return The updated value of a2 after rendering all items.
  */
-static s32 func_801E8D84(JunkShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
+static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32 a4) {
     u8 numStr[16];
     u8 buffer[32];
     MenuDisplayConfig *cfg;
@@ -678,7 +680,7 @@ static void func_801E90BC(void) {
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E90F8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E90F8(JunkShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 oldWeaponId;
     s32 newWeaponId;
     s32 oldWeaponStrength;
@@ -718,7 +720,7 @@ static s32 func_801E90F8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32
 
     x = arg3 + 128;
     y = arg4 + 5;
-    arg2 = (s32)drawIconClut((void *)arg1, (TSPRT *)arg2, ICON_STAT_STR_YELLOW, x, y, g_menuTint[MENU_TINT_NORMAL], 0x80);
+    arg2 = drawIconClut(arg1, arg2, ICON_STAT_STR_YELLOW, x, y, g_menuTint[MENU_TINT_NORMAL], 0x80);
 
     x = arg3 + 184;
     y = arg4 + 7;
@@ -731,7 +733,7 @@ static s32 func_801E90F8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32
 
     x = arg3 + 128;
     y = arg4 + 19;
-    arg2 = (s32)drawIconClut((void *)arg1, (TSPRT *)arg2, ICON_STAT_HIT_YELLOW, x, y, g_menuTint[MENU_TINT_NORMAL], 0x80);
+    arg2 = drawIconClut(arg1, arg2, ICON_STAT_HIT_YELLOW, x, y, g_menuTint[MENU_TINT_NORMAL], 0x80);
 
     x = arg3 + 184;
     y = arg4 + 21;
@@ -781,7 +783,7 @@ static s32 func_801E90F8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32
             tmp = ICON_ARROW_UP;
         }
         if (tmp != 0) {
-            arg2 = (s32)drawIconClut((void *)arg1, (TSPRT *)arg2, tmp, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+            arg2 = drawIconClut(arg1, arg2, tmp, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
 
         color = func_801E8FF8(oldWeaponHitRate, newWeaponHitRate);
@@ -805,7 +807,7 @@ static s32 func_801E90F8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32
             tmp = ICON_ARROW_UP;
         }
         if (tmp != 0) {
-            arg2 = (s32)drawIconClut((void *)arg1, (TSPRT *)arg2, tmp, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+            arg2 = drawIconClut(arg1, arg2, tmp, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
     }
     
@@ -824,7 +826,7 @@ static s32 func_801E90F8(JunkShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32
  * @param a4 Y position for display config.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E9554(JunkShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
+static void *func_801E9554(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32 a4) {
     a2 = func_801E90F8(s, a1, a2, a3, a4);
     g_menuDisplayCfg.iconType = ICON_INFO;
     g_menuDisplayCfg.iconSubType = 0;
@@ -850,7 +852,7 @@ static s32 func_801E9554(JunkShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
  * 
  * @note Identical to func_801E791C, except for the panel width and height.
  */
-static s32 func_801E95DC(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E95DC(u8 *msg, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     if (msg != NULL) {
         arg2 = func_801F0FEC(arg1, arg2, arg3 + 12, arg4 + 5, msg, DIALOG_COLOR_WHITE);
     }
@@ -878,9 +880,9 @@ static s32 func_801E95DC(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param arg2 Current render cursor.
  * @return The updated render cursor after drawing the menu frame.
  */
-static s32 func_801E9684(JunkShopMenuState *s, s32 arg1, s32 arg2) {
+static void *func_801E9684(JunkShopMenuState *s, void *arg1, void *arg2) {
     s32 fieldShopId;
-    s32 pkt;
+    u8 *pkt;
     s32 x;
     s32 y;
 

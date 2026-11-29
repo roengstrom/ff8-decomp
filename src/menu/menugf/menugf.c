@@ -8,7 +8,7 @@
 #include "menugf.h"
 #include "psxsdk/libgte.h"
 
-s32 func_801E6A8C(s32, s32, s32, s32, s32);
+void *func_801E6A8C(void *, void *, s32, s32, s32);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
 
@@ -80,7 +80,7 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6A8C);
  * @param a3 X position for display config.
  * @param arg4 Y position for display config.
  */
-void func_801E6B3C(u8 *a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
+void func_801E6B3C(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4) {
     u8 *cfg = &g_menuDisplayCfg;
 
     *(u8 *)(cfg + 0x10) = 0x55;

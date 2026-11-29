@@ -673,7 +673,7 @@ static void normalTransitionTick(void) {
         /* The glow is added to the picture. */
         glow += 4;
         scratch = (DR_MODE *)glow;
-        setDrawModeWord(scratch, _get_mode(0, 0, getTPage(0, 1, 0, 0)));
+        setDrawModeWord(scratch, getDrawTPage(0, 0, getTPage(0, 1, 0, 0)));
         AddPrim(ot + LAYER_GLOW, scratch);
         work->primPtr = scratch + 1;
     }
@@ -735,7 +735,7 @@ wipe_start:
             bar++;
             /* Each bar is taken away from the picture. */
             scratch = (DR_MODE *)wipe;
-            setDrawModeWord(scratch, _get_mode(0, 0, getTPage(0, 2, 0, 0)));
+            setDrawModeWord(scratch, getDrawTPage(0, 0, getTPage(0, 2, 0, 0)));
             AddPrim(ot + LAYER_WIPE, scratch);
             scratch++;
             wipe = (POLY_G4 *)scratch;
@@ -1213,7 +1213,7 @@ panels:
         r = r | (r << 8) | (r << 16);
         r |= CODE_F4_BLENDED;
         quad->color = r;
-        quad->mode = _get_mode(0, 1, getTPage(0, 1, 0, 0));
+        quad->mode = getDrawTPage(0, 1, getTPage(0, 1, 0, 0));
         quad->xy0 = PACK_XY(0, 0);
         quad->xy1 = PACK_XY(SCREEN_WIDTH, 0);
         quad->xy2 = PACK_XY(0, SCREEN_HEIGHT);

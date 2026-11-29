@@ -64,7 +64,7 @@ static void func_801F5490(MainMenuCtx *ctx);
 static s32 func_801F5B54(s32, s32, s32, s32, s32, u16 *, s32);
 static s32 func_801F5C84(s32, s32, s32, s32, s32, u16 *, u32);
 static s32 func_801F5D5C(s32, DR_AREA *, s32, s32, s32, u16 *, s32, s32);
-static s32 func_801F5E0C(s32, s32, s32, s32, s32, s32, s32);
+static void *func_801F5E0C(void *, void *, s32, s32, s32, s32, s32);
 static s32 func_801F6358(s32, s32, s32, s32, s32);
 static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId);
 
@@ -637,7 +637,7 @@ DR_AREA *func_801F2FAC(P_TAG *ot, DR_AREA *prim) {
     return func_801F03E8(ot, prim);
 }
 
-void func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
+void *func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
     u8 buffer[16];
     u8 *ptr;
     u32 seconds;
@@ -786,7 +786,7 @@ void *func_801F38F8(s32 a0, s32 a1, s32 a2) {
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 7;
-    *(s32 *)&g_menuDisplayCfg.windowBackgroundRect.w = 25 << 16 | 244; // width 244, height 25
+    setRectWidthHeight(&g_menuDisplayCfg.windowBackgroundRect, 244, 25);
     return DrawMenuWindow(a1, ret2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -828,7 +828,7 @@ static void *func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
     return func_8002C56C(ctx, cursor, y, a4, buf + 2, a5);
 }
 
-void *func_801F3ABC(s32 value, void *ot, void *prim, s32 x, s32 y, u32 color) {
+void *func_801F3ABC(s32 value, void *ot, SPRT *prim, s32 x, s32 y, u32 color) {
     u8 *str = func_801F6AFC(18);
     prim = func_801F0FEC(ot, prim, x, y, str, color);
     x += 62;
@@ -933,7 +933,6 @@ static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3) {
     s32 y2 = y + 34;
     s32 width = 232;
     s32 height = 26;
-    s32 *packedWH = &cfg->windowBackgroundRect.w;
     if (charId != 255) {
         CharMenuInfo *charMenuInfo = &g_charMenuInfo[charId];
         CharacterData *charData = &g_gameState.chars[charId];
@@ -950,8 +949,7 @@ static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3) {
     cfg->windowBackgroundRect.x = 32;
     cfg->windowBackgroundRect.y = y2;
 
-    // Stores width and height together in a single 32-bit value.
-    *packedWH = height << 16 | width;
+    setRectWidthHeight(&cfg->windowBackgroundRect, width, height);
 
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -980,8 +978,8 @@ void *func_801F4168(void *ot, void *prim, u8 *text, s32 x, s32 y, s32 progress, 
 }
 
 /** @brief Draw ability/status list line (default mode, last param = 0). */
-void func_801F4274(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F4168(a0, a1, a2, a3, a4, a5, 0);
+void *func_801F4274(void *ot, void *prim, u8 *text, s32 x, s32 y, s32 progress) {
+    return func_801F4168(ot, prim, text, x, y, progress, 0);
 }
 
 static void *func_801F42A4(MainMenuCtx *ctx, void *ot, void *prim, s32 partySlot) {
@@ -1851,7 +1849,7 @@ static s32 func_801F5D5C(s32 ctx, DR_AREA *prim, s32 x, s32 y, s32 textCat, u16 
  * @param flag  Nonzero to draw the tens digit.
  * @return Display-list cursor after the glyphs.
  */
-static s32 func_801F5E0C(s32 ctx, s32 dl, s32 x, s32 y, s32 color, s32 val, s32 flag) {
+static void *func_801F5E0C(void *ctx, void *dl, s32 x, s32 y, s32 color, s32 val, s32 flag) {
     u8 buf[16];
 
     intToDecStringShort(val + 1, buf, ICON_SMALL_DIGIT_0);
@@ -1867,13 +1865,13 @@ static s32 func_801F5E0C(s32 ctx, s32 dl, s32 x, s32 y, s32 color, s32 val, s32 
 }
 
 /** @brief Render number right-aligned (last param = 1). */
-s32 func_801F5EFC(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F5E0C(a0, a1, a2, a3, a4, a5, 1);
+void *func_801F5EFC(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    return func_801F5E0C(a0, a1, a2, a3, a4, a5, 1);
 }
 
 /** @brief Render number left-aligned (last param = 0). */
-s32 func_801F5F30(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F5E0C(a0, a1, a2, a3, a4, a5, 0);
+void *func_801F5F30(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    return func_801F5E0C(a0, a1, a2, a3, a4, a5, 0);
 }
 
 /**
@@ -1893,7 +1891,7 @@ s32 func_801F5F30(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
  * @param arrows Bit 0: draw left arrow. Bit 1: draw right arrow.
  * @return Display-list cursor after the drawn arrows.
  */
-s32 func_801F5F60(s32 ctx, s32 dl, s32 color, s32 arrows) {
+void *func_801F5F60(void *ctx, void *dl, s32 color, s32 arrows) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 blink = 0x140;
     s32 bottom;
@@ -1903,11 +1901,11 @@ s32 func_801F5F60(s32 ctx, s32 dl, s32 color, s32 arrows) {
     }
     if (arrows & 1) {
         bottom = cfg->windowBackgroundRect.y + cfg->windowBackgroundRect.h - 10;
-        dl = (s32)drawIconClut((void *)ctx, (TSPRT *)dl, ICON_ARROW_LEFT, g_menuDisplayCfg.windowBackgroundRect.x + 2, bottom, color, blink);
+        dl = drawIconClut(ctx, dl, ICON_ARROW_LEFT, g_menuDisplayCfg.windowBackgroundRect.x + 2, bottom, color, blink);
     }
     if (arrows & 2) {
         bottom = cfg->windowBackgroundRect.y + cfg->windowBackgroundRect.h - 10;
-        dl = (s32)drawIconClut((void *)ctx, (TSPRT *)dl, ICON_ARROW_RIGHT, g_menuDisplayCfg.windowBackgroundRect.x + cfg->windowBackgroundRect.w - 9, bottom, color, blink);
+        dl = drawIconClut(ctx, dl, ICON_ARROW_RIGHT, g_menuDisplayCfg.windowBackgroundRect.x + cfg->windowBackgroundRect.w - 9, bottom, color, blink);
     }
     return dl;
 }
@@ -1969,7 +1967,7 @@ void *func_801F605C(void* ot, void* prim, s32 x, s32 y, CharMenuInfo *info) {
  * @param mask Persistent status bits.
  * @return Display-list cursor after the drawn glyphs.
  */
-s32 func_801F6234(s32 ctx, s32 dl, s32 x, s32 y, s32 mask) {
+void *func_801F6234(void *ctx, void *dl, s32 x, s32 y, s32 mask) {
     s32 drawn = 0;
     s32 i;
 
@@ -2066,12 +2064,12 @@ void *func_801F64A4(void *ot, void *prim, s32 x, s32 y, CharacterData *chr, Char
  * Chains: func_801F64A4 (header/portrait), func_801F3DE4 (stats block),
  * func_801F6234 (HP/status bar), func_801F605C (ability/junction summary).
  */
-s32 func_801F65F0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 ret;
+void *func_801F65F0(void *a0, void *a1, s32 a2, s32 a3, CharacterData *a4, CharMenuInfo *a5) {
+    void *ret;
 
     ret = func_801F64A4(a0, a1, a2, a3, a4, a5, 1);
-    ret = func_801F3DE4(*(s32 *)a5, *(s32 *)(a5 + 4), a0, ret, a2 + 0x20, a3 + 0x7C, 7);
-    ret = func_801F6234(a0, ret, a2 + 0xD0, a3 + 0x39, *(u16 *)(a5 + 0xE));
+    ret = func_801F3DE4(a5->currentExp, a5->expToNextLevel, a0, ret, a2 + 0x20, a3 + 0x7C, 7);
+    ret = func_801F6234(a0, ret, a2 + 0xD0, a3 + 0x39, a5->statusFlags);
     return func_801F605C(a0, ret, a2 + 0x10E, a3 + 0x38, a5);
 }
 

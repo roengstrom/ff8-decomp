@@ -13,6 +13,6 @@
  *
  * @param pkt First free packet after the ones just written.
  */
-extern void storeGpuPacket(u32 pkt);
+extern void storeGpuPacket(void *pkt);
 
 #endif /* BTL_ANIM_PACKET_H */

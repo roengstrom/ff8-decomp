@@ -3,6 +3,10 @@
 
 #include "common.h"
 
+// Palette rows of the red fill and the grey track, in the font's CLUT column.
+#define GAUGE_FILL_CLUT_Y 229
+#define GAUGE_TRACK_CLUT_Y 226
+
 extern void stepGauges(void);
 extern u8 *drawGauges(void *ot, u8 *pkt);
 extern void hideGauge(s32 idx);

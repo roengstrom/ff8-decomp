@@ -27,16 +27,16 @@ static void func_801E2D3C(void);
 static void func_801E2EF0(void);
 static void func_801E30C4(TutoState *ctx);
 static void func_801E3140(TutoState *ctx);
-static s32 func_801E3EC0(s32 renderCtx, s32 cursorY, s32 x, s32 y);
-static u32 func_801E3F8C(TutoState *state, s32 renderCtx, s32 cursorY, s32 x, s32 y);
-static u32 func_801E4080(void *state, s32 renderCtx, s32 cursorY, s32 x, s32 y);
-static s32 func_801E4214(s32 renderCtx, s32 cursorY, s32 index, s32 startY, s32 x);
-static u32 func_801E431C(TutoState *state, s32 renderCtx, s32 cursorY, s16 x, s16 y);
-static s32 func_801E43D4(TutoState *state, s32 renderCtx, s32 cursorY);
-static s32 func_801E4598(TutoState *state, s32 renderCtx, s32 cursorY);
+static void *func_801E3EC0(void *renderCtx, P_TAG *cursorY, s32 x, s32 y);
+static void *func_801E3F8C(TutoState *state, void *renderCtx, void *cursorY, s32 x, s32 y);
+static void *func_801E4080(void *state, void *renderCtx, void *cursorY, s32 x, s32 y);
+static void *func_801E4214(void *renderCtx, void *cursorY, s32 index, s32 startY, s32 x);
+static void *func_801E431C(TutoState *state, void *renderCtx, void *cursorY, s16 x, s16 y);
+static void *func_801E43D4(TutoState *state, void *renderCtx, void *cursorY);
+static void *func_801E4598(TutoState *state, void *renderCtx, void *cursorY);
 static void func_801E48C0(TutoState *self);
 static TSPRT *func_801E4BD0(u32 *ot, TSPRT *prim, s32 fade);
-static s32 func_801E4CB0(TutoState *state, s32 renderCtx, s32 cursorY);
+static void *func_801E4CB0(TutoState *state, void *renderCtx, void *cursorY);
 
 /**
  * @brief Read tutorial column index 1.
@@ -824,7 +824,7 @@ top:
  * @param y Panel Y position.
  * @return Updated OT cursor position.
  */
-static s32 func_801E3EC0(s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+static void *func_801E3EC0(void *renderCtx, P_TAG *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     u8 *textAddr;
     s32 xOff = x + 0x20;
@@ -852,7 +852,7 @@ static s32 func_801E3EC0(s32 renderCtx, s32 cursorY, s32 x, s32 y) {
  * @param y Panel Y position.
  * @return Updated OT cursor position.
  */
-static u32 func_801E3F8C(TutoState *state, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+static void *func_801E3F8C(TutoState *state, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 xOff = x + 0xA;
     s32 yOff = y + 9;
@@ -884,7 +884,7 @@ static u32 func_801E3F8C(TutoState *state, s32 renderCtx, s32 cursorY, s32 x, s3
  * @param y Panel Y coordinate.
  * @return Updated OT cursor position.
  */
-static u32 func_801E4080(void *state, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+static void *func_801E4080(void *state, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     TutoEntry *table = D_801E4E18;
     s32 xOff = x + 0xA;
@@ -937,7 +937,7 @@ static u32 func_801E4080(void *state, s32 renderCtx, s32 cursorY, s32 x, s32 y) 
  * @param x Base X coordinate.
  * @return Updated OT cursor position (unchanged if entry out of range).
  */
-static s32 func_801E4214(s32 renderCtx, s32 cursorY, s32 index, s32 startY, s32 x) {
+static void *func_801E4214(void *renderCtx, void *cursorY, s32 index, s32 startY, s32 x) {
     s32 panelX;
     u16 xCoord;
     s32 yPos;
@@ -972,7 +972,7 @@ static s32 func_801E4214(s32 renderCtx, s32 cursorY, s32 index, s32 startY, s32 
  * @param y Panel Y position.
  * @return Updated OT cursor position.
  */
-static u32 func_801E431C(TutoState *state, s32 renderCtx, s32 cursorY, s16 x, s16 y) {
+static void *func_801E431C(TutoState *state, void *renderCtx, void *cursorY, s16 x, s16 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
     cfg->iconType = 0;
@@ -1000,7 +1000,7 @@ static u32 func_801E431C(TutoState *state, s32 renderCtx, s32 cursorY, s16 x, s1
  * @param cursorY Current OT cursor position.
  * @return Updated OT cursor position.
  */
-static s32 func_801E43D4(TutoState *state, s32 renderCtx, s32 cursorY) {
+static void *func_801E43D4(TutoState *state, void *renderCtx, void *cursorY) {
     MenuDisplayConfig *cfg;
     TutoSectionEntry *sectionTable;
     s32 scaleVal;
@@ -1055,12 +1055,12 @@ static s32 func_801E43D4(TutoState *state, s32 renderCtx, s32 cursorY) {
  * @param cursorY Current OT cursor position.
  * @return Updated OT cursor position (unchanged if not in state 0x14).
  */
-static s32 func_801E4598(TutoState *state, s32 renderCtx, s32 cursorY) {
+static void *func_801E4598(TutoState *state, void *renderCtx, void *cursorY) {
     s32 tableVal;
     s32 index;
     s32 scaled;
     s32 yArg;
-    s32 cursorTmp;
+    void *cursorTmp;
     s16 scrollPos;
 
     if (func_801F0D84() != 0x14) {
@@ -1344,11 +1344,11 @@ static TSPRT *func_801E4BD0(u32 *ot, TSPRT *prim, s32 fade) {
  * @param cursorY Current OT cursor position.
  * @return Updated OT cursor position (unchanged if fadeAlpha is 0).
  */
-static s32 func_801E4CB0(TutoState *state, s32 renderCtx, s32 cursorY) {
+static void *func_801E4CB0(TutoState *state, void *renderCtx, void *cursorY) {
     s16 alpha = state->fadeAlpha;
 
     if (alpha != 0) {
-        cursorY = (s32)func_801E4BD0((u32 *)renderCtx, (TSPRT *)cursorY, alpha);
+        cursorY = func_801E4BD0(renderCtx, cursorY, alpha);
     }
     return cursorY;
 }

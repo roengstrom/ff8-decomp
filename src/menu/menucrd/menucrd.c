@@ -44,13 +44,15 @@ extern s16 getGameStateS16(void);
 
 void func_801E582C(CardMenuState *state);
 void func_801E5ABC(CardMenuState *state);
-s32 func_801E5F7C(s32, s32, s32, s32, s32);
-s32 DrawCardPicture(CardMenuState *state, s32 ot, s32 head, s32 x, s32 y);
-s32 func_801E67E4(s32, s32, s32, s32, s32);
-s32 func_801E69AC(CardMenuState *state, s32 a1, s32 a2);
+void *func_801E5F7C(void *, void *, s32, s32, s32);
+void *DrawCardPicture(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
+void *func_801E67E4(void *, void *, s32, s32, s32);
+void *func_801E69AC(CardMenuState *state, void *a1, void *a2);
+void *func_801E66AC(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
+void *func_801E634C(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuState *, void *, void *, s32, s32);
-static s32 DrawCardInfoPanel(CardMenuState *, s32, s32, s32, s32);
+static void *DrawCardInfoPanel(CardMenuState *, void *, void *, s32, s32);
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 u8 *func_801E5800(s32 a0) {
@@ -216,7 +218,7 @@ INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5F7C);
  * @param a3 Dialog type identifier
  * @param stackArg Scroll offset
  */
-s32 func_801E6058(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
+void *func_801E6058(CardMenuState *state, void *a1, void *a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = a3;
@@ -230,7 +232,7 @@ s32 func_801E6058(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.dataPtr = (s32)state->rowText;
     g_menuDisplayCfg.itemId = state->card;
     g_menuDisplayCfg.itemAttr = state->unk2C;
-    func_801EFBB4(a1, a2, func_801E5F7C);
+    return func_801EFBB4(a1, a2, func_801E5F7C);
 }
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E60E8);
@@ -268,7 +270,7 @@ INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", DrawCardPicture);
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E634C);
 
-static s32 DrawCardInfoPanel(CardMenuState *state, s32 ot, s32 head, s32 x, s32 y) {
+static void *DrawCardInfoPanel(CardMenuState *state, void *ot, void *head, s32 x, s32 y) {
     s32 value;
     s32 i;
     s32 posX;
@@ -306,12 +308,12 @@ static s32 DrawCardInfoPanel(CardMenuState *state, s32 ot, s32 head, s32 x, s32 
             }
             posX = x + g_cardRankOffsets[i].vx;
             posY = y + g_cardRankOffsets[i].vy;
-            head = (s32)drawIcon((void *)ot, (void *)head, icon, posX, posY, g_menuTint[MENU_TINT_NORMAL]);
+            head = drawIcon(ot, head, icon, posX, posY, g_menuTint[MENU_TINT_NORMAL]);
         }
     } else {
         posX = x + 0x57;
         posY = y + 6;
-        head = (s32)DrawCardBacksideSprite(state, (void *)ot, (void *)head, posX, posY);
+        head = DrawCardBacksideSprite(state, ot, head, posX, posY);
     }
     cfg->iconType = 0;
     cfg->iconSubType = 0;
@@ -319,7 +321,7 @@ static s32 DrawCardInfoPanel(CardMenuState *state, s32 ot, s32 head, s32 x, s32 
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
     cfg->windowBackgroundRect.h = 76;
-    head = (s32)DrawMenuWindow((void *)ot, (void *)head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
+    head = DrawMenuWindow(ot, head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
     return head;
 }
 
@@ -336,7 +338,7 @@ INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E67E4);
  * @param a3 Dialog type identifier
  * @param stackArg Scroll offset
  */
-s32 func_801E6920(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
+void *func_801E6920(CardMenuState *state, void *a1, void *a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = a3;
@@ -350,7 +352,7 @@ s32 func_801E6920(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.dataPtr = (s32)state->rowText;
     g_menuDisplayCfg.itemId = state->card;
     g_menuDisplayCfg.itemAttr = state->unk2C;
-    func_801EFBB4(a1, a2, func_801E67E4);
+    return func_801EFBB4(a1, a2, func_801E67E4);
 }
 
 /**
@@ -366,8 +368,8 @@ s32 func_801E6920(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
  * @param a2 Y base position
  * @return Final render chain result
  */
-s32 func_801E69AC(CardMenuState *state, s32 a1, s32 a2) {
-    s32 result;
+void *func_801E69AC(CardMenuState *state, void *a1, void *a2) {
+    void *result;
     s32 saved;
     s32 v1;
 

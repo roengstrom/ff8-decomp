@@ -5,6 +5,7 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
 #include "menumain3.h"
 #include "menushop.h"
 #include "game.h"
@@ -13,6 +14,7 @@
 #include "snd_sfx.h"
 #include "btl_anim.h"
 #include "btl_anim_packet.h"
+#include "battle_results/number.h"
 #include "kernel.h"
 
 #define SHOP_ITEM_COUNT 16
@@ -101,7 +103,7 @@ static u8* func_801E58A0(ShopMenuState*, ShopAction, s32);
 static s32 func_801E5904(s32);
 static void func_801E5930(s32, s32, ShopMenuState*);
 static s32 func_801E59D8(s16*, s16*, s32);
-static s32 func_801E5A8C(s32, s32, s32, s32, s32, s16*, s32);
+static void *func_801E5A8C(void *, void *, s32, s32, s32, s16*, s32);
 static void func_801E5BA4(s32, s32);
 static void func_801E5DBC(void);
 static void func_801E5E88(u8);
@@ -110,16 +112,16 @@ static void func_801E6A68(s32);
 static void func_801E6ACC(void);
 static void func_801E6C3C(s32);
 static void func_801E6D54(s32);
-static s32 func_801E6E0C(s32, s32, s32, s32);
-static s32 func_801E6EB0(s32, s32, s32, s32, s32);
-static s32 func_801E6F60(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E6FD8(s32, s32, s32, s32, s32);
-static s32 func_801E722C(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E7374(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E7508(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E7628(ShopMenuState*, s32, s32, s32, s32);
-static void func_801E791C(u8*, s32, s32, s32, s32);
-static s32 func_801E79D4(ShopMenuState*, s32, s32);
+static void *func_801E6E0C(void *, void *, s32, s32);
+static void *func_801E6EB0(void *, void *, s32, s32, s32);
+static void *func_801E6F60(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E6FD8(void *, void *, s32, s32, s32);
+static void *func_801E722C(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E7374(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E7508(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E7628(ShopMenuState*, void *, void *, s32, s32);
+static void func_801E791C(u8*, void *, void *, s32, s32);
+static void *func_801E79D4(ShopMenuState*, void *, void *);
 static void func_801E7B9C(s32);
 static void func_801E7C8C(s32);
 static s32 func_801E7E4C(s32);
@@ -300,7 +302,7 @@ static s32 func_801E59D8(s16 *stringCodes, s16 *xOffsets, s32 arg2) {
  * @param stringMask Bitmask indicating which strings should be rendered in white.
  * @return Updated value of the second callback parameter.
  */
-static s32 func_801E5A8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 *stringCodes, s32 stringMask) {
+static void *func_801E5A8C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s16 *stringCodes, s32 stringMask) {
     s16 xOffsets[36];
     s32 i;
     s32 count;
@@ -1097,7 +1099,7 @@ static void func_801E6D54(s32 shopId) {
  * @param arg3 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E6E0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+static void *func_801E6E0C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     arg1 = func_801E5A8C(arg0, arg1, arg2 + 12, arg3 + 5, 3, D_801E9B64, 0x7);
     g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
@@ -1124,7 +1126,7 @@ static s32 func_801E6E0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  * 
  * @note Identical to func_801E8AB0, except for the Y offset.
  */
-static s32 func_801E6EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E6EB0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 buffer[128];
     s32 msg;
     s32 x;
@@ -1156,7 +1158,7 @@ static s32 func_801E6EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param a4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E6F60(ShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
+static void *func_801E6F60(ShopMenuState *s, void *a1, void *a2, s32 a3, s32 a4) {
     g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = a3;
@@ -1185,7 +1187,7 @@ static s32 func_801E6F60(ShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
  * @param arg4 X position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E6FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E6FD8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     ShopMenuState *s;
     s32 itemId;
@@ -1267,7 +1269,7 @@ static s32 func_801E6FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E722C(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     s32 color;
 
@@ -1277,7 +1279,7 @@ static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
     if (s->shopAction == SHOP_BUY) {
         s32 x;
         s32 y;
-        s32 result;
+        void *result;
         s32 index;
 
         x = arg3 + 8;
@@ -1318,7 +1320,7 @@ static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E7374(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E7374(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     g_menuDisplayCfg.iconType = ICON_ITEM;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = arg3;
@@ -1358,7 +1360,7 @@ static s32 func_801E7374(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E7508(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E7508(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 x;
     s32 y;
 
@@ -1398,7 +1400,7 @@ static s32 func_801E7508(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E7628(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E7628(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 x;
     s32 y;
     s32 index;
@@ -1458,7 +1460,7 @@ static s32 func_801E7628(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second parameter.
  */
-s32 func_801E77EC(s32 fieldShopId, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *func_801E77EC(s32 fieldShopId, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     u8 *name;
     s32 x;
@@ -1524,7 +1526,7 @@ s32 func_801E77EC(s32 fieldShopId, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * 
  * @note Identical to func_801E95DC, except for the panel width and height.
  */
-static void func_801E791C(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void func_801E791C(u8 *msg, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
 
     cfg = &g_menuDisplayCfg;
@@ -1558,8 +1560,8 @@ static void func_801E791C(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param arg2 Current render cursor.
  * @return The updated render cursor after drawing the menu frame.
  */
-static s32 func_801E79D4(ShopMenuState *s, s32 arg1, s32 arg2) {
-    s32 pkt;
+static void *func_801E79D4(ShopMenuState *s, void *arg1, void *arg2) {
+    void *pkt;
     s32 x;
     s32 y;
     s32 val;
