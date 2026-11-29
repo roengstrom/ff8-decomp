@@ -8237,7 +8237,26 @@ s32 func_801B3534(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801B35E4\nfunc_801B35E4:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C02801F\n\t.word 0x24031000\n\t.word 0x00003021\n\t.word 0x8C428B80\n\t.word 0x2607001C\n\t.word 0xAFBF0014\n\t.word 0x8E04008C\n\t.word 0x8C450144\n\t.word 0x24020800\n\t.word 0xAE020030\n\t.word 0xAE020038\n\t.word 0x2402FE00\n\t.word 0xAE030034\n\t.word 0xA6020052\n\t.word 0xA6030050\n\t.word 0xAE05004C\n\t.word 0x0C02CE58\n\t.word 0x240500F1\n\t.word 0x92020029\n\t.word 0xA600001E\n\t.word 0x24420001\n\t.word 0xA2020029\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+extern u8 *D_801E8B80__b35e4 __asm__("D_801E8B80");
+extern void func_800B3960__b35e4(s32, s32, s32, u8 *) __asm__("func_800B3960");
+
+void func_801B35E4(u8 *arg0) {
+    register u8 *p asm("s0") = arg0;
+    volatile u8 *vp = p;
+    s32 argA0 = *(s32 *)(vp + 0x8C);
+    u8 *argA3 = p + 0x1C;
+    s32 argA1 = *(s32 *)(D_801E8B80__b35e4 + 0x144);
+
+    *(s32 *)(p + 0x30) = 0x800;
+    *(s32 *)(p + 0x38) = 0x800;
+    *(s32 *)(p + 0x34) = 0x1000;
+    *(s16 *)(p + 0x52) = -0x200;
+    *(u16 *)(p + 0x50) = 0x1000;
+    *(s32 *)(p + 0x4C) = argA1;
+    func_800B3960__b35e4(argA0, 0xF1, 0, argA3);
+    *(u16 *)(p + 0x1E) = 0;
+    p[0x29]++;
+}
 
 void func_801B365C(u8 *arg0) {
     s16 v = *(u16 *)(arg0 + 0x50) - 0x400;

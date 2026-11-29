@@ -7547,7 +7547,33 @@ void func_801B3DD4(u8 *arg0) {
     arg0[0x29]++;
 }
 
-__asm__(".globl func_801B3DF0\nfunc_801B3DF0:\n\t.word 0x00803021\n\t.word 0x84C20024\n\t.word 0x00000000\n\t.word 0x28420020\n\t.word 0x14400016\n\t.word 0x3C02801B\n\t.word 0x24425808\n\t.word 0x3C03801E\n\t.word 0xACC2004C\n\t.word 0x94C20026\n\t.word 0x8C63E1CC\n\t.word 0x24041000\n\t.word 0xACC40038\n\t.word 0xACC40034\n\t.word 0xACC40030\n\t.word 0xA4C0001C\n\t.word 0xA4C0001E\n\t.word 0x3042FFFB\n\t.word 0xA4C20026\n\t.word 0x946500E0\n\t.word 0x90C30029\n\t.word 0x2402FE00\n\t.word 0xA4C20052\n\t.word 0xA4C40050\n\t.word 0x24630001\n\t.word 0xA0C30029\n\t.word 0xA4C50020\n\t.L801B3E5C:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
+extern u8 D_801B5808__b3df0[] __asm__("D_801B5808");
+extern u8 *D_801DE1CC__b3df0 __asm__("D_801DE1CC");
+
+void func_801B3DF0(u8 *arg0) {
+    register u8 *p asm("$6") = arg0;
+    s16 v;
+
+    if (*(s16 *)(p + 0x24) >= 0x20) {
+        register u8 *g asm("v1");
+        register s32 flags asm("v0");
+
+        flags = *(u16 *)(p + 0x26);
+        *(s32 *)(p + 0x4C) = (s32)&D_801B5808__b3df0;
+        g = D_801DE1CC__b3df0;
+        *(s32 *)(p + 0x38) = 0x1000;
+        *(s32 *)(p + 0x34) = 0x1000;
+        *(s32 *)(p + 0x30) = 0x1000;
+        *(u16 *)(p + 0x1C) = 0;
+        *(u16 *)(p + 0x1E) = 0;
+        *(u16 *)(p + 0x26) = flags & ~4;
+        v = *(u16 *)(g + 0xE0);
+        *(s16 *)(p + 0x52) = -0x200;
+        *(u16 *)(p + 0x50) = 0x1000;
+        p[0x29]++;
+        *(u16 *)(p + 0x20) = v;
+    }
+}
 
 void func_801B3E64(u8 *a) {
     u16 v = *(u16 *)(a + 0x50);
