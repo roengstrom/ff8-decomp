@@ -2192,7 +2192,42 @@ void *func_801A4A54(s16 arg0) {
     return entity;
 }
 
-__asm__(".globl func_801A4B2C\nfunc_801A4B2C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x24040080\n\t.word 0xAFBF0018\n\t.word 0x0C068581\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x0C06933B\n\t.word 0xAE11000C\n\t.word 0x3C0200D0\n\t.word 0x34420140\n\t.word 0x26040040\n\t.word 0xAE000054\n\t.word 0xAE020058\n\t.word 0x8E220028\n\t.word 0x2403FFFF\n\t.word 0xAE020078\n\t.word 0xAC82001C\n\t.word 0x8E25007C\n\t.word 0x02001021\n\t.word 0xAC830010\n\t.word 0x24430020\n\t.word 0xA4800024\n\t.word 0xAC800028\n\t.word 0xAC850020\n\t.word 0xA4400000\n\t.word 0xA4400002\n\t.word 0xA0600001\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x90 */
+extern u8 *func_801A1604__fam4(s32) __asm__("func_801A1604");
+extern void func_801A4CEC__fam4(u8 *) __asm__("func_801A4CEC");
+void func_801A4B2C(u8 *arg0) {
+    register u8 *src asm("$17") = arg0;
+    u8 *entity = func_801A1604__fam4(0x80);
+    register u8 *p40 asm("$4");
+    register s32 v asm("$2");
+    register s32 neg asm("$3");
+    register s32 w asm("$5");
+    register u8 *base asm("$2");
+    register u8 *p20 asm("$3");
+    register s32 color asm("$2");
+
+    *(u8 **)(entity + 0x0C) = src;
+    func_801A4CEC__fam4(entity);
+    *(u32 *)(entity + 0x54) = 0;
+    color = 0x00D00140;
+    p40 = entity + 0x40;
+    __asm__ volatile("" : "+r"(color));
+    *(u32 *)(entity + 0x58) = color;
+    v = *(s32 *)(src + 0x28);
+    neg = -1;
+    *(s32 *)(entity + 0x78) = v;
+    *(s32 *)(p40 + 0x1C) = v;
+    w = *(s32 *)(src + 0x7C);
+    base = entity;
+    *(s32 *)(p40 + 0x10) = neg;
+    p20 = base + 0x20;
+    __asm__ volatile("" : "+r"(p20));
+    *(u16 *)(p40 + 0x24) = 0;
+    *(u32 *)(p40 + 0x28) = 0;
+    *(s32 *)(p40 + 0x20) = w;
+    *(u16 *)(base + 0) = 0;
+    *(u16 *)(base + 2) = 0;
+    *(u8 *)(p20 + 1) = 0;
+}
 
 typedef struct {
     u8 pad0[2];
