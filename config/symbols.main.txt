@@ -1575,6 +1575,3 @@ g_worldFileDescs = 0x800974D0;
 g_soundFileDescs = 0x800974D8;
 g_kernelFileDesc = 0x80097800; // master file table entry 128, kernel.bin
 g_systemFileDescs = 0x80097808;
-D_8005E9EE = 0x8005E9EE;
-D_8005E9FC = 0x8005E9FC;
-D_8005EA58 = 0x8005EA58;

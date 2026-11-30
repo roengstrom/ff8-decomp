@@ -92,8 +92,7 @@ PSYQ43_SRCS := src/snd_init.c src/snd_dma.c src/snd_voice.c src/snd_bank.c src/s
                src/world/we_object4.c src/world/we_object5.c src/world/we_object6.c \
                src/world/we_object7.c src/world/we_object8.c src/world/we_object9.c \
                src/world/we_object10.c \
-               src/field/fe_object1b.c src/field/fe_object2.c src/effect/effect_215.c \
-               src/psxsdk/libcard.c src/psxsdk/libetc/pad.c src/psxsdk/libgpu.c
+               src/field/fe_object1b.c src/field/fe_object2.c src/effect/effect_215.c
 
 ASPSX277_SRCS := src/effect/effect_061.c src/effect/effect_062.c
 

@@ -10,13 +10,7 @@ __asm__(".globl _card_write\n_card_write:\n\t.word 0x240A00B0\n\t.word 0x0140000
 
 __asm__(".globl _card_wait\n_card_wait:\n\t.word 0x240A00B0\n\t.word 0x01400008\n\t.word 0x2409005D\n\t.word 0x00000000"); /* 0x10 */
 
-extern void _new_card(void);
-extern void _card_write(void *, s32, s32);
-void _card_clear(void *arg0) {
-    _new_card();
-    _card_write(arg0, 0x3F, 0);
-}
-__attribute__((section(".text"))) u8 _card_clear_pad[12] = {0};
+__asm__(".globl _card_clear\n_card_clear:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C01362D\n\t.word 0x00808021\n\t.word 0x02002021\n\t.word 0x2405003F\n\t.word 0x0C013615\n\t.word 0x00003021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0018\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0x40 */
 
 __asm__(".globl _new_card\n_new_card:\n\t.word 0x240A00B0\n\t.word 0x01400008\n\t.word 0x24090050\n\t.word 0x00000000\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x0C011CDD\n\t.word 0x00002021\n\t.word 0x0C011CB9\n\t.word 0x00000000\n\t.word 0x0C011DFC\n\t.word 0x00000000\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x00008021\n\t.L8004D8F8:\n\t.word 0x0C013665\n\t.word 0x02002021\n\t.word 0x0C0136D8\n\t.word 0x00000000\n\t.word 0x0C013697\n\t.word 0x00000000\n\t.word 0x0C0136BC\n\t.word 0x00000000\n\t.word 0x0C011CBD\n\t.word 0x00000000\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x7C */
 
@@ -28,9 +22,17 @@ void StopCARD2(void);
 void func_8004DB94(void);
 void PATCH_OBJ_70(void);
 
-__asm__(".globl func_8004D930\nfunc_8004D930:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C011CB9\n\t.word 0x00000000\n\t.word 0x0C013669\n\t.word 0x00000000\n\t.word 0x0C011CDD\n\t.word 0x00002021\n\t.word 0x0C011CBD\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
+void func_8004D930(void) {
+    EnterCriticalSection();
+    StartCARD2();
+    ChangeClearPAD(0);
+    ExitCriticalSection();
+}
 
-__asm__(".globl func_8004D968\nfunc_8004D968:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C01366D\n\t.word 0x00000000\n\t.word 0x0C0136E5\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x28 */
+void func_8004D968(void) {
+    StopCARD2();
+    func_8004DB94();
+}
 
 __attribute__((section(".text"))) u8 func_8004D968_pad[4] = {0};
 

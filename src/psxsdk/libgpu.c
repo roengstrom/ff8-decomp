@@ -87,14 +87,7 @@ __asm__(".rdata");
 const char D_80011278[28] __asm__("D_80011278") = "DrawOTagEnv(%08x,&08x)...\n\000";
 __asm__(".section .text\n\t.globl DrawOTagEnv\n\tDrawOTagEnv:\n\t.word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB3001C\n\t.word 0x3C138006\n\t.word 0x2673E9EE\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x92620000\n\t.word 0x00000000\n\t.word 0x2C420002\n\t.word 0x14400009\n\t.word 0x00A08821\n\t.word 0x3C048001\n\t.word 0x24841278\n\t.word 0x02402821\n\t.word 0x3C028006\n\t.word 0x8C42E9E8\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x02203021\n\t.L800493CC:\n\t.word 0x2630001C\n\t.word 0x02002021\n\t.word 0x0C01275C\n\t.word 0x02202821\n\t.word 0x3C0400FF\n\t.word 0x3484FFFF\n\t.word 0x02002821\n\t.word 0x24060040\n\t.word 0x3C03FF00\n\t.word 0x8E22001C\n\t.word 0x02442024\n\t.word 0x00431024\n\t.word 0x3C038006\n\t.word 0x8C63E9E4\n\t.word 0x00441025\n\t.word 0xAE22001C\n\t.word 0x8C640018\n\t.word 0x8C620008\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00003821\n\t.word 0x2664000E\n\t.word 0x02202821\n\t.word 0x0C011F35\n\t.word 0x2406005C\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0028"); /* 0xDC */
 
-extern void *memcpy_gpu43(void *, const void *, s32) __asm__("memcpy");
-extern u8 D_8005E9FC[];
-DRAWENV *GetDrawEnv(DRAWENV *arg) {
-    register DRAWENV *dst asm("$16");
-    dst = arg;
-    memcpy_gpu43(dst, D_8005E9FC, 92);
-    return dst;
-}
+__asm__(".globl GetDrawEnv\nGetDrawEnv:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C058006\n\t.word 0x24A5E9FC\n\t.word 0xAFBF0014\n\t.word 0x0C011F35\n\t.word 0x2406005C\n\t.word 0x02001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x34 */
 
 __asm__(".rdata");
 const char D_80011294[24] __asm__("D_80011294") = "PutDispEnv(%08x)...\n\000\000\000";
@@ -108,13 +101,7 @@ __asm__(".globl SYS_OBJ_FF4\nSYS_OBJ_FF4:\n\t.word 0x00A08021\n\t.word 0x2605000
 
 __asm__(".globl SYS_OBJ_100C\nSYS_OBJ_100C:\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x02402821\n\t.L800498EC:\n\t.word 0x00A09021\n\t.word 0x30630FFF\n\t.word 0x00031B00\n\t.word 0x30840FFF\n\t.word 0x3C020600\n\t.word 0x3C058006\n\t.word 0x8CA5E9E4\n\t.word 0x00822025\n\t.word 0x8CA20010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00642025\n\t.word 0x324303FF\n\t.word 0x00031A80\n\t.word 0x320403FF\n\t.word 0x3C020700\n\t.word 0x3C058006\n\t.word 0x8CA5E9E4\n\t.word 0x00822025\n\t.word 0x8CA20010\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00642025\n\t.L80049948:\n\t.word 0x3C048006\n\t.word 0x2484EA58\n\t.word 0x02202821\n\t.word 0x0C011F35\n\t.word 0x24060014\n\t.word 0x02201021\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0020"); /* 0x98 */
 
-extern u8 D_8005EA58[];
-DISPENV *GetDispEnv(DISPENV *arg) {
-    register DISPENV *dst asm("$16");
-    dst = arg;
-    memcpy_gpu43(dst, D_8005EA58, 20);
-    return dst;
-}
+__asm__(".globl GetDispEnv\nGetDispEnv:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C058006\n\t.word 0x24A5EA58\n\t.word 0xAFBF0014\n\t.word 0x0C011F35\n\t.word 0x24060014\n\t.word 0x02001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x34 */
 
 s32 GetODE(void) {
     return ((u32)D_8005E9E4->fn()) >> 31;
@@ -122,17 +109,9 @@ s32 GetODE(void) {
 
 __asm__(".globl SetTexWindow\nSetTexWindow:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24020002\n\t.word 0x00A02021\n\t.word 0xAFBF0014\n\t.word 0x0C012853\n\t.word 0xA2020003\n\t.word 0xAE020004\n\t.word 0xAE000008\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x38 */
 
-void SetDrawArea(DR_AREA *arg0, RECT *arg1) {
-    *(u8 *)((u8 *)arg0 + 3) = 2;
-    *(s32 *)((u8 *)arg0 + 4) = SYS_OBJ_172C(arg1->x, arg1->y);
-    *(s32 *)((u8 *)arg0 + 8) = SYS_OBJ_17C4((s16)((u16)arg1->x + (u16)arg1->w - 1), (s16)((u16)arg1->y + (u16)arg1->h - 1));
-}
+__asm__(".globl SetDrawArea\nSetDrawArea:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0x24020002\n\t.word 0xAFBF0018\n\t.word 0xA2220003\n\t.word 0x86040000\n\t.word 0x86050002\n\t.word 0x0C012800\n\t.word 0x00000000\n\t.word 0xAE220004\n\t.word 0x96040000\n\t.word 0x96020004\n\t.word 0x96050002\n\t.word 0x00822021\n\t.word 0x2484FFFF\n\t.word 0x00042400\n\t.word 0x96020006\n\t.word 0x00042403\n\t.word 0x00A22821\n\t.word 0x24A5FFFF\n\t.word 0x00052C00\n\t.word 0x0C012826\n\t.word 0x00052C03\n\t.word 0xAE220008\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0020"); /* 0x80 */
 
-void SetDrawOffset(DR_OFFSET *arg0, u16 *ofs) {
-    *(u8 *)((u8 *)arg0 + 3) = 2;
-    *(s32 *)((u8 *)arg0 + 4) = SYS_OBJ_185C(((s16 *)ofs)[0], ((s16 *)ofs)[1]);
-    *(s32 *)((u8 *)arg0 + 8) = 0;
-}
+__asm__(".globl SetDrawOffset\nSetDrawOffset:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x24020002\n\t.word 0xAFBF0014\n\t.word 0xA2020003\n\t.word 0x84A40000\n\t.word 0x84A50002\n\t.word 0x0C01284C\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0xAE000008\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x40 */
 
 void SetPriority(DR_PRIO *p, s32 pbc, s32 pbw) {
     u8 *q = (u8 *)p;
@@ -146,13 +125,7 @@ __asm__(".globl SetDrawStp\nSetDrawStp:\n\t.word 0x24020002\n\t.word 0x10A00004\
 
 __asm__(".globl SYS_OBJ_1244\nSYS_OBJ_1244:\n\t.word 0xAC820004\n\t.word 0x03E00008\n\t.word 0xAC800008"); /* 0xC */
 
-void SetDrawMode(void *arg0, s32 dfe, s32 dtd, s32 tpage, RECT *tw) {
-    register u8 *env asm("$16");
-    env = arg0;
-    env[3] = 2;
-    *(s32 *)(env + 4) = SYS_OBJ_170C((void *)dfe, (void *)dtd, tpage & 0xFFFF);
-    *(s32 *)(env + 8) = SYS_OBJ_1878(tw);
-}
+__asm__(".globl SetDrawMode\nSetDrawMode:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x00A02021\n\t.word 0x24020002\n\t.word 0x00C02821\n\t.word 0xAFB10014\n\t.word 0x8FB10030\n\t.word 0x30E6FFFF\n\t.word 0xAFBF0018\n\t.word 0x0C0127F8\n\t.word 0xA2020003\n\t.word 0xAE020004\n\t.word 0x0C012853\n\t.word 0x02202021\n\t.word 0xAE020008\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0020"); /* 0x54 */
 
 __asm__(".globl SetDrawEnv\nSetDrawEnv:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFBF0020\n\t.word 0x86040000\n\t.word 0x86050002\n\t.word 0x0C012800\n\t.word 0x00000000\n\t.word 0xAE220004\n\t.word 0x96040004\n\t.word 0x96020000\n\t.word 0x96050002\n\t.word 0x00822021\n\t.word 0x2484FFFF\n\t.word 0x00042400\n\t.word 0x96020006\n\t.word 0x00042403\n\t.word 0x00A22821\n\t.word 0x24A5FFFF\n\t.word 0x00052C00\n\t.word 0x0C012826\n\t.word 0x00052C03\n\t.word 0xAE220008\n\t.word 0x86040008\n\t.word 0x8605000A\n\t.word 0x0C01284C\n\t.word 0x00000000\n\t.word 0xAE22000C\n\t.word 0x92040017\n\t.word 0x92050016\n\t.word 0x96060014\n\t.word 0x0C0127F8\n\t.word 0x00000000\n\t.word 0x2604000C\n\t.word 0x0C012853\n\t.word 0xAE220010\n\t.word 0xAE220014\n\t.word 0x3C02E600\n\t.word 0xAE220018\n\t.word 0x92020018\n\t.word 0x00000000\n\t.word 0x1040004B\n\t.word 0x24080007\n\t.word 0x96020000\n\t.word 0x00000000\n\t.word 0xA7A20010\n\t.word 0x96020002\n\t.word 0x00000000\n\t.word 0xA7A20012\n\t.word 0x96040004\n\t.word 0x00000000\n\t.word 0xA7A40014\n\t.word 0x96020006\n\t.word 0x00000000\n\t.word 0xA7A20016\n\t.word 0x00041400\n\t.word 0x00021C03\n\t.word 0x0460000B\n\t.word 0x00001021\n\t.word 0x3C028006\n\t.word 0x8442E9F0\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0x0043102A\n\t.word 0x3C038006\n\t.word 0x9463E9F0\n\t.word 0x14400002\n\t.word 0x2462FFFF\n\t.word 0x00801021\n\t.L80049C94:\n\t.word 0x87A30016\n\t.word 0x97A40016\n\t.word 0x0460000C\n\t.word 0xA7A20014\n\t.word 0x3C028006\n\t.word 0x8442E9F2\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0x0043102A\n\t.word 0x3C038006\n\t.word 0x9463E9F2\n\t.word 0x14400004\n\t.word 0x2462FFFF\n\t.word 0x08012735\n\t.word 0x00801021\n\t.L80049CD0:\n\t.word 0x00001021"); /* 0x15C */
 
@@ -243,7 +216,9 @@ __asm__(".globl SYS_OBJ_219C\nSYS_OBJ_219C:\n\t.word 0x3C021000\n\t.word 0x3C038
  * @param a1 Second parameter passed through to SYS_OBJ_21F0.
  * @param a2 Fourth parameter passed through to SYS_OBJ_21F0.
  */
-__asm__(".globl SYS_OBJ_21CC\nSYS_OBJ_21CC:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x00C03821\n\t.word 0x0C012AB1\n\t.word 0x00003021\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x24 */
+void SYS_OBJ_21CC(s32 a0, s32 a1, s32 a2) {
+    SYS_OBJ_21F0(a0, a1, 0, a2);
+}
 
 __asm__(".globl SYS_OBJ_21F0\nSYS_OBJ_21F0:\n\t.word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFB00010\n\t.word 0x00A08021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0xAFB20018\n\t.word 0xAFBF0020\n\t.word 0x0C012C98\n\t.word 0x00E09021\n\t.word 0x08012AC4\n\t.word 0x00000000"); /* 0x34 */
 
@@ -429,9 +404,29 @@ void AddPrims(s32 *ot, void *p0, void *p1) {
 
 __attribute__((section(".text"))) u8 AddPrims_pad[4] = {0};
 
-__asm__(".globl SetSemiTrans\nSetSemiTrans:\n\t.word 0x10A00004\n\t.word 0x00000000\n\t.word 0x90820007\n\t.word 0x08013589\n\t.word 0x34420002\n\t.word 0x90820007\n\t.word 0x00000000\n\t.word 0x304200FD\n\t.word 0x03E00008\n\t.word 0xA0820007\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0x30 */
+void SetSemiTrans(void *p, s32 abe) {
+    u8 *q = p;
 
-__asm__(".globl SetShadeTex\nSetShadeTex:\n\t.word 0x10A00004\n\t.word 0x00000000\n\t.word 0x90820007\n\t.word 0x08013595\n\t.word 0x34420001\n\t.word 0x90820007\n\t.word 0x00000000\n\t.word 0x304200FE\n\t.word 0x03E00008\n\t.word 0xA0820007\n\t.word 0x00000000\n\t.word 0x00000000"); /* 0x30 */
+    if (abe) {
+        q[7] |= 2;
+    } else {
+        q[7] &= 0xFD;
+    }
+}
+
+__attribute__((section(".text"))) u8 SetSemiTrans_pad[8] = {0};
+
+void SetShadeTex(void *p, s32 tge) {
+    u8 *q = p;
+
+    if (tge) {
+        q[7] |= 1;
+    } else {
+        q[7] &= 0xFE;
+    }
+}
+
+__attribute__((section(".text"))) u8 SetShadeTex_pad[8] = {0};
 
 void func_8004D664(void *p) {
     setlen(p, 7);
