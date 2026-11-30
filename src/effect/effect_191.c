@@ -750,7 +750,24 @@ s32 func_80192BC8(func_80192CB8_state *arg0, s16 arg1) {
     return val >> rshift;
 }
 
-__asm__(".globl func_80192C3C\nfunc_80192C3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x8C860000\n\t.word 0x8C850004\n\t.word 0x90C20001\n\t.word 0x90C30000\n\t.word 0x00021200\n\t.word 0x00621825\n\t.word 0x00A31807\n\t.word 0x28A20006\n\t.word 0x10400003\n\t.word 0x30670003\n\t.word 0x08064B22\n\t.word 0x24A20002\n\t.L80192C74:\n\t.word 0x8C820004\n\t.word 0x24C30001\n\t.word 0xAC830000\n\t.word 0x24420002\n\t.word 0x30420007\n\t.L80192C88:\n\t.word 0xAC820004\n\t.word 0x3C02801A\n\t.word 0x244277D0\n\t.word 0x00E21021\n\t.word 0x90450000\n\t.word 0x0C064AF2\n\t.word 0x00000000\n\t.word 0x00021400\n\t.word 0x8FBF0010\n\t.word 0x00021403\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x7C */
+extern u8 D_801A77D0[];
+extern s32 func_80192BC8(func_80192CB8_state *, s16);
+
+s16 func_80192C3C(func_80192CB8_state *arg0) {
+    u8 *ptr = arg0->unk0;
+    s32 bitIndex = arg0->unk4;
+    s32 bits = ((ptr[0] | (ptr[1] << 8)) >> bitIndex) & 3;
+    s32 nextIndex;
+
+    if (bitIndex < 6) {
+        nextIndex = bitIndex + 2;
+    } else {
+        arg0->unk0 = ptr + 1;
+        nextIndex = (arg0->unk4 + 2) & 7;
+    }
+    arg0->unk4 = nextIndex;
+    return func_80192BC8(arg0, D_801A77D0[bits]);
+}
 
 
 extern u8 D_801A77D4[];
