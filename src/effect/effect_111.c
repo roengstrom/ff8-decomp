@@ -48,7 +48,22 @@ void func_801A0000(void) {
     func_801A17E8();
 }
 
-__asm__(".globl func_801A0020\nfunc_801A0020:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB00010\n\t.word 0x00048400\n\t.word 0x00108403\n\t.word 0xAFBF001C\n\t.word 0x0C00FB59\n\t.word 0x02002021\n\t.word 0x00520018\n\t.word 0x02002021\n\t.word 0x00001812\n\t.word 0x0C00FB8D\n\t.word 0x00038303\n\t.word 0x00520018\n\t.word 0x00101023\n\t.word 0xA6220002\n\t.word 0x24021000\n\t.word 0xA6200004\n\t.word 0xA6300006\n\t.word 0xA620000A\n\t.word 0xA620000C\n\t.word 0xA620000E\n\t.word 0xA6220010\n\t.word 0x00001812\n\t.word 0x00031303\n\t.word 0xA6220000\n\t.word 0xA6220008\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+void func_801A0020(s16 angle, s16 *out, s32 scale) {
+    s32 sinShift = (rsin(angle) * scale) >> 12;
+    s32 cos = rcos(angle);
+    s32 cosScale;
+
+    cosScale = cos * scale;
+    out[1] = -sinShift;
+    out[2] = 0;
+    out[3] = sinShift;
+    out[5] = 0;
+    out[6] = 0;
+    out[7] = 0;
+    out[8] = ONE;
+    out[0] = cosScale >> 12;
+    out[4] = cosScale >> 12;
+}
 
 void func_801A00B4(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *var_a0;

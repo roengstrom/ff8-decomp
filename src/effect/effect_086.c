@@ -3169,7 +3169,29 @@ s32 func_801A8A74(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801A8B24\nfunc_801A8B24:\n\t.word 0x27BDFFE8\n\t.word 0x1480000A\n\t.word 0xAFBF0010\n\t.word 0x3C05801E\n\t.word 0x8CA32694\n\t.word 0x24020001\n\t.word 0x14620010\n\t.word 0x00002021\n\t.word 0x3C02801E\n\t.word 0xACA02694\n\t.word 0x0806A2DE\n\t.word 0xAC402698\n\t.L801A8B54:\n\t.word 0x3C05801E\n\t.word 0x8CA22694\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x24040001\n\t.word 0x00801821\n\t.word 0x3C02801E\n\t.word 0xACA32694\n\t.word 0xAC432698\n\t.L801A8B78:\n\t.word 0x0C0314CE\n\t.word 0x00000000\n\t.L801A8B80:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_801A8B24(s32 arg0) {
+    extern s32 D_801E2694;
+    extern s32 D_801E2698;
+    extern void func_800C5338(s32);
+    s32 value;
+
+    if (arg0 == 0) {
+        if (D_801E2694 == 1) {
+            D_801E2694 = 0;
+            D_801E2698 = 0;
+            value = 0;
+        } else {
+            return;
+        }
+    } else if (D_801E2694 == 0) {
+        D_801E2694 = 1;
+        D_801E2698 = 1;
+        value = 1;
+    } else {
+        return;
+    }
+    func_800C5338(value);
+}
 
 extern s32 D_801E2694;
 extern s32 D_801E2698;
