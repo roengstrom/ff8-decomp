@@ -229,39 +229,24 @@ typedef struct {
 #define BATTLE_ITEM_COUNT 0x20
 #define BATTLE_ITEM_ID_LIMIT (BATTLE_ITEM_COUNT + 1)
 
-/* ======================================================================== */
-/* Triple Triad Cards                                                       */
-/* ======================================================================== */
+#define TRIPLE_TRIAD_COMMON_CARD_COUNT 77
+#define TRIPLE_TRIAD_RARE_CARD_COUNT 33
+#define TRIPLE_TRIAD_CARD_COUNT (TRIPLE_TRIAD_COMMON_CARD_COUNT + TRIPLE_TRIAD_RARE_CARD_COUNT)
+#define TRIPLE_TRIAD_FIRST_RARE_CARD TRIPLE_TRIAD_COMMON_CARD_COUNT
 
-/**
- * @brief Triple Triad card collection (128 bytes).
- *
- * At g_gameState + 0x12E0 (0x80078658).
- */
 typedef struct {
-    /* 0x00 */ u8 cards[77];          /**< Common card slots (one per card type).
-                                           Bit 7 = "owned / has been acquired" flag,
-                                           bits 0..6 = count (0..127). Byte is 0
-                                           when the card has never been obtained;
-                                           becomes 0x80 | count once acquired. */
-    /* 0x4D */ u8 cardLocations[33];  /**< Current location ID for each rare card (77..109).
-                                           Specifies where in the world the card sits;
-                                           the Queen of Cards uses this to relocate
-                                           cards between regions. Confirmed values:
-                                              0x00 — Used up (consumed by Card Mod)
-                                              0x01 — Queen of Cards (in transit)
-                                              0x10 — Garden hallway
-                                              0xF0 — Squall (in the player's deck)
-                                           Remaining IDs map to specific NPCs / rooms
-                                           and are not yet fully cataloged. */
-    /* 0x6E */ u8 rareCards[5];       /**< Rare card flags. */
-    /* 0x73 */ u8 pad73;              /**< Padding. */
-    /* 0x74 */ u16 victories;         /**< TT win count. */
-    /* 0x76 */ u16 defeats;           /**< TT loss count. */
-    /* 0x78 */ u16 draws;             /**< TT draw count. */
-    /* 0x7A */ u16 pad7A;             /**< Unknown. */
-    /* 0x7C */ s32 rngState;           /**< PRNG state (LCG: seed * 69069 + 1). */
+    /* 0x00 */ u8 cards[TRIPLE_TRIAD_COMMON_CARD_COUNT];
+    /* 0x4D */ u8 cardLocations[TRIPLE_TRIAD_RARE_CARD_COUNT];
+    /* 0x6E */ u8 rareCards[2];
+    /* 0x70 */ u32 unk70; // probably part of rareCards since it gets iterated up to 4
+    /* 0x74 */ u16 victories;
+    /* 0x76 */ u16 defeats;
+    /* 0x78 */ u16 draws;
+    /* 0x7A */ u16 pad7A;
+    /* 0x7C */ s32 rngState;
 } TripleTriadData; /* 0x80 = 128 bytes */
+
+#define TRIPLE_TRIAD_FLAG_01000000 0x01000000
 
 /** @brief Returns a pointer to the Triple Triad save-data block (win/loss tallies, etc.). */
 extern TripleTriadData *getTripleTriadData(void);

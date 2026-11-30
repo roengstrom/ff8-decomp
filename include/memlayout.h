@@ -8,9 +8,12 @@
 #define WORLD_BLOB_ADDR 0x800E8000
 #define LOAD_BUFFER_ADDR 0x801A0000 // Used for loading stuff from disc into ram
 #define SCRATCH_ADDR 0x801B0000
+#define MENU_IMAGE_ADDR 0x801CD000 // Load address of the menus' image data (TIM files)
+#define MENU_UNK_801CE800_ADDR 0x801CE800
 #define MUSIC_BUFFER_ADDR 0x801D0000
 #define MENU_SUBOVERLAY_ADDR 0x801D1000
 #define MENU_LOAD_BUFFER_ADDR 0x801D3000
+#define MENU_UNK_801D5000_ADDR 0x801D5000
 #define WORLD_STAGE_ADDR 0x801E8000
 
 #endif /* MEMLAYOUT_H */
