@@ -11,6 +11,9 @@
 #include "world/we_object13.h"
 #include "btl_anim.h"
 
+extern TILE D_800C8E68[];
+extern TILE D_800C9268[];
+
 /**
  * @brief Walk a world-engine image script and blit each record to VRAM.
  *
@@ -259,7 +262,24 @@ s32 func_8009D1B8(s32 idx) {
     return 1;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D214);
+void func_8009D214(s16 xOff, s16 yOff, s16 count, DVECTOR *coords) {
+    TILE *tile;
+    s32 i;
+
+    if (D_800D244C == &D_800CA040) {
+        tile = D_800C9268;
+    } else {
+        tile = D_800C8E68;
+    }
+
+    for (i = 0; i < count; i++, tile++, coords++) {
+        setTile(tile);
+        setXY0(tile, coords->vx + xOff, coords->vy + yOff);
+        setWH(tile, 2, 2);
+        setRGB0(tile, 200, 200, 0);
+        addPrimFast(&D_800D244C->primList[2], tile);
+    };
+}
 
 /**
  * @brief Collect the descriptor pairs of all currently-active key entries.
