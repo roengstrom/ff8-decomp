@@ -8,11 +8,14 @@
 #include "world.h"
 #include "world/we_object2.h"
 #include "world/we_object3.h"
+#include "world/we_object5.h"
 #include "world/we_object13.h"
 #include "btl_anim.h"
 
 extern TILE D_800C8E68[];
 extern TILE D_800C9268[];
+extern TILE D_800C9668[];
+extern TILE D_800C9698[];
 
 /**
  * @brief Walk a world-engine image script and blit each record to VRAM.
@@ -420,7 +423,29 @@ void func_8009D630(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D688);
+void func_8009D688(s16 x, s16 y, DVECTOR *coords) {
+    s32 i;
+    TILE *tile;
+    s32 r0;
+
+    if (D_800D244C == &D_800CA040) {
+        tile = D_800C9698;
+    } else {
+        tile = D_800C9668;
+    }
+
+    r0 = (0x80 - D_800D23D0 * 8) & 0xF8;
+    for (i = 0; i < 3; i++, coords++) {
+        if (coords->vx >= 0) {
+            setTile(tile);
+            setXY0(tile, coords->vx + x, coords->vy + y);
+            setWH(tile, 2, 2);
+            setRGB0(tile, r0, 0, 0);
+            addPrimFast(&D_800D244C->primList[2], tile);
+            tile++;
+        }
+    }
+}
 
 /**
  * @brief 4-byte slot (two halfwords). Default value is two @c -1s.
