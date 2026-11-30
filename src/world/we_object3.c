@@ -1,4 +1,5 @@
 #include "common.h"
+#include "memlayout.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libc.h"
@@ -21,8 +22,6 @@
 #define WORLD_PAD_XLOW   0x8000  /**< Stick/d-pad X-low (left). */
 #define WORLD_PAD_XHIGH  0x2000  /**< Stick/d-pad X-high (right). */
 
-/** Analog axes sampled per frame: X, Y and the second stick's pair, per gamepad. */
-#define WORLD_PAD_AXES   8
 /** @c D_800D2278 alternates between two banks so the previous frame stays readable. */
 #define WORLD_PAD_BANKS  2
 /** @c D_800D2278 slot holding the buttons that went down this frame. */
@@ -55,10 +54,6 @@
     axes wrap (the map is a torus). */
 #define WORLD_GRID_W        0x80
 #define WORLD_GRID_H        0x60
-/** Fixed RAM staging buffer for streamed records. It has no symbol in the map,
-    so the address is spelled out; the @c Tim cast at the upload call is a real
-    reinterpretation of that buffer, not a type fix. */
-#define WORLD_STAGE_ADDR    0x801E8000
 /** GTE-scratchpad slot where the caller stages the projected probe point for
     the descriptor hit tests (scratchpad RAM has no symbol in the map). It is an
     SVECTOR: func_800A26E8 stages it in halfwords, and it reaches func_800BF024
@@ -68,9 +63,6 @@
     entries are staged in scratchpad by func_800BF20C. */
 #define WORLD_STAGED_ENTRIES ((CmdDesc *)0x1F800000)
 
-/** Countdown to the next stream retry; @c D_800C53AC caches the last tick. */
-extern s32 D_800C53AC;
-extern s32 D_800C53B0;
 /** Staged per-object message address (the buffer itself is in the header). */
 extern s32 D_800D34E8;
 /** World-engine mode flags; bit 0 picks the alternate code table. */
@@ -221,13 +213,9 @@ extern WorldSpriteBank  D_800D2BE8[]; /**< End marker: D_800D2508 + one bank. */
 extern WorldSpriteRec  *D_800D2478[10];/**< Records queued for this frame. */
 extern WorldSpriteRec   D_800D32C8[]; /**< End of both banks: D_800D2508 + 16 records. */
 extern GlyphHeader     *D_800D24A0;   /**< Glyph currently being dispatched, or NULL. */
-extern GlyphHeader     *D_800C9740;   /**< Glyph used when worldObjectById finds no object. */
 extern s32              D_800C53A4;   /**< Active pool bank (0 or 1). */
 extern s32              D_800C53A8;   /**< Cleared when a record is placed, bumped by the
                                            fallback; the pass loop stops below 4. */
-extern s32              D_800C96D8[WORLD_PAD_AXES]; /**< Analog axes sampled this frame;
-                                           element 0 is pad 0's X, compared against 0x7F
-                                           +- 0x2D/0x2E to pick a bank. */
 extern s32              D_800D2240[WORLD_PAD_AXES]; /**< Previous frame's copy of
                                            @c D_800C96D8, tested the same way. */
 extern s32              D_800C9724;   /**< Frames elapsed this tick; drives the repeat timers. */
@@ -240,10 +228,7 @@ extern s32 applyButtonRemapTranslation(s32 arg);
 extern s16              D_800C9772;   /**< Receives the low half of the camera-follow
                                            reference D_800C9870. */
 
-/* The matched caller passes (&D_800C9868, &D_800C9838); the function itself
-   takes no parameters (it reads D_800D23C0), so keep the unprototyped form
-   for the call-site ABI. */
-static void             func_800A1F10();
+static void             func_800A1F10(void *a0, void *a1);
 static WorldObject     *worldObjectById(s16 id, WorldObject *head);
 static void             buildViewportCellList(WorldPos *cam, WorldObject *out, MATRIX *m);
 static void            func_800A6030(WorldObject **pp);
@@ -1127,7 +1112,7 @@ static void func_800A1678(s32 col, s32 mode) {
  * ((row %% 4) * 4 + col %% 4). The list is then null-terminated and published
  * as the active world-object list head @c D_800D2284.
  */
-static void func_800A1F10(void)
+static void func_800A1F10(void *a0, void *a1)
 {
     WorldObject *rec;
     s32 x;

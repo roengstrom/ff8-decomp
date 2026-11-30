@@ -161,7 +161,9 @@ typedef struct {
     u8 val0;        /* 0x00 */
     u8 val1;        /* 0x01 */
     u8 key;         /* 0x02 */
-    u8 pad03[9];    /* 0x03 */
+    u8  pad03;      /* 0x03 */
+    s32 field04;    /* 0x04 */
+    s32 field08;    /* 0x08 */
 } Entry12;
 
 /**
@@ -420,10 +422,14 @@ typedef struct {
     /* 0x00 */ u8 pad00[2];
     /* 0x02 */ s8 unk02;            /**< Signed counter / clamp value. */
     /* 0x03 */ u8 unk03;            /**< Byte counter (range-checked against 1..2). */
-    /* 0x04 */ u8 pad04[0x1A];
+    /* 0x04 */ u8 pad04[0x0C];
+    /* 0x10 */ s32 field10;
+    /* 0x14 */ s32 field14;
+    /* 0x18 */ s8 *field18;
+    /* 0x1C */ u8 pad1C[2];
     /* 0x1E */ s8 flag1E;           /**< -1 disables actor; otherwise active. */
     /* 0x1F */ s8 unk1F;            /**< Signed phase byte (-1, 0, 1). */
-    /* 0x20 */ u8 pad20[4];
+    /* 0x20 */ u32 field20;
 } ActorRecord;                       /* 0x24 bytes */
 
 /**

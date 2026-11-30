@@ -27,6 +27,11 @@ typedef struct {
     u16 y;
 } ImageCoord;
 
+/** Countdown to the next stream retry; @c D_800C53AC caches the last tick. */
+extern s32 D_800C53AC;
+extern s32 D_800C53B0;
+extern GlyphHeader *D_800C9740;   /**< Glyph used when worldObjectById finds no object. */
+
 /* func_800A6188 loads a TIM with two fixed-size, back-to-back image blocks
  * (the canonical Tim struct from tim.h, reached via world.h -> battle.h). */
 
