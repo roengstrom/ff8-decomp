@@ -5619,7 +5619,23 @@ void func_801AE544(u8 *arg0) {
     }
 }
 
-__asm__(".globl func_801AE5B0\nfunc_801AE5B0:\n\t.word 0x94820026\n\t.word 0x9083002C\n\t.word 0x3042FFF7\n\t.word 0xA4820026\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x3C03800F\n\t.word 0x2463F2D0\n\t.word 0x00431021\n\t.word 0x94430000\n\t.word 0x94450024\n\t.word 0x3063FFFB\n\t.word 0xA4430000\n\t.word 0x3C03801E\n\t.word 0x24632340\n\t.word 0xA445001E\n\t.word 0x886500B3\n\t.word 0x986500B0\n\t.word 0x886600B7\n\t.word 0x986600B4\n\t.word 0xA845001F\n\t.word 0xB845001C\n\t.word 0xA8460023\n\t.word 0xB8460020\n\t.word 0x90820029\n\t.word 0x24030008\n\t.word 0xA48300B4\n\t.word 0x24420001\n\t.word 0x03E00008\n\t.word 0xA0820029"); /* 0x84 */
+void func_801AE5B0(u8 *arg0) {
+    register s32 r3 asm("$3");
+    register u16 a1 asm("$5");
+    u8 *slot;
+
+    *(u16 *)(arg0 + 0x26) &= ~8;
+    slot = (u8 *)D_800EF2D0 + arg0[0x2C] * 0x9C;
+    r3 = *(u16 *)slot;
+    r3 &= ~4;
+    *(u16 *)slot = (u16)r3;
+    a1 = *(u16 *)(slot + 0x24);
+    r3 = (s32)&D_801E2340;
+    *(u16 *)(slot + 0x1E) = a1;
+    *(Unaligned8 *)(slot + 0x1C) = *(Unaligned8 *)(r3 + 0xB0);
+    *(u16 *)(arg0 + 0xB4) = 8;
+    arg0[0x29]++;
+}
 
 typedef struct {
     u8 pad[0xB8];
