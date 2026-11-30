@@ -1146,9 +1146,69 @@ void func_80193AA8(void) {
     *(u16 *)(p + 0x1A) = 1;
 }
 
-__asm__(".globl func_80193AEC\nfunc_80193AEC:\n\t.word 0x3C02801B\n\t.word 0x8C438DF4\n\t.word 0x00000000\n\t.word 0x18600015\n\t.word 0x00002021\n\t.word 0x3C02800F\n\t.word 0x2447F2D0\n\t.word 0x00603021\n\t.word 0x3C02801B\n\t.word 0x24458DD8\n\t.L80193B14:\n\t.word 0x8CA30000\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x94430000\n\t.word 0x24840001\n\t.word 0x3063FFFB\n\t.word 0xA4430000\n\t.word 0x0086102A\n\t.word 0x1440FFF2\n\t.word 0x24A50004\n\t.L80193B50:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+extern s32 D_801A8DF4;
+extern s32 D_801A8DD8[];
+extern u8 D_800EF2D0[] __asm__("D_800EF2D0");
 
-__asm__(".globl func_80193B58\nfunc_80193B58:\n\t.word 0x3C02801B\n\t.word 0x8C438DF4\n\t.word 0x00000000\n\t.word 0x18600015\n\t.word 0x00002021\n\t.word 0x3C02800F\n\t.word 0x2447F2D0\n\t.word 0x00603021\n\t.word 0x3C02801B\n\t.word 0x24458DD8\n\t.L80193B80:\n\t.word 0x8CA30000\n\t.word 0x00000000\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x000210C0\n\t.word 0x00431023\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x94430000\n\t.word 0x24840001\n\t.word 0x34630004\n\t.word 0xA4430000\n\t.word 0x0086102A\n\t.word 0x1440FFF2\n\t.word 0x24A50004\n\t.L80193BBC:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_80193AEC(void) {
+    register s32 v asm("$3");
+    register s32 i asm("$4");
+    register s32 limit asm("$6");
+    register s32 idx asm("$2");
+    u8 *base;
+    s32 *entries;
+
+    v = D_801A8DF4;
+    i = 0;
+    if (v > 0) {
+        base = D_800EF2D0;
+        limit = v;
+        entries = D_801A8DD8;
+        do {
+            v = *entries;
+            idx = ((v << 2) + v) << 3;
+            idx -= v;
+            idx <<= 2;
+            idx = idx + (s32)base;
+            v = *(u16 *)idx;
+            v &= 0xFFFB;
+            *(u16 *)idx = v;
+            entries++;
+            i++;
+            if (i >= limit) break;
+        } while (1);
+    }
+}
+
+void func_80193B58(void) {
+    register s32 v asm("$3");
+    register s32 i asm("$4");
+    register s32 limit asm("$6");
+    register s32 idx asm("$2");
+    u8 *base;
+    s32 *entries;
+
+    v = D_801A8DF4;
+    i = 0;
+    if (v > 0) {
+        base = D_800EF2D0;
+        limit = v;
+        entries = D_801A8DD8;
+        do {
+            v = *entries;
+            idx = ((v << 2) + v) << 3;
+            idx -= v;
+            idx <<= 2;
+            idx = idx + (s32)base;
+            v = *(u16 *)idx;
+            v |= 4;
+            *(u16 *)idx = v;
+            entries++;
+            i++;
+            if (i >= limit) break;
+        } while (1);
+    }
+}
 
 typedef struct {
     u8 pad0[4];
