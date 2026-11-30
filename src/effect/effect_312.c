@@ -30,7 +30,7 @@ typedef struct {
 extern void func_800B2A00(void *, void *, s32, s32);
 extern void *func_800B2A84(void *, s32);
 extern void func_800C3BE0(u8 *);
-extern void func_801AA204(void);
+extern s32 func_801AA204(u8 *);
 extern void func_801A96FC(void);
 extern u8 D_801D1908[];
 extern u8 D_801D18E8[];
@@ -2485,4 +2485,27 @@ s32 func_801AA1AC(u8 *arg0) {
     return (*(s16 *)(arg0 + 0xE) != 0) * 2;
 }
 
-__asm__(".globl func_801AA204\nfunc_801AA204:\n\t.word 0x3C02801D\n\t.word 0x8C432738\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9622000C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400002\n\t.word 0x3402C000\n\t.word 0x00621821\n\t.L801AA238:\n\t.word 0x3C02801D\n\t.word 0xAC43273C\n\t.word 0x3C04801D\n\t.word 0x0C02CADA\n\t.word 0x24842728\n\t.word 0x00408021\n\t.word 0x16000009\n\t.word 0x2E020001\n\t.word 0x3C04801D\n\t.word 0x24841908\n\t.word 0x3C05801B\n\t.word 0x0C02CAA1\n\t.word 0x24A5A1AC\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.word 0x2E020001\n\t.L801AA278:\n\t.word 0x9623000C\n\t.word 0x00021040\n\t.word 0x24630001\n\t.word 0xA623000C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+extern u8 *volatile D_801D2738__AA204 __asm__("D_801D2738");
+extern volatile u32 D_801D273C;
+extern u8 D_801D2728[];
+extern u8 D_801D1908[];
+
+s32 func_801AA204(u8 *arg0) {
+    volatile u16 *state = (volatile u16 *)(arg0 + 0xC);
+    u32 value = (u32)D_801D2738__AA204;
+    void *result;
+    void *p;
+
+    if (state[0] & 1) {
+        value += 0xC000;
+    }
+    D_801D273C = value;
+    result = func_800B2B68(D_801D2728);
+    if (result == 0) {
+        p = func_800B2A84(D_801D1908, func_801AA1AC);
+        ((s16 *)p)[6] = 0;
+        ((s16 *)p)[7] = 0;
+    }
+    state[0] = state[0] + 1;
+    return (result == 0) * 2;
+}

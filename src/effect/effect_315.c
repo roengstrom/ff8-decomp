@@ -33,7 +33,7 @@ extern void *func_800B2A84(void *, s32);
 extern u8 *func_800BB084(u8 *);
 extern void func_800C3BE0(u8 *);
 extern void func_801A6A44(void);
-extern void func_801A744C(void);
+extern s32 func_801A744C(u8 *);
 extern u8 D_801A74E8[];
 extern u8 D_801A7624[];
 extern void *D_801DB208;
@@ -1404,4 +1404,27 @@ s32 func_801A73F4(u8 *arg0) {
     return (*(s16 *)(arg0 + 0xE) != 0) * 2;
 }
 
-__asm__(".globl func_801A744C\nfunc_801A744C:\n\t.word 0x3C02801E\n\t.word 0x8C43C068\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9622000C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400002\n\t.word 0x3402C000\n\t.word 0x00621821\n\t.L801A7480:\n\t.word 0x3C02801E\n\t.word 0xAC43C06C\n\t.word 0x3C04801E\n\t.word 0x0C02CADA\n\t.word 0x2484C058\n\t.word 0x00408021\n\t.word 0x16000009\n\t.word 0x2E020001\n\t.word 0x3C04801E\n\t.word 0x2484B238\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A573F4\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.word 0x2E020001\n\t.L801A74C0:\n\t.word 0x9623000C\n\t.word 0x00021040\n\t.word 0x24630001\n\t.word 0xA623000C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+extern u8 *volatile D_801DC068__744C __asm__("D_801DC068");
+extern volatile u32 D_801DC06C;
+extern u8 D_801DC058[];
+extern u8 D_801DB238[];
+
+s32 func_801A744C(u8 *arg0) {
+    volatile u16 *state = (volatile u16 *)(arg0 + 0xC);
+    u32 value = (u32)D_801DC068__744C;
+    void *result;
+    void *p;
+
+    if (state[0] & 1) {
+        value += 0xC000;
+    }
+    D_801DC06C = value;
+    result = func_800B2B68(D_801DC058);
+    if (result == 0) {
+        p = func_800B2A84(D_801DB238, func_801A73F4);
+        ((s16 *)p)[6] = 0;
+        ((s16 *)p)[7] = 0;
+    }
+    state[0] = state[0] + 1;
+    return (result == 0) * 2;
+}
