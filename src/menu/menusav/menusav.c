@@ -343,7 +343,6 @@ typedef struct {
     /** 0x18 */ u8 pad18[0x2C];
 } D_801EBD5C_Entry;
 
-// The 18-byte state block McxAllInfo fills in, seen both as the bytes it writes and as fields.
 typedef union {
     u8 bytes[0x12];
     struct {
@@ -975,7 +974,7 @@ dispatch:
         // The mask is redundant on a u16, but the original has this andi.
         repeat = inputRepeat & 0xFFFF;
         ctx->selectedCard = func_801F6768(repeat, 2, ctx->selectedCard);
-        if (ctx->showChocoboColumn != 0) {
+        if (ctx->showChocoboColumn) {
             ctx->columnCursor = func_801F6800(repeat, 2, ctx->columnCursor);
         }
         DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
@@ -2647,7 +2646,7 @@ static void *DrawSaveMenu(SaveMenuCtx *ctx, void *ot, void *prim) {
             break;
         case SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT:
             ctx->infoMsg = GetSaveMenuLabel(SAVE_TEXT_MEMORY_CARD);
-            if (ctx->showChocoboColumn != 0) {
+            if (ctx->showChocoboColumn) {
                 y = 84;
                 prim = DrawSaveMenuMemoryCardWindow(ctx, ot, prim, ctx->cardColumnX, y, 0);
                 y = 136;
@@ -2747,7 +2746,7 @@ static void InitSaveMenuContext(s32 unused, SaveMenuCtx *ctx) {
     ctx->cardStatus[1] = MEMORY_CARD_STATUS_NO_CARD;
     ctx->hasPocketStation[0] = 0;
     ctx->hasPocketStation[1] = 0;
-    if (ctx->showChocoboColumn != 0) {
+    if (ctx->showChocoboColumn) {
         ctx->cardColumnWidth = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_FINAL_FANTASY_SAVE)) + 14;
         ctx->cardColumnX = (192 - ctx->cardColumnWidth) / 2 + 16;
         ctx->chocoboColumnWidth = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD)) + 14;
