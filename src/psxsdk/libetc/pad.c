@@ -21,7 +21,15 @@ __asm__(".globl PAD_init\nPAD_init:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.
 
 __asm__(".globl InitPAD\nInitPAD:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB3001C\n\t.word 0xAFBF0020\n\t.word 0x0C011EF1\n\t.word 0x00E09821\n\t.word 0x0C011CB9\n\t.word 0x00000000\n\t.word 0x0C011ED3\n\t.word 0x00000000\n\t.word 0x0C011CBD\n\t.word 0x00000000\n\t.word 0x0C011CDD\n\t.word 0x00002021\n\t.word 0x0C011E62\n\t.word 0x00000000\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x02403021\n\t.word 0x0C011EB9\n\t.word 0x02603821\n\t.word 0x24020001\n\t.word 0x3C018006\n\t.word 0xAC22E97C\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x03E00008\n\t.word 0x27BD0028"); /* 0x90 */
 
-__asm__(".globl StartPAD\nStartPAD:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C011EBD\n\t.word 0x00000000\n\t.word 0x0C011CDD\n\t.word 0x00002021\n\t.word 0x0C011EC9\n\t.word 0x00000000\n\t.word 0x8FBF0010\n\t.word 0x24020001\n\t.word 0x03E00008\n\t.word 0x27BD0018"); /* 0x30 */
+extern void StartPAD2(void);
+extern void ChangeClearPAD(s32);
+extern void EnablePAD(void);
+s32 StartPAD(void) {
+    StartPAD2();
+    ChangeClearPAD(0);
+    EnablePAD();
+    return 1;
+}
 
 __asm__(".globl StopPAD\nStopPAD:\n\t.word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x0C011ECE\n\t.word 0x00000000\n\t.word 0x0C011EC1\n\t.word 0x00000000\n\t.word 0x0C011E80\n\t.word 0x00000000\n\t.word 0x3C018006\n\t.word 0xAC20E97C\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x38 */
 
