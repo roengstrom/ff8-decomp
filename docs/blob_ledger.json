@@ -1862,12 +1862,14 @@
     },
     "func_80195504+func_8019565C+func_80195AAC": {
       "attempt_dirs": [
+        "src/effect/effect_202.c",
+        "permuter/func_80195AAC/output-15-1/source.c",
         "permuter/func_80195AAC/cand_m_P2O2.c"
       ],
-      "best_verified_diff": 27,
+      "best_verified_diff": 0,
       "copies": 12,
-      "note": "first multiset-equal seed; the 24-diff variants all emit 36 instructions with a different multiset, so no permuter run from them can match",
-      "status": "attempted",
+      "note": "byte-exact; needs the 0xFFF mask held in a variable and the first difference computed before the wrap fix, otherwise the register allocation moves the subu into a3",
+      "status": "converted",
       "words": 36
     },
     "func_801955B0+func_801A4944+func_801A4E14": {
@@ -6263,11 +6265,13 @@
       "words": 38
     },
     "func_8019C970": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_8019C970/output-880-3/source.c"
+      ],
+      "best_verified_diff": 19,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "closest C still differs in the branch shape; the table row is D_801A7594[idx + 24], not a row pointer plus 0x60",
+      "status": "attempted",
       "words": 39
     },
     "func_8019C990": {
@@ -10845,7 +10849,7 @@
       ],
       "best_verified_diff": 8,
       "copies": 1,
-      "note": "seed promotion: always restart from the lowest-scoring output-*/source.c, not from the hand file",
+      "note": "exact multiset at raw 8: the colour read must stay s32 so both shifts emit as sra; the raw-4 form emits one srl and can never match",
       "status": "attempted",
       "words": 35
     },
