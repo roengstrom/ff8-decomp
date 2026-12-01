@@ -1861,11 +1861,13 @@
       "words": 168
     },
     "func_80195504+func_8019565C+func_80195AAC": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_80195AAC/cand_m_P2O2.c"
+      ],
+      "best_verified_diff": 27,
       "copies": 12,
-      "note": "",
-      "status": "queued",
+      "note": "first multiset-equal seed; the 24-diff variants all emit 36 instructions with a different multiset, so no permuter run from them can match",
+      "status": "attempted",
       "words": 36
     },
     "func_801955B0+func_801A4944+func_801A4E14": {
@@ -10837,11 +10839,14 @@
       "words": 217
     },
     "func_801A1938": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A1938/output-140-1/source.c",
+        "permuter/func_801A1938"
+      ],
+      "best_verified_diff": 8,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "seed promotion: always restart from the lowest-scoring output-*/source.c, not from the hand file",
+      "status": "attempted",
       "words": 35
     },
     "func_801A1944+func_801A20A0": {
@@ -41685,11 +41690,13 @@
       "words": 34
     },
     "func_801B09B8": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801B09B8/output-0-1/source.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "matched via permuter from a multiset-equal hand seed",
+      "status": "converted",
       "words": 20
     },
     "func_801B09E4": {

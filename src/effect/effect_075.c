@@ -5619,7 +5619,29 @@ void func_801B08EC(void) {
 
 __asm__(".globl func_801B0944\nfunc_801B0944:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E027530\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C0685B3\n\t.word 0x00000000\n\t.word 0x3C03801D\n\t.word 0x8C63752C\n\t.word 0x00000000\n\t.word 0x846300C8\n\t.word 0x00000000\n\t.word 0x00430018\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0x00001812\n\t.word 0x10600005\n\t.word 0xAE027530\n\t.word 0x3C02801D\n\t.word 0x8C427514\n\t.word 0x00000000\n\t.word 0xA443003E\n\t.L801B09A4:\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x74 */
 
-__asm__(".globl func_801B09B8\nfunc_801B09B8:\n\t.word 0x3C06801D\n\t.word 0x3C05801D\n\t.word 0x3C02801D\n\t.word 0x8CC47530\n\t.word 0x8C43752C\n\t.word 0x8CA27520\n\t.word 0x9065001B\n\t.word 0x84830002\n\t.word 0x00451021\n\t.word 0x904200CC\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x24840004\n\t.word 0xACC47530\n\t.word 0x3C02801D\n\t.word 0x8C427514\n\t.word 0x00001812\n\t.word 0x000319C0\n\t.word 0x03E00008\n\t.word 0xA443003E"); /* 0x50 */
+extern u8 *D_801D7514__b09b8 __asm__("D_801D7514");
+extern u8 *D_801D7520__b09b8 __asm__("D_801D7520");
+extern u8 *D_801D752C__b09b8 __asm__("D_801D752C");
+extern u8 *D_801D7530__b09b8 __asm__("D_801D7530");
+
+void func_801B09B8(void) {
+    u8 *cursor;
+    u8 *table;
+    u8 *selBase;
+    u8 sel;
+    s32 gain;
+    s32 sample;
+
+    cursor = D_801D7530__b09b8;
+    table = D_801D7520__b09b8;
+    selBase = D_801D752C__b09b8;
+    sel = *(u8 *)(selBase + 0x1B);
+    sample = *(s16 *)(cursor + 2);
+    gain = *(u8 *)((table + sel) + 0xCC);
+    D_801D7530__b09b8 = cursor + 4;
+    sample = sample * gain;
+    *(s16 *)(D_801D7514__b09b8 + 0x3E) = sample << 7;
+}
 
 void func_801B0A08(void) {
     extern u8 *D_801D7510, *D_801D752C;
