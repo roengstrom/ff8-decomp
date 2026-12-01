@@ -392,8 +392,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "36 instructions, multiset and mnemonic order both match the target; only register choice differs (permuter seed score 960). Two source facts were needed: mask back through the parameter (arg1 &= 0x1F00) so the andi fills the lbu delay slot, and form the entry address as t = D_801BCA6C; t = t + idx (as func_80191B20 does) so the lui/addiu pair stays at the top. All 2100 statement orderings of that shape compile back to at best 11 of 35 identical slots.",
+      "status": "attempted",
       "words": 35
     },
     "func_80191BC4+func_80191C24+func_80191E20": {
@@ -1872,6 +1872,14 @@
       "status": "converted",
       "words": 36
     },
+    "func_80195504+func_8019565C+func_8019B760": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 11,
+      "note": "",
+      "status": "queued",
+      "words": 36
+    },
     "func_801955B0+func_801A4944+func_801A4E14": {
       "attempt_dirs": [],
       "best_verified_diff": 0,
@@ -2737,11 +2745,13 @@
       "words": 91
     },
     "func_801971F4+func_801A519C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801971F4_b"
+      ],
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "matches with the midpoint written as arg0 = t + (arg0 & 0xFFFFFFFFFFFFFFFFu): any narrower operand (plain add, (unsigned int) cast) swaps the two addu operands. The second half keeps an if/else whose arms both add 0x800; the test on t + arg1 is what keeps arg1 in a register. That form scored 10, the permuter turned it into 0 in 950s. The twin func_801A519C is the same code in another overlay.",
+      "status": "converted",
       "words": 37
     },
     "func_8019722C": {
@@ -6100,8 +6110,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "read a flag from D_801BBE04 + 0x4A >> 9 to pick the comparison direction, then compare the entry's 0x26 halfword against D_801BBE20 + 2 and take D_801BBE20 + its own 4-byte halfword or + 6, storing once in the jr delay slot. seed score 2375: gcc merges the two arms (one beqz and one nop missing, one extra lui), so the arms have to stay separate blocks.",
+      "status": "attempted",
       "words": 39
     },
     "func_8019C644": {
@@ -10162,6 +10172,14 @@
       "status": "queued",
       "words": 119
     },
+    "func_801A13B4": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 1,
+      "note": "",
+      "status": "queued",
+      "words": 35
+    },
     "func_801A13C0": {
       "attempt_dirs": [],
       "best_verified_diff": null,
@@ -10849,7 +10867,7 @@
       ],
       "best_verified_diff": 8,
       "copies": 1,
-      "note": "exact multiset at raw 8: the colour read must stay s32 so both shifts emit as sra; the raw-4 form emits one srl and can never match",
+      "note": "exact multiset at raw 8: the colour read must stay s32 so both shifts emit as sra; the raw-4 form emits one srl and can never match. permuter -j8 for 3000s from that seed: best 140, no match.",
       "status": "attempted",
       "words": 35
     },
@@ -11673,6 +11691,14 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 6,
+      "note": "",
+      "status": "queued",
+      "words": 147
+    },
+    "func_801A202C+func_801AEBC0+func_801B1814": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 4,
       "note": "",
       "status": "queued",
       "words": 147
@@ -15668,6 +15694,14 @@
       "note": "",
       "status": "queued",
       "words": 88
+    },
+    "func_801A3F88": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 1,
+      "note": "",
+      "status": "queued",
+      "words": 25
     },
     "func_801A3F90": {
       "attempt_dirs": [],
@@ -29544,11 +29578,13 @@
       "words": 239
     },
     "func_801A9F3C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A9F3C"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "reads the script cursor twice: once for the argument of func_801A1188, once after the call. The advance ( *(s16 *)(cursor + 4) * 2 + 6 ) has to be computed before the four stores through D_801D752C; written inline in the last assignment the lh stays below them and the score is 14.",
+      "status": "converted",
       "words": 26
     },
     "func_801A9F58": {
@@ -39635,6 +39671,14 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 2,
+      "note": "",
+      "status": "queued",
+      "words": 30
+    },
+    "func_801AEAD0": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 1,
       "note": "",
       "status": "queued",
       "words": 30
