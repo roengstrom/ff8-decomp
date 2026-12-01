@@ -2242,7 +2242,7 @@ s32 func_800A085C(void) {
 u8 func_800A08C0(void) {
     u8 var_v0;
 
-    var_v0 = g_gameState.chocobo.level;
+    var_v0 = g_gameState.chocobo.bokoLevel;
     if (var_v0 == 0) {
         return 1;
     }

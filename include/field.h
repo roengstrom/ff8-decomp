@@ -227,9 +227,9 @@ typedef struct {
     /* 0x0C */ s32 hpRegenStepAcc;      /**< Step accumulator: fires HP regen ticks at @c 8. */
     /* 0x10 */ u16 seedExp;             /**< SeeD experience (clamped to [100, 3100]; level = exp/100). */
     /* 0x12 */ u16 prevKillSum;         /**< Last frame's total enemy-kill count across all 8 chars. */
-    /* 0x14 */ s32 field14;             /**< Copied from @c g_gameState[0xCDC] by @c func_800BFBBC. */
-    /* 0x18 */ u16 field18;             /**< Copied from @c g_gameState[0xCE0]. */
-    /* 0x1A */ u16 field1A;             /**< Copied from @c g_gameState[0xCE2]. */
+    /* 0x14 */ s32 battlesWon;
+    /* 0x18 */ u16 battlesLost;
+    /* 0x1A */ u16 battlesEscaped;
     /* 0x1C */ u16 charKills[8];        /**< Snapshot of @c chars[i].kills, refreshed by @c func_800BFBBC. */
     /* 0x2C */ u16 charKos[8];          /**< Snapshot of @c chars[i].kos. */
     /* 0x3C */ u8 pad3C[0x08];

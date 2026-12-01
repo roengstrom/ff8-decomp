@@ -197,14 +197,14 @@ s32 *func_800BFBBC(u8 *entity, Eline *eline, u16 *a2, s32 mode) {
 
     g_fieldVars = &g_gameState.fieldVars;
     t57 = g_previousGameMode;
-    t14 = g_gameState.mainData.fieldCDC;
-    t18 = g_gameState.mainData.fieldCE0;
-    t1A = g_gameState.mainData.fieldCE2;
+    t14 = g_gameState.mainData.battlesWon;
+    t18 = g_gameState.mainData.battlesLost;
+    t1A = g_gameState.mainData.battlesEscaped;
     g_fieldVars->killSum = 0;
     g_fieldVars->field57 = t57;
-    g_fieldVars->field14 = t14;
-    g_fieldVars->field18 = t18;
-    g_fieldVars->field1A = t1A;
+    g_fieldVars->battlesWon = t14;
+    g_fieldVars->battlesLost = t18;
+    g_fieldVars->battlesEscaped = t1A;
 
     for (i = 0; i < 8; i++) {
         g_fieldVars->killSum += g_gameState.chars[i].kills;

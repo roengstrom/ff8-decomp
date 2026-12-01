@@ -161,7 +161,7 @@ s32 UpdateDebugMenu(void) {
             g_gameState.mainData.countdownTimer += 4;
             break;
         case DEBUG_MENU_CHOCOBO_LEVEL:
-            chocobo->level++;
+            chocobo->bokoLevel++;
             break;
         case DEBUG_MENU_CHOCOBO_WAZA:
             chocobo->bokoAttack++;
@@ -180,7 +180,7 @@ s32 UpdateDebugMenu(void) {
             g_gameState.mainData.countdownTimer -= 4;
             break;
         case DEBUG_MENU_CHOCOBO_LEVEL:
-            chocobo->level--;
+            chocobo->bokoLevel--;
             break;
         case DEBUG_MENU_CHOCOBO_WAZA:
             chocobo->bokoAttack--;
@@ -197,11 +197,11 @@ s32 UpdateDebugMenu(void) {
         colors[i] = 1;
     }
     g_battleConfig.battleSceneId &= 0x3FF;
-    if (chocobo->level == 0xFF) {
-        chocobo->level = 100;
+    if (chocobo->bokoLevel == 0xFF) {
+        chocobo->bokoLevel = 100;
     }
-    if (chocobo->level > 100) {
-        chocobo->level = 1;
+    if (chocobo->bokoLevel > 100) {
+        chocobo->bokoLevel = 1;
     }
     chocobo->bokoAttack &= 3;
     if (g_debugMenuCursor == DEBUG_MENU_PINCH) {
@@ -412,7 +412,7 @@ s32 UpdateDebugMenu(void) {
     DEBUG_TEXT(text, 3, g_debugMenuStartRow + DEBUG_MENU_CHOCOBO_LEVEL, colors[DEBUG_MENU_CHOCOBO_LEVEL], "CHOCOBO LEVEL");
     PrintDebugText(text);
     DEBUG_TEXT(text, 17, g_debugMenuStartRow + DEBUG_MENU_CHOCOBO_LEVEL, 1, "%3d");
-    PrintDebugText(text, chocobo->level);
+    PrintDebugText(text, chocobo->bokoLevel);
     DEBUG_TEXT(text, 3, g_debugMenuStartRow + DEBUG_MENU_CHOCOBO_WAZA, colors[DEBUG_MENU_CHOCOBO_WAZA], "CHOCOBO WAZA");
     PrintDebugText(text);
     DEBUG_TEXT(text, 17, g_debugMenuStartRow + DEBUG_MENU_CHOCOBO_WAZA, 1, "%3d");
@@ -530,10 +530,10 @@ static void InitTestPartyMaxed(void) {
     g_gameState.mainData.party.partyMembers[2] = CHAR_SELPHIE;
     g_gameState.mainData.party.partyMembers[3] = PARTY_SLOT_EMPTY;
     g_gameState.mainData.limitBreaks.quistisLimits = 0xFFFF;
-    chocobo->level = 10;
+    chocobo->bokoLevel = 10;
     chocobo->bokoAttack = 3;
-    chocobo->flags |= CHOCOBO_FLAG_ENABLED | CHOCOBO_FLAG_MINIMOG_FOUND | CHOCOBO_FLAG_DEMON_KING_DEFEATED;
-    chocobo->flags &= ~CHOCOBO_FLAG_IN_WORLD;
+    chocobo->flags |= CHOCOBO_WORLD_BOKO_ACQUIRED | CHOCOBO_WORLD_MINIMOG_FOUND | CHOCOBO_WORLD_DEMON_KING_DEFEATED;
+    chocobo->flags &= ~CHOCOBO_WORLD_BOKO_AWAY;
     for (j = 0; j < CHARACTER_COUNT; j += 2) {
         id = 1;
         for (i = 0; i < 30; i++) {

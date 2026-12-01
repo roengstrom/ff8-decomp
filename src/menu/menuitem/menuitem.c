@@ -2176,7 +2176,7 @@ restart:
                     }
                     return;
                 case ITEM_TYPE_CHOCOBO_TAG:
-                    if (getChocoboWorldPtr()->flags & CHOCOBO_FLAG_ENABLED) {
+                    if (GetChocoboWorldData()->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
                         sendSpuCommand(2);
                         func_801F728C(func_801F08D4(1, 9, 7, 0), 100);
                         func_801F0000(147);
