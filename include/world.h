@@ -254,7 +254,7 @@ extern s32            D_800C4D20;
 extern s32            D_800C4D30;        /**< World-map zoom/scale constant (set by setupWorldMapView).
                                                Stored as a word, but @ref func_800A8270 uses only its low
                                                half — hence the @c (u16) cast at that one site. */
-extern s32            D_800C4D38;        /**< World dispatch code / map id. */
+extern u32            D_800C4D38;        /**< World dispatch code / map id. */
 extern s32            D_800C4D3C;
 extern s32            D_800C4D4C;
 extern WorldSection  *D_800C4D5C;        /**< World data region table base (stride 0x9000). */

@@ -5,6 +5,7 @@
 #include "world.h"
 #include "psxsdk/libgte.h"
 #include "psxsdk/libetc.h"
+#include "world/we_object1.h"
 
 /**
  * @brief 16-byte world-map view/projection buffer (setupWorldMapView fills two).
@@ -69,8 +70,10 @@ extern void sndDisableReverb(u32 a);
 /* Defined in we_object2.c — shortest signed angular difference (0x1000 == 360°). */
 extern s32  getAngleDelta(s32 a, s32 b);
 
-extern void func_8009DB88(u8 *p);
-extern void func_8009E5C8(VECTOR *pos, u8 *p, SVECTOR *ang, void *x);
+extern void func_8009CDC4(s32 a, s8 b);
+extern s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit, s32 *outTable, s32 *outSpan);
+extern void func_8009DB88(ST_D_800C9758 *p);
+extern void func_8009E5C8(VECTOR *pos, ST_D_800C9758 *p, SVECTOR *ang, void *x);
 
 extern void func_8009D8A8(s32 a0);
 
