@@ -6,6 +6,7 @@
 #include "menumain2.h"
 #include "menumain2b.h"
 #include "menucrd.h"
+#include "memlayout.h"
 #include "overlay.h"
 #include "psxsdk/libgte.h"
 #include "ui/icon.h"
