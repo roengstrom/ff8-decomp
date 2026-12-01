@@ -3037,7 +3037,21 @@ void func_801A9F10(void) {
 void func_801A9F34(void) {
 }
 
-__asm__(".globl func_801A9F3C\nfunc_801A9F3C:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E027530\n\t.word 0xAFBF0014\n\t.word 0x84440002\n\t.word 0x0C068462\n\t.word 0x00000000\n\t.word 0x3C02801D\n\t.word 0x8E057530\n\t.word 0x8C42752C\n\t.word 0x84A40004\n\t.word 0x24A30006\n\t.word 0xAC4300B8\n\t.word 0xAC4000BC\n\t.word 0xAC4000C0\n\t.word 0xAC4000C4\n\t.word 0x00042040\n\t.word 0x24840006\n\t.word 0x00A42821\n\t.word 0xAE057530\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+void func_801A9F3C(void) {
+    extern u8 *D_801D752C;
+    extern s32 D_801D7530;
+    s32 cursor;
+    s32 step;
+
+    func_801A1188(*(s16 *)(D_801D7530 + 2));
+    cursor = D_801D7530;
+    step = *(s16 *)(cursor + 4) * 2 + 6;
+    *(s32 *)(D_801D752C + 0xB8) = cursor + 6;
+    *(s32 *)(D_801D752C + 0xBC) = 0;
+    *(s32 *)(D_801D752C + 0xC0) = 0;
+    *(s32 *)(D_801D752C + 0xC4) = 0;
+    D_801D7530 = cursor + step;
+}
 
 typedef struct {
     u8 pad0[2];
