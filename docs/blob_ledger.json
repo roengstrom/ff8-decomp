@@ -1980,8 +1980,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 28,
-      "note": "",
-      "status": "queued",
+      "note": "28-copy POLY_GT3 stream emitter (state block at D_801BBE00; walks records from ctx+0x6C/+0x70 into prims at ctx+0x60, NCCS through the GTE, gradient/3 by magic multiply, per-record flag continue). Best C model emits 131 words against 125: control flow, statement order, field offsets, the /3 magic multiply and the NCCS macro block all reproduce byte for byte; the whole gap is allocation - the target spills only ra (mine spills s0/s1), addresses every record and prim field from the unmodified cursor (mine gets strength-reduced +0x10 and +0x24 copies), and rematerialises D_801BBE00 for the func_801989FC call. Checked against this cc1: a struct-pointer cursor whose only accesses are at offset >= 0x0C always gets a rebased copy, and adding an offset-0 access keeps both the original and the copy, so no plain cursor form reaches the target's single-register loop. Same epilogue as PsyQ 4.1, -G0 correct.",
+      "status": "attempted",
       "words": 125
     },
     "func_8019584C": {
@@ -17930,6 +17930,14 @@
       "note": "",
       "status": "queued",
       "words": 136
+    },
+    "func_801A519C": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 1,
+      "note": "",
+      "status": "queued",
+      "words": 37
     },
     "func_801A51A0": {
       "attempt_dirs": [],
@@ -41064,11 +41072,13 @@
       "words": 27
     },
     "func_801AFBF0": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 11,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "instruction stream, scheduling, frame and delay slots all identical; only v0/v1 swap between the D_801D7530 and D_801D7514 values (11 slots). ~4000 C variants (statement/declaration order, direct-global, += forms) leave it unchanged: pure register-allocation tie.",
+      "status": "attempted",
       "words": 30
     },
     "func_801AFC14": {
