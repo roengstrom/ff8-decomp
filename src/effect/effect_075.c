@@ -5345,7 +5345,21 @@ void func_801AFB4C(void) {
 void func_801AFB54(void) {
 }
 
-__asm__(".globl func_801AFB5C\nfunc_801AFB5C:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E027530\n\t.word 0x8E23752C\n\t.word 0xAFBF0018\n\t.word 0x84420002\n\t.word 0x24040002\n\t.word 0x0C068462\n\t.word 0xAC6200B8\n\t.word 0x8E24752C\n\t.word 0x24020002\n\t.word 0xA082001C\n\t.word 0x8E027530\n\t.word 0x3C034000\n\t.word 0xAC8300CC\n\t.word 0x24420004\n\t.word 0xAE027530\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x68 */
+extern u8 *D_801D752C;
+extern s32 D_801D7530;
+
+void func_801AFB5C(void) {
+    u8 *base;
+    s32 cursor;
+
+    *(s32 *)(D_801D752C + 0xB8) = *(s16 *)(D_801D7530 + 2);
+    func_801A1188(2);
+    base = D_801D752C;
+    base[0x1C] = 2;
+    cursor = D_801D7530;
+    *(s32 *)(base + 0xCC) = 0x40000000;
+    D_801D7530 = cursor + 4;
+}
 
 extern void func_801AFB5C(void);
 extern u8 *D_801D752C;
