@@ -30,11 +30,12 @@ typedef struct {
 
 extern void func_800B2A00(void *, void *, s32, s32);
 extern void *func_800B2A84(void *, s32);
+extern s32 func_800B2B68(void *);
 extern void func_800BB084(u8 *);
 extern void func_800C3BE0(u8 *);
 extern void func_800BD594(void);
 extern void func_801A3D74(void);
-extern void func_801A4598(void);
+extern s32 func_801A4598(u8 *);
 extern u8 D_801A4634[];
 extern u8 D_801A49DC[];
 extern void *D_801DC7A4;
@@ -45,6 +46,7 @@ extern u8 D_801DC7D4[];
 extern u8 D_801DC7E4[];
 extern u8 D_801DD5F4[];
 extern u8 *D_801DD604;
+extern u8 *D_801DD608;
 extern u8 D_801DD614[];
 extern u8 D_801DDF74[];
 
@@ -259,4 +261,25 @@ s32 func_801A4540(u8 *arg0) {
     return (*(s16 *)(arg0 + 0xE) != 0) * 2;
 }
 
-__asm__(".globl func_801A4598\nfunc_801A4598:\n\t.word 0x3C02801E\n\t.word 0x8C43D604\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFBF0018\n\t.word 0xAFB00010\n\t.word 0x9622000C\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400002\n\t.word 0x3402C000\n\t.word 0x00621821\n\t.L801A45CC:\n\t.word 0x3C02801E\n\t.word 0xAC43D608\n\t.word 0x3C04801E\n\t.word 0x0C02CADA\n\t.word 0x2484D5F4\n\t.word 0x00408021\n\t.word 0x16000009\n\t.word 0x2E020001\n\t.word 0x3C04801E\n\t.word 0x2484C7D4\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A54540\n\t.word 0xA440000C\n\t.word 0xA440000E\n\t.word 0x2E020001\n\t.L801A460C:\n\t.word 0x9623000C\n\t.word 0x00021040\n\t.word 0x24630001\n\t.word 0xA623000C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x9C */
+s32 func_801A4598(u8 *arg0) {
+    u8 *ptr;
+    u8 *alloc;
+    s32 res;
+
+    ptr = D_801DD604;
+    // The write back to itself keeps this load above the test below, which is what the match needs.
+    D_801DD604 = D_801DD604;
+    if (*(u16 *)(arg0 + 0xC) & 1) {
+        ptr = ptr + 0xC000;
+    }
+    D_801DD608 = ptr;
+    res = func_800B2B68(D_801DD5F4);
+    if (res == 0) {
+        alloc = func_800B2A84(D_801DC7D4, (s32)func_801A4540);
+        *(u16 *)(alloc + 0xC) = 0;
+        *(u16 *)(alloc + 0xE) = 0;
+    }
+    *(u16 *)(arg0 + 0xC) = *(u16 *)(arg0 + 0xC) + 1;
+    return (!res) * 2;
+}
+
