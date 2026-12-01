@@ -31859,11 +31859,12 @@
     },
     "func_801AAEF0": {
       "attempt_dirs": [
+        "src/effect/effect_075.c",
         "permuter/func_801AAEF0/nearest.c"
       ],
-      "best_verified_diff": 30,
+      "best_verified_diff": 14,
       "copies": 1,
-      "note": "body matches instruction for instruction, including both in-branch lh loads; gcc emits the D_801D7530 upper instantiator into v0 where the original had a2, so the flag load clobbers it and the tail rematerializes it (one extra lui).",
+      "note": "best seed keeps the script pointer in a local u8* view and dst in a local (14 differ). Unchanged blockers: gcc narrows the operand load (lhu for the halfword store, lbu for the byte store) while the original loads lh in both branches, and %hi(D_801D7530) must stay live in a2 so the tail reload reuses it; the address of dst ends up in a0 instead of a1. Permuter over the seed, 25 min on 28 workers, found nothing better.",
       "status": "attempted",
       "words": 24
     },
@@ -32741,11 +32742,12 @@
     },
     "func_801AB644": {
       "attempt_dirs": [
+        "src/effect/effect_075.c",
         "permuter/func_801AB644/nearest.c"
       ],
-      "best_verified_diff": 47,
+      "best_verified_diff": 16,
       "copies": 1,
-      "note": "matches through both slt/bnez tests; gcc reuses the cached D_801D7530 value for the +=10 advance where the original reloads it with a fresh upper instantiator.",
+      "note": "best seed (16): state = D_801D752C + (s16)[script+2]; bound = (s16)[state+0x8C]; if (bound < (s16)[script+4] || (s16)[script+6] < bound) script += 10 else script += (s16)[script+8]. Four instructions short: the original places the else block before the merged +=10 block, so its store to D_801D7530 kills the CSE equivalence and each +=10 path reloads the global and materialises %hi per path; the second test also sits in the first branch's delay slot, so both tests live in one basic block. if/else-if, ||, &&, negated spellings and eager operand locals all keep the value in registers. Permuter from the seed, 25 min on 28 workers: no candidate better than 19.",
       "status": "attempted",
       "words": 27
     },
@@ -34305,10 +34307,10 @@
       "attempt_dirs": [
         "src/effect/effect_075.c"
       ],
-      "best_verified_diff": 7,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "best candidate: operand read into a local first, then the two stores, then the table call (cmpfn 7/30). The original materialises %hi(D_801D752C) before sw s0 and numbers the state pointer a1, so lhu lands in a0; every source order tried keeps them in a0/a1. The earlier 2 was not a cmpfn count.",
-      "status": "attempted",
+      "note": "matched. Needs two reads of D_801D752C: one pointer for the 0xB0 store and a fresh one for the dispatch index, with the byte write to 0x18 going through the global. The permuter needs objdump_command in settings.toml: mipsel-linux-gnu-objdump -drz -m mips:4300.",
+      "status": "converted",
       "words": 30
     },
     "func_801AC3B0": {
