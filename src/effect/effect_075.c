@@ -3988,7 +3988,21 @@ __asm__(".globl func_801AC30C\nfunc_801AC30C:\n\t.word 0x27BDFFE8\n\t.word 0x3C0
 void func_801AC3A0(void) {
 }
 
-__asm__(".globl func_801AC3A8\nfunc_801AC3A8:\n\t.word 0x27BDFFE8\n\t.word 0x3C05801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E027530\n\t.word 0x8CA3752C\n\t.word 0xAFBF0014\n\t.word 0x94440002\n\t.word 0x24020007\n\t.word 0xA0620018\n\t.word 0x8CA2752C\n\t.word 0xA46400B0\n\t.word 0x3C03801B\n\t.word 0x90420018\n\t.word 0x24630DB8\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE027530\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801AC3A8(void) {
+    extern void (*D_801B0DB8[])(void);
+    u8 *state;
+    u8 *state2;
+    u16 arg;
+
+    state = D_801D752C;
+    arg = *(u16 *)(D_801D7530 + 2);
+    D_801D752C[0x18] = 7;
+    // Reading the block again here, instead of reusing state, is needed to match.
+    state2 = D_801D752C;
+    *(u16 *)(state + 0xB0) = arg;
+    D_801B0DB8[state2[0x18]]();
+    D_801D7530 += 4;
+}
 
 void func_801AC420(void) {
 }
