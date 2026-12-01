@@ -32224,8 +32224,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Jump table of six absolute-word entries sits inline in .text at the jr, indexed by (battle+0x4A)>>10 with no bounds check. Both cc1s emit switch tables under .rdata plus an sltu range test, so the table lands in the overlay's .rodata segment and the code is 24 bytes short; no C form reproduces it.",
+      "status": "blocked",
       "words": 68
     },
     "func_801AB228": {
