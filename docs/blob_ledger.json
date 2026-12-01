@@ -34302,11 +34302,13 @@
       "words": 21
     },
     "func_801AC3A8": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 7,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "best candidate: operand read into a local first, then the two stores, then the table call (cmpfn 7/30). The original materialises %hi(D_801D752C) before sw s0 and numbers the state pointer a1, so lhu lands in a0; every source order tried keeps them in a0/a1. The earlier 2 was not a cmpfn count.",
+      "status": "attempted",
       "words": 30
     },
     "func_801AC3B0": {
@@ -41492,11 +41494,13 @@
       "words": 139
     },
     "func_801B038C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 47,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "behaviour fully reconstructed (entity+0xD0 indexes the record array at (entity+0xC0)[4]+n*0x20, seven slot flags copied to +0x4E, then a dedup pass writing record indices to +0x48 and bit indices to +0xCC, count to +0x41, first record to D_801D752C+0x1B). No local for the D_801D7520 target: the original reloads it per access with the %hi hoisted, which is 9 instructions the local keeps out. Gap is the head's register numbering and the copy loop counter init position.",
+      "status": "attempted",
       "words": 67
     },
     "func_801B03DC": {
