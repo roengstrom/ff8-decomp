@@ -15696,11 +15696,13 @@
       "words": 88
     },
     "func_801A3F88": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A3F88/output-170-1/source.c"
+      ],
+      "best_verified_diff": 32,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "permuter reaches the original instruction sequence; only register allocation differs. Pinning t0/v0/a2/a3 on that shape regresses to 39+ words.",
+      "status": "attempted",
       "words": 25
     },
     "func_801A3F90": {
@@ -26842,11 +26844,13 @@
       "words": 37
     },
     "func_801A8FDC": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 25
     },
     "func_801A8FE4": {
@@ -28970,11 +28974,13 @@
       "words": 117
     },
     "func_801A9B3C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A9B3C/output-430-1/source.c"
+      ],
+      "best_verified_diff": 41,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "permuter reaches the original instruction sequence; only register allocation differs.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A9B44": {
@@ -30972,11 +30978,13 @@
       "words": 135
     },
     "func_801AA908": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 115
     },
     "func_801AA910": {
@@ -31340,11 +31348,13 @@
       "words": 84
     },
     "func_801AABB0": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 28
     },
     "func_801AABC0": {
@@ -39228,11 +39238,13 @@
       "words": 94
     },
     "func_801AE704": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 28
     },
     "func_801AE710": {
@@ -39492,11 +39504,13 @@
       "words": 27
     },
     "func_801AE950": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 31
     },
     "func_801AE954": {
