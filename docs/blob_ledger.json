@@ -6176,8 +6176,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Magic flag latch setter; make verify-effect_098 MATCH.",
+      "status": "converted",
       "words": 27
     },
     "func_8019C7E4": {
@@ -6936,8 +6936,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Magic flag latch setter; make verify-effect_099 MATCH.",
+      "status": "converted",
       "words": 27
     },
     "func_8019DBC8": {
@@ -7288,8 +7288,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Magic flag latch setter; make verify-effect_100 MATCH.",
+      "status": "converted",
       "words": 27
     },
     "func_8019E4C8": {
