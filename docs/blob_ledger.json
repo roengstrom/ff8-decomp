@@ -29016,9 +29016,9 @@
         "/tmp/vfy/func_801A9B3C/v4.c",
         "permuter/func_801A9B3C/output-430-1/source.c"
       ],
-      "best_verified_diff": 7,
+      "best_verified_diff": 10,
       "copies": 1,
-      "note": "no usable prior work: permuter/func_801A9B3C was set up over the whole preprocessed TU, so its scores (430+) cover every function in that file and say nothing about this one. Shape is understood: read D_801D752C then D_801D7514 into locals (the %hi order), state = entity + flags[67], count = state[68], then the byte store, then script = D_801D7530, then the address expression, then D_801D7530 = script + [script+2]. The second reads of D_801D7514/D_801D752C must re-read the globals (the byte store kills the CSE, which is why the binary loads each of them twice); ((s8)count << 2) is what makes the sll 24 / sra 22 pair. The remaining words are scheduler placement inside the address expression: how the + chain is grouped decides where the D_801D7530 %hi and the shift pair land.",
+      "note": "no usable prior work: permuter/func_801A9B3C was set up over the whole preprocessed TU, so its scores (430+) cover every function in that file and say nothing about this one. Shape is understood: read D_801D752C then D_801D7514 into locals (the %hi order), state = entity + flags[67], count = state[68], then the byte store, then script = D_801D7530, then the address expression, then D_801D7530 = script + [script+2]. The second reads of D_801D7514/D_801D752C must re-read the globals (the byte store kills the CSE, which is why the binary loads each of them twice); ((s8)count << 2) is what makes the sll 24 / sra 22 pair. The remaining words are scheduler placement inside the address expression: how the + chain is grouped decides where the D_801D7530 %hi and the shift pair land.\n Follow-up grouping sweep (2026-12-02): all six orders of the three address terms, delta/next locals in four placements, and a stepwise u8 *rec accumulation were tried with the strict harness. Best is /tmp/vfy/func_801A9B3C/u5.c at 16 of 26 words identical with matching word count: the address is one store statement to ((s8)count << 2) + (D_801D7514[67] << 3) + D_801D752C + 36, written after script/next/delta locals. The stepwise form loses 13 words because it breaks the matching prologue. The ten remaining words are the scheduler's placement of the D_801D752C reload, the delta load and the %hi himac for D_801D7530 (target a3, candidate a2).",
       "status": "attempted",
       "words": 26
     },
@@ -31900,10 +31900,10 @@
         "src/effect/effect_075.c",
         "permuter/func_801AAEF0/nearest.c"
       ],
-      "best_verified_diff": 8,
+      "best_verified_diff": 11,
       "copies": 1,
-      "note": "opcode: dst = D_801D752C + (s16)[script+2]; if (*(u16*)(D_801D7514+74) >> 9 == 1) { *(s16*)dst = (s16)[script+4]; } *(s8*)dst = (s16)[script+4]; D_801D7530 = script + 6. The if-body's store is a separate block that falls through into the byte store, so both stores run when the test holds, and each statement re-reads [script+4] with lh (the store in between kills the CSE). Best so far: 8/24 (w1) - the D_801D7514 address must be materialized inside the condition, not through a local at the top (the binary builds that %hi after the first two loads), and the two value loads must come out as lh, not lhu/lbu.",
-      "status": "attempted",
+      "note": "opcode: dst = D_801D752C + (s16)[script+2]; if (*(u16*)(D_801D7514+74) >> 9 == 1) { *(s16*)dst = (s16)[script+4]; } *(s8*)dst = (s16)[script+4]; D_801D7530 = script + 6. The if-body's store is a separate block that falls through into the byte store, so both stores run when the test holds, and each statement re-reads [script+4] with lh (the store in between kills the CSE). Best so far: 8/24 (w1) - the D_801D7514 address must be materialized inside the condition, not through a local at the top (the binary builds that %hi after the first two loads), and the two value loads must come out as lh, not lhu/lbu.\n Follow-up (2026-12-02): the value load cannot be made to stay lh. Locals vs inline expressions, volatile pointers, an explicit (s32) cast on the value, s16 */u8* spellings of the pointer and u16 vs s16 loads all give lhu/lbu at the two stores, so gcc 2.7.2 -O2 folds the sign extension into the store pattern whichever way the statement is written. Best is /tmp/vfy/func_801AAEF0/y1.c at 13 of 24 words identical with matching word count; the earlier w1.c score of 8 comes from a 22-word candidate, so it is short by two words and not a closer spelling. Address grouping, the D_801D7514 test and the D_801D7530 += 6 all match.",
+      "status": "blocked",
       "words": 24
     },
     "func_801AAF1C": {
