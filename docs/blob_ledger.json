@@ -10868,12 +10868,13 @@
     },
     "func_801A1938": {
       "attempt_dirs": [
+        "src/effect/effect_075.c",
         "permuter/func_801A1938/output-140-1/source.c",
         "permuter/func_801A1938"
       ],
-      "best_verified_diff": 8,
+      "best_verified_diff": 1,
       "copies": 1,
-      "note": "exact multiset at raw 8: the colour read must stay s32 so both shifts emit as sra; the raw-4 form emits one srl and can never match. permuter -j8 for 3000s from that seed: best 140, no match.",
+      "note": "reads D_801D7520 twice, increments byte 0x43, writes a 4-u16 record at D_801E817C + ((n & 0xF) << 3), calls func_800BB024(prim, arg0). 35-instruction target; best candidate is 36: gcc leaves a nop in the load-delay slot after the byte load because it has no independent instruction there.",
       "status": "attempted",
       "words": 35
     },
