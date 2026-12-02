@@ -18862,11 +18862,13 @@
       "words": 119
     },
     "func_801A5958": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A5958/draft.c"
+      ],
+      "best_verified_diff": 13,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "One copy: src/effect/effect_314.c, default flags (PsyQ 4.1 -O2 -G0); the overlay is not in the Makefile's EFFECTS list, add it to verify. arg0 is a block pointer. cursor = *(u8 **)(arg0 + 0x4724); a record's in-use flag is the s16 at record + 6. If the cursor's record is free it is taken; otherwise 256 records starting at arg0 + 0xF24, stride 56, are scanned for a free one and 0 is returned if none is. On taking a record the cursor becomes record + 56 when that stays below arg0 + 0x46EC, otherwise it resets to arg0 + 0xF24, and the record pointer is the return value. The 13 is the instruction edit distance from /tmp/vfy/align.py; 16 of 26 words are in place, and the draft already has the record pointer in a1 and the counter in v1 like the target. Settled from the binary: the table address is materialized separately at each use, a hoisted local folds the two into one and gives 25 words; the cursor store is a single sw whose value the branches pick, two stores are wrong; li v1,256 sits in the delay slot of the branch into the scan block, so the counter is initialized before the loop and after the fast-path test; the loop counts down with the record pointer advanced in the delay slot of the loop-back branch; the take path ends with move v0,<record> in the delay slot of the jump to the return. Tried and no better: pointer, integer and ternary spellings of the cursor update, ascending and descending loops, goto against structured if/else, and initializing the counter at the top (adds a 27th word). 26-word lookalikes at func_801A43D0 in effect_298, func_801A42F4 in effect_308, func_801A596C in effect_276, func_801A59C0 in effect_314 and func_801A5C40 in effect_038 are similar but not identical, so do not expect one answer to cover them.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A596C": {
