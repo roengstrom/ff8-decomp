@@ -4400,7 +4400,14 @@ void func_801AD708(void) {
     *(u8 *)(p + n + 0x44) = 0;
 }
 
-__asm__(".globl func_801AD734\nfunc_801AD734:\n\t.word 0x27BDFFE8\n\t.word 0x3C04801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E027530\n\t.word 0x8C83752C\n\t.word 0xAFBF0014\n\t.word 0x90420002\n\t.word 0x00000000\n\t.word 0xA0620018\n\t.word 0x8E027530\n\t.word 0x8C84752C\n\t.word 0x94420004\n\t.word 0x3C03801B\n\t.word 0xA48200B0\n\t.word 0x90820018\n\t.word 0x24630DB8\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x24420006\n\t.word 0xAE027530\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x80 */
+extern void (*D_801B0DB8__ad734[])(void) __asm__("D_801B0DB8");
+
+void func_801AD734(void) {
+    D_801D752C[0x18] = *(u8 *)(D_801D7530 + 2);
+    *(u16 *)(D_801D752C + 0xB0) = *(u16 *)(D_801D7530 + 4);
+    D_801B0DB8__ad734[D_801D752C[0x18]]();
+    D_801D7530 += 6;
+}
 
 typedef struct {
     u8 pad0[0x18];
