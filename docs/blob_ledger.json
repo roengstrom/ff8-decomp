@@ -14375,11 +14375,13 @@
       "words": 100
     },
     "func_801A3540": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 6,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "reads the entry pointer returned by func_801A11DC(*(s16*)(D_801D752C+0xB0)); saves 3 words D_801D752C[0x5C..] to D_801D7510[0x20..], swaps 6 words D_801D752C[0xB0..] via D_801D7510[0x30..] with entry[0xB0..], adds entry[0x5C..] into D_801D752C[0x5C..], calls D_801B0DB8[entry[0x18]], then restores. 82/82 instructions; differs only in register identity (t1/t0/a2 vs t0/a2/a0) plus the loop-counter init position. D_801B0DB8 is a 12-entry table of void(void) handlers; declaring it in config/symbols.effect_075.txt links fine (splat puts it in undefined_syms_auto). Best candidate: permuter/func_801A3540/best.c",
+      "status": "attempted",
       "words": 82
     },
     "func_801A3548": {
@@ -28552,11 +28554,13 @@
       "words": 21
     },
     "func_801A98B0": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 4,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "dst = *(s32*)(D_801D7510+0x44) + 0x22; src = func_801A11DC(*(s16*)(D_801D7530+2)) + 0x94; for (i=0;i<6;i+=2) if ((s16)bits < 0) copy s16, bits <<= 1, where bits = *(u16*)(D_801D7514+0x4A) << 1; then D_801D7530 += 4. 37/37 instructions; differs: mine emits lhu for the copy where the target emits lh, and gcc loads the state word into v0 then adds into s0 after the call instead of loading straight into s0. Best candidate: permuter/func_801A98B0/best.c",
+      "status": "attempted",
       "words": 37
     },
     "func_801A98BC": {
