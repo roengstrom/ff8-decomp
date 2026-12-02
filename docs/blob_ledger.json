@@ -15697,12 +15697,13 @@
     },
     "func_801A3F88": {
       "attempt_dirs": [
+        "src/effect/effect_075.c",
         "permuter/func_801A3F88/output-170-1/source.c"
       ],
-      "best_verified_diff": 32,
+      "best_verified_diff": 1,
       "copies": 1,
-      "note": "permuter reaches the original instruction sequence; only register allocation differs. Pinning t0/v0/a2/a3 on that shape regresses to 39+ words.",
-      "status": "attempted",
+      "note": "register-pinned form, same as the other copies of this GPU link helper",
+      "status": "converted",
       "words": 25
     },
     "func_801A3F90": {
