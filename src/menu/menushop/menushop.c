@@ -233,7 +233,7 @@ static void func_801E5930(s32 cursorRenderMode, s32 index, ShopMenuState *s) {
     y = (index % 8) * 13 + 82;
 
     val = s->menuTransitionProgress;
-    x = D_801FA3C8[(val < 0 ? -val : val) / 64];
+    x = g_menuEasingTable[(val < 0 ? -val : val) / 64];
     x = (x * 360) / 4096;
     x += 35;
 
@@ -1569,7 +1569,7 @@ static void *func_801E79D4(ShopMenuState *s, void *arg1, void *arg2) {
     pkt = getDisplayListHead();
 
     val = s->menuTransitionProgress;
-    val = D_801FA3C8[(val < 0 ? -val : val) / 64];
+    val = g_menuEasingTable[(val < 0 ? -val : val) / 64];
 
     func_801F1AFC();
     setMenuBrightness(s->menuColorIntensity);

@@ -3,6 +3,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
 #include "psxsdk/libc.h"
+#include "psxsdk/libmcx.h"
 #include "battle.h"
 #include "btl_anim.h"
 #include "memcard.h"
@@ -132,9 +133,9 @@ void callSfxInit(void) {
 }
 
 
-/** @brief Wrapper that calls sfxUpdate. */
-void callSfxUpdate(void) {
-    sfxUpdate();
+/** @brief Wrapper that calls McxSync. */
+int callSfxUpdate(int mode, long *cmds, long *result) {
+    return McxSync(mode, cmds, result);
 }
 
 

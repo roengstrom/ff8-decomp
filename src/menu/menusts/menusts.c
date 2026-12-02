@@ -11,9 +11,9 @@
 #include "ui/font.h"
 #include "game.h"
 
-/** @brief Look up value from D_801FA3C8 table by dividing input by 64. */
+/** @brief Look up value from g_menuEasingTable table by dividing input by 64. */
 u16 func_801E5800(s32 a0) {
-    return D_801FA3C8[a0 / 64];
+    return g_menuEasingTable[a0 / 64];
 }
 
 /**

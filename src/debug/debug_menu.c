@@ -532,7 +532,7 @@ static void InitTestPartyMaxed(void) {
     g_gameState.mainData.limitBreaks.quistisLimits = 0xFFFF;
     chocobo->bokoLevel = 10;
     chocobo->bokoAttack = 3;
-    chocobo->flags |= CHOCOBO_WORLD_BOKO_ACQUIRED | CHOCOBO_WORLD_MINIMOG_FOUND | CHOCOBO_WORLD_DEMON_KING_DEFEATED;
+    chocobo->flags |= CHOCOBO_WORLD_BOKO_ACQUIRED | CHOCOBO_WORLD_MINIMOG_FOUND | CHOCOBO_WORLD_MINIMOG_WITH_BOKO;
     chocobo->flags &= ~CHOCOBO_WORLD_BOKO_AWAY;
     for (j = 0; j < CHARACTER_COUNT; j += 2) {
         id = 1;

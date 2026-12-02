@@ -39,7 +39,7 @@ extern MenuRenderBuffer *D_801FA3C0; /**< Pointer to the currently active menu r
 DR_AREA *func_801EF800(P_TAG *, DR_AREA *, RECT *);
 DR_AREA *func_801EF8D8(P_TAG *, DR_AREA *);
 void *DrawMenuWindow(void *, void *, s32, u32);
-void func_801EFF64(void);
+void BuildMenuEasingTable(void);
 s32 func_801EFFB8(void);
 void func_801EFFE4(s32);
 void *func_801EFBB4(void *, void *, MenuRowCallback);

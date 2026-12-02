@@ -924,7 +924,7 @@ static void *func_801E9684(JunkShopMenuState *s, void *arg1, void *arg2) {
         y = 71;
         if (s->menuTransitionProgress != 4096) {
             s32 val;
-            val = D_801FA3C8[s->menuTransitionProgress / 64] * 150;
+            val = g_menuEasingTable[s->menuTransitionProgress / 64] * 150;
             pkt = func_801E8D84(s, arg1, pkt, x - (val / 4096), y);
         }
 

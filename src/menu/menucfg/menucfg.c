@@ -129,7 +129,7 @@ static void func_801E58EC(s32 a0, s32 a1) {
  * @brief Render a config option value at a computed grid position.
  *
  * Computes a horizontal offset by looking up a volume/level table entry
- * from D_801FA3C8 (indexed by a2 / 64), scaling it by 150/4096, and
+ * from g_menuEasingTable (indexed by a2 / 64), scaling it by 150/4096, and
  * adding 0x5A. Reads the y-offset from the D_801E7094 config entry table
  * at index a1 (byte at offset 3) and adds 0x2F. Then renders via
  * func_801F0A34.
@@ -139,7 +139,7 @@ static void func_801E58EC(s32 a0, s32 a1) {
  * @param a2 Raw value (divided by 64 to index the table).
  */
 static void func_801E5918(s32 a0, s32 a1, s32 a2) {
-    a2 = D_801FA3C8[a2 / 64];
+    a2 = g_menuEasingTable[a2 / 64];
     a2 = a2 * 150 / 4096;
     func_801F0A34(a0, 0, a2 + 0x5A, D_801E7094[a1].unk03 + 0x2F);
 }

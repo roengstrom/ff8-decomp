@@ -303,7 +303,7 @@ void func_801F04E8(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     if (g_gameState.mainData.party.dreamGil > 99999999) {
         g_gameState.mainData.party.dreamGil = 99999999;
     }
-    func_801EFF64();
+    BuildMenuEasingTable();
     func_801F1D84();
     WaitForGamePadDetection();
     func_801F0464(216);

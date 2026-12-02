@@ -131,7 +131,7 @@ static void func_801E296C(s32 a0, TutoState *data) {
     u8 cursorPos = data->cursorPos;
 
     xOffset = 0x1000 - xOffset;
-    xOffset = D_801FA3C8[xOffset / 64];
+    xOffset = g_menuEasingTable[xOffset / 64];
     xOffset = xOffset * 190 / 4096;
     func_801F0A34(a0, 0, xOffset + 0xA8, cursorPos * 15 + 0x3E);
 }
@@ -148,7 +148,7 @@ static void func_801E29F8(s32 a0, TutoState *data) {
     s32 tableValue = scrollPos;
     s16 xOffset;
 
-    tableValue = D_801FA3C8[tableValue / 64];
+    tableValue = g_menuEasingTable[tableValue / 64];
     xOffset = tableValue * 190 / 4096;
     func_801F0A34(a0, 0, xOffset + 0xA8, y);
 }
@@ -278,7 +278,7 @@ static void func_801E30C4(TutoState *ctx) {
     s32 count;
 
     for (i = 0, count = 0; i < 9; i++) {
-        if (testFieldFlag(D_801E4E3C[i].fieldFlagId) != 0) {
+        if (TestTutorialUnlockFlag(D_801E4E3C[i].fieldFlagId) != 0) {
             ctx->availSlots[count] = i;
             count++;
         }
@@ -1015,7 +1015,7 @@ static void *func_801E43D4(TutoState *state, void *renderCtx, void *cursorY) {
     if (progress != 0) {
         scaleVal = 0x1000 - progress;
         index = scaleVal / 64;
-        scaleVal = D_801FA3C8[index];
+        scaleVal = g_menuEasingTable[index];
         scaled = (scaleVal * 190) / 4096;
         yPos = 62;
         cfg = &g_menuDisplayCfg;
@@ -1078,7 +1078,7 @@ static void *func_801E4598(TutoState *state, void *renderCtx, void *cursorY) {
     if (scrollPos < 0x1000) {
         tableVal = scrollPos;
         index = tableVal / 64;
-        tableVal = D_801FA3C8[index];
+        tableVal = g_menuEasingTable[index];
         yArg = 0x39;
         scaled = (tableVal * 190) / 4096;
         cursorY = func_801E431C(state, renderCtx, cursorY, scaled + 0x9E, yArg);
@@ -1102,7 +1102,7 @@ void func_801E46DC(void) {
     ctx->fadeProgress = 0;
     ctx->cursorPos = 0;
 
-    setFieldFlag(0x3E);
+    SetTutorialUnlockFlag(0x3E);
     func_801E30C4(ctx);
     func_801F0948(0);
 

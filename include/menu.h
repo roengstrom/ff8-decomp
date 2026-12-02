@@ -393,7 +393,7 @@ typedef struct {
 extern u8 D_801F7F98[];
 extern FlagEntry D_801F87B8[];
 extern MItemEntry D_801F889C[];
-extern u16 D_801FA3C8[];  /**< 65-entry falloff table, built by menumain func_801EFF64. */
+extern u16 g_menuEasingTable[]; // 65 entries rising from 0 to ONE by about 10/9 a step; index it with progress / 64
 extern u8 D_801FABC7;
 
 #endif /* MENU_H */

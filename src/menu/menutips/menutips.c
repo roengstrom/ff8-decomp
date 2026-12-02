@@ -480,8 +480,8 @@ extern TipsEntry D_801E6AC0[];
  *
  * Iterates D_801E6AC0 until an entry with id 0xFF is found. For each entry,
  * checks bit (id - 0x5C) in the flags returned by func_801F72B4(). If set,
- * calls clearFieldFlag(valueA) and uses valueB as the arg to setFieldFlag;
- * otherwise calls clearFieldFlag(valueB) and uses valueA. After the loop,
+ * calls ClearTutorialUnlockFlag(valueA) and uses valueB as the arg to SetTutorialUnlockFlag;
+ * otherwise calls ClearTutorialUnlockFlag(valueB) and uses valueA. After the loop,
  * calls GetChocoboWorldData() to get a state pointer, and if its flags field has
  * bit 0 set, returns bokoAttack.
  *
@@ -506,13 +506,13 @@ u8 func_801E688C(void) {
             break;
         }
         if (((unsigned long)temp_s4) & (1 << (temp_v0 - 0x5C))) {
-            clearFieldFlag(temp_s2);
+            ClearTutorialUnlockFlag(temp_s2);
             var_a0 = temp_s1;
         } else {
-            clearFieldFlag(temp_s1);
+            ClearTutorialUnlockFlag(temp_s1);
             var_a0 = temp_s2;
         }
-        setFieldFlag(var_a0);
+        SetTutorialUnlockFlag(var_a0);
         var_s3++;
     }
 
