@@ -3579,7 +3579,23 @@ void func_801AB080(void) {
     }
 }
 
-__asm__(".globl func_801AB190\nfunc_801AB190:\n\t.word 0x3C03801D\n\t.word 0x3C02801D\n\t.word 0x3C04801D\n\t.word 0x8C427530\n\t.word 0x8C63752C\n\t.word 0x8C847520\n\t.word 0x84450002\n\t.word 0x3C02801D\n\t.word 0x9063001B\n\t.word 0x8C427514\n\t.word 0x00031880\n\t.word 0x00641821\n\t.word 0x9442004A\n\t.word 0x8C630060\n\t.word 0x30428000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x8C62007C\n\t.word 0x00052827\n\t.word 0x0806AC7C\n\t.word 0x00451024\n\t.L801AB1E4:\n\t.word 0x8C62007C\n\t.word 0x00000000\n\t.word 0x00451025\n\t.L801AB1F0:\n\t.word 0xAC62007C\n\t.word 0x3C03801D\n\t.word 0x8C627530\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0x03E00008\n\t.word 0xAC627530"); /* 0x7C */
+void func_801AB190(void) {
+    u8 id = D_801D752C[0x1B];
+    u8 *obj = *(u8 **)(D_801D7520 + id * 4 + 0x60);
+    u8 *base;
+    s32 mask = *(s16 *)(D_801D7530 + 2);
+    s32 bits;
+
+    base = D_801D7514;
+    bits = mask;
+    if (*(u16 *)(base + 0x4A) & 0x8000) {
+        mask = ~bits;
+        *(s32 *)(obj + 0x7C) &= mask;
+    } else {
+        *(s32 *)(obj + 0x7C) |= bits;
+    }
+    D_801D7530 += 4;
+}
 
 void func_801AB20C(void) {
 }
