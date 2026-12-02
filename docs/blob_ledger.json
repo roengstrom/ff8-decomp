@@ -1096,8 +1096,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 25,
-      "note": "",
-      "status": "queued",
+      "note": "converted via db061627 (25 copies, effect_006/018/077/201-270); word-stream scan finds 0 remaining; these overlays are outside the default EFFECTS build set, so no overlay verify was run here",
+      "status": "converted",
       "words": 36
     },
     "func_80193B34+func_801A7008": {
@@ -10878,7 +10878,7 @@
       ],
       "best_verified_diff": 1,
       "copies": 1,
-      "note": "reads D_801D7520 twice, increments byte 0x43, writes a 4-u16 record at D_801E817C + ((n & 0xF) << 3), calls func_800BB024(prim, arg0). 35-instruction target; best candidate is 36: gcc leaves a nop in the load-delay slot after the byte load because it has no independent instruction there.",
+      "note": "35 words. Best draft (permuter/func_801A1938/base.c) matches words 0-21 and 29; the last 9 differ only in order and register choice: target masks/shifts the second u16 field before adding lo, accumulates it in v1 (shift into the freed t2), and defers the store to +0 until after. Draft accumulates in a1 in place and stores +0 early. Register-allocation blocker, not semantics.",
       "status": "attempted",
       "words": 35
     },
@@ -31898,7 +31898,7 @@
       ],
       "best_verified_diff": 14,
       "copies": 1,
-      "note": "s32 temp shape loads lh; 17 raw diffs, extra lui for the cursor reload",
+      "note": "24 words. Shape is settled: dst = D_801D752C + (s16)(D_801D7530+2); if ((u16)(D_801D7514+74) >> 9 == 1) then store (s16)(cur+4) as s16 else store it as u8; D_801D7530 += 6. Both branches need the value loaded through an s32 local, otherwise gcc narrows the load to lhu/lbu instead of lh. permuter/func_801AAEF0/base.c reproduces words 0 and 6-18 exactly; words 0-5 and the tail differ because gcc re-materialises the D_801D7530 himac (lui) for the += 6 instead of keeping the one it built at word 1 for the initial load, so the candidate is 25 words against a 24-word target.",
       "status": "attempted",
       "words": 24
     },
@@ -32781,10 +32781,10 @@
         "src/effect/effect_075.c",
         "permuter/func_801AB644/nearest.c"
       ],
-      "best_verified_diff": 16,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "best seed (16): state = D_801D752C + (s16)[script+2]; bound = (s16)[state+0x8C]; if (bound < (s16)[script+4] || (s16)[script+6] < bound) script += 10 else script += (s16)[script+8]. Four instructions short: the original places the else block before the merged +=10 block, so its store to D_801D7530 kills the CSE equivalence and each +=10 path reloads the global and materialises %hi per path; the second test also sits in the first branch's delay slot, so both tests live in one basic block. if/else-if, ||, &&, negated spellings and eager operand locals all keep the value in registers. Permuter from the seed, 25 min on 28 workers: no candidate better than 19.",
-      "status": "attempted",
+      "note": "matched as C. Two spelling details carry the register allocation: D_801D752C must be read into a local before D_801D7530 (that is the order the two %hi halves are built in), and the [8] delta has to go through the local holding the compared value, so its load lands in the same register. if/else, ||, gotos and eager operand locals all give the same 21/27; only those two details change it.",
+      "status": "converted",
       "words": 27
     },
     "func_801AB64C": {

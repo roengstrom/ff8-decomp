@@ -4078,7 +4078,22 @@ void func_801AB5BC(void) {
     D_801D7530__g8b = D_801D7530__g8b + 6;
 }
 
-__asm__(".globl func_801AB644\nfunc_801AB644:\n\t.word 0x3C02801D\n\t.word 0x3C06801D\n\t.word 0x8CC47530\n\t.word 0x8C42752C\n\t.word 0x84830002\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x8443008C\n\t.word 0x84820004\n\t.word 0x84850006\n\t.word 0x0062102A\n\t.word 0x14400008\n\t.word 0x00A3102A\n\t.word 0x14400007\n\t.word 0x3C03801D\n\t.word 0x84830008\n\t.word 0x00000000\n\t.word 0x00831021\n\t.word 0x0806ADAA\n\t.word 0xACC27530\n\t.L801AB694:\n\t.word 0x3C03801D\n\t.L801AB698:\n\t.word 0x8C627530\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAC627530\n\t.L801AB6A8:\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_801AB644(void) {
+    extern u8 *D_801D752C;
+    u8 *entity = D_801D752C; // reading this before D_801D7530 is needed for the match
+    s32 script = D_801D7530;
+    u8 *state = entity + *(s16 *)(script + 2);
+    s32 entityValue = *(s16 *)(state + 0x8C);
+    s32 operand1 = *(s16 *)(script + 4);
+    s32 operand2 = *(s16 *)(script + 6);
+
+    if (entityValue >= operand1 && operand2 >= entityValue) {
+        entityValue = *(s16 *)(script + 8);
+        D_801D7530 = script + entityValue;
+    } else {
+        D_801D7530 += 10;
+    }
+}
 
 typedef struct { u8 pad0[2]; s16 unk2; } func_801AB6B0_Cursor;
 typedef struct { u8 pad0[0x4A]; u16 unk4A; } func_801AB6B0_Flags;
