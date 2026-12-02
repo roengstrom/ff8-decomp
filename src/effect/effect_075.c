@@ -5544,7 +5544,26 @@ void func_801AFBC4(void) {
     D_801D752C[0x1C] = 0x3;
 }
 
-__asm__(".globl func_801AFBF0\nfunc_801AFBF0:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x3C11801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x3C03801D\n\t.word 0x8E027530\n\t.word 0x8E24752C\n\t.word 0x8C637514\n\t.word 0xAFBF0018\n\t.word 0x84420002\n\t.word 0x00000000\n\t.word 0xAC8200B8\n\t.word 0x90640042\n\t.word 0x0C068453\n\t.word 0x00000000\n\t.word 0x8E24752C\n\t.word 0x2402000B\n\t.word 0xA082001C\n\t.word 0x8E027530\n\t.word 0x3C034000\n\t.word 0xAC8300CC\n\t.word 0x24420004\n\t.word 0xAE027530\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x78 */
+void func_801AFBF0(void) {
+    u8 *base;
+    s32 cursor;
+    u8 *ptr;
+    u8 *new_base;
+    s32 new_cursor;
+
+    base = D_801D752C;
+    cursor = D_801D7530;
+    ptr = D_801D7514;
+    *(s32 *)(base + 0xB8) = *(s16 *)(cursor + 2);
+    func_801A114C(ptr[0x42]);
+    new_base = D_801D752C;
+    base = new_base;
+    base[0x1C] = 11;
+    new_cursor = D_801D7530;
+    cursor = new_cursor;
+    *(s32 *)(base + 0xCC) = 0x40000000;
+    D_801D7530 = cursor + 4;
+}
 
 extern s32 D_801D7530;
 extern u8 *D_801D752C;
