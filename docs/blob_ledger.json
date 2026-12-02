@@ -6189,10 +6189,12 @@
       "words": 35
     },
     "func_8019C7C0": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_098.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Magic flag latch setter; make verify-effect_098 MATCH.",
+      "note": "byte-exact for all three copies (func_8019C7C0/effect_098, func_8019DB98/effect_099, func_8019E4C4/effect_100), checked with the strict harness, not with make verify: effect_098/099/100 are absent from the Makefile's EFFECTS list and have no split output, so verify-effect_098 falls back to a stale assets/effect_098.bin and reports a false MISMATCH. To cover them: add them to EFFECTS and split them.",
       "status": "converted",
       "words": 27
     },
@@ -29011,11 +29013,12 @@
     },
     "func_801A9B3C": {
       "attempt_dirs": [
+        "/tmp/vfy/func_801A9B3C/v4.c",
         "permuter/func_801A9B3C/output-430-1/source.c"
       ],
-      "best_verified_diff": 41,
+      "best_verified_diff": 7,
       "copies": 1,
-      "note": "permuter reaches the original instruction sequence; only register allocation differs.",
+      "note": "no usable prior work: permuter/func_801A9B3C was set up over the whole preprocessed TU, so its scores (430+) cover every function in that file and say nothing about this one. Shape is understood: read D_801D752C then D_801D7514 into locals (the %hi order), state = entity + flags[67], count = state[68], then the byte store, then script = D_801D7530, then the address expression, then D_801D7530 = script + [script+2]. The second reads of D_801D7514/D_801D752C must re-read the globals (the byte store kills the CSE, which is why the binary loads each of them twice); ((s8)count << 2) is what makes the sll 24 / sra 22 pair. The remaining words are scheduler placement inside the address expression: how the + chain is grouped decides where the D_801D7530 %hi and the shift pair land.",
       "status": "attempted",
       "words": 26
     },
