@@ -584,8 +584,8 @@ s32 func_800A2D24(void) {
     u32 result;
     ChocoboWorldData* chocoboData = &g_gameState.chocobo;
 
-    D_800ED148.effectMult = chocoboData->level;
-    if (chocoboData->level == 0) {
+    D_800ED148.effectMult = chocoboData->bokoLevel;
+    if (chocoboData->bokoLevel == 0) {
         D_800ED148.effectMult = 1;
     }
 

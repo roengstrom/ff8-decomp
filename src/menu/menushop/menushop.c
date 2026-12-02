@@ -1055,12 +1055,12 @@ static void func_801E6D54(s32 shopId) {
     if (shopId != 21) {
         gs = &g_gameState;
 
-        sum = gs->mainData.fieldCDC;
+        sum = gs->mainData.battlesWon;
 
         visited = gs->shops[shopId].visited;
 
-        sum += gs->mainData.fieldCE2;
-        sum += gs->mainData.fieldCE0;
+        sum += gs->mainData.battlesEscaped;
+        sum += gs->mainData.battlesLost;
         sum &= 0xFFFF;
         if (sum == 0) {
             sum = 1;

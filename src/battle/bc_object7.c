@@ -11,12 +11,12 @@ void func_800AF254(void) {
     
     switch (g_battleConfig.result) {
         case BATTLE_RESULT_ESCAPED:
-            g_gameState.mainData.fieldCE2++;
+            g_gameState.mainData.battlesEscaped++;
             g_gameMode = GAME_MODE_BATTLE_RESULTS;
             break;
             
         case BATTLE_RESULT_WIN:
-            g_gameState.mainData.fieldCDC++;
+            g_gameState.mainData.battlesWon++;
             if (D_800ED148.unkCDD & 0x10) {
                 g_gameMode = GAME_MODE_EXIT;
             }
@@ -29,7 +29,7 @@ void func_800AF254(void) {
             
         case BATTLE_RESULT_GAMEOVER:
         case BATTLE_RESULT_TIME_UP:
-            g_gameState.mainData.fieldCE0++;
+            g_gameState.mainData.battlesLost++;
             g_gameMode = GAME_MODE_EXIT;
             break;
             

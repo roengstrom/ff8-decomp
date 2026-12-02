@@ -5,6 +5,7 @@
 #include "menumain2b.h"
 #include "btl_anim.h"
 #include "btl_anim_packet.h"
+#include "gamestate.h"
 #include "menutips.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
@@ -250,9 +251,9 @@ typedef struct {
     char pad4CC[0x520 - (0x8C + 0x44 * 16)];
     CharKillView charKills[8];     /**< Character kill/KO counts (CharacterData.kills/kos x 8). */
     char pad9E0[0xCDC - (0x520 + 0x98 * 8)];
-    s32 miscCount;                 /**< Misc battle counter (g_gameState + 0xCDC). */
-    u16 miscCount1;                /**< Misc counter 1 (g_gameState + 0xCE0). */
-    u16 miscCount2;                /**< Misc counter 2 (g_gameState + 0xCE2). */
+    s32 battlesWon;
+    u16 battlesLost;
+    u16 battlesEscaped;
     char padCE4[0xD23 - 0xCE4];
     u8 varFlags[1];                /**< Variable visibility bitfield (g_gameState + 0xD23). */
 } GameStatsView;
@@ -472,12 +473,6 @@ typedef struct {
     u8 pad;
 } TipsEntry;
 
-typedef struct {
-    u8 flags;
-    u8 unk[0x2C];
-    u8 value2D;
-} TipsState;
-
 extern TipsEntry D_801E6AC0[];
 
 /**
@@ -487,10 +482,10 @@ extern TipsEntry D_801E6AC0[];
  * checks bit (id - 0x5C) in the flags returned by func_801F72B4(). If set,
  * calls clearFieldFlag(valueA) and uses valueB as the arg to setFieldFlag;
  * otherwise calls clearFieldFlag(valueB) and uses valueA. After the loop,
- * calls getChocoboWorldPtr() to get a state pointer, and if its flags field has
- * bit 0 set, returns value2D.
+ * calls GetChocoboWorldData() to get a state pointer, and if its flags field has
+ * bit 0 set, returns bokoAttack.
  *
- * @return value2D from the state struct if flags bit 0 is set; undefined otherwise.
+ * @return bokoAttack from the state struct if flags bit 0 is set; undefined otherwise.
  */
 u8 func_801E688C(void) {
     s32 temp_s4;
@@ -498,7 +493,7 @@ u8 func_801E688C(void) {
     u8 temp_s2;
     int temp_v0;
     u8 var_a0;
-    TipsState *temp_v0_2;
+    ChocoboWorldData *temp_v0_2;
     TipsEntry *var_s3;
 
     var_s3 = D_801E6AC0;
@@ -521,9 +516,9 @@ u8 func_801E688C(void) {
         var_s3++;
     }
 
-    temp_v0_2 = getChocoboWorldPtr();
-    if (temp_v0_2->flags & 1) {
-        return temp_v0_2->value2D;
+    temp_v0_2 = GetChocoboWorldData();
+    if (temp_v0_2->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
+        return temp_v0_2->bokoAttack;
     }
 }
 

@@ -256,11 +256,14 @@ typedef struct {
 
 #define memoryCardPort(slot) ((slot) << 4)
 
-#define MEMORY_CARD_STATUS_NOT_READY (-1)
-#define MEMORY_CARD_STATUS_UNCHANGED 0
-#define MEMORY_CARD_STATUS_CHANGED 1
-#define MEMORY_CARD_STATUS_NO_CARD 3
-#define MEMORY_CARD_STATUS_NOT_POCKETSTATION 4
+typedef enum {
+    MEMORY_CARD_STATUS_NOT_READY = -1,
+    MEMORY_CARD_STATUS_UNCHANGED = 0,
+    MEMORY_CARD_STATUS_CHANGED = 1,
+    MEMORY_CARD_STATUS_NO_CARD = 3,
+    MEMORY_CARD_STATUS_NOT_POCKETSTATION = 4
+} MemoryCardStatus;
+
 #define MEMORY_CARD_STATUS_POCKETSTATION 0x10
 
 #define SJIS_DIGIT_ZERO 0x824F // https://en.wikipedia.org/wiki/Shift_JIS
@@ -289,14 +292,14 @@ typedef struct {
     /** 0x2C */ s16 unk2C;
     /** 0x2E */ s16 unk2E;
     /** 0x30 */ s16 unk30;
-    /** 0x32 */ s16 unk32;
+    /** 0x32 */ s16 statusWindowSlide; // fixed point decimal 1.0 = ONE (0x1000)
     /** 0x34 */ s16 unk34;
     /** 0x36 */ s16 unk36;
     /** 0x38 */ s16 unk38;
     /** 0x3A */ u8 unk3A;
     /** 0x3B */ u8 unk3B;
     /** 0x3C */ u8 unk3C;
-    /** 0x3D */ u8 unk3D;
+    /** 0x3D */ u8 isChocoboWorldConfirmationVisible;
     /** 0x3E */ u8 unk3E;
     /** 0x3F */ s8 unk3F;
     /** 0x40 */ u8 pad40;
@@ -304,8 +307,8 @@ typedef struct {
     /** 0x42 */ u8 unk42;
     /** 0x43 */ u8 pad43;
     /** 0x44 */ u8 unk44;
-    /** 0x45 */ u8 unk45;
-    /** 0x46 */ s8 unk46;
+    /** 0x45 */ u8 enabledMenuEntries;
+    /** 0x46 */ s8 menuCursor;
     /** 0x47 */ s8 unk47;
     /** 0x48 */ u8 unk48;
     /** 0x49 */ u8 unk49;
@@ -317,10 +320,13 @@ typedef struct {
     /** 0x50 */ u8 unk50[4];
     /** 0x54 */ s16 unk54;
     /** 0x56 */ u8 unk56;
-} func_801E7BE8_arg0;
+} ChocoboWorldMenuCtx;
 
-#define FUNC_801E7BE8_UNK45_FLAG_1 (1 << 1)
-#define CHOCOBO_WORLD_FLAG_2 (1 << 2)
+#define CHOCOBO_WORLD_MENU_WORLD (1 << 0)
+#define CHOCOBO_WORLD_MENU_HOME (1 << 1)
+#define CHOCOBO_WORLD_MENU_DO_OVER (1 << 2)
+#define CHOCOBO_WORLD_MENU_HOW_TO_PLAY (1 << 3)
+#define CHOCOBO_WORLD_ID_BOKO_EXISTS (1 << 15)
 
 typedef struct {
     /** 0x00 */ u8 pad0[0x52];
@@ -433,18 +439,19 @@ static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column);
 static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column);
 static s32 SaveMenuUpdate(SaveMenuCtx *ctx);
 static void func_801E7B18(s32 a0);
-static s32 func_801E7A84(func_801E7BE8_arg0 *a0, func_801E7BE8_D_801D1000 *a1);
+static s32 func_801E7A84(ChocoboWorldMenuCtx *a0, func_801E7BE8_D_801D1000 *a1);
 static D_801EBD5C_Entry *func_801E7B40(s32 a0);
-static void func_801E7BE8(func_801E7BE8_arg0 *arg0);
-s32 func_801E760C(func_801E7BE8_arg0 *);
-s32 func_801E76C4(func_801E7BE8_arg0 *, func_801E7BE8_D_801D1000 *);
+static void func_801E7BE8(ChocoboWorldMenuCtx *arg0);
+static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx);
+s32 func_801E76C4(ChocoboWorldMenuCtx *, func_801E7BE8_D_801D1000 *);
 void func_801E7830(func_801E7BE8_D_801D1000 *);
-void func_801E7938(func_801E7BE8_arg0 *, s32, s32);
-s32 func_801E79CC(func_801E7BE8_arg0 *, func_801E7BE8_D_801D1000 *);
-void func_801E7B5C(func_801E7BE8_arg0 *);
+void func_801E7938(ChocoboWorldMenuCtx *, s32, s32);
+s32 func_801E79CC(ChocoboWorldMenuCtx *, func_801E7BE8_D_801D1000 *);
+void func_801E7B5C(ChocoboWorldMenuCtx *);
 s32 func_801EAE98(s32);
 s32 func_801EB00C(s32, s32, s32, s32);
 s32 func_801EB054(s32, s32);
+s32 CalculateBokoIdRank(s32 value);
 
 static SaveBlockHeader *GetSaveBlockHeader(s32 block) {
     return &SAVE_BLOCK_HEADERS[block];
@@ -839,7 +846,7 @@ dispatch:
         func_801EAE74();
         break;
     case SAVE_MENU_MEMORY_CARD_SELECT_FADE_IN:
-        ctx->layout = 1;
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
         ctx->brightness += 0x199;
         PollMemoryCardSlots(ctx);
         ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
@@ -857,7 +864,7 @@ dispatch:
             func_801F1DB0(0);
         }
         ctx->pollPort = memoryCardPort(0);
-        ctx->layout = 0;
+        ctx->layout = SAVE_MENU_LAYOUT_TITLE;
         ctx->titleCursor = one;
         initCardDataBlock();
         func_801EAE74();
@@ -932,7 +939,7 @@ dispatch:
         break;
     case SAVE_MENU_MEMORY_CARD_SELECT_ENTER:
         ctx->pollPort = memoryCardPort(0);
-        ctx->layout = 1;
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
         ctx->showProgress = 0;
         ctx->savedPopupTimer = 0;
         initCardDataBlock();
@@ -942,7 +949,7 @@ dispatch:
         break;
     case SAVE_MENU_MEMORY_CARD_CHECK_FAILED:
         sendSpuCommand(5);
-        ctx->layout = 3;
+        ctx->layout = SAVE_MENU_LAYOUT_CHECK_FAILED;
         ctx->showProgress = 0;
         ctx->timer = 60;
         ctx->helpMsg = NULL;
@@ -961,7 +968,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET:
-        ctx->layout = 1;
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
         ctx->cardStatus[ctx->selectedCard] = MEMORY_CARD_STATUS_NO_CARD;
         ctx->hasPocketStation[ctx->selectedCard] = 0;
         g_mostRecentSaveBlock[ctx->selectedCard] = 0;
@@ -1054,7 +1061,7 @@ dispatch:
         DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
     case SAVE_MENU_LIST_OPEN:
-        ctx->layout = 2;
+        ctx->layout = SAVE_MENU_LAYOUT_READING_LIST;
         ctx->scanBlock = 0;
         ctx->readRetries = 0;
         slotStatus = ctx->cardStatus[ctx->selectedCard];
@@ -1367,7 +1374,7 @@ dispatch:
         state = SAVE_MENU_LIST_SHOW;
         goto dispatch;
     case SAVE_MENU_LIST_SHOW:
-        ctx->layout = 5;
+        ctx->layout = SAVE_MENU_LAYOUT_LIST;
         if (ctx->isLoading == 0) {
             ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHOOSE_BLOCK_TO_SAVE);
         } else {
@@ -1579,14 +1586,14 @@ dispatch:
     case SAVE_MENU_NO_EMPTY_BLOCKS:
         sendSpuCommand(5);
         initCardDataBlock();
-        ctx->layout = 0xA;
+        ctx->layout = SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS;
         ctx->timer = 300;
         *stepPtr = SAVE_MENU_MESSAGE_WAIT;
         break;
     case SAVE_MENU_NO_SAVE_DATA:
         sendSpuCommand(5);
         initCardDataBlock();
-        ctx->layout = 0xB;
+        ctx->layout = SAVE_MENU_LAYOUT_NO_SAVE_DATA;
         ctx->timer = 300;
         *stepPtr = SAVE_MENU_MESSAGE_WAIT;
         break;
@@ -1614,7 +1621,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_OVERWRITE_OPEN:
-        ctx->layout = 4;
+        ctx->layout = SAVE_MENU_LAYOUT_OVERWRITE_PROMPT;
         ctx->yesNoCursor = 1;
         func_801F728C(GetSaveMenuLabel(SAVE_TEXT_OVERWRITE), 0x54);
         initCardDataBlock();
@@ -1626,7 +1633,7 @@ dispatch:
             if (poll10 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 4) {
-                    ctx->layout = 5;
+                    ctx->layout = SAVE_MENU_LAYOUT_LIST;
                     state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
@@ -1663,7 +1670,7 @@ dispatch:
                 goto dispatch;
             }
         }
-        ctx->layout = 7;
+        ctx->layout = SAVE_MENU_LAYOUT_SAVING;
         ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_SAVING);
         *stepPtr = SAVE_MENU_UNK_37;
         break;
@@ -1823,17 +1830,17 @@ dispatch:
     case SAVE_MENU_SAVE_FAILED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 9;
+        ctx->layout = SAVE_MENU_LAYOUT_SAVE_FAILED;
         *stepPtr = SAVE_MENU_UNK_44;
         break;
     case SAVE_MENU_SAVE_NO_ROOM:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xA;
+        ctx->layout = SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS;
         *stepPtr = SAVE_MENU_UNK_44;
         break;
     case SAVE_MENU_LOAD_OPEN:
-        ctx->layout = 6;
+        ctx->layout = SAVE_MENU_LAYOUT_LOADING;
         ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_LOADING);
         ctx->showProgress = 1;
         ctx->progress = 0;
@@ -1887,9 +1894,9 @@ dispatch:
         // The first compare uses the raw return value, the second the narrowed one.
         if (checksum == save->state.checksum && (u16)checksum == save->checksum) {
             sum0 = save->state.mainData.playTimeSeconds;
-            sum1 = (u16)save->state.mainData.fieldCDC + sum0;
+            sum1 = (u16)save->state.mainData.battlesWon + sum0;
             partial = save->state.saveCount + sum1;
-            D_80083792[0] = partial + save->state.mainData.fieldCE0 + save->state.mainData.fieldCE2;
+            D_80083792[0] = partial + save->state.mainData.battlesLost + save->state.mainData.battlesEscaped;
             ctx->progress = ONE;
             btlMemcpyForward((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)&g_gameState, 0x13A4);
             recalcPartyStats();
@@ -1907,18 +1914,18 @@ dispatch:
     case SAVE_MENU_LOAD_READ_FAILED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xC;
+        ctx->layout = SAVE_MENU_LAYOUT_LOAD_FAILED;
         *stepPtr = SAVE_MENU_UNK_4C;
         break;
     case SAVE_MENU_LOAD_DAMAGED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xD;
+        ctx->layout = SAVE_MENU_LAYOUT_SAVE_DAMAGED;
         *stepPtr = SAVE_MENU_UNK_4C;
         break;
     case SAVE_MENU_FORMAT_PROMPT_OPEN:
         func_801F728C(GetSaveMenuLabel(SAVE_TEXT_FORMAT_SLOT_1 + ctx->selectedCard), 0x42);
-        ctx->layout = 8;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMAT_PROMPT;
         ctx->yesNoCursor = 1;
         initCardDataBlock();
         *stepPtr = SAVE_MENU_UNK_26;
@@ -1953,7 +1960,7 @@ dispatch:
         break;
     case SAVE_MENU_UNK_29:
         ctx->helpMsg = NULL;
-        ctx->layout = 0xF;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMATTING;
         *stepPtr = SAVE_MENU_UNK_2A;
         break;
     case SAVE_MENU_UNK_2A:
@@ -1969,7 +1976,7 @@ dispatch:
         *stepPtr = SAVE_MENU_FORMAT_FAILED;
         break;
     case SAVE_MENU_FORMAT_OK:
-        ctx->layout = 0x11;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMATTING_COMPLETE;
         ctx->timer = 60;
         playSoundEffect(0x10);
         initCardDataBlock();
@@ -2000,7 +2007,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_FORMAT_FAILED:
-        ctx->layout = 0x10;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMAT_FAILED;
         sendSpuCommand(5);
         *stepPtr = SAVE_MENU_UNK_2F;
         break;
@@ -2016,7 +2023,7 @@ dispatch:
     case SAVE_MENU_CHOCOBO_CHANGED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xE;
+        ctx->layout = SAVE_MENU_LAYOUT_CHOCOBO_WORLD_CHANGED;
         initCardDataBlock();
         func_801EAE74();
         *stepPtr = SAVE_MENU_CHOCOBO_CHANGED_WAIT;
@@ -2783,7 +2790,7 @@ void OpenSaveMenu(s32 unused) {
     setCdBusyFlag();
     ctx->showChocoboColumn = 0;
     if (ctx != NULL) {
-        if (func_801EFFB8() != 0x18 && (getChocoboWorldPtr()->flags & CHOCOBO_FLAG_ENABLED)) {
+        if (func_801EFFB8() != 0x18 && (GetChocoboWorldData()->flags & CHOCOBO_WORLD_BOKO_ACQUIRED)) {
             ctx->showChocoboColumn = 1;
         }
         InitSaveMenuContext(unused, ctx);
@@ -2892,67 +2899,56 @@ static s32 GetPocketStationCardStatus(s32 cardStatus) {
     return cardStatus & ~MEMORY_CARD_STATUS_POCKETSTATION;
 }
 
-/**
- * @brief Compute XOR checksum from game state fields.
- *
- * XORs three values from the g_gameState region (at offsets 0xCD0, 0xB0C,
- * and 0xCDC with the latter shifted left 16), then XORs with the result
- * of GetPocketStationSerialNumber.
- *
- * @return XOR checksum value.
- */
-s32 func_801E7550(void) {
+static s32 CalculateChocoboWorldPairingId(void) {
     s32 result;
 
-    result = g_gameState.mainData.playTimeSeconds ^ g_gameState.mainData.party.gil ^ (g_gameState.mainData.fieldCDC << 0x10);
+    result = g_gameState.mainData.playTimeSeconds ^ g_gameState.mainData.party.gil ^ (g_gameState.mainData.battlesWon << 16);
     return result ^ GetPocketStationSerialNumber();
 }
 
-/**
- * @brief Compute and store save data checksum fields.
- *
- * Gets save data pointer, checks bit 15 of halfword at offset 0xC.
- * If not set, calls several computation functions and stores results
- * at offsets 0x28 (XOR checksum) and 0x2C (combined checksum byte).
- */
-void func_801E7598(void) {
-    s32 s0;
-    u8 *s1 = (u8 *)getChocoboWorldPtr();
-    if ((*(u16 *)(s1 + 0xC) & 0x8000) == 0) {
+static void CreateBokoIfMissing(void) {
+    s32 sum;
+    ChocoboWorldData *chocoboWorld = GetChocoboWorldData();
+
+    if (!(chocoboWorld->id & CHOCOBO_WORLD_ID_BOKO_EXISTS)) {
         func_801EB928();
         func_801EB890();
-        *(s32 *)(s1 + 0x28) = func_801E7550();
-        s0 = func_801EB0B8();
-        s0 += GetPocketStationSerialNumber();
-        s1[0x2C] = s0;
+        chocoboWorld->associatedSaveId = CalculateChocoboWorldPairingId();
+        sum = func_801EB0B8();
+        sum += GetPocketStationSerialNumber();
+        chocoboWorld->randomTableIndex = sum;
     }
 }
 
-/**
- * @brief Process save menu input and update state flags.
- *
- * Reads a gamepad input byte from s0[0x3C], shifts left 4,
- * passes through func_801EAE98 then GetPocketStationCardStatus. Based on result:
- * - 0: checks flags at s1[0] and updates s0[0x45] with bit manipulation
- * - -1: stores 8 to s0[0x45]
- * - positive: stores result to s0[0x45]
- *
- * @param a0 Save menu context pointer.
- * @return Processed input result.
- */
-/**
- * @brief Process save menu input and update state flags.
- *
- * Reads a gamepad input byte from a0[0x3C], shifts left 4,
- * passes through func_801EAE98 then GetPocketStationCardStatus. Based on result:
- * - 0: checks flags at save data and updates a0[0x45] with bit manipulation
- * - -1: stores 8 to a0[0x45]
- * - positive: stores result to a0[0x45]
- *
- * @param a0 Save menu context pointer.
- * @return Processed input result.
- */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E760C); /* 0xB8 */
+static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx) {
+    ChocoboWorldMenuCtx *task;
+    ChocoboWorldData *cw;
+    s32 result;
+
+    task = ctx; // matching hack
+    cw = GetChocoboWorldData();
+    result = memoryCardPort(task->unk3C);
+    result = func_801EAE98(result);
+    result = GetPocketStationCardStatus(result);
+    switch (result) {
+    case MEMORY_CARD_STATUS_UNCHANGED:
+        if (cw->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
+            if (cw->flags & CHOCOBO_WORLD_BOKO_AWAY) {
+                task->enabledMenuEntries = (task->enabledMenuEntries | CHOCOBO_WORLD_MENU_HOME | CHOCOBO_WORLD_MENU_DO_OVER) & ~CHOCOBO_WORLD_MENU_WORLD;
+            } else {
+                task->enabledMenuEntries = (task->enabledMenuEntries | CHOCOBO_WORLD_MENU_WORLD | CHOCOBO_WORLD_MENU_DO_OVER) & ~CHOCOBO_WORLD_MENU_HOME;
+            }
+        }
+        break;
+    case MEMORY_CARD_STATUS_NOT_READY:
+        break;
+    case MEMORY_CARD_STATUS_CHANGED:
+    default:
+        task->enabledMenuEntries = CHOCOBO_WORLD_MENU_HOW_TO_PLAY;
+        break;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E76C4); /* 0x16C */
 
@@ -2961,12 +2957,12 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E7830); /* 0xCC */
 /**
  * @brief Initialize save data structure with checksum and set active flag.
  *
- * Calls getChocoboWorldPtr to get the save data pointer, then GetPocketStationSerialNumber to
+ * Calls GetChocoboWorldData to get the save data pointer, then GetPocketStationSerialNumber to
  * compute a checksum/value which is stored at offset 0x14. Sets bit 0x2
  * in the flags byte at offset 0x0.
  */
 void func_801E78FC(void) {
-    u8 *s0 = (u8 *)getChocoboWorldPtr();
+    u8 *s0 = (u8 *)GetChocoboWorldData();
     s32 v0 = GetPocketStationSerialNumber();
     *(s32 *)(s0 + 0x14) = v0;
     s0[0] |= 2;
@@ -2987,7 +2983,7 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E79CC); /* 0xB8 */
  * @param a1 Second parameter for func_8004F200.
  * @return Card data result, or 2 if successful.
  */
-static s32 func_801E7A84(func_801E7BE8_arg0 *a0, func_801E7BE8_D_801D1000 *a1) {
+static s32 func_801E7A84(ChocoboWorldMenuCtx *a0, func_801E7BE8_D_801D1000 *a1) {
     s32 s0 = 0;
     s32 result;
 
@@ -3048,7 +3044,7 @@ static D_801EBD5C_Entry *func_801E7B40(s32 a0) {
  */
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801E7B5C); /* 0x8C */
 
-static void func_801E7BE8(func_801E7BE8_arg0 *arg0) {
+static void func_801E7BE8(ChocoboWorldMenuCtx *arg0) {
     u16 temp_fp;
     u16 temp_s2;
     u16 var_v0;
@@ -3161,7 +3157,7 @@ loop_1:
         playSoundEffect(0x10);
         arg0->unk3F = 0;
         func_801F728C(GetChocoboWorldLabel(1), 0x46);
-        arg0->unk3D = 1;
+        arg0->isChocoboWorldConfirmationVisible = 1;
         loadOverlayWithTimCallback(0xB4, 0x801D3000);
         D_801EC2F4 = 1;
         arg0->unk44 = 0;
@@ -3183,7 +3179,7 @@ loop_1:
         func_801F6F88(arg0->unk3F);
         if (temp_s2 & PADRdown) {
             sendSpuCommand(2);
-            arg0->unk3D = 0;
+            arg0->isChocoboWorldConfirmationVisible = 0;
             if (arg0->unk3F != 0) {
                 *temp_s6 = 0x46;
             } else {
@@ -3235,7 +3231,7 @@ loop_1:
         func_801EAE74();
         arg0->unk3F = 1;
         func_801F728C(text, 0x37);
-        arg0->unk3D = 1;
+        arg0->isChocoboWorldConfirmationVisible = 1;
         *temp_s6 = 0xD;
     }
     case 0xD: {
@@ -3252,7 +3248,7 @@ loop_1:
         func_801F6F88(arg0->unk3F);
         if (temp_s2 & PADRdown) {
             sendSpuCommand(2);
-            arg0->unk3D = 0;
+            arg0->isChocoboWorldConfirmationVisible = 0;
             if (arg0->unk3F != 0) {
                 *temp_s6 = 0x46;
             } else {
@@ -3546,7 +3542,7 @@ loop_1:
             var_s0 = 0x38;
         }
         func_801F728C(text, var_s0);
-        arg0->unk3D = 1;
+        arg0->isChocoboWorldConfirmationVisible = 1;
         *temp_s6 = 0x22;
         break;
     }
@@ -3564,7 +3560,7 @@ loop_1:
         func_801F6F88(arg0->unk3F);
         if (temp_s2 & PADRdown) {
             sendSpuCommand(2);
-            arg0->unk3D = 0;
+            arg0->isChocoboWorldConfirmationVisible = 0;
             if (arg0->unk3F != 0) {
                 *temp_s6 = 0x46;
             } else {
@@ -3609,10 +3605,10 @@ loop_1:
         break;
     }
     case 0x24:
-        func_801E7598();
+        CreateBokoIfMissing();
         func_801EAE74();
-        arg0->unk32 = 0x1000;
-        arg0->unk45 = 8;
+        arg0->statusWindowSlide = 0x1000;
+        arg0->enabledMenuEntries = 8;
         *temp_s6 = 0x25;
         break;
     case 0x25:
@@ -3622,29 +3618,29 @@ loop_1:
         }
         break;
     case 0x26:
-        arg0->unk32 -= 0xAA;
-        func_801E760C(arg0);
-        if (arg0->unk45 & FUNC_801E7BE8_UNK45_FLAG_1) {
-            arg0->unk46 = 1;
+        arg0->statusWindowSlide -= 0xAA;
+        UpdateChocoboWorldMenuEntries(arg0);
+        if (arg0->enabledMenuEntries & CHOCOBO_WORLD_MENU_HOME) {
+            arg0->menuCursor = 1;
         } else {
-            arg0->unk46 = 0;
+            arg0->menuCursor = 0;
         }
-        if (arg0->unk32 <= 0) {
-            arg0->unk32 = 0;
+        if (arg0->statusWindowSlide <= 0) {
+            arg0->statusWindowSlide = 0;
             *temp_s6 = 0x27;
         }
-        func_801E7938(arg0, 1, arg0->unk46);
+        func_801E7938(arg0, 1, arg0->menuCursor);
         break;
     case 0x27: {
         s32 temp_s0;
 
         arg0->unk56 = 0;
-        arg0->unk46 = func_801F6768(temp_fp, 4, arg0->unk46);
-        func_801E7938(arg0, 1, arg0->unk46);
-        temp_s0 = func_801E760C(arg0);
-        arg0->unk20 = GetChocoboWorldHelpText(D_801EBD4C[arg0->unk46]);
+        arg0->menuCursor = func_801F6768(temp_fp, 4, arg0->menuCursor);
+        func_801E7938(arg0, 1, arg0->menuCursor);
+        temp_s0 = UpdateChocoboWorldMenuEntries(arg0);
+        arg0->unk20 = GetChocoboWorldHelpText(D_801EBD4C[arg0->menuCursor]);
         if (temp_s0 == 1) {
-            arg0->unk32 = 0x1000;
+            arg0->statusWindowSlide = 0x1000;
             *temp_s6 = 2;
             break;
         }
@@ -3653,8 +3649,8 @@ loop_1:
             *temp_s6 = 0x46;
         }
         if (temp_s2 & PADRdown) {
-            if ((arg0->unk45 >> arg0->unk46) & 1) {
-                switch (arg0->unk46) {
+            if ((arg0->enabledMenuEntries >> arg0->menuCursor) & 1) {
+                switch (arg0->menuCursor) {
                 case 0:
                     var_v0 = 0x28;
                     goto loop_1;
@@ -3748,7 +3744,7 @@ loop_1:
 
         arg0->unk56 = 0;
         func_801E7830((func_801E7BE8_D_801D1000 *)0x801D1000);
-        temp_s0 = func_801E7550();
+        temp_s0 = CalculateChocoboWorldPairingId();
         ((func_801E7BE8_D_801D1000 *)0x801D1000)->unk28 = temp_s0;
         if (func_801E7A84(arg0, (func_801E7BE8_D_801D1000 *)0x801D1000) != 0) {
             func_801EAE74();
@@ -3759,8 +3755,8 @@ loop_1:
         } else {
             SetChocoboWorldChanged();
             func_801E78FC();
-            func_801E760C(arg0);
-            ((ChocoboWorldData *)getChocoboWorldPtr())->associatedSaveId = temp_s0;
+            UpdateChocoboWorldMenuEntries(arg0);
+            ((ChocoboWorldData *)GetChocoboWorldData())->associatedSaveId = temp_s0;
             *temp_s6 = 0x2C;
         }
         break;
@@ -3773,7 +3769,7 @@ loop_1:
         s32 temp_s0;
         func_801E7BE8_D_801D1000 *var_s1;
 
-        func_801E7938(arg0, 1, arg0->unk46);
+        func_801E7938(arg0, 1, arg0->menuCursor);
         var_s1 = (func_801E7BE8_D_801D1000 *)0x801D1000;
         temp_s0 = func_801E79CC(arg0, var_s1);
         arg0->unk24 = GetChocoboWorldLabel(0xC);
@@ -3783,7 +3779,7 @@ loop_1:
             } else {
                 var_s1->unkE = 3;
                 if (func_801E7A84(arg0, var_s1) == 0) {
-                    var_s1->unk28 = func_801E7550();
+                    var_s1->unk28 = CalculateChocoboWorldPairingId();
                     var_s1->unkE = 0;
                     SetChocoboWorldChanged();
                     *temp_s6 = 0x2E;
@@ -3807,8 +3803,8 @@ loop_1:
         s32 var_s0;
         s32 var_s1_2;
 
-        sp14C = (ChocoboWorldData *)getChocoboWorldPtr();
-        func_801E7938(arg0, 1, arg0->unk46);
+        sp14C = (ChocoboWorldData *)GetChocoboWorldData();
+        func_801E7938(arg0, 1, arg0->menuCursor);
         var_s5 = (u8 *)0x801D3000;
         for (var_s0 = 0; var_s0 < 0xC7; var_s0++) {
             *var_s5 = 0;
@@ -3843,7 +3839,7 @@ loop_1:
                     if (var_s0 == 0x64) {
                         setFieldFlag(0x7B);
                     }
-                    if (var_s0 == 0x41 && !(sp14C->flags & CHOCOBO_WORLD_FLAG_2)) {
+                    if (var_s0 == 0x41 && !(sp14C->flags & CHOCOBO_WORLD_MINIMOG_FOUND)) {
                         var_s0 = 0x6E;
                     }
                     *var_s1 = var_s0;
@@ -3863,11 +3859,11 @@ loop_1:
         arg0->unk20 = GetChocoboWorldLabel(0x12);
         arg0->unk3A = 0;
         arg0->unk34 = 0x1000;
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         *temp_s6 = 0x30;
     case 0x30:
-        func_801E7938(arg0, 0, arg0->unk46);
-        func_801E760C(arg0);
+        func_801E7938(arg0, 0, arg0->menuCursor);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk34 -= 0xAA;
         if (arg0->unk34 <= 0) {
             arg0->unk34 = 0;
@@ -3875,13 +3871,13 @@ loop_1:
         }
         break;
     case 0x31:
-        func_801E760C(arg0);
-        func_801E7938(arg0, 0, arg0->unk46);
+        UpdateChocoboWorldMenuEntries(arg0);
+        func_801E7938(arg0, 0, arg0->menuCursor);
         *temp_s6 = 0x32;
         break;
     case 0x32:
-        func_801E760C(arg0);
-        func_801E7938(arg0, 0, arg0->unk46);
+        UpdateChocoboWorldMenuEntries(arg0);
+        func_801E7938(arg0, 0, arg0->menuCursor);
         if (temp_s2 & PADRdown) {
             sendSpuCommand(8);
             if ((arg0->unk3A + 1) * 11 >= arg0->unk48) {
@@ -3895,7 +3891,7 @@ loop_1:
         }
         break;
     case 0x33:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk38 -= 0x199;
         if (arg0->unk38 <= 0) {
             arg0->unk38 = 0;
@@ -3906,7 +3902,7 @@ loop_1:
             var_v0 = 0x32;
             goto loop_1;
         }
-        func_801E7938(arg0, 0, arg0->unk46);
+        func_801E7938(arg0, 0, arg0->menuCursor);
         break;
     case 0x34: {
         u8 temp_a0;
@@ -3923,13 +3919,13 @@ loop_1:
             var_s0++;
             addItemToInventory(temp_a0, temp_a1);
         }
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         func_801F6888();
         *temp_s6 = 0x35;
     }
     case 0x35:
-        func_801E7938(arg0, 0, arg0->unk46);
-        func_801E760C(arg0);
+        func_801E7938(arg0, 0, arg0->menuCursor);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk34 += 0xAA;
         if (arg0->unk34 >= 0x1000) {
             arg0->unk34 = 0x1000;
@@ -3939,21 +3935,21 @@ loop_1:
     case 0x36:
         arg0->unk4F = 0;
         *temp_s6 = 0x37;
-        func_801E7938(arg0, 1, arg0->unk46);
+        func_801E7938(arg0, 1, arg0->menuCursor);
         break;
     case 0x37:
         func_801E7B18(func_801E7B40(D_801EBD3C[arg0->unk4F])->unk17);
         D_801EC2F4 = 1;
         *temp_s6 = 0x38;
     case 0x38:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk36 -= 0x199;
         if (arg0->unk36 <= 0) {
             arg0->unk36 = 0;
             arg0->unk4B = D_801EBD3C[arg0->unk4F];
             *temp_s6 = 0x39;
         }
-        func_801E7938(arg0, 1, arg0->unk46);
+        func_801E7938(arg0, 1, arg0->menuCursor);
         break;
     case 0x39:
         if (pollCdReadStatus() == 0) {
@@ -3967,7 +3963,7 @@ loop_1:
         *temp_s6 = 0x3B;
         break;
     case 0x3B:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk2E += 0x199;
         if (arg0->unk2E >= 0x1000) {
             arg0->unk2E = 0x1000;
@@ -3981,7 +3977,7 @@ loop_1:
 
         temp_s0 = arg0->unk4F;
         arg0->unk4F = func_801F6800(temp_fp, arg0->unk4E, temp_s0);
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         if (arg0->unk4F != temp_s0) {
             *temp_s6 = 0x3E;
         }
@@ -3996,7 +3992,7 @@ loop_1:
         *temp_s6 = 0x3F;
         break;
     case 0x3F:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk2E -= 0x199;
         if (arg0->unk2E <= 0) {
             arg0->unk2E = 0;
@@ -4005,7 +4001,7 @@ loop_1:
         }
         break;
     case 0x40:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         if (pollCdReadStatus() == 0) {
             *temp_s6 = 0x3A;
         }
@@ -4014,7 +4010,7 @@ loop_1:
         loadSubOverlay(9, 0x801D5000);
         *temp_s6 = 0x42;
     case 0x42:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk2E -= 0x199;
         if (arg0->unk2E <= 0) {
             arg0->unk2E = 0;
@@ -4022,18 +4018,18 @@ loop_1:
         }
         break;
     case 0x43:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk41 = 0;
         *temp_s6 = 0x44;
         break;
     case 0x44:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         if (pollCdReadStatus() == 0) {
             loadTimImage((u8 *)0x801D5000);
             D_801EC2F4 = 0;
             arg0->unk20 = GetChocoboWorldHelpText(D_801EBD3C[arg0->unk4F]);
-            if (arg0->unk45 == 8) {
-                arg0->unk32 = 0x1000;
+            if (arg0->enabledMenuEntries == 8) {
+                arg0->statusWindowSlide = 0x1000;
                 arg0->unk36 = 0x1000;
                 arg0->unk4A = 1;
                 *temp_s6 = 2;
@@ -4043,16 +4039,16 @@ loop_1:
         }
         break;
     case 0x45:
-        func_801E760C(arg0);
+        UpdateChocoboWorldMenuEntries(arg0);
         arg0->unk36 += 0x199;
         if (arg0->unk36 >= 0x1000) {
             arg0->unk36 = 0x1000;
             *temp_s6 = 0x27;
         }
-        func_801E7938(arg0, 1, arg0->unk46);
+        func_801E7938(arg0, 1, arg0->menuCursor);
         break;
     case 0x46:
-        arg0->unk3D = 0;
+        arg0->isChocoboWorldConfirmationVisible = 0;
         sndSeqPlayPan7bit(D_801EC2F8, 0, 0x10, 0);
         func_801EAE4C();
         if (D_801EC2F4 != 0) {
@@ -4061,7 +4057,7 @@ loop_1:
         }
         *temp_s6 = 0x47;
         if (arg0->unk36 != 0) {
-            func_801E7938(arg0, 1, arg0->unk46);
+            func_801E7938(arg0, 1, arg0->menuCursor);
         }
         break;
     case 0x47:
@@ -4074,12 +4070,12 @@ loop_1:
             func_801F0BB0();
         }
         if (arg0->unk36 != 0) {
-            func_801E7938(arg0, 1, arg0->unk46);
+            func_801E7938(arg0, 1, arg0->menuCursor);
         }
         break;
     case 0x48:
         arg0->unk3F = 1;
-        arg0->unk3D = 1;
+        arg0->isChocoboWorldConfirmationVisible = 1;
         func_801EAE74();
         *temp_s6 = 0x49;
         break;
@@ -4087,18 +4083,18 @@ loop_1:
         s32 temp_v0;
 
         if ((temp_v0 = GetPocketStationCardStatus(func_801EAE98(arg0->unk3C << 4))) >= 2 || temp_v0 < -1) {
-            arg0->unk3D = 0;
+            arg0->isChocoboWorldConfirmationVisible = 0;
             *temp_s6 = arg0->unk1A;
             break;
         }
         arg0->unk3F = func_801F6768(temp_fp, 2, arg0->unk3F);
         if (temp_s2 & PADRup) {
             sendSpuCommand(3);
-            arg0->unk3D = 0;
+            arg0->isChocoboWorldConfirmationVisible = 0;
             *temp_s6 = arg0->unk18;
         } else if (temp_s2 & PADRdown) {
             sendSpuCommand(2);
-            arg0->unk3D = 0;
+            arg0->isChocoboWorldConfirmationVisible = 0;
             if (arg0->unk3F != 0) {
                 *temp_s6 = arg0->unk18;
             } else {
@@ -4110,7 +4106,7 @@ loop_1:
         break;
     }
     case 0x4A:
-        arg0->unk3D = 0;
+        arg0->isChocoboWorldConfirmationVisible = 0;
         arg0->unk30 = 0x258;
         func_801EAE74();
         arg0->unk47 = 0;
@@ -4119,7 +4115,7 @@ loop_1:
     case 0x4B: {
         s32 temp_v0;
 
-        temp_v0 = func_801E760C(arg0);
+        temp_v0 = UpdateChocoboWorldMenuEntries(arg0);
         if (temp_v0 != -1) {
             if (temp_v0 == 1) {
                 arg0->unk47 = 1;
@@ -4136,7 +4132,7 @@ loop_1:
         if (arg0->unk30 <= 0) {
             arg0->unk30 = 0;
             if (arg0->unk47 != 0) {
-                arg0->unk32 = 0x1000;
+                arg0->statusWindowSlide = 0x1000;
                 arg0->unk34 = 0x1000;
                 *temp_s6 = arg0->unk18;
             } else {
@@ -4479,7 +4475,7 @@ s32 func_801EB2E4(void) {
     return (buf[7] << 8) + (buf[8] << 4) + buf[9];
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB334); /* 0xD4 */
+INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", CalculateBokoIdRank); /* 0xD4 */
 
 /**
  * @brief Look up save icon display value from table.
@@ -4565,11 +4561,11 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB768); /* 0xE8 */
 /**
  * @brief Update save data byte at offset 3 based on bytes at offsets 1 and 6.
  *
- * Gets save data pointer via getChocoboWorldPtr, refreshes via func_801EB6B4,
+ * Gets save data pointer via GetChocoboWorldData, refreshes via func_801EB6B4,
  * then computes a new value from bytes at offsets 1 and 6 using func_801EB408.
  */
 void func_801EB850(void) {
-    u8 *s0 = (u8 *)getChocoboWorldPtr();
+    u8 *s0 = (u8 *)GetChocoboWorldData();
     func_801EB6B4();
     s0[3] = func_801EB408(s0[1], s0[6]);
 }
@@ -4588,12 +4584,12 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB890); /* 0x98 */
  * @brief Initialize save data structure with default values.
  *
  * Gets save data pointer, computes initial color and timing values
- * via func_801EB2E4, func_801EB334, func_801EB408, func_801EB458.
+ * via func_801EB2E4, CalculateBokoIdRank, func_801EB408, func_801EB458.
  * Sets various flag bytes and clears timing fields.
  */
 void func_801EB928(void) {
     s32 s0 = 1;
-    u8 *s1 = (u8 *)getChocoboWorldPtr();
+    u8 *s1 = (u8 *)GetChocoboWorldData();
     s32 v0;
     s32 a0;
 
@@ -4602,7 +4598,7 @@ void func_801EB928(void) {
     *(u16 *)(s1 + 0xC) = v0;
     a0 = *(u16 *)(s1 + 0xC);
     s1[1] = s0;
-    v0 = func_801EB334(a0);
+    v0 = CalculateBokoIdRank(a0);
     s1[6] = v0;
     v0 = func_801EB408(s1[1], s1[6]);
     s1[3] = v0;

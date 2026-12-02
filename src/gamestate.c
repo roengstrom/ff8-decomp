@@ -413,13 +413,13 @@ void func_80037240(void) {
 
 
 /** @brief Returns a pointer to global g_gameState.chocobo. */
-ChocoboWorldData *getChocoboWorldPtr(void) {
+ChocoboWorldData *GetChocoboWorldData(void) {
     return &g_gameState.chocobo;
 }
 
 
 /** @brief Sets bit 0x1 in the byte at g_gameState.chocobo. */
 void enableChocoboWorld(void) {
-    ChocoboWorldData *p = getChocoboWorldPtr();
-    p->flags |= CHOCOBO_FLAG_ENABLED;
+    ChocoboWorldData *p = GetChocoboWorldData();
+    p->flags |= CHOCOBO_WORLD_BOKO_ACQUIRED;
 }

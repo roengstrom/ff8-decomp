@@ -261,37 +261,58 @@ extern TripleTriadData *getTripleTriadData(void);
  * At g_gameState + 0x1360 (0x800786D8).
  */
 typedef struct {
-    /* 0x00 */ u8 flags;              /**< Flags: bit0=enabled, bit1=in world, bit2=MiniMog found,
-                                           bit3=Demon King defeated, bit4=Koko kidnapped,
-                                           bit5=Hurry!, bit6=Koko met, bit7=Event Wait off. */
-    /* 0x01 */ u8 level;              /**< Boko's level. */
-    /* 0x02 */ u8 currentHp;          /**< Boko's current HP. */
-    /* 0x03 */ u8 maxHp;              /**< Boko's max HP. */
-    /* 0x04 */ u16 weapon;            /**< Weapon bitfield (4 bits per weapon). */
-    /* 0x06 */ u8 rank;               /**< Boko's rank. */
-    /* 0x07 */ u8 move;               /**< Move type (1-6). */
-    /* 0x08 */ u32 saveCount;         /**< Chocobo World save count. */
-    /* 0x0C */ u16 idRelated;         /**< Unknown ID field. */
-    /* 0x0E */ u8 unk0E;
-    /* 0x0F */ u8 unk0F;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ u8 itemClassCounts[4]; /**< Items found per class: A, B, C, D. */
-    /* 0x18 */ u8 unk18[8][2];
-    /* 0x28 */ u32 associatedSaveId;  /**< Associated main save ID. */
-    /* 0x2C */ u8 unk2C;
-    /* 0x2D */ u8 bokoAttack;         /**< Boko attack level (star count bitfield). */
+    /* 0x00 */ u8 flags; // see enum ChocoboWorldFlag
+    /* 0x01 */ u8 bokoLevel;
+    /* 0x02 */ u8 currentHp; // binary coded decimal, i.e. 0x25 = 25 hp, not 37
+    /* 0x03 */ u8 maxHp; // binary coded decimal, i.e. 0x25 = 25 hp, not 37
+    /* 0x04 */ u16 weaponDamageDigits; // four damage values, one per 4 bits. Each hit deals one at random; 0 misses
+    /* 0x06 */ u8 idRank; // value is 0-6, boosts various values. Is based off the id, see CalculateBokoIdRank
+    /* 0x07 */ u8 moveRange; // the MOVE menu setting, 0-5 shown as 1-6: how many cells away Boko turns toward an event
+    /* 0x08 */ u32 saveCount;
+    /* 0x0C */ u16 id; // msb is a flag for whether Boko exists or not in this game
+    /* 0x0E */ u8 bokoLocation; // see enum BokoLocation
+    /* 0x0F */ u8 bokoWalkDirection; // see enum BokoWalkDirection
+    /* 0x10 */ u16 bokoX; // fixed point, 1.0 = 0x400 (one map cell)
+    /* 0x12 */ u16 bokoY; // fixed point, 1.0 = 0x400 (one map cell)
+    /* 0x14 */ u8 itemClassCounts[4];
+    /* 0x18 */ u8 eventCells[8][2]; // 8 (x, y) map cells where Boko meets an event
+    /* 0x28 */ u32 associatedSaveId;
+    /* 0x2C */ u8 randomTableIndex; // Chocobo World's position in its table of random numbers
+    /* 0x2D */ u8 bokoAttack; // 0-3, the stars on Boko's status. See enum BokoAttack
     /* 0x2E */ u8 unk2E;
-    /* 0x2F */ u8 homeWalking;        /**< Home walking distance. */
-    /* 0x30 */ u8 pad30[2]; /**< Unknown. */
-    /* 0x32 */ u16 unk32;
-    /* 0x34 */ u8 pad34[12]; /**< Unknown. */
+    /* 0x2F */ u8 chocoboWorldMode; // the screen Chocobo World resumes on. FF8 sets 7, Boko arriving
+    /* 0x30 */ u8 pad30[2];
+    /* 0x32 */ u16 levelUpGrid; // 3x3 grid, one bit per marked cell. A full row, column or diagonal levels Boko up
+    /* 0x34 */ u8 pad34[12];
 } ChocoboWorldData; /* 0x40 = 64 bytes */
 
-#define CHOCOBO_FLAG_ENABLED 0x1
-#define CHOCOBO_FLAG_IN_WORLD 0x2
-#define CHOCOBO_FLAG_MINIMOG_FOUND 0x4
-#define CHOCOBO_FLAG_DEMON_KING_DEFEATED 0x8
+typedef enum {
+    CHOCOBO_WORLD_BOKO_ACQUIRED = 0x1,
+    CHOCOBO_WORLD_BOKO_AWAY = 0x2,
+    CHOCOBO_WORLD_MINIMOG_FOUND = 0x4,
+    CHOCOBO_WORLD_DEMON_KING_DEFEATED = 0x8
+} ChocoboWorldFlag;
+
+typedef enum {
+    BOKO_LOCATION_HOME = 0,
+    BOKO_LOCATION_SENT = 1,
+    BOKO_LOCATION_IN_WORLD = 2,
+    BOKO_LOCATION_CALLED_HOME = 3
+} BokoLocation;
+
+typedef enum {
+    BOKO_WALK_DIRECTION_RIGHT = 0,
+    BOKO_WALK_DIRECTION_UP = 1,
+    BOKO_WALK_DIRECTION_LEFT = 2,
+    BOKO_WALK_DIRECTION_DOWN = 3
+} BokoWalkDirection;
+
+typedef enum {
+    BOKO_ATTACK_CHOCOFIRE = 0,
+    BOKO_ATTACK_CHOCOFLAME = 1,
+    BOKO_ATTACK_CHOCOMETEOR = 2,
+    BOKO_ATTACK_CHOCOBOCLE = 3
+} BokoAttack;
 
 /* ======================================================================== */
 /* Full Game State Layout                                                   */
@@ -331,9 +352,9 @@ typedef struct {
     /* 0x1DC */ volatile s32 playTimeSeconds; /**< @c 0xCD0: play time in seconds; @ref VsyncHandler steps it every ~59.8 vsyncs (a second on NTSC). */
     /* 0x1E0 */ volatile s32 countdownTimer; /**< @c 0xCD4: countdown in seconds. Set/get by field event opcodes, decremented by @ref VsyncHandler at the play time's rate while nonzero; drawn as MM:SS through @c g_engine.countdown. */
     /* 0x1E4 */ u8           pad1E4[0x04];
-    /* 0x1E8 */ s32          fieldCDC;                     /**< Snapshotted by @c func_800BFBBC into @c FieldVars.field14. */
-    /* 0x1EC */ u16          fieldCE0;                     /**< Snapshotted by @c func_800BFBBC into @c FieldVars.field18. */
-    /* 0x1EE */ u16          fieldCE2;                     /**< Snapshotted by @c func_800BFBBC into @c FieldVars.field1A. */
+    /* 0x1E8 */ s32 battlesWon;
+    /* 0x1EC */ u16 battlesLost;
+    /* 0x1EE */ u16 battlesEscaped;
     /* 0x1F0 */ u8           pad1F0[0x20];                 /**< Battle vars / misc (continued). */
     /* 0x210 */ u32          array210[2];
     /* 0x218 */ u32          array[1];                      /* used in func_8009F52C */
@@ -482,7 +503,7 @@ extern void setPartyLeader(s32 charId);
 extern u32 func_80036EC0(void);
 
 extern void func_800370AC(s32 arg0);
-extern ChocoboWorldData *getChocoboWorldPtr(void);
+extern ChocoboWorldData *GetChocoboWorldData(void);
 extern void enableChocoboWorld(void);
 
 #endif /* GAMESTATE_H */
