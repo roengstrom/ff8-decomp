@@ -9,7 +9,49 @@ extern void *func_801A13B4(u16);
 extern void *func_800B3698(s32);
 
 
-__asm__(".globl func_801A0000\nfunc_801A0000:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0xAFBF0014\n\t.word 0x0C009B3C\n\t.word 0x00808021\n\t.word 0x3C02801B\n\t.word 0x24421668\n\t.word 0x3C03801D\n\t.word 0xAC626FAC\n\t.word 0x3C02801C\n\t.word 0x2442E13C\n\t.word 0x02002021\n\t.word 0x24636FAC\n\t.word 0x0C068023\n\t.word 0xAC620004\n\t.word 0x0C06C30F\n\t.word 0x3C10801D\n\t.word 0x0C06C056\n\t.word 0x26106F9C\n\t.word 0x02002021\n\t.word 0x3C05801D\n\t.word 0x24A56F8C\n\t.word 0x24060010\n\t.word 0x0C02CA80\n\t.word 0x24070001\n\t.word 0x02002021\n\t.word 0x3C05801A\n\t.word 0x0C02CAA1\n\t.word 0x24A50BAC\n\t.word 0x02001021\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+extern void func_80026CF0(void);
+extern void func_801A008C(u8 *);
+extern void func_801B0C3C(void);
+extern void func_801B0158(void);
+extern void func_800B2A00(void *, void *, s32, s32);
+extern void *func_800B2A84(void *, s32);
+extern void func_801A0BAC(void);
+extern u8 D_801B1668[];
+extern u8 D_801BE13C[];
+extern s32 D_801D6FAC__a0000 __asm__("D_801D6FAC");
+extern u8 D_801D6F9C[];
+extern u8 D_801D6F8C[];
+
+void *func_801A0000__impl(u8 *arg0) __asm__("func_801A0000");
+void *func_801A0000__impl(u8 *arg0) {
+    register u8 *saved_arg asm("s0");
+    register u8 *arg asm("a0");
+    u8 *ptr;
+    u8 *header;
+    s32 value;
+
+    saved_arg = arg0;
+    func_80026CF0();
+    ptr = D_801B1668;
+    D_801D6FAC__a0000 = (s32)ptr;
+    {
+        register u8 *field asm("v1");
+
+        value = (s32)D_801BE13C;
+        do {
+            arg = saved_arg;
+            field = (u8 *)&D_801D6FAC__a0000;
+            *(s32 *)(field + 4) = value;
+        } while (0);
+    }
+    func_801A008C(arg);
+    func_801B0C3C();
+    header = D_801D6F9C;
+    func_801B0158();
+    func_800B2A00(header, D_801D6F8C, 0x10, 1);
+    func_800B2A84(header, (s32)func_801A0BAC);
+    return header;
+}
 
 void func_801A008C(u8 *arg0) {
     extern void func_801A0184(void), func_801A00DC(void), func_801A0234(void), func_801A0214(void);
