@@ -31896,12 +31896,13 @@
     },
     "func_801AAEF0": {
       "attempt_dirs": [
+        "/tmp/vfy/func_801AAEF0/w1.c",
         "src/effect/effect_075.c",
         "permuter/func_801AAEF0/nearest.c"
       ],
-      "best_verified_diff": 14,
+      "best_verified_diff": 8,
       "copies": 1,
-      "note": "24 words. Shape is settled: dst = D_801D752C + (s16)(D_801D7530+2); if ((u16)(D_801D7514+74) >> 9 == 1) then store (s16)(cur+4) as s16 else store it as u8; D_801D7530 += 6. Both branches need the value loaded through an s32 local, otherwise gcc narrows the load to lhu/lbu instead of lh. permuter/func_801AAEF0/base.c reproduces words 0 and 6-18 exactly; words 0-5 and the tail differ because gcc re-materialises the D_801D7530 himac (lui) for the += 6 instead of keeping the one it built at word 1 for the initial load, so the candidate is 25 words against a 24-word target.",
+      "note": "opcode: dst = D_801D752C + (s16)[script+2]; if (*(u16*)(D_801D7514+74) >> 9 == 1) { *(s16*)dst = (s16)[script+4]; } *(s8*)dst = (s16)[script+4]; D_801D7530 = script + 6. The if-body's store is a separate block that falls through into the byte store, so both stores run when the test holds, and each statement re-reads [script+4] with lh (the store in between kills the CSE). Best so far: 8/24 (w1) - the D_801D7514 address must be materialized inside the condition, not through a local at the top (the binary builds that %hi after the first two loads), and the two value loads must come out as lh, not lhu/lbu.",
       "status": "attempted",
       "words": 24
     },
