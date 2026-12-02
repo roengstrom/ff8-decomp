@@ -1637,7 +1637,46 @@ void func_801A2994(void) {
 
 __asm__(".globl func_801A299C\nfunc_801A299C:\n\t.word 0x27BDFFC0\n\t.word 0x00A01021\n\t.word 0xAFB40028\n\t.word 0x00C0A021\n\t.word 0xAFBF003C\n\t.word 0xAFBE0038\n\t.word 0xAFB70034\n\t.word 0xAFB60030\n\t.word 0xAFB5002C\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0xAFA7004C\n\t.word 0x84960000\n\t.word 0x84970002\n\t.word 0x849E0004\n\t.word 0x84460000\n\t.word 0x84530004\n\t.word 0x8FB50050\n\t.word 0x8FB00054\n\t.word 0x8FB20058\n\t.word 0x84420002\n\t.word 0x02C02021\n\t.word 0x03C02821\n\t.word 0x02603821\n\t.word 0x0C068865\n\t.word 0xAFA20010\n\t.word 0x02002021\n\t.word 0x8FA6004C\n\t.word 0x0C068ACC\n\t.word 0x00402821\n\t.word 0x02E02021\n\t.word 0x03C02821\n\t.word 0x3C11801D\n\t.word 0x8FA60010\n\t.word 0x8E239C9C\n\t.word 0x02603821\n\t.word 0x0C068865\n\t.word 0xAC6200E0\n\t.word 0x02402021\n\t.word 0x8FA6004C\n\t.word 0x0C068ACC\n\t.word 0x00402821\n\t.word 0x8E329C9C\n\t.word 0x00402021\n\t.word 0x0C00FB59\n\t.word 0xAE4400E4\n\t.word 0x02820018\n\t.word 0x265000F0\n\t.word 0x00001812\n\t.word 0x00031B03\n\t.word 0x00771021\n\t.word 0xA6020002\n\t.word 0xA603000A\n\t.word 0x8E229C9C\n\t.word 0x00000000\n\t.word 0x8C5100E0\n\t.word 0x0C00FB8D\n\t.word 0x02202021\n\t.word 0x02820018\n\t.word 0x02202021\n\t.word 0x00001812\n\t.word 0x00031B03\n\t.word 0x007E1021\n\t.word 0xA6020004\n\t.word 0x0C00FB59\n\t.word 0xA603000C\n\t.word 0x02820018\n\t.word 0x00001812\n\t.word 0x00031B03\n\t.word 0x00761021\n\t.word 0xA64200F0\n\t.word 0x86020004\n\t.word 0x00000000\n\t.word 0x0262F023\n\t.word 0x03DE0018\n\t.word 0xA6030008\n\t.word 0x8FA80010\n\t.word 0x86020002\n\t.word 0x00000000\n\t.word 0x0102B823\n\t.word 0x0000B012\n\t.word 0x02D72021\n\t.word 0x0C00FD29\n\t.word 0x009E2021\n\t.word 0x02A2A82A\n\t.word 0x3AA20001\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x194 */
 
-__asm__(".globl func_801A2B30\nfunc_801A2B30:\n\t.word 0x30840FFF\n\t.word 0x30A50FFF\n\t.word 0x00A01821\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A2B50:\n\t.word 0x28420800\n\t.word 0x1440000D\n\t.word 0x00A01821\n\t.word 0x00861023\n\t.word 0x30440FFF\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A2B78:\n\t.word 0x28420800\n\t.word 0x1040000E\n\t.word 0x00000000\n\t.word 0x08068AEE\n\t.word 0x00602021\n\t.L801A2B8C:\n\t.word 0x00861021\n\t.word 0x30440FFF\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A2BA8:\n\t.word 0x28420800\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x00602021\n\t.L801A2BB8:\n\t.word 0x03E00008\n\t.word 0x30820FFF"); /* 0x90 */
+s32 func_801A2B30(s32 arg0, s32 arg1, s32 arg2) {
+    s32 wrapped;
+    s32 mask;
+    s32 diff;
+
+    arg0 &= 0xFFF;
+    arg1 &= 0xFFF;
+    // The mask stays in a variable; writing the literals below emits different code.
+    mask = 0xFFF;
+    wrapped = arg1;
+    // This first difference is overwritten below, but the binary computes it here.
+    diff = wrapped - arg0;
+    if (wrapped < arg0) {
+        wrapped += 0x1000;
+    }
+    diff = wrapped - arg0;
+    wrapped = arg1;
+    if (diff >= 0x800) {
+        arg0 = (arg0 - arg2) & mask;
+        diff = wrapped - arg0;
+        if (wrapped < arg0) {
+            wrapped += 0x1000;
+            diff = wrapped - arg0;
+        }
+        if ((wrapped - arg0) < 0x800) {
+            arg0 = wrapped;
+        }
+    } else {
+        arg0 = (arg0 + arg2) & mask;
+        diff = wrapped - arg0;
+        if (wrapped < arg0) {
+            wrapped += 0x1000;
+            diff = wrapped - arg0;
+        }
+        if ((wrapped - arg0) >= 0x800) {
+            arg0 = wrapped;
+        }
+    }
+    return arg0 & mask;
+}
 
 
 void *func_801A2BC0(void) {
@@ -2309,7 +2348,7 @@ void func_801A546C(s32 arg0, u32 *arg1) {
 }
 
 extern s32 func_801A2194(s32, s32, s32, s32);
-extern s16 func_801A5610(s16, s32, s16);
+extern s32 func_801A5610(s32, s32, s32);
 extern s32 rsin(s16);
 extern s32 rcos(s16);
 
@@ -2344,7 +2383,46 @@ void func_801A54D0(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)b = r + s7;
 }
 
-__asm__(".globl func_801A5610\nfunc_801A5610:\n\t.word 0x30840FFF\n\t.word 0x30A50FFF\n\t.word 0x00A01821\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A5630:\n\t.word 0x28420800\n\t.word 0x1440000D\n\t.word 0x00A01821\n\t.word 0x00861023\n\t.word 0x30440FFF\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A5658:\n\t.word 0x28420800\n\t.word 0x1040000E\n\t.word 0x00000000\n\t.word 0x080695A6\n\t.word 0x00602021\n\t.L801A566C:\n\t.word 0x00861021\n\t.word 0x30440FFF\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A5688:\n\t.word 0x28420800\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x00602021\n\t.L801A5698:\n\t.word 0x03E00008\n\t.word 0x30820FFF"); /* 0x90 */
+s32 func_801A5610(s32 arg0, s32 arg1, s32 arg2) {
+    s32 wrapped;
+    s32 mask;
+    s32 diff;
+
+    arg0 &= 0xFFF;
+    arg1 &= 0xFFF;
+    // The mask stays in a variable; writing the literals below emits different code.
+    mask = 0xFFF;
+    wrapped = arg1;
+    // This first difference is overwritten below, but the binary computes it here.
+    diff = wrapped - arg0;
+    if (wrapped < arg0) {
+        wrapped += 0x1000;
+    }
+    diff = wrapped - arg0;
+    wrapped = arg1;
+    if (diff >= 0x800) {
+        arg0 = (arg0 - arg2) & mask;
+        diff = wrapped - arg0;
+        if (wrapped < arg0) {
+            wrapped += 0x1000;
+            diff = wrapped - arg0;
+        }
+        if ((wrapped - arg0) < 0x800) {
+            arg0 = wrapped;
+        }
+    } else {
+        arg0 = (arg0 + arg2) & mask;
+        diff = wrapped - arg0;
+        if (wrapped < arg0) {
+            wrapped += 0x1000;
+            diff = wrapped - arg0;
+        }
+        if ((wrapped - arg0) >= 0x800) {
+            arg0 = wrapped;
+        }
+    }
+    return arg0 & mask;
+}
 
 typedef struct {
     s16 unk0;

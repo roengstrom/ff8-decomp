@@ -1873,11 +1873,13 @@
       "words": 36
     },
     "func_80195504+func_8019565C+func_8019B760": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_204.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 11,
-      "note": "same code as the already-converted func_80195AAC at src/effect/effect_202.c:2495; that source shape (0xFFF kept in a mask local, first difference computed before the wrap fix, arg1 re-read once before the outer if) compiles byte-exact for these blobs. effect_203 copy converted, 0-diff against the disc; effect_203 has no asm/ovl split so the overlay itself cannot be verified.",
-      "status": "attempted",
+      "note": "all 11 copies converted (effect_203, 204, 206, 219 x2, 221, 229, 250, 253, 254, 255) using the shape at src/effect/effect_202.c:2495: the 0xFFF mask held in a variable, the first difference computed before the wrap fix, and arg1 re-read once before the outer if. Each file was compiled with the project's cpp/cc1/maspsx pipeline; the 36 words match the original blob (branch fields are relocations) and every other function in the file compiles unchanged. These overlays are disc2/3/4 splits that the Makefile does not build, so there is no overlay-level check.",
+      "status": "converted",
       "words": 36
     },
     "func_801955B0+func_801A4944+func_801A4E14": {

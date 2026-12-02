@@ -2327,7 +2327,7 @@ void func_801A4EFC(s32 arg0, u32 *arg1) {
 }
 
 extern s32 func_801A2194(s32, s32, s32, s32);
-extern s16 func_801A50A0(s16, s32, s16);
+extern s32 func_801A50A0(s32, s32, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 
@@ -2362,7 +2362,46 @@ void func_801A4F60(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)b = r + s7;
 }
 
-__asm__(".globl func_801A50A0\nfunc_801A50A0:\n\t.word 0x30840FFF\n\t.word 0x30A50FFF\n\t.word 0x00A01821\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A50C0:\n\t.word 0x28420800\n\t.word 0x1440000D\n\t.word 0x00A01821\n\t.word 0x00861023\n\t.word 0x30440FFF\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A50E8:\n\t.word 0x28420800\n\t.word 0x1040000E\n\t.word 0x00000000\n\t.word 0x0806944A\n\t.word 0x00602021\n\t.L801A50FC:\n\t.word 0x00861021\n\t.word 0x30440FFF\n\t.word 0x0064102A\n\t.word 0x10400003\n\t.word 0x00641023\n\t.word 0x24631000\n\t.word 0x00641023\n\t.L801A5118:\n\t.word 0x28420800\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x00602021\n\t.L801A5128:\n\t.word 0x03E00008\n\t.word 0x30820FFF"); /* 0x90 */
+s32 func_801A50A0(s32 arg0, s32 arg1, s32 arg2) {
+    s32 wrapped;
+    s32 mask;
+    s32 diff;
+
+    arg0 &= 0xFFF;
+    arg1 &= 0xFFF;
+    // The mask stays in a variable; writing the literals below emits different code.
+    mask = 0xFFF;
+    wrapped = arg1;
+    // This first difference is overwritten below, but the binary computes it here.
+    diff = wrapped - arg0;
+    if (wrapped < arg0) {
+        wrapped += 0x1000;
+    }
+    diff = wrapped - arg0;
+    wrapped = arg1;
+    if (diff >= 0x800) {
+        arg0 = (arg0 - arg2) & mask;
+        diff = wrapped - arg0;
+        if (wrapped < arg0) {
+            wrapped += 0x1000;
+            diff = wrapped - arg0;
+        }
+        if ((wrapped - arg0) < 0x800) {
+            arg0 = wrapped;
+        }
+    } else {
+        arg0 = (arg0 + arg2) & mask;
+        diff = wrapped - arg0;
+        if (wrapped < arg0) {
+            wrapped += 0x1000;
+            diff = wrapped - arg0;
+        }
+        if ((wrapped - arg0) >= 0x800) {
+            arg0 = wrapped;
+        }
+    }
+    return arg0 & mask;
+}
 
 typedef struct {
     s16 unk0;
