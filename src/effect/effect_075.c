@@ -215,7 +215,19 @@ s32 func_801A0850(void) {
     return (*(u8 *)((u8 *)((u8 *)D_801D7518) + 0x61)) & 1;
 }
 
-__asm__(".globl func_801A0868\nfunc_801A0868:\n\t.word 0x27BDFFE8\n\t.word 0x3C03801D\n\t.word 0x3C02801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8C427514\n\t.word 0x8C637518\n\t.word 0x24060080\n\t.word 0xAFBF0014\n\t.word 0x9442004A\n\t.word 0x8C6400C4\n\t.word 0x8E037530\n\t.word 0x00021242\n\t.word 0x00021080\n\t.word 0x00821021\n\t.word 0x8C420000\n\t.word 0x84650002\n\t.word 0x0C0311D9\n\t.word 0x00822021\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE027530\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_801A0868(void) {
+    extern u8 *D_801D7514;
+    extern s16 *D_801D7518;
+    extern s32 D_801D7530;
+    extern void func_800C4764(u8 *sequence, s32 arg1, s32 arg2);
+    u8 *table = *(u8 **)((u8 *)D_801D7518 + 0xC4);
+    s32 value = *(s32 *)(table + (((*(u16 *)(D_801D7514 + 0x4A) >> 8) >> 1) << 2));
+    s16 *param = (s16 *)(D_801D7530 + 2);
+
+    table = table + value;
+    func_800C4764(table, *param, 0x80);
+    D_801D7530 += 4;
+}
 
 void func_801A08D8(void) {
     extern u8 D_801D83F8;
