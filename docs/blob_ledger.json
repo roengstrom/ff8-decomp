@@ -1876,8 +1876,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 11,
-      "note": "",
-      "status": "queued",
+      "note": "same code as the already-converted func_80195AAC at src/effect/effect_202.c:2495; that source shape (0xFFF kept in a mask local, first difference computed before the wrap fix, arg1 re-read once before the outer if) compiles byte-exact for these blobs. effect_203 copy converted, 0-diff against the disc; effect_203 has no asm/ovl split so the overlay itself cannot be verified.",
+      "status": "attempted",
       "words": 36
     },
     "func_801955B0+func_801A4944+func_801A4E14": {
