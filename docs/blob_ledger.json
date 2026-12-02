@@ -32149,11 +32149,13 @@
       "words": 132
     },
     "func_801AB190": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 1,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 31
     },
     "func_801AB19C": {
@@ -40592,11 +40594,13 @@
       "words": 73
     },
     "func_801AF3EC": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 1,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "compute-then-store shape, 18 raw word diffs from register scheduling",
+      "status": "attempted",
       "words": 34
     },
     "func_801AF418": {
