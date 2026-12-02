@@ -5793,7 +5793,28 @@ s32 func_801ADE4C(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_801ADEEC\nfunc_801ADEEC:\n\t.word 0x27BDFFE8\n\t.word 0x1480000A\n\t.word 0xAFBF0010\n\t.word 0x3C05801E\n\t.word 0x8CA393D0\n\t.word 0x24020001\n\t.word 0x14620010\n\t.word 0x00002021\n\t.word 0x3C02801E\n\t.word 0xACA093D0\n\t.word 0x0806B7D0\n\t.word 0xAC4093D4\n\t.L801ADF1C:\n\t.word 0x3C05801E\n\t.word 0x8CA293D0\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x24040001\n\t.word 0x00801821\n\t.word 0x3C02801E\n\t.word 0xACA393D0\n\t.word 0xAC4393D4\n\t.L801ADF40:\n\t.word 0x0C0314CE\n\t.word 0x00000000\n\t.L801ADF48:\n\t.word 0x8FBF0010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x6C */
+void func_800C5338(s32); /* extern */
+
+void func_801ADEEC(s32 arg0) {
+    s32 value;
+
+    if (arg0 == 0) {
+        if (D_801D93D0 == 1) {
+            D_801D93D0 = 0;
+            D_801D93D4 = 0;
+            value = 0;
+        } else {
+            return;
+        }
+    } else if (D_801D93D0 == 0) {
+        D_801D93D0 = 1;
+        D_801D93D4 = 1;
+        value = 1;
+    } else {
+        return;
+    }
+    func_800C5338(value);
+}
 
 extern s32 D_801D93D0;
 extern s32 D_801D93D4;
