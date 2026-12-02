@@ -8901,11 +8901,13 @@
       "words": 35
     },
     "func_801A0868": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "GCC register allocation/CSE differs; pinning/barriers did not converge",
-      "status": "blocked",
+      "note": "matched by loading the script pointer in the order the target reads it",
+      "status": "converted",
       "words": 28
     },
     "func_801A0878": {
@@ -38917,11 +38919,13 @@
       "words": 21
     },
     "func_801AE498": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 35
     },
     "func_801AE4A4": {
