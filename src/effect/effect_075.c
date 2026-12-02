@@ -1076,7 +1076,18 @@ void func_801A1AA8(s32 arg0) {
     D_801D7510__1AA8->unkF0 = (u8 *)(arg0 * 8 + (s32)D_801D7518__1AA8->unk9C);
 }
 
-__asm__(".globl func_801A1B14\nfunc_801A1B14:\n\t.word 0x3C02801D\n\t.word 0x8C427518\n\t.word 0x3C07801D\n\t.word 0x8C4300A4\n\t.word 0x8C420098\n\t.word 0x00641821\n\t.word 0x000420C0\n\t.word 0x00822021\n\t.word 0x3C02801D\n\t.word 0x8C487510\n\t.word 0x80660000\n\t.word 0x94850000\n\t.word 0x8CE3752C\n\t.word 0x94820002\n\t.word 0x30C60080\n\t.word 0x30A50FC0\n\t.word 0x00052982\n\t.word 0x30420100\n\t.word 0x00021400\n\t.word 0x00021503\n\t.word 0x00021400\n\t.word 0x94630092\n\t.word 0x00021403\n\t.word 0xAD0000F8\n\t.word 0x30630060\n\t.word 0x00661825\n\t.word 0x00651825\n\t.word 0x00621825\n\t.word 0x03E00008\n\t.word 0xAD0300FC"); /* 0x78 */
+void func_801A1B14(s32 arg0) {
+    s8 *byteSrc = *(s8 **)((u8 *)D_801D7518 + 0xA4) + arg0;
+    u16 *wordSrc = (u16 *)(arg0 * 8 + *(s32 *)((u8 *)D_801D7518 + 0x98));
+    u8 *dst = D_801D7510;
+    s32 bits0 = *byteSrc & 0x80;
+    s32 bits1 = (*wordSrc & 0xFC0) >> 6;
+    s32 bits2 = (s16)(wordSrc[1] & 0x100) >> 4;
+    s32 flags = *(u16 *)(D_801D752C + 0x92);
+
+    *(s32 *)(dst + 0xF8) = 0;
+    *(s32 *)(dst + 0xFC) = (flags & 0x60) | bits0 | bits1 | bits2;
+}
 
 extern s16 * D_801D7518;
 u32 func_801A1B8C(s32 arg0) {
