@@ -4061,7 +4061,16 @@ done:
     D_801D7530 += 4;
 }
 
-__asm__(".globl func_801AC30C\nfunc_801AC30C:\n\t.word 0x27BDFFE8\n\t.word 0x3C04801D\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E027530\n\t.word 0x8C83752C\n\t.word 0xAFBF0014\n\t.word 0x84420002\n\t.word 0x24630050\n\t.word 0x00021080\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00021027\n\t.word 0x24420001\n\t.word 0xAC620000\n\t.word 0x8C82752C\n\t.word 0x3C03801B\n\t.word 0x90420018\n\t.word 0x24630DB8\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x0C068D04\n\t.word 0x00000000\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x24420004\n\t.word 0xAE027530\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x94 */
+void func_801AC30C(void) {
+    extern void (*D_801B0DB8[])(void);
+    s32 *table = (s32 *)(D_801D752C + 0x50);
+    s32 *slot = &table[*(s16 *)(D_801D7530 + 2)];
+
+    *slot = ~*slot + 1;
+    D_801B0DB8[D_801D752C[0x18]]();
+    func_801A3410();
+    D_801D7530 += 4;
+}
 
 void func_801AC3A0(void) {
 }
