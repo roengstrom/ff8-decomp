@@ -10175,11 +10175,13 @@
       "words": 119
     },
     "func_801A13B4": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 35
     },
     "func_801A13C0": {
@@ -11050,11 +11052,13 @@
       "words": 251
     },
     "func_801A1B14": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "30-word bitfield family: m2c semantics recovered, gcc produced 32-35 words vs 30",
-      "status": "blocked",
+      "status": "converted",
       "words": 30
     },
     "func_801A1B18": {
@@ -11210,11 +11214,13 @@
       "words": 127
     },
     "func_801A1BC4": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "CFG and instruction count reproduced; scheduler placement of the src+4 load differs",
+      "status": "converted",
       "words": 26
     },
     "func_801A1BE0": {
@@ -14234,11 +14240,13 @@
       "words": 755
     },
     "func_801A34C4": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "31-word call+halfword-update family, ~50 copies: target has extra load-delay nops and different s0/v0 scheduling; gcc produces 26 words vs 31",
-      "status": "blocked",
+      "status": "converted",
       "words": 31
     },
     "func_801A34C8": {
@@ -34253,11 +34261,13 @@
       "words": 27
     },
     "func_801AC30C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_075.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
       "note": "",
-      "status": "queued",
+      "status": "converted",
       "words": 37
     },
     "func_801AC338": {
