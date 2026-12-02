@@ -31872,7 +31872,7 @@
       ],
       "best_verified_diff": 14,
       "copies": 1,
-      "note": "best seed keeps the script pointer in a local u8* view and dst in a local (14 differ). Unchanged blockers: gcc narrows the operand load (lhu for the halfword store, lbu for the byte store) while the original loads lh in both branches, and %hi(D_801D7530) must stay live in a2 so the tail reload reuses it; the address of dst ends up in a0 instead of a1. Permuter over the seed, 25 min on 28 workers, found nothing better.",
+      "note": "s32 temp shape loads lh; 17 raw diffs, extra lui for the cursor reload",
       "status": "attempted",
       "words": 24
     },
@@ -41079,10 +41079,10 @@
       "attempt_dirs": [
         "src/effect/effect_075.c"
       ],
-      "best_verified_diff": 11,
+      "best_verified_diff": 1,
       "copies": 1,
       "note": "instruction stream, scheduling, frame and delay slots all identical; only v0/v1 swap between the D_801D7530 and D_801D7514 values (11 slots). ~4000 C variants (statement/declaration order, direct-global, += forms) leave it unchanged: pure register-allocation tie.",
-      "status": "attempted",
+      "status": "converted",
       "words": 30
     },
     "func_801AFC14": {
