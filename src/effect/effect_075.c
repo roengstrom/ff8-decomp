@@ -4892,12 +4892,23 @@ block_4:
     script_f += 2;
 }
 
-__asm__(".globl func_801AE498\nfunc_801AE498:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801D\n\t.word 0x8E057530\n\t.word 0x3C03801D\n\t.word 0xAFBF0014\n\t.word 0x84A20002\n\t.word 0x8C64752C\n\t.word 0x00021040\n\t.word 0x00461021\n\t.word 0xAC8200B8\n\t.word 0x84A20004\n\t.word 0x3C03801E\n\t.word 0x00021040\n\t.word 0x00461021\n\t.word 0xAC8200BC\n\t.word 0x84A20006\n\t.word 0x2466847C\n\t.word 0x00021040\n\t.word 0x00461021\n\t.word 0xAC8200C0\n\t.word 0x84A20008\n\t.word 0x00000000\n\t.word 0xAC8200C4\n\t.word 0x0C068462\n\t.word 0x2404001D\n\t.word 0x8E027530\n\t.word 0x00000000\n\t.word 0x2442000A\n\t.word 0xAE027530\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x8C */
+extern u8 D_801D847C[];
+
+void func_801AE498(s32 arg0, s32 arg1, s32 arg2) {
+    s32 script = D_801D7530;
+
+    *(s32 *)(D_801D752C + 0xB8) = *(s16 *)(script + 2) * 2 + arg2;
+    *(s32 *)(D_801D752C + 0xBC) = *(s16 *)(script + 4) * 2 + arg2;
+    arg2 = (s32)&D_801D847C;
+    *(s32 *)(D_801D752C + 0xC0) = *(s16 *)(script + 6) * 2 + arg2;
+    *(s32 *)(D_801D752C + 0xC4) = *(s16 *)(script + 8);
+    func_801A1188(29);
+    D_801D7530 += 10;
+}
 
 void func_801AE524(void) {
 }
 
-extern u8 D_801D847C[];
 extern s32 D_801D7530;
 
 void func_801AE52C(s32 arg0, s32 arg1, s32 arg2) {
