@@ -17954,11 +17954,13 @@
       "words": 136
     },
     "func_801A519C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "src/effect/effect_258.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "same 37 words as func_801971F4 (src/effect/effect_202.c:2627, overlay-verified); copied that source. The 0xFFF mask widened with 0xFFFFFFFFFFFFFFFFu warned about an out-of-range constant, so both copies now write it as (unsigned long long)-1, which builds to the same words (effect_202 still reports Match and one warning less).",
+      "status": "converted",
       "words": 37
     },
     "func_801A51A0": {

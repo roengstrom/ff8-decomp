@@ -2639,7 +2639,7 @@ s32 func_801971F4(s32 arg0, s32 arg1, s32 arg2) {
     if (t < 0x800) {
         t = t / 2;
         // Masking widens the addition; without it gcc swaps the operands of the add.
-        arg0 = t + (arg0 & 0xFFFFFFFFFFFFFFFFu);
+        arg0 = t + (arg0 & (unsigned long long)-1);
     } else {
         t = 0x1000 - t;
         t = t / 2;
