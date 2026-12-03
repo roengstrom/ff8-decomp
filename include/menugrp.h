@@ -118,6 +118,7 @@ typedef enum {
 
 typedef enum {
     MNGRP_CHOCOBO_WORLD_PROGRAM = 0x03,
+    MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_TEXT = 0x5A,
     MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_PICTURES = 0xB4
 } MngrpEntry;
 

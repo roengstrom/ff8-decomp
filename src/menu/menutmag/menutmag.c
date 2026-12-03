@@ -362,7 +362,7 @@ static void func_801E6290(void) {
     MagazinePageEntry *entry;
 
     task = func_801F179C(func_801E5800, (MenuDrawCallback)func_801E6170);
-    func_801F1D2C(0, (s32)D_801E63EC, (s32)D_801E63F8);
+    func_801F1D2C(NULL, D_801E63EC, D_801E63F8);
     if (task != NULL) {
         page = func_801E2800();
         task->unk28 = page;

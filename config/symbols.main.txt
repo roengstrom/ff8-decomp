@@ -1462,6 +1462,7 @@ cdTick = 0x8004DFF4;
 McxSync = 0x8004E720;
 McxGetMem = 0x8004EF68;
 McxSetMem = 0x8004F200;
+McxAllInfo = 0x800509C0;
 sfxInit = 0x80050BC4;
 index = 0x80051684;
 g_fileTableDesc = 0x80051694;

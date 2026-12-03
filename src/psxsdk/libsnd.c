@@ -107,7 +107,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8005091C);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050940);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_800509C0);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxAllInfo);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050A60);
 

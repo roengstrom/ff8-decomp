@@ -95,6 +95,7 @@ typedef struct {
     /* 0x20 */ s32 dataPtr;       /**< Pointer to item data array */
 } MenuDisplayConfig; /* 0x24 bytes */
 
+#define setRectXY(rect, posX, posY) (*(s32 *)&(rect)->x = (posY) << 16 | (posX))
 #define setRectWidthHeight(rect, width, height) (*(s32 *)&(rect)->w = (height) << 16 | (width))
 
 /**
