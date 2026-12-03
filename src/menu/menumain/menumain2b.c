@@ -2210,9 +2210,9 @@ void func_801F6934(void) {
     D_801FAB7C = 0;
     recalcPartyStats();
     ctx = func_801F179C(func_801F2458, func_801F4A98);
-    func_801F1D2C((s32)&D_800562A4, (s32)&D_801F7DF4, (s32)D_801F8BB8);
-    func_801F1D2C(0, (s32)&D_801F7E00, (s32)D_801F889C);
-    func_801F1D2C(0, (s32)&D_801F7E0C, (s32)&D_801F87B8);
+    func_801F1D2C(&D_800562A4, &D_801F7DF4, D_801F8BB8);
+    func_801F1D2C(NULL, &D_801F7E00, D_801F889C);
+    func_801F1D2C(NULL, &D_801F7E0C, &D_801F87B8);
     func_801F1CAC();
     if (ctx != NULL) {
         D_801FAB28 = 0x1000;

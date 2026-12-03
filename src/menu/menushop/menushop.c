@@ -1622,9 +1622,9 @@ void func_801E7B9C(s32 arg0) {
     ShopMenuState *s;
 
     s = func_801F179C(func_801E5E90, func_801E79D4);
-    func_801F1D2C(0, "shop.bin", (s32)D_801EA170);
-    func_801F1D2C(0, "price.bin", (s32)D_801EA3F0);
-    func_801F1D2C(0, "mitem.bin", (s32)D_801EA70C);
+    func_801F1D2C(NULL, "shop.bin", D_801EA170);
+    func_801F1D2C(NULL, "price.bin", D_801EA3F0);
+    func_801F1D2C(NULL, "mitem.bin", D_801EA70C);
     if (s != NULL) {
         s->itemSlots = g_gameState.mainData.itemSlots;
         s->menuTransitionProgress = 4096;

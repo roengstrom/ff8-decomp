@@ -1322,7 +1322,7 @@ s32 func_801F1CE8(s32 charId, s32 a1) {
 /* ======================================================================== */
 
 /** @brief Empty stub (placeholder for panel init callback). */
-void func_801F1D2C(s32 a0, s32 a1, s32 a2) {
+void func_801F1D2C(char *a0, char *a1, void *a2) {
 }
 
 /**
