@@ -21,7 +21,7 @@ typedef struct {
     /* 0x24 */ s16 intensity;    /**< Menu color intensity. */
     /* 0x26 */ s16 score;        /**< Questions answered correctly. */
     /* 0x28 */ u8 pad28[2];
-    /* 0x2A */ s16 scroll;       /**< Scroll position, looked up in the D_801FA3C8 falloff table. */
+    /* 0x2A */ s16 scroll;       /**< Scroll position, looked up in the g_menuEasingTable falloff table. */
     /* 0x2C */ u8 levelPicked;   /**< 1 when the tutorial menu picked a level (func_801E28D4() != 0xFF). */
     /* 0x2D */ u8 level;         /**< Test level, 0-based. */
     /* 0x2E */ u8 unk2E;
@@ -84,7 +84,7 @@ u8 *func_801E5800(s32 a0) {
 
 /**
  * Places the cursor on choice @c state->choice: its g_testChoiceMarks position
- * from the text origin (0x22, 0x23), slid left by the D_801FA3C8 falloff of
+ * from the text origin (0x22, 0x23), slid left by the g_menuEasingTable falloff of
  * @c state->scroll, passed to func_801F0A34.
  * @param a0 Display mode parameter (passed through to func_801F0A34)
  * @param state Test menu state.
@@ -103,7 +103,7 @@ void func_801E582C(s32 a0, TestMenuState *state) {
     x += 0x22;
     y += 0x23;
     if (scroll < 0) scroll += 0x3F;
-    v1 = D_801FA3C8[scroll >> 6];
+    v1 = g_menuEasingTable[scroll >> 6];
     v0 = (v1 * 3) << 7;
     if (v0 < 0) v0 += 0xFFF;
     func_801F0A34(a0, 0, x - (v0 >> 12), y);
@@ -220,7 +220,7 @@ void *func_801E64B4(P_TAG *a0, SPRT *a1) {
 
 /**
  * Sets up GPU display for the scrollable text body area.
- * Computes scroll offset from D_801FA3C8 animation table (same pattern as
+ * Computes scroll offset from g_menuEasingTable animation table (same pattern as
  * func_801E582C), draws text at the scroll-adjusted X position via drawMessageText,
  * then configures two g_menuDisplayCfg display regions:
  * first (0x1C, 0x21, 0x148, 0x9F) submitted via func_801EF800,
@@ -238,7 +238,7 @@ void *func_801E6570(TestMenuState *state, P_TAG *a1, DR_AREA *a2) {
     s32 v1;
 
     if (scroll < 0) scroll += 0x3F;
-    v1 = D_801FA3C8[scroll >> 6]; // own variable: puts the lhu result in v0 for the multiply
+    v1 = g_menuEasingTable[scroll >> 6]; // own variable: puts the lhu result in v0 for the multiply
     v0 = (v1 * 3) << 7;
     if (v0 < 0) v0 += 0xFFF;
     x -= v0 >> 12;

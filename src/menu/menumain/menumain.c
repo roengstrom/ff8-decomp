@@ -229,7 +229,7 @@ void *func_801EFBB4(void *ot, void *_prim, MenuRowCallback _drawRowCallback) {
     prim = func_801EF8D8(ot, prim);
 
     if (transitionProgress != 0) {
-        s32 easedProgress = D_801FA3C8[abs(transitionProgress) / 64];
+        s32 easedProgress = g_menuEasingTable[abs(transitionProgress) / 64];
 
         if (transitionProgress < 0) {
             transitionProgress = -easedProgress;
@@ -306,17 +306,14 @@ void *func_801EFBB4(void *ot, void *_prim, MenuRowCallback _drawRowCallback) {
 }
 
 /**
- * @brief Build the 65-entry falloff table in D_801FA3C8.
+ * @brief Build the 65-entry falloff table in g_menuEasingTable.
  *
- * Fills D_801FA3C8[0..64] back-to-front with a decay curve starting at
+ * Fills g_menuEasingTable[0..64] back-to-front with a decay curve starting at
  * 0x1000 (4096 = 1.0 fixed point) and multiplying by 9/10 per step toward
  * index 0, then clears the halfword just before the table.
- *
- * @note Used by menu animations to provide an ease-in effect, starting
- * slowly and accelerating toward the end.
  */
-void func_801EFF64(void) {
-    u16 *p = D_801FA3C8;
+void BuildMenuEasingTable(void) {
+    u16 *p = g_menuEasingTable;
     s32 val = ONE;
     s32 i;
 

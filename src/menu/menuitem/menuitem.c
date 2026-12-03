@@ -1625,7 +1625,7 @@ static void func_801E4608(s32 cursorRenderMode, ItemMenuState *s) {
 
     listIndex = s->battlePrimaryListIndex;
 
-    xOffset = D_801FA3C8[(4096 - s->battlePrimaryListSlideProgress) / 64];
+    xOffset = g_menuEasingTable[(4096 - s->battlePrimaryListSlideProgress) / 64];
     xOffset = (xOffset * 192) / 4096;
 
     // Dead code added to match with the original game binary.
@@ -1729,7 +1729,7 @@ static void func_801E4848(s32 cursorRenderMode, ItemMenuState *s) {
     abilityListSlideProgress = s->abilityListSlideProgress;
     abilityListIndex = s->abilityListIndex;
 
-    xOffset = D_801FA3C8[abilityListSlideProgress / 64];
+    xOffset = g_menuEasingTable[abilityListSlideProgress / 64];
     xOffset = (xOffset * 190) / 4096;
 
     yOffset = abilityListIndex % 11;
@@ -4074,7 +4074,7 @@ static void *func_801E8684(ItemMenuState *s, void *ot, void *prim) {
     s32 y;
 
     index = (4096 - s->battlePrimaryListSlideProgress) / 64;
-    xOffset = D_801FA3C8[index];
+    xOffset = g_menuEasingTable[index];
     xOffset = xOffset * 192 / 4096;
 
     g_menuDisplayCfg.pageStart = s->battlePrimaryListPageStart;
@@ -4684,7 +4684,7 @@ static void *func_801E95C4(ItemMenuState *s, void *ot, void *prim) {
         y = 0;
         scrollOffset = s->scrollOffset;
         if (scrollOffset != 0) {
-            aux = D_801FA3C8[(scrollOffset < 0 ? -scrollOffset : scrollOffset) / 64];
+            aux = g_menuEasingTable[(scrollOffset < 0 ? -scrollOffset : scrollOffset) / 64];
             aux = scrollOffset < 0 ? -aux : aux;
             aux = aux * 384 / 4096;
             if (scrollOffset > 0) {
@@ -4739,14 +4739,14 @@ static void *func_801E95C4(ItemMenuState *s, void *ot, void *prim) {
 
             x = 26;
             y = 56;
-            brightness = D_801FA3C8[s->abilityListSlideProgress / 64];
+            brightness = g_menuEasingTable[s->abilityListSlideProgress / 64];
             x -= brightness * 190 / 4096;
             if (brightness < 4096) {
                 prim = func_801E88AC(s, ot, prim, x, y);
             }
 
             if (s->unk5A < 4096) {
-                x = 192 + D_801FA3C8[s->unk5A / 64] * 190 / 4096;
+                x = 192 + g_menuEasingTable[s->unk5A / 64] * 190 / 4096;
                 func_801F0FD0(192, 358);
                 prim = func_801E7F4C(s, ot, prim, x, y);
                 func_801F0FD0(0, 0);

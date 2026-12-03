@@ -1649,13 +1649,13 @@ s32 func_800B4D34(Actor *actor) {
 }
 
 /**
- * Pops a parameter, masks it with 0x7F, and calls setFieldFlag, returns 2.
+ * Pops a parameter, masks it with 0x7F, and calls SetTutorialUnlockFlag, returns 2.
  *
  * @param actor Pointer to the Actor event-script context.
  * @return 2 (continue processing).
  */
 s32 opHandler_MENUTIPS(ScriptContext *context) {
-    setFieldFlag(POP(context) & 0x7F);
+    SetTutorialUnlockFlag(POP(context) & 0x7F);
     return 2;
 }
 

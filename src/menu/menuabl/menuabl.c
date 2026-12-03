@@ -23,7 +23,7 @@
  *
  * Computes the cell's screen Y from its list index (row = @p i % 11;
  * @c y = row*13 + 0x42). Reads @p slot->angle, divides by 64 to index
- * @c D_801FA3C8 for a half-width, scales that by @c 240/4096 into MDC pixel
+ * @c g_menuEasingTable for a half-width, scales that by @c 240/4096 into MDC pixel
  * space (here written as @c 120*(w*2) to match the compiler's preferred
  * strength-reduction order), and offsets by @c 0xAD to get the final X.
  * Dispatches the cell to @c func_801F0A78 with @c (ctx, 0, unused, x, y).
@@ -40,7 +40,7 @@ void func_801E2800(s32 ctx, s32 i, s32 unused, MenuSlot *slot) {
 
     lookup   = slot->angle;
     tableIdx = lookup / 64;
-    lookup   = D_801FA3C8[tableIdx];
+    lookup   = g_menuEasingTable[tableIdx];
     func_801F0A78(ctx, 0, unused, 120 * (lookup * 2) / 4096 + 0xAD, y);
 }
 
@@ -852,7 +852,7 @@ void *func_801E39E0(SoundMenuState *s, void *ot, void *a2, s32 a3, s32 stackArg)
  * (func_801E381C), and an optional waveform/animation strip (func_801E39E0).
  *
  * The waveform's X position is scaled from a sine-table lookup
- * (@c D_801FA3C8) indexed by @c s->field_2E divided by 64, then multiplied by
+ * (@c g_menuEasingTable) indexed by @c s->field_2E divided by 64, then multiplied by
  * @c 240/4096 and offset by @c 0xA2. The waveform only renders when the
  * looked-up half-width is below 0x1000 (the maximum scale).
  *
@@ -889,7 +889,7 @@ void *func_801E3AE0(SoundMenuState *s, void *a1, void *a2) {
     result = func_801E381C((s32)s, a1, a2, 0x18, stackArg);
 
     angle = new_var->field_2E;
-    width = D_801FA3C8[angle / 64];
+    width = g_menuEasingTable[angle / 64];
     angle = width;
     dl++;
     dl--;

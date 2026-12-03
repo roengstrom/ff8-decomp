@@ -817,7 +817,7 @@ static void func_801EAD64(void) {
     func_801F0948(0);
     index = func_801F000C() & 0x7F;
     if (index - 3 < 16) {
-        setFieldFlag(index + 70);
+        SetTutorialUnlockFlag(index + 70);
     }
     if (s != NULL) {
         gs = &g_gameState;

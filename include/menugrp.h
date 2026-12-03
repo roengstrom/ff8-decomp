@@ -116,4 +116,9 @@ typedef enum {
     CHOCOBO_TEXT_POCKETSTATION_SLOT_2 = 0x2C,
 } ChocoboWorldText;
 
+typedef enum {
+    MNGRP_CHOCOBO_WORLD_PROGRAM = 0x03,
+    MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_PICTURES = 0xB4
+} MngrpEntry;
+
 #endif

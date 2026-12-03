@@ -1151,7 +1151,7 @@ void initJunctionChars(s32 mask) {
 /**
  * @brief Render stat effectiveness indicator bar.
  *
- * Computes x position from a stat scaling lookup table (D_801FA3C8)
+ * Computes x position from a stat scaling lookup table (g_menuEasingTable)
  * and y position from the current stat slot, then calls func_801F0A34
  * to draw the indicator at that position.
  *
@@ -1174,7 +1174,7 @@ void renderStatEffectBar(s32 renderCtx, JunctionMenuCtx *ctx) {
         }
         idx >>= 6;
         tableIdx = idx;
-        scaled = D_801FA3C8[tableIdx];
+        scaled = g_menuEasingTable[tableIdx];
         scaled = (scaled * 150) / 4096;
 
         row = slot - ((slot / 4) * 4);
@@ -2103,7 +2103,7 @@ dispatch:
                 if (col < 0) {
                     adj = col + 0x3F;
                 }
-                col = D_801FA3C8[adj >> 6];
+                col = g_menuEasingTable[adj >> 6];
                 grp = -(col * 0xC0);
             }
             if (grp < 0) {
@@ -2323,7 +2323,7 @@ dispatch:
                 if (col < 0) {
                     adj = col + 0x3F;
                 }
-                col = D_801FA3C8[adj >> 6];
+                col = g_menuEasingTable[adj >> 6];
                 grp = -(col * 0xC0);
             }
             if (grp < 0) {
@@ -4966,7 +4966,7 @@ void *renderGfCompatGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s
  *
  * Drives the junction menu's character-switch animation. The slide offset
  * (ctx->slideOffset, animated ±0xF80 -> 0 by junctionMenuUpdate) is eased
- * through the D_801FA3C8 scale table and converted to a pixel offset
+ * through the g_menuEasingTable scale table and converted to a pixel offset
  * (0x180 = one panel width). While the slide is active, the outgoing
  * character's panel (ctx->prevCharIdx) is drawn one panel width to the
  * side, then the current character's panel (ctx->charIdx) is drawn at the
@@ -4998,7 +4998,7 @@ void *renderCharSwitchPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY
     scale = slide;
     idx = abs(scale);
     y2 = y;
-    scale = D_801FA3C8[idx / 64];
+    scale = g_menuEasingTable[idx / 64];
     if (slide < 0) {
         scale = -scale;
     }
@@ -5073,7 +5073,7 @@ static inline s32 fixedToInt(s32 v) {
 /**
  * @brief Eased slide factor for a signed animation counter.
  *
- * Looks the magnitude of @p t up in the D_801FA3C8 falloff table and gives
+ * Looks the magnitude of @p t up in the g_menuEasingTable falloff table and gives
  * the result the sign of @p t, so a panel can slide in from either side.
  *
  * @param t Animation counter (-0x1000..0x1000).
@@ -5083,9 +5083,9 @@ static inline s32 signedEase(s32 t) {
     s32 v;
 
     if (t < 0) {
-        v = -D_801FA3C8[-t / 64];
+        v = -g_menuEasingTable[-t / 64];
     } else {
-        v = D_801FA3C8[t / 64];
+        v = g_menuEasingTable[t / 64];
     }
     return v;
 }
@@ -5094,7 +5094,7 @@ static inline s32 signedEase(s32 t) {
  * @brief Render callback for the junction menu.
  *
  * Main rendering dispatcher for all junction menu states. Eases
- * ctx->statScale through the D_801FA3C8 falloff table into a slide factor,
+ * ctx->statScale through the g_menuEasingTable falloff table into a slide factor,
  * draws the two stat delta bars, then switches on ctx->unk42 to render the
  * panel of the current mode:
  *   - Case 1: func_801F6FE4 at full scale, only while ctx->unk5C is not negative
@@ -5132,7 +5132,7 @@ void *renderJunctionMenu(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY) {
     dl = getDisplayListHead();
     scale = ctx->statScale;
     scale = 0x1000 - scale;
-    scale = D_801FA3C8[scale / 64];
+    scale = g_menuEasingTable[scale / 64];
     pos = 10;
     func_801F1AFC();
     setMenuBrightness(ctx->unk3A);
@@ -5154,7 +5154,7 @@ void *renderJunctionMenu(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY) {
     case 4:
         if (ctx->unk64 != 0) {
             cursorY = renderStatGrid(renderCtx, cursorY,
-                                     fixedToInt(D_801FA3C8[0x40 - ctx->unk64 / 64] * 0x180) + 0x18, 0x38);
+                                     fixedToInt(g_menuEasingTable[0x40 - ctx->unk64 / 64] * 0x180) + 0x18, 0x38);
         }
         if (scale < 0x1000) {
             pos = 0x18;
@@ -5183,7 +5183,7 @@ void *renderJunctionMenu(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY) {
         magicId = g_gameState.chars[ctx->charIdx].magic[ctx->unk50].magicId;
         ease = ctx->unk36;
         x = fixedToInt(signedEase(ease) * JNC_STAT_TABLE_SLIDE_X);
-        ease = D_801FA3C8[ctx->unk36 / 64];
+        ease = g_menuEasingTable[ctx->unk36 / 64];
         pos = fixedToInt(ease * JNC_STAT_TABLE_SLIDE_Y);
         switch (type) {
         case JUNCTION_ATK_STATUS:

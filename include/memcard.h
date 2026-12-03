@@ -11,7 +11,7 @@
 #define MEMORY_CARD_NUM_BLOCKS 15
 
 extern s32 func_800377B4(s32 len, u8 *buf);
-extern void mcZeroFrame(u8 *ptr);
+extern void mcZeroFrame(void *buf);
 extern s32 func_800379AC(s32 arg0);
 
 typedef enum {

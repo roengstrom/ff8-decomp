@@ -351,7 +351,7 @@ void func_800370AC(s32 itemId) {
  * @brief Set a bit in the global bitfield array g_gameState.mainData.unk2F.
  * @param a0 Bit index to set.
  */
-void setFieldFlag(s32 bitIdx) {
+void SetTutorialUnlockFlag(s32 bitIdx) {
     u8 *base = g_gameState.mainData.unk2F;
     s32 byteIdx = bitIdx / 8;
     base[byteIdx] |= (1 << (bitIdx & 7));
@@ -362,7 +362,7 @@ void setFieldFlag(s32 bitIdx) {
  * @brief Clear a bit in the global bitfield array g_gameState.mainData.unk2F.
  * @param a0 Bit index to clear.
  */
-void clearFieldFlag(s32 bitIdx) {
+void ClearTutorialUnlockFlag(s32 bitIdx) {
     u8 *base = g_gameState.mainData.unk2F;
     s32 byteIdx = bitIdx / 8;
     base[byteIdx] &= ~(1 << (bitIdx & 7));
@@ -374,7 +374,7 @@ void clearFieldFlag(s32 bitIdx) {
  * @param a0 Bit index to test.
  * @return Non-zero if bit is set, zero otherwise.
  */
-s32 testFieldFlag(s32 bitIdx) {
+s32 TestTutorialUnlockFlag(s32 bitIdx) {
     u8 *base = g_gameState.mainData.unk2F;
     s32 byteIdx = bitIdx / 8;
     return base[byteIdx] & (1 << (bitIdx & 7));

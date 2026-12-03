@@ -276,7 +276,7 @@ typedef struct {
     /* 0x12 */ u16 bokoY; // fixed point, 1.0 = 0x400 (one map cell)
     /* 0x14 */ u8 itemClassCounts[4];
     /* 0x18 */ u8 eventCells[8][2]; // 8 (x, y) map cells where Boko meets an event
-    /* 0x28 */ u32 associatedSaveId;
+    /* 0x28 */ u32 pairingId;
     /* 0x2C */ u8 randomTableIndex; // Chocobo World's position in its table of random numbers
     /* 0x2D */ u8 bokoAttack; // 0-3, the stars on Boko's status. See enum BokoAttack
     /* 0x2E */ u8 unk2E;
@@ -290,13 +290,13 @@ typedef enum {
     CHOCOBO_WORLD_BOKO_ACQUIRED = 0x1,
     CHOCOBO_WORLD_BOKO_AWAY = 0x2,
     CHOCOBO_WORLD_MINIMOG_FOUND = 0x4,
-    CHOCOBO_WORLD_DEMON_KING_DEFEATED = 0x8
+    CHOCOBO_WORLD_MINIMOG_WITH_BOKO = 0x8
 } ChocoboWorldFlag;
 
 typedef enum {
-    BOKO_LOCATION_HOME = 0,
-    BOKO_LOCATION_SENT = 1,
-    BOKO_LOCATION_IN_WORLD = 2,
+    BOKO_LOCATION_AT_HOME = 0,
+    BOKO_LOCATION_SENT_TO_CHOCOBO_WORLD = 1,
+    BOKO_LOCATION_IN_CHOCOBO_WORLD = 2,
     BOKO_LOCATION_CALLED_HOME = 3
 } BokoLocation;
 
@@ -481,10 +481,23 @@ extern u8  D_80078DF8;
 /** @brief Per-area sub-table pointer (snapshot of @c D_800DE4E4); written by @c func_800BFBBC. */
 extern u16 *D_800852F0;
 
+typedef enum {
+    TUTORIAL_UNLOCK_TOMB_OF_THE_UNKNOWN_KING = 0x05,
+    TUTORIAL_UNLOCK_CHARACTER_REPORT = 0x3C,
+    TUTORIAL_UNLOCK_GF_REPORT = 0x3D,
+    TUTORIAL_UNLOCK_SWITCH = 0x46,
+    TUTORIAL_UNLOCK_MINIMOG = 0x48,
+    TUTORIAL_UNLOCK_CACTUAR = 0x56,
+    TUTORIAL_UNLOCK_TONBERRY = 0x57,
+    TUTORIAL_UNLOCK_RIBBON = 0x7B,
+    TUTORIAL_UNLOCK_PROOF_OF_OMEGA = 0x7F
+} TutorialUnlockFlag;
+
 /* --- Save / GF / chocobo-world state setters --- */
 extern void setGfExists(s32 gfId);
-extern void setFieldFlag(s32 bitIdx);
-extern s32 testFieldFlag(s32 bitIdx);
+extern void SetTutorialUnlockFlag(s32 bitIdx);
+extern void ClearTutorialUnlockFlag(s32 bitIdx);
+extern s32 TestTutorialUnlockFlag(s32 bitIdx);
 
 /** @brief Card / character refresh hook: invoked when a party member
  *         changes; refreshes derived character data. */

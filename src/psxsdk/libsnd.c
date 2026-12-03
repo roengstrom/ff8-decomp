@@ -20,7 +20,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E4E8);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E588);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", sfxUpdate);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxSync);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004E874);
 
@@ -44,13 +44,13 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EEB4);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EED4);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004EF68);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxGetMem);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004F07C);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004F11C);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004F200);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxSetMem);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004F314);
 
