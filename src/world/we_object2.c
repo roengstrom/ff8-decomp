@@ -6,10 +6,23 @@
 #include "snd_param.h"
 #include "ui/dialog.h"
 #include "world.h"
+#include "world/we_object0.h"
+#include "world/we_object1.h"
 #include "world/we_object2.h"
 #include "world/we_object3.h"
+#include "world/we_object5.h"
 #include "world/we_object13.h"
 #include "btl_anim.h"
+
+extern TILE D_800C8E68[];
+extern TILE D_800C9268[];
+extern TILE D_800C9668[];
+extern TILE D_800C9698[];
+extern s32 D_800C96DC;
+extern s32 D_800C96E4;
+extern s32 D_800D2468;
+
+#define ABS_DIFF(a, b) ((a - b) > (0) ? (a - b) : (b - a))
 
 /**
  * @brief Walk a world-engine image script and blit each record to VRAM.
@@ -120,8 +133,7 @@ s32 lookupScrollBounds(s8 cmd, s32 *outBase, s32 *outLimit, s32 *outSpan, s32 *o
  * @param outSpan   Receives the scroll span (limit - base).
  * @return The scroll base.
  */
-s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit,
-                   s32 *outTable, s32 *outSpan) {
+s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit, s32 *outTable, s32 *outSpan) {
     s32 base, limit, span, set;
     s32 bankSel;
     s32 table = 0;
@@ -259,7 +271,24 @@ s32 func_8009D1B8(s32 idx) {
     return 1;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D214);
+void func_8009D214(s16 xOff, s16 yOff, s16 count, DVECTOR *coords) {
+    TILE *tile;
+    s32 i;
+
+    if (D_800D244C == &D_800CA040) {
+        tile = D_800C9268;
+    } else {
+        tile = D_800C8E68;
+    }
+
+    for (i = 0; i < count; i++, tile++, coords++) {
+        setTile(tile);
+        setXY0(tile, coords->vx + xOff, coords->vy + yOff);
+        setWH(tile, 2, 2);
+        setRGB0(tile, 200, 200, 0);
+        addPrimFast(&D_800D244C->primList[2], tile);
+    };
+}
 
 /**
  * @brief Collect the descriptor pairs of all currently-active key entries.
@@ -400,7 +429,29 @@ void func_8009D630(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009D688);
+void func_8009D688(s16 x, s16 y, DVECTOR *coords) {
+    s32 i;
+    TILE *tile;
+    s32 r0;
+
+    if (D_800D244C == &D_800CA040) {
+        tile = D_800C9698;
+    } else {
+        tile = D_800C9668;
+    }
+
+    r0 = (0x80 - D_800D23D0 * 8) & 0xF8;
+    for (i = 0; i < 3; i++, coords++) {
+        if (coords->vx >= 0) {
+            setTile(tile);
+            setXY0(tile, coords->vx + x, coords->vy + y);
+            setWH(tile, 2, 2);
+            setRGB0(tile, r0, 0, 0);
+            addPrimFast(&D_800D244C->primList[2], tile);
+            tile++;
+        }
+    }
+}
 
 /**
  * @brief 4-byte slot (two halfwords). Default value is two @c -1s.
@@ -660,7 +711,219 @@ s32 pickAudioTransition(s32 mapId, s32 cmd) {
     return -1;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009DB88);
+void func_8009DB88(ST_D_800C9758 *arg0) {
+    ST_D_800C9758 buf;
+    VECTOR vec;
+    u32 btnFlagsCurr1;
+    u32 btnFlagsNext1;
+    u32 btnFlags1;
+    u32 btnFlagsCurr2;
+    u32 btnFlagsNext2;
+    u32 btnFlags2;
+
+    buf = *arg0;
+    func_8009FEDC(arg0, 1);
+    arg0->unk8[2] = 1;
+    if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
+        if (D_800D2278[D_800C4D04] & 0xF000) {
+            s32 val1 = 127;
+            if (D_800D2278[D_800C4D04] & 0x5000 && D_800D2278[D_800C4D04] & 0xA000) {
+                val1 = 90;
+            }
+            arg0->unk8[0] = 1;
+            if (D_800D2278[D_800C4D04] & 0x1000) {
+                arg0->unk0[2] = val1;
+            }
+            if (D_800D2278[D_800C4D04] & 0x4000) {
+                arg0->unk0[2] = -val1;
+            }
+            if (D_800D2278[D_800C4D04] & 0x2000) {
+                arg0->unk0[0] = val1;
+            }
+            if (D_800D2278[D_800C4D04] & 0x8000) {
+                arg0->unk0[0] = -val1;
+            }
+            arg0->unk8[2] = 0;
+        } else {
+            if (D_800C96D8[0] != -1
+                    && (ABS_DIFF(D_800C96D8[0], 128) >= 46
+                            || ABS_DIFF(D_800C96DC, 128) >= 46)) {
+                arg0->unk8[0] = 1;
+                arg0->unk0[0] = D_800C96D8[0] - 128;
+                arg0->unk0[2] = 127 - D_800C96D8[1];
+                arg0->unk8[2] = 0;
+            }
+        }
+        if (D_800D2278[D_800C4D04] & 0x80) {
+            arg0->unk8[2] = 1;
+        }
+        if ((D_800D2278[D_800C4D04] & 0xC) != 0xC) {
+            if (D_800D2278[D_800C4D04] & 8) {
+                arg0->unk8[6] = -127;
+            }
+            if (D_800D2278[D_800C4D04] & 4) {
+                arg0->unk8[6] = 127;
+            }
+        }
+        if ((buf.unk8[2] != 0
+                && (arg0->unk8[0] | arg0->unk8[1] | arg0->unk8[2] | arg0->unk8[3]
+                    | arg0->unk8[4] | arg0->unk8[5] | arg0->unk8[6]) == 0
+                ) || buf.unk8[6] != 0) {
+            arg0->unk8[2] = 1;
+        }
+    } else if (D_800C4D38 == 50 || (D_800C4D38 - 32) < 9
+            || D_800C4D38 == 132 || D_800C4D38 == 48) {
+        if (D_800D2278[D_800C4D04] & 0x10) {
+            arg0->unk8[3] = -127;
+        } else if (D_800D2278[D_800C4D04] & 0x80) {
+            arg0->unk8[3] = 127;
+        } else if (D_800C96E4 != -1 && ABS_DIFF(D_800C96E4, 128) >= 46) {
+            arg0->unk8[3] = 127 - D_800C96E4;
+        }
+        if (D_800D2278[D_800C4D04] & 0xF000) {
+            if (D_800D2278[D_800C4D04] & 0x2000) {
+                arg0->unk8[5] = -127;
+            }
+            if (D_800D2278[D_800C4D04] & 0x8000) {
+                arg0->unk8[5] = 127;
+            }
+            if (D_800D2278[D_800C4D04] & 0x4000) {
+                arg0->unk8[4] = -127;
+            }
+            if (D_800D2278[D_800C4D04] & 0x1000) {
+                arg0->unk8[4] = 127;
+            }
+        } else if (D_800C96D8[0] != -1
+                && (ABS_DIFF(D_800C96D8[0], 128) >= 46
+                    || ABS_DIFF(D_800C96DC, 128) >= 46)) {
+            arg0->unk8[5] = 127 - D_800C96D8[0];
+            arg0->unk8[4] = 127 - D_800C96D8[1];
+        }
+        if (D_800C4D3C == 1 && (D_800D2278[D_800C4D04] & 0xC) != 0xC) {
+            if (D_800D2278[D_800C4D04] & 8) {
+                arg0->unk8[6] = -127;
+            }
+            if (D_800D2278[D_800C4D04] & 4) {
+                arg0->unk8[6] = 127;
+            }
+        }
+        if ((buf.unk8[2] != 0
+                && (arg0->unk8[0] | arg0->unk8[1] | arg0->unk8[2] | arg0->unk8[3]
+                    | arg0->unk8[4] | arg0->unk8[5] | arg0->unk8[6]) == 0
+                ) || buf.unk8[6] != 0) {
+            arg0->unk8[2] = 1;
+        }
+    }
+    if (D_800D23D8[0] != 0) {
+        func_8009FEDC(arg0, 1);
+    }
+    if (D_800D23D8[0] == 13) {
+        s32 tileId = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+        s32 angleDelta;
+        btnFlagsCurr2 = D_800D2278[D_800C4D04];
+        btnFlagsNext2 = D_800D2278[(D_800C4D04 + 1) % 2];
+        btnFlags2 = btnFlagsCurr2 & (btnFlagsCurr2 ^ btnFlagsNext2);
+        D_800C4DC0 = 0;
+        if (btnFlags2 & PADRup) {
+            D_800C4DC0 = 1;
+        }
+        vec.vx = D_800C4DA0 - (tileId % 128);
+        if (vec.vx > 64) {
+            vec.vx -= 128;
+        }
+        if (vec.vx < -64) {
+            vec.vx += 128;
+        }
+        vec.vz = (tileId / 128) - D_800C4DA4;
+        if (vec.vz > 48) {
+            vec.vz -= 96;
+        }
+        if (vec.vz < -48) {
+            vec.vz += 96;
+        }
+        vec.vy = 0;
+        arg0->unk8[3] = 127;
+        if (abs(vec.vx) < 15 && abs(vec.vz) < 15) {
+            s32 max;
+            s32 zOffset;
+            s32 val2;
+            vec.vx = D_800C9700.vx - D_800C9868.vx;
+            if (vec.vx > 0x20000) {
+                vec.vx += 0xFFFC0000;
+            }
+            max = 0xFFFE0000;
+            if (vec.vx < max) {
+                vec.vx += 0x40000;
+            }
+            zOffset = D_800C9868.vy;
+            vec.vz = D_800C9700.vz + zOffset;
+            if (vec.vz > 0x18000) {
+                vec.vz += 0xFFFD0000;
+            }
+            max = 0xFFFE8000;
+            if (vec.vz < max) {
+                vec.vz += 0x30000;
+            }
+            val2 = (abs(vec.vx) + abs(vec.vz)) >> 5;
+            val2 = CLAMP(val2, 0, 127);
+            arg0->unk8[3] = val2;
+            if (abs(vec.vx) < 0xC00 && abs(vec.vz) < 0x800) {
+                D_800C4DC0 = 1;
+                if (D_800C4DC4 != 0) {
+                    arg0->unk8[3] = 127;
+                }
+            }
+        }
+        D_800D2468 = ratan2(vec.vx, vec.vz);
+        angleDelta = getAngleDelta(D_800D2468, D_800C977A);
+        if (abs(angleDelta) >= 256 && D_800C4DC4 == 0) {
+            arg0->unk8[3] = 0;
+        }
+        if (D_800C4DC0 != 0) {
+            angleDelta = 0;
+        }
+        if (abs(angleDelta) >= 32) {
+            s32 val3 = angleDelta * -16;
+            val3 = CLAMP(val3, -127, 127);
+            arg0->unk8[5] = val3;
+        }
+        angleDelta = getAngleDelta(D_800C977A, D_800D239A);
+        if (angleDelta > 256) {
+            arg0->unk8[6] = -127;
+        } else if (angleDelta < -256) {
+            arg0->unk8[6] = 127;
+        }
+    }
+    btnFlagsCurr1 = D_800D2278[D_800C4D04];
+    btnFlagsNext1 = D_800D2278[(D_800C4D04 + 1) % 2];
+    btnFlags1 = btnFlagsCurr1 & (btnFlagsCurr1 ^ btnFlagsNext1);
+    if (btnFlags1 & PADselect && D_800C4D88 == -1) {
+        u32 val4 = D_800D23D8[0];
+        u32 val5 = (u8)val4;
+        if (val5 == 0 || val5 == 13 || val4 - 1 < 4 || val5 == 12) {
+            s32 val6 = D_800C4D28 + 1;
+            s32 val7 = D_800C4D28 + 1;
+            if (val6 < 0) {
+                val7 = D_800C4D28 + 4;
+            }
+            D_800C4D28 = val6 - (val7 >> 2) * 4;
+            if (D_800C4D28 == 3) {
+                if (D_800D23D8[0] == 0 && func_8009DA10() < 0) {
+                    D_800D23D8[0] = 12;
+                    D_800C4DB8 = 0;
+                    func_8009B954(0, 0, 1);
+                } else {
+                    D_800C4D28 = 0;
+                }
+            }
+            if (D_800C4D28 == 0 && D_800D23D8[0] == 12) {
+                D_800D23D8[0] = 0;
+                func_8009D8A8(8);
+                func_8009D8A8(3);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object2", func_8009E5C8);
 
@@ -1044,18 +1307,18 @@ void func_8009FEBC(s32 unused, SVECTOR *vec) {
 }
 
 /** @brief Clear a 15-byte animation structure and set type byte at offset 0xA. */
-void func_8009FEDC(u8 *a0, u8 a1) {
-    a0[0xE] = 0;
-    a0[0xD] = 0;
-    a0[0xC] = 0;
-    a0[0xB] = 0;
-    a0[0xA] = 0;
-    a0[0x9] = 0;
-    a0[0x8] = 0;
-    *(u16 *)(a0 + 0x0) = 0;
-    *(u16 *)(a0 + 0x2) = 0;
-    *(u16 *)(a0 + 0x4) = 0;
-    a0[0xA] = a1;
+void func_8009FEDC(ST_D_800C9758 *a0, u8 a1) {
+    a0->unk8[6] = 0;
+    a0->unk8[5] = 0;
+    a0->unk8[4] = 0;
+    a0->unk8[3] = 0;
+    a0->unk8[2] = 0;
+    a0->unk8[1] = 0;
+    a0->unk8[0] = 0;
+    a0->unk0[0] = 0;
+    a0->unk0[1] = 0;
+    a0->unk0[2] = 0;
+    a0->unk8[2] = a1;
 }
 
 /**

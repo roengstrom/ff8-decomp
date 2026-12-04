@@ -79,8 +79,7 @@ extern void *D_800D2234;
 extern u8 D_800D2260;
 extern s16 D_800D2394;
 
-
-
+static void func_8009BFA0(DVECTOR *coords, s16 count);
 static u8 func_8009C870(void);
 
 s32 func_800997E8(u16 *arg0) {
@@ -1225,7 +1224,7 @@ void func_8009B954(s32 x, s32 y, s32 isInitializing) {
  * @param coords Candidate 2D positions.
  * @param count  Number of candidates.
  */
-void func_8009BFA0(DVECTOR *coords, s16 count) {
+static void func_8009BFA0(DVECTOR *coords, s16 count) {
     DVECTOR *v = coords;
     s32 i;
 
