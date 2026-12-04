@@ -5,6 +5,7 @@
 #include "psxsdk/libc.h"
 #include "world.h"
 #include "world/we_object1.h"
+#include "world/we_object2.h"
 #include "world/we_object3.h"
 #include "world/we_object4.h"
 #include "world/we_object5.h"
@@ -143,6 +144,14 @@ typedef struct {
     u16 row;             /* 0x04 — written to WorldObject::slot.row */
 } WorldZone;             /* 0x06 */
 
+/** 
+ * Caches part of WorldObject information.
+ */
+typedef struct {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ s16 xy[2];
+} WorldObjectCache; /* 6 bytes */
+
 extern WorldRegion      D_800C59A0[WORLD_REGIONS];
 extern WorldZone        D_800C59BC[];
 
@@ -253,8 +262,7 @@ extern u8               D_800C53F4[3];  /* Three colour bytes handed to ClearIma
                                            only this function reads them. */
 extern s32              D_800C9738;     /* Previous frame's D_800D23D0 timestamp. */
 static s32              func_800A5B48(void);
-/* Writes exactly one word through its out-parameter. */
-extern s32              func_800A50A0(s32 *runs);
+static s32 func_800A50A0(s32 *axisPtr);
 static void             func_800A568C(void);
 /* func_800A5B48 is the only reference in the tree: when non-zero it skips the
    func_800A50A0 scan, admits a single node and zeroes the out-word. What sets
@@ -2926,7 +2934,125 @@ static void buildViewportCellList(WorldPos *cam, WorldObject *out, MATRIX *m) {
     out[-1].next = 0;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object3", func_800A50A0);
+static s32 func_800A50A0(s32 *axisPtr) {
+    s32 adj[2][16][4];
+    s32 cnt[2][16];
+    WorldObjectCache cache[16];
+    WorldObject *node1;
+    s16 count;
+    s32 axis;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 m;
+
+    node1 = D_800D34E0;
+    for (i = 0; node1 != NULL; i++) {
+        do {
+            cache[i].id = node1->id;
+        } while (0);
+        cache[i].xy[0] = node1->key;
+        cache[i].xy[1] = node1->slot.row;
+        node1 = node1->next;
+    }
+
+    count = i;
+    for (axis = 0; axis < 2; axis++) {
+        for (i = 0; i < count; i++) {
+            s32 c;
+            cnt[axis][i] = 0;
+            adj[axis][i][cnt[axis][i]++] = i;
+            c = cache[i].xy[axis];
+            for (j = 0; j < count; j++) {
+                if (i == j) {
+                    continue;
+                }
+                if (ABS_DIFF(cache[j].xy[axis], c) < 4) {
+                    adj[axis][i][cnt[axis][i]++] = j;
+                }
+            }
+        }
+    }
+
+    for (i = 4; i > 0; i--) {
+        for (axis = 0; axis < 2; axis++) {
+            for (j = 0; j < count; j++) {
+                u8 matched;
+                s16 lo;
+                s16 hi;
+
+                if (i != cnt[axis][j]) {
+                    continue; 
+                }
+                
+                lo = cache[adj[axis][j][0]].xy[axis];
+                hi = cache[adj[axis][j][0]].xy[axis];
+                matched = 1;
+                for (k = 0; k < cnt[axis][j]; k++) {
+                    if (cache[adj[axis][j][k]].xy[axis] == (lo - 1)) {
+                        lo = cache[adj[axis][j][k]].xy[axis];
+                        matched++;
+                    } else if (cache[adj[axis][j][k]].xy[axis] == (hi + 1)) {
+                        hi = cache[adj[axis][j][k]].xy[axis];
+                        matched++;
+                    }
+                }
+
+                if (matched == cnt[axis][j]) {
+                    goto found;
+                }
+
+                for (k = 0; k < cnt[axis][j]; k++) {
+                    if (cache[adj[axis][j][k]].xy[axis] >= lo
+                            && hi >= cache[adj[axis][j][k]].xy[axis]) {
+                        continue;
+                    }
+
+                    for (m = k; m < cnt[axis][j] - 1; m++) {
+                        adj[axis][j][m] = adj[axis][j][1 + m];
+                    }
+                    cnt[axis][j]--;
+                }
+            }
+        }
+    }
+
+    found:
+    if (cnt[axis][j] != 0) {
+        for (k = cnt[axis][j] - 1; k >= 0; k = m) {
+            m = -1;
+            for (i = 1; i <= k; i++) {
+                s32 tmp;
+
+                if (cache[adj[axis][j][i - 1]].xy[axis] <= cache[adj[axis][j][i]].xy[axis]) {
+                    continue;
+                }
+
+                tmp = adj[axis][j][i - 1];
+                adj[axis][j][i - 1] = adj[axis][j][i];
+                adj[axis][j][i] = tmp;
+                m = i - 1;
+            }
+        }
+
+        for (i = 0; i < cnt[axis][j]; i++) {
+            WorldObject **nodePtr;
+            WorldObject *node2;
+            for (nodePtr = &D_800D34E0; ; nodePtr = &(*nodePtr)->next) {
+                if (cache[adj[axis][j][i]].id == (*nodePtr)->id) {
+                    node2 = *nodePtr;
+                    *nodePtr = node2->next;
+                    node2->next = D_800D34E0;
+                    D_800D34E0 = node2;
+                    break;
+                }
+            }
+        }
+    }
+
+    *axisPtr = axis;
+    return cnt[axis][j];
+}
 
 /**
  * @brief Give each pending world object its render key and grid row, taking

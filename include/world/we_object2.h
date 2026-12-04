@@ -27,6 +27,8 @@ typedef struct {
     /* 0x0E */ s16 unk0E;
 } WorldView;               /* 0x10 */
 
+#define ABS_DIFF(a, b) ((a - b) > (0) ? (a - b) : (b - a))
+
 extern s32             D_800C9E68;
 extern s32             D_800C9E70;
 extern s32             D_800C97EC;
