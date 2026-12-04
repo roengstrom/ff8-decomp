@@ -972,7 +972,7 @@ void func_8009B748(void) {
     idx = D_800C4D04;
     cur = buf[idx];
     prev = buf[(idx + 1) % 2];
-    if (((cur & (cur ^ prev) & 0x40) != 0) || (D_800C4D50 != 0)) {
+    if (((cur & (cur ^ prev) & PADRdown) != 0) || (D_800C4D50 != 0)) {
         for (i = 9; i < 13; i++) {
             s32 field00 = D_800C526C[i].field00;
             s32 field02 = D_800C526C[i].field02;
@@ -1147,7 +1147,7 @@ void func_8009B954(s32 x, s32 y, s32 isInitializing) {
         }
         state = D_800C4DB8;
         if (state == 1
-                && (D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & 0x40)
+                && (D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & PADRdown)
                 && D_800C4D38 == 50) {
             D_800C4DB8 = 2;
             strcpy(D_800C8D18, rec);

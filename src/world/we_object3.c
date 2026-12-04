@@ -234,8 +234,6 @@ extern s32              D_800D2474;   /**< Repeat step counter. */
 
 // TODO: Drop this and include the prototype from the owner.
 extern s32 applyButtonRemapTranslation(s32 arg);
-extern s16              D_800C9772;   /**< Receives the low half of the camera-follow
-                                           reference D_800C9870. */
 
 static void             func_800A1F10(void *a0, void *a1);
 static WorldObject     *worldObjectById(s16 id, WorldObject *head);
