@@ -7440,12 +7440,12 @@
       "status": "queued",
       "words": 499
     },
-    "func_8019EA00+func_8019EED0+func_801A11B0": {
+    "func_8019EA00+func_8019EED0+func_801A04A8+func_801A11B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
-      "copies": 3,
-      "note": "",
-      "status": "queued",
+      "best_verified_diff": 0,
+      "copies": 4,
+      "note": "Committed in 467b27e1 (4 copies: func_8019EA00 in effect_097, func_8019EED0 in effect_098, func_801A04A8 in effect_099, func_801A11B0 in effect_100); overlay verify MATCH. Permuter found the diff-0 spelling on the 098 copy: the table address is stored at +0x4C, memcpy(arg0+0x1C, table, 8) reproduces the lwl/lwr/swl/swr block, an empty asm barrier keeps the dead +0x1C load live, +0x54 = -0x100 is written through s16 (a u16 store emits ori, the target has addiu), and the +0x1E/+0x20 counters are seeded. Siblings differ only in constants, plus 099 stores the counter at +0xAC. effect_097 was split and added to EFFECTS for the first time.",
+      "status": "converted",
       "words": 33
     },
     "func_8019EA94": {
@@ -10880,7 +10880,7 @@
       ],
       "best_verified_diff": 1,
       "copies": 1,
-      "note": "Four byte-identical copies: effect_243, effect_244, effect_245, effect_246 (same address, same bytes, different overlays). Semantics are settled: temp = D_801CDBC8 (8-byte slot table); the slot index comes from a counter byte at D_801CCF6C[0x43], which is read, incremented and masked with 0xF; D_801CCF6C is re-read for the s16 at +0x1C because the byte store above it kills the load. Stores: temp+4 = arg2, temp+6 = 1, temp+0 = ((field & 0x3F) << 4) + (arg1 & 0xFF), temp+2 = ((field & 0x7FC0) >> 6) + ((arg1 & 0x1F00) >> 8), then func_800BB024(temp, arg0). Best draft is permuter/func_801A1938/base.c: 33 of 35 words agree under optimal alignment and 4 differ after register normalization (/tmp/vfy/align.py prints edit=8 edit_norm=4 for it; the 1 in this entry was counted as differing diff -u lines, a different scale). What is left is scheduling and register role, not semantics: the binary defers the store to temp+0 until just before the call, keeps the value of (arg1 & 0x1F00) >> 8 in the register the target calls v1 (shift into the freed t2), and puts the store to temp+2 in the jal delay slot. Tried and worse: locals for both u16 values with the stores deferred (12), swapping the two u16 store statements (25), inline masks instead of locals (21), explicit shift for the slot index (no change). Locals never pin an expression in gcc 2.7, CSE substitutes it at the use. Around twenty-five orderings in two sessions.",
+      "note": "Still 11 of 35 words at best. New facts: writing the high mask through the parameter (arg1 &= 0x1F00, arg1 >> 8 at the use) lands the store of entry+2 in the jal delay slot at the right function length, which no earlier draft had. gcc then computes both arg1 masks one or two instructions before their uses; the target has them at the top (arg1 & 0xFF lives 19 instructions, arg1 & 0x1F00 until the sra into the freed t2), so the two chains interleave. Same ceiling from 850 spellings: statement order, local declaration order, struct view of the slot table, mask through the parameter. What is left is the two CSE-substituted masks.",
       "status": "attempted",
       "words": 35
     },
@@ -31941,11 +31941,13 @@
       "words": 110
     },
     "func_801AAF80": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801AAF80.c"
+      ],
+      "best_verified_diff": 5,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Structure settled: v = *(u16*)(D_801D7514+0x4A); tbl = D_801D752C; if ((v & 0x8000) ? (*(s16*)(D_801D7530+2) < *(s16*)(tbl + ((v & 0x7000) >> 10) + 0x52)) : (val < cur)) then D_801D7530 += 6 else D_801D7530 += *(s16*)(D_801D7530 + 4). Draft permuter/func_801AAF80.c reproduces 31 of the 36 words at the right position; the count is those 5. All of them are codegen, not statements: gcc fills the first load-delay slot with the table-pointer lui (the target keeps a nop there because its lui reuses v0, the pending pointer register), hoists the 0x8000 flag test one instruction earlier, and stops one nop short at the end. The register roles differ (target: flags in v1, tbl in v0, val in a0).",
+      "status": "attempted",
       "words": 35
     },
     "func_801AAF94": {
