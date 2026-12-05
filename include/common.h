@@ -74,7 +74,7 @@ typedef union {
  * both instructions (text/drawDialogText).
  */
 #define GP_ALLOC(ptr, size) \
-    asm volatile("addu %0, $gp, $zero\n\taddi $gp, $gp, %1" : "=r"(ptr) : "i"(size))
+    asm volatile("addu %0, $gp, $0\n\taddi $gp, $gp, %1" : "=r"(ptr) : "i"(size))
 
 /* Free `size` bytes from the GP stack (reverses GP_ALLOC). */
 #define GP_FREE(size) \
@@ -82,8 +82,8 @@ typedef union {
 
 /* Combined GP save+set macro — saves $gp to `saved`, then points $gp at `addr`. */
 #define GP_SAVE_SET(saved, addr) \
-    asm volatile("addu %0, $gp, $zero" : "=r"(saved)); \
-    asm volatile("addu $gp, %0, $zero" : : "r"(addr))
+    asm volatile("addu %0, $gp, $0" : "=r"(saved)); \
+    asm volatile("addu $gp, %0, $0" : : "r"(addr))
 
 /* GP_SAVE_SET onto the scratchpad (0x1F800300). The compiler materializes the address. */
 #define GP_SAVE_SCRATCH(saved) GP_SAVE_SET(saved, (u8 *)0x1F800300)
@@ -94,8 +94,8 @@ typedef union {
  * `saved` lives on the stack, its reload lands between them (text/drawMessageText).
  */
 #define GP_RESTORE_RET(saved, ret) \
-    asm volatile("addu %0, $gp, $zero" : "=r"(ret)); \
-    asm volatile("addu $gp, %0, $zero" : : "r"(saved))
+    asm volatile("addu %0, $gp, $0" : "=r"(ret)); \
+    asm volatile("addu $gp, %0, $0" : : "r"(saved))
 
 /**
  * optimized version of PsyQ's addPrim macro that saves 10 instructions

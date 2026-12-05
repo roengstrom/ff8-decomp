@@ -16,3 +16,6 @@
 [submodule "tools/mkpsxiso"]
 	path = tools/mkpsxiso
 	url = https://github.com/Lameguy64/mkpsxiso.git
+[submodule "tools/aspsx-c"]
+	path = tools/aspsx-c
+	url = https://github.com/sozud/aspsx-c.git
