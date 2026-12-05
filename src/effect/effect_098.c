@@ -6891,7 +6891,25 @@ s32 func_8019EE08(u8 *arg0) {
     return 0;
 }
 
-__asm__(".globl func_8019EED0\nfunc_8019EED0:\n\t.word 0x3C02801A\n\t.word 0x24420F48\n\t.word 0xAC82004C\n\t.word 0x24020013\n\t.word 0x3C03801A\n\t.word 0xA4820052\n\t.word 0x94820026\n\t.word 0x8C630A44\n\t.word 0x34420004\n\t.word 0xA4820026\n\t.word 0x88620003\n\t.word 0x98620000\n\t.word 0x88650007\n\t.word 0x98650004\n\t.word 0xA882001F\n\t.word 0xB882001C\n\t.word 0xA8850023\n\t.word 0xB8850020\n\t.word 0x9485001C\n\t.word 0x9483001E\n\t.word 0x2402FF00\n\t.word 0xA4820054\n\t.word 0x24020004\n\t.word 0xA482006C\n\t.word 0x94820020\n\t.word 0x2463FD00\n\t.word 0xA483001E\n\t.word 0x90830029\n\t.word 0x2442FD80\n\t.word 0xA4820020\n\t.word 0x24630001\n\t.word 0x03E00008\n\t.word 0xA0830029"); /* 0x84 */
+extern u8 D_801A0F48;
+
+void func_8019EED0(u8 *arg0) {
+    u8 *src;
+
+    *(u32 *)(arg0 + 0x4C) = (u32)&D_801A0F48;
+    do {
+        *(u16 *)(arg0 + 0x52) = 19;
+        src = D_801A0A44;
+        *(u16 *)(arg0 + 0x26) = *(u16 *)(arg0 + 0x26) | 4;
+        memcpy(arg0 + 0x1C, src, 8);
+        __asm__ volatile("" : : "r"(*(u16 *)(arg0 + 0x1C)));
+        *(s16 *)(arg0 + 0x54) = -0x100;
+        *(u16 *)(arg0 + 0x6C) = 4;
+        *(u16 *)(arg0 + 0x1E) = *(u16 *)(arg0 + 0x1E) - 0x300;
+        *(u16 *)(arg0 + 0x20) = *(u16 *)(arg0 + 0x20) - 0x280;
+        arg0[0x29]++;
+    } while (0);
+}
 
 void func_8019EF54(u8 *arg0) {
     s16 v = --*(s16 *)(arg0 + 0x6C);
