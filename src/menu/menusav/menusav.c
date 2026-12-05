@@ -500,12 +500,15 @@ static u8 SubtractFromBcdByte(u8 bcd, s32 delta);
 static s32 CalculateBokoIdFromSerialNumber(void);
 static s32 CalculateBokoMaxHp(s32 bcdLevel, s32 idRank);
 static s32 RollBokoWeaponDamageDigits(u8 bcdBudget);
+static s32 GetRandomChocoboWorldMapCell(s32 bokoX, s32 bokoY);
+static s32 IsChocoboWorldMapCellFree(s32 x, s32 y, s32 eventCellCount, u8 *eventCells);
 static void WriteEightHexDigits(s32 value, u8 *buf, s32 digitOffset);
-void func_801EB630(ChocoboWorldData *cw, s32 index);
-void func_801EB6B4(void);
-void RelocateChocoboWorldEventCellUnderBoko(void);
-void StartNewChocoboWorldMap(void);
-void InitNewBoko(void);
+static void MoveChocoboWorldEventCellToRandomLocation(ChocoboWorldData *cw, s32 eventCellIndex);
+static void RandomizeChocoboWorldEventCells(void);
+static void RelocateChocoboWorldEventCellUnderBoko(void);
+static void RefreshChocoboWorldMap(void);
+static void StartNewChocoboWorldMap(void);
+static void InitNewBoko(void);
 static u8 *GetChocoboWorldHowToPlayText(s32 textId);
 static SpriteTable *GetMenuImageBufferTable(void);
 static void *DrawChocoboWorldHowToPlayPictures(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
@@ -5252,20 +5255,20 @@ static s32 RollBokoWeaponDamageDigits(u8 bcdBudget) {
 }
 
 /**
- * @brief Find a unique coordinate pair by repeated random sampling.
+ * @brief Pick a random cell of Chocobo World's 18 by 18 map, any cell except the one Boko is in.
  *
- * Extracts target x from a0>>10 and target y from a1>>10. Repeatedly
- * calls GetRandom8BitNumber to get random values, converting to coordinates
- * via (val * 9) >> 7. Loops until the generated coordinates differ
- * from the targets.
+ * bokoX and bokoY are positions with 1024 units per cell, so Boko's cell is the position >> 10. Each random
+ * byte is scaled to a cell number from 0 to 17 by * 9 >> 7.
  *
- * @param a0 Target x coordinate (encoded in bits 10+).
- * @param a1 Target y coordinate (encoded in bits 10+).
- * @return Combined coordinate: x | (y << 8).
+ * Examples:
+ *   - random bytes 141 and 57 give cell 9, 4, returned as 0x0409
+ *   - with Boko at 0x1200, 0x0A00 (cell 4, 2), a pick of cell 4, 2 is thrown away and rolled again
+ *
+ * @return The cell as x | y << 8.
  */
-s32 func_801EB578(s32 a0, s32 a1) {
-    s32 targetX = a0 >> 10;
-    s32 targetY = a1 >> 10;
+static s32 GetRandomChocoboWorldMapCell(s32 bokoX, s32 bokoY) {
+    s32 targetX = bokoX >> 10;
+    s32 targetY = bokoY >> 10;
     s32 x, y;
 
     do {
@@ -5276,101 +5279,126 @@ s32 func_801EB578(s32 a0, s32 a1) {
     return x | (y << 8);
 }
 
-/**
- * @brief Search a byte-pair table for a matching entry.
- *
- * Iterates through @p count consecutive byte pairs in @p table.
- * Returns 0 if a pair matching (@p key1, @p key2) is found,
- * or 1 if no match exists.
- *
- * @param key1 First byte to match.
- * @param key2 Second byte to match.
- * @param count Number of pairs to search.
- * @param table Pointer to byte pair array.
- * @return 0 if match found, 1 otherwise.
- */
-s32 func_801EB5F0(s32 key1, s32 key2, s32 count, u8 *table) {
+static s32 IsChocoboWorldMapCellFree(s32 x, s32 y, s32 eventCellCount, u8 *eventCells) {
     s32 i;
 
-    for (i = 0; i < count; i++) {
-        u8 first = *table++;
-        u8 second = *table++;
+    for (i = 0; i < eventCellCount; i++) {
+        u8 eventCellX = *eventCells++;
+        u8 eventCellY = *eventCells++;
 
-        if (key1 == first && key2 == second)
+        if (x == eventCellX && y == eventCellY)
             return 0;
     }
 
     return 1;
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB630); /* 0x84 */
+static void MoveChocoboWorldEventCellToRandomLocation(ChocoboWorldData *cw, s32 eventCellIndex) {
+    u32 x;
+    u32 y;
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB6B4); /* 0xB4 */
-
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", RelocateChocoboWorldEventCellUnderBoko); /* 0xE8 */
-
-/**
- * @brief Update save data byte at offset 3 based on bytes at offsets 1 and 6.
- *
- * Gets save data pointer via GetChocoboWorldData, refreshes via func_801EB6B4,
- * then computes a new value from bytes at offsets 1 and 6 using CalculateBokoMaxHp.
- */
-void func_801EB850(void) {
-    u8 *s0 = (u8 *)GetChocoboWorldData();
-    func_801EB6B4();
-    s0[3] = CalculateBokoMaxHp(s0[1], s0[6]);
+    while (1) {
+        x = GetRandomChocoboWorldMapCell(cw->bokoX, cw->bokoY);
+        y = x >> 8;
+        x &= 0xFF;
+        if (IsChocoboWorldMapCellFree(x, y, 8, cw->eventCells[0]) != 0) {
+            cw->eventCells[eventCellIndex][0] = x;
+            cw->eventCells[eventCellIndex][1] = y;
+            break;
+        }
+    }
 }
 
-/**
- * @brief Compute and store save data timing values.
- *
- * Gets save data pointer, computes values from CalculateBokoMaxHp and
- * GetRandom8BitNumber, transforms with multiply-shift (val * 9 >> 7),
- * and stores at offsets 0x03, 0x10, 0x12, 0x32 in the save data.
- * Finally calls func_801EB850 to update checksum.
- */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", StartNewChocoboWorldMap); /* 0x98 */
+static void RandomizeChocoboWorldEventCells(void) {
+    ChocoboWorldData *cw;
+    s32 i;
+    s32 posX;
+    s32 posY;
+    u32 x;
+    u32 y;
 
-/**
- * @brief Initialize save data structure with default values.
- *
- * Gets save data pointer, computes initial color and timing values
- * via CalculateBokoIdFromSerialNumber, CalculateBokoIdRank, CalculateBokoMaxHp, RollBokoWeaponDamageDigits.
- * Sets various flag bytes and clears timing fields.
- */
-void InitNewBoko(void) {
-    s32 s0 = 1;
-    u8 *s1 = (u8 *)GetChocoboWorldData();
-    s32 v0;
-    s32 a0;
-
-    v0 = CalculateBokoIdFromSerialNumber();
-    v0 |= 0x8000;
-    *(u16 *)(s1 + 0xC) = v0;
-    a0 = *(u16 *)(s1 + 0xC);
-    s1[1] = s0;
-    v0 = CalculateBokoIdRank(a0);
-    s1[6] = v0;
-    v0 = CalculateBokoMaxHp(s1[1], s1[6]);
-    s1[3] = v0;
-    s1[2] = v0;
-    v0 = RollBokoWeaponDamageDigits(s1[3]);
-    *(u16 *)(s1 + 4) = v0;
-    s1[7] = 4;
-    s1[0xF] = 2;
-    s1[0] = s0;
-    s1[0x2F] = 7;
-    s1[0x2C] = 0;
-    {
-        s32 i = 3;
-        u8 *p = s1 + 3;
+    cw = GetChocoboWorldData();
+    posX = cw->bokoX;
+    posY = cw->bokoY;
+    for (i = 0; i < 8; i++) {
         do {
-            *(p + 0x14) = 0;
-            i--;
-            p--;
-        } while (i >= 0);
+            x = GetRandomChocoboWorldMapCell(posX, posY);
+            y = x >> 8;
+            x &= 0xFF;
+        } while (IsChocoboWorldMapCellFree(x, y, i, cw->eventCells[0]) == 0);
+        cw->eventCells[i][0] = x;
+        cw->eventCells[i][1] = y;
     }
-    s1[0x2E] = 0;
-    *(s32 *)(s1 + 8) = 0;
-    s1[0x2D] = 0;
+}
+
+static void RelocateChocoboWorldEventCellUnderBoko(void) {
+    ChocoboWorldData *cw;
+    s32 i;
+    s32 posX;
+    s32 posY;
+    s32 cellX;
+    s32 cellY;
+    u32 x;
+    u32 y;
+
+    cw = GetChocoboWorldData();
+    posX = cw->bokoX;
+    posY = cw->bokoY;
+    cellX = posX >> 10;
+    cellY = posY >> 10;
+    for (i = 0; i < 8; i++) {
+        if (cellX == cw->eventCells[i][0] && cellY == cw->eventCells[i][1]) {
+            do {
+                x = GetRandomChocoboWorldMapCell(posX, posY);
+                y = x >> 8;
+                x &= 0xFF;
+            } while (IsChocoboWorldMapCellFree(x, y, i, cw->eventCells[0]) == 0);
+            cw->eventCells[i][0] = x;
+            cw->eventCells[i][1] = y;
+        }
+    }
+}
+
+static void RefreshChocoboWorldMap(void) {
+    ChocoboWorldData *cw = GetChocoboWorldData();
+
+    RandomizeChocoboWorldEventCells();
+    cw->maxHp = CalculateBokoMaxHp(cw->bokoLevel, cw->idRank);
+}
+
+static void StartNewChocoboWorldMap(void) {
+    ChocoboWorldData *cw;
+
+    cw = GetChocoboWorldData();
+    cw->maxHp = CalculateBokoMaxHp(cw->bokoLevel, cw->idRank);
+    cw->bokoX = (u32)((GetRandom8BitNumber() & 0xFF) * 9) >> 7;
+    cw->bokoY = (u32)((GetRandom8BitNumber() & 0xFF) * 9) >> 7;
+    cw->bokoX = cw->bokoX << 10;
+    cw->bokoY = cw->bokoY << 10;
+    cw->bokoX = cw->bokoX + 0x200;
+    cw->bokoY = cw->bokoY + 0x200;
+    cw->levelUpGrid = 0;
+    RefreshChocoboWorldMap();
+}
+
+static void InitNewBoko(void) {
+    ChocoboWorldData *cw = GetChocoboWorldData();
+    s32 i;
+
+    cw->id = CalculateBokoIdFromSerialNumber() | CHOCOBO_WORLD_ID_BOKO_EXISTS;
+    cw->bokoLevel = 1;
+    cw->idRank = CalculateBokoIdRank(cw->id);
+    cw->currentHp = cw->maxHp = CalculateBokoMaxHp(cw->bokoLevel, cw->idRank);
+    cw->weaponDamageDigits = RollBokoWeaponDamageDigits(cw->maxHp);
+    cw->moveRange = 4;
+    cw->bokoWalkDirection = BOKO_WALK_DIRECTION_LEFT;
+    cw->flags = CHOCOBO_WORLD_BOKO_ACQUIRED;
+    cw->chocoboWorldMode = 7;
+    cw->randomTableIndex = 0;
+    for (i = 0; i < 4; i++) {
+        cw->itemClassCounts[i] = 0;
+    }
+    cw->unk2E = 0;
+    cw->saveCount = 0;
+    cw->bokoAttack = 0;
 }
