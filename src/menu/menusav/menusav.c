@@ -38,9 +38,9 @@
 #endif
 
 extern u8 g_chocoboWorldChanged;
-extern u8 D_801EC300;
-extern u8 D_801EC301;
-extern u16 D_801EBD24[];
+extern u8 g_pocketStationCheckPort;
+extern u8 g_pocketStationCheckState; // see enum PocketStationCheckState
+extern u16 g_maxHpBonusByIdRank[];
 
 typedef enum {
     SAVE_MENU_INIT = 0x00,
@@ -231,6 +231,11 @@ typedef enum {
     CHOCOBO_WORLD_PROGRAM_LOAD_LOADING = 2,
     CHOCOBO_WORLD_PROGRAM_LOAD_DONE = 3
 } ChocoboWorldProgramLoadState;
+
+typedef enum {
+    POCKETSTATION_CHECK_NO_REQUEST = 0,
+    POCKETSTATION_CHECK_REQUEST_SENT = 1
+} PocketStationCheckState;
 
 typedef enum {
     CHOCOBO_WORLD_STEP_OPEN = 0x00,
@@ -433,14 +438,14 @@ extern u8 D_801EC2F4;
 extern u8 D_801EC2F5;
 extern s32 D_801EC2F8;
 
-static void func_801EAE74(void);
-static void func_801EAE4C(void);
+static void ResetPocketStationCheck(void);
+static void ClearPocketStationExecFlag(void);
 static void ClearGameState(void);
 static void ResetTripleTriadDataWrapper(void);
 static void RecalcPartyStatsWrapper(void);
 static void ResetTripleTriadData(void);
-s32 ConvertBcdByteToBinary(s32 a0);
-s32 func_801EB0B8(void);
+static s32 ConvertBcdByteToBinary(s32 a0);
+static s32 GetRandom8BitNumber(void);
 static s32 GetHeaderSize(void);
 static void *GetSaveBlockHeader(s32 block);
 static MemoryCardFileHeader *GetSaveErrorHeader(void);
@@ -482,22 +487,25 @@ static void *DrawSaveMenuFormatFailedMessage(void *ot, void *prim);
 static void *DrawSaveMenuProgressBar(void *ot, void *prim, s32 progress);
 static void *DrawSaveMenuDataSavedMessage(void *ot, void *prim, s32 timer, s32 row);
 static TSPRT *DrawTitleArt(void *ot, TSPRT *prim, s32 brightness);
-s32 func_801EB2B8(s32 bcd);
+static s32 ConvertBcdLevelToBinary(s32 bcd);
 static void *DrawChocoboWorldSelectedMemoryCardBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
 static void *DrawChocoboWorldTitleBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
 static void *DrawChocoboWorldHelpBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
 static void *DrawChocoboWorldMessageBox(void *ot, void *prim, u8 *text);
-void func_801EB0F4(u32 value, u8 *buf, s32 digitBase);
-void func_801EB150(u32 value, u8 *buf, s32 digitBase);
-s32 func_801EB1DC(s32 a0);
-u8 func_801EB224(u8 bcd, s32 delta);
-u8 func_801EB270(u8 bcd, s32 delta);
-void func_801EB1AC(s32 a0, u8 *a1, s32 a2);
+static void WriteTenDecimalDigits(u32 value, u8 *buf, s32 digitOffset);
+static void WriteThreeDecimalDigits(u32 value, u8 *buf, s32 digitOffset);
+static s32 ConvertBinaryToBcd(s32 value);
+static u8 AddToBcdByte(u8 bcd, s32 delta);
+static u8 SubtractFromBcdByte(u8 bcd, s32 delta);
+static s32 CalculateBokoIdFromSerialNumber(void);
+static s32 CalculateBokoMaxHp(s32 bcdLevel, s32 idRank);
+static s32 RollBokoWeaponDamageDigits(u8 bcdBudget);
+static void WriteEightHexDigits(s32 value, u8 *buf, s32 digitOffset);
 void func_801EB630(ChocoboWorldData *cw, s32 index);
 void func_801EB6B4(void);
-void func_801EB768(void);
-void func_801EB890(void);
-void func_801EB928(void);
+void RelocateChocoboWorldEventCellUnderBoko(void);
+void StartNewChocoboWorldMap(void);
+void InitNewBoko(void);
 static u8 *GetChocoboWorldHowToPlayText(s32 textId);
 static SpriteTable *GetMenuImageBufferTable(void);
 static void *DrawChocoboWorldHowToPlayPictures(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
@@ -518,7 +526,7 @@ static void *DrawChocoboWorldMenu(ChocoboWorldMenuCtx *ctx, void *ot, void *prim
 static void *DrawChocoboWorldMiniMogStatus(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
 static void *DrawChocoboWorldReceivedItemsBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
 static void *DrawChocoboWorldReceivedItemRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
-s32 CalculateBokoIdRank(s32 value);
+static s32 CalculateBokoIdRank(s32 value);
 static void *DrawSaveMenu(SaveMenuCtx *ctx, void *ot, void *prim);
 static void InitSaveMenuContext(s32 unused, SaveMenuCtx *ctx);
 
@@ -536,9 +544,9 @@ static void MarkBokoSentToChocoboWorld(void);
 static void DrawChocoboWorldMenuCursor(ChocoboWorldMenuCtx *ctx, s32 isActive, s32 cursorRow);
 static s32 ReadChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data);
 static void UpdateChocoboWorldProgramLoad(ChocoboWorldMenuCtx *ctx);
-s32 func_801EAE98(s32 port);
-s32 func_801EB00C(s32, s32, s32, s32);
-s32 func_801EB054(s32, s32);
+static s32 PollPocketStationCheck(s32 port);
+static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout);
+static s32 HidePocketStationTransferDisplay(s32 enabled, s32 port);
 
 static void *GetSaveBlockHeader(s32 block) {
     return &SAVE_BLOCK_HEADERS[block];
@@ -747,7 +755,7 @@ static void DrawHandPointerAtMemoryCardBlock(s32 block) {
 static void PollMemoryCardSlots(SaveMenuCtx *ctx) {
     s32 status;
 
-    status = func_801EAE98(ctx->pollPort);
+    status = PollPocketStationCheck(ctx->pollPort);
     if (status != MEMORY_CARD_STATUS_NOT_READY) {
         if (ctx->pollPort == memoryCardPort(0)) {
             ctx->cardStatus[0] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
@@ -932,7 +940,7 @@ dispatch:
         ctx->hasPocketStation[1] = 0;
         ctx->selectedCard = 0;
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         break;
     case SAVE_MENU_MEMORY_CARD_SELECT_FADE_IN:
         ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
@@ -956,7 +964,7 @@ dispatch:
         ctx->layout = SAVE_MENU_LAYOUT_TITLE;
         ctx->titleCursor = one;
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         DrawTitleHandPointer(0, ctx->titleMenuX, ctx->titleCursor);
         *stepPtr = SAVE_MENU_TITLE_WAIT_CD;
         break;
@@ -996,7 +1004,7 @@ dispatch:
             if (ctx->titleCursor != 0) {
                 if (slotAvailable != 0) {
                     sendSpuCommand(2);
-                    func_801EAE4C();
+                    ClearPocketStationExecFlag();
                     initCardEventHandlers();
                     *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
                 } else {
@@ -1032,7 +1040,7 @@ dispatch:
         ctx->showProgress = 0;
         ctx->savedPopupTimer = 0;
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_INPUT;
         DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
@@ -1043,7 +1051,7 @@ dispatch:
         ctx->timer = 60;
         ctx->helpMsg = NULL;
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT;
     case SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT:
         PollMemoryCardSlots(ctx);
@@ -1092,7 +1100,7 @@ dispatch:
                 if (ctx->columnCursor != 0) {
                     if (ctx->hasPocketStation[ctx->selectedCard] == 1) {
                         sendSpuCommand(2);
-                        func_801EAE4C();
+                        ClearPocketStationExecFlag();
                         initCardEventHandlers();
                         dispatchVsyncCallback();
                         loadSubOverlay(7, MENU_IMAGE_ADDR);
@@ -1103,7 +1111,7 @@ dispatch:
                         sendSpuCommand(5);
                     }
                 } else {
-                    func_801EAE4C();
+                    ClearPocketStationExecFlag();
                     initCardEventHandlers();
                     sendSpuCommand(2);
                     *stepPtr = SAVE_MENU_LIST_OPEN;
@@ -1133,7 +1141,7 @@ dispatch:
         break;
     case SAVE_MENU_CHOCOBO_RETURN:
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_CHOCOBO_RETURN_FADE_IN;
         break;
     case SAVE_MENU_CHOCOBO_RETURN_FADE_IN:
@@ -1496,7 +1504,7 @@ dispatch:
             ctx->savedPopupTimer = 0;
             ctx->selectedBlock = 0xFF;
             initCardDataBlock();
-            func_801EAE74();
+            ResetPocketStationCheck();
             state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
             goto dispatch;
         }
@@ -2117,7 +2125,7 @@ dispatch:
         ctx->showProgress = 0;
         ctx->layout = SAVE_MENU_LAYOUT_CHOCOBO_WORLD_CHANGED;
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_CHOCOBO_CHANGED_WAIT;
         break;
     case SAVE_MENU_CHOCOBO_CHANGED_WAIT:
@@ -2130,7 +2138,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_EXIT_START:
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         initCardEventHandlers();
         loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
         loadOverlayWithTimCallback(0xA, MENU_UNK_801D5000_ADDR);
@@ -3003,10 +3011,10 @@ static void CreateBokoIfMissing(void) {
     ChocoboWorldData *chocoboWorld = GetChocoboWorldData();
 
     if (!(chocoboWorld->id & CHOCOBO_WORLD_ID_BOKO_EXISTS)) {
-        func_801EB928();
-        func_801EB890();
+        InitNewBoko();
+        StartNewChocoboWorldMap();
         chocoboWorld->pairingId = CalculateChocoboWorldPairingId();
-        sum = func_801EB0B8();
+        sum = GetRandom8BitNumber();
         sum += GetPocketStationSerialNumber();
         chocoboWorld->randomTableIndex = sum;
     }
@@ -3020,7 +3028,7 @@ static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx) {
     task = ctx; // matching hack
     cw = GetChocoboWorldData();
     result = memoryCardPort(task->selectedCard);
-    result = func_801EAE98(result);
+    result = PollPocketStationCheck(result);
     result = GetPocketStationCardStatus(result);
     switch (result) {
     case MEMORY_CARD_STATUS_UNCHANGED:
@@ -3082,7 +3090,7 @@ static s32 BringBokoHomeFromPocketStation(ChocoboWorldMenuCtx *ctx, ChocoboWorld
         saveData->currentHp = 1;
     }
 
-    func_801EB768();
+    RelocateChocoboWorldEventCellUnderBoko();
     return 1;
 }
 
@@ -3100,7 +3108,7 @@ static void PrepareBokoForChocoboWorld(ChocoboWorldSaveData *pocketStationData) 
     if (saveData->bokoLevel == 100) {
         pocketStationData->boko.bokoLevel = 0; // 0 = 100 for Bcd
     } else {
-        pocketStationData->boko.bokoLevel = func_801EB1DC(pocketStationData->boko.bokoLevel);
+        pocketStationData->boko.bokoLevel = ConvertBinaryToBcd(pocketStationData->boko.bokoLevel);
     }
     pocketStationData->boko.bokoLocation = BOKO_LOCATION_SENT_TO_CHOCOBO_WORLD;
     pocketStationData->boko.id &= ~CHOCOBO_WORLD_ID_BOKO_EXISTS;
@@ -3249,9 +3257,9 @@ dispatch:
     case CHOCOBO_WORLD_STEP_CHECK_CARD: {
         s32 status;
 
-        func_801EAE74();
+        ResetPocketStationCheck();
         do {
-            status = func_801EAE98(memoryCardPort(ctx->selectedCard));
+            status = PollPocketStationCheck(memoryCardPort(ctx->selectedCard));
         } while (status == MEMORY_CARD_STATUS_NOT_READY);
         status = GetPocketStationCardStatus(status);
         if (status < 0 || status >= 2) {
@@ -3322,7 +3330,7 @@ dispatch:
         break;
     }
     case CHOCOBO_WORLD_STEP_SHOW_DOWNLOAD_PROMPT:
-        func_801EAE74();
+        ResetPocketStationCheck();
         playSoundEffect(0x10);
         ctx->promptCursor = 0;
         func_801F728C(GetChocoboWorldLabel(CHOCOBO_TEXT_NOT_DOWNLOADED), 0x46);
@@ -3334,7 +3342,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_DOWNLOAD_PROMPT: {
         u32 status;
 
-        status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)));
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
         UpdateChocoboWorldProgramLoad(ctx);
         // The result is held unsigned and compared signed. A signed variable makes gcc merge the two compares.
         if ((s32)status >= 2 || (s32)status < -1) {
@@ -3368,14 +3376,14 @@ dispatch:
         *stepPtr = CHOCOBO_WORLD_STEP_PREPARE_DOWNLOAD;
         break;
     case CHOCOBO_WORLD_STEP_PREPARE_DOWNLOAD:
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_PROGRAM_LOAD;
         break;
     case CHOCOBO_WORLD_STEP_WAIT_FOR_PROGRAM_LOAD: {
         s32 status;
 
         UpdateChocoboWorldProgramLoad(ctx);
-        if ((status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
             status < -1) {
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
@@ -3398,7 +3406,7 @@ dispatch:
         ctx->helpText = NULL;
         playSoundEffect(0x10);
         text = GetChocoboWorldLabel(CHOCOBO_TEXT_FORMAT_SLOT_1 + ctx->selectedCard);
-        func_801EAE74();
+        ResetPocketStationCheck();
         ctx->promptCursor = 1;
         func_801F728C(text, 0x37);
         ctx->isChocoboWorldConfirmationVisible = 1;
@@ -3407,7 +3415,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_FORMAT_PROMPT: {
         s32 status;
 
-        if ((status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
             status < -1) {
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
@@ -3514,19 +3522,19 @@ dispatch:
                 ctx->helpText = NULL;
                 ctx->unk4A = 1;
                 loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
-                func_801EAE74();
+                ResetPocketStationCheck();
                 *stepPtr = CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED;
                 break;
             }
             btlMemcpyForward((u8 *)GetSaveErrorHeader(), (u8 *)MENU_SUBOVERLAY_ADDR, headerSize);
             ((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.blockCount = 7;
             copyString(((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.documentName, D_80056260);
-            func_801EB00C(1, memoryCardPort(ctx->selectedCard), 1, 0x36);
+            ShowPocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard), 1, 0x36);
             result = writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR,
                 headerSize, 0);
             size -= result;
             if (result != headerSize) {
-                func_801EB054(1, memoryCardPort(ctx->selectedCard));
+                HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
                 state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
                 goto dispatch;
             }
@@ -3534,7 +3542,7 @@ dispatch:
         }
         if (writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + offset,
                 size, offset) != size) {
-            func_801EB054(1, memoryCardPort(ctx->selectedCard));
+            HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
             state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
             goto dispatch;
         }
@@ -3543,13 +3551,13 @@ dispatch:
             iconsSize = GetHeaderSize() - MEMORY_CARD_FRAME_SIZE;
             if (writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C,
                     (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + MEMORY_CARD_FRAME_SIZE, iconsSize, titleSize) != iconsSize) {
-                func_801EB054(1, memoryCardPort(ctx->selectedCard));
+                HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
                 state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
                 goto dispatch;
             }
             written = writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR,
                 MEMORY_CARD_FRAME_SIZE, 0);
-            func_801EB054(1, memoryCardPort(ctx->selectedCard));
+            HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
             if (written != titleSize) {
                 state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
                 goto dispatch;
@@ -3557,14 +3565,14 @@ dispatch:
             ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_DOWNLOAD_COMPLETE);
             playSoundEffect(0x13);
         }
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = CHOCOBO_WORLD_STEP_START_DOWNLOAD_PAGE_WAIT;
         break;
     }
     case CHOCOBO_WORLD_STEP_START_DOWNLOAD_PAGE_WAIT: {
         s32 status;
 
-        status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)));
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
         if (status != -1 && status != 0) {
             state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
             goto dispatch;
@@ -3576,7 +3584,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_DOWNLOAD_PAGE_WAIT: {
         s32 status;
 
-        status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)));
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
         if (status != -1 && status != 0) {
             state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
             goto dispatch;
@@ -3593,7 +3601,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_OUT: {
         s32 status;
 
-        status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)));
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
         if (status != -1 && status != 0) {
             state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
             goto dispatch;
@@ -3614,7 +3622,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_FADE_NEXT_DOWNLOAD_PAGE_IN: {
         s32 status;
 
-        status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)));
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
         if (status != -1 && status != 0) {
             state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
             goto dispatch;
@@ -3622,7 +3630,7 @@ dispatch:
         ctx->pageFade += 0x199;
         if (ctx->pageFade >= ONE) {
             ctx->pageFade = ONE;
-            func_801EAE4C();
+            ClearPocketStationExecFlag();
             *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_2;
         }
         break;
@@ -3653,7 +3661,7 @@ dispatch:
         s32 value;
 
         initCardEventHandlers();
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         if (McxAllInfo(memoryCardPort(ctx->selectedCard), D_801EC2E0.bytes) == 0) {
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
@@ -3692,7 +3700,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED: {
         s32 status;
 
-        if ((status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
             status < -1) {
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
@@ -3711,7 +3719,7 @@ dispatch:
 
         playSoundEffect(0x10);
         text = GetChocoboWorldLabel(CHOCOBO_TEXT_START_UP);
-        func_801EAE74();
+        ResetPocketStationCheck();
         ctx->promptCursor = 0;
         y = 0x42;
         if (GetGameVersion() == VERSION_SPAIN) {
@@ -3725,7 +3733,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_START_UP_PROMPT: {
         s32 status;
 
-        if ((status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
             status < -1) {
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
@@ -3783,7 +3791,7 @@ dispatch:
     }
     case CHOCOBO_WORLD_STEP_OPEN_MENU:
         CreateBokoIfMissing();
-        func_801EAE74();
+        ResetPocketStationCheck();
         ctx->statusWindowSlide = ONE;
         ctx->enabledMenuEntries = CHOCOBO_WORLD_MENU_HOW_TO_PLAY;
         *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_CD;
@@ -3854,7 +3862,7 @@ dispatch:
         ChocoboWorldSaveData *record;
 
         record = (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR;
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         if (ReadChocoboWorldSaveData(ctx, record) == 0) {
             if (record->boko.bokoLocation != BOKO_LOCATION_AT_HOME) {
                 sendSpuCommand(5);
@@ -3865,7 +3873,7 @@ dispatch:
                 break;
             }
         } else {
-            func_801EAE74();
+            ResetPocketStationCheck();
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_MENU;
             ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
@@ -3875,7 +3883,7 @@ dispatch:
         sendSpuCommand(2);
         PrepareBokoForChocoboWorld(record);
         if (WriteChocoboWorldSaveData(ctx, record) != 0) {
-            func_801EAE74();
+            ResetPocketStationCheck();
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_OPEN_MENU;
             ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
@@ -3888,7 +3896,7 @@ dispatch:
         break;
     }
     case CHOCOBO_WORLD_STEP_WORLD_DONE:
-        func_801EAE74();
+        ResetPocketStationCheck();
         state = *stepPtr = CHOCOBO_WORLD_STEP_MENU;
         goto dispatch;
     case CHOCOBO_WORLD_STEP_DO_OVER: {
@@ -3896,7 +3904,7 @@ dispatch:
         ChocoboWorldSaveData *record;
 
         record = (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR;
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         ctx->unk56 = 1;
         if (ReadChocoboWorldSaveData(ctx, record) == 0) {
             id = CHOCOBO_TEXT_CANT_RETURN_HOME;
@@ -3924,7 +3932,7 @@ dispatch:
         saveId = CalculateChocoboWorldPairingId();
         ((ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR)->boko.pairingId = saveId;
         if (WriteChocoboWorldSaveData(ctx, (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR) != 0) {
-            func_801EAE74();
+            ResetPocketStationCheck();
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
             ctx->nextStep = CHOCOBO_WORLD_STEP_OPEN_MENU;
             ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
@@ -3939,7 +3947,7 @@ dispatch:
         break;
     }
     case CHOCOBO_WORLD_STEP_DO_OVER_DONE:
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = CHOCOBO_WORLD_STEP_MENU;
         break;
     case CHOCOBO_WORLD_STEP_HOME: {
@@ -3993,7 +4001,7 @@ dispatch:
         counts = (u8 *)MENU_LOAD_BUFFER_ADDR;
         for (i = 0; i < 4; i++) {
             for (j = 0; j < ctx->foundItemClassCounts[i]; j++) {
-                row = func_801EB0B8() % 128;
+                row = GetRandom8BitNumber() % 128;
                 count = &counts[(table + i)[row * 4]];
                 (*count)++;
                 if (*count >= 100) {
@@ -4237,7 +4245,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_CLOSE:
         ctx->isChocoboWorldConfirmationVisible = 0;
         sndSeqPlayPan7bit(D_801EC2F8, 0, 0x10, 0);
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         if (D_801EC2F4 != 0) {
             loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
             D_801EC2F4 = 0;
@@ -4263,13 +4271,13 @@ dispatch:
     case CHOCOBO_WORLD_STEP_SHOW_YES_NO_PROMPT:
         ctx->promptCursor = 1;
         ctx->isChocoboWorldConfirmationVisible = 1;
-        func_801EAE74();
+        ResetPocketStationCheck();
         *stepPtr = CHOCOBO_WORLD_STEP_YES_NO_PROMPT;
         break;
     case CHOCOBO_WORLD_STEP_YES_NO_PROMPT: {
         s32 status;
 
-        if ((status = GetPocketStationCardStatus(func_801EAE98(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
             status < -1) {
             ctx->isChocoboWorldConfirmationVisible = 0;
             *stepPtr = ctx->cardErrorStep;
@@ -4296,7 +4304,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_SHOW_MESSAGE:
         ctx->isChocoboWorldConfirmationVisible = 0;
         ctx->timer = 0x258;
-        func_801EAE74();
+        ResetPocketStationCheck();
         ctx->unk47 = 0;
         *stepPtr = CHOCOBO_WORLD_STEP_MESSAGE;
         break;
@@ -4576,7 +4584,7 @@ static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 colo
     u8 text[32];
     u8 *p;
 
-    func_801EB1AC(a, hex, g_numberFormat.digits[0]);
+    WriteEightHexDigits(a, hex, g_numberFormat.digits[0]);
     hex[8] = 0;
     if (a >= 0x10) {
         p = &hex[6];
@@ -4585,7 +4593,7 @@ static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 colo
     }
     copyString(text, p);
     btlStrcat2(text, func_801F6AFC(0x10));
-    func_801EB1AC(b, hex, g_numberFormat.digits[0]);
+    WriteEightHexDigits(b, hex, g_numberFormat.digits[0]);
     hex[8] = 0;
     if (b >= 0x10) {
         p = &hex[6];
@@ -4619,7 +4627,7 @@ static void *DrawChocoboWorldBokoLevel(void *ot, void *prim, s32 x, s32 y, s32 c
 static void *DrawChocoboWorldBcdDigits(void *ot, void *prim, s32 x, s32 y, s32 color, s32 value, s32 digits) {
     u8 buf[9];
 
-    func_801EB1AC(value, buf, g_numberFormat.digits[0]);
+    WriteEightHexDigits(value, buf, g_numberFormat.digits[0]);
     buf[8] = 0;
     return func_801F0FEC(ot, prim, x, y, &buf[8 - digits], color);
 }
@@ -4642,9 +4650,8 @@ static void *DrawChocoboWorldMiniMogStatus(ChocoboWorldMenuCtx *ctx, void *ot, v
         textColor = DIALOG_COLOR_GRAY;
     }
     tx = x + 177;
-    // matching hack
-    do {
-    } while (0);
+
+    do { } while (0); // matching hack
     ty = y + 20;
     prim = func_801F0FEC(ot, prim, tx, ty, func_801F6AFC(0x12), textColor);
     prim = DrawChocoboWorldBokoLevel(ot, prim, x + 205, ty, textColor, cw->bokoLevel);
@@ -4660,7 +4667,7 @@ static void *DrawChocoboWorldBokoStatus(ChocoboWorldMenuCtx *ctx, void *ot, void
     s32 i;
     s32 tx;
     s32 ty;
-    s32 tmp; // matching hack
+    s32 tmp;
     s32 iconX;
 
     cw = GetChocoboWorldData();
@@ -4670,9 +4677,8 @@ static void *DrawChocoboWorldBokoStatus(ChocoboWorldMenuCtx *ctx, void *ot, void
         textColor = DIALOG_COLOR_GRAY;
         color = halfBrightness(color);
     }
-    // matching hack
-    do {
-    } while (0);
+
+    do { } while (0); // matching hack
     tx = x + 49;
     ty = y + 7;
     prim = func_801F0FEC(ot, prim, tx, ty, g_gameState.bokoName, textColor);
@@ -4823,36 +4829,84 @@ void OpenChocoboWorldMenu(SaveMenuCtx *ctx) {
     }
 }
 
-/** @brief Call sfxInit with all arguments set to zero. */
-static void func_801EAE4C(void) {
-    sfxInit(0, 0, 0);
+/**
+ * @brief Ask the PocketStation library to clear the application flag.
+ */
+static void ClearPocketStationExecFlag(void) {
+    s32 port = 0;
+    s32 block = 0;
+    s32 exec = 0;
+
+    // Block 0 is outside the 1-15 that McxExecFlag accepts, so the request is always rejected and nothing is sent.
+    McxExecFlag(port, block, exec);
+}
+
+static void ResetPocketStationCheck(void) {
+    ClearPocketStationExecFlag();
+    g_pocketStationCheckState = POCKETSTATION_CHECK_NO_REQUEST;
+}
+
+static s32 PollPocketStationCheck(s32 port) {
+    s32 state;
+    s32 result;
+    s32 flags;
+    long status;
+
+    state = g_pocketStationCheckState;
+    flags = 0;
+    result = MEMORY_CARD_STATUS_NOT_READY;
+    switch (state) {
+    case POCKETSTATION_CHECK_NO_REQUEST:
+        if (McxCardType(port) != 0) {
+            g_pocketStationCheckState = POCKETSTATION_CHECK_REQUEST_SENT;
+            g_pocketStationCheckPort = port;
+        }
+        break;
+    case POCKETSTATION_CHECK_REQUEST_SENT:
+        switch (McxSync(1, 0, &status)) {
+        case McxSyncRun:
+            break;
+        case McxSyncNone:
+            g_pocketStationCheckState = POCKETSTATION_CHECK_NO_REQUEST;
+            break;
+        case McxSyncFin:
+            switch (status) {
+            case McxErrSuccess:
+                flags = MEMORY_CARD_STATUS_POCKETSTATION;
+                result = readCardStatusDiscard(g_pocketStationCheckPort) != 0;
+                break;
+            case McxErrNoCard:
+                markCardBusy(g_pocketStationCheckPort);
+                result = MEMORY_CARD_STATUS_NO_CARD;
+                break;
+            case McxErrInvalid:
+                result = readCardStatusDiscard(g_pocketStationCheckPort) != 0;
+                break;
+            case McxErrNewCard:
+                result = MEMORY_CARD_STATUS_CHANGED;
+                markCardBusy(g_pocketStationCheckPort);
+                flags = MEMORY_CARD_STATUS_POCKETSTATION;
+                break;
+            default:
+                result = MEMORY_CARD_STATUS_NOT_READY;
+                break;
+            }
+            break;
+        }
+        break;
+    }
+    return result | flags;
 }
 
 /**
- * @brief Call func_801EAE4C then clear D_801EC301.
+ * @brief Show the PocketStation's data transfer display and wait for its answer.
+ *
+ * @return McxErrSuccess, McxErrNoCard, McxErrInvalid or McxErrNewCard, or 0 when nothing was sent.
  */
-/**
- * @brief Call func_801EAE4C then clear D_801EC301.
- */
-static void func_801EAE74(void) {
-    func_801EAE4C();
-    D_801EC301 = 0;
-}
-
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EAE98); /* 0x174 */
-
-/**
- * @brief Conditionally read card data and extract value.
- * @param a0 Enable flag (non-zero to proceed)
- * @param a1 First parameter for func_800502C8
- * @param a2 Second parameter for func_800502C8
- * @param a3 Third parameter for func_800502C8
- * @return Extracted card data value, or 0 if disabled or read fails
- */
-s32 func_801EB00C(s32 a0, s32 a1, s32 a2, s32 a3) {
+static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout) {
     long result = 0;
-    if (a0 != 0) {
-        if (func_800502C8(a1, a2, a3) != 0) {
+    if (enabled) {
+        if (McxShowTrans(port, dir, timeout) != 0) {
             McxSync(0, 0, &result);
         }
     }
@@ -4860,15 +4914,14 @@ s32 func_801EB00C(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 
 /**
- * @brief Conditionally check card status and extract value.
- * @param a0 Enable flag (non-zero to proceed)
- * @param a1 Parameter for func_800503F8
- * @return Extracted card status value, or 0 if disabled or check fails
+ * @brief Hide the PocketStation's data transfer display and wait for its answer.
+ *
+ * @return McxErrSuccess, McxErrNoCard, McxErrInvalid or McxErrNewCard, or 0 when nothing was sent.
  */
-s32 func_801EB054(s32 a0, s32 a1) {
+static s32 HidePocketStationTransferDisplay(s32 enabled, s32 port) {
     long result = 0;
-    if (a0 != 0) {
-        if (func_800503F8(a1) != 0) {
+    if (enabled) {
+        if (McxHideTrans(port) != 0) {
             McxSync(0, 0, &result);
         }
     }
@@ -4878,214 +4931,331 @@ s32 func_801EB054(s32 a0, s32 a1) {
 /**
  * @brief Convert a BCD-encoded byte to binary.
  *
- * Extracts high nibble, multiplies by 10, adds low nibble.
+ * See https://en.wikipedia.org/wiki/Binary-coded_decimal
  *
- * @param a0 BCD-encoded byte value.
  * @return Binary value (0-99).
  */
-s32 ConvertBcdByteToBinary(s32 a0) {
+static s32 ConvertBcdByteToBinary(s32 a0) {
     s32 hi = (u32)(a0 & 0xFF) >> 4;
     return (hi * 10 + (a0 & 0xF)) & 0xFF;
 }
 
-/**
- * @brief Get low byte of save data value via signed modulo.
- * @return Low byte (0-255) of the value returned by func_801F6A5C
- */
-s32 func_801EB0B8(void) {
+static s32 GetRandom8BitNumber(void) {
     return (u8)(func_801F6A5C() % 256);
 }
 
-/**
- * @brief Convert a value to variable-radix digit string using D_801EBCF8 table.
- *
- * For each entry in the radix table, repeatedly subtracts the divisor from
- * a0 to extract a digit, adds the character offset a2, and stores the
- * result into output buffer a1. Null-terminates the output.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
- */
-/**
- * @brief Convert a value to variable-radix digit string using D_801EBCF8 table.
- *
- * For each entry in the radix table, repeatedly subtracts the divisor from
- * a0 to extract a digit, adds the character offset a2, and stores the
- * result into output buffer a1. Null-terminates the output.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
- */
-/**
- * @brief Convert a value to variable-radix digit string using D_801EBCF8 table.
- *
- * For each entry in the radix table, repeatedly subtracts the divisor from
- * a0 to extract a digit, adds the character offset a2, and stores the
- * result into output buffer a1. Null-terminates the output.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
- */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB0F4); /* 0x5C */
+static const u32 s_powersOfTen[] = {
+    1000000000, 100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1, 0,
+};
 
 /**
- * @brief Convert a value to variable-radix digit string using D_801EBD14 table.
+ * @brief Write value as ten decimal digits, most significant first, followed by a 0. buf needs room for 11 bytes.
  *
- * Same algorithm as func_801EB0F4 but uses the D_801EBD14 radix table.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
+ * Adds digitOffset to each output digit, examples:
+ *   - 123 with digitOffset 0 outputs [0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
+ *   - 123 with digitOffset 5 outputs [5, 5, 5, 5, 5, 5, 5, 6, 7, 8]
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB150); /* 0x5C */
+static void WriteTenDecimalDigits(u32 value, u8 *buf, s32 digitOffset) {
+    const u32 *currentPowerOfTen;
+    u32 placeValue;
+    s32 digit;
 
-/**
- * @brief Convert a 32-bit value to 8 hex digit characters.
- *
- * Extracts nibbles from a0 (LSB first) and writes them as characters
- * (with offset a2) into buffer a1, right-to-left. Null-terminates.
- *
- * @param a0 Value to convert.
- * @param a1 Output buffer pointer (writes 9 bytes: 8 chars + null).
- * @param a2 Character offset added to each nibble value.
- */
-void func_801EB1AC(s32 a0, u8 *a1, s32 a2) {
-    s32 i;
-    a1 += 8;
-    *a1 = 0;
-    i = 7;
-    do {
-        a1--;
-        *a1 = (a0 & 0xF) + a2;
-        i--;
-        a0 = (u32)a0 >> 4;
-    } while (i >= 0);
+    currentPowerOfTen = s_powersOfTen;
+    while (*currentPowerOfTen != 0) {
+        digit = 0;
+        placeValue = *currentPowerOfTen++;
+        while (value >= placeValue) {
+            value -= placeValue;
+            digit++;
+        }
+        digit += digitOffset;
+        *buf++ = digit;
+    }
+    *buf = 0;
 }
 
 /**
- * @brief Accumulate 3 nibbles into a 12-bit value from func_801EB150 output.
+ * @brief Write value as three decimal digits, most significant first, followed by a 0. buf needs room for 4 bytes.
  *
- * Calls func_801EB150 to fill a 3-byte buffer, then combines the bytes as:
- * result = (byte0 << 8) | (byte1 << 4) | byte2.
- *
- * @param a0 Parameter passed to func_801EB150
- * @return 12-bit accumulated value
- *
+ * Adds digitOffset to each output digit, examples:
+ *   - 123 with digitOffset 0 outputs [1, 2, 3]
+ *   - 123 with digitOffset 5 outputs [6, 7, 8]
+ *   - 1234 with digitOffset 0 outputs [12, 3, 4], because there is no place for the thousands
  */
-s32 func_801EB1DC(s32 a0) {
+static void WriteThreeDecimalDigits(u32 value, u8 *buf, s32 digitOffset) {
+    const u32 *currentPowerOfTen;
+    u32 placeValue;
+    s32 digit;
+
+    currentPowerOfTen = &s_powersOfTen[7];
+    while (*currentPowerOfTen != 0) {
+        digit = 0;
+        placeValue = *currentPowerOfTen++;
+        while (value >= placeValue) {
+            value -= placeValue;
+            digit++;
+        }
+        digit += digitOffset;
+        *buf++ = digit;
+    }
+    *buf = 0;
+}
+
+/**
+ * @brief Write value as eight hexadecimal digits, most significant first, followed by a 0. buf needs room for 9 bytes.
+ *
+ * Adds digitOffset to each output digit, examples:
+ *   - 0x123 with digitOffset 0 outputs [0, 0, 0, 0, 0, 1, 2, 3]
+ *   - 0x123 with digitOffset 5 outputs [5, 5, 5, 5, 5, 6, 7, 8]
+ *   - 0xAB with digitOffset 0 outputs [0, 0, 0, 0, 0, 0, 10, 11]
+ */
+static void WriteEightHexDigits(s32 value, u8 *buf, s32 digitOffset) {
+    s32 i;
+
+    buf += 8;
+    *buf = 0;
+    for (i = 0; i < 8; i++) {
+        buf--;
+        *buf = (value & 0xF) + digitOffset;
+        value = (u32)value >> 4;
+    }
+}
+
+/**
+ * @brief Convert a binary value to BCD, one decimal digit per nibble.
+ *
+ * See https://en.wikipedia.org/wiki/Binary-coded_decimal
+ *
+ * Examples:
+ *   - 47 returns 0x047
+ *   - 123 returns 0x123
+ *   - 1234 returns 0xC34, because its first digit comes out as 12 (see WriteThreeDecimalDigits)
+ *
+ * @return The BCD value. Only values below 1000 convert correctly.
+ */
+static s32 ConvertBinaryToBcd(s32 value) {
     u8 buf[8];
     s32 result;
     s32 i;
     u8 *ptr;
 
-    func_801EB150(a0, buf, 0);
+    WriteThreeDecimalDigits(value, buf, 0);
     ptr = buf;
     result = 0;
-    i = 2;
-    do {
+    for (i = 0; i < 3; i++) {
         result = result << 4;
         result = result + *ptr;
         ptr++;
-        i--;
-    } while (i >= 0);
+    }
     return result;
 }
 
 /**
- * @brief Convert BCD value, add offset, clamp to 99, and encode.
+ * @brief Add delta to a two-digit BCD byte, stopping at 99.
  *
- * Converts a0 from BCD (upper nibble * 10 + lower nibble), adds a1,
- * clamps to maximum 99 (0x63), then encodes via func_801EB1DC.
+ * Examples:
+ *   - 0x25 plus 10 returns 0x35
+ *   - 0x95 plus 10 returns 0x99
  *
- * @param a0 BCD-encoded input value
- * @param a1 Offset to add
- * @return Encoded result masked to byte
+ * @return The BCD result.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB224); /* 0x4C */
+static u8 AddToBcdByte(u8 bcd, s32 delta) {
+    s32 n;
+
+    n = (bcd >> 4) * 10 + (bcd & 0xF);
+    n += delta;
+    if (n >= 100) {
+        n = 99;
+    }
+    return ConvertBinaryToBcd(n);
+}
 
 /**
- * @brief Convert BCD value, subtract offset, clamp to 0, and encode.
+ * @brief Subtract delta from a two-digit BCD byte, stopping at 0.
  *
- * Converts a0 from BCD (upper nibble * 10 + lower nibble), subtracts a1,
- * clamps to minimum 0, then encodes via func_801EB1DC.
+ * Examples:
+ *   - 0x25 minus 10 returns 0x15
+ *   - 0x05 minus 10 returns 0x00
  *
- * @param a0 BCD-encoded input value
- * @param a1 Offset to subtract
- * @return Encoded result masked to byte
+ * @return The BCD result.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB270); /* 0x48 */
+static u8 SubtractFromBcdByte(u8 bcd, s32 delta) {
+    s32 n;
+
+    n = (bcd >> 4) * 10 + (bcd & 0xF);
+    n -= delta;
+    if (n < 0) {
+        n = 0;
+    }
+    return ConvertBinaryToBcd(n);
+}
 
 /**
- * @brief Convert BCD-encoded byte to decimal, or return 100 if zero.
+ * @brief Convert a BCD level byte to binary. Two BCD digits stop at 99, so 0 stands for level 100.
  *
- * If a0 is zero, returns 100 (0x64). Otherwise extracts high nibble,
- * multiplies by 10, adds low nibble for BCD-to-binary conversion.
+ * Examples:
+ *   - 0x47 returns 47
+ *   - 0x00 returns 100
  *
- * @param a0 BCD-encoded value.
- * @return Decimal value, or 100 if input is zero.
+ * @return The level, from 1 to 100.
  */
-/**
- * @brief Convert BCD-encoded byte to decimal, or return 100 if zero.
- *
- * If a0 is zero, returns 100 (0x64). Otherwise extracts high nibble,
- * multiplies by 10, adds low nibble for BCD-to-binary conversion.
- *
- * @param a0 BCD-encoded value.
- * @return Decimal value, or 100 if input is zero.
- */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB2B8); /* 0x2C */
+static s32 ConvertBcdLevelToBinary(s32 bcd) {
+    s32 n;
 
-/**
- * @brief Convert save checksum to packed color value.
- *
- * Calls GetPocketStationSerialNumber to get checksum, masks to 24 bits, converts
- * via func_801EB0F4 to RGB bytes, then packs as (R << 8) + (G << 4) + B.
- *
- * @return Packed 12-bit color value.
- *
- */
-s32 func_801EB2E4(void) {
+    if (bcd == 0) {
+        n = 100;
+    } else {
+        n = (bcd >> 4) * 10 + (bcd & 0xF);
+    }
+    return n;
+}
+
+static s32 CalculateBokoIdFromSerialNumber(void) {
     u8 buf[16];
-    s32 v0;
+    s32 value;
 
-    v0 = GetPocketStationSerialNumber();
-    func_801EB0F4(v0 & 0xFFFFFF, buf, 0);
+    value = GetPocketStationSerialNumber();
+    WriteTenDecimalDigits(value & 0xFFFFFF, buf, 0);
     return (buf[7] << 8) + (buf[8] << 4) + buf[9];
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", CalculateBokoIdRank); /* 0xD4 */
-
 /**
- * @brief Look up save icon display value from table.
+ * A lucky number grade of the id's three digits, from 0 (best) to 6. A lower rank adds more to max HP and gives
+ * better odds of rare items in Chocobo World:
+ *   - Rank 0: 211 (1 id), max HP +10
+ *   - Rank 1: 000, 008 and 777 (3 ids), max HP +6
+ *   - Rank 2: the other ids with three equal digits, 111 to 999 (8 ids), max HP +4
+ *   - Rank 3: ids ending in 00 other than 000, 100 to 900 (9 ids), max HP +3
+ *   - Rank 4: ids ending in 77 other than 777, 077 to 977 (9 ids), max HP +2
+ *   - Rank 5: ids ending in 7 but not in 77, such as 007 and 127 (90 ids), max HP +1
+ *   - Rank 6: every other id (880 ids), no bonus
  *
- * Converts a0 to BCD via func_801EB2B8 (masked to byte), shifts right by 2
- * and adds 6, then adds the halfword from D_801EBD24[a1] to compute
- * the final value passed to func_801EB1DC.
+ * It only changes with the id: when Boko is created, and when Boko takes another Boko's id after an infrared
+ * link battle between two PocketStations.
  *
- * @param a0 Input value (masked to byte)
- * @param a1 Table index into D_801EBD24
- * @return Result of func_801EB1DC
+ * The special ids are probably in-jokes: 211 for February 11, 1999, the day Final Fantasy VIII came out in
+ * Japan; 008 for Final Fantasy VIII; 777 as the classic lucky number; and 000 as the round number.
+ *
+ * @return The rank, from 0 (best) to 6.
  */
-s32 func_801EB408(s32 a0, s32 a1) {
-    s32 v0;
-    s32 a0_new;
+static s32 CalculateBokoIdRank(s32 value) {
+    u8 buf[9];
+    u8 *digits;
+    s32 d5;
+    s32 d6;
+    s32 d7;
+    s32 n;
+    s32 result;
 
-    v0 = func_801EB2B8(a0 & 0xFF);
-    a0_new = D_801EBD24[a1];
-    v0 = (v0 >> 2) + 6;
-    return func_801EB1DC(a0_new + v0);
+    digits = buf;
+    WriteEightHexDigits(value, digits, 0);
+    d5 = digits[5];
+    d6 = digits[6];
+    d7 = digits[7];
+    n = d7 + d6 * 10 + d5 * 100;
+    result = 6;
+    if (d7 == 7) {
+        result = 5;
+        if (d6 == 7) {
+            result = 4;
+        }
+    }
+    if (d7 + d6 == 0) {
+        result = 3;
+    }
+    if (d7 == d6 && d5 == d6) {
+        result = 2;
+    }
+    if (n == 0) {
+        result = 1;
+    }
+    if (n == 777) {
+        result = 1;
+    }
+    if (n == 8) {
+        result = 1;
+    }
+    if (n == 211) {
+        result = 0;
+    }
+    return result;
 }
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB458); /* 0x120 */
+static s32 CalculateBokoMaxHp(s32 bcdLevel, s32 idRank) {
+    s32 value;
+    s32 base;
+
+    value = ConvertBcdLevelToBinary(bcdLevel & 0xFF);
+    base = g_maxHpBonusByIdRank[idRank];
+    value = (value >> 2) + 6;
+    return ConvertBinaryToBcd(base + value);
+}
+
+/**
+ * @brief Roll a weapon's four damage digits, one per nibble, from a BCD budget such as Boko's max HP.
+ *
+ * About a third of the time each digit, from the left, is a random 0 to 9 taken out of what is left of the
+ * budget. Otherwise the budget is scaled by a random 50 to almost 100 percent and shared evenly over the four
+ * digits, with any remainder going to the first ones. A digit never goes past 9, and 0000 becomes 0001.
+ *
+ * Examples:
+ *   - budget 0x06 shared evenly at 50 percent: 3 is shared out as 0x1110
+ *   - budget 0x06 shared evenly at almost 100 percent: 5 is shared out as 0x2111
+ *   - budget 0x20 rolled digit by digit, with rolls of 9, 7, 3 and 1: 0x9731
+ *
+ * @return The four digits, one per nibble, e.g. 0x2111.
+ */
+static s32 RollBokoWeaponDamageDigits(u8 bcdBudget) {
+    s32 n;
+    s32 result;
+    s32 i;
+    s32 max;
+    s32 digit;
+    s32 roll;
+    s32 base;
+
+    n = (bcdBudget >> 4) * 10 + (bcdBudget & 0xF);
+    result = 0;
+    if ((u8)GetRandom8BitNumber() >= 165) {
+        for (i = 0; i < 4; i++) {
+            max = n;
+            if (n >= 9) {
+                max = 9;
+            }
+            result <<= 4;
+            roll = ((max + 1) * (u8)GetRandom8BitNumber()) >> 8;
+            n -= roll;
+            result += roll;
+        }
+    } else {
+        n *= ((u8)GetRandom8BitNumber() >> 1) + 128;
+        n >>= 8;
+        base = n >> 2;
+        n &= 3;
+        for (i = 0; i < 4; i++) {
+            result <<= 4;
+            digit = base;
+            if (n > 0) {
+                n--;
+                digit++;
+            }
+            if (digit >= 10) {
+                digit = 9;
+            }
+            result += digit;
+        }
+    }
+    if (result == 0) {
+        result = 1;
+    }
+    return result;
+}
 
 /**
  * @brief Find a unique coordinate pair by repeated random sampling.
  *
  * Extracts target x from a0>>10 and target y from a1>>10. Repeatedly
- * calls func_801EB0B8 to get random values, converting to coordinates
+ * calls GetRandom8BitNumber to get random values, converting to coordinates
  * via (val * 9) >> 7. Loops until the generated coordinates differ
  * from the targets.
  *
@@ -5099,8 +5269,8 @@ s32 func_801EB578(s32 a0, s32 a1) {
     s32 x, y;
 
     do {
-        x = (u32)((func_801EB0B8() & 0xFF) * 9) >> 7;
-        y = (u32)((func_801EB0B8() & 0xFF) * 9) >> 7;
+        x = (u32)((GetRandom8BitNumber() & 0xFF) * 9) >> 7;
+        y = (u32)((GetRandom8BitNumber() & 0xFF) * 9) >> 7;
     } while (x == targetX && y == targetY);
 
     return x | (y << 8);
@@ -5137,54 +5307,54 @@ INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB630); /* 0x84 */
 
 INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB6B4); /* 0xB4 */
 
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB768); /* 0xE8 */
+INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", RelocateChocoboWorldEventCellUnderBoko); /* 0xE8 */
 
 /**
  * @brief Update save data byte at offset 3 based on bytes at offsets 1 and 6.
  *
  * Gets save data pointer via GetChocoboWorldData, refreshes via func_801EB6B4,
- * then computes a new value from bytes at offsets 1 and 6 using func_801EB408.
+ * then computes a new value from bytes at offsets 1 and 6 using CalculateBokoMaxHp.
  */
 void func_801EB850(void) {
     u8 *s0 = (u8 *)GetChocoboWorldData();
     func_801EB6B4();
-    s0[3] = func_801EB408(s0[1], s0[6]);
+    s0[3] = CalculateBokoMaxHp(s0[1], s0[6]);
 }
 
 /**
  * @brief Compute and store save data timing values.
  *
- * Gets save data pointer, computes values from func_801EB408 and
- * func_801EB0B8, transforms with multiply-shift (val * 9 >> 7),
+ * Gets save data pointer, computes values from CalculateBokoMaxHp and
+ * GetRandom8BitNumber, transforms with multiply-shift (val * 9 >> 7),
  * and stores at offsets 0x03, 0x10, 0x12, 0x32 in the save data.
  * Finally calls func_801EB850 to update checksum.
  */
-INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", func_801EB890); /* 0x98 */
+INCLUDE_ASM("asm/ovl/menusav/nonmatchings/menusav", StartNewChocoboWorldMap); /* 0x98 */
 
 /**
  * @brief Initialize save data structure with default values.
  *
  * Gets save data pointer, computes initial color and timing values
- * via func_801EB2E4, CalculateBokoIdRank, func_801EB408, func_801EB458.
+ * via CalculateBokoIdFromSerialNumber, CalculateBokoIdRank, CalculateBokoMaxHp, RollBokoWeaponDamageDigits.
  * Sets various flag bytes and clears timing fields.
  */
-void func_801EB928(void) {
+void InitNewBoko(void) {
     s32 s0 = 1;
     u8 *s1 = (u8 *)GetChocoboWorldData();
     s32 v0;
     s32 a0;
 
-    v0 = func_801EB2E4();
+    v0 = CalculateBokoIdFromSerialNumber();
     v0 |= 0x8000;
     *(u16 *)(s1 + 0xC) = v0;
     a0 = *(u16 *)(s1 + 0xC);
     s1[1] = s0;
     v0 = CalculateBokoIdRank(a0);
     s1[6] = v0;
-    v0 = func_801EB408(s1[1], s1[6]);
+    v0 = CalculateBokoMaxHp(s1[1], s1[6]);
     s1[3] = v0;
     s1[2] = v0;
-    v0 = func_801EB458(s1[3]);
+    v0 = RollBokoWeaponDamageDigits(s1[3]);
     *(u16 *)(s1 + 4) = v0;
     s1[7] = 4;
     s1[0xF] = 2;

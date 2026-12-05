@@ -127,9 +127,9 @@ void loadBattleTimImage(Tim *data) {
 }
 
 
-/** @brief Wrapper that calls sfxInit. */
-void callSfxInit(void) {
-    sfxInit();
+/** @brief Wrapper that calls McxExecFlag. */
+void callSfxInit(int port, int block, int exec) {
+    McxExecFlag(port, block, exec);
 }
 
 

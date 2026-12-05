@@ -78,11 +78,11 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8004FEAC);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050018);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_800502C8);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxShowTrans);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050378);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_800503F8);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxHideTrans);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_8005049C);
 
@@ -99,7 +99,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050774);
 /**
  * @brief Call func_80050874 with a0, D_8008E7E8, and D_8008E7EC.
  */
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050848);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxCardType);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050874);
 
@@ -113,7 +113,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050A60);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050A84);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", sfxInit);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", McxExecFlag);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libsnd", func_80050C8C);
 
