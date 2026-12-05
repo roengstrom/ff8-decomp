@@ -4905,7 +4905,7 @@ static s32 PollPocketStationCheck(s32 port) {
  */
 static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout) {
     long result = 0;
-    if (enabled != 0) {
+    if (enabled) {
         if (McxShowTrans(port, dir, timeout) != 0) {
             McxSync(0, 0, &result);
         }
@@ -4920,7 +4920,7 @@ static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 
  */
 static s32 HidePocketStationTransferDisplay(s32 enabled, s32 port) {
     long result = 0;
-    if (enabled != 0) {
+    if (enabled) {
         if (McxHideTrans(port) != 0) {
             McxSync(0, 0, &result);
         }
