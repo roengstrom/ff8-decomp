@@ -113,7 +113,7 @@ s32 func_800997E8(u16 *arg0) {
         return result;
     }
     val2 = ptr[(s16)func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
-    type = D_800C4D64->type;
+    type = D_800C4D64->groundType;
     if (type - 27 < 2U) {
         return result;
     }
@@ -405,7 +405,7 @@ void func_80099F78(void) {
             pan = 0;
         }
         sndSeqPlayPan7bit(D_800C4FD8[slot].field10, D_800C4FD8[slot].field04, 1, pan);
-        if (D_800C4D64->type - 33 < 2U) {
+        if (D_800C4D64->groundType - 33 < 2U) {
             slot = 9;
             func_8009D16C(slot);
             pan = (D_800C9870.word >> 2) + 64;
@@ -536,7 +536,7 @@ void func_8009A638(void) {
     D_800C4D50 = 0;
     D_800C4D54 = 0;
     D_800C4D58 = 0;
-    D_800C4D5C = (WorldSection *)0x80122000;
+    D_800C4D5C = (WorldSegment *)0x80122000;
     D_800C4D60 = 0xFFFF;
     D_800C4D64 = NULL;
     D_800C4D74 = NULL;
@@ -1307,17 +1307,17 @@ void func_8009C070(void) {
 void func_8009C1A4(void) {
     VECTOR local;
     ProjBuf buf;
-    CmdDesc *desc;
+    WorldBlockPolygon *poly;
 
     func_800BC544((VECTOR *)&D_800C9868, &local);
     D_800C9748 = local;
     buf.angle = worldPosToCell(&local, &buf.proj);
-    desc = glyphAt((GlyphQuery *)&local, &D_800C97F4);
-    D_800C4D64 = desc;
-    D_800C4D74 = desc;
+    poly = glyphAt((GlyphQuery *)&local, &D_800C97F4);
+    D_800C4D64 = poly;
+    D_800C4D74 = poly;
     if (D_800C4D38 == 0x31) {
-        D_800C4D6C = desc;
-        D_800C4D68 = desc;
+        D_800C4D6C = poly;
+        D_800C4D68 = poly;
     }
     D_800C4D48 = 0;
     D_800C9E38.vx = 0;
@@ -1363,7 +1363,7 @@ void func_8009C294(s32 cmd) {
     }
     func_8009D630();
     if (D_800C4D64 != 0) {
-        D_800D226C->unk6C = (D_800D226C->unk6C & ~0x100) | ((D_800C4D64->flag << 5) & 0x100);
+        D_800D226C->unk6C = (D_800D226C->unk6C & ~0x100) | ((D_800C4D64->textureFlags << 5) & 0x100);
     }
     g_worldTransfer.mode = WORLD_EXIT_TO_FIELD;
     g_worldTransfer.param.entrance.entranceIndex = cmd;

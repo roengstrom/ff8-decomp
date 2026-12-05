@@ -81,7 +81,7 @@ extern s32       D_800C4D34;
 extern s16       D_800C4D48;
 extern s32       D_800C4D50;          /* external trigger flag */
 extern s32       D_800C4D54;
-extern CmdDesc  *D_800C4D68;
+extern WorldBlockPolygon *D_800C4D68;
 extern s32       D_800C4D78;
 extern s32       D_800C4D7C;
 extern u32 D_800C4DB8;
@@ -112,7 +112,7 @@ extern DISPENV   D_80082C18;      /* active display environment */
 extern u32       D_800D2278[];
 extern VECTOR    D_800980DC;   /* constant view offset {0, 0, -0x1800, 0} */
 extern VECTOR    D_800C9748;   /* mirrored copy of the transformed position */
-extern CmdDesc  *D_800C4D6C;
+extern WorldBlockPolygon *D_800C4D6C;
 extern SVECTOR   D_800C9778[];     /* base angles passed to the fan-placement probe */
 extern RECT      D_800C8698;
 extern u8        D_800980CC[]; /* "x:\USPC\WORLD" — dev-filesystem prefix (13 chars + NUL) */
@@ -127,7 +127,7 @@ extern s32  sndGetStatus(void);
 extern void func_8009CE40(void);
 extern s32  func_8009D7D8(s32 a);
 extern void func_8009C478(s32 *src, s32 x, s32 y);
-extern CmdDesc *glyphAt(GlyphQuery *v, AngleSlot *out);
+extern WorldBlockPolygon *glyphAt(GlyphQuery *v, AngleSlot *out);
 extern s32 func_800BEC1C(s32 kind);
 extern void sndSeqSetTempoAlt(s32 tempo);
 extern void sndSetMasterVolume(s32 vol);

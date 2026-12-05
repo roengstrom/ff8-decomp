@@ -115,7 +115,7 @@ void func_800ACD38(MATRIX *outMat) {
     func_800ACC68(outMat, &buf, D_800C97F8, &D_800D2390.head);
 }
 
-void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank *primBank) {
+void func_800ACDC4(WorldBlock *block, BattleSceneCtx *ctx, WorldPrimBank *primBank) {
     CVECTOR colorVec;
     VECTOR transferVec;
     u8 worldSlots[4];
@@ -127,23 +127,23 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
     s32 depth;
     s32 outerProduct;
     POLY_GT3 *prim;
-    CmdDesc *entries;
+    WorldBlockPolygon *polyPtr;
     s32 color;
     s32 i;
     s32 j;
     u32 idx;
-    s32 entryFlag;
-    SVECTOR *verticesPtr1;
-    SVECTOR *verticesPtr2;
+    s32 textureFlags;
+    SVECTOR *vertPtr;
+    SVECTOR *normalPtr;
     s32 maxDepthAux;
     s32 maxDepth;
     u32 addr;
 
-    entries = glyphHeader->entries;
+    polyPtr = block->polygons;
     colorVec = D_8009815C;
     prim = primBank->gt3.base;
-    verticesPtr1 = (void *)entries + glyphHeader->count * sizeof(CmdDesc);
-    verticesPtr2 = (void *)verticesPtr1 + glyphHeader->id * sizeof(SVECTOR);
+    vertPtr = (void *)polyPtr + block->polyCount * sizeof(WorldBlockPolygon);
+    normalPtr = (void *)vertPtr + block->vertCount * sizeof(SVECTOR);
 
     for (i = 0; i < 4; i++) {
         worldSlots[i] = D_800C5398[i];
@@ -155,12 +155,12 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
     gte_ldtr(0, 0, 0);
     gte_ldrgb(&colorVec);
 
-    for (i = 0; i < glyphHeader->count; i++, entries++) {
-        u8 *ptr = entries->unk0;
+    for (i = 0; i < block->polyCount; i++, polyPtr++) {
+        u8 *ptr = polyPtr->vertices;
         for (j = 0; j < 3; j++, ptr++) {
-            vertices[j].vx = verticesPtr1[*ptr].vx + transferVec.vx;
-            vertices[j].vy = verticesPtr1[*ptr].vy + transferVec.vy;
-            vertices[j].vz = verticesPtr1[*ptr].vz + transferVec.vz;
+            vertices[j].vx = vertPtr[*ptr].vx + transferVec.vx;
+            vertices[j].vy = vertPtr[*ptr].vy + transferVec.vy;
+            vertices[j].vz = vertPtr[*ptr].vz + transferVec.vz;
             gte_ldv0(&vertices[j]);
             gte_rtps();
             if (j != 0 && depth >= 0) {
@@ -186,7 +186,7 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
 
         gte_ldv3c(&vertices[0]);
         gte_rtpt();
-        idx = entries->unkC;
+        idx = polyPtr->tpageClut;
         gte_nclip();
         gte_stsxy3_gt3(prim);
 
@@ -203,7 +203,7 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
             continue;
         }
 
-        entryFlag = entries->flag;
+        textureFlags = polyPtr->textureFlags;
         gte_stsz3c(depths);
 
         if (depths[0] > depths[1]) {
@@ -216,16 +216,16 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
             continue;
         }
 
-        gte_ldv3(&verticesPtr2[entries->unk3], &verticesPtr2[entries->unk4], &verticesPtr2[entries->unk5]);
+        gte_ldv3(&normalPtr[polyPtr->normals[0]], &normalPtr[polyPtr->normals[1]], &normalPtr[polyPtr->normals[2]]);
 
-        switch (entryFlag & 3) {
-        case 1:
+        switch (textureFlags & (POLYGON_TEXTURE_UNK_01 | POLYGON_TEXTURE_UNK_02)) {
+        case POLYGON_TEXTURE_UNK_01:
             color = 100;
             break;
-        case 2:
+        case POLYGON_TEXTURE_UNK_02:
             color = 90;
             break;
-        case 3:
+        case (POLYGON_TEXTURE_UNK_01 | POLYGON_TEXTURE_UNK_02):
             color = 80;
             break;
         default:
@@ -239,14 +239,14 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
         gte_ldrgb(&colorVec);
         gte_ncct();
 
-        if (entryFlag & 0x20) {
-            *(u32 *)&prim->u0 = (D_800D2270[idx].unk2 << 0x10) | entries->unk6;
-            *(u32 *)&prim->u1 = (D_800D2270[idx].unk0 << 0x10) | entries->unk8;
-            *(u32 *)&prim->u2 = entries->unkA;
-        } else if (entryFlag & 0x40) {
-            *(u32 *)&prim->u0 = ((idx | 0x3FC0) << 0x10) | entries->unk6;
-            *(u32 *)&prim->u1 = 0x001C0000 | entries->unk8;
-            *(u32 *)&prim->u2 = entries->unkA;
+        if (textureFlags & POLYGON_TEXTURE_UNK_20) {
+            *(u32 *)&prim->u0 = (D_800D2270[idx].unk2 << 0x10) | polyPtr->uv0;
+            *(u32 *)&prim->u1 = (D_800D2270[idx].unk0 << 0x10) | polyPtr->uv1;
+            *(u32 *)&prim->u2 = polyPtr->uv2;
+        } else if (textureFlags & POLYGON_TEXTURE_UNK_40) {
+            *(u32 *)&prim->u0 = ((idx | 0x3FC0) << 0x10) | polyPtr->uv0;
+            *(u32 *)&prim->u1 = 0x001C0000 | polyPtr->uv1;
+            *(u32 *)&prim->u2 = polyPtr->uv2;
         } else {
             u32 val1 = worldSlots[0] == idx / 32 ? 0 : worldSlots[2] == idx / 32 ? 2 : -1;
             if ((u8)val1 != 0xFF && D_800C4D38 != 50 && maxDepth <= D_800C53EC[3] * 2) {
@@ -269,17 +269,17 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
 
                 *(u32 *)&prim->u0 = ((s16)imgCoords2[(u8)val1].y + (idx & 0xF) << 6
                         | ((s16)imgCoords2[(u8)val1].x + (val5 << 6) >> 4) & 0x3F) << 0x10
-                        | entries->unk6;
+                        | polyPtr->uv0;
                 *(u32 *)&prim->u1 = ((imgCoords1[(u8)val1].y & 0x100) << 0x10 >> 0x14
                     | ((imgCoords1[(u8)val1].x & 0x3FF) >> 6 | 0x80)
                     | (imgCoords1[(u8)val1].y & 0x200) << 0x10 >> 0x10 << 2) << 0x10
-                    | entries->unk8;
-                *(u32 *)&prim->u2 = entries->unkA;
+                    | polyPtr->uv1;
+                *(u32 *)&prim->u2 = polyPtr->uv2;
             } else {
                 u32 tmp = (idx & 0x10) << 3 | (idx & 0x20) << 0xA;
-                *(u32 *)&prim->u0 = ((((idx / 16) + 224) * 64) | (idx % 16)) << 0x10 | (entries->unk6 & 0xFEFE) >> 1 | tmp;
-                *(u32 *)&prim->u1 = ((idx  / 64) | 0x10) << 0x10 | (entries->unk8 & 0xFEFE) >> 1 | tmp;
-                *(u32 *)&prim->u2 = tmp | (entries->unkA & 0xFEFE) >> 1;
+                *(u32 *)&prim->u0 = ((((idx / 16) + 224) * 64) | (idx % 16)) << 0x10 | (polyPtr->uv0 & 0xFEFE) >> 1 | tmp;
+                *(u32 *)&prim->u1 = ((idx  / 64) | 0x10) << 0x10 | (polyPtr->uv1 & 0xFEFE) >> 1 | tmp;
+                *(u32 *)&prim->u2 = tmp | (polyPtr->uv2 & 0xFEFE) >> 1;
             }
         }
 
@@ -305,7 +305,7 @@ void func_800ACDC4(GlyphHeader *glyphHeader, BattleSceneCtx *ctx, WorldPrimBank 
 
         gte_strgb3_gt3(prim);
 
-        if (entryFlag & 0x10) {
+        if (textureFlags & POLYGON_TEXTURE_UNK_10) {
             prim->code |= 2;
         } else {
             prim->code &= 0xFD;

@@ -1195,7 +1195,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
         ) || (D_800C4D38 - 32) < 9 || D_800C4D38 == 132 || D_800C4D38 == 48
     ) {
         if (
-            D_800C4D64->type < 6
+            D_800C4D64->groundType < 6
             && (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49)
         ) {
             D_800D2390.tail.vx -= 6;

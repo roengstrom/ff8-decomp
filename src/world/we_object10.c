@@ -89,7 +89,7 @@ s32 func_800BD754(s32 target) {
  * @return Scaled @p amount.
  */
 s32 func_800BD7A4(s32 unused, s32 amount) {
-    u8 type = D_800C4D64->type;
+    u8 type = D_800C4D64->groundType;
     if (type == 0x1C) {
         amount >>= 1;
     } else if (type == 0x1B || type == 8) {
@@ -238,7 +238,7 @@ s32 func_800BDA08(void) {
     s32 v;
     s32 *p;
 
-    if (D_800C4D64->type != D_800C4D74->type) {
+    if (D_800C4D64->groundType != D_800C4D74->groundType) {
         D_800C5DAC = 0x40;
     }
 
@@ -757,7 +757,7 @@ s32 func_800BE958(void) {
     s32 result = -1;
     ScriptOp *p;
 
-    if (D_800C4D64->flag & 0x8) {
+    if (D_800C4D64->textureFlags & POLYGON_TEXTURE_UNK_08) {
         p = func_800AF004(D_800C9E34, 0);
         if (p != 0) {
             while (1) {
