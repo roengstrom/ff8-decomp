@@ -52,7 +52,7 @@ typedef struct {
 } CdSection;
 
 typedef struct {
-    s16 unk0[4];
+    SVECTOR unk0;
     s8 unk8[8];
 } ST_D_800C9758; /* 0x10 bytes */
 

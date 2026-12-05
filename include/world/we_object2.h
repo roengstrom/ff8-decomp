@@ -27,6 +27,8 @@ typedef struct {
     /* 0x0E */ s16 unk0E;
 } WorldView;               /* 0x10 */
 
+#define ABS_DIFF(a, b) ((a - b) > (0) ? (a - b) : (b - a))
+
 extern s32             D_800C9E68;
 extern s32             D_800C9E70;
 extern s32             D_800C97EC;
@@ -73,7 +75,7 @@ extern s32  getAngleDelta(s32 a, s32 b);
 extern void func_8009CDC4(s32 a, s8 b);
 extern s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit, s32 *outTable, s32 *outSpan);
 extern void func_8009DB88(ST_D_800C9758 *p);
-extern void func_8009E5C8(VECTOR *pos, ST_D_800C9758 *p, SVECTOR *ang, void *x);
+extern void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch, WorldXform *worldXform);
 
 extern void func_8009D8A8(s32 a0);
 
