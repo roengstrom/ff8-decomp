@@ -15,8 +15,10 @@
 #include "numstr.h"
 #include "overlay.h"
 #include "party_stats.h"
+#include "psxsdk/inline_c.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgpu.h"
+#include "psxsdk/libgte.h"
 #include "render.h"
 #include "snd_sfx.h"
 #include "ui/font.h"
@@ -68,18 +70,16 @@ static void *func_801F5E0C(void *, void *, s32, s32, s32, s32, s32);
 static s32 func_801F6358(s32, s32, s32, s32, s32);
 static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId);
 
-#define gte_dpcs_get_rgb(result, rgb, value)  \
-    __asm__ volatile(                         \
-        "mtc2   %1, $6\n"                     \
-        "mtc2   %2, $8\n"                     \
-        "nop\n"                               \
-        "nop\n"                               \
-        "c2     0x780010\n"                   \
-        "mfc2   %0, $22\n"                    \
-        : "=r"(result)                        \
-        : "r"(rgb), "r"(value)                \
-        : "memory"                            \
-    )
+/* Load a value into the GTE's RGBC data register. */
+#define gte_ldrgbc(value) __asm__ volatile (             \
+    "mtc2   %0, $6"                                      \
+    :                                                    \
+    : "r"(value) )
+
+/* Get the value from the GTE's RGB2 data register. */
+#define gte_getrgb2(out) __asm__ volatile (              \
+    "mfc2   %0, $22"                                     \
+    : "=r"(out) )
 
 static void func_801F2458(MainMenuCtx *s) {
     u16 inputRaw;
@@ -596,7 +596,7 @@ DR_AREA *func_801F2FAC(P_TAG *ot, DR_AREA *prim) {
 
     y1 = D_801FAB31;
     y2 = (ONE - D_801FAB2A) * 14;
-    y -= (y1 * y2) / 4096;
+    y -= (y1 * y2) / ONE;
 
     entry = D_801FAB2C;
     if (entry != NULL) {
@@ -1086,10 +1086,16 @@ static void *func_801F4744(MainMenuCtx *s, void *ot, void *prim) {
     cfg = &g_menuDisplayCfg;
     value = s->brightness;
     value = ONE - value;
-    gte_dpcs_get_rgb(result, 0x400000EC, value);
+    gte_ldrgbc(0x400000EC);
+    gte_lddp(value);
+    gte_dpcs();
+    gte_getrgb2(result);
     NOP();
     D_801FABBC = result;
-    gte_dpcs_get_rgb(result, 0x40000000, value);
+    gte_ldrgbc(0x40000000);
+    gte_lddp(value);
+    gte_dpcs();
+    gte_getrgb2(result);
     NOP();
     D_801FABC0 = result;
     x = 32;
@@ -1301,7 +1307,11 @@ void *func_801F4EA8(void *ot, LINE_F2 *prim, s32 x, s32 y, s32 arg4) {
     value = CLAMP(value, 0, ONE);
     x2 = x + 8;
     y2 = y + 2;
-    gte_dpcs_get_rgb(rgbc, 0x402C2CFF, value);
+    gte_ldrgbc(0x402C2CFF);
+    value++; value--; // match hack
+    gte_lddp(value);
+    gte_dpcs();
+    gte_getrgb2(rgbc);
     if (arg4 != 0) {
         s32 x3;
         s32 y3;
