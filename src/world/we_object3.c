@@ -1513,7 +1513,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
             found = -1;
         }
         if (mode == 0x30 || mode == 0x32) {
-            code = e->val->groundType | e->val->textureFlags << 8 | e->val->walkFlags << 16;
+            code = e->val->groundType | e->val->textureFlags << 8 | e->val->walkabilityFlags << 16;
             if (res1.word < bestAngle) {
                 packed = code;
                 bestAngle = res1.word;
@@ -1523,7 +1523,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
                 }
             }
         } else {
-            packed = e->val->groundType | e->val->textureFlags << 8 | e->val->walkFlags << 16;
+            packed = e->val->groundType | e->val->textureFlags << 8 | e->val->walkabilityFlags << 16;
             bestAngle = res1.word;
             if (func_800A45D8(packed, (s16)mode)) {
                 found = 1;
@@ -1547,7 +1547,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
                 || (mode != 0x30 && mode != 0x32
                     && (res2.word - prevAngle > 0 ? res2.word - prevAngle < 0xC8
                                                   : prevAngle - res2.word < 0xC8))) {
-                code = g->groundType| g->textureFlags << 8 | g->walkFlags << 16;
+                code = g->groundType| g->textureFlags << 8 | g->walkabilityFlags << 16;
                 if (mode != 0x30 && mode != 0x32) {
                     metric = res2.word - prevAngle;
                     if (metric <= 0) {
@@ -1670,17 +1670,17 @@ s32 func_800A2D50(s32 code, s32 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4,
     ang.vz = angZ;
     memset(&yang, 0, 8);
 
-    packed = D_800C4D64->groundType | (D_800C4D64->textureFlags << 8) | (D_800C4D64->walkFlags << 16);
+    packed = D_800C4D64->groundType | (D_800C4D64->textureFlags << 8) | (D_800C4D64->walkabilityFlags << 16);
     mode = D_800C4D38;
     if (D_800C4D20 == 0) {
         packed |= 0xFFFFFF00;
     }
     if (((u16)(mode - 0x20) < 9) || ((s16)mode == 0x84)) {
-        ok = (packed >> 16) & POLYGON_WALK_UNK_04;
+        ok = (packed >> 16) & POLYGON_WALKABILITY_UNK_04;
     } else if ((s16)mode == 0x30) {
-        ok = (packed >> 16) & POLYGON_WALK_UNK_02;
+        ok = (packed >> 16) & POLYGON_WALKABILITY_UNK_02;
     } else if ((s16)mode == 0x31) {
-        ok = (packed >> 16) & POLYGON_WALK_UNK_01;
+        ok = (packed >> 16) & POLYGON_WALKABILITY_UNK_01;
     } else if ((s16)mode == 0x32) {
         ok = (packed >> 8) & POLYGON_TEXTURE_UNK_80;
     } else {
@@ -1751,18 +1751,18 @@ s32 func_800A2D50(s32 code, s32 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4,
             /* the sprite's pos + cell pair coincides with the GlyphQuery layout */
             WorldBlockPolygon *g = glyphAt((GlyphQuery *)p, &slot);
             if (g != NULL) {
-                packed = g->groundType | (g->textureFlags << 8) | (g->walkFlags << 16);
+                packed = g->groundType | (g->textureFlags << 8) | (g->walkabilityFlags << 16);
                 op = code;
                 if (D_800C4D20 == 0) {
                     ok = 1;
                 } else if ((op < 0xA) || (kind == 0x80)) {
-                    ok = (packed >> 16) & POLYGON_WALK_ON_FOOT;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_ON_FOOT;
                 } else if (((u16)(code - 0x20) < 9) || (kind == 0x84)) {
-                    ok = (packed >> 16) & POLYGON_WALK_CAR;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_CAR;
                 } else if (kind == 0x30) {
-                    ok = (packed >> 16) & POLYGON_WALK_BALAMB_GARDEN;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_BALAMB_GARDEN;
                 } else if (kind == 0x31) {
-                    ok = (packed >> 16) & POLYGON_WALK_CHOCOBO;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_CHOCOBO;
                 } else {
                     ok = 1;
                 }
@@ -1774,11 +1774,11 @@ s32 func_800A2D50(s32 code, s32 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4,
                     packed |= 0xFFFFFF00;
                 }
                 if (((u16)(gmode - 0x20) < 9) || ((s16)gmode == 0x84)) {
-                    ok = (packed >> 16) & POLYGON_WALK_UNK_04;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_UNK_04;
                 } else if ((s16)gmode == 0x30) {
-                    ok = (packed >> 16) & POLYGON_WALK_UNK_02;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_UNK_02;
                 } else if ((s16)gmode == 0x31) {
-                    ok = (packed >> 16) & POLYGON_WALK_UNK_01;
+                    ok = (packed >> 16) & POLYGON_WALKABILITY_UNK_01;
                 } else if ((s16)gmode == 0x32) {
                     ok = (packed >> 8) & POLYGON_TEXTURE_UNK_80;
                 } else {
@@ -2269,7 +2269,7 @@ static s32 func_800A3C9C(WorldSpriteRec *rec, u32 mode) {
  * @param ang Yaw of the probe direction.
  * @param z   Distance to probe along the rotated Z axis.
  * @return 1 when @c D_800C4D20 is clear, otherwise the polygon's
- *         @c POLYGON_WALK_UNK_01 bit.
+ *         @c POLYGON_WALKABILITY_UNK_01 bit.
  */
 s32 func_800A3EE4(VECTOR *tr, s16 ang, s16 z) {
     SVECTOR rot;
@@ -2312,12 +2312,12 @@ s32 func_800A3EE4(VECTOR *tr, s16 ang, s16 z) {
     q.buf.angle = col + row * WORLD_GRID_COLS;
 
     g = glyphAt(&q, NULL);
-    code = g->groundType | g->textureFlags << 8 | g->walkFlags << 16;
+    code = g->groundType | g->textureFlags << 8 | g->walkabilityFlags << 16;
     if (D_800C4D20 == 0) {
         /* Sets every bit above the type byte, so the tested bit reads back 1. */
         code |= ~0xFF;
     }
-    return (code >> 16) & POLYGON_WALK_UNK_01;
+    return (code >> 16) & POLYGON_WALKABILITY_UNK_01;
 }
 
 
@@ -2532,10 +2532,10 @@ void func_800A4420(WorldSpriteRec *rec, SVECTOR *ref, SVECTOR *ang, s32 size) {
 s32 func_800A45D8(u32 a, s32 b) {
     u16 op = (u16)b;
     if (D_800C4D20 == 0) return 1;
-    if (op < 0xA || (s16)b == 0x80) return (a >> 16) & POLYGON_WALK_ON_FOOT;
-    if ((u16)(b - 0x20) < 9 || (s16)b == 0x84) return (a >> 16) & POLYGON_WALK_CAR;
-    if ((s16)b == 0x30) return (a >> 16) & POLYGON_WALK_BALAMB_GARDEN;
-    if ((s16)b == 0x31) return (a >> 16) & POLYGON_WALK_CHOCOBO;
+    if (op < 0xA || (s16)b == 0x80) return (a >> 16) & POLYGON_WALKABILITY_ON_FOOT;
+    if ((u16)(b - 0x20) < 9 || (s16)b == 0x84) return (a >> 16) & POLYGON_WALKABILITY_CAR;
+    if ((s16)b == 0x30) return (a >> 16) & POLYGON_WALKABILITY_BALAMB_GARDEN;
+    if ((s16)b == 0x31) return (a >> 16) & POLYGON_WALKABILITY_CHOCOBO;
     return 1;
 }
 
@@ -2562,9 +2562,9 @@ s32 func_800A4670(u32 a, s32 b) {
     if (D_800C4D20 == 0) {
         a |= 0xFFFFFF00;
     }
-    if ((u16)(b - 0x20) < 9 || (s16)b == 0x84) return (a >> 16) & POLYGON_WALK_UNK_04;
-    if ((s16)b == 0x30) return (a >> 16) & POLYGON_WALK_UNK_02;
-    if ((s16)b == 0x31) return (a >> 16) & POLYGON_WALK_UNK_01;
+    if ((u16)(b - 0x20) < 9 || (s16)b == 0x84) return (a >> 16) & POLYGON_WALKABILITY_UNK_04;
+    if ((s16)b == 0x30) return (a >> 16) & POLYGON_WALKABILITY_UNK_02;
+    if ((s16)b == 0x31) return (a >> 16) & POLYGON_WALKABILITY_UNK_01;
     if ((s16)b == 0x32) return (a >> 8) & POLYGON_TEXTURE_UNK_80;
     return 1;
 }

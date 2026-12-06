@@ -1030,10 +1030,10 @@ s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldA
     }
 
     trigger = 1;
-    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkFlags << 16), arg1) == 0) {
+    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), arg1) == 0) {
         return 0;
     }
-    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkFlags << 16), D_800C4D38) == 0) {
+    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), D_800C4D38) == 0) {
         if (trigger) return 0;
     }
     insertResult = func_800A358C(func_800B00D8(slot->marker), slot, &slot->vec, trigger);

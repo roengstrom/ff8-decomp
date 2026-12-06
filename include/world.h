@@ -93,15 +93,15 @@ typedef struct {
  * Represents a polygon from a world block (part of wmx.obj file).
  */
 typedef struct {
-    /* 0x00 */ u8 vertices[3]; // Triangle vertices (F1, F2, F3).
-    /* 0x03 */ u8 normals[3]; // Triangle normals (N1, N2, N3).
-    /* 0x06 */ u16 uv0; // UV coordinate 0.
-    /* 0x08 */ u16 uv1; // UV coordinate 1.
-    /* 0x0A */ u16 uv2; // UV coordinate 2.
-    /* 0x0C */ u8 tpageClut; // TPage and CLUT id.
-    /* 0x0D */ u8 groundType; // Ground type.
-    /* 0x0E */ u8 textureFlags; // Texture flags.
-    /* 0x0F */ u8 walkFlags; // Vehicle walkability flags.
+    /* 0x00 */ u8 vertices[3];
+    /* 0x03 */ u8 normals[3];
+    /* 0x06 */ u16 uv0;
+    /* 0x08 */ u16 uv1;
+    /* 0x0A */ u16 uv2;
+    /* 0x0C */ u8 tpageClut;
+    /* 0x0D */ u8 groundType;
+    /* 0x0E */ u8 textureFlags;
+    /* 0x0F */ u8 walkabilityFlags;
 } WorldBlockPolygon; /* 0x10 bytes */
 
 typedef enum {
@@ -116,15 +116,15 @@ typedef enum {
 } PolygonTextureFlag;
 
 typedef enum {
-    POLYGON_WALK_UNK_01 = 0x01,
-    POLYGON_WALK_UNK_02 = 0x02,
-    POLYGON_WALK_UNK_04 = 0x04,
-    POLYGON_WALK_UNK_08 = 0x08,
-    POLYGON_WALK_CHOCOBO = 0x10,
-    POLYGON_WALK_BALAMB_GARDEN = 0x20,
-    POLYGON_WALK_CAR = 0x40,
-    POLYGON_WALK_ON_FOOT = 0x80,
-} PolygonWalkFlag;
+    POLYGON_WALKABILITY_UNK_01 = 0x01,
+    POLYGON_WALKABILITY_UNK_02 = 0x02,
+    POLYGON_WALKABILITY_UNK_04 = 0x04,
+    POLYGON_WALKABILITY_UNK_08 = 0x08,
+    POLYGON_WALKABILITY_CHOCOBO = 0x10,
+    POLYGON_WALKABILITY_BALAMB_GARDEN = 0x20,
+    POLYGON_WALKABILITY_CAR = 0x40,
+    POLYGON_WALKABILITY_ON_FOOT = 0x80,
+} PolygonWalkabilityFlag;
 
 /**
  * @brief Slot entry in the D_800DBFB8 table (stride 40 bytes).
