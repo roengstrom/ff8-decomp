@@ -553,9 +553,11 @@ typedef struct {
  * @c bytes pair selects per-action data via the 0xFF2E handler.
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0x18];
-    /* 0x18 */ Track tracks[2];   /**< Track A at 0x18, Track B at 0x24. */
-    /* 0x30 */ u8 pad30[0x38];
+    /* 0x00 */ Track tracks[6];
+    /* 0x48 */ u8 pad48[0x1A];
+    /* 0x62 */ s8 unk62;
+    /* 0x63 */ s8 unk63;
+    /* 0x64 */ u8 pad64[4];
     /* 0x68 */ SceneState scene;  /**< Saved scene state; the world entry loop
                                        saves the whole record here on a cold
                                        start and restores @c cmd from it on a

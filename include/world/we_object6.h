@@ -21,6 +21,7 @@ extern void func_800B18B8(u8 *flags, VECTOR *pos, SVECTOR *ang);
 extern s32  func_800B1BCC(u8 *p);
 
 extern s32 func_800B0010(u32 kind);
+extern s32 func_800B00D8(u32 kind);
 
 extern void func_800ACD38(MATRIX *outMat);
 

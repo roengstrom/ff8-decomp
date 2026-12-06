@@ -5,11 +5,13 @@
 #include "world.h"
 #include "world/we_object0.h"
 #include "world/we_object6.h"
+#include "world/we_object9.h"
 #include "world/we_object10.h"
 #include "psxsdk/libc.h"
 
 extern CVECTOR D_8009815C;
 extern SlotEntry D_800C5B5C[];
+extern VECTOR D_800C5C08;
 extern s32 D_800C9FD4;
 extern u8 D_800D243F;
 
@@ -511,26 +513,26 @@ s32 func_800ADE24(u8 *actor, SlotEntry *slot, Slot *ctx) {
                 if (lowByte == 1) {
                     rot.vz = 0;
                     rot.vx = 0;
-                    rot.vy = ctx->tracks[0].rot_y;
-                    trans.vx = ctx->tracks[0].trans_x;
-                    trans.vy = ctx->tracks[0].trans_y;
-                    trans.vz = -ctx->tracks[0].trans_z;
+                    rot.vy = ctx->tracks[2].rot_y;
+                    trans.vx = ctx->tracks[2].trans_x;
+                    trans.vy = ctx->tracks[2].trans_y;
+                    trans.vz = -ctx->tracks[2].trans_z;
                     func_800BD82C(actor, slot, 1, 0, &rot, &trans);
                 } else if (lowByte == 0x40) {
                     rot.vz = 0;
                     rot.vx = 0;
-                    rot.vy = ctx->tracks[1].rot_y;
-                    trans.vx = ctx->tracks[1].trans_x;
-                    trans.vy = ctx->tracks[1].trans_y;
-                    trans.vz = -ctx->tracks[1].trans_z;
+                    rot.vy = ctx->tracks[3].rot_y;
+                    trans.vx = ctx->tracks[3].trans_x;
+                    trans.vy = ctx->tracks[3].trans_y;
+                    trans.vz = -ctx->tracks[3].trans_z;
                     func_800BD82C(actor, slot, 0x40, 0, &rot, &trans);
                 } else if (lowByte == 0x41) {
                     rot.vz = 0;
                     rot.vx = 0;
-                    rot.vy = ctx->tracks[1].rot_y;
-                    trans.vx = ctx->tracks[1].trans_x;
-                    trans.vy = ctx->tracks[1].trans_y;
-                    trans.vz = -ctx->tracks[1].trans_z;
+                    rot.vy = ctx->tracks[3].rot_y;
+                    trans.vx = ctx->tracks[3].trans_x;
+                    trans.vy = ctx->tracks[3].trans_y;
+                    trans.vz = -ctx->tracks[3].trans_z;
                     func_800BD82C(actor, slot, 0x41, 2, &rot, &trans);
                 } else if ((s8)highByte >= 0) {
                     s32 rz;
@@ -559,7 +561,52 @@ s32 func_800ADE24(u8 *actor, SlotEntry *slot, Slot *ctx) {
     return didWork;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AE0C8);
+void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot *slot, SceneState *sceneState) {
+    SVECTOR rot;
+    VECTOR trans;
+    GameState *gs;
+    s8 kind;
+
+    gs = &g_gameState;
+    if (func_800BD754(92) >= 0) {
+        if (D_800C971C != 0) {
+            slot->unk63 = -1;
+        } else {
+            slot->unk62 = -1;
+        }
+    } else if (sceneState->mode == 0) {
+        u8 code = sceneState->vehicle;
+        if ((code >= 32 && code <= 40) || code == 132) {
+            if (D_800C971C != 0) {
+                slot->unk63 = func_800B0010((s8)code);
+            } else {
+                slot->unk62 = func_800B0010((s8)code);
+            }
+        }
+    }
+    if (D_800C971C != 0) {
+        kind = slot->unk63;
+    } else {
+        kind = slot->unk62;
+    }
+    if ((func_800B00D8(kind) >= 32 && func_800B00D8(kind) < 41) || func_800B00D8(kind) == 132) {
+        u8 trackId = D_800C971C ? 5 : 4;
+        rot.vz = 0;
+        rot.vx = 0;
+        rot.vy = slot->tracks[trackId].rot_y;
+        trans.vx = slot->tracks[trackId].trans_x;
+        trans.vy = slot->tracks[trackId].trans_y;
+        trans.vz = -slot->tracks[trackId].trans_z;
+        func_800BD82C(worldObjList, slotEntry, kind, 0, &rot, &trans);
+        D_800C5C28 = D_800C5B50;
+        D_800C5B50++;
+    }
+    if (!(gs->gfs[GF_CACTUAR].exists & GF_EXISTS)) {
+        func_800BD82C(worldObjList, &D_800DBFB8[D_800C5B50], 94, 0, NULL, &D_800C5C08);
+        D_800C5C34 = D_800C5B50;
+        D_800C5B50++;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AE31C);
 
