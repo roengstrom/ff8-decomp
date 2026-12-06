@@ -112,6 +112,30 @@ O0_SRCS := src/btl_transition.c
 # -Iinclude     : search include/ for .inc files
 ASFLAGS := -march=r3000 -mabi=32 -EL -no-pad-sections -O0 -Iinclude
 
+### aspsx-c (opt-in) ###
+# USE_ASPSX=1 to use aspsx-c instead of maspsx
+USE_ASPSX ?= 0
+ASPSX_DIR := tools/aspsx-c
+ASPSX ?= $(ASPSX_DIR)/build/aspsx
+
+aspsx_version = $(if $(filter $(1),$(PSYQ43_SRCS)),2.77,$(if $(filter $(1),$(O0_SRCS)),2.56,2.67))
+
+gp_size = $(if $(filter $(1),$(G4_SRCS)),-G4,$(if $(filter $(1),$(NO_G0_SRCS)),-G8,-G0))
+
+ifeq ($(USE_ASPSX),1)
+ASPSX_TOOL := $(ASPSX)
+# ignore exit 2 for warnings
+assemble = { $(ASPSX) --as=$(call aspsx_version,$(1)) --gas -q $(call gp_size,$(1)) \
+		$(if $(call expand_div,$(2),$(1)),,-0) $(3) -o$(3:.s=.gas.s) || test $$? -eq 2; } && \
+	$(AS) $(ASFLAGS) -o $(4) $(3:.s=.gas.s)
+else
+assemble = cat $(3) | $(MASPSX) --aspsx-version=$(call aspsx_version,$(1)) $(call expand_div,$(2),$(1)) \
+	--run-assembler $(ASFLAGS) -o $(4)
+endif
+
+$(ASPSX_DIR)/build/aspsx: $(wildcard $(ASPSX_DIR)/src/*.c $(ASPSX_DIR)/src/*.h)
+	$(MAKE) -C $(ASPSX_DIR)
+
 ### Linker flags ###
 # -T : use these scripts/symbol files to resolve addresses
 # --no-check-sections : don't error on overlapping sections
@@ -163,14 +187,14 @@ $(BUILD_DIR)/%.o: %.s
 # Compile C: cpp → cc1 → maspsx → GAS → .o
 # PsyQ 4.1 uses gcc-2.7.2-cdk (cygnus-2.7.2-970404 SN32.3.7)
 # PsyQ 4.3 uses gcc-2.8.0-psx (gcc 2.8.0)
-$(BUILD_DIR)/%.o: %.c
+$(BUILD_DIR)/%.o: %.c | $(ASPSX_TOOL)
 	@mkdir -p $(dir $@)
 	$(CPP) -E -lang-c -nostdinc -Iinclude $(NON_MATCHING_FLAGS) $< -o $(BUILD_DIR)/$(*F).i && \
 	$(if $(filter $<,$(PSYQ43_SRCS)), \
 		$(PSYQ43_CC1) -quiet $(if $(filter $<,$(G4_SRCS)),-O2 -G4,$(if $(filter $<,$(NO_G0_SRCS)),-O2,$(CC_FLAGS))) $(BUILD_DIR)/$(*F).i -o $(BUILD_DIR)/$(*F).s && \
-		cat $(BUILD_DIR)/$(*F).s | $(MASPSX) $(PSYQ43_MASPSXFLAGS) $(call expand_div,$(TARGET),$<) --run-assembler $(ASFLAGS) -o $@, \
+		$(call assemble,$<,$(TARGET),$(BUILD_DIR)/$(*F).s,$@), \
 		$(PSYQ41_CC1) -quiet $(if $(filter $<,$(O0_SRCS)),-O0 -G0,$(if $(filter $<,$(G4_SRCS)),-O2 -G4,$(if $(filter $<,$(NO_G0_SRCS)),-O2,$(CC_FLAGS)))) $(BUILD_DIR)/$(*F).i -o $(BUILD_DIR)/$(*F).s && \
-		cat $(BUILD_DIR)/$(*F).s | $(MASPSX) $(if $(filter $<,$(O0_SRCS)),$(PSYQ40_MASPSXFLAGS),$(PSYQ41_MASPSXFLAGS)) $(call expand_div,$(TARGET),$<) --run-assembler $(ASFLAGS) -o $@)
+		$(call assemble,$<,$(TARGET),$(BUILD_DIR)/$(*F).s,$@))
 
 # Link: all .o files -> ELF
 $(ELF): $(LD_SCRIPT)
@@ -281,14 +305,14 @@ $$($(1)_DIR)/%.o: %.s
 	@mkdir -p $$(dir $$@)
 	$$(AS) $$(ASFLAGS) -o $$@ $$<
 
-$$($(1)_DIR)/%.o: %.c
+$$($(1)_DIR)/%.o: %.c | $$(ASPSX_TOOL)
 	@mkdir -p $$(dir $$@)
 	$$(CPP) -E -lang-c -nostdinc -Iinclude $$(if $$(wildcard include/effect/params/$(1)),-Iinclude/effect/params/$(1)) $$< -o $$($(1)_DIR)/$$(*F).i && \
 	$$(if $$(filter $$<,$$(PSYQ43_SRCS)), \
 		$$(PSYQ43_CC1) -quiet $$(CC_FLAGS) $$($(1)_DIR)/$$(*F).i -o $$($(1)_DIR)/$$(*F).s && \
-		cat $$($(1)_DIR)/$$(*F).s | $$(MASPSX) $$(PSYQ43_MASPSXFLAGS) $$(call expand_div,$(1),$$<) --run-assembler $$(ASFLAGS) -o $$@, \
+		$$(call assemble,$$<,$(1),$$($(1)_DIR)/$$(*F).s,$$@), \
 		$$(PSYQ41_CC1) -quiet $$(CC_FLAGS) $$($(1)_DIR)/$$(*F).i -o $$($(1)_DIR)/$$(*F).s && \
-		cat $$($(1)_DIR)/$$(*F).s | $$(MASPSX) $$(PSYQ41_MASPSXFLAGS) $$(call expand_div,$(1),$$<) --run-assembler $$(ASFLAGS) -o $$@)
+		$$(call assemble,$$<,$(1),$$($(1)_DIR)/$$(*F).s,$$@))
 
 $$($(1)_DIR)/assets/%.o: assets/%.bin
 	@mkdir -p $$(dir $$@)
