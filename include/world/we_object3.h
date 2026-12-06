@@ -5,22 +5,30 @@
 #include "psxsdk/libgpu.h"
 #include "world.h"
 
-/** One entry of the @c D_800D24A8 descriptor cache: a command descriptor and
+/** One entry of the @c D_800D24A8 descriptor cache: a polygon and
     the cell key it was resolved for, kept in most-recently-used order. */
 typedef struct {
-    CmdDesc *val;   /* +0x00 */
+    WorldBlockPolygon *val; /* +0x00 */
     s16 hval;       /* +0x04 — cell key the descriptor was resolved for */
     s16 pad;        /* +0x06 */
 } FeaEntry40C0; /* size 0x08 */
 
-/* Object glyph header returned by func_800A5EC4: a count byte followed by an
-   array of @c CmdDesc entries (16-byte stride). */
+/**
+ * Represents a block from a world segment (part of wmx.obj file).
+ *
+ * Each block contains the following structure:
+ * - Header   (length = 4) - contains polygon, vertex and normal count
+ * - Polygons (length = polyCount * @c WorldBlockPolygon size)
+ * - Vertices (length = vertCount * @c SVECTOR size)
+ * - Normals  (length = normalCount * @c SVECTOR size)
+ */
 typedef struct {
-    u8      count;        /* 0x00 */
-    u8      id;           /* 0x01 — glyph kind, dispatched on by func_800BF20C/func_800BFBFC */
-    u8      pad02[2];
-    CmdDesc entries[1];   /* 0x04 — [count] entries, stride 0x10 */
-} GlyphHeader;
+    /* 0x00 */ u8 polyCount;
+    /* 0x01 */ u8 vertCount;
+    /* 0x02 */ u8 normalCount;
+    /* 0x03 */ u8 pad;
+    /* 0x04 */ WorldBlockPolygon polygons[1];
+} WorldBlock;
 
 typedef struct {
     u16 x;
@@ -30,7 +38,7 @@ typedef struct {
 /** Countdown to the next stream retry; @c D_800C53AC caches the last tick. */
 extern s32 D_800C53AC;
 extern s32 D_800C53B0;
-extern GlyphHeader *D_800C9740;   /**< Glyph used when worldObjectById finds no object. */
+extern WorldBlock *D_800C9740; /**< Block used when worldObjectById finds no object. */
 extern s16 D_800C9772; /**< Receives the low half of the camera-follow reference D_800C9870. */
 
 /* func_800A6188 loads a TIM with two fixed-size, back-to-back image blocks
@@ -58,12 +66,12 @@ extern RECT          D_800D32F0;
 
 extern s32 func_800A629C(WorldObject *target);
 
-/* Resolve the object glyph header for a cell key (NULL if none). */
-extern u32 *func_800A5EC4(s16 id);
+/* Resolve the world block for a cell key (NULL if none). */
+extern WorldBlock *func_800A5EC4(s16 id);
 
 /* Point-in-descriptor hit test: returns nonzero and writes a result word to
-   @p out when @p point falls inside the region of command descriptor @p cand. */
-extern s32 func_800BF024(CmdDesc *cand, SVECTOR *point, AngleSlot *out, CmdDesc *end);
+   @p out when @p point falls inside the region of polygon @p cand. */
+extern s32 func_800BF024(WorldBlockPolygon *cand, SVECTOR *point, AngleSlot *out, WorldBlockPolygon *end);
 
 /* Project a world position to a grid-cell index; optionally emit its angle triple. */
 extern s32 worldPosToCell(VECTOR *pos, SVECTOR *out);
@@ -196,7 +204,7 @@ typedef struct {
     VECTOR   pos;        /* 0x00 */
     SVECTOR  cell;       /* 0x10 — worldPosToCell output */
     u8       pad18[0x4]; /* 0x18 */
-    CmdDesc *cmd;        /* 0x1C — installed as the current descriptor D_800C4D64 */
+    WorldBlockPolygon *cmd; /* 0x1C — installed as the current descriptor D_800C4D64 */
     s16      cellId;     /* 0x20 — worldPosToCell return */
     s16      flag;       /* 0x22 — one of WORLD_SPRITE_* below */
     s16      angle;      /* 0x24 — heading used to bias the camera track */

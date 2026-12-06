@@ -358,7 +358,7 @@ s32 func_800BC46C(u16 *out) {
     ScriptOp *stream;
     s32 found = 0;
 
-    if ((D_800C4D64->flag & 0x8) == 0) return 0;
+    if ((D_800C4D64->textureFlags & POLYGON_TEXTURE_UNK_08) == 0) return 0;
 
     stream = func_800AF004(D_800C96D0, 0);
     if (stream != 0) {
@@ -999,7 +999,7 @@ s32 func_800BD058(s32 amount) {
 
 
 /**
- * @brief Test if a candidate slot fits the current command and insert it.
+ * @brief Test if a candidate slot fits the current polygon and insert it.
  *
  * Rejects the slot early when its @c angle is more than 0xC8 away from the
  * world camera @p worldAngle. Then requires both cmd-tag checks (against
@@ -1014,11 +1014,11 @@ s32 func_800BD058(s32 amount) {
  *
  * @param slot Candidate slot entry (read-only in this function).
  * @param arg1 First tag selector passed to the cmd check.
- * @param cmd Command descriptor (type/flag/param packed into 24-bit key).
+ * @param poly World block polygon.
  * @param worldAngle Current world camera angle for proximity test.
  * @return 1 if the slot was newly inserted, 0 otherwise or on rejection.
  */
-s32 func_800BD09C(SlotEntry *slot, s32 arg1, CmdDesc *cmd, s32 worldAngle) {
+s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldAngle) {
     s32 delta = slot->position.vy - worldAngle;
     s32 insertResult;
     s32 trigger;
@@ -1030,10 +1030,10 @@ s32 func_800BD09C(SlotEntry *slot, s32 arg1, CmdDesc *cmd, s32 worldAngle) {
     }
 
     trigger = 1;
-    if (func_800A4670(cmd->type | (cmd->flag << 8) | (cmd->param << 16), arg1) == 0) {
+    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), arg1) == 0) {
         return 0;
     }
-    if (func_800A4670(cmd->type | (cmd->flag << 8) | (cmd->param << 16), D_800C4D38) == 0) {
+    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), D_800C4D38) == 0) {
         if (trigger) return 0;
     }
     insertResult = func_800A358C(func_800B00D8(slot->marker), slot, &slot->vec, trigger);

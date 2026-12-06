@@ -54,13 +54,6 @@ typedef enum {
     MAP_DISPLAY_FULL        = 3  // Full screen map with hand pointer and locations etc.
 } MapDisplayMode;
 
-/* Edge-detected bits of the world pad word @c D_800D2278, tested as
-   cur & (cur ^ prev) -- "went set this frame". Which physical buttons these
-   are is not established, so each is named for what the loop does when it
-   fires; the pad word is FF8's own, not the raw PSX button mask. */
-#define WORLD_PAD_HANDOFF 0x20    /* runs the scene-change checks */
-#define WORLD_PAD_REDRAW  0x800   /* re-runs setupWorldRender() */
-
 /* Columns the linear tile index from func_800A5DC8 decomposes into. */
 #define MAP_DISPLAY_COLS 128
 
@@ -364,7 +357,7 @@ s32 WorldMain(void)
             func_800B56A0();
 
             padBank = D_800C4D04;
-            if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & WORLD_PAD_HANDOFF) != 0) {
+            if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & PADRright) != 0) {
                 if (((u32)D_800C4D38 < 0xA || D_800C4D38 == 0x80) &&
                     D_800C4D88 == -1 && D_800D23D8[0] == 0) {
                     func_8009D3F4();
@@ -373,7 +366,7 @@ s32 WorldMain(void)
                 }
 
                 padBank = D_800C4D04;
-                if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & WORLD_PAD_HANDOFF) != 0) {
+                if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & PADRright) != 0) {
                     mode = D_800C4D38;
                     if ((mode == 0x30 || mode == 0x32) &&
                         D_800C4D88 == -1 && D_800D23D8[0] == 0) {
@@ -397,7 +390,7 @@ s32 WorldMain(void)
             }
 
             padBank = D_800C4D04;
-            if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & WORLD_PAD_REDRAW) != 0 &&
+            if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & PADstart) != 0 &&
                 D_800C4D84 == 0 && D_800C4D88 == -1) {
                 setupWorldRender();
             }

@@ -71,7 +71,7 @@ typedef struct WorldObject {
 } WorldObject;
 
 /**
- * @brief One 0x9000-byte section of the world data region table.
+ * @brief Represents a 0x9000 byte world segment (part of wmx.obj file).
  *
  * Pointed-to by @c D_800C4D5C as an array indexed by @c sectionIdx.
  * The section begins with a 1-byte @c key (used by lookup helpers to
@@ -87,42 +87,44 @@ typedef struct {
     /* 0x00 */ u8 key;               /**< Section type/key byte. */
     /* 0x01 */ u8 pad01[3];
     /* 0x04 */ u32 offsets[9215];    /**< Fills section up to 0x9000 total. */
-} WorldSection;
+} WorldSegment;
 
 /**
- * @brief World-engine command descriptor (16 bytes).
- *
- * Used by dispatch functions that peek the current command's
- * @c type / @c flag / @c param. The current active descriptor is pointed
- * to by D_800C4D64, D_800C4D68, D_800C4D6C (three slots).
+ * Represents a polygon from a world block (part of wmx.obj file).
  */
 typedef struct {
-    u8 unk0[3];
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8 unkC;
-    u8 type;        /**< 0x0D: Command type byte. */
-    u8 flag;        /**< 0x0E: Command flag byte. */
-    u8 param;       /**< 0x0F: Command parameter byte. */
-} CmdDesc;
+    /* 0x00 */ u8 vertices[3];
+    /* 0x03 */ u8 normals[3];
+    /* 0x06 */ u16 uv0;
+    /* 0x08 */ u16 uv1;
+    /* 0x0A */ u16 uv2;
+    /* 0x0C */ u8 tpageClut;
+    /* 0x0D */ u8 groundType;
+    /* 0x0E */ u8 textureFlags;
+    /* 0x0F */ u8 walkabilityFlags;
+} WorldBlockPolygon; /* 0x10 bytes */
 
-/* Per-code visibility bits of CmdDesc.param, tested by the world placement
- * gates (func_800A45D8 / func_800A4670 / func_800A2D50) after packing the
- * descriptor as type | flag << 8 | param << 16. Meanings unknown beyond the
- * code range each bit answers for -- placeholder names. */
-#define CMDPAR_VIS_00_09   0x80  /**< codes 0x00..0x09 and 0x80 */
-#define CMDPAR_VIS_20_28   0x40  /**< codes 0x20..0x28 and 0x84 (kind gate) */
-#define CMDPAR_VIS_30      0x20  /**< code 0x30 (kind gate) */
-#define CMDPAR_VIS_31      0x10  /**< code 0x31 (kind gate) */
-#define CMDPAR_MODE_20_28  0x04  /**< codes 0x20..0x28 and 0x84 (mode gate) */
-#define CMDPAR_MODE_30     0x02  /**< code 0x30 (mode gate) */
-#define CMDPAR_MODE_31     0x01  /**< code 0x31 (mode gate) */
-/** Mode-gate bit for code 0x32, in CmdDesc.flag. */
-#define CMDFLAG_MODE_32    0x80
+typedef enum {
+    POLYGON_TEXTURE_UNK_01 = 0x01,
+    POLYGON_TEXTURE_UNK_02 = 0x02,
+    POLYGON_TEXTURE_UNK_04 = 0x04,
+    POLYGON_TEXTURE_UNK_08 = 0x08,
+    POLYGON_TEXTURE_UNK_10 = 0x10,
+    POLYGON_TEXTURE_UNK_20 = 0x20,
+    POLYGON_TEXTURE_UNK_40 = 0x40,
+    POLYGON_TEXTURE_UNK_80 = 0x80,
+} PolygonTextureFlag;
+
+typedef enum {
+    POLYGON_WALKABILITY_UNK_01 = 0x01,
+    POLYGON_WALKABILITY_UNK_02 = 0x02,
+    POLYGON_WALKABILITY_UNK_04 = 0x04,
+    POLYGON_WALKABILITY_UNK_08 = 0x08,
+    POLYGON_WALKABILITY_CHOCOBO = 0x10,
+    POLYGON_WALKABILITY_BALAMB_GARDEN = 0x20,
+    POLYGON_WALKABILITY_CAR = 0x40,
+    POLYGON_WALKABILITY_ON_FOOT = 0x80,
+} PolygonWalkabilityFlag;
 
 /**
  * @brief Slot entry in the D_800DBFB8 table (stride 40 bytes).
@@ -257,10 +259,10 @@ extern s32            D_800C4D30;        /**< World-map zoom/scale constant (set
 extern u32            D_800C4D38;        /**< World dispatch code / map id. */
 extern s32            D_800C4D3C;
 extern s32            D_800C4D4C;
-extern WorldSection  *D_800C4D5C;        /**< World data region table base (stride 0x9000). */
+extern WorldSegment  *D_800C4D5C; /**< World data region table base (stride 0x9000). */
 extern u16            D_800C4D60;
-extern CmdDesc       *D_800C4D64;        /**< Active command descriptor (slot 0). */
-extern CmdDesc       *D_800C4D74;        /**< Active command descriptor (slot 1). */
+extern WorldBlockPolygon *D_800C4D64; /**< Active polygon (slot 0). */
+extern WorldBlockPolygon *D_800C4D74; /**< Active polygon (slot 1). */
 extern s32            D_800C4D84;
 extern s32            D_800C4D88;
 extern s32            D_800C4DA8;
@@ -565,7 +567,7 @@ typedef struct {
     /* 0x7E */ u8 pad7E[2];
 } Slot;
 
-/** @c Slot.unk6C bit mirroring @c CmdDesc.flag bit 0x08 (hence the shift by 5). */
+/** @c Slot.unk6C bit mirroring @c WorldBlockPolygon.textureFlags bit 0x08 (hence the shift by 5). */
 #define SLOT_FLAG_CMD_MIRROR 0x100
 
 /**

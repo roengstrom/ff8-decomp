@@ -66,7 +66,7 @@ extern s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker
 
 extern void func_800BEC60(u8 *flags);
 
-extern void func_800BF20C(CmdDesc *p, s32 kind, s32 arg);
-extern void func_800BF2E8(GlyphHeader *p, s32 *ot, WorldPrimBank *pools);
+extern void func_800BF20C(WorldBlockPolygon *p, s32 kind, s32 arg);
+extern void func_800BF2E8(WorldBlock *p, s32 *ot, WorldPrimBank *pools);
 
 #endif /* WORLD_WE_OBJECT10_H */
