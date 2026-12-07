@@ -88,7 +88,6 @@ extern void func_800C2C00(s32 a, s32 b, s32 c, s32 d, s32 e, U64 *f, s32 g, U64 
 extern u8 *func_800BC8D8(u8 *buf, s32 magicId);
 extern u8 *func_800BC974(u8 *buf, s32 id);
 extern u8 *func_800BCE74(u8 *buf, s32 statId);
-extern s32 func_800B00D8(s32 a);
 
 extern void func_800BB150(Slot *slot);
 extern void func_800BB4E8(void);

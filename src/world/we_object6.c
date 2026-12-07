@@ -4,14 +4,18 @@
 #include "psxsdk/libgte.h"
 #include "world.h"
 #include "world/we_object0.h"
+#include "world/we_object4.h"
 #include "world/we_object6.h"
+#include "world/we_object9.h"
 #include "world/we_object10.h"
 #include "psxsdk/libc.h"
 
 extern CVECTOR D_8009815C;
 extern SlotEntry D_800C5B5C[];
+extern VECTOR D_800C5C08;
 extern s32 D_800C9FD4;
-extern u8 D_800D243F;
+extern u8 D_800D243F[];
+extern TrackEntry D_800DD6F0[];
 
 /**
  * Store 3 screen coordinates to continuous addresses.
@@ -403,7 +407,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
             }
             worldObjList->unk2[0] = (u8)st->param.entrance.entranceIndex - 64 >= 2U;
             worldObjList->unk4[1] = st->param.entrance.entranceIndex & 1 ? -1 : 1;
-            worldObjList->unk2[1] = D_800D243F & 1 ? -1 : worldObjList->unk2[0] == 0;
+            worldObjList->unk2[1] = D_800D243F[0] & 1 ? -1 : worldObjList->unk2[0] == 0;
             worldObjList->unk4[0] = st->param.entrance.facingDirection;
         } else if (
             st->mode == 0 && (
@@ -433,7 +437,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
         } else {
             worldObjList->header[0] = 0;
             worldObjList->header[1] = st->vehicle;
-            if (!(D_800D243F & 1)) {
+            if (!(D_800D243F[0] & 1)) {
                 worldObjList->unk2[0] = 0;
                 worldObjList->unk2[1] = 1;
             }
@@ -441,7 +445,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
     } else {
         worldObjList->header[0] = 0;
         worldObjList->header[1] = st->vehicle;
-        if (!(D_800D243F & 1)) {
+        if (!(D_800D243F[0] & 1)) {
             worldObjList->unk2[0] = 0;
             worldObjList->unk2[1] = 1;
         }
@@ -511,26 +515,26 @@ s32 func_800ADE24(u8 *actor, SlotEntry *slot, Slot *ctx) {
                 if (lowByte == 1) {
                     rot.vz = 0;
                     rot.vx = 0;
-                    rot.vy = ctx->tracks[0].rot_y;
-                    trans.vx = ctx->tracks[0].trans_x;
-                    trans.vy = ctx->tracks[0].trans_y;
-                    trans.vz = -ctx->tracks[0].trans_z;
+                    rot.vy = ctx->tracks[2].rot_y;
+                    trans.vx = ctx->tracks[2].trans_x;
+                    trans.vy = ctx->tracks[2].trans_y;
+                    trans.vz = -ctx->tracks[2].trans_z;
                     func_800BD82C(actor, slot, 1, 0, &rot, &trans);
                 } else if (lowByte == 0x40) {
                     rot.vz = 0;
                     rot.vx = 0;
-                    rot.vy = ctx->tracks[1].rot_y;
-                    trans.vx = ctx->tracks[1].trans_x;
-                    trans.vy = ctx->tracks[1].trans_y;
-                    trans.vz = -ctx->tracks[1].trans_z;
+                    rot.vy = ctx->tracks[3].rot_y;
+                    trans.vx = ctx->tracks[3].trans_x;
+                    trans.vy = ctx->tracks[3].trans_y;
+                    trans.vz = -ctx->tracks[3].trans_z;
                     func_800BD82C(actor, slot, 0x40, 0, &rot, &trans);
                 } else if (lowByte == 0x41) {
                     rot.vz = 0;
                     rot.vx = 0;
-                    rot.vy = ctx->tracks[1].rot_y;
-                    trans.vx = ctx->tracks[1].trans_x;
-                    trans.vy = ctx->tracks[1].trans_y;
-                    trans.vz = -ctx->tracks[1].trans_z;
+                    rot.vy = ctx->tracks[3].rot_y;
+                    trans.vx = ctx->tracks[3].trans_x;
+                    trans.vy = ctx->tracks[3].trans_y;
+                    trans.vz = -ctx->tracks[3].trans_z;
                     func_800BD82C(actor, slot, 0x41, 2, &rot, &trans);
                 } else if ((s8)highByte >= 0) {
                     s32 rz;
@@ -559,11 +563,296 @@ s32 func_800ADE24(u8 *actor, SlotEntry *slot, Slot *ctx) {
     return didWork;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AE0C8);
+void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot *slot, SceneState *sceneState) {
+    SVECTOR rot;
+    VECTOR trans;
+    GameState *gs;
+    s8 kind;
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AE31C);
+    gs = &g_gameState;
+    if (func_800BD754(92) >= 0) {
+        if (D_800C971C != 0) {
+            slot->unk63 = -1;
+        } else {
+            slot->unk62 = -1;
+        }
+    } else if (sceneState->mode == 0) {
+        u8 code = sceneState->vehicle;
+        if ((code >= 32 && code <= 40) || code == 132) {
+            if (D_800C971C != 0) {
+                slot->unk63 = func_800B0010((s8)code);
+            } else {
+                slot->unk62 = func_800B0010((s8)code);
+            }
+        }
+    }
+    if (D_800C971C != 0) {
+        kind = slot->unk63;
+    } else {
+        kind = slot->unk62;
+    }
+    if ((func_800B00D8(kind) >= 32 && func_800B00D8(kind) < 41) || func_800B00D8(kind) == 132) {
+        u8 trackId = D_800C971C ? 5 : 4;
+        rot.vz = 0;
+        rot.vx = 0;
+        rot.vy = slot->tracks[trackId].rot_y;
+        trans.vx = slot->tracks[trackId].trans_x;
+        trans.vy = slot->tracks[trackId].trans_y;
+        trans.vz = -slot->tracks[trackId].trans_z;
+        func_800BD82C(worldObjList, slotEntry, kind, 0, &rot, &trans);
+        D_800C5C28 = D_800C5B50;
+        D_800C5B50++;
+    }
+    if (!(gs->gfs[GF_CACTUAR].exists & GF_EXISTS)) {
+        func_800BD82C(worldObjList, &D_800DBFB8[D_800C5B50], 94, 0, NULL, &D_800C5C08);
+        D_800C5C34 = D_800C5B50;
+        D_800C5B50++;
+    }
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AE518);
+void func_800AE31C(u8 *flags) {
+    TrackEntry *entry;
+    ActorRecord *rec;
+    s32 i;
+    s32 j;
+    u32 *ptr;
+
+    entry = D_800DD6F0;
+    i = 0;
+    rec = D_800DD6A8;
+    for (; i < 2; i++, rec++) {
+        if ((flags + i)[2] == 0xFF) {
+            continue;
+        }
+        ptr = (void *)&D_800C9E74[i * 0x800]; // rail.obj entry?
+        rec->unk01 = *ptr;
+        rec->unk00 = *ptr++ >> 8;
+        *(u32 *)&rec->unk04 = *ptr++;
+        *(u32 *)&rec->unk08 = *ptr++;
+        rec->unk0C = ptr;
+        rec->entries = entry;
+        if (flags[0] == 1) {
+            rec->field10 = 0x50;
+        } else {
+            rec->field10 = 0x64;  
+        } 
+        rec->field14 = 0;
+        rec->unk1C = 0x1E;
+        rec->unk1F = 0;
+        rec->field20 = -1;
+        if (flags[0] - 1 < 4U) {
+            rec->flag1E = flags[5];
+        } else {
+            rec->flag1E = 1;  
+        }
+        if (flags[0] == 1) {
+            rec->count = 3;
+        } else {
+            rec->count = 5;  
+        }
+        for (j = 0; j < rec->count; j++, entry++) {
+            if (flags[0] == 1) {
+                if (j == 1) {
+                    entry->targetIdx = (rec->flag1E == j) ? 1 : -1;
+                } else {
+                    entry->targetIdx = 0;
+                }
+            } else if (j == 2) {
+                entry->targetIdx = 0;
+            } else if (j < 2) {
+                entry->targetIdx = 1;
+            } else {
+                entry->targetIdx = -1;
+            }
+            entry->prevHalf = 0;
+            entry->prevWord = func_800B7080(i, j);
+            func_800AEB58(entry, rec);
+        }
+    }
+}
+
+s32 func_800AE518(u8 *flags) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 m;
+    s32 res;
+    TrackEntry *entry;
+    ActorRecord *rec;
+    res = 0;
+    i = 0;
+    rec = D_800DD6A8;
+    for (; (flags + i)[2] != 0xFF && i < 2; i++, rec++) {
+        if (rec->unk1C > 0) {
+            rec->unk1C--;
+        }
+        if (rec->unk1C == 0) {
+            if (rec->field14 == 0) {
+                rec->field14 = 16;
+            }
+            rec->field14 += 4;
+            if (rec->field14 >= 9 && (D_800D23D8[0] - 1) >= 4U && rec->field20 <= 0x7FFFFF) {
+                s16 out;
+                u32 val1;
+                u32 val2;
+                u32 val3;
+                func_800B5974(func_800B0010(D_800C4D38), &out, 0, 0);
+                val1 = out * out;
+                val2 = 0x800000 - val1;
+                val3 = 0;
+                if (val1 < rec->field20) {
+                    val3 = rec->field20 - val1;
+                }
+                val1 = rec->field10 * val3;
+                val1 /= val2;
+                val1 *= 8;
+                if (rec->field10 < val1) {
+                    val1 = rec->field10;
+                }
+                if (rec->field14 >= 32) {
+                    if (val1 >= rec->field14) {
+                        val1 = rec->field14;
+                    }
+                } else {
+                    val1 = 32;
+                }
+                rec->field14 = val1;
+            } else {
+                s32 val1;
+                s32 val2;
+                s32 val3;
+                s32 val4;
+                u8 *ptr;
+                TrackEntry *entry2;
+                val1 = rec->flag1E;
+                entry2 = rec->entries;
+                if (val1 == 1) {
+                    ptr = rec->unk08;
+                } else {
+                    ptr = rec->unk04;
+                    entry2 += rec->count - 1;
+                }
+                if (val1 == 1) {
+                    val3 = entry2->prevHalf;
+                } else {
+                    val3 = rec->unk01 - 1 - entry2->prevHalf;
+                }
+                val4 = 0x7FFFFFFF;
+                for (m = 0; m < rec->unk00; m++) {
+                    if (val1 == 1) {
+                        val2 = ptr[m] - val3;
+                    } else {
+                        val2 = val3 - ptr[m];
+                    }
+                    if (val2 > 0 && val2 < val4) {
+                        val4 = val2;
+                    }
+                }
+                if (val1 == 1) {
+                    val2 = rec->unk01 - val3;
+                } else {
+                    val2 = val3 - rec->unk01;
+                }
+                if (val2 > 0 && val2 < val4) {
+                    val4 = val2;
+                }
+                if (val4 < 4) {
+                    val3 = rec->field10 - ((3 - val4) * 20);
+                    if (val3 < 10) {
+                        val3 = 10;
+                    }
+                    if (val3 < rec->field14) {
+                        rec->field14 = val3;
+                    }
+                }
+            }
+            entry = rec->entries;
+            for (j = 0; j < rec->count; j++, entry++) {
+                s32 val1;
+                s32 val2;
+                if (rec->field14 >= 0) {
+                    val2 = rec->field10;
+                    val1 = val2;
+                    if (val1 >= rec->field14) {
+                        val1 = rec->field14;
+                    }
+                } else {
+                    val1 = 0;
+                }
+                rec->field14 = val1;
+                val1 = entry->prevWord;
+                entry->currHalf = entry->prevHalf;
+                entry->currWord = val1;
+                val2 = val1;
+                val1 = (rec->field14 * D_800D2264) >> 1;
+                val2 += val1;
+                entry->prevWord = val2;
+            }
+        }
+    }
+    rec = D_800DD6A8;
+    for (i = 0; (flags + i)[2] != 0xFF && i < 2; i++, rec++) {
+        s32 flag = 0;
+        if (rec->unk1C == 0) {
+            rec->unk03 = 0;
+        }
+        entry = rec->entries;
+        for (k = 0; k < rec->count; k++, entry++) {
+            s32 val = func_800AEB58(entry, rec);
+            if (val == 2) {
+                rec->unk03 = 2;
+                flag = 1;
+            } else if (val == 1) {
+                rec->unk03 = 1;
+                flag = 1;
+            }
+        }
+        if (flag) { flag++; flag--; } // match hack
+        func_800B3868(rec);
+        if (func_800B3AB8(rec, 0) != 0 && rec->unk1C == 0) {
+            func_800BE69C(rec);
+            rec->unk1C = 15;
+            rec->field14 = 0;
+            if ((D_800D243F[0] & 0x40) == 0) {
+                if (func_800BE720(rec) == 0) {
+                    func_800B73A4(rec);
+                }
+            }
+        }
+        if (rec->unk03 == 1 && flag != 0 && rec->unk1C > 0) {
+            s32 idx = rec - D_800DD6A8;
+            if ((flags + idx)[2] == 1) {
+                func_800B7530(rec);
+            }
+        }
+        func_800B3868(rec);
+        if (rec->unk1C == 0 && rec->unk03 == 2) {
+            rec->flag1E = -rec->flag1E;
+            res |= 1 << i;
+            if (D_800D243F[0] & 64) {
+                rec->unk1C = -1;
+            } else {
+                rec->unk1C = 30;
+            }
+            entry = rec->entries;
+            rec->field14 = 0;
+            rec->unk1F = 0;
+            for (j = 0; j < rec->count; j++, entry++) {
+                entry->prevHalf = 0;
+                if (flags[0] == 1) {
+                    entry->prevWord = func_800B7080(i, j);
+                    if (entry->targetIdx != 0) {
+                        entry->targetIdx = -entry->targetIdx;
+                    }
+                } else {
+                    entry->prevWord = func_800B7080(i, j);
+                }
+                func_800AEB58(entry, rec);
+            }
+        }
+    }
+    return res;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AEB58);
 

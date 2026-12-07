@@ -10,7 +10,7 @@
 #include "world/we_object1.h"
 #include "world/we_object9.h"
 
-
+static void func_800AB8C0(u32 arg0, u32 arg1);
 
 /**
  * @brief Spawn a pair of POLY_FT4 quads into one of two world-scene icon
@@ -137,32 +137,136 @@ void func_800AB540(s32 screenX, s32 screenY, s32 mode) {
     }
 }
 
-/**
- * @brief Spawn one of the 64 in-world icon slots (kind 0x10 / 0x11).
- *
- * Copies the per-call SVECTOR rotation from @c D_800C9770[1] into
- * a local buffer, gets a world position via @ref func_800BC544, then —
- * based on @p kind — selects a per-kind parameter block at
- * @c D_800C5480 + 0x280 (kind < 10 || == 0x80) or @c +0x2A8 (== 0x31)
- * and searches the 64-entry pool at @c D_800D9CB0 for the first slot
- * whose @c count is below its @c limit. The found slot is seeded with
- * its kind tag (0x10 / 0x11), the per-kind frame cap, life=0x1000, the
- * world position, the (yaw-adjusted) rotation, and a projected screen
- * XYZ obtained by running the per-kind SVECTOR offset through @c RotMatrix
- * + the GTE @c mvmva. Always restores @c &D_800C9838 to the rot/trans
- * matrices on exit.
- *
- * @param kind Discriminator: 0..9 / 0x80 spawn kind 0x10, 0x31 spawns
- *             kind 0x11, anything else is a no-op for the spawn path.
- * @param dir  Yaw flip — non-zero adds +0x80 to @c rot.vy, zero adds -0x80.
- * @param a2   Passed through to @ref func_800BC544 (camera distance / mode).
- *
- * @see https://decomp.me/scratch/KwpzK — plateau at 85.49%, blocked on
- *      gcc-2.7.2 picking s1 for the slot pointer where the original picked
- *      s0 (reusing kind's register). Reordering declarations to free s0
- *      first breaks the prologue stack layout.
- */
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object5", func_800AB8C0);
+static void func_800AB8C0(u32 arg0, u32 arg1) {
+    SVECTOR camRot;
+    VECTOR pos;
+    VECTOR vel;
+    SVECTOR camRotCopy;
+    MATRIX matrix;
+    Slot30 *slot;
+    VECTOR *pVel;
+    SVECTOR *pCamRot;
+    KindParams *kindParamsBase;
+    KindParams *kindParams;
+    s32 unused;
+    Slot30 *slotEnd;
+    u8 *ptr;
+    MATRIX *pMatrix;
+
+    camRot = D_800C9770[1];
+    func_800BC544(&D_800C9868, &pos);
+
+    if (arg0 < 10 || arg0 == 128) {
+        camRot.vy += arg1 ? 128 : -128;
+        slot = D_800D9CB0;
+        pVel = &vel;
+        pCamRot = &camRot;
+        kindParamsBase = D_800C5480;
+        kindParams = &kindParamsBase[16];
+        unused = 0;
+        if (slot < &D_800D9CB0[64]) {
+            slotEnd = &D_800D9CB0[64];
+            ptr = &slot->limit;
+            while (1) {
+                if (ptr[1] >= ptr[0]) {
+                    break;
+                }
+                slot++;
+                ptr += sizeof(Slot30);
+                if (slot >= slotEnd) {
+                    break;
+                }
+            }
+            if ((MATRIX *)slot < &D_800DA8B0) {
+                slot->kind = 16;
+                slot->count = 0;
+                slot->limit = kindParams->limit;
+                slot->scale = ONE;
+                do {
+                    slot->pos.vx = pos.vx;
+                    slot->pos.vy = pos.vy;
+                    slot->pos.vz = pos.vz;
+                } while (0);
+                camRotCopy = *pCamRot;
+                slot->rot = camRotCopy;
+                pMatrix = &matrix;
+                pMatrix = RotMatrix(&camRotCopy, pMatrix);
+                pMatrix = &matrix;
+
+                if (unused) unused++; // match hack
+
+                gte_SetRotMatrix(pMatrix);
+                matrix.t[2] = 0;
+                matrix.t[1] = 0;
+                matrix.t[0] = 0;
+                gte_SetTransMatrix(pMatrix);
+                gte_ldv0(&kindParams->offset);
+                gte_mvmva(1, 0, 0, 0, 0);
+                goto setVelocity;
+            }
+        }
+    } else if (arg0 == 49) {
+        camRot.vy += arg1 ? 128 : -128;
+        slot = D_800D9CB0;
+        pVel = &vel;
+        pCamRot = &camRot;
+        kindParamsBase = D_800C5480;
+        kindParams = &kindParamsBase[17];
+        unused = 0;
+        if (slot < &D_800D9CB0[64]) {
+            slotEnd = &D_800D9CB0[64];
+            ptr = &slot->limit;
+            while (1) {
+                if (ptr[1] >= ptr[0]) {
+                    break;
+                }
+                slot++;
+                ptr += sizeof(Slot30);
+                if (slot >= slotEnd) {
+                    break;
+                }
+            }
+
+            if (unused) unused++; // match hack
+
+            if ((MATRIX *)slot < &D_800DA8B0) {
+                slot->kind = 17;
+                slot->count = 0;
+                slot->limit = kindParams->limit;
+                slot->scale = ONE;
+                do {
+                    slot->pos.vx = pos.vx;
+                    slot->pos.vy = pos.vy;
+                    slot->pos.vz = pos.vz;
+                } while (0);
+                camRotCopy = *pCamRot;
+                slot->rot = camRotCopy;
+                pMatrix = &matrix;
+                pMatrix = RotMatrix(&camRotCopy, pMatrix);
+                pMatrix = &matrix;
+                gte_SetRotMatrix(pMatrix);
+                matrix.t[2] = 0;
+                matrix.t[1] = 0;
+                matrix.t[0] = 0;
+                gte_SetTransMatrix(pMatrix);
+
+                pVel++; pVel--; // match hack
+
+                gte_ldv0(&kindParams->offset);
+                gte_mvmva(1, 0, 0, 0, 0);
+
+                setVelocity:
+                gte_stlvnl(pVel);
+                slot->vel.vx = vel.vx;
+                slot->vel.vy = vel.vy;
+                slot->vel.vz = vel.vz;
+            }
+        }
+    }
+
+    SetRotMatrix(&D_800C9838);
+    SetTransMatrix(&D_800C9838);
+}
 
 
 
