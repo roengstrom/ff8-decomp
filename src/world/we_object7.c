@@ -32,7 +32,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B368C);
  *
  * @param obj Tracking object array header.
  */
-void func_800B3868(TrackObj *obj) {
+void func_800B3868(ActorRecord *obj) {
     TrackEntry *current;
     TrackEntry *target;
     s32 viewX;
@@ -153,7 +153,7 @@ s32 func_800B7080(s32 idx, s32 count) {
 
     e = &D_800DD6A8[i];
     if (e->flag1E != -1) {
-        count = e->unk02 - (count + one);
+        count = e->count - (count + one);
     }
 
     cmds  = D_800C5C44;

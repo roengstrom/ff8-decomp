@@ -445,7 +445,7 @@ void func_80099F78(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        if (D_800D23D8[i + 2] != 0xFF && D_800DD6A8[i].field18[48] == 1
+        if (D_800D23D8[i + 2] != 0xFF && D_800DD6A8[i].entries->unk30 == 1
                 && D_800DD6A8[i].field20 < best) {
             best = D_800DD6A8[i].field20;
             bestIdx = i;

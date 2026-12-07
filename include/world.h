@@ -413,6 +413,24 @@ typedef struct {
     u8  sel69;          /**< 0x69: 2-bit selector consumed when D_800C971C != 0. */
 } Entity;
 
+typedef struct {
+    /* 0x00 */ VECTOR pos; // world position; func_800B01A0 projects it.
+    /* 0x10 */ SVECTOR screen; // projected screen-space position (x, y, z).
+    /* 0x18 */ s16 unk18; // roll/twist angle — zeroed when target valid.
+    /* 0x1A */ s16 yaw; // yaw angle to target (atan2 + 0x800 bias).
+    /* 0x1C */ s16 pitch; // pitch angle to target.
+    /* 0x1E */ u8 pad1E[2];
+    /* 0x20 */ s32 prevWord; // Snapshot of @c currWord, refreshed each tick.
+    /* 0x24 */ s32 currWord;
+    /* 0x28 */ s16 prevHalf; // Snapshot of @c currHalf.
+    /* 0x2A */ s16 currHalf;
+    /* 0x2C */ s16 unk2C; // scratch halfword filled by func_800B01A0.
+    /* 0x2E */ s8 targetIdx; // relative index of the chained target entry (0 = none).
+    /* 0x2F */ s8 status; // -1 = uninitialized, 1 = visible/active.
+    /* 0x30 */ s8 unk30; // secondary status byte.
+    /* 0x31 */ u8 pad31[3];
+} TrackEntry; /* 0x34 bytes */
+
 /**
  * @brief Per-actor 36-byte state record indexed by actor id.
  *
@@ -421,18 +439,21 @@ typedef struct {
  * @c unk1F (signed phase byte read by @c func_800B674C).
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[2];
-    /* 0x02 */ s8 unk02;            /**< Signed counter / clamp value. */
-    /* 0x03 */ u8 unk03;            /**< Byte counter (range-checked against 1..2). */
-    /* 0x04 */ u8 pad04[0x0C];
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ s8 count; // Signed counter / clamp value.
+    /* 0x03 */ u8 unk03; // Byte counter (range-checked against 1..2).
+    /* 0x04 */ u8 unk04[4];
+    /* 0x08 */ u8 unk08[4];
+    /* 0x0C */ u32 *unk0C;
     /* 0x10 */ s32 field10;
     /* 0x14 */ s32 field14;
-    /* 0x18 */ s8 *field18;
-    /* 0x1C */ u8 pad1C[2];
-    /* 0x1E */ s8 flag1E;           /**< -1 disables actor; otherwise active. */
-    /* 0x1F */ s8 unk1F;            /**< Signed phase byte (-1, 0, 1). */
+    /* 0x18 */ TrackEntry *entries;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s8 flag1E; // -1 disables actor; otherwise active.
+    /* 0x1F */ s8 unk1F; // Signed phase byte (-1, 0, 1).
     /* 0x20 */ u32 field20;
-} ActorRecord;                       /* 0x24 bytes */
+} ActorRecord; /* 0x24 bytes */
 
 /**
  * @brief 32-byte node in a sorted keyframe list traversed by @c func_800B674C.

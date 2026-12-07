@@ -647,8 +647,8 @@ s32 func_800BE63C(s32 reset) {
  *
  * @param group Transform-entry group container.
  */
-void func_800BE69C(XformGroup *group) {
-    XformEntry *entry = group->entries;
+void func_800BE69C(ActorRecord *group) {
+    TrackEntry *entry = group->entries;
     s32 i = 0;
     if (group->count > 0) {
         do {
