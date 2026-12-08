@@ -9,6 +9,7 @@
 #include "field_init_font.h"
 #include "input/gamepad.h"
 #include "psxsdk/libapi.h"
+#include "psxsdk/libmcx.h"
 #include "imgtoc.h"
 #include "cpu.h"
 
@@ -125,10 +126,10 @@ void func_800980D0(void) {
 }
 
 /**
- * @brief Wrapper that calls func_8004DF84 (memory card initialization).
+ * @brief Wrapper that calls McxStartCom.
  */
 void func_800982B8(void) {
-    func_8004DF84();
+    McxStartCom();
 }
 
 /**

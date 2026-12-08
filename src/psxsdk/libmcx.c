@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libmcx", func_8004DF84);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libmcx", McxStartCom);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libmcx", cdTick);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libmcx", McxStopCom);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libmcx", func_8004E034);
 

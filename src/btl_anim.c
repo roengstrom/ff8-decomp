@@ -139,9 +139,9 @@ int callSfxUpdate(int mode, long *cmds, long *result) {
 }
 
 
-/** @brief Wrapper that calls cdTick (likely a CD subsystem tick or finalization). */
+/** @brief Wrapper that calls McxStopCom. */
 void callCdTick(void) {
-    cdTick();
+    McxStopCom();
 }
 
 
