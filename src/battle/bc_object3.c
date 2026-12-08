@@ -589,7 +589,8 @@ s32 func_800A2D24(void) {
         D_800ED148.effectMult = 1;
     }
 
-    if ((chocoboData->flags & 8) && (chocoboData->flags & 4) && !(chocoboData->flags & 2) && chocoboData->flags & 1) {
+    if ((chocoboData->flags & CHOCOBO_WORLD_MINIMOG_WITH_BOKO) && (chocoboData->flags & CHOCOBO_WORLD_MINIMOG_FOUND) &&
+        !(chocoboData->flags & CHOCOBO_WORLD_BOKO_AWAY) && chocoboData->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
         result = func_800A6DD8() * 100;
         if (g_gameState.mainData.partyLockFlag & 1) {
             if (g_gameState.mainData.party.dreamGil >= result) {
