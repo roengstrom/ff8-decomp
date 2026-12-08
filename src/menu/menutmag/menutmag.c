@@ -32,7 +32,7 @@ extern MagazinePageEntry D_801E63F8[];
 static void func_801E5800(func_801E5800_arg0 *task);
 static void *func_801E5AF0(void *ot, PaperMatPrim *prim, MenuDisplayConfig *cfg, u32 color, MagazinePageEntry *magPage);
 static u8 *func_801E5C0C(s32 textId);
-static SpriteTable *func_801E5C28(void);
+static SpriteTable *GetMenuImageBufferTable(void);
 static void *func_801E5C34(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color, MagazinePageEntry *magPage);
 static void *func_801E5D1C(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color, MagazinePageEntry *magPage);
 static void *func_801E5E2C(void *ot, void *head, MenuDisplayConfig *cfg, u32 color, MagazinePageEntry *magPage);
@@ -198,7 +198,8 @@ static u8 *func_801E5C0C(s32 textId) {
     return D_801E764C + table->offsets[textId];
 }
 
-static SpriteTable *func_801E5C28(void) {
+/** @brief Return a SpriteTable pointer to whatever sprite table is currently loaded to the menu image buffer */
+static SpriteTable *GetMenuImageBufferTable(void) {
     return (SpriteTable *)MENU_IMAGE_ADDR;
 }
 
@@ -211,7 +212,7 @@ static void *func_801E5C34(void *ot, void *prim, MenuDisplayConfig *cfg, u32 col
         if (picOverlay->id != INVALID_ID) {
             s32 x = cfg->windowBackgroundRect.x + picOverlay->x;
             s32 y = cfg->windowBackgroundRect.y + picOverlay->y;
-            prim = DrawSpriteFromTable(ot, prim, func_801E5C28(), picOverlay->id, x, y, color);
+            prim = DrawSpriteFromTable(ot, prim, GetMenuImageBufferTable(), picOverlay->id, x, y, color);
         }
     }
     return prim;
