@@ -11,10 +11,13 @@
 #include "psxsdk/libc.h"
 
 extern CVECTOR D_8009815C;
+extern s16 D_800C5928[][4];
+extern s8 D_800C5968[4];
 extern SlotEntry D_800C5B5C[];
 extern VECTOR D_800C5C08;
 extern s32 D_800C9FD4;
 extern u8 D_800D243F[];
+extern u8 D_800DD668;
 extern TrackEntry D_800DD6F0[];
 
 /**
@@ -939,7 +942,48 @@ s32 func_800AEB58(TrackEntry *entry, ActorRecord *record) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AEEB0);
+void func_800AEEB0(WorldObjList *arg0, ST_FUNC_800AEEB0 *arg1, ST_FUNC_800AEEB0 *arg2, s8 *arg3) {
+    s32 i;
+    s32 j;
+    s32 idx;
+    s32 val1;
+    u32 val2;
+
+    D_800DD668 = 0;
+    idx = 0;
+    for (i = 0; i < 64; i++) {
+        val1 = arg0->ids[i];
+        val2 = val1 & 0xFF;
+        if (val2 == 0xFF) {
+            break;
+        }
+        if (val2 >= 64) {
+            continue;
+        }
+
+        arg3[D_800DD668] = val1;
+
+        val1 = (s8)val1;
+        for (j = 0; j < D_800DD668; j++) {
+            if (arg3[j] == val1) {
+                goto bail;
+            }
+        }
+        for (j = 0; j < 4; j++) {
+            s8 *ptr = &D_800C5968[j + val1 * 4];
+            if (ptr[0] == -1) {
+                break;
+            }
+            arg1[idx].unk0 = D_800C5928[ptr[0]][0];
+            arg1[idx].unk1 = D_800C5928[ptr[0]][1];
+            arg2[idx].unk0 = D_800C5928[ptr[0]][2];
+            arg2[idx].unk1 = D_800C5928[ptr[0]][3];
+            idx++;
+        }
+        bail:
+        D_800DD668++;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AF004);
 
