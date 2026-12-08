@@ -985,7 +985,87 @@ void func_800AEEB0(WorldObjList *arg0, ST_FUNC_800AEEB0 *arg1, ST_FUNC_800AEEB0 
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AF004);
+ScriptOp *func_800AF004(s32 *base, s32 flag) {
+    ScriptOp *result;
+    ScriptOp *ptr;
+    s32 i;
+    s32 offset;
+    s32 outerState;
+    s32 innerState;
+    s32 val;
+
+    result = NULL;
+    for (i = 0, offset = base[i]; offset != 0; i++, offset = base[i]) {
+        ptr = (void *)base + offset;
+        outerState = 0;
+        while (result == NULL) {
+            if (ptr->op == 0xFF01) {
+                outerState = 1;
+            } else if (ptr->op == 0xFF04) {
+                outerState = 2;
+                innerState = 3;
+            } else if (outerState == 0) {
+                /* fall to ptr++ */
+            } else if (outerState == 1) {
+                val = func_800AF28C(ptr);
+                if (val < 0) {
+                    break;
+                }
+                if (val == 0 && ptr->op == 0xFF0E) {
+                    ptr = (void *)base + ptr->param;
+                    continue;
+                }
+            } else if (outerState == 2) {
+                if (ptr->op == 0xFF16) {
+                    if (flag != 0) {
+                        break;
+                    }
+                    return result;
+                } else if (ptr->op == 0xFF05) {
+                    if (innerState != outerState && innerState != 5) {
+                        break;
+                    }
+                } else if (ptr->op == 0xFF0A) {
+                    innerState = 1;
+                } else if (ptr->op == 0xFF0B) {
+                    if (innerState == 1 || innerState == 4) {
+                        innerState = 3;
+                    }
+                } else if (ptr->op == 0xFF0C) {
+                    if (innerState == outerState || innerState == 5) {
+                        innerState = 4;
+                    }
+                } else if (ptr->op == 0xFF0D) {
+                    if (innerState == outerState || innerState == 5) {
+                        innerState = 6;
+                    }
+                } else if (innerState == 1 || innerState == 4) {
+                    val = func_800AF28C(ptr);
+                    if (val < 0) {
+                        if (innerState == 1) {
+                            innerState = 2;
+                        } else if (innerState == 4) {
+                            innerState = 5;
+                        }
+                    } else if (val == 0 && ptr->op == 0xFF0E) {
+                        ptr = (void *)base + ptr->param;
+                        continue;
+                    }
+                } else if (innerState == 3 || innerState == 6) {
+                    if (ptr->op == 0xFF0E) {
+                        ptr = (void *)base + ptr->param;
+                        continue;
+                    }
+                    result = ptr;
+                    goto end;
+                }
+            }
+            ptr++;
+        }
+    }
+    end:
+    return result;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AF28C);
 
