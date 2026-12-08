@@ -139,7 +139,6 @@ int callSfxUpdate(int mode, long *cmds, long *result) {
 }
 
 
-/** @brief Wrapper that calls McxStopCom. */
 void callCdTick(void) {
     McxStopCom();
 }

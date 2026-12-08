@@ -125,9 +125,6 @@ void func_800980D0(void) {
     }
 }
 
-/**
- * @brief Wrapper that calls McxStartCom.
- */
 void func_800982B8(void) {
     McxStartCom();
 }
