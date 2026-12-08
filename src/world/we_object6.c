@@ -854,7 +854,90 @@ s32 func_800AE518(u8 *flags) {
     return res;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AEB58);
+s32 func_800AEB58(TrackEntry *entry, ActorRecord *record) {
+    SVECTOR vecBuf1;
+    VECTOR vecBuf2;
+    s32 val1;
+    s32 val4;
+    s32 val5;
+    s32 val6;
+    s32 i;
+    s32 ret;
+    u32 sqrtRet;
+    u32 vecTbl;
+    s8 flag;
+    VECTOR *vec1;
+    VECTOR *vec2;
+    VECTOR *vec3;
+    VECTOR *vec4;
+
+    ret = 0;
+    vecTbl = record->unk0C;
+    flag = record->flag1E;
+    while (1) {
+        if (flag == 1) {
+            val1 = entry->prevHalf;
+        } else {
+            val1 = record->unk01 - 1 - entry->prevHalf;
+        }
+        vec1 = ((val1 + flag) * sizeof(VECTOR)) + vecTbl;
+        vec2 = (val1 * sizeof(VECTOR)) + vecTbl;
+        vecBuf1.vx = vec1->vx - vec2->vx;
+        vecBuf1.vy = vec1->vy - vec2->vy;
+        vecBuf1.vz = vec1->vz - vec2->vz;
+        gte_ldsv(&vecBuf1);
+        gte_SQR(0);
+        gte_stlvnl(&vecBuf2);
+        sqrtRet = SquareRoot0(vecBuf2.vx + vecBuf2.vy + vecBuf2.vz);
+        if (entry->prevWord < sqrtRet) {
+            break;
+        }
+        entry->prevHalf++;
+        entry->prevWord -= sqrtRet;
+        if (record->unk1C == 0) {
+            u32 val2 = entry - record->entries;
+            if (flag != 1 ? (record->count - 1) == val2 : val2 == 0) {
+                u8 *ptr;
+                s32 val3;
+                if (flag == 1) {
+                    ptr = record->unk08;
+                } else {
+                    ptr = record->unk04;
+                }
+                if (record->flag1E == 1) {
+                    val3 = entry->prevHalf;
+                } else {
+                    val3 = record->unk01 - 1 - entry->prevHalf;
+                }
+                for (i = 0; i < record->unk00; i++) {
+                    if (ptr[i] == val3) {
+                        ret = 1;
+                        record->unk1C = 0x1E;
+                        record->field14 = 0;
+                        record->unk1F++;
+                    }
+                }
+            }
+        }
+        if (entry->prevHalf >= record->unk01 - 1) {
+            record->unk1F++;
+            return 2;
+        }
+    }
+    if (flag == 1) {
+        val4 = entry->prevHalf;
+    } else {
+        val4 = record->unk01 - 1 - entry->prevHalf;
+    }
+    vec3 = (val4 * sizeof(VECTOR)) + vecTbl;
+    vec4 = ((val4 + flag) * sizeof(VECTOR)) + vecTbl;
+    val5 = entry->prevWord >> 3;
+    val6 = sqrtRet / 8;
+    entry->pos.vx = vec3->vx + (((vec4->vx - vec3->vx) * val5) / val6);
+    entry->pos.vy = vec3->vy + (((vec4->vy - vec3->vy) * val5) / val6);
+    entry->pos.vz = vec3->vz + (((vec4->vz - vec3->vz) * val5) / val6);
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AEEB0);
 
