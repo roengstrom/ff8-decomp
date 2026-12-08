@@ -652,7 +652,7 @@ binaries:
     - [0x18CC, rodata]
     - [0x1A60, .rodata, psxsdk/libgpu]
     - [0x1C2C, .rodata, psxsdk/libcard]
-    - [0x1C4C, .rodata, psxsdk/libsnd]
+    - [0x1C4C, .rodata, psxsdk/libmcx]
     - [0x1D2C, c, psxsdk/crt0]
     # crt0's own data (D_800115DC/D_800115E0, referenced by start.s), physically
     # between crt0's text and main's text. It must stay a separate subsegment —
@@ -722,7 +722,8 @@ binaries:
     - [0x38454, c, psxsdk/libc]
     - [0x38E34, c, psxsdk/libgpu]
     - [0x3E024, c, psxsdk/libcard]
-    - [0x3E7F4, c, psxsdk/libsnd]
+    - [0x3E784, c, psxsdk/libmcx]
+    - [0x41E84, c, psxsdk/libc/index]
     - [0x41E94, .data, main]
     - [0x41E9C, data]
     - [0x88140, .data, wm2field]
