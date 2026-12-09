@@ -20921,11 +20921,13 @@
       "words": 21
     },
     "func_801A69F8": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A69F8/output-10-1/source.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "effect_070 copy converted: build request block on the stack (three u16 fields from arg +C/E/10, s32 zero, &D_801B8C98 ptr, -128 halfword, D_801B8CB8 word-view value + 0x241C) then one func_801A4E84 call and (res==0)*2. Exact object match; verify-effect_070 MATCH after fixing a conflicting re-declaration: reused the file-scope u8* D_801B8CB8 with an explicit (s32) cast. Warning count back to 11 baseline.",
+      "status": "done",
       "words": 28
     },
     "func_801A69FC": {
