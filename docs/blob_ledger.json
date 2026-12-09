@@ -14147,11 +14147,13 @@
       "words": 112
     },
     "func_801A343C": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A343C"
+      ],
+      "best_verified_diff": 29,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Ported into src/effect/effect_301.c; compiles to 40 words with 29 differing from target.o. Permuter ran thousands of shapes there (unbounded-while scan, inverted if/else polarity, do-while count form) and its best is this one. Clean seed lands at 37 diffs. The gap is branch layout: the target's beq jumps into a probe block and it parks the rescan loop after the member stores; plain if/else text will not schedule that way, and hand-writing the goto form measured worse (35). Remaining deltas are register coalescing of D_801A6F80 plus those layout choices.",
+      "status": "attempted",
       "words": 40
     },
     "func_801A3440": {
@@ -40135,11 +40137,13 @@
       "words": 139
     },
     "func_801AEE18": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801AEE18"
+      ],
+      "best_verified_diff": 4,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "C port in src/effect/effect_264.c reaches the card-slot drawer but stalls at 4 differing words out of 117: prologue s-register save order and two instruction choices the permuter could not close with hours of -j8 work. Parked rather than blocked; no match yet.",
+      "status": "attempted",
       "words": 20
     },
     "func_801AEE34": {
