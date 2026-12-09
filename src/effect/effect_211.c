@@ -8,11 +8,14 @@
 
 extern void *func_801A13B4(u16);
 extern u8 *D_801E8498;
+extern u8 *D_801E847C;
 extern s32 D_801E849C;
 extern void *func_800B3698(s32);
 
 
 extern void (*D_801B3ECC[])(void);
+extern void (*D_801B3ECC_act[])(u8 *, s32 *, s32 *, s32) __asm__("D_801B3ECC");
+extern u8 *func_801A11DC__a3e64(s16) __asm__("func_801A11DC");
 extern void func_801B0688__b4w3(u8 *, u8 *, s32) __asm__("func_801B0688");
 
 typedef long long s64;
@@ -1967,7 +1970,65 @@ void func_801A3DE8(void) {
     D_801CCF78__g20__t34c4->unk98 = p->unk98 + c;
 }
 
-__asm__(".globl func_801A3E64\nfunc_801A3E64:\n\t.word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x3C10801F\n\t.word 0x8E028498\n\t.word 0xAFBF0014\n\t.word 0x844400B0\n\t.word 0x0C068477\n\t.word 0x00000000\n\t.word 0x00404821\n\t.word 0x252800B0\n\t.word 0x3C03801F\n\t.word 0x8E028498\n\t.word 0x8C63847C\n\t.word 0x8C44005C\n\t.word 0x00003821\n\t.word 0xAC640020\n\t.word 0x8C440060\n\t.word 0x244500B0\n\t.word 0xAC640024\n\t.word 0x8C420064\n\t.word 0x24660030\n\t.word 0xAC620028\n\t.L801A3EBC:\n\t.word 0x8CA20000\n\t.word 0x24E70001\n\t.word 0xACC20000\n\t.word 0x8D020000\n\t.word 0x25080004\n\t.word 0x24C60004\n\t.word 0xACA20000\n\t.word 0x28E20006\n\t.word 0x1440FFF7\n\t.word 0x24A50004\n\t.word 0x3C10801F\n\t.word 0x8E048498\n\t.word 0x8D23005C\n\t.word 0x8C82005C\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAC82005C\n\t.word 0x8C820060\n\t.word 0x8D230060\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0xAC820060\n\t.word 0x8C820064\n\t.word 0x8D230064\n\t.word 0x00000000\n\t.word 0x00431021\n\t.word 0x3C03801B\n\t.word 0xAC820064\n\t.word 0x91220018\n\t.word 0x24633ECC\n\t.word 0x00021080\n\t.word 0x00431021\n\t.word 0x8C420000\n\t.word 0x00000000\n\t.word 0x0040F809\n\t.word 0x00000000\n\t.word 0x3C02801F\n\t.word 0x8C42847C\n\t.word 0x8E038498\n\t.word 0x8C440020\n\t.word 0x00003821\n\t.word 0xAC64005C\n\t.word 0x8C440024\n\t.word 0x246500B0\n\t.word 0xAC640060\n\t.word 0x8C440028\n\t.word 0x24460030\n\t.word 0xAC640064\n\t.L801A3F7C:\n\t.word 0x8CC20000\n\t.word 0x24C60004\n\t.word 0x24E70001\n\t.word 0xACA20000\n\t.word 0x28E20006\n\t.word 0x1440FFFA\n\t.word 0x24A50004\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x148 */
+void func_801A3E64(void) {
+    void (*dispatch)(u8 *, s32 *, s32 *, s32);
+    s32 *walkA;
+    s32 *saved30;
+    s32 *readEntB0;
+    void *entity;
+    s32 count;
+    s32 value;
+
+    entity = func_801A11DC__a3e64(*(s16 *)(D_801E8498 + 0xB0));
+    readEntB0 = (s32 *)((u8 *)entity + 0xB0);
+    *(s32 *)(D_801E847C + 0x20) = *(s32 *)(D_801E8498 + 0x5C);
+    count = 0;
+    walkA = (s32 *)(D_801E8498 + 0xB0);
+    *(s32 *)(D_801E847C + 0x24) = *(s32 *)(D_801E8498 + 0x60);
+    saved30 = (s32 *)(D_801E847C + 0x30);
+    *(s32 *)(D_801E847C + 0x28) = *(s32 *)(D_801E8498 + 0x64);
+    do {
+        count += 1;
+        *saved30 = *walkA;
+        value = *readEntB0;
+        readEntB0++;
+        saved30++;
+        *walkA = value;
+        walkA++;
+    } while (count < 6);
+    if (entity) {
+        *(s32 *)(D_801E8498 + 0x5C) += *(s32 *)((u8 *)entity + 0x5C);
+        *(s32 *)(D_801E8498 + 0x60) += *(s32 *)((u8 *)entity + 0x60);
+        *(s32 *)(D_801E8498 + 0x64) += *(s32 *)((u8 *)entity + 0x64);
+        dispatch = D_801B3ECC_act[*(u8 *)((u8 *)entity + 0x18)];
+        dispatch(D_801E8498, walkA, saved30, count);
+        *(s32 *)(D_801E8498 + 0x5C) = *(s32 *)(D_801E847C + 0x20);
+        count = 0;
+        walkA = (s32 *)(D_801E8498 + 0xB0);
+        *(s32 *)(D_801E8498 + 0x60) = *(s32 *)(D_801E847C + 0x24);
+        saved30 = (s32 *)(D_801E847C + 0x30);
+        *(s32 *)(D_801E8498 + 0x64) = *(s32 *)(D_801E847C + 0x28);
+    } else {
+        *(s32 *)(D_801E8498 + 0x5C) += *(s32 *)((u8 *)entity + 0x5C);
+        *(s32 *)(D_801E8498 + 0x60) += *(s32 *)((u8 *)entity + 0x60);
+        *(s32 *)(D_801E8498 + 0x64) += *(s32 *)((u8 *)entity + 0x64);
+        dispatch = D_801B3ECC_act[*(u8 *)((u8 *)entity + 0x18)];
+        dispatch(D_801E8498, walkA, saved30, count);
+        *(s32 *)(D_801E8498 + 0x5C) = *(s32 *)(D_801E847C + 0x20);
+        count = 0;
+        walkA = (s32 *)(D_801E8498 + 0xB0);
+        *(s32 *)(D_801E8498 + 0x60) = *(s32 *)(D_801E847C + 0x24);
+        saved30 = (s32 *)(D_801E847C + 0x30);
+        *(s32 *)(D_801E8498 + 0x64) = *(s32 *)(D_801E847C + 0x28);
+    }
+    do {
+        value = *saved30;
+        saved30++;
+        count += 1;
+        *walkA = value;
+        walkA++;
+    } while (count < 6);
+}
 
 extern s32 rsin(s32);
 extern s32 rcos(s32);
