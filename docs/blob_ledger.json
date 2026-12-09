@@ -15561,7 +15561,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "C ported to src/effect/effect_301.c (decodes MVMVA transform + control-word upload loop, symbol D_800F02C8). Permuter -j8 exhausted without byte-match; residual deltas were register ordering. Re-seed permuter from base.c to continue.",
+      "note": "C ported to src/effect/effect_301.c (decodes MVMVA transform + control-word upload loop, symbol D_800F02C8). Permuter -j8 exhausted without byte-match; residual deltas were register ordering. Restructured into merged GTE blocks with block-local cursor variables; 75 of 120 words differ now. Residual diffs: loop-1 cursor-add placement, modeFlag branch polarity, and slot-pointer addressing bases.",
       "status": "ported-not-exact",
       "words": 129
     },
