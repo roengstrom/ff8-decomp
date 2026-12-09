@@ -15535,7 +15535,11 @@
       "words": 39
     },
     "func_801A3E64": {
-      "attempt_dirs": ["src/effect/effect_211.c", "src/effect/effect_269.c", "permuter/func_801A3E64"],
+      "attempt_dirs": [
+        "src/effect/effect_211.c",
+        "src/effect/effect_269.c",
+        "permuter/func_801A3E64"
+      ],
       "best_verified_diff": 0,
       "copies": 1,
       "note": "byte-exact in both overlays after porting the effect_211 body and renaming per overlay: 211 reads D_801E8498/D_801E847C with table D_801B3ECC; 269 reads D_801DBC68/D_801DBC4C with table D_801B3EC4. The %lo halves of the lui/lw pairs are signed, so decoding them unsigned invents phantom addresses like 0x801EBC68 for the effect_269 copies; check both symbol files before naming.",
@@ -15543,7 +15547,10 @@
       "words": 82
     },
     "func_801A3E74": {
-      "attempt_dirs": ["src/effect/effect_206.c", "src/effect/effect_232.c"],
+      "attempt_dirs": [
+        "src/effect/effect_206.c",
+        "src/effect/effect_232.c"
+      ],
       "best_verified_diff": 0,
       "copies": 1,
       "note": "the existing C body matches in both overlays once each overlay was re-split; the first sha comparison used a stale assets bin written before effect_206/effect_232 had linker scripts.",
@@ -15554,8 +15561,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "C ported to src/effect/effect_301.c (decodes MVMVA transform + control-word upload loop, symbol D_800F02C8). Permuter -j8 exhausted without byte-match; residual deltas were register ordering. Re-seed permuter from base.c to continue.",
+      "status": "ported-not-exact",
       "words": 129
     },
     "func_801A3E98": {
@@ -16261,8 +16268,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Slot allocator (empty=s16@+6==0; scan from table head arg0+0x890, 128 guard; next=ent+12 if <arg0+0xE84 else wrap to head; cache at [a0+0xE90]; returns replaced entry, NULL when exhausted). First honest C diffs target shape-only. 5 sibling copies differ per-overlay offsets/strides: effect_298 func_801A43D0, effect_290 func_801A43DC, effect_276 func_801A596C, effect_314 func_801A59C0.",
+      "status": "in-permuter",
       "words": 26
     },
     "func_801A4308": {
@@ -16549,10 +16556,8 @@
         "hoist_shape_current_src": 158
       },
       "hill_climb": "A purpose built hill climber now lives beside this function as permuter/func_801A44FC/hill.py, reordering whole statement units inside the body while scoring against the shifted objective and writing its best file to hill_best.c after every accept. Its first ninety second smoke climb reached key 78 shifted with three direct matches at four words under target size from baseline seventy two of two, adopted that ordering directly into src/effect/effect_024.c without touching types or declarations, rebuilt hash moved again to seven a two two eight five while verify kept honest mismatch and warning census sat precisely at original twenty eight occurrences of nineteen unique lines proving unit order moves register choices alone with zero new diagnostics in the region. One seed run died after roughly two iterations when extraction raised on objects whose symbols had gone missing rather than being caught as before, so compile scoring gained a quiet skip path for those mutants instead of killing loop, second restart under another seed streams accepts and writes its own log file. The remaining gap to full equality now sits entirely inside whatever ordering this search has yet not visited plus any source level shape it cannot express from statements alone.",
-      "refinement_b": "Second ten minute climb under another seed accepted sparse improvements carrying shifted agreement from seventy eight to eighty seven with direct matches and word deficit unchanged, adopted the same way as before without touching any type or declaration line. Verify moved built hash again while census stayed flat at twenty eight of nineteen unique lines none inside this function region confirming once more that pure reordering never adds diagnostics here regardless of how far it walks allocation into stranger shapes. A third seed now runs under notification streaming with its own log file so further finds arrive unattended; if search plateaus below a level worth another manual session the remaining distance belongs to source structures statements alone cannot express and returns to hand work against map pairs."
-,
-      "entry_hoist_e1": "The hill climb plateau of eighty seven sent this search back to statement order rather than new shapes, and that paid again. One line explained why word zero never matched anything until now, mine read the shared cursor variable before its single assignment because earlier reordering had buried the load past every reader while binary shows that value traveling in a register from function entry onward once frame pressure sets in, so restoring it as literally first body statement ahead of all readers measured shifted ninety with direct matches jumping thirteen at only two words under target size from baseline eighty seven and three. Adopted into source then verified hash movement to nine f zero four bf eight with census untouched twenty eight of nineteen unique none region, reconfirmed unit level search alone drives these moves without diagnostics. The remaining front differs further downstream where copies of target's five callee saved registers keep live values mine now lacks after entry parity arrived; seventh seed climb restarted against this improved baseline under notification stream writing its own log file so any further accepts arrive unattended before manual map work resumes."
-,
+      "refinement_b": "Second ten minute climb under another seed accepted sparse improvements carrying shifted agreement from seventy eight to eighty seven with direct matches and word deficit unchanged, adopted the same way as before without touching any type or declaration line. Verify moved built hash again while census stayed flat at twenty eight of nineteen unique lines none inside this function region confirming once more that pure reordering never adds diagnostics here regardless of how far it walks allocation into stranger shapes. A third seed now runs under notification streaming with its own log file so further finds arrive unattended; if search plateaus below a level worth another manual session the remaining distance belongs to source structures statements alone cannot express and returns to hand work against map pairs.",
+      "entry_hoist_e1": "The hill climb plateau of eighty seven sent this search back to statement order rather than new shapes, and that paid again. One line explained why word zero never matched anything until now, mine read the shared cursor variable before its single assignment because earlier reordering had buried the load past every reader while binary shows that value traveling in a register from function entry onward once frame pressure sets in, so restoring it as literally first body statement ahead of all readers measured shifted ninety with direct matches jumping thirteen at only two words under target size from baseline eighty seven and three. Adopted into source then verified hash movement to nine f zero four bf eight with census untouched twenty eight of nineteen unique none region, reconfirmed unit level search alone drives these moves without diagnostics. The remaining front differs further downstream where copies of target's five callee saved registers keep live values mine now lacks after entry parity arrived; seventh seed climb restarted against this improved baseline under notification stream writing its own log file so any further accepts arrive unattended before manual map work resumes.",
       "placement_probe": "With entry parity reached and unit search exhausted twice at fresh baselines, three last placement probes ran against current source shape rather than touching it blindly. Moving the frame duplicate copy up beside declarations scored eighty eight below ninety baseline confirming binary's mid body position wins something real; hoisting its particle twin to identical top point measured exactly neutral leaving both where schedule already placed them for a reason unknown but stable across compiles; advancing the slot binding itself past all stores failed outright because earliest legal statement placement collides with how far later uses expect that value absent, proving binary's late load inside body is structural not accidental. Source therefore stands unchanged at ninety shifted thirteen fixed two words under target while ledger history captures every rejected alternative so future sessions never redo these three dead ends."
     },
     "func_801A4508": {
@@ -19277,8 +19282,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "D-table walk over D_801B1784+2, 36-line C in permuter dir compiles semantics-clean (~12 instr shape deltas: prologue order + lhu pair order). Permuter -j8 rounds ongoing.",
+      "status": "ported-not-exact",
       "words": 26
     },
     "func_801A5CA4": {
@@ -26461,8 +26466,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "effect_023.c already defines func_801A8D74 in C (arg struct D_alloc_8D74). No .word blob remains anywhere; the only other match, effect_218.c line 774, is an unrelated label .set alias \"func_801A8D74__f44\" at 0x80198D74.",
+      "status": "already-c",
       "words": 30
     },
     "func_801A8D94": {
@@ -29816,9 +29821,9 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
-      "words": 80
+      "note": "Not a code blob: label alias \"func_801AA040 = func_801AA00C + 0x34\" in effect_068.c (ledger words=80 was wrong). Converts with or after func_801AA00C only.",
+      "status": "label-alias",
+      "words": 0
     },
     "func_801AA048": {
       "attempt_dirs": [],
@@ -38205,7 +38210,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
+      "note": "\"words\": 6 is wrong; blob really has 277 words - ledger row stale (also affects queue ranking).",
       "status": "queued",
       "words": 6
     },
