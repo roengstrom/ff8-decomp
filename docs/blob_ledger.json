@@ -16268,8 +16268,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "Slot allocator (empty=s16@+6==0; scan from table head arg0+0x890, 128 guard; next=ent+12 if <arg0+0xE84 else wrap to head; cache at [a0+0xE90]; returns replaced entry, NULL when exhausted). First honest C diffs target shape-only. 5 sibling copies differ per-overlay offsets/strides: effect_298 func_801A43D0, effect_290 func_801A43DC, effect_276 func_801A596C, effect_314 func_801A59C0.",
-      "status": "in-permuter",
+      "note": "Slot allocator family (one C shape, per-overlay constants). Entry empty test = *(s16*)(ent+6)==0; scan resets to table head with 128-count guard; next = ent<bound ? ent+stride : head stored at cache; returns replaced entry; NULL when count exhausted without caching. effect_308: cache +0xE90, head +0x890, bound +0xE84, stride 12. Faithful C verified structurally against target asm (blocks align; residual = register choice). Two -j8 boxes (~30 min) found no byte-match.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A4308": {
@@ -16388,16 +16388,16 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Slot allocator family (one C shape, per-overlay constants). Entry empty test = *(s16*)(ent+6)==0; scan resets to table head with 128-count guard; next = ent<bound ? ent+stride : head stored at cache; returns replaced entry; NULL when count exhausted without caching. effect_298: cache +0x65F0, head +0x5FEC, bound +0x65E0, stride 12. Same outcome as A42F4.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A43DC": {
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Slot allocator family (one C shape, per-overlay constants). Entry empty test = *(s16*)(ent+6)==0; scan resets to table head with 128-count guard; next = ent<bound ? ent+stride : head stored at cache; returns replaced entry; NULL when count exhausted without caching. effect_290: cache +0x64DC, head +0x5ED8, bound +0x64CC, stride 12. Same outcome.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A43EC": {
@@ -18898,8 +18898,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Slot allocator family (one C shape, per-overlay constants). Entry empty test = *(s16*)(ent+6)==0; scan resets to table head with 128-count guard; next = ent<bound ? ent+stride : head stored at cache; returns replaced entry; NULL when count exhausted without caching. effect_276: cache +0x50, head +0x54, bound +0x240C (real, verified in asm), stride 0x48. Baseline C stream compact (31 slots); permuter search drifted instead of improving - re-seed from base.c if revisiting.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A5970": {
@@ -18962,8 +18962,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Slot allocator family (one C shape, per-overlay constants). Entry empty test = *(s16*)(ent+6)==0; scan resets to table head with 128-count guard; next = ent<bound ? ent+stride : head stored at cache; returns replaced entry; NULL when count exhausted without caching. effect_314 (stride-16 variant): cache +0xF20, head +0x720, bound +0xF10, stride 16. Same outcome; NOTE ledger words row was right here.",
+      "status": "attempted",
       "words": 26
     },
     "func_801A59D0": {
