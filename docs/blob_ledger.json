@@ -16811,11 +16811,13 @@
       "words": 153
     },
     "func_801A46B0": {
-      "attempt_dirs": [],
+      "attempt_dirs": [
+        "permuter/func_801A46B0"
+      ],
       "best_verified_diff": null,
-      "copies": 1,
-      "note": "",
-      "status": "queued",
+      "copies": 2,
+      "note": "effect_034 copy converted as clone of func_801A4520/A45E8 (P5B5_Draw fill + func_801A3EEC call): 32/32 per-object instruction match, verify-effect_034 MATCH, committed. effect_256 same-name copy is a different function already in C there.",
+      "status": "done",
       "words": 27
     },
     "func_801A46BC": {
@@ -29038,12 +29040,12 @@
     },
     "func_801A9B3C": {
       "attempt_dirs": [
-        "/tmp/vfy/func_801A9B3C/v4.c",
-        "permuter/func_801A9B3C/output-430-1/source.c"
+        "permuter/func_801A9B3C/output-430-1/source.c",
+        "permuter/func_801A9B3C/output-505-1/source.c"
       ],
-      "best_verified_diff": 10,
+      "best_verified_diff": 41,
       "copies": 1,
-      "note": "no usable prior work: permuter/func_801A9B3C was set up over the whole preprocessed TU, so its scores (430+) cover every function in that file and say nothing about this one. Shape is understood: read D_801D752C then D_801D7514 into locals (the %hi order), state = entity + flags[67], count = state[68], then the byte store, then script = D_801D7530, then the address expression, then D_801D7530 = script + [script+2]. The second reads of D_801D7514/D_801D752C must re-read the globals (the byte store kills the CSE, which is why the binary loads each of them twice); ((s8)count << 2) is what makes the sll 24 / sra 22 pair. The remaining words are scheduler placement inside the address expression: how the + chain is grouped decides where the D_801D7530 %hi and the shift pair land.\n Follow-up grouping sweep (2026-12-02): all six orders of the three address terms, delta/next locals in four placements, and a stepwise u8 *rec accumulation were tried with the strict harness. Best is /tmp/vfy/func_801A9B3C/u5.c at 16 of 26 words identical with matching word count: the address is one store statement to ((s8)count << 2) + (D_801D7514[67] << 3) + D_801D752C + 36, written after script/next/delta locals. The stepwise form loses 13 words because it breaks the matching prologue. The ten remaining words are the scheduler's placement of the D_801D752C reload, the delta load and the %hi himac for D_801D7530 (target a3, candidate a2).",
+      "note": "Two-session ceiling. Decoded: S=*(u8*)D_801D7514 record; W=word AT D_801D752C (lw twice, needs s32 view - u8* extern cannot emit it); entry=W+S[67]; byte@+0x44 read once, stored +1 as u8, re-sign-extended via sll24/sra22 (=s8<<2 net, lazy sched); addr2=W+S[67]<<3+(that ext), [addr2+0x24]=D_801D7530+4; cursor+=*(s16*)(cursor+2) into D_801D7530. Best drafts match instruction set, lose on head interleave and tail add-grouping (one nop); permuter 21min@-j8 best=weighted 505 vs seed v3 ~1930; residual likely needs original typed struct view of the entry/record to name offsets - flagged for the user debugger pass.",
       "status": "attempted",
       "words": 26
     },
@@ -43820,8 +43822,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "u16 ring index adjuster at arg+0x30/field 0xE (m2c decode exact; wraps at 0x800/0x801 by +-16 &mask). Faithful C compiles to identical branch structure. Blocked on prologue shape: target materializes the base pointer separately (\"addiu a0,a0,48\" then 14(a0) accesses); every source form tried (two-step assignment, absolute member view at +0x3E, struct view at +0x30) folds into lhu/sh displacement instead. Permuter -j8/620s best score ~130 without byte-match. Same class as func_80191B94: no C form reproduces the scheduling.",
+      "status": "attempted",
       "words": 27
     },
     "func_801B4AF8": {
