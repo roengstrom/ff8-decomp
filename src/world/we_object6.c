@@ -1485,7 +1485,7 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         break;
     case 0xFF39:
-        if (p->param != g_gameState.mainData.unk200) {
+        if (p->param != g_gameState.mainData.unk1FC) {
             result = -1;
         }
         break;
