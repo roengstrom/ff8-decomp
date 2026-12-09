@@ -464,7 +464,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
+      "note": "effect_095 added to the EFFECTS list, split and verified 100% match (its copy is byte-identical in C to effect_099, which also matches); only effect_205 still carries a raw word blob, but original/bin/battle/mag has no mag2xx ovls yet, so that overlay cannot be built or split until the disc assets land.",
       "status": "queued",
       "words": 35
     },
