@@ -15,6 +15,7 @@ extern s16 D_800C5928[][4];
 extern s8 D_800C5968[4];
 extern SlotEntry D_800C5B5C[];
 extern VECTOR D_800C5C08;
+extern s32 D_800C986C;
 extern s32 D_800C9FD4;
 extern u8 D_800D243F[];
 extern u8 D_800DD668;
@@ -67,6 +68,8 @@ extern TrackEntry D_800DD6F0[];
     :                                                    \
     : "r"( r0 )                                          \
     : "memory")
+    
+static s32 func_800AF28C(ScriptOp *p);
 
 void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf, SVECTOR *offset) {
     MATRIX m;
@@ -1067,7 +1070,432 @@ ScriptOp *func_800AF004(s32 *base, s32 flag) {
     return result;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800AF28C);
+static s32 func_800AF28C(ScriptOp *p) {
+    VECTOR vec1;
+    s32 result = 1;
+    switch (p->op) {
+    case 0xFF02:
+        if ((D_800D23D8[110] | (D_800D23D8[111] << 8)) < p->param) {
+            result = -1;
+        }
+        break;
+    case 0xFF1E:
+        result = -1;
+        break;
+    case 0xFF03:
+        if ((D_800D23D8[110] | (D_800D23D8[111] << 8)) >= p->param) {
+            result = -1;
+        }
+        break;
+    case 0xFF06:
+        if (D_800C4DAC != 0) {
+            s32 param;
+            s32 val1;
+            s32 val2;
+            param = p->param;
+            val1 = D_800C4DA0 + (D_800C4DA0 < 0 ? 3 : 0);
+            val1 = val1 >> 2;
+            val2 = D_800C4DA4 + (D_800C4DA4 < 0 ? 3 : 0);
+            val2 = (val2 >> 2) << 5;
+            if (param != val1 + val2) {
+                result = -1;
+            }
+        } else if (p->param != func_800A5E40(D_800C9868.vx, D_800C9868.vy)) {
+            result = -1;
+        }
+        break;
+    case 0xFF07: {
+        s32 param;
+        s32 x1;
+        s32 y1;
+        s32 x2;
+        s32 y2;
+        s32 x3;
+        s32 y3;
+        param = p->param;
+        x1 = (D_800C9868.vx + 0x60000) % 0x40000;
+        x2 = x1 + (x1 < 0 ? 0x7FF : 0);
+        x3 = x2 >> 11;
+        y1 = (D_800C9868.vy + 0x48000) % 0x30000;
+        y2 = y1 + (y1 < 0 ? 0x7FF : 0);
+        y3 = y2 >> 11 << 7;
+        if (param !=  x3 + y3) {
+            result = -1;
+        }
+        break;
+    }
+    case 0xFF09:
+        if (D_800C4DA8 == 0) {
+            switch (p->param) {
+            case 128:
+                if (D_800C4D38 >= 10 && D_800C4D38 != 128) {
+                    result = -1;
+                }
+                break;
+            case 129:
+                if (D_800C4D38 >= 2) {
+                    result = -1;
+                }
+                break;
+            case 130:
+                if ((D_800C4D38 - 8) >= 2) {
+                    result = -1;
+                }
+                break;
+            case 131:
+                if ((D_800C4D38 - 16) >= 7) {
+                    result = -1;
+                }
+                break;
+            case 133:
+                if ((D_800C4D38 - 34) >= 7) {
+                    result = -1;
+                }
+                break;
+            case 33:
+                if (D_800C4D38 != 33) {
+                    result = -1;
+                }
+                break;
+            case 132:
+                if ((D_800C4D38 - 32) >= 9 && D_800C4D38 != 132) {
+                    result = -1;
+                }
+                break;
+            case 48:
+                if (D_800C4D38 != 48) {
+                    result = -1;
+                }
+                break;
+            case 49:
+                if (D_800C4D38 != 49) {
+                    result = -1;
+                }
+                break;
+            case 0x32:
+                if (D_800C4D38 != 50) {
+                    result = -1;
+                }
+                break;
+            }
+        }
+        break;
+    case 0xFF0F:
+        if (D_800C4DAC != 0) {
+            s32 param = p->param;
+            s32 val1 = D_800C4DA0 + (D_800C4DA0 < 0 ? 3 : 0);
+            s32 val2 = (D_800C4DA0 - ((val1 >> 2) * 4)) << 11;
+            if (param <= val2) {
+                result = -1;
+            }
+        } else if (p->param <= ((D_800C9868.vx + 0x40000) & 0x1FFF)) {
+            result = -1;
+        }
+        break;
+    case 0xFF10:
+        if (D_800C4DAC != 0) {
+            s32 param = p->param;
+            s32 val1 = D_800C4DA4 + (D_800C4DA4 < 0 ? 3 : 0);
+            s32 val2 = (D_800C4DA4 - ((val1 >> 2) * 4)) << 11;
+            if (param <= val2) {
+                result = -1;
+            }
+        } else if (p->param <= ((D_800C986C + 0x30000) & 0x1FFF)) {
+            result = -1;
+        }
+        break;
+    case 0xFF11:
+        if (D_800C4DAC != 0) {
+            s32 param = p->param;
+            s32 val1 = D_800C4DA0 + (D_800C4DA0 < 0 ? 3 : 0);
+            s32 val2 = (D_800C4DA0 - ((val1 >> 2) * 4)) << 11;
+            if (param >= val2) {
+                result = -1;
+            }
+        } else if (p->param >= ((D_800C9868.vx + 0x40000) & 0x1FFF)) {
+            result = -1;
+        }
+        break;
+    case 0xFF12:
+        if (D_800C4DAC != 0) {
+            s32 param = p->param;
+            s32 val1 = D_800C4DA4 + (D_800C4DA4 < 0 ? 3 : 0);
+            s32 val2 = (D_800C4DA4 - ((val1 >> 2) * 4)) << 11;
+            if (param >= val2) {
+                result = -1;
+            }
+        } else if (p->param >= ((D_800C986C + 0x30000) & 0x1FFF)) {
+            result = -1;
+        }
+        break;
+    case 0xFF17: {
+        s32 idx = 0;
+        while (1) {
+            idx = func_800BC688(p->param, idx + 1);
+            if (idx == -1) {
+                break;
+            }
+            if (idx >= 0) {
+                if (D_800DBFB8[idx].unk13 == 1
+                        && D_800DBFB8[idx].unk24 == 1) {
+                    SVECTOR vec2;
+                    func_800BC544(&D_800C9868, &vec1);
+                    vec2.vx = D_800DBFB8[idx].position.vx - vec1.vx;
+                    vec2.vy = D_800DBFB8[idx].position.vy - vec1.vy;
+                    vec2.vz = D_800DBFB8[idx].position.vz - vec1.vz;
+                    gte_ldsv(&vec2);
+                    gte_SQR(0);
+                    gte_stlvnl(&vec1);
+                    if (vec1.vx + vec1.vz <= 9000000) {
+                        return result;
+                    }
+                }
+            }
+        }
+        result = -1;
+        break;
+    }
+    case 0xFF1A:
+        if (D_800C4D78 >= 0) {
+            if (p->param != D_800DBFB8[D_800C4D78].marker) {
+                result = -1;
+            }
+        } else {
+            result = -1;
+        }
+        break;
+    case 0xFF1B:
+        if (D_800C4D78 >= 0
+            && p->param == D_800DBFB8[D_800C4D78].marker
+            && D_800C5C18 != D_800C4D78
+            && D_800C5C1C != D_800C4D78
+            && D_800C5C20 != D_800C4D78
+            && D_800C5C24 != D_800C4D78
+            && D_800C5C28 != D_800C4D78
+            && D_800C5C2C != D_800C4D78) {
+            if (D_800C5C30 == D_800C4D78) {
+                result = -1;
+            }
+        } else {
+            result = -1;
+        }
+        break;
+    case 0xFF1C: {
+        if (D_800C4D7C >= 0) {
+            if (p->param == D_800DBFB8[D_800C4D7C].marker) {
+                u8 pad[8];
+                VECTOR vec2;
+                s16 ratan;
+                s16 angle;
+                func_800BC544(&D_800C9868, &vec2);
+                vec1.vx = D_800DBFB8[D_800C4D7C].position.vx - vec2.vx;
+                vec1.vy = D_800DBFB8[D_800C4D7C].position.vy - vec2.vy;
+                vec1.vz = D_800DBFB8[D_800C4D7C].position.vz - vec2.vz;
+                ratan = ratan2(-vec1.vz, vec1.vx);
+                angle = getAngleDelta(ratan, D_800C977A);
+                if (angle > 512) {
+                    result = -1;
+                }
+                break;
+            }
+        }
+        result = -1;
+        break;
+    }
+    case 0xFF1D:
+        if (D_800C4D7C >= 0) {
+            if (p->param == D_800DBFB8[D_800C4D7C].marker
+                && D_800C5C18 != D_800C4D7C
+                && D_800C5C1C != D_800C4D7C
+                && D_800C5C20 != D_800C4D7C
+                && D_800C5C24 != D_800C4D7C
+                && D_800C5C28 != D_800C4D7C
+                && D_800C5C2C != D_800C4D7C
+                && D_800C5C30 != D_800C4D7C) {
+                VECTOR vec2;
+                s16 ratan;
+                s16 angle;
+                func_800BC544(&D_800C9868, &vec2);
+                vec1.vx = D_800DBFB8[D_800C4D7C].position.vx - vec2.vx;
+                vec1.vy = D_800DBFB8[D_800C4D7C].position.vy - vec2.vy;
+                vec1.vz = D_800DBFB8[D_800C4D7C].position.vz - vec2.vz;
+                ratan = ratan2(-vec1.vz, vec1.vx);
+                angle = getAngleDelta(ratan, D_800C977A);
+                if (angle > 512) {
+                    result = -1;
+                }
+                break;
+            }
+        }
+        result = -1;
+        break;
+    case 0xFF20:
+        if (D_800C4DB4 == 0) {
+            if (p->param == 0xFFFF) {
+                s8 val1 = D_800C96D8[0] != -1 ? ((u8)D_800C96D8[0] - 128) : 0;
+                s8 val2 = D_800C96D8[1] != -1 ? ((u8)D_800C96D8[1] - 128) : 0;
+                s8 val3 = D_800C96D8[2] != -1 ? ((u8)D_800C96D8[2] - 128) : 0;
+                s8 val4 = D_800C96D8[3] != -1 ? ((u8)D_800C96D8[3] - 128) : 0;
+                s32 flag = 0;
+                if (abs(val1) >= 46 || abs(val2) >= 46
+                        || abs(val3) >= 46 || abs(val4) >= 46) {
+                    flag = 1;
+                }
+                if (D_800C4DBC == 0) {
+                    s32 tmp = D_800D2278[D_800C4D04];
+                    s32 btnFlags = tmp & (tmp ^ D_800D2278[(D_800C4D04 + 1) % 2]);
+                    if (!(btnFlags & p->param) && flag == 0) {
+                        result = -1;
+                    }
+                } else {
+                    result = -1;
+                }
+            } else if (D_800C4DBC == 0) {
+                s32 tmp = D_800D2278[D_800C4D04];
+                s32 btnFlags = tmp & (tmp ^ D_800D2278[(D_800C4D04 + 1) % 2]);
+                if (!(btnFlags & p->param)) {
+                    result = -1;
+                }
+            } else {
+                result = -1;
+            }
+        }
+        break;
+    case 0xFF18:
+        if (p->param == 50) {
+            if (D_800D23D8[0] != 6) {
+                result = -1;
+            }
+        } else if (p->param == 48) {
+            if (D_800D23D8[0] != 9) {
+                result = -1;
+            }
+        } else {
+            result = -1;
+        }
+        break;
+    case 0xFF19:
+        if (p->param == 50) {
+            if (D_800D23D8[0] != 5) {
+                result = -1;
+            }
+        } else if (p->param == 48) {
+            if (D_800D23D8[0] != 8) {
+                result = -1;
+            }
+        } else {
+            result = -1;
+        }
+        break;
+    case 0xFF21:
+        if (D_800C4DB0 == 0) {
+            if (p->param != (((u32)D_800D226C->unk6C >> 8) & 1)) {
+                result = -1;
+            }
+        }
+        break;
+    case 0xFF22: {
+        s32 val1 = (s32)D_800C4D64 - 4;
+        val1 -= (s32)D_800C97A0;
+        val1 >>= 4;
+        if (p->param != val1) {
+            result = -1;
+        }
+        break;
+    }
+    case 0xFF25:
+        if (D_800D23D8[0] != p->param) {
+            result = -1;
+        }
+        break;
+    case 0xFF27: {
+        s32 val1 = (s8)(p->param >> 8);
+        s32 val2 = (D_800D226C->flags[(s8)p->param >= 32] >> ((u8)p->param & 0x1F)) & 1;
+        if (val1 != val2) {
+            result = -1;
+            break;
+        }
+        break;
+    }
+    case 0xFF29:
+        D_800C97A4 = func_8009D864(p->param);
+        if (D_800C97A4 < 0) {
+            result = -1;
+        }
+        break;
+    case 0xFF2A:
+        if (p->param != D_800C97A4) {
+            result = -1;
+        }
+        break;
+    case 0xFF2C: {
+        if (((s8)(p->param >> 8)) != func_8009D9C8((s8)p->param)) {
+            result = -1;
+        }
+        break;
+    }
+    case 0xFF2D:
+        if (D_800D226C->bytes[(s8)p->param] != (p->param >> 8)) {
+            result = -1;
+        }
+        break;
+    case 0xFF2F: {
+        u16 pack = func_8009CC3C() | (func_8009CC3C() << 8);
+        if (pack >= p->param) {
+            result = -1;
+            break;
+        }
+        break;
+    }
+    case 0xFF30:
+        if ((u8)D_800D226C->bytes[(s8)p->param] >= (p->param >> 8)) {
+            result = -1;
+            break;
+        }
+        break;
+    case 0xFF31:
+        if ((p->param >> 8) >= D_800D226C->bytes[(s8)p->param]) {
+            result = -1;
+        }
+        break;
+    case 0xFF32:
+        if (p->param == (((D_800C4D64->textureFlags >> 3) ^ 1) & 1)) {
+            result = -1;
+            break;
+        }
+        break;
+    case 0xFF33:
+        if ((u8)p->param != D_800C4D64->groundType) {
+            result = -1;
+        }
+        break;
+    case 0xFF34:
+        if (p->param != g_battleConfig.battleSceneId) {
+            result = -1;
+        }
+        break;
+    case 0xFF35:
+        if (p->param != (g_battleConfig.result == 4)) {
+            result = -1;
+        }
+        break;
+    case 0xFF38:
+        if (p->param != (D_800C4D50 != 0)) {
+            result = -1;
+        }
+        break;
+    case 0xFF39:
+        if (p->param != g_gameState.mainData.unk200) {
+            result = -1;
+        }
+        break;
+    default:
+        result = 0;
+        break;
+    }
+
+    return result;
+}
 
 /**
  * @brief Inverse of @c func_800B00D8 — map a marker code back to raw kind.
