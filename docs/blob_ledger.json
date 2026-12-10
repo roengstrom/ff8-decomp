@@ -8006,8 +8006,10 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": [
+        "Converted in src/effect/effect_003.c with the count-minus-one sentinel do-while; its nine words match the target exactly and verify-effect_003 reports MATCH for the whole overlay. effect_003 joined the default EFFECTS list."
+      ],
+      "status": "converted",
       "words": 227
     },
     "func_801A0020+func_801A32D0": {
