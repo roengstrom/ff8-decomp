@@ -649,7 +649,17 @@ void func_801910F0(ScatterEntity *arg0, s16 radius) {
     arg0->pos.vz += out.vz;
 }
 
-__asm__(".globl func_801911F8\nfunc_801911F8:\n\t.word 0x27BDFFB8\n\t.word 0xAFB00038\n\t.word 0x00808021\n\t.word 0xAFB1003C\n\t.word 0x27B10018\n\t.word 0x02202021\n\t.word 0xAFB20040\n\t.word 0x00C09021\n\t.word 0xAFBF0044\n\t.word 0xA7A00010\n\t.word 0xA7A00012\n\t.word 0x0C0642F8\n\t.word 0xA7A50014\n\t.word 0x02202021\n\t.word 0x00108400\n\t.word 0x0C06436A\n\t.word 0x00102C03\n\t.word 0x02202021\n\t.word 0x27A50010\n\t.word 0x0C010135\n\t.word 0x02403021\n\t.word 0x8FBF0044\n\t.word 0x8FB20040\n\t.word 0x8FB1003C\n\t.word 0x8FB00038\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000"); /* 0x70 */
+void func_801911F8(s16 arg0, s32 arg1, u16 *arg2) {
+    SVECTOR in;
+    MATRIX m;
+
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = arg1;
+    func_80190BE0((u16 *)&m);
+    func_80190DA8(&m, (s16)arg0);
+    ApplyMatrixSV(&m, &in, (SVECTOR *)arg2);
+}
 
 void func_80191268(u8 *arg0) {
     u8 *p = *(u8 **)(arg0 + 0x18);

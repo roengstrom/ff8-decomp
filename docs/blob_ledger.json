@@ -213,11 +213,13 @@
       "words": 306
     },
     "func_801911F8": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801911F8/base.c"
+      ],
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "S-decl-first plus all three field stores before the first call: score-0 permuter candidate output-0-1, full overlay MATCH",
+      "status": "converted",
       "words": 28
     },
     "func_801912D8+func_801912E8+func_801A1094": {
@@ -29060,11 +29062,13 @@
       "words": 26
     },
     "func_801A9B44": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": [
+        "permuter/func_801A9B44/base.c"
+      ],
+      "best_verified_diff": 32,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "best of its sweep dirs recompiled and raw-diffed; still unmatched",
+      "status": "attempted",
       "words": 21
     },
     "func_801A9B54": {
