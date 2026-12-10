@@ -175,7 +175,8 @@ EFFECTS ?= effect_001 effect_025 effect_028 effect_052 effect_039 effect_056 \
            effect_115 effect_120 effect_121 effect_125 effect_162 \
            effect_164 effect_186 effect_199 effect_229 effect_232 \
            effect_250 effect_269 effect_270 effect_286 effect_303 \
-           effect_307 effect_315 effect_318 effect_319 effect_331
+           effect_307 effect_315 effect_318 effect_319 effect_331 \
+           effect_282 effect_289 effect_299
 EFFECT_OVERLAYS := $(if $(filter all,$(EFFECTS)),$(ALL_EFFECT_OVERLAYS),$(EFFECTS))
 OVERLAYS      := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(EFFECT_OVERLAYS)
 ALL_OVERLAYS  := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(ALL_EFFECT_OVERLAYS)
