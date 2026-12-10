@@ -4209,11 +4209,23 @@ void func_801AA348(UnkStruct29b *arg0) {
 void func_801AA364(void) {
 }
 
-void *const D_0000A5A0__aa2c8_pre[] __asm__("D_0000A5A0__aa2c8_pre") = {
-    (void *)0x801A9B54, (void *)0x801A9BA0, (void *)0x801A9C08, (void *)0x801A9CB0, (void *)0x801A9CC8,
-    (void *)0x801A9D24, (void *)0x801A9DCC, (void *)0x801A9E34, (void *)0x801A9E7C, (void *)0x801A9F24,
-    (void *)0x801A9F7C, (void *)0x801A9FB0, (void *)0x801AA038,
+void *const D_801AA5A0__tbl[] __asm__("D_801AA5A0") = {
+    (void *)0x801A9B54, (void *)0x801A9BA0, (void *)0x801A9C08
 };
+
+void *const D_801AA5AC__tbl[] __asm__("D_801AA5AC") = {
+    (void *)0x801A9CB0, (void *)0x801A9CC8, (void *)0x801A9D24
+};
+
+void *const D_801AA5B8__tbl[] __asm__("D_801AA5B8") = {
+    (void *)0x801A9DCC, (void *)0x801A9E34, (void *)0x801A9E7C
+};
+
+void *const D_801AA5C4__tbl[] __asm__("D_801AA5C4") = {
+    (void *)0x801A9F24, (void *)0x801A9F7C, (void *)0x801A9FB0,
+    (void *)0x801AA038
+};
+
 #define EFFECT_SCRATCHPAD ((MATRIX *)0x1F8002E0)
 #define EFFECT_FRAME_ODD 0x1
 #define EFFECT_TINT_MAX 0x400
