@@ -5388,10 +5388,10 @@ void func_801AC090(void) {
     extern u8 *D_801E13F4;
     extern s32 D_801E13F8;
     u8 *p = D_801E13F4;
-    u16 v = *(u16 *)(D_801E13F8 + 2);
+    s32 v = *(u16 *)(D_801E13F8 + 2);
 
     D_801E13F8 += 4;
-    *(u16 *)(p + 0xCA) = v;
+    *(u16 *)(p + 0xCA) = (u16)v;
 }
 
 void func_801AC0B4(void) {
