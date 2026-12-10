@@ -14300,7 +14300,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "Audited: effect_301:505w word diffs vs expected in built overlays. Audited by byte span: symbol absent from both the expected and built objects; row needs rediscovery, word comparison not applicable.",
+      "note": "Audited: effect_301:505w word diffs vs expected in built overlays. Audited by byte span: symbol absent from both the expected and built objects; row needs rediscovery, word comparison not applicable. Rediscovered: the code exists in effect_301 under renamed, verified-named symbols (built labels func_801A4188/A4320/... cover the region expected splits as func_801A34DC/A3CE0; named owners also live in effect_036 as effectEmitGouraudTexTris/effectEmitStream). Word compare needs an address-to-name mapping decision first, not a port.",
       "status": "queued",
       "words": 214
     },
@@ -15294,7 +15294,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "Audited: effect_301:108w word diffs vs expected in built overlays. Audited by byte span: symbol absent from both the expected and built objects; row needs rediscovery, word comparison not applicable.",
+      "note": "Audited: effect_301:108w word diffs vs expected in built overlays. Audited by byte span: symbol absent from both the expected and built objects; row needs rediscovery, word comparison not applicable. Rediscovered: the code exists in effect_301 under renamed, verified-named symbols (built labels func_801A4188/A4320/... cover the region expected splits as func_801A34DC/A3CE0; named owners also live in effect_036 as effectEmitGouraudTexTris/effectEmitStream). Word compare needs an address-to-name mapping decision first, not a port.",
       "status": "queued",
       "words": 108
     },
