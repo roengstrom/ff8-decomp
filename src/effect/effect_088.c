@@ -5615,7 +5615,7 @@ void func_801AD6AC__impl(EffectEmitter__1AD6AC *emitter) {
     emitter->life = step->unk012;
 }
 extern char func_801AFFC0__tail[] __asm__("func_801AFFC0");
-void *const D_801B5F84__tail[] __asm__("D_801B5F84") = {&func_801AFFC0__tail};
+void *const D_801B5F80__tail[] __asm__("D_801B5F80") = {&func_801AFFC0__tail};
 
 extern void func_801AB6BC__d8e0(u8 *, u8, u8) __asm__("func_801AB6BC");
 void func_801AD8E0(u8 *arg0, u8 *arg1) {
