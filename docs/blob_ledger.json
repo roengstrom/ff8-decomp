@@ -15910,6 +15910,14 @@
       "status": "already-c",
       "words": 250
     },
+    "func_801A4094": {
+      "attempt_dirs": [],
+      "best_verified_diff": null,
+      "copies": 1,
+      "note": "",
+      "status": "queued",
+      "words": 61
+    },
     "func_801A40B0": {
       "attempt_dirs": [],
       "best_verified_diff": 0,
@@ -36831,12 +36839,14 @@
       "words": 35
     },
     "func_801AD640": {
-      "attempt_dirs": [],
+      "attempt_dirs": [
+        "permuter/func_801AD640"
+      ],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
-      "words": 21
+      "note": "Semantics fully re-derived from target.o; typed C reconstruction in permuter/func_801AD640/base.c (the stale drafts missed that D_801D52A8/D_801D52A9 are distinct byte symbols and dropped the D_801D4D6C 32-word zero loop). Three permuter windows (~1h total, -j8) plateau at score ~4-5K: every target instruction is present but gcc reorders them; one empty-asm barrier per statement only moves the PC-aligned mismatch 132 -> 119. Untried levers: register pinning + barriers like func_801AD628, or recovering the original loop-index variables.",
+      "status": "attempted",
+      "words": 139
     },
     "func_801AD668": {
       "attempt_dirs": [],
