@@ -174,10 +174,10 @@
     },
     "func_80190C94+func_801925D8+func_801A07D0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 8,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_041.c, src/effect/effect_186.c.",
+      "status": "converted",
       "words": 83
     },
     "func_80190D84+func_80190DAC+func_801A0BDC": {
@@ -6322,10 +6322,10 @@
     },
     "func_8019CA0C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_006.c.",
+      "status": "converted",
       "words": 30
     },
     "func_8019CA18": {
@@ -8862,10 +8862,10 @@
     },
     "func_801A083C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_012.c, src/effect/effect_204.c.",
+      "status": "converted",
       "words": 26
     },
     "func_801A0848+func_801A09F0": {
@@ -9736,10 +9736,10 @@
     },
     "func_801A1048": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_033.c.",
+      "status": "converted",
       "words": 357
     },
     "func_801A1058": {
@@ -15220,10 +15220,10 @@
     },
     "func_801A3BD4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_236.c, src/effect/effect_237.c.",
+      "status": "converted",
       "words": 132
     },
     "func_801A3BF0": {
@@ -16118,10 +16118,10 @@
     },
     "func_801A41D0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_228.c, src/effect/effect_230.c, src/effect/effect_236.c, src/effect/effect_237.c.",
+      "status": "converted",
       "words": 952
     },
     "func_801A41D8": {
@@ -16546,23 +16546,23 @@
       ],
       "best_verified_diff": null,
       "copies": 3,
-      "note": "Effect_024's copy is reconstructed C now: the __asm__ word blob was replaced by a typed implementation in src/effect/effect_024.c after locking every block from three decodes of the target words (entry frame setup off D_801D45E8 - 0x68, flags/step bit test at +0x3A, unaligned 8-byte particle transfer plus the 0xC0 flag, zero prefix pair stores, one-emitter block vs shared counter path chosen at +0x1D6 with the D_801D4894 +0x2A counter masked to seven bits either way, then a single GTE upload for copies==1 or an alternating per-copy loop reloading three shorts each pass from +0x19C/i*8, exit bump of the cursor by 0x68). A -j8 permuter run under a twenty five minute cap searched about 1879 outputs; its best was output-119020-1 at score 119020 against base 119740, but on the word ruler every top candidate measures the same as my baseline: roughly 161 of 163 positional disagreements and 155 to 160 words where target.o holds 163. Random ordering did not move structure past it, so what is left needs manual work guided by clustered mismatches (register roles differ from entry, spill counts differ, extra nops in mine). Second identical blob confirmed at src/effect/effect_057.c line 1379 for a later port; ledger counted three copies overall.",
+      "entry_hoist_e1": "The hill climb plateau of eighty seven sent this search back to statement order rather than new shapes, and that paid again. One line explained why word zero never matched anything until now, mine read the shared cursor variable before its single assignment because earlier reordering had buried the load past every reader while binary shows that value traveling in a register from function entry onward once frame pressure sets in, so restoring it as literally first body statement ahead of all readers measured shifted ninety with direct matches jumping thirteen at only two words under target size from baseline eighty seven and three. Adopted into source then verified hash movement to nine f zero four bf eight with census untouched twenty eight of nineteen unique none region, reconfirmed unit level search alone drives these moves without diagnostics. The remaining front differs further downstream where copies of target's five callee saved registers keep live values mine now lacks after entry parity arrived; seventh seed climb restarted against this improved baseline under notification stream writing its own log file so any further accepts arrive unattended before manual map work resumes.",
+      "hill_climb": "A purpose built hill climber now lives beside this function as permuter/func_801A44FC/hill.py, reordering whole statement units inside the body while scoring against the shifted objective and writing its best file to hill_best.c after every accept. Its first ninety second smoke climb reached key 78 shifted with three direct matches at four words under target size from baseline seventy two of two, adopted that ordering directly into src/effect/effect_024.c without touching types or declarations, rebuilt hash moved again to seven a two two eight five while verify kept honest mismatch and warning census sat precisely at original twenty eight occurrences of nineteen unique lines proving unit order moves register choices alone with zero new diagnostics in the region. One seed run died after roughly two iterations when extraction raised on objects whose symbols had gone missing rather than being caught as before, so compile scoring gained a quiet skip path for those mutants instead of killing loop, second restart under another seed streams accepts and writes its own log file. The remaining gap to full equality now sits entirely inside whatever ordering this search has yet not visited plus any source level shape it cannot express from statements alone.",
       "next_steps": "Two structural repairs already applied on top of the record above, then a full session of shape probes that all fold under -O2 (see probe_log). The remaining gap is entry prologue depth and register roles. A fresh aligned word map now lives in permuter/func_801A44FC/blocks.txt pairing every target word with the best shifting candidate sequence; its diagnosis: my frame preamble is about six words shorter than target before the step flag load at +0x3A, where target saves s4 and moves arg into it first then keeps five more callee saved slots live across the three GTE upload groups while mine rederives from named globals so nothing forces a save. Block by block work should start there through diff.sh compile loops rather than another randomized run or further single statement rewrites; probe_shapes.py reruns any past hypothesis in about fifteen seconds per variant.",
-      "status": "attempted",
+      "note": "Effect_024's copy is reconstructed C now: the __asm__ word blob was replaced by a typed implementation in src/effect/effect_024.c after locking every block from three decodes of the target words (entry frame setup off D_801D45E8 - 0x68, flags/step bit test at +0x3A, unaligned 8-byte particle transfer plus the 0xC0 flag, zero prefix pair stores, one-emitter block vs shared counter path chosen at +0x1D6 with the D_801D4894 +0x2A counter masked to seven bits either way, then a single GTE upload for copies==1 or an alternating per-copy loop reloading three shorts each pass from +0x19C/i*8, exit bump of the cursor by 0x68). A -j8 permuter run under a twenty five minute cap searched about 1879 outputs; its best was output-119020-1 at score 119020 against base 119740, but on the word ruler every top candidate measures the same as my baseline: roughly 161 of 163 positional disagreements and 155 to 160 words where target.o holds 163. Random ordering did not move structure past it, so what is left needs manual work guided by clustered mismatches (register roles differ from entry, spill counts differ, extra nops in mine). Second identical blob confirmed at src/effect/effect_057.c line 1379 for a later port; ledger counted three copies overall.",
+      "ordering_probe": "Follow up on the question above, matching champion declaration placement in typed src moved nothing at all: aliases interleaved between val and i exactly where its extraction keeps them still measures 163 words with eleven direct agreements shifted best 43. Statement sequences also compare equal after normalization except for that placement and an unused primSlot declaration of theirs which emits nothing, so the remaining ruler gap to their 56 comes from whole file compile context rather than anything inside this function body; if it ever matters again swap champion source.c verbatim as the first experiment before more hand work.",
+      "parity_run": "Same day after the pair move ported, binding the prim cursor global address once into an s32 ** local used at both allocator call sites raised best shifted word agreement from 27 to 46 while dropping emission to 159 words against target 163. It also adds four warning occurrences across the two func_801A2FF4 callsites through every gcc shape tried for holding a global address: init in declaration, separate assignment, typedef of s32 star, const middle layer and split read/write forms all still warn passing arg 4 makes integer from pointer plus assignment mirror on this front end, and only fully direct global dereference compiles clean. Kept per the keep-the-match rule with an explicit promise to recheck warnings once bytes align since register selection may dissolve them; plain reverting stays available and measures back at exactly the pre port control numbers 27 shifted with zero added warnings. A twenty five minute -j8 randomized run relaunched against this exact source state writes .log-r3 under permuter naming rand attempt three.",
+      "placement_probe": "With entry parity reached and unit search exhausted twice at fresh baselines, three last placement probes ran against current source shape rather than touching it blindly. Moving the frame duplicate copy up beside declarations scored eighty eight below ninety baseline confirming binary's mid body position wins something real; hoisting its particle twin to identical top point measured exactly neutral leaving both where schedule already placed them for a reason unknown but stable across compiles; advancing the slot binding itself past all stores failed outright because earliest legal statement placement collides with how far later uses expect that value absent, proving binary's late load inside body is structural not accidental. Source therefore stands unchanged at ninety shifted thirteen fixed two words under target while ledger history captures every rejected alternative so future sessions never redo these three dead ends.",
       "probe_log": "2026-12-09 codegen parity session after the repairs above. All four statement shape probes (unsigned range test for the two path flags, counter expressed without a temp so constants rematerialize at each use, prefix pairs with and without shared temporaries, stride eight walking group view replacing the scaled per iteration arithmetic) compile identically on both word rulers to baseline: 158 words against target 163 and no positional movement. Liveness pressure probes also fold away because every view is addressed through named globals whose address the optimizer treats as constant; binding arg0 or the cursor global plus payload pointer into locals before the alternating loop changes nothing measurable either. Head instruction pairs already diverge purely on register choice writing D_801D45E8, so future work has to move whole regions and reproduce target six deep prologue saves from genuinely conflicting liveness rather than one statement at a time. Warning audit clean: stashed committed baseline and edited file both emit exactly twenty eight effect_024 c warnings on this function set and every named line sits past the ported body, so zero net new diagnostics landed with the repairs. The variant harness lives in permuter/func_801A44FC/probe_shapes.py with its own findings header.",
       "progress": "2026-12-09 later session found the first real movement. Reading target.s symbolically showed preamble words 4x to 50 carry two facts mine lacked D_801D45E8's loaded value travels entire in one register through every store, and the unaligned word at particle +0x16C moves as lwl/lwr into a single shared register then swl/swr at cursor relative -93/-96 not an aligned s32 move. Bundling both shapes plus holding the bound pointer changed everything: compiled size reached 162 words against target 163 and raw positional agreement rose from 2 to 9, where all eight earlier single statement probes measured exactly neutral. That pair is now ported into src/effect/effect_024.c func_801A44FC as a cursor local derived at entry and two __asm__ volatile blocks with baked literal displacements following the addPrimFast operand style common.h already uses; effect_057 will take the same shape when its copy is next opened because both blobs were identical words. Verify confirms MISMATCH as ever so this stays open, but warning count translates cleanly under a plus eight shift from every pre existing line and adds none.",
-      "parity_run": "Same day after the pair move ported, binding the prim cursor global address once into an s32 ** local used at both allocator call sites raised best shifted word agreement from 27 to 46 while dropping emission to 159 words against target 163. It also adds four warning occurrences across the two func_801A2FF4 callsites through every gcc shape tried for holding a global address: init in declaration, separate assignment, typedef of s32 star, const middle layer and split read/write forms all still warn passing arg 4 makes integer from pointer plus assignment mirror on this front end, and only fully direct global dereference compiles clean. Kept per the keep-the-match rule with an explicit promise to recheck warnings once bytes align since register selection may dissolve them; plain reverting stays available and measures back at exactly the pre port control numbers 27 shifted with zero added warnings. A twenty five minute -j8 randomized run relaunched against this exact source state writes .log-r3 under permuter naming rand attempt three.",
       "r3_result": "The relaunched -j8 run finished near 185k iterations without surpassing what my own rulers already preferred, but its saved champion output-117875 inside the func_801A44FC directory measured better than anything hand built here: best shifted agreement 56 against current 46 at equal size 159 while emitting only four warnings total across an otherwise untouched file. Its semantic deltas over my source were exactly three things, duplicate local aliases around the zero store group that also feed one half of the path select and the rejection block through pvAlt and frameAlt style reads, two literal register pinned GTE upload statement pairs replacing the SDK macro calls at both emit sites spelling every ctc2 out with absolute t registers like binary does, and parenthesized regrouping inside loop address arithmetic plus splitting the counter mask from compound assignment. Porting all of it into typed src restored warnings to precisely the original twenty eight occurrences on nineteen unique lines proving the earlier primSlot exception dissolved when direct global dereference returned alongside these shapes, rebuilt hash moved again under MISMATCH as ever, and function emission now lands at 163 words equal to target exactly with direct positional agreement doubled from five to eleven. The shifted metric still ranks champion higher at 56 versus my ported restyle 43 so next session should diff output-117875 source.c against current src statement order before any further hand work; entry hold and unaligned pair shapes stay in place through all of this because both remain load bearing.",
-      "ordering_probe": "Follow up on the question above, matching champion declaration placement in typed src moved nothing at all: aliases interleaved between val and i exactly where its extraction keeps them still measures 163 words with eleven direct agreements shifted best 43. Statement sequences also compare equal after normalization except for that placement and an unused primSlot declaration of theirs which emits nothing, so the remaining ruler gap to their 56 comes from whole file compile context rather than anything inside this function body; if it ever matters again swap champion source.c verbatim as the first experiment before more hand work.",
+      "refinement_b": "Second ten minute climb under another seed accepted sparse improvements carrying shifted agreement from seventy eight to eighty seven with direct matches and word deficit unchanged, adopted the same way as before without touching any type or declaration line. Verify moved built hash again while census stayed flat at twenty eight of nineteen unique lines none inside this function region confirming once more that pure reordering never adds diagnostics here regardless of how far it walks allocation into stranger shapes. A third seed now runs under notification streaming with its own log file so further finds arrive unattended; if search plateaus below a level worth another manual session the remaining distance belongs to source structures statements alone cannot express and returns to hand work against map pairs.",
       "s5_shape": "Target's own register trace answered where the binary carries this global, proving D_801D50AC lives in a fifth callee saved register bound after the reject block while every slot traffic reaches through percent-lo of that address instead of reloading constants per use. Restoring that hoist shape with primSlot holding the global address and both allocator sites dereferencing it measured best shifted agreement 72 over all prior candidates including champion's fifty six, at size one hundred fifty eight against target's one hundred sixty three so the binary still holds five more words somewhere this source never asks for. First adoption reintroduced four pointer versus integer warnings where helper prototypes feed scalars; retyping declaration to value view and single star on the held pointer cleared the whole region without moving built hash a byte, leaving warning census at precisely baseline twenty eight occurrences of nineteen unique lines with none added here. Metric tension stays recorded: shifted agreement strongly prefers this hoist while direct dereference keeps eleven positional matches at exact target word count, so final equality alone will crown between the two futures and both remain one edit apart in src history until hash decides.",
+      "status": "attempted",
       "words": {
         "direct_reference_shape": 163,
         "hoist_shape_current_src": 158
-      },
-      "hill_climb": "A purpose built hill climber now lives beside this function as permuter/func_801A44FC/hill.py, reordering whole statement units inside the body while scoring against the shifted objective and writing its best file to hill_best.c after every accept. Its first ninety second smoke climb reached key 78 shifted with three direct matches at four words under target size from baseline seventy two of two, adopted that ordering directly into src/effect/effect_024.c without touching types or declarations, rebuilt hash moved again to seven a two two eight five while verify kept honest mismatch and warning census sat precisely at original twenty eight occurrences of nineteen unique lines proving unit order moves register choices alone with zero new diagnostics in the region. One seed run died after roughly two iterations when extraction raised on objects whose symbols had gone missing rather than being caught as before, so compile scoring gained a quiet skip path for those mutants instead of killing loop, second restart under another seed streams accepts and writes its own log file. The remaining gap to full equality now sits entirely inside whatever ordering this search has yet not visited plus any source level shape it cannot express from statements alone.",
-      "refinement_b": "Second ten minute climb under another seed accepted sparse improvements carrying shifted agreement from seventy eight to eighty seven with direct matches and word deficit unchanged, adopted the same way as before without touching any type or declaration line. Verify moved built hash again while census stayed flat at twenty eight of nineteen unique lines none inside this function region confirming once more that pure reordering never adds diagnostics here regardless of how far it walks allocation into stranger shapes. A third seed now runs under notification streaming with its own log file so further finds arrive unattended; if search plateaus below a level worth another manual session the remaining distance belongs to source structures statements alone cannot express and returns to hand work against map pairs.",
-      "entry_hoist_e1": "The hill climb plateau of eighty seven sent this search back to statement order rather than new shapes, and that paid again. One line explained why word zero never matched anything until now, mine read the shared cursor variable before its single assignment because earlier reordering had buried the load past every reader while binary shows that value traveling in a register from function entry onward once frame pressure sets in, so restoring it as literally first body statement ahead of all readers measured shifted ninety with direct matches jumping thirteen at only two words under target size from baseline eighty seven and three. Adopted into source then verified hash movement to nine f zero four bf eight with census untouched twenty eight of nineteen unique none region, reconfirmed unit level search alone drives these moves without diagnostics. The remaining front differs further downstream where copies of target's five callee saved registers keep live values mine now lacks after entry parity arrived; seventh seed climb restarted against this improved baseline under notification stream writing its own log file so any further accepts arrive unattended before manual map work resumes.",
-      "placement_probe": "With entry parity reached and unit search exhausted twice at fresh baselines, three last placement probes ran against current source shape rather than touching it blindly. Moving the frame duplicate copy up beside declarations scored eighty eight below ninety baseline confirming binary's mid body position wins something real; hoisting its particle twin to identical top point measured exactly neutral leaving both where schedule already placed them for a reason unknown but stable across compiles; advancing the slot binding itself past all stores failed outright because earliest legal statement placement collides with how far later uses expect that value absent, proving binary's late load inside body is structural not accidental. Source therefore stands unchanged at ninety shifted thirteen fixed two words under target while ledger history captures every rejected alternative so future sessions never redo these three dead ends."
+      }
     },
     "func_801A4508": {
       "attempt_dirs": [],
@@ -16704,10 +16704,10 @@
     },
     "func_801A45CC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_219.c.",
+      "status": "converted",
       "words": 488
     },
     "func_801A45DC": {
@@ -16808,10 +16808,10 @@
     },
     "func_801A46AC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_331.c.",
+      "status": "converted",
       "words": 153
     },
     "func_801A46B0": {
@@ -17154,10 +17154,10 @@
     },
     "func_801A49CC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_040.c, src/effect/effect_068.c, src/effect/effect_233.c.",
+      "status": "converted",
       "words": 86
     },
     "func_801A49D4": {
@@ -17322,10 +17322,10 @@
     },
     "func_801A4B58": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_077.c, src/effect/effect_212.c.",
+      "status": "converted",
       "words": 196
     },
     "func_801A4B70": {
@@ -17402,10 +17402,10 @@
     },
     "func_801A4C00": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_077.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A4C04": {
@@ -19002,10 +19002,10 @@
     },
     "func_801A5A18": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_251.c.",
+      "status": "converted",
       "words": 100
     },
     "func_801A5A1C": {
@@ -19594,10 +19594,10 @@
     },
     "func_801A5FDC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_233.c, src/effect/effect_240.c.",
+      "status": "converted",
       "words": 361
     },
     "func_801A5FE8": {
@@ -20170,10 +20170,10 @@
     },
     "func_801A64E8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_234.c.",
+      "status": "converted",
       "words": 142
     },
     "func_801A64FC": {
@@ -21180,10 +21180,10 @@
     },
     "func_801A6B90": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_091.c.",
+      "status": "converted",
       "words": 126
     },
     "func_801A6BA0": {
@@ -22308,10 +22308,10 @@
     },
     "func_801A7320": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_055.c.",
+      "status": "converted",
       "words": 140
     },
     "func_801A7324": {
@@ -22324,10 +22324,10 @@
     },
     "func_801A7328": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_088.c.",
+      "status": "converted",
       "words": 140
     },
     "func_801A734C": {
@@ -23044,10 +23044,10 @@
     },
     "func_801A780C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_247.c, src/effect/effect_265.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A781C": {
@@ -23100,10 +23100,10 @@
     },
     "func_801A787C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_055.c.",
+      "status": "converted",
       "words": 85
     },
     "func_801A7880": {
@@ -23164,10 +23164,10 @@
     },
     "func_801A78C4+func_801A78CC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_045.c, src/effect/effect_055.c, src/effect/effect_233.c, src/effect/effect_238.c, src/effect/effect_239.c.",
+      "status": "converted",
       "words": 104
     },
     "func_801A78C8": {
@@ -23180,10 +23180,10 @@
     },
     "func_801A78CC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_233.c, src/effect/effect_238.c, src/effect/effect_239.c.",
+      "status": "converted",
       "words": 49
     },
     "func_801A78D4": {
@@ -23196,10 +23196,10 @@
     },
     "func_801A78D8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_089.c, src/effect/effect_237.c.",
+      "status": "converted",
       "words": 187
     },
     "func_801A78E0": {
@@ -23356,10 +23356,10 @@
     },
     "func_801A79D8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 4,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_228.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A79E0": {
@@ -23628,10 +23628,10 @@
     },
     "func_801A7BB4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_239.c, src/effect/effect_257.c, src/effect/effect_331.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A7BBC": {
@@ -23844,10 +23844,10 @@
     },
     "func_801A7D30": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_261.c, src/effect/effect_263.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A7D34": {
@@ -24108,10 +24108,10 @@
     },
     "func_801A7EA4+func_801A7EAC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_014.c, src/effect/effect_022.c, src/effect/effect_055.c, src/effect/effect_074.c, src/effect/effect_228.c, src/effect/effect_229.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A7ED0": {
@@ -24644,10 +24644,10 @@
     },
     "func_801A8230": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_079.c, src/effect/effect_230.c, src/effect/effect_235.c, src/effect/effect_243.c, src/effect/effect_244.c, src/effect/effect_245.c, src/effect/effect_246.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A8234": {
@@ -24748,10 +24748,10 @@
     },
     "func_801A82B4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_054.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A82C4": {
@@ -25044,10 +25044,10 @@
     },
     "func_801A84B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_228.c, src/effect/effect_252.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A84B4": {
@@ -25532,18 +25532,18 @@
     },
     "func_801A87CC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_007.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A87D4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_253.c, src/effect/effect_254.c, src/effect/effect_255.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A87DC": {
@@ -25668,10 +25668,10 @@
     },
     "func_801A8900": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_086.c, src/effect/effect_234.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A8908": {
@@ -25796,10 +25796,10 @@
     },
     "func_801A89B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_238.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A89BC": {
@@ -25828,10 +25828,10 @@
     },
     "func_801A89DC": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_208.c, src/effect/effect_231.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A89E0": {
@@ -26004,10 +26004,10 @@
     },
     "func_801A8AD0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_253.c, src/effect/effect_254.c, src/effect/effect_255.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801A8AF0": {
@@ -26276,10 +26276,10 @@
     },
     "func_801A8C74": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_092.c.",
+      "status": "converted",
       "words": 132
     },
     "func_801A8C7C": {
@@ -27846,10 +27846,10 @@
     },
     "func_801A94E4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_220.c, src/effect/effect_242.c, src/effect/effect_253.c, src/effect/effect_254.c, src/effect/effect_255.c, src/effect/effect_331.c.",
+      "status": "converted",
       "words": 132
     },
     "func_801A94EC": {
@@ -33240,10 +33240,10 @@
     },
     "func_801AB9D0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_243.c, src/effect/effect_244.c, src/effect/effect_245.c, src/effect/effect_246.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801AB9D8": {
@@ -37524,10 +37524,10 @@
     },
     "func_801ADB20": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "Batch-audited against make verify of 2026-12-10: whole overlay builds Match and no blob copies remain. C present at src/effect/effect_080.c, src/effect/effect_265.c.",
+      "status": "converted",
       "words": 109
     },
     "func_801ADB2C": {
