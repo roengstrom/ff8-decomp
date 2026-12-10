@@ -25498,8 +25498,8 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "effect_252 copy is already C (register-pinned emitter) and verify-effect_252 MATCHes; the same-name blob in effect_331 is instead the big func_801AADCC-shaped body. permuter/func_801A8780 was chasing the wrong target (the 252 one); re-target at 331 after ADCC matches.",
+      "status": "attempted",
       "words": 24
     },
     "func_801A8794": {
@@ -25951,11 +25951,11 @@
       "words": 227
     },
     "func_801A8A84": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
+      "attempt_dirs": ["permuter/func_801A8A84/output-350-1"],
+      "best_verified_diff": 26,
       "copies": 1,
-      "note": "",
-      "status": "queued",
+      "note": "effect_263 copy of the func_801AADCC-shaped body. Best is 26/114 instructions at operand level: register renames plus one folded-mask branch where the target keeps an explicit andi (gcc folds when it can prove ash >= 0). Permuter score metric diverges from true diff (top-score dirs verify 67-69). Unsigned-domain shifts give srl parity; direct global reads kill the array spill (-24 frame).",
+      "status": "attempted",
       "words": 24
     },
     "func_801A8A88": {
@@ -31760,11 +31760,11 @@
       "words": 73
     },
     "func_801AADCC": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
-      "copies": 1,
-      "note": "",
-      "status": "queued",
+      "attempt_dirs": ["permuter/func_801AADCC/output-355-1"],
+      "best_verified_diff": 26,
+      "copies": 3,
+      "note": "Blob remains only in effect_265; the same body is also func_801A8A84 in effect_263 and func_801A8780 in effect_331. All referenced globals plus callback func_801AAF94 are real overlay-265 symbols (effect_265.map) and a converted sibling at effect_265.c:286 already uses them, so migration needs no new names. Stuck at 26/114 operand diffs across two guarded -j8 campaigns; remaining delta is register allocation plus the folded-mask branch above.",
+      "status": "attempted",
       "words": 24
     },
     "func_801AADD8": {
