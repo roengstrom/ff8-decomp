@@ -23069,12 +23069,14 @@
       "words": 30
     },
     "func_801A7834": {
-      "attempt_dirs": [],
+      "attempt_dirs": [
+        "permuter/func_801A7834/hand_v9.c"
+      ],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "",
-      "status": "queued",
-      "words": 24
+      "note": "Hand C model reaches structural parity (GTE nclip/nccs/swc2 sequences byte-match, F0 save/restore round trip present, flag pinned to s0 and rec/out/vtx/count/colorBase as register variables) at 100 words against the target count of 98. Remaining gap is allocation only: cc1 stack-spills s0/s1 where the target spills nothing but ra plus the rec+240 pair, and it hoists both color-mask lui/ori pairs above the loop even when held in per-iteration variables (target builds them in-loop). Tooling: permute.sh --run flattens base.c to one-line asm statements and its parser then dies on multi-string GTE blocks.",
+      "status": "attempted",
+      "words": 98
     },
     "func_801A783C": {
       "attempt_dirs": [],
