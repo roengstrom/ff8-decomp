@@ -176,7 +176,15 @@ EFFECTS ?= effect_001 effect_025 effect_028 effect_052 effect_039 effect_056 \
            effect_164 effect_186 effect_199 effect_229 effect_232 \
            effect_250 effect_269 effect_270 effect_286 effect_303 \
            effect_307 effect_315 effect_318 effect_319 effect_331 \
-           effect_282 effect_289 effect_299
+           effect_282 effect_289 effect_299 \
+           effect_009 effect_016 effect_018 effect_019 effect_023 \
+           effect_031 effect_037 effect_046 effect_048 effect_060 \
+           effect_071 effect_076 effect_081 effect_092 effect_093 \
+           effect_094 effect_103 effect_104 effect_119 effect_127 \
+           effect_151 effect_156 effect_163 effect_165 effect_173 \
+           effect_174 effect_187 effect_191 effect_194 effect_197 \
+           effect_205 effect_218 effect_230 effect_238 effect_257 \
+           effect_263 effect_266 effect_267 effect_268 effect_306
 EFFECT_OVERLAYS := $(if $(filter all,$(EFFECTS)),$(ALL_EFFECT_OVERLAYS),$(EFFECTS))
 OVERLAYS      := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(EFFECT_OVERLAYS)
 ALL_OVERLAYS  := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(ALL_EFFECT_OVERLAYS)
