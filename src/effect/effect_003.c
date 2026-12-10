@@ -14,9 +14,16 @@ void func_801A0000(u8 *arg0) {
 }
 
 void func_801A0020(s32 *p, s32 value, s32 count) {
-    __asm__ __volatile__(".word 0x10C00006\n\t.word 0x24C2FFFF\n\t.word 0x2403FFFF\n\t.word 0xAC850000\n\t.word 0x2442FFFF\n\t.word 0x1443FFFD\n\t.word 0x24840004");
-}
+    s32 last = count - 1;               // loop terminates past the final index
 
+    if (count != 0) {
+        do {
+            *p = value;
+            last -= 1;                  // sentinel walk so the exit test stays a compare against -1
+            p += 1;
+        } while (last != -1);
+    }
+}
 void func_801A0044(s16 angle, u16 *m) {
     s16 s = rsin(angle);
     s16 c = rcos(angle);
