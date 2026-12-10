@@ -140,7 +140,15 @@ CODE_OVERLAYS := field_init intro field \
                  tripletriad battle_render battle world movie
 
 ALL_EFFECT_OVERLAYS := $(filter effect_%,$(SPLAT_BINARIES))
-EFFECTS ?= effect_001 effect_025 effect_028 effect_052 effect_039 effect_056 effect_050 effect_051 effect_036 effect_027 effect_002 effect_022 effect_075 effect_149 effect_202 effect_095 effect_097 effect_098 effect_099 effect_100 effect_008 effect_047 effect_211 effect_264 effect_301 effect_003
+EFFECTS ?= effect_001 effect_025 effect_028 effect_052 effect_039 effect_056 \
+           effect_050 effect_051 effect_036 effect_027 effect_002 effect_022 \
+           effect_075 effect_149 effect_202 effect_095 effect_097 effect_098 \
+           effect_099 effect_100 effect_008 effect_047 effect_211 effect_264 \
+           effect_301 effect_003 \
+           effect_006 effect_077 effect_208 effect_219 effect_221 effect_222 \
+           effect_228 effect_233 effect_234 effect_235 effect_239 effect_243 \
+           effect_248 effect_262 effect_265 effect_326 effect_327 effect_328 \
+           effect_329 effect_330
 EFFECT_OVERLAYS := $(if $(filter all,$(EFFECTS)),$(ALL_EFFECT_OVERLAYS),$(EFFECTS))
 OVERLAYS      := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(EFFECT_OVERLAYS)
 ALL_OVERLAYS  := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(ALL_EFFECT_OVERLAYS)
