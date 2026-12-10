@@ -5,8 +5,8 @@
   },
   "data_blobs": {
     "blockers": [
-      "GTE instruction bodies (ctc2/mtc2/mfc2/lwc2/swc2/rtps) \u2014 no inline asm allowed",
-      "Hand-scheduled mult/mflo/srl delay slots (rand-scale families) \u2014 no C form reproduces",
+      "GTE instruction bodies (ctc2/mtc2/mfc2/lwc2/swc2/rtps) — no inline asm allowed",
+      "Hand-scheduled mult/mflo/srl delay slots (rand-scale families) — no C form reproduces",
       "GCC register allocation / delay-slot scheduling differences on ~30 isolated families",
       "Switch jump tables: compiler emits fresh .rodata shifting overlays +48 bytes",
       "Cross-overlay symbol refs (D_801ADADC) cannot link",
@@ -24,7 +24,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_098, effect_202, effect_100, effect_097, effect_206, effect_099\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_098, effect_202, effect_100, effect_097, effect_206, effect_099… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 35
     },
@@ -8090,7 +8090,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 208
     },
@@ -8258,7 +8258,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 179
     },
@@ -9212,7 +9212,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 169
     },
@@ -9516,7 +9516,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 320
     },
@@ -9628,7 +9628,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 120
     },
@@ -10240,7 +10240,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 96
     },
@@ -10600,7 +10600,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 110
     },
@@ -10824,7 +10824,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 229
     },
@@ -11166,7 +11166,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 35
     },
@@ -11576,7 +11576,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 87
     },
@@ -11904,7 +11904,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 203
     },
@@ -11968,7 +11968,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 133
     },
@@ -12738,7 +12738,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 134
     },
@@ -12842,7 +12842,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 248
     },
@@ -12858,7 +12858,7 @@
       "attempt_dirs": [],
       "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
+      "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269… (6-copy row). C source holds no raw .word blob.",
       "status": "already-c",
       "words": 101
     },
@@ -15181,12 +15181,9 @@
       "words": 88
     },
     "func_801A3BB8": {
-      "attempt_dirs": [],
-      "best_verified_diff": null,
-      "copies": 1,
-      "note": "",
-      "status": "queued",
-      "words": 35
+      "status": "converted",
+      "best_verified_diff": 0,
+      "note": "Straight line: bump-alloc slot init + two setup calls. m2c decoded the delay-slot pair (jal func_801A1604 / li a0,32) as B3B54(a0=temp_s1, inner alloc call, &D_801AF7A8); compiling that nested form reproduced all 35 words exactly; make verify-effect_263 MATCH."
     },
     "func_801A3BC0": {
       "attempt_dirs": [],
@@ -25951,7 +25948,9 @@
       "words": 227
     },
     "func_801A8A84": {
-      "attempt_dirs": ["permuter/func_801A8A84/output-350-1"],
+      "attempt_dirs": [
+        "permuter/func_801A8A84/output-350-1"
+      ],
       "best_verified_diff": 26,
       "copies": 1,
       "note": "effect_263 copy of the func_801AADCC-shaped body. Best is 26/114 instructions at operand level: register renames plus one folded-mask branch where the target keeps an explicit andi (gcc folds when it can prove ash >= 0). Permuter score metric diverges from true diff (top-score dirs verify 67-69). Unsigned-domain shifts give srl parity; direct global reads kill the array spill (-24 frame).",
@@ -31760,7 +31759,9 @@
       "words": 73
     },
     "func_801AADCC": {
-      "attempt_dirs": ["permuter/func_801AADCC/output-355-1"],
+      "attempt_dirs": [
+        "permuter/func_801AADCC/output-355-1"
+      ],
       "best_verified_diff": 26,
       "copies": 3,
       "note": "Blob remains only in effect_265; the same body is also func_801A8A84 in effect_263 and func_801A8780 in effect_331. All referenced globals plus callback func_801AAF94 are real overlay-265 symbols (effect_265.map) and a converted sibling at effect_265.c:286 already uses them, so migration needs no new names. Stuck at 26/114 operand diffs across two guarded -j8 campaigns; remaining delta is register allocation plus the folded-mask branch above.",
