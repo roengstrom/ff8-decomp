@@ -184,7 +184,32 @@ EFFECTS ?= effect_001 effect_025 effect_028 effect_052 effect_039 effect_056 \
            effect_151 effect_156 effect_163 effect_165 effect_173 \
            effect_174 effect_187 effect_191 effect_194 effect_197 \
            effect_205 effect_218 effect_230 effect_238 effect_257 \
-           effect_263 effect_266 effect_267 effect_268 effect_306
+           effect_263 effect_266 effect_267 effect_268 effect_306 \
+           effect_011 effect_012 effect_014 effect_017 effect_044 \
+           effect_061 effect_062 effect_063 effect_064 effect_065 \
+           effect_066 effect_069 effect_070 effect_074 effect_079 \
+           effect_080 effect_083 effect_084 effect_085 effect_086 \
+           effect_087 effect_088 effect_089 effect_090 effect_091 \
+           effect_096 effect_102 effect_105 effect_107 effect_108 \
+           effect_110 effect_112 effect_113 effect_116 effect_117 \
+           effect_118 effect_123 effect_124 effect_126 effect_128 \
+           effect_129 effect_131 effect_132 effect_134 effect_135 \
+           effect_136 effect_138 effect_139 effect_140 effect_141 \
+           effect_142 effect_143 effect_147 effect_150 effect_157 \
+           effect_158 effect_159 effect_160 effect_161 effect_182 \
+           effect_185 effect_201 effect_203 effect_204 effect_206 \
+           effect_207 effect_210 effect_212 effect_213 effect_214 \
+           effect_215 effect_216 effect_223 effect_226 effect_227 \
+           effect_236 effect_237 effect_247 effect_251 effect_259 \
+           effect_260 effect_261 effect_274 effect_275 effect_276 \
+           effect_277 effect_278 effect_279 effect_280 effect_283 \
+           effect_284 effect_285 effect_287 effect_290 effect_291 \
+           effect_297 effect_298 effect_300 effect_302 effect_304 \
+           effect_305 effect_308 effect_311 effect_314 effect_316 \
+           effect_317 effect_320 effect_321 effect_322 effect_323 \
+           effect_325 effect_332 effect_333 effect_334 effect_335 \
+           effect_336 effect_337 effect_338 effect_339 effect_340 \
+           effect_341 effect_342 effect_343 effect_344 effect_345
 EFFECT_OVERLAYS := $(if $(filter all,$(EFFECTS)),$(ALL_EFFECT_OVERLAYS),$(EFFECTS))
 OVERLAYS      := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(EFFECT_OVERLAYS)
 ALL_OVERLAYS  := $(MENU_OVERLAYS) $(CODE_OVERLAYS) $(ALL_EFFECT_OVERLAYS)
