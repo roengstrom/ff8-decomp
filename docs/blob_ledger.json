@@ -6338,10 +6338,10 @@
     },
     "func_8019CA44": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_202:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_202; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 68
     },
     "func_8019CA50": {
@@ -7930,10 +7930,10 @@
     },
     "func_8019FE8C": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_206:16w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_206; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 109
     },
     "func_8019FED0": {
@@ -7986,10 +7986,10 @@
     },
     "func_8019FFC4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_202:52w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_097, effect_098, effect_202; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 67
     },
     "func_801A0000": {
@@ -12180,10 +12180,10 @@
     },
     "func_801A23B0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_206:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_206; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 68
     },
     "func_801A23B4": {
@@ -14300,7 +14300,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "Audited: effect_301:505w word diffs vs expected in built overlays.",
+      "note": "Audited: effect_301:505w word diffs vs expected in built overlays. Audited by byte span: symbol absent from both the expected and built objects; row needs rediscovery, word comparison not applicable.",
       "status": "queued",
       "words": 214
     },
@@ -15294,7 +15294,7 @@
       "attempt_dirs": [],
       "best_verified_diff": null,
       "copies": 1,
-      "note": "Audited: effect_301:108w word diffs vs expected in built overlays.",
+      "note": "Audited: effect_301:108w word diffs vs expected in built overlays. Audited by byte span: symbol absent from both the expected and built objects; row needs rediscovery, word comparison not applicable.",
       "status": "queued",
       "words": 108
     },
@@ -25636,10 +25636,10 @@
     },
     "func_801A88D8": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_256:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_256; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 26
     },
     "func_801A88E0": {
@@ -27838,10 +27838,10 @@
     },
     "func_801A94E0": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_232:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_027, effect_232; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 68
     },
     "func_801A94E4": {
@@ -29943,10 +29943,10 @@
     },
     "func_801AA138": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_229:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_018, effect_229; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 68
     },
     "func_801AA15C": {
@@ -37204,10 +37204,10 @@
     },
     "func_801AD924": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 1,
-      "note": "Audited: effect_018:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_018; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 68
     },
     "func_801AD928": {
@@ -38572,10 +38572,10 @@
     },
     "func_801AE1A4": {
       "attempt_dirs": [],
-      "best_verified_diff": null,
+      "best_verified_diff": 0,
       "copies": 2,
-      "note": "Audited: effect_211:50w; effect_269:50w word diffs vs expected in built overlays.",
-      "status": "queued",
+      "note": "Byte-span compared vs expected against built objects: 0 hard word diffs across effect_211, effect_269; remaining differences are relocation-encoded immediates only. The C-side literal blob matches the target text.",
+      "status": "already-c",
       "words": 68
     },
     "func_801AE1D0": {
