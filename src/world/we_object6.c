@@ -12,7 +12,7 @@
 
 extern CVECTOR D_8009815C;
 extern s16 D_800C5928[][4];
-extern s8 D_800C5968[4];
+extern s8 D_800C5968[][4];
 extern SlotEntry D_800C5B5C[];
 extern VECTOR D_800C5C08;
 extern s32 D_800C986C;
@@ -973,14 +973,13 @@ void func_800AEEB0(WorldObjList *arg0, ST_FUNC_800AEEB0 *arg1, ST_FUNC_800AEEB0 
             }
         }
         for (j = 0; j < 4; j++) {
-            s8 *ptr = &D_800C5968[j + val1 * 4];
-            if (ptr[0] == -1) {
+            if (D_800C5968[val1][j] == -1) {
                 break;
             }
-            arg1[idx].unk0 = D_800C5928[ptr[0]][0];
-            arg1[idx].unk1 = D_800C5928[ptr[0]][1];
-            arg2[idx].unk0 = D_800C5928[ptr[0]][2];
-            arg2[idx].unk1 = D_800C5928[ptr[0]][3];
+            arg1[idx].unk0 = D_800C5928[D_800C5968[val1][j]][0];
+            arg1[idx].unk1 = D_800C5928[D_800C5968[val1][j]][1];
+            arg2[idx].unk0 = D_800C5928[D_800C5968[val1][j]][2];
+            arg2[idx].unk1 = D_800C5928[D_800C5968[val1][j]][3];
             idx++;
         }
         bail:
