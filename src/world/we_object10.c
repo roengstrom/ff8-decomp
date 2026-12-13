@@ -135,7 +135,7 @@ s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 f
         }
         slot->marker = marker;
         if (flag >= 0) {
-            slot->pad11 = flag;
+            slot->unk11 = flag;
         }
     }
 
