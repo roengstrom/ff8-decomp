@@ -16,7 +16,7 @@
 #include "ui/text.h"
 
 typedef struct {
-    /** 0x00 */ u16 unk00; // Byte offset into the text table.
+    /** 0x00 */ u16 unk00;
     /** 0x02 */ u16 unk02;
     /** 0x04 */ u8 unk04;
     /** 0x05 */ u8 unk05;
@@ -26,8 +26,8 @@ typedef struct {
 
 extern u8 D_801E8C10[];
 extern u8 D_801E8C20[];
-extern u8 D_801E8D00[128];
-extern u8 D_801E8D80[128];
+extern u8 D_801E8D00[];
+extern u8 D_801E8D80[];
 extern u8 D_801E9600[];
 void *func_801E7D88(void *, void *, s32, s32, s32);
 
@@ -88,7 +88,6 @@ static s32 func_801E5880(s32 arg0) {
             s32 remaining = func_800369CC(i, entries, 0);
             AbilityListEntry *entry;
 
-            // An ascending index adds a comparison that breaks the match.
             for (entry = entries; remaining > 0; remaining--, entry++) {
                 if (entry->slotIndex == arg0 && maxLevel < g_battleChars.gfs[i].level) {
                     maxLevel = g_battleChars.gfs[i].level;
@@ -135,7 +134,6 @@ static u8 *func_801E5A1C(s32 arg0, func_801E59A0_arg1 *arg1) {
     case 3:
         return getItemName(id);
     case 4:
-        // Combining this with cases 1 and 3 adds a register move at each call.
         return getItemName(id);
     default:
         return NULL;
@@ -143,7 +141,6 @@ static u8 *func_801E5A1C(s32 arg0, func_801E59A0_arg1 *arg1) {
 }
 
 static u8 *func_801E5A88(void) {
-    // Each message contains two newlines before the terminator.
     return D_801E9600;
 }
 
@@ -166,12 +163,10 @@ static u8 *func_801E5AF8(s32 arg0, func_801E59A0_arg1 *arg1) {
     u8 *buffer = D_801E8D00;
     u8 *dst = buffer;
     u8 *text = func_801E5A88();
-    s32 skipped;
 
     text += arg1->unk00;
     do {
-        skipped = *text++;
-    } while (skipped != MSG_NEWLINE);
+    } while (*text++ != MSG_NEWLINE);
 
     while (1) {
         s32 ch = *text++;
@@ -193,7 +188,6 @@ static s32 func_801E5B88(s32 arg0, func_801E59A0_arg1 *arg1, s32 arg2, s32 arg3,
     s32 result = 0;
     s32 i;
 
-    // The card list reserves zero for an empty slot.
     if (arg0 == 4) {
         id--;
     }
@@ -202,10 +196,8 @@ static s32 func_801E5B88(s32 arg0, func_801E59A0_arg1 *arg1, s32 arg2, s32 arg3,
             continue;
         }
         if (arg5 < entry->unk04) {
-            // A plain break leaves the branch delay slot empty.
             result = 0;
         } else if (arg4 < entry->unk06) {
-            // A negative index keeps the description available when the quantity is too low.
             result = -(i + 1);
         } else {
             result = i + 1;
