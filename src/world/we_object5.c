@@ -137,7 +137,6 @@ void func_800AB540(s32 screenX, s32 screenY, s32 mode) {
     }
 }
 
-======
 static void func_800AB8C0(u32 arg0, u32 arg1) {
     SVECTOR camRot;
     VECTOR pos;

@@ -626,7 +626,6 @@ static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst) {
     s32 hours;
     s32 minutes;
 
-======
     // Copy this block's card header template, then its save header marked as fully written.
     slot++;
     cursor = (u8 *)g_saveHeaderTemplates[slot];
@@ -679,7 +678,6 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
     src = g_saveHeaderTemplates[0];
     ClearSaveMenuBuffer();
 
-======
     // Start with the error header, which the second write replaces with the slot's own header.
     btlMemcpyForward((u8 *)src, dst, sizeof(MemoryCardFileHeader));
     dst += sizeof(MemoryCardFileHeader);
@@ -793,7 +791,6 @@ static void PollMemoryCardSlots(SaveMenuCtx *ctx) {
     }
 }
 
-======
 static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx) {
     s32 anyMemoryCardInserted;
     u32 cardStatus;
@@ -2185,7 +2182,6 @@ dispatch:
 }
 
 
-======
 static void *DrawSaveMenuHelpWindow(void *ot, void *prim, s32 x, s32 y, u8 *text) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
@@ -2215,7 +2211,6 @@ static void *DrawSaveMenuInfoWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-======
 static void *DrawSaveMenuSlotLabelWindow(SaveMenuCtx *ctx, void *ot, P_TAG *prim, s32 x, s32 y, s32 card) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
@@ -2287,7 +2282,6 @@ static void *DrawSaveMenuCheckFailedMessage(SaveMenuCtx *ctx, void *ot, void *pr
     return func_801F4274(ot, prim, text, 192, 107, ONE);
 }
 
-======
 static void *DrawSaveMenuDoNotRemoveMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
     u8 *text = GetSaveMenuLabel(SAVE_TEXT_DO_NOT_REMOVE);
     return func_801F4274(ot, prim, text, 192, 135, ONE);
@@ -3032,7 +3026,6 @@ static void CreateBokoIfMissing(void) {
     }
 }
 
-======
 static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx) {
     ChocoboWorldMenuCtx *task;
     ChocoboWorldData *cw;
@@ -3217,7 +3210,6 @@ static MagazinePageEntry *GetChocoboWorldHowToPlayPage(s32 pageNumber) {
 /**
  * @brief Move loading the Chocobo World program from the disc into RAM on by one step.
  */
-======
 static void UpdateChocoboWorldProgramLoad(ChocoboWorldMenuCtx *ctx) {
     if (pollCdReadStatus() == 0) {
         switch (ctx->programLoadState) {
@@ -4674,7 +4666,6 @@ static void *DrawChocoboWorldMiniMogStatus(ChocoboWorldMenuCtx *ctx, void *ot, v
     return DrawPortrait(ot, prim, 13, x + 139, ty, color);
 }
 
-======
 static void *DrawChocoboWorldBokoStatus(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
     ChocoboWorldData *cw;
     u32 color;
@@ -4918,7 +4909,6 @@ static s32 PollPocketStationCheck(s32 port) {
  *
  * @return McxErrSuccess, McxErrNoCard, McxErrInvalid or McxErrNewCard, or 0 when nothing was sent.
  */
-======
 static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout) {
     long result = 0;
     if (enabled) {
@@ -4960,7 +4950,6 @@ static s32 GetRandom8BitNumber(void) {
     return (u8)(func_801F6A5C() % 256);
 }
 
-======
 static const u32 s_powersOfTen[] = {
     1000000000, 100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1, 0,
 };
@@ -4972,7 +4961,6 @@ static const u32 s_powersOfTen[] = {
  *   - 123 with digitOffset 0 outputs [0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
  *   - 123 with digitOffset 5 outputs [5, 5, 5, 5, 5, 5, 5, 6, 7, 8]
  */
-======
 static void WriteTenDecimalDigits(u32 value, u8 *buf, s32 digitOffset) {
     const u32 *currentPowerOfTen;
     u32 placeValue;
@@ -5077,15 +5065,15 @@ static s32 ConvertBinaryToBcd(s32 value) {
  *
  * @return The BCD result.
  */
-s32 func_801EB224(s32 a0, s32 a1) {
-    s32 value;
+static u8 AddToBcdByte(u8 bcd, s32 delta) {
+    s32 n;
 
-    value = (((u32)a0 & 0xFF) >> 4) * 10 + (a0 & 0xF);
-    value += a1;
-    if (value >= 100) {
-        value = 99;
+    n = (bcd >> 4) * 10 + (bcd & 0xF);
+    n += delta;
+    if (n >= 100) {
+        n = 99;
     }
-    return func_801EB1DC(value) & 0xFF;
+    return ConvertBinaryToBcd(n);
 }
 
 /**
@@ -5097,15 +5085,15 @@ s32 func_801EB224(s32 a0, s32 a1) {
  *
  * @return The BCD result.
  */
-s32 func_801EB270(s32 a0, s32 a1) {
-    s32 value;
+static u8 SubtractFromBcdByte(u8 bcd, s32 delta) {
+    s32 n;
 
-    value = (((u32)a0 & 0xFF) >> 4) * 10 + (a0 & 0xF);
-    value -= a1;
-    if (value < 0) {
-        value = 0;
+    n = (bcd >> 4) * 10 + (bcd & 0xF);
+    n -= delta;
+    if (n < 0) {
+        n = 0;
     }
-    return func_801EB1DC(value) & 0xFF;
+    return ConvertBinaryToBcd(n);
 }
 
 /**
@@ -5117,38 +5105,18 @@ s32 func_801EB270(s32 a0, s32 a1) {
  *
  * @return The level, from 1 to 100.
  */
-/**
- * @brief Convert BCD-encoded byte to decimal, or return 100 if zero.
- *
- * If a0 is zero, returns 100 (0x64). Otherwise extracts high nibble,
- * multiplies by 10, adds low nibble for BCD-to-binary conversion.
- *
- * @param a0 BCD-encoded value.
- * @return Decimal value, or 100 if input is zero.
- */
-s32 func_801EB2B8(s32 a0)
-{
-  int nonzero;
-  int shift;
-  nonzero = a0 != 0;
-  if (nonzero)
-  {
-    shift = 4;
-    nonzero = (2 * (a0 >> shift)) * 5;
-    return nonzero + (a0 & 0xF);
-  }
-  return 0x64;
+static s32 ConvertBcdLevelToBinary(s32 bcd) {
+    s32 n;
+
+    if (bcd == 0) {
+        n = 100;
+    } else {
+        n = (bcd >> 4) * 10 + (bcd & 0xF);
+    }
+    return n;
 }
-/**
- * @brief Convert save checksum to packed color value.
- *
- * Calls func_801E74BC to get checksum, masks to 24 bits, converts
- * via func_801EB0F4 to RGB bytes, then packs as (R << 8) + (G << 4) + B.
- *
- * @return Packed 12-bit color value.
- *
- */
-s32 func_801EB2E4(void) {
+
+static s32 CalculateBokoIdFromSerialNumber(void) {
     u8 buf[16];
     s32 value;
 
@@ -5157,7 +5125,6 @@ s32 func_801EB2E4(void) {
     return (buf[7] << 8) + (buf[8] << 4) + buf[9];
 }
 
-======
 /**
  * A lucky number grade of the id's three digits, from 0 (best) to 6. A lower rank adds more to max HP and gives
  * better odds of rare items in Chocobo World:
@@ -5220,7 +5187,6 @@ static s32 CalculateBokoIdRank(s32 value) {
     return result;
 }
 
-======
 static s32 CalculateBokoMaxHp(s32 bcdLevel, s32 idRank) {
     s32 value;
     s32 base;
@@ -5323,7 +5289,6 @@ static s32 IsChocoboWorldMapCellFree(s32 x, s32 y, s32 eventCellCount, u8 *event
     return 1;
 }
 
-======
 static void MoveChocoboWorldEventCellToRandomLocation(ChocoboWorldData *cw, s32 eventCellIndex) {
     u32 x;
     u32 y;

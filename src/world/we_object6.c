@@ -10,7 +10,6 @@
 #include "world/we_object10.h"
 #include "psxsdk/libc.h"
 
-======
 extern CVECTOR D_8009815C;
 extern s16 D_800C5928[][4];
 extern s8 D_800C5968[][4];
@@ -126,7 +125,6 @@ void func_800ACD38(MATRIX *outMat) {
     func_800ACC68(outMat, &buf, D_800C97F8, &D_800D2390.head);
 }
 
-======
 void func_800ACDC4(WorldBlock *block, BattleSceneCtx *ctx, WorldPrimBank *primBank) {
     CVECTOR colorVec;
     VECTOR transferVec;
@@ -344,7 +342,6 @@ void func_800AD688(void) {
 void func_800AD690(void) {
 }
 
-======
 void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
     VECTOR vec;
     SVECTOR svec;
@@ -572,7 +569,6 @@ s32 func_800ADE24(u8 *actor, SlotEntry *slot, Slot *ctx) {
     return didWork;
 }
 
-======
 void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot *slot, SceneState *sceneState) {
     SVECTOR rot;
     VECTOR trans;

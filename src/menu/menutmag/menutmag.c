@@ -42,7 +42,6 @@ static void *func_801E606C(void *ot, void *prim, MagazinePageEntry *magPage);
 static void *func_801E6170(func_801E5800_arg0 *task, void *ot, void *prim);
 static void func_801E6290(void);
 
-======
 static void func_801E5800(func_801E5800_arg0 *task) {
     u16 inputNew = g_menuDisplayCfg.inputNew;
     u16 *statePtr = &task->state;
@@ -194,7 +193,6 @@ static void *func_801E5AF0(void *ot, PaperMatPrim *prim, MenuDisplayConfig *cfg,
     return prim + 1;
 }
 
-======
 static u8 *func_801E5C0C(s32 textId) {
     Mngrp_string *table = (Mngrp_string *)D_801E764C;
     return D_801E764C + table->offsets[textId];
@@ -364,7 +362,6 @@ static void func_801E6290(void) {
     s32 page;
     MagazinePageEntry *entry;
 
-======
     task = func_801F179C(func_801E5800, (MenuDrawCallback)func_801E6170);
     func_801F1D2C(NULL, D_801E63EC, D_801E63F8);
     if (task != NULL) {

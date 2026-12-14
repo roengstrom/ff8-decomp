@@ -1,4 +1,3 @@
-======
 GetSaveBlockHeader = 0x801E2800; // type:func
 SetChocoboWorldChanged = 0x801E2814; // type:func
 GetHeaderSize = 0x801E2824; // type:func

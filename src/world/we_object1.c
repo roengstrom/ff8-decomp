@@ -42,7 +42,6 @@ typedef struct {
     u32 fieldC;
 } ST_D_800C4F4C;
 
-======
 extern s32 D_800C4D0C;
 extern s32 D_800C4D8C;
 extern ST_D_800C4F4C D_800C4F4C[];   /* destination slot table B (0x10-byte stride records) */
@@ -319,7 +318,6 @@ void func_80099EDC(s32 idx) {
     D_800C4FD8[idx].field12 = 1;
 }
 
-======
 void func_80099F78(void) {
     u32 best;
     s32 bestIdx;
@@ -610,7 +608,6 @@ void func_8009A7C0(void) {
     D_800C4F4C[5].fieldC = D_800C9FC4 = p[1];
 }
 
-======
 void func_8009A954(void) {
     u8 *base = (u8 *)WORLD_BLOB_ADDR;
     u8 *p94;
@@ -711,7 +708,6 @@ void func_8009AD3C(void) {
     }
 }
 
-======
 s32 func_8009AEE4(s32 mode) {
     s32 buf1[2];
     s16 buf2[4];
@@ -1038,7 +1034,6 @@ void func_8009B840(void) {
     }
 }
 
-======
 void func_8009B954(s32 x, s32 y, s32 isInitializing) {
     void *prim;
     u8 key;

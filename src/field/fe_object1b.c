@@ -116,7 +116,6 @@ extern u8 D_800D60A8[];
 extern s32 D_800DD6BC;
 extern s16 D_800D60F8[];
 
-======
 void func_800A63AC(FieldFrameBuf *arg0, FieldView *arg1, s32 arg2) {
     s32 unused[12];
     s32 i;
@@ -456,7 +455,6 @@ void func_800A74B4(s32 idx, EntityRenderXform *vals, s32 mode) {
     }
 }
 
-======
 void *func_800A7564(MchModelHeader *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800A7564_entry faceRecord;
     void *animationDataEnd;
@@ -649,7 +647,6 @@ void *func_800A8058(s32 idx, MchModelHeader *arg1, Model *newObj, u8 count) {
     return ret;
 }
 
-======
 POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
     s32 i;
     s32 j;
@@ -1285,7 +1282,6 @@ s32 func_800AA5F8(s32 idx) {
     return 0;
 }
 
-======
 void *func_800AA8A0(void *arg0, u8 *arg1, u32 *arg2, u32 *arg3, CdFileDesc *arg4, s32 arg5, CdFileDesc *arg6, u8 *arg7) {
     func_800AA8A0_tim tim;
     u8 modelTable[0x400];

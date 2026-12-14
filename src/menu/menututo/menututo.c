@@ -1317,7 +1317,6 @@ static void func_801E48C0(TutoState *self) {
  * @param fade Fade alpha value (signed); divided by 32 for the per-sprite tint.
  * @return Updated packet pointer (@c prim + 5*sizeof(TSPRT)).
  */
-======
 static TSPRT *func_801E4BD0(u32 *ot, TSPRT *prim, s32 fade) {
     s32 color = fade / 32;
     s32 vramX = 0x340;

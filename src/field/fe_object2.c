@@ -36,4 +36,3 @@ u8 *func_800ACB10(void) {
 
 void func_800ACBCC(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
 }
-======

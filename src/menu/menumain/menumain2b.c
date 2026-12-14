@@ -560,7 +560,6 @@ restart:
     }
 }
 
-======
 DR_AREA *func_801F2FAC(P_TAG *ot, DR_AREA *prim) {
     u32 oldBrightness;
     MenuDisplayConfig *cfg;
@@ -693,7 +692,6 @@ void *func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
  * @param isPlayTime Non-zero for the play time.
  * @return The packet cursor after the clock.
  */
-======
 static void *drawMenuClock(MainMenuCtx *s, void *ot, TSPRT *prim, s32 x, s32 y, u32 time, s32 isPlayTime) {
     u8 buffer[16];
     u8 *ptr;
@@ -833,7 +831,6 @@ static void *func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
     return func_8002C56C(ctx, cursor, y, a4, buf + 2, a5);
 }
 
-======
 void *func_801F3ABC(s32 value, void *ot, SPRT *prim, s32 x, s32 y, u32 color) {
     u8 *str = func_801F6AFC(18);
     prim = func_801F0FEC(ot, prim, x, y, str, color);
@@ -932,7 +929,6 @@ s32 func_801F3FB4(s32 a0) {
     return v1;
 }
 
-======
 static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3) {
     s32 charId = s->party[arg3];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
@@ -961,7 +957,6 @@ static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3) {
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-======
 void *func_801F4168(void *ot, void *prim, u8 *text, s32 x, s32 y, s32 progress, s32 iconType) {
     u32 width;
     u32 height;
@@ -1166,7 +1161,6 @@ void *func_801F4918(s32 a0, s32 a1, s32 a2) {
 /* Party Status & HP Display                                                */
 /* ======================================================================== */
 
-======
 static void *func_801F49A4(MainMenuCtx *s, void *ot, void *prim) {
     MenuDisplayConfig *cfg;
     u8 *text;
@@ -1492,7 +1486,6 @@ void func_801F5440(void) {
     recalcPartyStats();
 }
 
-======
 static void func_801F5490(MainMenuCtx *ctx) {
     s32 i;
     s32 j;
@@ -1703,7 +1696,6 @@ s32 func_801F5984(u16 *src, u16 *dst, s32 a2) {
 /* Number & String Rendering                                                */
 /* ======================================================================== */
 
-======
 void *func_801F5A38(void *ot, void *prim, s32 x, s32 y, u32 stringType, s16 *stringIds, u32 availableStrings) {
     s16 xOffsets[36];
     s32 i;
@@ -1929,7 +1921,6 @@ void *func_801F5F60(void *ctx, void *dl, s32 color, s32 arrows) {
     return dl;
 }
 
-======
 void *func_801F605C(void* ot, void* prim, s32 x, s32 y, CharMenuInfo *info) {
     s32 i;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
@@ -2056,7 +2047,6 @@ s32 func_801F6418(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     return a2;
 }
 
-======
 void *func_801F64A4(void *ot, void *prim, s32 x, s32 y, CharacterData *chr, CharMenuInfo *info, s32 arg6) {
     u32 color;
     u8 *chrName;
@@ -2192,7 +2182,6 @@ s32 func_801F6800(u16 flags, s32 max, s32 current) {
     return current;
 }
 
-======
 void func_801F6888(void) {
     u8 *item;
     s32 i;
@@ -2293,7 +2282,6 @@ s32 func_801F6B28(s32 a0) {
     return D_801F7F98[D_801F889C[a0].type];
 }
 
-======
 static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId) {
     u8 buffer[16];
     u32 color;
@@ -2346,7 +2334,6 @@ void *func_801F6C9C(s32 ctx, s32 dl, s32 x, s32 y, s32 a4, u16 mask) {
     return DrawMenuWindow(ctx, dl, a4, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-======
 void *func_801F6D88(void *ot, void *prim, s32 x, s32 y, s32 gfId) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     if (gfId >= 0) {
@@ -2402,7 +2389,6 @@ void func_801F6F88(s32 a0) {
     func_801F0994(lo | hi, (u16)val, (val >> 16) + lo * 13);
 }
 
-======
 void *func_801F6FE4(void *ot, void *prim, s32 arg2, s32 progress) {
     MenuDisplayConfig *cfg;
     s32 x;
@@ -2541,7 +2527,6 @@ void func_801F739C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, MenuRowCallback a5) {
     func_801EFBB4(a0, ret2, a5);
 }
 
-======
 s32 func_801F7454(s32 charId, s32 magicId, s32 amount) {
     s32 i;
     u32 mask = 0;
@@ -2580,7 +2565,6 @@ s32 func_801F75A4(s32 a0, s32 a1, s32 a2) {
     return result;
 }
 
-======
 void func_801F75EC(s32 charId, s32 magicId, s32 amount) {
     s32 i;
     MagicSlot *magic = g_gameState.chars[charId].magic;

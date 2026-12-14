@@ -122,7 +122,6 @@ s32 func_800BD7E4(s32 charIdx) {
     return 0;
 }
 
-======
 s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 flag, SVECTOR *rot, VECTOR *trans) {
     s32 i;
     s32 count;

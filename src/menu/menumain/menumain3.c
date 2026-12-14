@@ -13,7 +13,6 @@
 extern u8 D_80056290[];
 extern u8 D_80083756;
 
-======
 s32 func_801F776C(s32 magicId, s32 junctionType) {
     MagicEntry* magic = g_kernel.magic;
     magic = &magic[magicId];
@@ -131,7 +130,6 @@ void func_801F7A08(void) {
     }
 }
 
-======
 s32 func_801F7A54(void) {
     FieldVars *fieldVars = &g_gameState.fieldVars;
     if (D_80083756 != 0 && !(g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED)) {

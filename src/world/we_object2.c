@@ -276,7 +276,6 @@ s32 func_8009D1B8(s32 idx) {
     return 1;
 }
 
-======
 void func_8009D214(s16 xOff, s16 yOff, s16 count, DVECTOR *coords) {
     TILE *tile;
     s32 i;
@@ -435,7 +434,6 @@ void func_8009D630(void) {
     }
 }
 
-======
 void func_8009D688(s16 x, s16 y, DVECTOR *coords) {
     s32 i;
     TILE *tile;
@@ -718,7 +716,6 @@ s32 pickAudioTransition(s32 mapId, s32 cmd) {
     return -1;
 }
 
-======
 void func_8009DB88(ST_D_800C9758 *arg0) {
     ST_D_800C9758 buf;
     VECTOR vec;

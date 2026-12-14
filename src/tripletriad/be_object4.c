@@ -1511,7 +1511,6 @@ void *func_800A3D2C(void *otBase, void *pkt, s32 x, s32 y, s32 cardImg, s32 col)
     return pkt;
 }
 
-======
 static void *func_800A3EE0(P_TAG *ot, SPRT *sprt, s32 x, u32 value, u32 color, s32 clut) {
     FontGlyph *table;
     u8 *digits;

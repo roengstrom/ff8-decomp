@@ -2926,7 +2926,6 @@ static void buildViewportCellList(WorldPos *cam, WorldObject *out, MATRIX *m) {
     out[-1].next = 0;
 }
 
-======
 static s32 func_800A50A0(s32 *axisPtr) {
     s32 adj[2][16][4];
     s32 cnt[2][16];
