@@ -212,3 +212,9 @@ g_currentPageCardTable = 0x801E7870; // size:0xF4
 * Run `make full` to verify that the whole pipeline still builds and that the code matches before creating a pull request.
 
 * Keep pull requests small. Strive for fewer than 400 changed lines of code per pull request.
+
+## AI usage
+
+* We accept using AI as a tool when working in this project but we don't accept AI slop. You may use AI to help out with the decompilation of a function or help with debugging and/or understanding the code. You, the human, is the author and you should be able to answer for your contribution. This project is by humans, for humans.
+
+* When you use an AI agent, don't override [AGENTS.md](AGENTS.md) with your own instructions. Have the agent follow the rules.
