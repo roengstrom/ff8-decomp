@@ -211,7 +211,7 @@ g_currentPageCardTable = 0x801E7870; // size:0xF4
 
 * Run `make full` to verify that the whole pipeline still builds and that the code matches before creating a pull request.
 
-* Keep pull requests small. Strive for fewer than 400 changed lines of code per pull request.
+* Keep pull requests small. Strive for fewer than 400 changed lines of code per pull request. This is a guideline and may of course be exceeded when it's reasonable. For example if you rename a symbol and it touches a lot of code or when a decomped function is larger than 400 lines of code and you want to add it to the project.
 
 ## AI usage
 
