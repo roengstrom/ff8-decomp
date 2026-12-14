@@ -2,10 +2,15 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
+#include "ui/icon.h"
+#include "ui/text.h"
 #include "menumain3.h"
 #include "menucfg.h"
 #include "input/gamepad.h"
 #include "psxsdk/libgte.h"
+#include "btl_anim.h"
+#include "btl_anim_packet.h"
 
 /** One row of the config table @c D_801E7094: an option id and its state. */
 typedef struct {
@@ -23,9 +28,17 @@ typedef struct {
     option is offered: @c flag_2D is cleared when no battle animation is running,
     @c flag_2E when the analog-axis probe reports no pad. */
 typedef struct {
-    u8 unk00[0x2D];
-    u8 flag_2D;
-    u8 flag_2E;
+    /** 0x00 */ u8 unk00[0x20];
+    /** 0x20 */ u8 *unk20;
+    /** 0x24 */ s16 unk24;
+    /** 0x26 */ s16 unk26;
+    /** 0x28 */ s8 unk28;
+    /** 0x29 */ s8 unk29;
+    /** 0x2A */ s8 unk2A;
+    /** 0x2B */ u8 unk2B;
+    /** 0x2C */ u8 unk2C;
+    /** 0x2D */ u8 flag_2D;
+    /** 0x2E */ u8 flag_2E;
 } CfgContext;
 
 /** Terminator id closing the config option table. */
@@ -42,8 +55,15 @@ static void func_801E58EC(s32 a0, s32 a1);
 static void func_801E5918(s32 a0, s32 a1, s32 a2);
 static u8  *func_801E59A0(s32 a0);
 static u8  *func_801E59CC(s32 a0);
-static void func_801E61A0(u8 *text, void *data, void *value, s32 x, s32 y);
-static void *func_801E67A8(s32 a0, void *a1, void *a2, s32 a3, s32 arg4);
+static void *func_801E61A0(u8 *text, void *data, u8 *value, s32 x, s32 y);
+static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+static void *func_801E67A8(CfgContext *a0, void *a1, u8 *a2, s32 a3, s32 arg4);
+static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2);
+
+void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+void *func_801E698C(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 
 /** @brief Config menu entry point — delegates to func_801F798C. */
 void func_801E5800(s32 a0) {
@@ -170,7 +190,7 @@ INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E59F8);
  * @param x X position of the panel.
  * @param y Y position of the panel.
  */
-static void func_801E61A0(u8 *text, void *data, void *value, s32 x, s32 y)
+static void *func_801E61A0(u8 *text, void *data, u8 *value, s32 x, s32 y)
 {
     MenuDisplayConfig *s = &g_menuDisplayCfg;
     s32 xoff = x + 10;
@@ -181,19 +201,40 @@ static void func_801E61A0(u8 *text, void *data, void *value, s32 x, s32 y)
         value = func_801F0FEC(data, value, xoff, yoff, text, 7);
     }
 
-    s->iconType = 0x55;
+    s->iconType = ICON_HELP;
     s->iconSubType = 0;
     s->windowBackgroundRect.x = x;
     s->windowBackgroundRect.w = 244;
     s->windowBackgroundRect.y = y;
     s->windowBackgroundRect.h = 22;
 
-    DrawMenuWindow(data, value, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(data, value, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E625C);
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6438);
+static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    u8 *text;
+    s32 width;
+    s32 x;
+    s32 y;
+    MenuDisplayConfig *config;
+
+    y = arg4 + 5;
+    text = func_801E59A0(arg0->unk29 + 50);
+    width = getFirstLineWidth(text);
+    x = arg3 + (284 - width) / 2;
+    arg2 = func_801F0FEC(arg1, arg2, x, y, text, 7);
+    config = &g_menuDisplayCfg;
+    config->iconType = ICON_NONE;
+    config->iconSubType = 0;
+    config->windowBackgroundRect.x = arg3;
+    config->windowBackgroundRect.y = arg4;
+    config->windowBackgroundRect.w = 284;
+    config->windowBackgroundRect.h = 20;
+    arg2 = func_801F5F60(arg1, arg2, g_menuTint[MENU_TINT_NORMAL], 3);
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6538);
 
@@ -210,24 +251,76 @@ INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6538);
  * @param a3 X position for the display panel.
  * @param arg4 Y position for the display panel.
  */
-static void *func_801E67A8(s32 a0, void *a1, void *a2, s32 a3, s32 arg4) {
-    s32 cfg = (s32)&g_menuDisplayCfg;
+static void *func_801E67A8(CfgContext *a0, void *a1, u8 *a2, s32 a3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-    *(u8 *)(cfg + 0x10) = 0;
-    *(u8 *)(cfg + 0x11) = 0;
-    *(s16 *)(cfg + 0) = a3;
-    *(s16 *)(cfg + 4) = 0x11C;
-    *(s16 *)(cfg + 6) = 0x25;
-    *(s16 *)(cfg + 2) = arg4;
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = a3;
+    cfg->windowBackgroundRect.w = 284;
+    cfg->windowBackgroundRect.h = 37;
+    cfg->windowBackgroundRect.y = arg4;
     return DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6804);
+static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    u8 *text;
+    s32 offset;
+    MenuDisplayConfig *config;
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E68E4);
+    text = func_801E59A0(64);
+    offset = getTextSize(text) & 0xFFFF;
+    offset = 284 - offset;
+    arg2 = func_801F0FEC(arg1, arg2, arg3 + offset / 2, arg4 + 5, text, 7);
+    config = &g_menuDisplayCfg;
+    config->iconType = ICON_NONE;
+    config->iconSubType = 0;
+    config->windowBackgroundRect.x = arg3;
+    config->windowBackgroundRect.y = arg4;
+    config->windowBackgroundRect.w = 284;
+    config->windowBackgroundRect.h = 20;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
+
+static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    s32 y;
+
+    // Computing y first preserves the original register allocation.
+    y = arg4 + 27;
+    arg2 = func_801E6438(arg0, arg1, arg2, arg3, y);
+    y = arg4 + 47;
+    arg2 = func_801E6538(arg0, arg1, arg2, arg3, y);
+    y = arg4 + 158;
+    arg2 = func_801E67A8(arg0, arg1, arg2, arg3, y);
+    y = arg4 + 195;
+    return func_801E6804(arg0, arg1, arg2, arg3, y);
+}
 
 INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E698C);
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6D34);
+static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2) {
+    void *packet;
+    s32 offset;
+    s32 x;
+    s32 y;
+
+    func_801F1AFC();
+    setMenuBrightness(arg0->unk24);
+    packet = getDisplayListHead();
+    if (arg0->unk26 < ONE) {
+        offset = g_menuEasingTable[arg0->unk26 / 64];
+        offset = offset * 150 / ONE;
+        x = offset + 75;
+        arg2 = func_801E68E4(arg0, arg1, arg2, x, 0);
+    }
+    // Computing y first preserves the original register allocation.
+    y = 31;
+    arg2 = func_801E698C(arg0, arg1, arg2, 24, y);
+    y = 6;
+    arg2 = func_801E61A0(arg0->unk20, arg1, arg2, 24, y);
+    func_801F1B10();
+    storeGpuPacket(packet);
+    return arg2;
+}
 
 INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6E58);
