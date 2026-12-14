@@ -514,7 +514,24 @@ void func_800BE1A8(SlotEntry *input, s32 marker, s32 threshold) {
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE284);
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE3D0);
+void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1) {
+    VECTOR pos;
+    SVECTOR rot;
+    SVECTOR delta;
+    SVECTOR temp;
+
+    pos = arg0->position;
+    temp = arg1->unk1C;
+    temp.vy = arg0->unk1C.vy;
+    delta.vx = temp.vx - arg0->unk1C.vx;
+    delta.vy = temp.vy - arg0->unk1C.vy;
+    delta.vz = temp.vz - arg0->unk1C.vz;
+    rot.vx = ratan2(-delta.vy, SquareRoot0(delta.vz * delta.vz + delta.vx * delta.vx));
+    rot.vy = ratan2(delta.vx, delta.vz);
+    rot.vz = 0;
+    pos.vy -= 200;
+    func_800AC0A0(21, &pos, &rot, 0);
+}
 
 /**
  * @brief Linearly interpolate between two 3D vectors.
