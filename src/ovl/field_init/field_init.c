@@ -1,4 +1,5 @@
 #include "common.h"
+#include "memlayout.h"
 #include "cd.h"
 #include "battle.h"
 #include "main.h"
@@ -8,6 +9,7 @@
 #include "field_init_font.h"
 #include "input/gamepad.h"
 #include "psxsdk/libapi.h"
+#include "psxsdk/libmcx.h"
 #include "imgtoc.h"
 #include "cpu.h"
 
@@ -66,8 +68,8 @@ void loadKernel(void) {
         g_battleConfig.obtainedGf[i] = GF_NONE;
     }
 
-    cdReadSync(g_kernelFileDesc.sector, g_kernelFileDesc.size, 0x801A0000, 0);
-    memcopy((u8 *)0x801A0000, &g_kernel, g_kernelFileDesc.size);
+    cdReadSync(g_kernelFileDesc.sector, g_kernelFileDesc.size, LOAD_BUFFER_ADDR, 0);
+    memcopy((u8 *)LOAD_BUFFER_ADDR, &g_kernel, g_kernelFileDesc.size);
 }
 
 /**
@@ -123,11 +125,8 @@ void func_800980D0(void) {
     }
 }
 
-/**
- * @brief Wrapper that calls func_8004DF84 (memory card initialization).
- */
 void func_800982B8(void) {
-    func_8004DF84();
+    McxStartCom();
 }
 
 /**

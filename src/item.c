@@ -32,7 +32,7 @@ s32 modifyItemQuantity(s32 a0, s32 a1) {
     u8 *ptr;
     u8 val;
 
-    if (a0 < 0x4D) {
+    if (a0 < TRIPLE_TRIAD_FIRST_RARE_CARD) {
         ptr = &base->cards[a0];
         if (a1 == 0xF0) {
             val = *ptr;
@@ -50,7 +50,7 @@ s32 modifyItemQuantity(s32 a0, s32 a1) {
             }
         }
     } else {
-        base->cardLocations[a0 - 0x4D] = (u8)a1;
+        base->cardLocations[a0 - TRIPLE_TRIAD_FIRST_RARE_CARD] = (u8)a1;
     }
     return 0;
 }
@@ -67,10 +67,10 @@ s32 modifyItemQuantity(s32 a0, s32 a1) {
  */
 s32 markItemPresent(s32 a0) {
     TripleTriadData *base = getTripleTriadData();
-    if (a0 < 0x4D) {
+    if (a0 < TRIPLE_TRIAD_FIRST_RARE_CARD) {
         base->cards[a0] |= CARD_FLAG_80;
     } else {
-        s32 idx = a0 - 0x4D;
+        s32 idx = a0 - TRIPLE_TRIAD_FIRST_RARE_CARD;
         s32 byte_idx = idx / 8;
         base->rareCards[byte_idx] |= 1 << (idx % 8);
     }
@@ -115,12 +115,12 @@ u8 *func_80023A54(s32 itemId) {
 s32 isItemPresent(s32 a0) {
     TripleTriadData *base = getTripleTriadData();
     s32 byte_idx;
-    if (a0 < 0x4D) {
+    if (a0 < TRIPLE_TRIAD_FIRST_RARE_CARD) {
         if (base->cards[a0] & CARD_FLAG_80) {
             return 1;
         }
     } else {
-        a0 -= 0x4D;
+        a0 -= TRIPLE_TRIAD_FIRST_RARE_CARD;
         byte_idx = a0 / 8;
         if ((base->rareCards[byte_idx] >> (a0 - byte_idx * 8)) & 1) {
             return 1;
@@ -144,16 +144,16 @@ s32 GetCardCount(s32 card) {
     s32 idx;
     s32 byte_idx;
 
-    if (card < 0x4D) {
+    if (card < TRIPLE_TRIAD_FIRST_RARE_CARD) {
         if (base->cards[card] & CARD_FLAG_80) {
             return base->cards[card] & 0x7F;
         }
         return -1;
     }
-    idx = card - 0x4D;
+    idx = card - TRIPLE_TRIAD_FIRST_RARE_CARD;
     byte_idx = idx / 8;
     if ((base->rareCards[byte_idx] >> (idx % 8)) & 1) {
-        return base->cardLocations[card - 0x4D] == 0xF0;
+        return base->cardLocations[card - TRIPLE_TRIAD_FIRST_RARE_CARD] == 0xF0;
     }
     return -1;
 }
@@ -170,7 +170,7 @@ s32 GetCardCount(s32 card) {
 s32 sumItemQuantities(void) {
     s32 sum = 0;
     s32 i = sum;
-    for (; i < 0x6E; i++) {
+    for (; i < TRIPLE_TRIAD_CARD_COUNT; i++) {
         s32 result = GetCardCount(i);
         if (result > 0) {
             sum += result;
@@ -191,8 +191,8 @@ s32 sumItemQuantities(void) {
  */
 s32 getKeyItemValue(s32 a0) {
     TripleTriadData *base = getTripleTriadData();
-    if (a0 >= 0x4D) {
-        return base->cardLocations[a0 - 0x4D];
+    if (a0 >= TRIPLE_TRIAD_FIRST_RARE_CARD) {
+        return base->cardLocations[a0 - TRIPLE_TRIAD_FIRST_RARE_CARD];
     }
     return 0;
 }
@@ -224,23 +224,23 @@ s32 func_80023C48(void) {
     TripleTriadData *base = getTripleTriadData();
     s32 i;
 
-    if (*(u32 *)&base->rareCards[2] & 0x01000000) {
+    if (base->unk70 & TRIPLE_TRIAD_FLAG_01000000) {
         return 1;
     }
 
-    for (i = 0; i < 0x4D; i++) {
+    for (i = 0; i < TRIPLE_TRIAD_COMMON_CARD_COUNT; i++) {
         if (!(base->cards[i] & CARD_FLAG_80)) {
             return 0;
         }
     }
 
-    for (i = 0; i < 0x21; i++) {
+    for (i = 0; i < TRIPLE_TRIAD_RARE_CARD_COUNT; i++) {
         if (!((base->rareCards[i / 8] >> (i & 7)) & 1)) {
             return 0;
         }
     }
 
-    *(u32 *)&base->rareCards[2] |= 0x01000000;
+    base->unk70 |= TRIPLE_TRIAD_FLAG_01000000;
     return 1;
 }
 

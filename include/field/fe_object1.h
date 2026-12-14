@@ -30,11 +30,11 @@ extern POLY_F3 *D_800D5EC8[2];
 extern DR_TPAGE *D_800D5EB8[2];
 
 /** @brief Field-VM command tables selected by @c FieldInfo::unk0D. */
-extern u8 D_800C30DC[];
-extern u8 D_800C311C[];
-extern u8 D_800C315C[];
+extern u32 D_800C30DC[];
+extern u32 D_800C311C[];
+extern u32 D_800C315C[];
 /** @brief Shared scratch block handed to @c func_800AA8A0. */
-extern u8 D_800C06A0[];
+extern CdFileDesc D_800C06A0[];
 
 /** @brief 12-byte signed integer 3D position (x, y, z). */
 typedef struct {
@@ -128,32 +128,6 @@ typedef struct {
 typedef struct {
     ParticleBlock slots[1];
 } ParticleSystem;
-
-/**
- * @brief Particle emitter record (one of an array within ParticleSystem).
- *
- * Stride 0x174 bytes. Indexed by emitter id from the start of @c sys.
- * Holds the emitter's spawn-rate counters and the velocity/position
- * jitter ranges used to seed each particle.
- */
-typedef struct {
-    /* 0x000 */ u8 pad000[0x14E];
-    /* 0x14E */ u8 unk14E;          /**< Reset to 0 on each call. */
-    /* 0x14F */ u8 pad14F[0x0B];
-    /* 0x15A */ s16 maxCount;       /**< Cap on simultaneously-active particles. */
-    /* 0x15C */ s16 curCount;       /**< Currently active particle count. */
-    /* 0x15E */ s16 unk15E;         /**< Cleared together with @c curCount by @c func_800A3018. */
-    /* 0x160 */ s16 unk160;         /**< Velocity-Z bias (added * 32). */
-    /* 0x162 */ s16 unk162;         /**< Velocity-Z jitter half-range. */
-    /* 0x164 */ s16 unk164;         /**< unk16 jitter half-range. */
-    /* 0x166 */ s16 unk166;         /**< Position-X jitter (* 256). */
-    /* 0x168 */ s16 unk168;         /**< Position-Y jitter (* 256). */
-    /* 0x16A */ u16 unk16A;         /**< Position-Z jitter (low 7 bits). */
-    /* 0x16C */ s16 unk16C;         /**< Velocity-X jitter half-range. */
-    /* 0x16E */ s16 unk16E;         /**< Velocity-Y jitter half-range. */
-    /* 0x170 */ s16 unk170;         /**< Velocity-Z jitter half-range. */
-    /* 0x172 */ u8 pad172[0x02];
-} Emitter; /* 0x174 = 372 bytes */
 
 /**
  * @brief Particle "view" — overlay struct positioned at @c &sys->slots[slot].
@@ -280,7 +254,6 @@ extern s32  func_800A0E54(s32 start, s32 end, s32 total, s32 progress);
 extern s32  func_800A0EB8(s32 start, s32 end, s32 total, s32 angle);
 extern s32  func_800A0F34(SVECTOR *v, s32 *sxy);
 extern void func_800A0FB8(Vec2s *out, s16 a, s16 b);
-extern int  func_800A19B8();
 /** @brief Draws each active entity's blob shadow as a flat-shaded 8-triangle fan. */
 /**
  * @brief Shape @c func_800A29C0 sees: array of 20-byte items with five
@@ -323,7 +296,7 @@ extern u8 D_80070649;
 /** @brief 64-slot field-engine object table (indexed by object id). */
 extern Model *D_800D6620[];
 /** @brief u16 seed value written into @c Model::field50 at init. */
-extern u16 D_800D60E8;
+extern u16 D_800D60E8[];
 
 /** @brief Scratch sprite rectangle built by @c func_800AA5F8 before a @c MoveImage upload. */
 extern RECT D_800D5ED8;
@@ -347,13 +320,27 @@ extern u8 D_800C3320[];
 extern u8 D_800C3520[];
 extern u8 D_800C6D90;            /**< PRNG counter advanced 13/step by func_800A2EA4 */
 
+extern void func_8004D664(void *p);
 extern void func_8004D684(void *p);
+extern void func_8004D6A4(void *p);
+extern void func_8004D6C4(void *p);
 
 extern void *D_800C71E4;         /**< Buffer handed to @c StoreImage / @c LoadImage; points at @c D_800D3E88 once @c func_800A1BB8 runs. */
 extern s32 D_800C71FC;           /**< Latched result of @c func_800A0F34 from @c func_800A11E0. */
 extern u16 D_800D3E88[];         /**< Saved 256x16 VRAM palette strip, one 16-bit colour per entry. */
-extern u8 D_800D5F50[];
-extern u8 D_800D61A8[];
+typedef struct {
+    /** 0x00 */ s32 tag;
+    /** 0x04 */ u32 size;
+    /** 0x08 */ u8 *src;
+    /** 0x0C */ RECT unkC[6];
+    /** 0x3C */ RECT unk3C[6];
+    /** 0x6C */ s16 unk6C;
+    /** 0x6E */ u8 unk6E;
+    /** 0x6F */ u8 unk6F;
+} SoundBufDesc;
+
+extern SoundBufDesc D_800D5F50[3];
+extern SoundBufDesc D_800D61A8[3];
 extern u8 D_8005F168[];
 
 /**

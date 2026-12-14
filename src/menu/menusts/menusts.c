@@ -11,9 +11,9 @@
 #include "ui/font.h"
 #include "game.h"
 
-/** @brief Look up value from D_801FA3C8 table by dividing input by 64. */
+/** @brief Look up value from g_menuEasingTable table by dividing input by 64. */
 u16 func_801E5800(s32 a0) {
-    return D_801FA3C8[a0 / 64];
+    return g_menuEasingTable[a0 / 64];
 }
 
 /**
@@ -203,10 +203,10 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
             *(u8 *)((s32)cfgPtr + 0x10) = 0xD0;
         }
         cfgPtr->iconSubType = 0;
-        cfgPtr->x = x;
-        cfgPtr->y = y;
-        cfgPtr->w = 0x82;
-        cfgPtr->h = 0x38;
+        cfgPtr->windowBackgroundRect.x = x;
+        cfgPtr->windowBackgroundRect.y = y;
+        cfgPtr->windowBackgroundRect.w = 130;
+        cfgPtr->windowBackgroundRect.h = 56;
         ot = DrawMenuWindow(displayList, ot, mode, g_menuTint[MENU_TINT_NORMAL]);
     }
 

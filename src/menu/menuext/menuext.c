@@ -5,6 +5,7 @@
 #include "menumain2.h"
 #include "menumain2b.h"
 #include "character.h"
+#include "game.h"
 #include "menuext.h"
 #include "gamestate.h"
 #include "item.h"
@@ -374,8 +375,8 @@ void func_801E60C4(s32 card) {
 }
 
 /** @brief Call addItemToInventory then func_800370AC with same argument. */
-void func_801E60E4(s32 a0) {
-    addItemToInventory(a0);
+void func_801E60E4(s32 a0, s32 a1) {
+    addItemToInventory(a0, a1);
     func_800370AC(a0);
 }
 
@@ -540,7 +541,7 @@ __asm__(".globl func_801E7D88\nfunc_801E7D88:\n\t.word 0x27BDFF50\n\t.word 0xAFB
  * @param a3 X position for the display configuration
  * @param arg5 Y position for the display configuration
  */
-void func_801E7E38(u8 *a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
+void func_801E7E38(u8 *a0, void *a1, void *a2, s32 a3, s32 arg5) {
     s32 cfg = (s32)&g_menuDisplayCfg;
     *(u8 *)(cfg + 0x10) = 0x55;
     *(u8 *)(cfg + 0x11) = 0;
@@ -588,7 +589,7 @@ extern u8 *getMagicNamePtr(s32 magicId);
  * @param y          Panel Y position (5th arg, on stack).
  * @return           Final OT cursor position from DrawMenuWindow.
  */
-s32 func_801E7EB4(ExtMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *func_801E7EB4(ExtMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
     if (ctx->state < 0xFF) {
@@ -623,10 +624,10 @@ s32 func_801E7EB4(ExtMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
 
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->w = 0xA8;
-    cfg->h = 0x28;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 168;
+    cfg->windowBackgroundRect.h = 40;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 

@@ -5,6 +5,7 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
 #include "menumain3.h"
 #include "menushop.h"
 #include "game.h"
@@ -13,6 +14,7 @@
 #include "snd_sfx.h"
 #include "btl_anim.h"
 #include "btl_anim_packet.h"
+#include "battle_results/number.h"
 #include "kernel.h"
 
 #define SHOP_ITEM_COUNT 16
@@ -101,7 +103,7 @@ static u8* func_801E58A0(ShopMenuState*, ShopAction, s32);
 static s32 func_801E5904(s32);
 static void func_801E5930(s32, s32, ShopMenuState*);
 static s32 func_801E59D8(s16*, s16*, s32);
-static s32 func_801E5A8C(s32, s32, s32, s32, s32, s16*, s32);
+static void *func_801E5A8C(void *, void *, s32, s32, s32, s16*, s32);
 static void func_801E5BA4(s32, s32);
 static void func_801E5DBC(void);
 static void func_801E5E88(u8);
@@ -110,16 +112,16 @@ static void func_801E6A68(s32);
 static void func_801E6ACC(void);
 static void func_801E6C3C(s32);
 static void func_801E6D54(s32);
-static s32 func_801E6E0C(s32, s32, s32, s32);
-static s32 func_801E6EB0(s32, s32, s32, s32, s32);
-static s32 func_801E6F60(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E6FD8(s32, s32, s32, s32, s32);
-static s32 func_801E722C(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E7374(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E7508(ShopMenuState*, s32, s32, s32, s32);
-static s32 func_801E7628(ShopMenuState*, s32, s32, s32, s32);
-static void func_801E791C(u8*, s32, s32, s32, s32);
-static s32 func_801E79D4(ShopMenuState*, s32, s32);
+static void *func_801E6E0C(void *, void *, s32, s32);
+static void *func_801E6EB0(void *, void *, s32, s32, s32);
+static void *func_801E6F60(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E6FD8(void *, void *, s32, s32, s32);
+static void *func_801E722C(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E7374(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E7508(ShopMenuState*, void *, void *, s32, s32);
+static void *func_801E7628(ShopMenuState*, void *, void *, s32, s32);
+static void func_801E791C(u8*, void *, void *, s32, s32);
+static void *func_801E79D4(ShopMenuState*, void *, void *);
 static void func_801E7B9C(s32);
 static void func_801E7C8C(s32);
 static s32 func_801E7E4C(s32);
@@ -231,7 +233,7 @@ static void func_801E5930(s32 cursorRenderMode, s32 index, ShopMenuState *s) {
     y = (index % 8) * 13 + 82;
 
     val = s->menuTransitionProgress;
-    x = D_801FA3C8[(val < 0 ? -val : val) / 64];
+    x = g_menuEasingTable[(val < 0 ? -val : val) / 64];
     x = (x * 360) / 4096;
     x += 35;
 
@@ -300,7 +302,7 @@ static s32 func_801E59D8(s16 *stringCodes, s16 *xOffsets, s32 arg2) {
  * @param stringMask Bitmask indicating which strings should be rendered in white.
  * @return Updated value of the second callback parameter.
  */
-static s32 func_801E5A8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 *stringCodes, s32 stringMask) {
+static void *func_801E5A8C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s16 *stringCodes, s32 stringMask) {
     s16 xOffsets[36];
     s32 i;
     s32 count;
@@ -1053,12 +1055,12 @@ static void func_801E6D54(s32 shopId) {
     if (shopId != 21) {
         gs = &g_gameState;
 
-        sum = gs->mainData.fieldCDC;
+        sum = gs->mainData.battlesWon;
 
         visited = gs->shops[shopId].visited;
 
-        sum += gs->mainData.fieldCE2;
-        sum += gs->mainData.fieldCE0;
+        sum += gs->mainData.battlesEscaped;
+        sum += gs->mainData.battlesLost;
         sum &= 0xFFFF;
         if (sum == 0) {
             sum = 1;
@@ -1097,14 +1099,14 @@ static void func_801E6D54(s32 shopId) {
  * @param arg3 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E6E0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+static void *func_801E6E0C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     arg1 = func_801E5A8C(arg0, arg1, arg2 + 12, arg3 + 5, 3, D_801E9B64, 0x7);
     g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = arg2;
-    g_menuDisplayCfg.y = arg3;
-    g_menuDisplayCfg.w = 336;
-    g_menuDisplayCfg.h = 21;
+    g_menuDisplayCfg.windowBackgroundRect.x = arg2;
+    g_menuDisplayCfg.windowBackgroundRect.y = arg3;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.h = 21;
     return DrawMenuWindow(arg0, arg1, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -1124,7 +1126,7 @@ static s32 func_801E6E0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  * 
  * @note Identical to func_801E8AB0, except for the Y offset.
  */
-static s32 func_801E6EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E6EB0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 buffer[128];
     s32 msg;
     s32 x;
@@ -1134,8 +1136,8 @@ static s32 func_801E6EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     msg = ((s32 *)(g_menuDisplayCfg.dataPtr))[arg2];
     if (msg != 0) {
         xOffset = arg4 + 10;
-        x = g_menuDisplayCfg.x + xOffset;
-        y = g_menuDisplayCfg.y + 5;
+        x = g_menuDisplayCfg.windowBackgroundRect.x + xOffset;
+        y = g_menuDisplayCfg.windowBackgroundRect.y + 5;
         decodeMessage(msg, buffer, -1);
         arg1 = func_801F0FEC(arg0, arg1, x, y, buffer, DIALOG_COLOR_WHITE);
     }
@@ -1156,16 +1158,16 @@ static s32 func_801E6EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param a4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E6F60(ShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
+static void *func_801E6F60(ShopMenuState *s, void *a1, void *a2, s32 a3, s32 a4) {
     g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = a3;
-    g_menuDisplayCfg.w = 324;
-    g_menuDisplayCfg.h = 20;
+    g_menuDisplayCfg.windowBackgroundRect.x = a3;
+    g_menuDisplayCfg.windowBackgroundRect.w = 324;
+    g_menuDisplayCfg.windowBackgroundRect.h = 20;
     g_menuDisplayCfg.columnCount = 1;
     g_menuDisplayCfg.pageStart = 0;
     g_menuDisplayCfg.pageEnd = 1;
-    g_menuDisplayCfg.y = a4;
+    g_menuDisplayCfg.windowBackgroundRect.y = a4;
     g_menuDisplayCfg.scrollOffset = s->scrollOffset;
     g_menuDisplayCfg.dataPtr = (s32)&s->itemDesc;
     return func_801EFBB4(a1, a2, func_801E6EB0);
@@ -1185,7 +1187,7 @@ static s32 func_801E6F60(ShopMenuState *s, s32 a1, s32 a2, s32 a3, s32 a4) {
  * @param arg4 X position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E6FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E6FD8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     ShopMenuState *s;
     s32 itemId;
@@ -1197,8 +1199,8 @@ static s32 func_801E6FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     cfg = &g_menuDisplayCfg;
     shopItemIdx = arg2 * 8 + arg3;
-    xBase = cfg->x + arg4;
-    yBase = cfg->y + arg3 * 13;
+    xBase = cfg->windowBackgroundRect.x + arg4;
+    yBase = cfg->windowBackgroundRect.y + arg3 * 13;
 
     s = (ShopMenuState *)cfg->dataPtr;
     itemId = func_801E5800(s, s->shopAction, shopItemIdx);
@@ -1267,7 +1269,7 @@ static s32 func_801E6FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E722C(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     s32 color;
 
@@ -1277,7 +1279,7 @@ static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
     if (s->shopAction == SHOP_BUY) {
         s32 x;
         s32 y;
-        s32 result;
+        void *result;
         s32 index;
 
         x = arg3 + 8;
@@ -1295,10 +1297,10 @@ static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
 
     cfg->iconType = ICON_INFO;
     cfg->iconSubType = 0;
-    cfg->x = arg3;
-    cfg->w = 80;
-    cfg->y = arg4;
-    cfg->h = 119;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.w = 80;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.h = 119;
 
     return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -1318,14 +1320,14 @@ static s32 func_801E722C(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E7374(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E7374(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     g_menuDisplayCfg.iconType = ICON_ITEM;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = arg3;
-    g_menuDisplayCfg.w = 256;
-    g_menuDisplayCfg.h = 119;
+    g_menuDisplayCfg.windowBackgroundRect.x = arg3;
+    g_menuDisplayCfg.windowBackgroundRect.w = 256;
+    g_menuDisplayCfg.windowBackgroundRect.h = 119;
     g_menuDisplayCfg.columnCount = 8;
-    g_menuDisplayCfg.y = arg4;
+    g_menuDisplayCfg.windowBackgroundRect.y = arg4;
     g_menuDisplayCfg.pageStart = s->pageStart;
     g_menuDisplayCfg.pageEnd = s->pageEnd;
     g_menuDisplayCfg.scrollOffset = s->scrollOffset;
@@ -1358,7 +1360,7 @@ static s32 func_801E7374(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E7508(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E7508(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 x;
     s32 y;
 
@@ -1375,10 +1377,10 @@ static s32 func_801E7508(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
 
     g_menuDisplayCfg.iconType = ICON_INFO;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = arg3;
-    g_menuDisplayCfg.w = 336;
-    g_menuDisplayCfg.y = arg4;
-    g_menuDisplayCfg.h = 23;
+    g_menuDisplayCfg.windowBackgroundRect.x = arg3;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.y = arg4;
+    g_menuDisplayCfg.windowBackgroundRect.h = 23;
 
     return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -1398,7 +1400,7 @@ static s32 func_801E7508(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second callback parameter.
  */
-static s32 func_801E7628(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void *func_801E7628(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 x;
     s32 y;
     s32 index;
@@ -1435,11 +1437,11 @@ static s32 func_801E7628(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
     arg2 = drawNumberMenuTint(arg1, arg2, (y << 0x10) | (x & 0xFFFF), price * s->selectedQuantity, color);
 
     cfg->iconType = ICON_PRICE;
-    cfg->w = 104;
+    cfg->windowBackgroundRect.w = 104;
     cfg->iconSubType = 0;
-    cfg->x = arg3;
-    cfg->y = arg4;
-    cfg->h = 66;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.h = 66;
 
     return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -1458,7 +1460,7 @@ static s32 func_801E7628(ShopMenuState *s, s32 arg1, s32 arg2, s32 arg3, s32 arg
  * @param arg4 Y position for the display configuration.
  * @return The updated value of the second parameter.
  */
-s32 func_801E77EC(s32 fieldShopId, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *func_801E77EC(s32 fieldShopId, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
     u8 *name;
     s32 x;
@@ -1495,15 +1497,15 @@ s32 func_801E77EC(s32 fieldShopId, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     cfg->iconType = ICON_NAME;
     cfg->iconSubType = 0;
-    cfg->x = arg3;
-    cfg->y = arg4;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
 
     if (flag != 0) {
-        cfg->w = 336;
-        cfg->h = 20;
+        cfg->windowBackgroundRect.w = 336;
+        cfg->windowBackgroundRect.h = 20;
     } else {
-        cfg->w = 244;
-        cfg->h = 20;
+        cfg->windowBackgroundRect.w = 244;
+        cfg->windowBackgroundRect.h = 20;
     }
 
     arg2 = DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
@@ -1524,7 +1526,7 @@ s32 func_801E77EC(s32 fieldShopId, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * 
  * @note Identical to func_801E95DC, except for the panel width and height.
  */
-static void func_801E791C(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+static void func_801E791C(u8 *msg, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg;
 
     cfg = &g_menuDisplayCfg;
@@ -1534,10 +1536,10 @@ static void func_801E791C(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
-    cfg->x = arg3;
-    cfg->w = 218;
-    cfg->y = arg4;
-    cfg->h = 21;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.w = 218;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.h = 21;
     DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -1558,8 +1560,8 @@ static void func_801E791C(u8 *msg, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  * @param arg2 Current render cursor.
  * @return The updated render cursor after drawing the menu frame.
  */
-static s32 func_801E79D4(ShopMenuState *s, s32 arg1, s32 arg2) {
-    s32 pkt;
+static void *func_801E79D4(ShopMenuState *s, void *arg1, void *arg2) {
+    void *pkt;
     s32 x;
     s32 y;
     s32 val;
@@ -1567,7 +1569,7 @@ static s32 func_801E79D4(ShopMenuState *s, s32 arg1, s32 arg2) {
     pkt = getDisplayListHead();
 
     val = s->menuTransitionProgress;
-    val = D_801FA3C8[(val < 0 ? -val : val) / 64];
+    val = g_menuEasingTable[(val < 0 ? -val : val) / 64];
 
     func_801F1AFC();
     setMenuBrightness(s->menuColorIntensity);
@@ -1620,9 +1622,9 @@ void func_801E7B9C(s32 arg0) {
     ShopMenuState *s;
 
     s = func_801F179C(func_801E5E90, func_801E79D4);
-    func_801F1D2C(0, "shop.bin", (s32)D_801EA170);
-    func_801F1D2C(0, "price.bin", (s32)D_801EA3F0);
-    func_801F1D2C(0, "mitem.bin", (s32)D_801EA70C);
+    func_801F1D2C(NULL, "shop.bin", D_801EA170);
+    func_801F1D2C(NULL, "price.bin", D_801EA3F0);
+    func_801F1D2C(NULL, "mitem.bin", D_801EA70C);
     if (s != NULL) {
         s->itemSlots = g_gameState.mainData.itemSlots;
         s->menuTransitionProgress = 4096;

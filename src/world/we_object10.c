@@ -89,7 +89,7 @@ s32 func_800BD754(s32 target) {
  * @return Scaled @p amount.
  */
 s32 func_800BD7A4(s32 unused, s32 amount) {
-    u8 type = D_800C4D64->type;
+    u8 type = D_800C4D64->groundType;
     if (type == 0x1C) {
         amount >>= 1;
     } else if (type == 0x1B || type == 8) {
@@ -122,7 +122,45 @@ s32 func_800BD7E4(s32 charIdx) {
     return 0;
 }
 
-__asm__(".globl func_800BD82C\nfunc_800BD82C:\n\t.word 0x8FA30010\n\t.word 0x8FA20014\n\t.word 0x10A00018\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x8C4E0008\n\t.word 0x8C4F000C\n\t.word 0xACAC0000\n\t.word 0xACAD0004\n\t.word 0xACAE0008\n\t.word 0xACAF000C\n\t.word 0x10600009\n\t.word 0x00000000\n\t.word 0x886C0003\n\t.word 0x986C0000\n\t.word 0x886D0007\n\t.word 0x986D0004\n\t.word 0xA8AC0017\n\t.word 0xB8AC0014\n\t.word 0xA8AD001B\n\t.word 0xB8AD0018\n\t.word 0x04E00002\n\t.word 0xA0A60010\n\t.word 0xA0A70011\n\t.word 0x00003821\n\t.word 0x00E04021\n\t.word 0x240A00FF\n\t.word 0x28C90040\n\t.word 0x240BFFFF\n\t.word 0x00871821\n\t.word 0x90620006\n\t.word 0x00000000\n\t.word 0x144A000D\n\t.word 0x00000000\n\t.word 0x11200006\n\t.word 0xA0660006\n\t.word 0x10A00002\n\t.word 0x00000000\n\t.word 0xA0A80012\n\t.word 0x03E00008\n\t.word 0x24020001\n\t.word 0x10A00002\n\t.word 0x00000000\n\t.word 0xA0AB0012\n\t.word 0x03E00008\n\t.word 0x00001021\n\t.word 0x2C420040\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x25080001\n\t.word 0x24E70001\n\t.word 0x28E20040\n\t.word 0x1440FFE9\n\t.word 0x00871821\n\t.word 0x03E00008\n\t.word 0x2402FFFF\n");
+======
+s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 flag, SVECTOR *rot, VECTOR *trans) {
+    s32 i;
+    s32 count;
+
+    if (slot != NULL) {
+        if (trans != NULL) {
+            slot->position = *trans;
+        }
+        if (rot != NULL) {
+            slot->vec = *rot;
+        }
+        slot->marker = marker;
+        if (flag >= 0) {
+            slot->unk11 = flag;
+        }
+    }
+
+    for (i = 0, count = 0; i < OBJ_SLOT_COUNT; i++) {
+        if (worldObjList->ids[i] == OBJ_LIST_END) {
+            worldObjList->ids[i] = marker;
+            if (marker < FIRST_OBJ_ID) {
+                if (slot != NULL) {
+                    slot->lookupIdx = count;
+                }
+                return 1;
+            }
+            if (slot != NULL) {
+                slot->lookupIdx = -1;
+            }
+            return 0;
+        }
+        if (worldObjList->ids[i] < FIRST_OBJ_ID) {
+            count++;
+        }
+    }
+
+    return -1;
+}
 
 /**
  * @brief Copy 10 flag bytes from D_800780D8 to destination struct.
@@ -201,7 +239,7 @@ s32 func_800BDA08(void) {
     s32 v;
     s32 *p;
 
-    if (D_800C4D64->type != D_800C4D74->type) {
+    if (D_800C4D64->groundType != D_800C4D74->groundType) {
         D_800C5DAC = 0x40;
     }
 
@@ -610,8 +648,8 @@ s32 func_800BE63C(s32 reset) {
  *
  * @param group Transform-entry group container.
  */
-void func_800BE69C(XformGroup *group) {
-    XformEntry *entry = group->entries;
+void func_800BE69C(ActorRecord *group) {
+    TrackEntry *entry = group->entries;
     s32 i = 0;
     if (group->count > 0) {
         do {
@@ -647,35 +685,24 @@ __asm__(".globl func_800BE720\nfunc_800BE720:\n\t.word 0x80830002\n\t.word 0x8C8
 s32 func_800BE7FC(WorldObjList *objList, u8 *section) {
     s32 i;
     s32 j;
-    u32 id;
     u32 off;
-    u8 *cur;
-
-    i = 0;
-    cur = objList->header;
-loop:
-    id = cur[sizeof(objList->header)];
-    if (id == OBJ_LIST_END) {
-        goto done;
-    }
-    if (id < FIRST_OBJ_ID) {
-        goto next;
-    }
-    /* skip ids already handled earlier in the list */
-    for (j = 0; j < i; j++) {
-        if (objList->ids[j] == id) {
-            goto next;
+    for (i = 0; i < OBJ_SLOT_COUNT; i++) {
+        if (objList->ids[i] == OBJ_LIST_END) {
+            return;
         }
-    }
-    off = ((u32 *)section)[cur[sizeof(objList->header)] - FIRST_OBJ_ID];
-    func_8009C5FC((s32 *)(section + off));
+        if (objList->ids[i] < FIRST_OBJ_ID) {
+            continue;
+        }
+        /* skip ids already handled earlier in the list */
+        for (j = 0; j < i; j++) {
+            if (objList->ids[j] == objList->ids[i]) {
+                goto next;
+            }
+        }
+        off = ((u32 *)section)[objList->ids[i] - FIRST_OBJ_ID];
+        func_8009C5FC((s32 *)(section + off));
 next:
-    i++;
-    cur++;
-    if (i < OBJ_SLOT_COUNT) {
-        goto loop;
     }
-done:;
 }
 
 
@@ -731,7 +758,7 @@ s32 func_800BE958(void) {
     s32 result = -1;
     ScriptOp *p;
 
-    if (D_800C4D64->flag & 0x8) {
+    if (D_800C4D64->textureFlags & POLYGON_TEXTURE_UNK_08) {
         p = func_800AF004(D_800C9E34, 0);
         if (p != 0) {
             while (1) {

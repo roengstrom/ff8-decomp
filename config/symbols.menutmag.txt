@@ -1,3 +1,4 @@
+GetMenuImageBufferTable = 0x801E5C28; // type:func
 func_801E5C34 = 0x801E5C34; // type:func
 func_801E5D1C = 0x801E5D1C; // type:func
 func_801E5F5C = 0x801E5F5C; // type:func

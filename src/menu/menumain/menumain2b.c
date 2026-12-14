@@ -15,8 +15,10 @@
 #include "numstr.h"
 #include "overlay.h"
 #include "party_stats.h"
+#include "psxsdk/inline_c.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgpu.h"
+#include "psxsdk/libgte.h"
 #include "render.h"
 #include "snd_sfx.h"
 #include "ui/font.h"
@@ -34,28 +36,53 @@ extern u8 D_801F7E0C;
 extern u8 D_801F7F90[];
 extern u8 D_801F8BB8[];
 extern u8 D_801FAB7C;
+extern s32 D_801FABBC;
+extern s32 D_801FABC0;
 extern u8 D_801FABC4[4];
-extern u16 D_801FACE2;
-extern u16 D_801FACE4;
+extern u8 *D_801FACC8;
+extern u8 *D_801FACCC;
+extern u8 *D_801FACD0;
+extern RECT D_801FACD8;
+extern u16 D_801FACDA;
+extern s16 D_801FACE0;
+extern s16 D_801FACE2;
+extern s16 D_801FACE4;
 extern s32 D_801FACE8;
 
 // drawNumberMenuTint belongs to the battle results overlay, which menumain must not include.
 s32 drawNumberMenuTint(s32 ot, s32 sprt, s32 x, s32 value, s32 clut);
 
 static void func_801F2458(MainMenuCtx *ctx);
-static s32 func_801F2FAC(s32, s32);
-static void func_801F39D0(s32, s32, s32, s32, s32, s32);
-static s32 func_801F3FE8(u8 *, s32, s32, s32);
-static s32 func_801F42A4(u8 *, s32, s32, s32);
-static s32 func_801F4744(u8 *, s32);
-static s32 func_801F4A98(s32, s32, s32);
-static void func_801F5490(s32);
+static void *drawMenuClock(MainMenuCtx *s, void *ot, TSPRT *prim, s32 x, s32 y, u32 time, s32 isPlayTime);
+static void *func_801F36E8(void *ot, void *prim, s32 x, s32 y);
+static void *func_801F39D0(s32, s32, s32, s32, s32, s32);
+static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, u32 color);
+static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3);
+static void *func_801F42A4(MainMenuCtx *ctx, void *ot, void *prim, s32 partySlot);
+static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 index);
+static void *func_801F4744(MainMenuCtx *s, void *ot, void *prim);
+static void *func_801F49A4(MainMenuCtx *s, void *ot, void *prim);
+static void *func_801F4A98(MainMenuCtx *s, void *ot, void *prim);
+static void *func_801F4C60(void *ot, TSPRT *prim, u32 value, s32 x, s32 y);
+static void *func_801F4CE8(void *ot, TSPRT *prim, u32 value, s32 x, s32 y);
+static void func_801F5490(MainMenuCtx *ctx);
 static s32 func_801F5B54(s32, s32, s32, s32, s32, u16 *, s32);
 static s32 func_801F5C84(s32, s32, s32, s32, s32, u16 *, u32);
 static s32 func_801F5D5C(s32, DR_AREA *, s32, s32, s32, u16 *, s32, s32);
-static s32 func_801F5E0C(s32, s32, s32, s32, s32, s32, s32);
+static void *func_801F5E0C(void *, void *, s32, s32, s32, s32, s32);
 static s32 func_801F6358(s32, s32, s32, s32, s32);
-static s32 func_801F6B54(s32, s32, s32, s32, s32);
+static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId);
+
+/* Load a value into the GTE's RGBC data register. */
+#define gte_ldrgbc(value) __asm__ volatile (             \
+    "mtc2   %0, $6"                                      \
+    :                                                    \
+    : "r"(value) )
+
+/* Get the value from the GTE's RGB2 data register. */
+#define gte_getrgb2(out) __asm__ volatile (              \
+    "mfc2   %0, $22"                                     \
+    : "=r"(out) )
 
 static void func_801F2458(MainMenuCtx *s) {
     u16 inputRaw;
@@ -194,7 +221,7 @@ restart:
                 s->unk22 = s->party[index];
             }
 
-            if ((val & 0x20 && D_801FABC8[s->unk22].statusFlags & 1) || s->unk22 == 0xFF) {
+            if ((val & 0x20 && g_charMenuInfo[s->unk22].statusFlags & 1) || s->unk22 == 0xFF) {
                *statePtr = 18;
                 break;
             }
@@ -533,9 +560,88 @@ restart:
     }
 }
 
-__asm__(".globl func_801F2FAC\nfunc_801F2FAC:\n\t.word 0x3C028006\n\t.word 0x8C42F134\n\t.word 0x27BDFFB8\n\t.word 0xAFB60038\n\t.word 0x0080B021\n\t.word 0xAFBF0044\n\t.word 0xAFBE0040\n\t.word 0xAFB7003C\n\t.word 0xAFB50034\n\t.word 0xAFB40030\n\t.word 0xAFB3002C\n\t.word 0xAFB20028\n\t.word 0xAFB10024\n\t.word 0xAFB00020\n\t.word 0x84420004\n\t.word 0x00000000\n\t.word 0x28420180\n\t.word 0x14400006\n\t.word 0x00A08021\n\t.word 0x3C028020\n\t.word 0x8451AB28\n\t.word 0x00000000\n\t.word 0x16200003\n\t.word 0x26D60008\n\t.word 0x0807CC8F\n\t.word 0x02001021\n\t.word 0x02C02021\n\t.word 0x0C07C0FA\n\t.word 0x02002821\n\t.word 0x00408021\n\t.word 0x3C028008\n\t.word 0x8C423850\n\t.word 0x02202021\n\t.word 0x0C00B9F1\n\t.word 0xAFA20018\n\t.word 0x3C048020\n\t.word 0x3C028020\n\t.word 0x8443AB2A\n\t.word 0x24021000\n\t.word 0x00431023\n\t.word 0x000218C0\n\t.word 0x00621823\n\t.word 0x9082AB31\n\t.word 0x00031840\n\t.word 0x00430018\n\t.word 0x2412000C\n\t.word 0x241E0115\n\t.word 0x3C028020\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x2457AB00\n\t.word 0x24630FFF\n\t.word 0x3C028020\n\t.word 0x8C51AB2C\n\t.word 0x00031303\n\t.word 0x12200035\n\t.word 0x02429023\n\t.word 0x3C028020\n\t.word 0x9042AB30\n\t.word 0x00000000\n\t.word 0x10400030\n\t.word 0x00009821\n\t.word 0x92220001\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x24150001\n\t.word 0x24150007\n\t.word 0x92240000\n\t.word 0x0C07DABF\n\t.word 0x00000000\n\t.word 0x0040A021\n\t.word 0x92230000\n\t.word 0x24020006\n\t.word 0x14620014\n\t.word 0x02C02021\n\t.word 0x3C028020\n\t.word 0x9042AB7C\n\t.word 0x00000000\n\t.word 0x10400010\n\t.word 0x02002821\n\t.word 0x0C00B9E9\n\t.word 0x02802021\n\t.word 0x02C02021\n\t.word 0x02002821\n\t.word 0x240600D5\n\t.word 0x03C23821\n\t.word 0x3C028008\n\t.word 0x8C433848\n\t.word 0x26420001\n\t.word 0xAFA20010\n\t.word 0x0C00BFCD\n\t.word 0xAFA30014\n\t.word 0x00408021\n\t.word 0x02C02021\n\t.word 0x02002821\n\t.word 0x03C03021\n\t.word 0x02403821\n\t.word 0xAFB40010\n\t.word 0x0C07C3FB\n\t.word 0xAFB50014\n\t.word 0x00408021\n\t.word 0x2652000E\n\t.word 0x26730001\n\t.word 0x3C028020\n\t.word 0x9042AB30\n\t.word 0x00000000\n\t.word 0x0262102A\n\t.word 0x1440FFD2\n\t.word 0x26310002\n\t.word 0x3C028020\n\t.word 0x9043AB30\n\t.word 0x00000000\n\t.word 0x000310C0\n\t.word 0x00431023\n\t.word 0x3C038020\n\t.word 0x8464AB2A\n\t.word 0x00028840\n\t.word 0x02240018\n\t.word 0x24031000\n\t.word 0x00641823\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00004012\n\t.word 0x01021021\n\t.word 0x04410003\n\t.word 0x00028B03\n\t.word 0x24420FFF\n\t.word 0x00028B03\n\t.word 0x02C02021\n\t.word 0x02002821\n\t.word 0x02E03021\n\t.word 0x2408010E\n\t.word 0x25020002\n\t.word 0x24080006\n\t.word 0xA6E20000\n\t.word 0x25020006\n\t.word 0xA6E20002\n\t.word 0x24020058\n\t.word 0xA6E20004\n\t.word 0x0C07BE00\n\t.word 0xA6F10006\n\t.word 0x2631000A\n\t.word 0x02C02021\n\t.word 0x00402821\n\t.word 0x3C028008\n\t.word 0x24061000\n\t.word 0x8C473848\n\t.word 0x2408010E\n\t.word 0xA6E80000\n\t.word 0x24080006\n\t.word 0x2402005A\n\t.word 0xA2E00010\n\t.word 0xA2E00011\n\t.word 0xA6E80002\n\t.word 0xA6E20004\n\t.word 0x0C07BE6B\n\t.word 0xA6F10006\n\t.word 0x8FA40018\n\t.word 0x0C00B9F1\n\t.word 0x00408021\n\t.word 0x02C02021\n\t.word 0x0C07C0FA\n\t.word 0x02002821\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+DR_AREA *func_801F2FAC(P_TAG *ot, DR_AREA *prim) {
+    u32 oldBrightness;
+    MenuDisplayConfig *cfg;
+    s32 xBase;
+    s32 yBase;
+    s32 x;
+    s32 y;
+    s32 h;
+    s32 i;
+    ST_D_801FAB98 *entry;
+    s32 y1;
+    s32 y2;
+    s32 h1;
+    s32 h2;
+    s32 brightness;
 
-void func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
+    xBase = 270;
+    yBase = 6;
+
+    if (g_activeDrawEnv->clip.w < 384) {
+        return prim;
+    }
+
+    brightness = D_801FAB28;
+    if (brightness == 0) {
+        return prim;
+    }
+
+    ot++;
+    prim = func_801F03E8(ot, prim);
+    oldBrightness = g_menuBrightness;
+    setMenuBrightness(brightness);
+    
+    cfg = &g_menuDisplayCfg;
+    x = 277;
+    y = 12;
+
+    y1 = D_801FAB31;
+    y2 = (ONE - D_801FAB2A) * 14;
+    y -= (y1 * y2) / ONE;
+
+    entry = D_801FAB2C;
+    if (entry != NULL) {
+        for (i = 0; i < D_801FAB30; i++, entry++) {
+            u32 color = (entry->unk1 != 0) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+            u8 *text = func_801F6AFC(entry->unk0);
+            if (entry->unk0 == 6 && D_801FAB7C != 0) {
+                s32 w = getFirstLineWidth(text);
+                prim = drawIcon(ot, prim, 213, x + w, y + 1, g_menuTint[MENU_TINT_NORMAL]);
+            }
+            prim = func_801F0FEC(ot, prim, x, y, text, color);
+            y += 14;
+        }
+    }
+
+    h = D_801FAB30 * 14;
+    h1 = h * D_801FAB2A;
+    h2 = (ONE - D_801FAB2A) * 12;
+    h = (h1 + h2) / ONE;
+
+    cfg->windowBackgroundRect.x = xBase + 2;
+    cfg->windowBackgroundRect.y = yBase + 6;
+    cfg->windowBackgroundRect.w = 88;
+    cfg->windowBackgroundRect.h = h;
+
+    prim = func_801EF800(ot, prim, cfg);
+    h += 10;
+
+    cfg->iconType = 0;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = xBase;
+    cfg->windowBackgroundRect.y = yBase;
+    cfg->windowBackgroundRect.w = 90;
+    cfg->windowBackgroundRect.h = h;
+
+    prim = DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    setMenuBrightness(oldBrightness);
+    return func_801F03E8(ot, prim);
+}
+
+void *func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
     u8 buffer[16];
     u8 *ptr;
     u32 seconds;
@@ -577,9 +683,9 @@ void func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
  * The colon is drawn at the menu brightness while @c colonTimer runs and at 2/3
  * of it otherwise, so it blinks once a second; a countdown at 0 keeps it bright.
  *
- * @param ctx The main menu's context.
+ * @param s The main menu's context.
  * @param ot Ordering table.
- * @param pkt Packet cursor.
+ * @param prim Packet cursor.
  * @param x Left edge of the clock icon; the digits follow it.
  * @param y Top of the clock.
  * @param time The play time, divided by 60 (50 on PAL) into minutes, or the
@@ -587,11 +693,86 @@ void func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
  * @param isPlayTime Non-zero for the play time.
  * @return The packet cursor after the clock.
  */
-__asm__(".globl drawMenuClock\ndrawMenuClock:\n\t.word 0x27BDFFA8\n\t.word 0xAFB00030\n\t.word 0x8FB0006C\n\t.word 0xAFB7004C\n\t.word 0x8FB70070\n\t.word 0xAFB60048\n\t.word 0x0080B021\n\t.word 0xAFBE0050\n\t.word 0x00A0F021\n\t.word 0xAFB10034\n\t.word 0x00C08821\n\t.word 0xAFB20038\n\t.word 0x00E09021\n\t.word 0xAFBF0054\n\t.word 0xAFB50044\n\t.word 0xAFB40040\n\t.word 0xAFB3003C\n\t.word 0x12E0000F\n\t.word 0x0200A821\n\t.word 0x0C010CB6\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x3C0251EB\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02A20019\n\t.word 0x00004010\n\t.word 0x0807CD3A\n\t.word 0x00088142\n\t.word 0x3442851F\n\t.word 0x02A20019\n\t.word 0x00004010\n\t.word 0x00088102\n\t.word 0x34048C9F\n\t.word 0x00801021\n\t.word 0x0050102B\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x02002021\n\t.word 0x0080A021\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02820019\n\t.word 0x24060146\n\t.word 0x00004010\n\t.word 0x00088142\n\t.word 0x00101100\n\t.word 0x00501023\n\t.word 0x00021080\n\t.word 0x12E00002\n\t.word 0x0282A023\n\t.word 0x24060142\n\t.word 0x03C02021\n\t.word 0x02202821\n\t.word 0x02403821\n\t.word 0x3C028008\n\t.word 0x8FA80068\n\t.word 0x8C433848\n\t.word 0x240201C2\n\t.word 0xAFA20018\n\t.word 0xAFA80010\n\t.word 0x0C00C03E\n\t.word 0xAFA30014\n\t.word 0x3C0351EB\n\t.word 0x3463851F\n\t.word 0x02030019\n\t.word 0x00408821\n\t.word 0x26520020\n\t.word 0x02002021\n\t.word 0x3C108008\n\t.word 0x3C02801F\n\t.word 0x24427F90\n\t.word 0x92063858\n\t.word 0x00004010\n\t.word 0x00081942\n\t.word 0x00621821\n\t.word 0x90730000\n\t.word 0x0C00BCA5\n\t.word 0x27A50020\n\t.word 0x93A30023\n\t.word 0x92023858\n\t.word 0x00000000\n\t.word 0x14620006\n\t.word 0x27B00023\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0xA3A20023\n\t.word 0x03C02021\n\t.word 0x02202821\n\t.word 0x8FA70068\n\t.word 0x02403021\n\t.word 0xAFB00010\n\t.word 0x0C00B15B\n\t.word 0xAFB30014\n\t.word 0x00408821\n\t.word 0x26520010\n\t.word 0x0C07DABF\n\t.word 0x2404000D\n\t.word 0x8EC30024\n\t.word 0x00000000\n\t.word 0x10600004\n\t.word 0x00408021\n\t.word 0x86C4002C\n\t.word 0x0807CD8C\n\t.word 0x00000000\n\t.word 0x3C025555\n\t.word 0x86C4002C\n\t.word 0x34425556\n\t.word 0x00042040\n\t.word 0x00820018\n\t.word 0x000427C3\n\t.word 0x00004010\n\t.word 0x01042023\n\t.word 0x0C00B9F1\n\t.word 0x00000000\n\t.word 0x16E00007\n\t.word 0x03C02021\n\t.word 0x16A00005\n\t.word 0x00000000\n\t.word 0x86C4002C\n\t.word 0x0C00B9F1\n\t.word 0x00000000\n\t.word 0x03C02021\n\t.word 0x02202821\n\t.word 0x8FA70068\n\t.word 0x02403021\n\t.word 0xAFB00010\n\t.word 0x0C00B15B\n\t.word 0xAFB30014\n\t.word 0x00408821\n\t.word 0x26520008\n\t.word 0x86C4002C\n\t.word 0x0C00B9F1\n\t.word 0x27B00023\n\t.word 0x02802021\n\t.word 0x3C028008\n\t.word 0x90463858\n\t.word 0x0C00BCA5\n\t.word 0x27A50020\n\t.word 0x03C02021\n\t.word 0x02202821\n\t.word 0x8FA70068\n\t.word 0x02403021\n\t.word 0xAFB00010\n\t.word 0x0C00B15B\n\t.word 0xAFB30014\n\t.word 0x8FBF0054\n\t.word 0x8FBE0050\n\t.word 0x8FB7004C\n\t.word 0x8FB60048\n\t.word 0x8FB50044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+static void *drawMenuClock(MainMenuCtx *s, void *ot, TSPRT *prim, s32 x, s32 y, u32 time, s32 isPlayTime) {
+    u8 buffer[16];
+    u8 *ptr;
+    u8 *text;
+    u32 iconId;
+    u32 seconds;
+    u32 color;
+    u32 timeOld;
 
-__asm__(".globl func_801F36E8\nfunc_801F36E8:\n\t.word 0x27BDFFA8\n\t.word 0x3C028008\n\t.word 0xAFB50044\n\t.word 0x90553858\n\t.word 0xAFB3003C\n\t.word 0x00809821\n\t.word 0xAFB10034\n\t.word 0x00A08821\n\t.word 0xAFB20038\n\t.word 0x00C09021\n\t.word 0xAFB60048\n\t.word 0x00E0B021\n\t.word 0xAFB7004C\n\t.word 0x26570030\n\t.word 0xAFBF0050\n\t.word 0xAFB40040\n\t.word 0x0C07DE95\n\t.word 0xAFB00030\n\t.word 0x00408021\n\t.word 0x0600002E\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x24060143\n\t.word 0x02403821\n\t.word 0x3C128008\n\t.word 0x8E423848\n\t.word 0x241401C2\n\t.word 0xAFB60010\n\t.word 0xAFB40018\n\t.word 0x0C00C03E\n\t.word 0xAFA20014\n\t.word 0x00408821\n\t.word 0x2402001F\n\t.word 0x12020016\n\t.word 0x02002021\n\t.word 0x27A50020\n\t.word 0x0C00BCA5\n\t.word 0x02A03021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x27B00022\n\t.word 0x02002021\n\t.word 0x24050002\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02A03021\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x24020007\n\t.word 0xAFB00010\n\t.word 0x0C00B15B\n\t.word 0xAFA20014\n\t.word 0x0807CDFC\n\t.word 0x00408821\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x24060147\n\t.word 0x8E423848\n\t.word 0x02E03821\n\t.word 0xAFB60010\n\t.word 0xAFB40018\n\t.word 0x0C00C03E\n\t.word 0xAFA20014\n\t.word 0x00408821\n\t.word 0x02201021\n\t.word 0x8FBF0050\n\t.word 0x8FB7004C\n\t.word 0x8FB60048\n\t.word 0x8FB50044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+    timeOld = time;
+    if (isPlayTime != 0) {
+        if (GetVideoMode() == MODE_NTSC) {
+            time /= 60;
+        } else {
+            time /= 50;
+        }
+    }
+    time = CLAMP(time, time, 35999);
+    seconds = time;
+    time = seconds / 60;
+    seconds %= 60;
+    iconId = isPlayTime != 0 ? ICON_PLAY : ICON_TIME_YELLOW;
+    prim = drawIconClut(ot, prim, iconId, x, y, g_menuTint[MENU_TINT_NORMAL], 450);
+    x += 32;
+    color = D_801F7F90[time / 100];
+    ptr = &buffer[0];
+    intToDecStringShort(time, ptr, g_numberFormat.digits[0]);
+    ptr = &buffer[3];
+    if (*ptr == g_numberFormat.digits[0]) {
+        *ptr = getMenuString(11)[0];
+    }
+    prim = func_8002C56C(ot, prim, x, y, ptr, color);
+    x += 16;
+    text = func_801F6AFC(13);
+    if (s->colonTimer != 0) {
+        setMenuBrightness(s->brightness);
+    } else {
+        setMenuBrightness((s->brightness * 2) / 3);
+    }
+    if (isPlayTime == 0 && timeOld == 0) {
+        setMenuBrightness(s->brightness);
+    }
+    prim = func_8002C56C(ot, prim, x, y, text, color);
+    x += 8;
+    setMenuBrightness(s->brightness);
+    ptr = &buffer[0];
+    intToDecStringShort(seconds, ptr, g_numberFormat.digits[0]);
+    ptr = &buffer[3];
+    prim = func_8002C56C(ot, prim, x, y, ptr, color);
+    return prim;
+}
 
-__asm__(".globl func_801F3824\nfunc_801F3824:\n\t.word 0x27BDFFB8\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB40038\n\t.word 0x00A0A021\n\t.word 0xAFB00028\n\t.word 0x00C08021\n\t.word 0xAFB5003C\n\t.word 0x00E0A821\n\t.word 0x3C028008\n\t.word 0xAFB1002C\n\t.word 0x90513858\n\t.word 0x8FA40058\n\t.word 0x27A50018\n\t.word 0xAFBF0040\n\t.word 0xAFB20030\n\t.word 0x0C00BC8F\n\t.word 0x02203021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x27B2001A\n\t.word 0x02402021\n\t.word 0x24050007\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02203021\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x02003021\n\t.word 0x02A03821\n\t.word 0x24020007\n\t.word 0xAFB20010\n\t.word 0x0C00B15B\n\t.word 0xAFA20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x2406000B\n\t.word 0x3C028008\n\t.word 0x8C423848\n\t.word 0x26070040\n\t.word 0xAFB50010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x8FBF0040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void *func_801F36E8(void *ot, void *prim, s32 x, s32 y) {
+    u8 buffer[16];
+    s32 digitBase = g_numberFormat.digits[0];
+    s32 x2 = x + 48;
+    s32 val = func_801F7A54();
+    if (val >= 0) {
+        prim = drawIconClut(ot, prim, ICON_SEED, x, y, g_menuTint[MENU_TINT_NORMAL], 450);
+        if (val != 31) {
+            intToDecStringShort(val, &buffer[0], digitBase);
+            replaceLeadingZeros(&buffer[2], 2, digitBase, getMenuString(11)[0]);
+            prim = func_8002C56C(ot, prim, x2, y, &buffer[2], 7);
+        } else {
+            prim = drawIconClut(ot, prim, ICON_A_YELLOW, x2, y, g_menuTint[MENU_TINT_NORMAL], 450);
+        }
+    }
+    return prim;
+}
+
+void *func_801F3824(void *ot, void *prim, s32 x, s32 y, u32 value) {
+    u8 buffer[16];
+    s32 digitBase = g_numberFormat.digits[0];
+    intToDecString(value, &buffer[0], digitBase);
+    replaceLeadingZeros(&buffer[2], 7, digitBase, getMenuString(11)[0]);
+    prim = func_8002C56C(ot, prim, x, y, &buffer[2], 7);
+    x += 64;
+    return drawIcon(ot, prim, 11, x, y, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Draw character name panel with icon.
@@ -600,7 +781,7 @@ __asm__(".globl func_801F3824\nfunc_801F3824:\n\t.word 0x27BDFFB8\n\t.word 0xAFB
  * func_801F0FEC, configures g_menuDisplayCfg (icon 0x55), and draws
  * the panel border via DrawMenuWindow.
  */
-void func_801F38F8(s32 a0, s32 a1, s32 a2) {
+void *func_801F38F8(s32 a0, s32 a1, s32 a2) {
     u8 *ret1;
     s32 ret2;
 
@@ -608,15 +789,15 @@ void func_801F38F8(s32 a0, s32 a1, s32 a2) {
     ret2 = func_801F0FEC(a1, a2, 0x22, 0xF, ret1, 7);
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = 0x18;
-    g_menuDisplayCfg.y = 7;
-    *(s32 *)&g_menuDisplayCfg.w = 0x001900F4; /* w=0xF4, h=0x19 packed */
-    DrawMenuWindow(a1, ret2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 7;
+    setRectWidthHeight(&g_menuDisplayCfg.windowBackgroundRect, 244, 25);
+    return DrawMenuWindow(a1, ret2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /** @brief Render text with explicit parameters (arg-reorder wrapper for func_801F0FEC). */
-void func_801F3994(u8 *text, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F0FEC(a1, a2, a3, a4, text, a5);
+void *func_801F3994(u8 *text, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    return func_801F0FEC(a1, a2, a3, a4, text, a5);
 }
 
 /**
@@ -638,7 +819,7 @@ void func_801F3994(u8 *text, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
  * @param a4  X anchor (passed through to both renderers).
  * @param a5  Color/selection index for the digit pass.
  */
-static void func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
+static void *func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
     u8 buf[16];
     s32 digits = g_numberFormat.digits[0];
     s32 cursor;
@@ -649,19 +830,86 @@ static void func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
     intToDecStringShort(val, buf, digits);
     str = (u8 *)getMenuString(0xB);
     replaceLeadingZeros(buf + 2, 2, digits, str[0]);
-    func_8002C56C(ctx, cursor, y, a4, buf + 2, a5);
+    return func_8002C56C(ctx, cursor, y, a4, buf + 2, a5);
 }
 
-__asm__(".globl func_801F3ABC\nfunc_801F3ABC:\n\t.word 0x27BDFFC8\n\t.word 0xAFB20020\n\t.word 0x8FB20048\n\t.word 0xAFB5002C\n\t.word 0x0080A821\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFB40028\n\t.word 0x8FB4004C\n\t.word 0xAFBF0030\n\t.word 0x0C07DABF\n\t.word 0x24040012\n\t.word 0x02602021\n\t.word 0x02002821\n\t.word 0x02203021\n\t.word 0xAFA20010\n\t.word 0x02403821\n\t.word 0x0C07C3FB\n\t.word 0xAFB40014\n\t.word 0x2631003E\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x00129400\n\t.word 0x3231FFFF\n\t.word 0x02513025\n\t.word 0x02A03821\n\t.word 0x0C00CCB1\n\t.word 0xAFB40010\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
-
-__asm__(".globl func_801F3B64\nfunc_801F3B64:\n\t.word 0x27BDFFA8\n\t.word 0xAFB10034\n\t.word 0x00808821\n\t.word 0xAFB60048\n\t.word 0x00A0B021\n\t.word 0xAFB50044\n\t.word 0x00C0A821\n\t.word 0x02A02021\n\t.word 0xAFB00030\n\t.word 0x8FB00068\n\t.word 0x00E02821\n\t.word 0xAFB3003C\n\t.word 0x8FB3006C\n\t.word 0x3C028008\n\t.word 0xAFB40040\n\t.word 0x8FB40070\n\t.word 0x8C423848\n\t.word 0x24060144\n\t.word 0xAFB7004C\n\t.word 0x27B70021\n\t.word 0xAFBF0050\n\t.word 0xAFB20038\n\t.word 0xAFA20014\n\t.word 0x00141180\n\t.word 0x24420002\n\t.word 0xAFA20018\n\t.word 0x3C028008\n\t.word 0x90523858\n\t.word 0x02003821\n\t.word 0x0C00C03E\n\t.word 0xAFB30010\n\t.word 0x26100014\n\t.word 0x02202021\n\t.word 0x27A50020\n\t.word 0x00408821\n\t.word 0x0C00BCA5\n\t.word 0x02403021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x02E02021\n\t.word 0x24050003\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02403021\n\t.word 0x02A02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02603821\n\t.word 0xAFB70010\n\t.word 0x0C00B15B\n\t.word 0xAFB40014\n\t.word 0x24040010\n\t.word 0x0C07DABF\n\t.word 0x00408821\n\t.word 0x26100021\n\t.word 0x02A02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02603821\n\t.word 0xAFA20010\n\t.word 0x0C00B15B\n\t.word 0xAFB40014\n\t.word 0x26100009\n\t.word 0x02C02021\n\t.word 0x27A50020\n\t.word 0x02403021\n\t.word 0x0C00BCA5\n\t.word 0x00408821\n\t.word 0x27B70021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x02E02021\n\t.word 0x24050003\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02403021\n\t.word 0x02A02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02603821\n\t.word 0xAFB70010\n\t.word 0x0C00B15B\n\t.word 0xAFB40014\n\t.word 0x8FBF0050\n\t.word 0x8FB7004C\n\t.word 0x8FB60048\n\t.word 0x8FB50044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000\n");
-
-void func_801F3CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    arg3 = (s32)drawNumberMenuTint((s32)arg2, (s32)func_801F0FEC((void *)arg2, (void *)arg3, arg4, arg5, func_801F6AFC(0x11), (u32)arg6), (arg5 << 16) | ((arg4 += 0x3E) & 0xFFFF), arg0, arg6);
-    drawNumberMenuTint((s32)arg2, (s32)func_801F0FEC((void *)arg2, (void *)arg3, arg4, arg5, func_801F6AFC(0x10), (u32)arg6), (arg5 << 16) | ((arg4 += 0x30) & 0xFFFF), arg1, arg6);
+======
+void *func_801F3ABC(s32 value, void *ot, SPRT *prim, s32 x, s32 y, u32 color) {
+    u8 *str = func_801F6AFC(18);
+    prim = func_801F0FEC(ot, prim, x, y, str, color);
+    x += 62;
+    return drawNumberMenuTint(ot, prim, (y << 16) | (x & 0xFFFF), value, color);
 }
 
-__asm__(".globl func_801F3DE4\nfunc_801F3DE4:\n\t.word 0x27BDFFB0\n\t.word 0xAFBE0048\n\t.word 0x8FBE0060\n\t.word 0xAFB00028\n\t.word 0x8FB00064\n\t.word 0xAFB5003C\n\t.word 0x8FB50068\n\t.word 0x3C028008\n\t.word 0xAFB30034\n\t.word 0x90533858\n\t.word 0xAFB20030\n\t.word 0x00C09021\n\t.word 0xAFB1002C\n\t.word 0x00E08821\n\t.word 0xAFA40050\n\t.word 0x2404000E\n\t.word 0xAFB70044\n\t.word 0x27B7001A\n\t.word 0xAFBF004C\n\t.word 0xAFB60040\n\t.word 0xAFB40038\n\t.word 0xAFA50054\n\t.word 0x03C0B021\n\t.word 0x0C07DABF\n\t.word 0x0200A021\n\t.word 0x2610FFFD\n\t.word 0x02402021\n\t.word 0x02202821\n\t.word 0x03C03021\n\t.word 0x02003821\n\t.word 0xAFA20010\n\t.word 0x0C00BA37\n\t.word 0xAFB50014\n\t.word 0x27DE0056\n\t.word 0x27A50018\n\t.word 0x02603021\n\t.word 0x8FA40050\n\t.word 0x0C00BC8F\n\t.word 0x00408821\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x02E02021\n\t.word 0x24050007\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02603021\n\t.word 0x02402021\n\t.word 0x02202821\n\t.word 0x03C03021\n\t.word 0x26100002\n\t.word 0x02003821\n\t.word 0xAFB70010\n\t.word 0x0C00B15B\n\t.word 0xAFB50014\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x2406000C\n\t.word 0x27C70040\n\t.word 0x3C118008\n\t.word 0x8E223848\n\t.word 0x27B7001A\n\t.word 0xAFB00010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x2404000F\n\t.word 0x0C07DABF\n\t.word 0x00408021\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x02C03021\n\t.word 0x26870008\n\t.word 0xAFA20010\n\t.word 0x0C00BA37\n\t.word 0xAFB50014\n\t.word 0x26DE0056\n\t.word 0x27A50018\n\t.word 0x02603021\n\t.word 0x8FA40054\n\t.word 0x0C00BC8F\n\t.word 0x00408021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x02E02021\n\t.word 0x24050007\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02603021\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x03C03021\n\t.word 0x2694000A\n\t.word 0x02803821\n\t.word 0xAFB70010\n\t.word 0x0C00B15B\n\t.word 0xAFB50014\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x2406000C\n\t.word 0x8E223848\n\t.word 0x26C70096\n\t.word 0xAFB40010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x8FBF004C\n\t.word 0x8FBE0048\n\t.word 0x8FB70044\n\t.word 0x8FB60040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, u32 color) {
+    u8 buffer[16];
+    u8 *ptr;
+    s32 digitBase;
+    s32 text;
+    digitBase = g_numberFormat.digits[0];
+    prim = drawIconClut(ot, prim, ICON_HP_YELLOW, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+    x += 20;
+    ptr = &buffer[0];
+    intToDecStringShort(value1, ptr, digitBase);
+    ptr = &buffer[1];
+    replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
+    ptr = &buffer[1];
+    prim = func_8002C56C(ot, prim, x, y, ptr, color);
+    text = func_801F6AFC(16);
+    x += 33;
+    prim = func_8002C56C(ot, prim, x, y, text, color);
+    x += 9;
+    ptr = &buffer[0];
+    intToDecStringShort(value2, ptr, digitBase);
+    ptr = &buffer[1];
+    replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
+    ptr = &buffer[1];
+    return func_8002C56C(ot, prim, x, y, ptr, color);
+}
+
+void *func_801F3CE0(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, u32 color) {
+    prim = func_801F0FEC(ot, prim, x, y, func_801F6AFC(17), color);
+    x += 62;
+    prim = drawNumberMenuTint(ot, prim, (y << 0x10) | (x & 0xFFFF), value1, color);
+    prim = func_801F0FEC(ot, prim, x, y, func_801F6AFC(16), color);
+    x += 48;
+    return drawNumberMenuTint(ot, prim, (y << 0x10) | (x & 0xFFFF), value2, color);
+}
+
+void *func_801F3DE4(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, u32 color) {
+    u8 buffer[16];
+    u8 *ptr;
+    s32 digitBase;
+    u8 *text;
+    s32 x2;
+    s32 y2;
+    void *prim2;
+    void *prim3;
+    digitBase = g_numberFormat.digits[0];
+    x2 = x;
+    y2 = y;
+    text = func_801F6AFC(14);
+    y -= 3;
+    prim2 = drawDecodedText(ot, prim, x, y, text, color);
+    x += 86;
+    ptr = &buffer[0];
+    intToDecString(value1, ptr, digitBase);
+    ptr = &buffer[2];
+    replaceLeadingZeros(ptr, 7, digitBase, getMenuString(11)[0]);
+    ptr = &buffer[2];
+    prim = func_8002C56C(ot, prim2, x, y + 2, ptr, color);
+    prim = drawIcon(ot, prim, ICON_LETTER_P, x + 64, y + 2, g_menuTint[MENU_TINT_NORMAL]);
+    text = func_801F6AFC(15);
+    prim3 = drawDecodedText(ot, prim, x2, y2 + 8, text, color);
+    x = x2 + 86;
+    ptr = &buffer[0];
+    intToDecString(value2, ptr, digitBase);
+    ptr = &buffer[2];
+    replaceLeadingZeros(ptr, 7, digitBase, getMenuString(11)[0]);
+    ptr = &buffer[2];
+    prim = func_8002C56C(ot, prim3, x, y2 + 10, ptr, color);
+    return drawIcon(ot, prim, ICON_LETTER_P, x2 + 150, y2 + 10, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Map status flags to display text color.
@@ -684,20 +932,195 @@ s32 func_801F3FB4(s32 a0) {
     return v1;
 }
 
-__asm__(".globl func_801F3FE8\nfunc_801F3FE8:\n\t.word 0x27BDFFB8\n\t.word 0xAFB50034\n\t.word 0x00A0A821\n\t.word 0xAFB20028\n\t.word 0x00C09021\n\t.word 0x00872021\n\t.word 0xAFBE0040\n\t.word 0x3C1E8020\n\t.word 0xAFB60038\n\t.word 0x27D6AB00\n\t.word 0x00071040\n\t.word 0x00471021\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0xAFB3002C\n\t.word 0x00029840\n\t.word 0xAFB7003C\n\t.word 0xAFBF0044\n\t.word 0xAFB40030\n\t.word 0xAFB10024\n\t.word 0xAFB00020\n\t.word 0x90830035\n\t.word 0x240200FF\n\t.word 0x1062002C\n\t.word 0x26770022\n\t.word 0x2674002C\n\t.word 0x00038940\n\t.word 0x3C028020\n\t.word 0x2442ABC8\n\t.word 0x02228821\n\t.word 0x00038080\n\t.word 0x02038021\n\t.word 0x00108080\n\t.word 0x02038023\n\t.word 0x001080C0\n\t.word 0x3C028007\n\t.word 0x24427808\n\t.word 0x9624000E\n\t.word 0x0C07CFED\n\t.word 0x02028021\n\t.word 0x92040008\n\t.word 0x0C008393\n\t.word 0x00408021\n\t.word 0x00402021\n\t.word 0x02A02821\n\t.word 0x02403021\n\t.word 0x24070028\n\t.word 0xAFB40010\n\t.word 0x0C07CE65\n\t.word 0xAFB00014\n\t.word 0x2674002E\n\t.word 0x02A03021\n\t.word 0x00403821\n\t.word 0x86240008\n\t.word 0x8625000A\n\t.word 0x240200A2\n\t.word 0xAFA20010\n\t.word 0xAFB40014\n\t.word 0x0C07CED9\n\t.word 0xAFB00018\n\t.word 0x02A02821\n\t.word 0x00403021\n\t.word 0x9224000C\n\t.word 0x24070072\n\t.word 0xAFB40010\n\t.word 0x0C07CE74\n\t.word 0xAFB00014\n\t.word 0x00409021\n\t.word 0x3C03001A\n\t.word 0x346300E8\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24020052\n\t.word 0xA2C20010\n\t.word 0x24020020\n\t.word 0xA2C00011\n\t.word 0xA7C2AB00\n\t.word 0xA6D70002\n\t.word 0x0C07BE6B\n\t.word 0xAEC30004\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3) {
+    s32 charId = s->party[arg3];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 y = arg3 * 26;
+    s32 y2 = y + 34;
+    s32 width = 232;
+    s32 height = 26;
+    if (charId != 255) {
+        CharMenuInfo *charMenuInfo = &g_charMenuInfo[charId];
+        CharacterData *charData = &g_gameState.chars[charId];
+        u32 color = func_801F3FB4(charMenuInfo->statusFlags);
+        u8 *charName = getCharName(charData->characterId);
+        s32 y3 = y + 44;
+        prim = func_801F3994(charName, ot, prim, 40, y3, color);
+        y3 = y + 46;
+        prim = func_801F3B64(charMenuInfo->currentHp, charMenuInfo->maxHp, ot, prim, 162, y3, color);
+        prim = func_801F39D0(charMenuInfo->currentLevel, ot, prim, 114, y3, color);
+    }
+    cfg->iconType = ICON_STATUS;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = 32;
+    cfg->windowBackgroundRect.y = y2;
 
-__asm__(".globl func_801F4168\nfunc_801F4168:\n\t.word 0x27BDFFC0\n\t.word 0xAFB70034\n\t.word 0x8FB70050\n\t.word 0xAFB5002C\n\t.word 0x8FB50054\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0xAFB40028\n\t.word 0x00C0A021\n\t.word 0xAFB60030\n\t.word 0x00E0B021\n\t.word 0xAFBF0038\n\t.word 0xAFB20020\n\t.word 0x12A00026\n\t.word 0xAFB00018\n\t.word 0x0C07BE36\n\t.word 0x00000000\n\t.word 0x00408821\n\t.word 0x0C00B9D1\n\t.word 0x02802021\n\t.word 0x00408021\n\t.word 0x00109402\n\t.word 0x3210FFFF\n\t.word 0x26100014\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x00108842\n\t.word 0x02D18823\n\t.word 0x2626000A\n\t.word 0x26E70008\n\t.word 0x24020007\n\t.word 0xAFB40010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x02A03021\n\t.word 0x3C028008\n\t.word 0x3C088020\n\t.word 0x2503AB00\n\t.word 0x8C473848\n\t.word 0x8FA20058\n\t.word 0x26520010\n\t.word 0xA0600011\n\t.word 0xA0620010\n\t.word 0xA511AB00\n\t.word 0xA4770002\n\t.word 0xA4700004\n\t.word 0x0C07BE6B\n\t.word 0xA4720006\n\t.word 0x0807D091\n\t.word 0x00000000\n\t.word 0x02201021\n\t.word 0x8FBF0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+    setRectWidthHeight(&cfg->windowBackgroundRect, width, height);
 
-/** @brief Draw ability/status list line (default mode, last param = 0). */
-void func_801F4274(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F4168(a0, a1, a2, a3, a4, a5, 0);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-__asm__(".globl func_801F42A4\nfunc_801F42A4:\n\t.word 0x27BDFFB8\n\t.word 0xAFB50034\n\t.word 0x00A0A821\n\t.word 0xAFB20028\n\t.word 0x00C09021\n\t.word 0x00872021\n\t.word 0xAFBE0040\n\t.word 0x3C1E8020\n\t.word 0xAFB60038\n\t.word 0x27D6AB00\n\t.word 0x00071040\n\t.word 0x00471021\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0xAFB40030\n\t.word 0x0002A080\n\t.word 0xAFB7003C\n\t.word 0xAFBF0044\n\t.word 0xAFB3002C\n\t.word 0xAFB10024\n\t.word 0xAFB00020\n\t.word 0x90830035\n\t.word 0x240200FF\n\t.word 0x10620037\n\t.word 0x26970022\n\t.word 0x2693002C\n\t.word 0x00038940\n\t.word 0x3C028020\n\t.word 0x2442ABC8\n\t.word 0x02228821\n\t.word 0x00038080\n\t.word 0x02038021\n\t.word 0x00108080\n\t.word 0x02038023\n\t.word 0x001080C0\n\t.word 0x3C028007\n\t.word 0x24427808\n\t.word 0x9624000E\n\t.word 0x0C07CFED\n\t.word 0x02028021\n\t.word 0x92040008\n\t.word 0x0C008393\n\t.word 0x00408021\n\t.word 0x00402021\n\t.word 0x02A02821\n\t.word 0x02403021\n\t.word 0x24070028\n\t.word 0xAFB30010\n\t.word 0x0C07CE65\n\t.word 0xAFB00014\n\t.word 0x240300A2\n\t.word 0x2693002E\n\t.word 0x02A03021\n\t.word 0x86240008\n\t.word 0x8625000A\n\t.word 0x00403821\n\t.word 0xAFA30010\n\t.word 0xAFB30014\n\t.word 0x0C07CED9\n\t.word 0xAFB00018\n\t.word 0x02A02821\n\t.word 0x00403021\n\t.word 0x9224000C\n\t.word 0x24070072\n\t.word 0xAFB30010\n\t.word 0x2693003B\n\t.word 0x0C07CE74\n\t.word 0xAFB00014\n\t.word 0x24030062\n\t.word 0x02A03021\n\t.word 0xAFA30010\n\t.word 0x24030007\n\t.word 0xAFB30014\n\t.word 0xAFA30018\n\t.word 0x8E240000\n\t.word 0x8E250004\n\t.word 0x0C07CF79\n\t.word 0x00403821\n\t.word 0x00409021\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24020052\n\t.word 0xA2C20010\n\t.word 0x24020020\n\t.word 0xA2C00011\n\t.word 0xA7C2AB00\n\t.word 0x240200E8\n\t.word 0xA6C20004\n\t.word 0x24020032\n\t.word 0xA6D70002\n\t.word 0x0C07BE6B\n\t.word 0xA6C20006\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void *func_801F4168(void *ot, void *prim, u8 *text, s32 x, s32 y, s32 progress, s32 iconType) {
+    u32 width;
+    u32 height;
+    s32 x2;
+    if (progress == 0) {
+        return prim;
+    }
+    prim = func_801EF8D8(ot, prim);
+    width = getTextSize(text);
+    height = width >> 16;
+    width &= 0xFFFF;
+    width += 20;
+    x2 = x - (width / 2);
+    prim = func_801F0FEC(ot, prim, x2 + 10, y + 8, text, DIALOG_COLOR_WHITE);
+    g_menuDisplayCfg.iconType = iconType;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = x2;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = width;
+    g_menuDisplayCfg.windowBackgroundRect.h = height + 16;
+    return DrawMenuWindow(ot, prim, progress, g_menuTint[MENU_TINT_NORMAL]);
+}
 
-__asm__(".globl func_801F4454\nfunc_801F4454:\n\t.word 0x27BDFFA0\n\t.word 0xAFB1003C\n\t.word 0x8FB10074\n\t.word 0xAFB5004C\n\t.word 0x00C0A821\n\t.word 0xAFB40048\n\t.word 0xAFBF005C\n\t.word 0xAFBE0058\n\t.word 0xAFB70054\n\t.word 0xAFB60050\n\t.word 0xAFB30044\n\t.word 0xAFB20040\n\t.word 0xAFB00038\n\t.word 0xAFA50064\n\t.word 0x00912021\n\t.word 0x90920038\n\t.word 0x240200FF\n\t.word 0x16420003\n\t.word 0x00E0A021\n\t.word 0x0807D1C4\n\t.word 0x02A01021\n\t.word 0x27BE0022\n\t.word 0x00128080\n\t.word 0x02128021\n\t.word 0x00108080\n\t.word 0x02128023\n\t.word 0x001080C0\n\t.word 0x3C028007\n\t.word 0x24427808\n\t.word 0x02028021\n\t.word 0x3C038008\n\t.word 0x00129140\n\t.word 0x3C028020\n\t.word 0x2442ABC8\n\t.word 0x96040096\n\t.word 0x90733858\n\t.word 0x0C07CFED\n\t.word 0x02429021\n\t.word 0x00112FC2\n\t.word 0x02252821\n\t.word 0x00052843\n\t.word 0x00052040\n\t.word 0x02243023\n\t.word 0x00061900\n\t.word 0x00661823\n\t.word 0x000318C0\n\t.word 0x0283A021\n\t.word 0x00852021\n\t.word 0x000420C0\n\t.word 0x26960009\n\t.word 0x8FA80070\n\t.word 0x00408821\n\t.word 0x01044021\n\t.word 0xAFA80070\n\t.word 0x92040008\n\t.word 0x0C008393\n\t.word 0x25170004\n\t.word 0x02A02821\n\t.word 0x02C03021\n\t.word 0x8FA40064\n\t.word 0x02E03821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB10014\n\t.word 0x00402821\n\t.word 0x24060145\n\t.word 0x2687000C\n\t.word 0x00118180\n\t.word 0x3C088008\n\t.word 0x8FA90070\n\t.word 0x8FA40064\n\t.word 0x8D023848\n\t.word 0x26100002\n\t.word 0xAFB00018\n\t.word 0x25370011\n\t.word 0xAFB70010\n\t.word 0x0C00C03E\n\t.word 0xAFA20014\n\t.word 0x0040A821\n\t.word 0x2696001C\n\t.word 0x27A50020\n\t.word 0x9244000C\n\t.word 0x0C00BCA5\n\t.word 0x02603021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x03C02021\n\t.word 0x24050002\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02603021\n\t.word 0x02A02821\n\t.word 0x02C03021\n\t.word 0x8FA40064\n\t.word 0x02E03821\n\t.word 0xAFBE0010\n\t.word 0x0C00B15B\n\t.word 0xAFB10014\n\t.word 0x00402821\n\t.word 0x24060144\n\t.word 0x2687003B\n\t.word 0x3C098008\n\t.word 0x8FA40064\n\t.word 0x8D223848\n\t.word 0x27BE0021\n\t.word 0xAFB70010\n\t.word 0xAFB00018\n\t.word 0x0C00C03E\n\t.word 0xAFA20014\n\t.word 0x0040A821\n\t.word 0x2696004B\n\t.word 0x27A50020\n\t.word 0x86440008\n\t.word 0x0C00BCA5\n\t.word 0x02603021\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x03C02021\n\t.word 0x24050003\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02603021\n\t.word 0x02A02821\n\t.word 0x02C03021\n\t.word 0x8FA40064\n\t.word 0x02E03821\n\t.word 0xAFBE0010\n\t.word 0x0C00B15B\n\t.word 0xAFB10014\n\t.word 0x0040A821\n\t.word 0x2696003B\n\t.word 0x8FA80070\n\t.word 0x9244000D\n\t.word 0x00000000\n\t.word 0x10800014\n\t.word 0x25170019\n\t.word 0x24020003\n\t.word 0xA2A20003\n\t.word 0x24020040\n\t.word 0xA2A20007\n\t.word 0x3C028020\n\t.word 0x8C43ABBC\n\t.word 0x02C41021\n\t.word 0xA6B60008\n\t.word 0xA6B7000A\n\t.word 0xA6A2000C\n\t.word 0xA6B7000E\n\t.word 0xAEA30004\n\t.word 0x8FA90030\n\t.word 0x8FA80064\n\t.word 0x00150A00\n\t.word 0x89090002\n\t.word 0xA9010002\n\t.word 0xAAA90002\n\t.word 0x26B50010\n\t.word 0x24020003\n\t.word 0xA2A20003\n\t.word 0x24020040\n\t.word 0xA2A20007\n\t.word 0x02C41021\n\t.word 0xA6A20008\n\t.word 0x3C028020\n\t.word 0x8C43ABC0\n\t.word 0x2682006B\n\t.word 0xA6B7000A\n\t.word 0xA6A2000C\n\t.word 0xA6B7000E\n\t.word 0xAEA30004\n\t.word 0x8FA90034\n\t.word 0x8FA80064\n\t.word 0x00150A00\n\t.word 0x89090002\n\t.word 0xA9010002\n\t.word 0xAAA90002\n\t.word 0x26A20010\n\t.word 0x8FBF005C\n\t.word 0x8FBE0058\n\t.word 0x8FB70054\n\t.word 0x8FB60050\n\t.word 0x8FB5004C\n\t.word 0x8FB40048\n\t.word 0x8FB30044\n\t.word 0x8FB20040\n\t.word 0x8FB1003C\n\t.word 0x8FB00038\n\t.word 0x27BD0060\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+/** @brief Draw ability/status list line (default mode, last param = 0). */
+void *func_801F4274(void *ot, void *prim, u8 *text, s32 x, s32 y, s32 progress) {
+    return func_801F4168(ot, prim, text, x, y, progress, 0);
+}
 
-__asm__(".globl func_801F4744\nfunc_801F4744:\n\t.word 0x27BDFFC8\n\t.word 0xAFB40028\n\t.word 0x0080A021\n\t.word 0xAFB5002C\n\t.word 0x00A0A821\n\t.word 0x24021000\n\t.word 0xAFBF0030\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x8683002C\n\t.word 0x3C084000\n\t.word 0x350800EC\n\t.word 0x00431823\n\t.word 0x3C028020\n\t.word 0x2453AB00\n\t.word 0x48883000\n\t.word 0x48834000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A780010\n\t.word 0x4804B000\n\t.word 0x00000000\n\t.word 0x3C028020\n\t.word 0x3C084000\n\t.word 0xAC44ABBC\n\t.word 0x48883000\n\t.word 0x48834000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A780010\n\t.word 0x4804B000\n\t.word 0x00000000\n\t.word 0x24110020\n\t.word 0x24120070\n\t.word 0x00008021\n\t.word 0x3C028020\n\t.word 0xAC44ABC0\n\t.word 0x02802021\n\t.word 0x02A02821\n\t.word 0x02203821\n\t.word 0xAFB20010\n\t.word 0x0C07D115\n\t.word 0xAFB00014\n\t.word 0x00403021\n\t.word 0x26100001\n\t.word 0x2A020008\n\t.word 0x1440FFF7\n\t.word 0x02802021\n\t.word 0x02A02021\n\t.word 0x00C02821\n\t.word 0x3C028008\n\t.word 0x24061000\n\t.word 0x8C473848\n\t.word 0x240200E8\n\t.word 0xA6620004\n\t.word 0x2402004D\n\t.word 0xA2600010\n\t.word 0xA2600011\n\t.word 0xA6710000\n\t.word 0xA6720002\n\t.word 0x0C07BE6B\n\t.word 0xA6620006\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void *func_801F42A4(MainMenuCtx *ctx, void *ot, void *prim, s32 partySlot) {
+    u8 charId = ctx->party[partySlot];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 yOffset = partySlot * 52;
+    s32 panelY = yOffset + 34;
+    if (charId != PARTY_SLOT_EMPTY) {
+        s32 x;
+        s32 itemY = yOffset + 44;
+        CharMenuInfo *charMenuInfo = &g_charMenuInfo[charId];
+        CharacterData *charData = &g_gameState.chars[charId];
+        s32 color = func_801F3FB4(charMenuInfo->statusFlags);
+        u8 *charName = getCharName(charData->characterId);
+        prim = func_801F3994(charName, ot, prim, 40, itemY, color);
+        x = 162;
+        itemY = yOffset + 46;
+        prim = func_801F3B64(charMenuInfo->currentHp, charMenuInfo->maxHp, ot, prim, x, itemY, color);
+        prim = func_801F39D0(charMenuInfo->currentLevel, ot, prim, 114, itemY, color);
+        itemY = yOffset + 59;
+        x = 98;
+        prim = func_801F3DE4(charMenuInfo->currentExp, charMenuInfo->expToNextLevel, ot, prim, x, itemY, DIALOG_COLOR_WHITE);
+    }
+    cfg->iconType = ICON_STATUS;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = 32;
+    cfg->windowBackgroundRect.y = panelY;
+    cfg->windowBackgroundRect.w = 232;
+    cfg->windowBackgroundRect.h = 50;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
+
+static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 index) {
+    u8 buffer[16];
+    CharacterData *character;
+    CharMenuInfo *menuInfo;
+    LINE_F2 *line;
+    u8 *ptr;
+    u8 *charName;
+    s32 charId;
+    s32 digitBase;
+    u32 color;
+    s32 drawX;
+    s32 drawY;
+    u32 clut;
+    u32 barWidth;
+    charId = ctx->reserve[index];
+    if (charId == PARTY_SLOT_EMPTY) {
+        return prim;
+    }
+    character = &g_gameState.chars[charId];
+    digitBase = g_numberFormat.digits[0];
+    menuInfo = &g_charMenuInfo[charId];
+    color = func_801F3FB4(character->statusFlags);
+    x += index % 2 * 120;
+    y += index / 2 * 24;
+    drawX = x + 9;
+    drawY = y + 4;
+    charName = getCharName(character->characterId);
+    prim = func_801F0FEC(ot, prim, drawX, drawY, charName, color);
+    clut = (color * 64) + 2;
+    drawY = y + 17;
+    prim = drawIconClut(ot, prim, ICON_LV_YELLOW, x + 12, drawY, g_menuTint[MENU_TINT_NORMAL], clut);
+    drawX = x + 28;
+    ptr = &buffer[0];
+    intToDecStringShort(menuInfo->currentLevel, ptr, digitBase);
+    ptr = &buffer[2];
+    replaceLeadingZeros(ptr, 2, digitBase, getMenuString(11)[0]);
+    prim = func_8002C56C(ot, prim, drawX, drawY, ptr, color);
+    drawX = x + 59;
+    prim = drawIconClut(ot, prim, ICON_HP_YELLOW, drawX, drawY, g_menuTint[MENU_TINT_NORMAL], clut);
+    drawX = x + 75;
+    ptr = &buffer[0];
+    intToDecStringShort(menuInfo->currentHp, ptr, digitBase);
+    ptr = &buffer[1];
+    replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
+    prim = func_8002C56C(ot, prim, drawX, drawY, ptr, color);
+    drawX = x + 59;
+    drawY = y + 25;
+    barWidth = menuInfo->hpRatio;
+    if (barWidth != 0) {
+        line = (LINE_F2 *)prim;
+        setLineF2(line);
+        setXY2(line, drawX, drawY, drawX + barWidth, drawY);
+        *(u32 *)&line->r0 = D_801FABBC;
+        addPrimFast(ot, line);
+        prim += sizeof(LINE_F2);
+    }
+    line = (LINE_F2 *)prim;
+    setLineF2(line);
+    setXY2(line, drawX + barWidth, drawY, x + 107, drawY);
+    *(u32 *)&line->r0 = D_801FABC0;
+    addPrimFast(ot, line);
+    return prim + sizeof(LINE_F2);
+}
+
+static void *func_801F4744(MainMenuCtx *s, void *ot, void *prim) {
+    s32 i;
+    MenuDisplayConfig *cfg;
+    s32 value;
+    s32 result;
+    s32 x;
+    s32 y;
+    cfg = &g_menuDisplayCfg;
+    value = s->brightness;
+    value = ONE - value;
+    gte_ldrgbc(0x400000EC);
+    gte_lddp(value);
+    gte_dpcs();
+    gte_getrgb2(result);
+    NOP();
+    D_801FABBC = result;
+    gte_ldrgbc(0x40000000);
+    gte_lddp(value);
+    gte_dpcs();
+    gte_getrgb2(result);
+    NOP();
+    D_801FABC0 = result;
+    x = 32;
+    y = 112;
+    for (i = 0; i < 8; i++) {
+        do {
+            prim = func_801F4454(s, ot, prim, x, y, i);
+        } while (0);
+    }
+    cfg->iconType = 0;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 232;
+    cfg->windowBackgroundRect.h = 77;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Draw character command abilities panel.
@@ -705,9 +1128,8 @@ __asm__(".globl func_801F4744\nfunc_801F4744:\n\t.word 0x27BDFFC8\n\t.word 0xAFB
  * If a0[0x34] == 0, renders 3 command slots via func_801F42A4;
  * otherwise renders via func_801F3FE8 plus func_801F4744.
  */
-s32 func_801F486C(u8 *a0, s32 a1) {
+s32 func_801F486C(u8 *a0, s32 a1, void *result) {
     s32 i;
-    s32 result;
 
     if (a0[0x34] == 0) {
         for (i = 0; i < 3; i++) {
@@ -717,7 +1139,7 @@ s32 func_801F486C(u8 *a0, s32 a1) {
         for (i = 0; i < 3; i++) {
             result = func_801F3FE8(a0, a1, result, i);
         }
-        result = func_801F4744(a0, a1);
+        result = func_801F4744(a0, a1, result);
     }
     return result;
 }
@@ -728,54 +1150,196 @@ s32 func_801F486C(u8 *a0, s32 a1) {
  * Renders the Gil label string, sets up g_menuDisplayCfg rendering params,
  * and draws the panel decoration via DrawMenuWindow.
  */
-void func_801F4918(s32 a0, s32 a1, s32 a2) {
+void *func_801F4918(s32 a0, s32 a1, s32 a2) {
     s32 ret;
-    ret = func_801F6358(a1, a2, 0x22, 0xC6, g_gameState.unk004);
+    ret = func_801F6358(a1, a2, 0x22, 0xC6, g_gameState.locationId);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = 0x18;
-    g_menuDisplayCfg.y = 0xBE;
-    g_menuDisplayCfg.w = 0xF4;
-    g_menuDisplayCfg.h = 0x1A;
-    DrawMenuWindow(a1, ret, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 190;
+    g_menuDisplayCfg.windowBackgroundRect.w = 244;
+    g_menuDisplayCfg.windowBackgroundRect.h = 26;
+    return DrawMenuWindow(a1, ret, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /* ======================================================================== */
 /* Party Status & HP Display                                                */
 /* ======================================================================== */
 
-void *func_801F49A4(MainMenuCtx *arg0, void *arg1, void *arg2) {
+======
+static void *func_801F49A4(MainMenuCtx *s, void *ot, void *prim) {
+    MenuDisplayConfig *cfg;
     u8 *text;
     s32 width;
-    s32 x;
-    u32 prim;
+    s32 panelX;
 
-    if (arg0->field44 <= 0) {
-        return arg2;
+    if (s->field44 <= 0) {
+        return prim;
     }
-    text = func_801F6AFC(0x2A);
-    width = getFirstLineWidth(text) + 0x14;
-    g_menuDisplayCfg.w = width;
-    width = (0xF8 - width) / 2;
-    g_menuDisplayCfg.h = 0x1A;
-    x = width + 0x14;
-    prim = func_801F0FEC(arg1, arg2, width + 0x1E, 0x66, text, 7U);
-    g_menuDisplayCfg.iconType = 0x56;
-    g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.y = 0x5F;
-    return DrawMenuWindow(arg1, (void *)prim, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
+
+    cfg = &g_menuDisplayCfg;
+    text = func_801F6AFC(42);
+
+    width = getFirstLineWidth(text) + 20;
+    cfg->windowBackgroundRect.w = width;
+
+    width = (248 - width) / 2;
+    panelX = width + 20;
+    cfg->windowBackgroundRect.h = 26;
+
+    prim = func_801F0FEC(ot, prim, width + 30, 102, text, DIALOG_COLOR_WHITE);
+
+    cfg->iconType = ICON_NOTICE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = panelX;
+    cfg->windowBackgroundRect.y = 95;
+
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);   
 }
 
-__asm__(".globl func_801F4A98\nfunc_801F4A98:\n\t.word 0x27BDFFC0\n\t.word 0xAFB50034\n\t.word 0x0080A821\n\t.word 0xAFB20028\n\t.word 0x00A09021\n\t.word 0xAFB00020\n\t.word 0x00C08021\n\t.word 0x3C028020\n\t.word 0xAFB40030\n\t.word 0x2454AB00\n\t.word 0xAFBF003C\n\t.word 0xAFB60038\n\t.word 0xAFB3002C\n\t.word 0x0C07C361\n\t.word 0xAFB10024\n\t.word 0x24030001\n\t.word 0x14430056\n\t.word 0x02001021\n\t.word 0x0C07C6BF\n\t.word 0x2416010F\n\t.word 0x86A4002C\n\t.word 0x0C00B9F1\n\t.word 0x241300B2\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x0C07D269\n\t.word 0x02003021\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x0C07CE3E\n\t.word 0x00403021\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x0C07D21B\n\t.word 0x00403021\n\t.word 0x00408021\n\t.word 0x3C028007\n\t.word 0x24437378\n\t.word 0x90620D22\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400004\n\t.word 0x02402021\n\t.word 0x8C710B10\n\t.word 0x0807D2D6\n\t.word 0x02002821\n\t.word 0x8C710B0C\n\t.word 0x02002821\n\t.word 0x26D0000A\n\t.word 0x02003021\n\t.word 0x0C07CDBA\n\t.word 0x26670010\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x02003021\n\t.word 0x2667001B\n\t.word 0x0C07CE09\n\t.word 0xAFB10010\n\t.word 0x3C038008\n\t.word 0x94632C0A\n\t.word 0x00000000\n\t.word 0x30630004\n\t.word 0x10600006\n\t.word 0x00408021\n\t.word 0x3C028007\n\t.word 0x24427378\n\t.word 0x8C480CD4\n\t.word 0x0807D2EF\n\t.word 0x00001821\n\t.word 0x3C028007\n\t.word 0x24427378\n\t.word 0x8C480CD0\n\t.word 0x24030001\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x02003021\n\t.word 0x26C7000A\n\t.word 0x26620005\n\t.word 0xAFA20010\n\t.word 0xAFA80014\n\t.word 0x0C07CD19\n\t.word 0xAFA30018\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x3C028008\n\t.word 0x24061000\n\t.word 0x8C473848\n\t.word 0x2402005A\n\t.word 0xA6820004\n\t.word 0x24020026\n\t.word 0xA2800010\n\t.word 0xA2800011\n\t.word 0xA6960000\n\t.word 0xA6930002\n\t.word 0x0C07BE6B\n\t.word 0xA6820006\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x0C07D246\n\t.word 0x00403021\n\t.word 0x0C07C6C4\n\t.word 0x00408021\n\t.word 0x02001021\n\t.word 0x8FBF003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void *func_801F4A98(MainMenuCtx *s, void *ot, void *prim) {
+    u32 time;
+    u8 isPlayTime;
+    u32 gil;
+    MenuDisplayConfig *cfg;
+    u32 x;
+    u32 y;
+    cfg = &g_menuDisplayCfg;
+    if (func_801F0D84() != 1) {
+        return prim;
+    }
+    x = 271;
+    y = 178;
+    func_801F1AFC();
+    setMenuBrightness(s->brightness);
+    prim = func_801F49A4(s, ot, prim);
+    prim = func_801F38F8(s, ot, prim);
+    prim = func_801F486C(s, ot, prim);
+    if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
+        gil = g_gameState.mainData.party.dreamGil;
+    } else {
+        gil = g_gameState.mainData.party.gil;
+    }
+    prim = func_801F36E8(ot, prim, x + 10, y + 16);
+    prim = func_801F3824(ot, prim, x + 10, y + 27, gil);
+    if (g_battleConfig.unk2 & BATTLE_FLAG_COUNTDOWN) {
+        time = g_gameState.mainData.countdownTimer;
+        isPlayTime = 0;
+    } else {
+        time = g_gameState.mainData.playTimeSeconds;
+        isPlayTime = 1;
+    }
+    prim = drawMenuClock(s, ot, prim, x + 10, y + 5, time, isPlayTime);
+    cfg->iconType = 0;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 90;
+    cfg->windowBackgroundRect.h = 38;
+    prim = DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    prim = func_801F4918(s, ot, prim);
+    func_801F1B10();
+    return prim;
+}
 
-__asm__(".globl func_801F4C60\nfunc_801F4C60:\n\t.word 0x27BDFFC0\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB20030\n\t.word 0x00A09021\n\t.word 0xAFB40038\n\t.word 0x3C146480\n\t.word 0x36948080\n\t.word 0x00C02021\n\t.word 0x27A50018\n\t.word 0xAFB00028\n\t.word 0x8FB00050\n\t.word 0x24060038\n\t.word 0xAFB1002C\n\t.word 0xAFBF003C\n\t.word 0x0C00BCA5\n\t.word 0x00E08821\n\t.word 0x02602021\n\t.word 0x02402821\n\t.word 0x3231FFFF\n\t.word 0x27A7001A\n\t.word 0xAFB40010\n\t.word 0x00108400\n\t.word 0x0C07C221\n\t.word 0x02113025\n\t.word 0x8FBF003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void *func_801F4C60(void *ot, TSPRT *prim, u32 value, s32 x, s32 y) {
+    u8 buffer[16];
+    u32 clut = 0x64808080;
+    intToDecStringShort(value, &buffer[0], 56);
+    prim = func_801F0884(ot, prim, (y << 0x10) | (x & 0xFFFF), &buffer[2], clut);
+    return prim;
+}
 
-__asm__(".globl func_801F4CE8\nfunc_801F4CE8:\n\t.word 0x27BDFFC0\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB20030\n\t.word 0x00A09021\n\t.word 0xAFB40038\n\t.word 0x3C146480\n\t.word 0x36948080\n\t.word 0x00C02021\n\t.word 0x27A50018\n\t.word 0xAFB00028\n\t.word 0x8FB00050\n\t.word 0x24060038\n\t.word 0xAFB1002C\n\t.word 0xAFBF003C\n\t.word 0x0C00BCA5\n\t.word 0x00E08821\n\t.word 0x02602021\n\t.word 0x02402821\n\t.word 0x3231FFFF\n\t.word 0x27A70018\n\t.word 0xAFB40010\n\t.word 0x00108400\n\t.word 0x0C07C221\n\t.word 0x02113025\n\t.word 0x8FBF003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void *func_801F4CE8(void *ot, TSPRT *prim, u32 value, s32 x, s32 y) {
+    u8 buffer[16];
+    u32 clut = 0x64808080;
+    intToDecStringShort(value, &buffer[0], 56);
+    prim = func_801F0884(ot, prim, (y << 0x10) | (x & 0xFFFF), &buffer[0], clut);
+    return prim;
+}
 
-__asm__(".globl func_801F4D70\nfunc_801F4D70:\n\t.word 0x27BDFFC8\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0x3C0200FF\n\t.word 0x3442FFFF\n\t.word 0xAFB1001C\n\t.word 0x00C08821\n\t.word 0xAFB00018\n\t.word 0x8FB0004C\n\t.word 0x240600C8\n\t.word 0xAFB20020\n\t.word 0x00E09021\n\t.word 0xAFB40028\n\t.word 0x8FB40048\n\t.word 0x02203821\n\t.word 0xAFBF0034\n\t.word 0xAFB60030\n\t.word 0xAFB5002C\n\t.word 0xAFB20010\n\t.word 0x02028024\n\t.word 0x3C026400\n\t.word 0x02028025\n\t.word 0x0C00BFCD\n\t.word 0xAFB00014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x240600C9\n\t.word 0x02343821\n\t.word 0x24E70008\n\t.word 0xAFB20010\n\t.word 0x0C00BFCD\n\t.word 0xAFB00014\n\t.word 0x24030002\n\t.word 0xA0430003\n\t.word 0x3C03E200\n\t.word 0xAC430004\n\t.word 0xAC400008\n\t.word 0x00020A00\n\t.word 0x8A750002\n\t.word 0xAA610002\n\t.word 0xA8550002\n\t.word 0x3C06E100\n\t.word 0x34C6041E\n\t.word 0x3C05E202\n\t.word 0x34A507FF\n\t.word 0x2443000C\n\t.word 0x24040007\n\t.word 0xA0640003\n\t.word 0x24040064\n\t.word 0x26310008\n\t.word 0xAC700010\n\t.word 0xA0640013\n\t.word 0x24040008\n\t.word 0xA464001E\n\t.word 0x3C043890\n\t.word 0xAC660004\n\t.word 0xAC650008\n\t.word 0xAC60000C\n\t.word 0xA4710014\n\t.word 0xA4720016\n\t.word 0xA474001C\n\t.word 0xAC640018\n\t.word 0x00030A00\n\t.word 0x8A760002\n\t.word 0xAA610002\n\t.word 0xA8760002\n\t.word 0x2442002C\n\t.word 0x8FBF0034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+void *func_801F4D70(void *ot, void *prim, s32 x, s32 y, u32 width, u32 clut) {
+    u32 color;
+    DR_TWIN *tw;
+    ModeSprt *p;
 
-__asm__(".globl func_801F4EA8\nfunc_801F4EA8:\n\t.word 0x27BDFFA8\n\t.word 0xAFB7004C\n\t.word 0x0080B821\n\t.word 0x3C036666\n\t.word 0x34636667\n\t.word 0xAFB40040\n\t.word 0x8FB40068\n\t.word 0x24021770\n\t.word 0xAFB00030\n\t.word 0x00541023\n\t.word 0x00430018\n\t.word 0x00A08021\n\t.word 0xAFBE0050\n\t.word 0x00E0F021\n\t.word 0xAFBF0054\n\t.word 0xAFB60048\n\t.word 0xAFB50044\n\t.word 0xAFB3003C\n\t.word 0xAFB20038\n\t.word 0xAFB10034\n\t.word 0x000217C3\n\t.word 0x00004010\n\t.word 0x00081843\n\t.word 0x0062A023\n\t.word 0x06800006\n\t.word 0xAFA60060\n\t.word 0x2A8203E9\n\t.word 0x10400004\n\t.word 0x240303E8\n\t.word 0x0807D3CA\n\t.word 0x02801821\n\t.word 0x00001821\n\t.word 0x0060A021\n\t.word 0x02802021\n\t.word 0x27A50018\n\t.word 0x0C00BCA5\n\t.word 0x24060028\n\t.word 0x27B10018\n\t.word 0x02202021\n\t.word 0x24050004\n\t.word 0x24060028\n\t.word 0x0C00BCBB\n\t.word 0x24070007\n\t.word 0x8FA80060\n\t.word 0x27D30003\n\t.word 0x24160007\n\t.word 0x3C158008\n\t.word 0x2512000B\n\t.word 0x92260000\n\t.word 0x00000000\n\t.word 0x10C0000C\n\t.word 0x26310001\n\t.word 0x10D60008\n\t.word 0x02E02021\n\t.word 0x02002821\n\t.word 0x8EA23848\n\t.word 0x02403821\n\t.word 0xAFB30010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x00408021\n\t.word 0x0807D3DA\n\t.word 0x26520006\n\t.word 0x3C028008\n\t.word 0x8C433850\n\t.word 0x24021000\n\t.word 0x00431823\n\t.word 0x04600006\n\t.word 0x00402021\n\t.word 0x28621001\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x0807D3F5\n\t.word 0x00602021\n\t.word 0x00002021\n\t.word 0x00801821\n\t.word 0x8FA80060\n\t.word 0x27D30002\n\t.word 0x25120008\n\t.word 0x3C08402C\n\t.word 0x35082CFF\n\t.word 0x48883000\n\t.word 0x48834000\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A780010\n\t.word 0x4806B000\n\t.word 0x12800028\n\t.word 0x3C031062\n\t.word 0x34634DD3\n\t.word 0x00141100\n\t.word 0x00541023\n\t.word 0x00021040\n\t.word 0x00430018\n\t.word 0x24050003\n\t.word 0x24040040\n\t.word 0x000217C3\n\t.word 0xA2050003\n\t.word 0xA2040007\n\t.word 0xAE060004\n\t.word 0xA6120008\n\t.word 0xA613000A\n\t.word 0xA613000E\n\t.word 0x00004010\n\t.word 0x00081983\n\t.word 0x00621823\n\t.word 0x02431821\n\t.word 0xA603000C\n\t.word 0x8FA80028\n\t.word 0x00100A00\n\t.word 0x8AE80002\n\t.word 0xAAE10002\n\t.word 0xAA080002\n\t.word 0x26100010\n\t.word 0x27C20003\n\t.word 0xA2050003\n\t.word 0xA2040007\n\t.word 0xAE060004\n\t.word 0xA6120008\n\t.word 0xA602000A\n\t.word 0xA603000C\n\t.word 0xA602000E\n\t.word 0x8FA8002C\n\t.word 0x00100A00\n\t.word 0x8AE80002\n\t.word 0xAAE10002\n\t.word 0xAA080002\n\t.word 0x26100010\n\t.word 0x02E02021\n\t.word 0x02002821\n\t.word 0x03C03821\n\t.word 0x3C028008\n\t.word 0x8FA60060\n\t.word 0x8C433848\n\t.word 0x2402001E\n\t.word 0xAFA20010\n\t.word 0x0C07D35C\n\t.word 0xAFA30014\n\t.word 0x8FBF0054\n\t.word 0x8FBE0050\n\t.word 0x8FB7004C\n\t.word 0x8FB60048\n\t.word 0x8FB50044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0058\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+    // Dead code added to match with the original game binary.
+    clut++; clut--;
+
+    color = (clut & 0xFFFFFF) | SPRT_CODE;
+    prim = drawIcon(ot, prim, ICON_TINY_LEFT_CAP, x, y, color);
+    prim = drawIcon(ot, prim, ICON_TINY_RIGHT_CAP, x + width + 8, y, color);
+    tw = prim;
+    setTexWindowOff(tw);
+    addPrimFast(ot, tw);
+    p = (void *)tw + sizeof(DR_TWIN);
+    setlen(p, 7);
+    *(u32 *)&p->r0 = color;
+    p->code = 0x64;
+    p->drawMode = 0xE100041E;
+    p->texWindow[0] = 0xE20207FF;
+    p->texWindow[1] = 0;
+    p->x0 = x + 8;
+    p->y0 = y;
+    p->w = width;
+    p->h = 8;
+    *(u32 *)&p->u0 = 0x38900000;
+    addPrimFast(ot, p);
+    return (void *)p + sizeof(ModeSprt);
+}
+
+void *func_801F4EA8(void *ot, LINE_F2 *prim, s32 x, s32 y, s32 arg4) {
+    u8 buffer[16];
+    u8 *bufferPtr;
+    s32 x2;
+    s32 y2;
+    u32 rgbc;
+    s32 value;
+    arg4 = (6000 - arg4) / 5;
+    arg4 = CLAMP(arg4, 0, 1000);
+    intToDecStringShort(arg4, &buffer[0], 40);
+    bufferPtr = &buffer[0];
+    replaceLeadingZeros(bufferPtr, 4, 40, 7);
+    x2 = x + 11;
+    y2 = y + 3;
+    while (1) {
+        s32 iconId = *bufferPtr++;
+        if (iconId == 0) {
+            break;
+        }
+        if (iconId != ICON_BLANK) {
+            prim = drawIcon(ot, prim, iconId, x2, y2, g_menuTint[MENU_TINT_NORMAL]);
+        }
+        x2 += 6;
+    }
+    value = ONE - g_menuBrightness;
+    value = CLAMP(value, 0, ONE);
+    x2 = x + 8;
+    y2 = y + 2;
+    gte_ldrgbc(0x402C2CFF);
+    value++; value--; // match hack
+    gte_lddp(value);
+    gte_dpcs();
+    gte_getrgb2(rgbc);
+    if (arg4 != 0) {
+        s32 x3;
+        s32 y3;
+        x3 = x2 + ((arg4 * 30) / 1000);
+        setLineF2(prim);
+        *(s32 *)&prim->r0 = rgbc;
+        setXY2(prim, x2, y2, x3, y2);
+        addPrimFast(ot, prim);
+        prim++;
+        y3 = y + 3;
+        y2 = x3;
+        setLineF2(prim);
+        *(s32 *)&prim->r0 = rgbc;
+        setXY2(prim, x2, y3, y2, y3);
+        addPrimFast(ot, prim);
+        prim++;
+    }
+    return func_801F4D70(ot, prim, x, y, 30, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /** @brief Convert raw ability ID to menu display index (subtract 100). */
 s32 func_801F5104(s32 a0) {
@@ -839,12 +1403,12 @@ s32 func_801F5150(s32 a0, s32 a1, s32 a2) {
  * @param charId Character ID.
  */
 void func_801F5190(s32 charId) {
-    MenuCharData *data;
+    CharMenuInfo *data;
     BattleCharData *btlChars;
     s32 statusFlags;
     s32 i;
 
-    data = &D_801FABC8[charId];
+    data = &g_charMenuInfo[charId];
     btlChars = &g_battleChars.chars[0];
     setPartyLeader(charId);
     data->currentLevel = btlChars->currentLevel;
@@ -928,11 +1492,119 @@ void func_801F5440(void) {
     recalcPartyStats();
 }
 
-__asm__(".globl func_801F5490\nfunc_801F5490:\n\t.word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0xAFBF0018\n\t.word 0x0C008F12\n\t.word 0x00008821\n\t.word 0x3C038007\n\t.word 0x24667378\n\t.word 0x90C30D22\n\t.word 0x3C048020\n\t.word 0x30630001\n\t.word 0x14600015\n\t.word 0xA082AB7C\n\t.word 0x96050020\n\t.word 0x00002021\n\t.word 0x00C01821\n\t.word 0x240700FF\n\t.word 0x24060001\n\t.word 0x00831021\n\t.word 0x90420AF4\n\t.word 0x00000000\n\t.word 0x10470003\n\t.word 0x00461004\n\t.word 0x00021027\n\t.word 0x00A22824\n\t.word 0x24840001\n\t.word 0x28820003\n\t.word 0x1440FFF7\n\t.word 0x00831021\n\t.word 0x10A00003\n\t.word 0x24020001\n\t.word 0x0807D547\n\t.word 0xA2020034\n\t.word 0xA2000034\n\t.word 0x00002021\n\t.word 0x3C028007\n\t.word 0x24487378\n\t.word 0x240600FF\n\t.word 0x24070001\n\t.word 0x02002821\n\t.word 0x00881021\n\t.word 0x90430AF4\n\t.word 0x00000000\n\t.word 0x1066000A\n\t.word 0x00000000\n\t.word 0x96020020\n\t.word 0x00000000\n\t.word 0x00621007\n\t.word 0x30420001\n\t.word 0x10400004\n\t.word 0x00671004\n\t.word 0x02228825\n\t.word 0x0807D55C\n\t.word 0xA0A30035\n\t.word 0xA0A60035\n\t.word 0x24840001\n\t.word 0x28820003\n\t.word 0x1440FFEE\n\t.word 0x24A50001\n\t.word 0x92020034\n\t.word 0x00000000\n\t.word 0x1440000B\n\t.word 0x24030001\n\t.word 0x240300FF\n\t.word 0x24040007\n\t.word 0x26020007\n\t.word 0xA0430038\n\t.word 0x2484FFFF\n\t.word 0x0481FFFD\n\t.word 0x2442FFFF\n\t.word 0x24020003\n\t.word 0x0807D58D\n\t.word 0xA202004A\n\t.word 0x00002821\n\t.word 0x00A02021\n\t.word 0x96020020\n\t.word 0x00000000\n\t.word 0x00821007\n\t.word 0x30420001\n\t.word 0x10400006\n\t.word 0x00831004\n\t.word 0x02221024\n\t.word 0x14400003\n\t.word 0x02051021\n\t.word 0xA0440038\n\t.word 0x24A50001\n\t.word 0x24840001\n\t.word 0x28820008\n\t.word 0x1440FFF2\n\t.word 0x24A20001\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0x24420003\n\t.word 0xA202004A\n\t.word 0x28A20008\n\t.word 0x10400007\n\t.word 0x240300FF\n\t.word 0x02051021\n\t.word 0xA0430038\n\t.word 0x24A50001\n\t.word 0x28A20008\n\t.word 0x1440FFFC\n\t.word 0x02051021\n\t.word 0x0C07D510\n\t.word 0x00000000\n\t.word 0x0C07C7E6\n\t.word 0x02002021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+static void func_801F5490(MainMenuCtx *ctx) {
+    s32 i;
+    s32 j;
+    u32 val1 = 0;
+    D_801FAB7C = func_80023C48();
+    if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
+        ctx->unk34 = 0;
+    } else {
+        s32 val2 = ctx->field20;
+        for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+            s32 member = g_gameState.mainData.party.partyMembers[i];
+            if (member != PARTY_SLOT_EMPTY) {
+                val2 &= ~(1 << member);
+            }
+        }
+        if (val2 != 0) {
+            ctx->unk34 = 1;
+        } else {
+            ctx->unk34 = 0;
+        }
+    }
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        s32 member = g_gameState.mainData.party.partyMembers[i];
+        if (member != PARTY_SLOT_EMPTY && ((ctx->field20 >> member) & 1)) {
+            val1 |= 1 << member;
+            ctx->party[i] = member;
+        } else {
+            ctx->party[i] = PARTY_SLOT_EMPTY;
+        }
+    }
+    if (ctx->unk34 == 0) {
+        for (i = 0; i < CHARACTER_COUNT; i++) {
+            ctx->reserve[i] = PARTY_SLOT_EMPTY;
+        }
+        ctx->unk4A = 3;
+    } else {
+        for (j = 0, i = 0; i < CHARACTER_COUNT; i++) {
+            if (((ctx->field20 >> i) & 1) && !(val1 & (1 << i))) {
+                ctx->reserve[j++] = i;
+            }
+        }
+        ctx->unk4A = ((j + 1) / 2) + 3;
+        while (j < CHARACTER_COUNT) {
+            ctx->reserve[j++] = PARTY_SLOT_EMPTY;
+        }
+    }
+    func_801F5440();
+    func_801F1F98(ctx);
+}
 
-__asm__(".globl func_801F565C\nfunc_801F565C:\n\t.word 0x00001821\n\t.word 0x3C028020\n\t.word 0x2448AB88\n\t.word 0x240700FF\n\t.word 0x00683021\n\t.word 0x90C20000\n\t.word 0x00000000\n\t.word 0x10470009\n\t.word 0x00000000\n\t.word 0x10820003\n\t.word 0x00000000\n\t.word 0x0807D59B\n\t.word 0x24630001\n\t.word 0x00603821\n\t.word 0x2463FFFF\n\t.word 0x14E30003\n\t.word 0x00000000\n\t.word 0x0807D5B7\n\t.word 0x00801021\n\t.word 0x04610002\n\t.word 0x3C028020\n\t.word 0x24030008\n\t.word 0x2442AB88\n\t.word 0x00621021\n\t.word 0x90460000\n\t.word 0x240200FF\n\t.word 0x10C2FFF3\n\t.word 0x24020001\n\t.word 0x00C21004\n\t.word 0x00A21024\n\t.word 0x1040FFEF\n\t.word 0x00C01021\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+u32 func_801F565C(u32 charId, u32 otherChars) {
+    s32 i;
+    s32 max;
+    s32 val;
+    i = 0;
+    while (1) {
+        if (D_801FAB88[i] == PARTY_SLOT_EMPTY) {
+            return charId;
+        }
+        if (charId == D_801FAB88[i]) {
+            break;
+        }
+        i++;
+    }
+    max = i;
+restart:
+    do {
+        i--;
+        if (max == i) {
+            return charId;
+        }
+        if (i < 0) {
+            i = 8;
+        }
+        val = D_801FAB88[i];
+        if (val != PARTY_SLOT_EMPTY && otherChars & (1 << val)) {
+            return val;
+        }
+        goto restart;
+    } while (0);
+}
 
-__asm__(".globl func_801F56E4\nfunc_801F56E4:\n\t.word 0x00003021\n\t.word 0x3C028020\n\t.word 0x2448AB88\n\t.word 0x240700FF\n\t.word 0x00C81821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x10470009\n\t.word 0x00000000\n\t.word 0x10820003\n\t.word 0x00000000\n\t.word 0x0807D5BD\n\t.word 0x24C60001\n\t.word 0x00C03821\n\t.word 0x24C60001\n\t.word 0x14E60003\n\t.word 0x3C028020\n\t.word 0x0807D5D9\n\t.word 0x00801021\n\t.word 0x2442AB88\n\t.word 0x00C21021\n\t.word 0x90430000\n\t.word 0x240200FF\n\t.word 0x14620003\n\t.word 0x24020001\n\t.word 0x0807D5C8\n\t.word 0x00003021\n\t.word 0x00621004\n\t.word 0x00A21024\n\t.word 0x1040FFF1\n\t.word 0x24C60001\n\t.word 0x00601021\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+u32 func_801F56E4(u32 charId, u32 otherChars) {
+    s32 i;
+    s32 max;
+    s32 val;
+    i = 0;
+    while (1) {
+        if (D_801FAB88[i] == PARTY_SLOT_EMPTY) {
+            return charId;
+        }
+        if (charId == D_801FAB88[i]) {
+            break;
+        }
+        i++;
+    }
+    max = i++;
+    while (1) {
+        if (max == i) {
+            return charId;
+        }
+        val = D_801FAB88[i];
+        if (val == PARTY_SLOT_EMPTY) {
+            i = 0;
+            continue;
+        }
+        i++;
+        if (otherChars & (1 << val)) {
+            return val;
+        }
+    }
+}
 
 /** @brief Set entity status flags, dispatched by type (character < 16, GF >= 16). */
 void func_801F576C(s32 a0, s32 a1) {
@@ -958,7 +1630,7 @@ s32 func_801F57A4(s32 a0) {
  * For GF (a0 >= 16): reads from g_gameState at stride 68 + 0x62.
  * For character: returns 0 if dead, else reads at stride 152 + 0x490.
  */
-u16 func_801F57DC(s32 a0) {
+s32 func_801F57DC(s32 a0) {
     if (a0 >= 16) {
         a0 -= 16;
         return g_gameState.gfs[a0].hp;
@@ -978,14 +1650,14 @@ void func_801F5868(s32 entityId, s32 hp) {
         g_battleChars.gfs[gfId].hp = hp;
     } else {
         g_gameState.chars[entityId].currentHp = hp;
-        D_801FABC8[entityId].currentHp = hp;
+        g_charMenuInfo[entityId].currentHp = hp;
     }
 }
 
 /** @brief Get entity max HP. */
 s32 func_801F58EC(s32 entityId) {
     if (entityId < 16) {
-        return D_801FABC8[entityId].maxHp;
+        return g_charMenuInfo[entityId].maxHp;
     } else {
         s32 gfId = entityId - 16;
         return g_battleChars.gfs[gfId].maxHp;
@@ -995,7 +1667,7 @@ s32 func_801F58EC(s32 entityId) {
 /** @brief Get entity level. */
 s32 func_801F5938(s32 entityId) {
     if (entityId < 16) {
-        return D_801FABC8[entityId].currentLevel;
+        return g_charMenuInfo[entityId].currentLevel;
     } else {
         s32 gfId = entityId - 16;
         return g_battleChars.gfs[gfId].level;
@@ -1031,7 +1703,22 @@ s32 func_801F5984(u16 *src, u16 *dst, s32 a2) {
 /* Number & String Rendering                                                */
 /* ======================================================================== */
 
-__asm__(".globl func_801F5A38\nfunc_801F5A38:\n\t.word 0x27BDFF78\n\t.word 0xAFB10064\n\t.word 0x8FB1009C\n\t.word 0xAFB40070\n\t.word 0x00A0A021\n\t.word 0xAFB60078\n\t.word 0x00E0B021\n\t.word 0xAFB7007C\n\t.word 0x8FB70098\n\t.word 0x27A50018\n\t.word 0xAFBE0080\n\t.word 0x8FBE00A0\n\t.word 0x26D6FFFE\n\t.word 0xAFB00060\n\t.word 0x00008021\n\t.word 0xAFBF0084\n\t.word 0xAFB50074\n\t.word 0xAFB3006C\n\t.word 0xAFB20068\n\t.word 0xAFA40088\n\t.word 0xAFA60090\n\t.word 0x02202021\n\t.word 0x0C07D661\n\t.word 0x02E03021\n\t.word 0x0040A821\n\t.word 0x1AA00020\n\t.word 0x02801021\n\t.word 0x02209821\n\t.word 0x00101040\n\t.word 0x03A21021\n\t.word 0x84420018\n\t.word 0x8FA30090\n\t.word 0x24110001\n\t.word 0x00629021\n\t.word 0x02201021\n\t.word 0x02021004\n\t.word 0x03C21024\n\t.word 0x10400002\n\t.word 0x24040001\n\t.word 0x24110007\n\t.word 0x02E02821\n\t.word 0x00003821\n\t.word 0x86660000\n\t.word 0x26730002\n\t.word 0x0C07C235\n\t.word 0x26100001\n\t.word 0x02802821\n\t.word 0x02403021\n\t.word 0x8FA40088\n\t.word 0x02C03821\n\t.word 0xAFA20010\n\t.word 0x0C00BA37\n\t.word 0xAFB10014\n\t.word 0x0040A021\n\t.word 0x0215102A\n\t.word 0x1440FFE5\n\t.word 0x00101040\n\t.word 0x02801021\n\t.word 0x8FBF0084\n\t.word 0x8FBE0080\n\t.word 0x8FB7007C\n\t.word 0x8FB60078\n\t.word 0x8FB50074\n\t.word 0x8FB40070\n\t.word 0x8FB3006C\n\t.word 0x8FB20068\n\t.word 0x8FB10064\n\t.word 0x8FB00060\n\t.word 0x27BD0088\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void *func_801F5A38(void *ot, void *prim, s32 x, s32 y, u32 stringType, s16 *stringIds, u32 availableStrings) {
+    s16 xOffsets[36];
+    s32 i;
+    s32 y2 = y;
+    s32 count = func_801F5984(stringIds, xOffsets, stringType);
+    y2 -= 2;
+    for (i = 0; i < count; i++) {
+        s32 x2 = x + xOffsets[i];
+        u32 mask = 1 << i;
+        u32 color = (availableStrings & mask) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+        u8 *text = func_801F08D4(1, stringType, stringIds[i], 0);
+        prim = drawDecodedText(ot, prim, x2, y2, text, color);
+    }
+    return prim;
+}
 
 /**
  * @brief Size and draw a text-list panel from a -1-terminated id list.
@@ -1081,10 +1768,10 @@ static s32 func_801F5B54(s32 ctx, s32 dl, s32 x, s32 y, s32 textCat, u16 *ids, s
     }
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->w = maxWidth + 0x10;
-    cfg->h = count * 12 + 0xA;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = maxWidth + 16;
+    cfg->windowBackgroundRect.h = count * 12 + 10;
     dl = DrawMenuWindow(ctx, dl, param, g_menuTint[MENU_TINT_NORMAL]);
     return dl;
 }
@@ -1181,7 +1868,7 @@ static s32 func_801F5D5C(s32 ctx, DR_AREA *prim, s32 x, s32 y, s32 textCat, u16 
  * @param flag  Nonzero to draw the tens digit.
  * @return Display-list cursor after the glyphs.
  */
-static s32 func_801F5E0C(s32 ctx, s32 dl, s32 x, s32 y, s32 color, s32 val, s32 flag) {
+static void *func_801F5E0C(void *ctx, void *dl, s32 x, s32 y, s32 color, s32 val, s32 flag) {
     u8 buf[16];
 
     intToDecStringShort(val + 1, buf, ICON_SMALL_DIGIT_0);
@@ -1197,13 +1884,13 @@ static s32 func_801F5E0C(s32 ctx, s32 dl, s32 x, s32 y, s32 color, s32 val, s32 
 }
 
 /** @brief Render number right-aligned (last param = 1). */
-s32 func_801F5EFC(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F5E0C(a0, a1, a2, a3, a4, a5, 1);
+void *func_801F5EFC(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    return func_801F5E0C(a0, a1, a2, a3, a4, a5, 1);
 }
 
 /** @brief Render number left-aligned (last param = 0). */
-s32 func_801F5F30(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_801F5E0C(a0, a1, a2, a3, a4, a5, 0);
+void *func_801F5F30(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    return func_801F5E0C(a0, a1, a2, a3, a4, a5, 0);
 }
 
 /**
@@ -1223,7 +1910,7 @@ s32 func_801F5F30(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
  * @param arrows Bit 0: draw left arrow. Bit 1: draw right arrow.
  * @return Display-list cursor after the drawn arrows.
  */
-s32 func_801F5F60(s32 ctx, s32 dl, s32 color, s32 arrows) {
+void *func_801F5F60(void *ctx, void *dl, s32 color, s32 arrows) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 blink = 0x140;
     s32 bottom;
@@ -1232,17 +1919,59 @@ s32 func_801F5F60(s32 ctx, s32 dl, s32 color, s32 arrows) {
         blink = 0;
     }
     if (arrows & 1) {
-        bottom = cfg->y + cfg->h - 10;
-        dl = (s32)drawIconClut((void *)ctx, (TSPRT *)dl, ICON_ARROW_LEFT, g_menuDisplayCfg.x + 2, bottom, color, blink);
+        bottom = cfg->windowBackgroundRect.y + cfg->windowBackgroundRect.h - 10;
+        dl = drawIconClut(ctx, dl, ICON_ARROW_LEFT, g_menuDisplayCfg.windowBackgroundRect.x + 2, bottom, color, blink);
     }
     if (arrows & 2) {
-        bottom = cfg->y + cfg->h - 10;
-        dl = (s32)drawIconClut((void *)ctx, (TSPRT *)dl, ICON_ARROW_RIGHT, g_menuDisplayCfg.x + cfg->w - 9, bottom, color, blink);
+        bottom = cfg->windowBackgroundRect.y + cfg->windowBackgroundRect.h - 10;
+        dl = drawIconClut(ctx, dl, ICON_ARROW_RIGHT, g_menuDisplayCfg.windowBackgroundRect.x + cfg->windowBackgroundRect.w - 9, bottom, color, blink);
     }
     return dl;
 }
 
-__asm__(".globl func_801F605C\nfunc_801F605C:\n\t.word 0x27BDFFC0\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0xAFB5002C\n\t.word 0x00C0A821\n\t.word 0xAFB30024\n\t.word 0x00E09821\n\t.word 0x3C038020\n\t.word 0xA475AB00\n\t.word 0x26B50008\n\t.word 0x2463AB00\n\t.word 0xAFBF003C\n\t.word 0xAFBE0038\n\t.word 0xAFB70034\n\t.word 0xAFB60030\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0xAFA40040\n\t.word 0xA4730002\n\t.word 0x26730007\n\t.word 0x00009021\n\t.word 0x241E000D\n\t.word 0x24170004\n\t.word 0x24160006\n\t.word 0x24020048\n\t.word 0xA0620010\n\t.word 0x24020054\n\t.word 0xA4620004\n\t.word 0x24020040\n\t.word 0xA0600011\n\t.word 0xA4620006\n\t.word 0x24110007\n\t.word 0x8FA80050\n\t.word 0x00000000\n\t.word 0x01121021\n\t.word 0x90500012\n\t.word 0x0C07DE7E\n\t.word 0x24040001\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x121E0003\n\t.word 0x00000000\n\t.word 0x16170002\n\t.word 0x00000000\n\t.word 0x24110001\n\t.word 0x0C07DE7E\n\t.word 0x24040002\n\t.word 0x10400004\n\t.word 0x24020002\n\t.word 0x16020002\n\t.word 0x00000000\n\t.word 0x24110001\n\t.word 0x0C07DE7E\n\t.word 0x24040004\n\t.word 0x10400004\n\t.word 0x24020003\n\t.word 0x16020002\n\t.word 0x00000000\n\t.word 0x24110001\n\t.word 0x0C07DE7E\n\t.word 0x24040008\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x16160002\n\t.word 0x00000000\n\t.word 0x24110001\n\t.word 0x0C07DE7E\n\t.word 0x24040010\n\t.word 0x1040000D\n\t.word 0x00000000\n\t.word 0x1240000B\n\t.word 0x2602FFFE\n\t.word 0x2C420002\n\t.word 0x14400008\n\t.word 0x00000000\n\t.word 0x12160006\n\t.word 0x00000000\n\t.word 0x121E0004\n\t.word 0x00000000\n\t.word 0x12170002\n\t.word 0x00000000\n\t.word 0x24110001\n\t.word 0x1200000B\n\t.word 0x00000000\n\t.word 0x0C0083BD\n\t.word 0x02002021\n\t.word 0x02802821\n\t.word 0x02A03021\n\t.word 0x8FA40040\n\t.word 0x02603821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB10014\n\t.word 0x0040A021\n\t.word 0x26520001\n\t.word 0x2A420004\n\t.word 0x1440FFBE\n\t.word 0x2673000D\n\t.word 0x02802821\n\t.word 0x3C028008\n\t.word 0x8FA40040\n\t.word 0x8C473848\n\t.word 0x0C07BE6B\n\t.word 0x24061000\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void *func_801F605C(void* ot, void* prim, s32 x, s32 y, CharMenuInfo *info) {
+    s32 i;
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 x2 = x;
+    s32 y2 = y;
+    cfg->iconType = ICON_COMMAND;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 84;
+    cfg->windowBackgroundRect.h = 64;
+    x2 += 8;
+    y2 += 7;
+    for (i = 0; i < 4; i++) {
+        u32 cmdId = info->commandIds[i];
+        u32 color = DIALOG_COLOR_WHITE;
+        if (func_801F79F8(SEALED_ITEM)
+                && (cmdId == BATTLE_CMD_UNK13 || cmdId == BATTLE_CMD_ITEM)) {
+            color = DIALOG_COLOR_GRAY;
+        }
+        if (func_801F79F8(SEALED_MAGIC) && cmdId == BATTLE_CMD_MAGIC) {
+            color = DIALOG_COLOR_GRAY;
+        }
+        if (func_801F79F8(SEALED_GF) && cmdId == BATTLE_CMD_GF) {
+            color = DIALOG_COLOR_GRAY;
+        }
+        if (func_801F79F8(SEALED_DRAW) && cmdId == BATTLE_CMD_DRAW) {
+            color = DIALOG_COLOR_GRAY;
+        }
+        if (func_801F79F8(SEALED_COMMAND_ABILITIES)
+                && i != 0 && cmdId - 2 >= 2 && cmdId != BATTLE_CMD_DRAW
+                && cmdId != BATTLE_CMD_UNK13 && cmdId != BATTLE_CMD_ITEM) {
+            color = DIALOG_COLOR_GRAY;
+        }
+        if (cmdId != BATTLE_CMD_NONE) {
+            u8 *cmdName = getBattleCommandName(cmdId);
+            prim = func_801F0FEC(ot, prim, x2, y2, cmdName, color);
+        }
+        y2 += 13;
+    }
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Draw the status icons of @p mask in a 3-column grid.
@@ -1258,7 +1987,7 @@ __asm__(".globl func_801F605C\nfunc_801F605C:\n\t.word 0x27BDFFC0\n\t.word 0xAFB
  * @param mask Persistent status bits.
  * @return Display-list cursor after the drawn glyphs.
  */
-s32 func_801F6234(s32 ctx, s32 dl, s32 x, s32 y, s32 mask) {
+void *func_801F6234(void *ctx, void *dl, s32 x, s32 y, s32 mask) {
     s32 drawn = 0;
     s32 i;
 
@@ -1327,7 +2056,28 @@ s32 func_801F6418(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     return a2;
 }
 
-__asm__(".globl func_801F64A4\nfunc_801F64A4:\n\t.word 0x27BDFFB8\n\t.word 0xAFB60038\n\t.word 0x0080B021\n\t.word 0xAFB20028\n\t.word 0x00A09021\n\t.word 0xAFB7003C\n\t.word 0x00C0B821\n\t.word 0xAFBE0040\n\t.word 0x00E0F021\n\t.word 0xAFB40030\n\t.word 0x27D40039\n\t.word 0xAFB00020\n\t.word 0x8FB00058\n\t.word 0x02C02821\n\t.word 0xAFB50034\n\t.word 0x8FB5005C\n\t.word 0x3C028008\n\t.word 0xAFB10024\n\t.word 0x8FB10060\n\t.word 0x8C423848\n\t.word 0x02403021\n\t.word 0xAFBF0044\n\t.word 0xAFB3002C\n\t.word 0x92040008\n\t.word 0x26E70028\n\t.word 0xAFB40010\n\t.word 0x0C07D8F7\n\t.word 0xAFA20014\n\t.word 0x00409021\n\t.word 0x96A4000E\n\t.word 0x0C07CFED\n\t.word 0x26F3004F\n\t.word 0x92040008\n\t.word 0x0C008393\n\t.word 0x00408021\n\t.word 0x00402021\n\t.word 0x02C02821\n\t.word 0x02403021\n\t.word 0x02603821\n\t.word 0xAFB40010\n\t.word 0x0C07CE65\n\t.word 0xAFB00014\n\t.word 0x27D4004B\n\t.word 0x02C02821\n\t.word 0x00403021\n\t.word 0x92A4000C\n\t.word 0x02603821\n\t.word 0xAFB40010\n\t.word 0x0C07CEAF\n\t.word 0xAFB00014\n\t.word 0x12200009\n\t.word 0x00409021\n\t.word 0x27D40049\n\t.word 0x02C02821\n\t.word 0x02403021\n\t.word 0x92A40010\n\t.word 0x26E7008F\n\t.word 0x0C07D906\n\t.word 0xAFB40010\n\t.word 0x00409021\n\t.word 0x26F3004F\n\t.word 0x27D4005D\n\t.word 0x02C03021\n\t.word 0x86A40008\n\t.word 0x86A5000A\n\t.word 0x02403821\n\t.word 0xAFB30010\n\t.word 0xAFB40014\n\t.word 0x0C07CF38\n\t.word 0xAFB00018\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void *func_801F64A4(void *ot, void *prim, s32 x, s32 y, CharacterData *chr, CharMenuInfo *info, s32 arg6) {
+    u32 color;
+    u8 *chrName;
+    s32 x2 = x + 40;
+    s32 y2 = y + 57;
+    prim = MenuDrawPortrait(chr->characterId, ot, prim, x2, y2, g_menuTint[0]);
+    x2 = x + 79;
+    color = func_801F3FB4(info->statusFlags);
+    chrName = getCharName(chr->characterId);
+    prim = func_801F3994(chrName, ot, prim, x2, y2, color);
+    y2 = y + 75;
+    prim = func_801F3ABC(info->currentLevel, ot, prim, x2, y2, color);
+    if (arg6 != 0) {
+        x2 = x + 143;
+        y2 = y + 73;
+        prim = func_801F6418(info->charId, ot, prim, x2, y2);
+    }
+    x2 = x + 79;
+    y2 = y + 93;
+    return func_801F3CE0(info->currentHp, info->maxHp, ot, prim, x2, y2, color);
+}
 
 /**
  * @brief Draw full character info panel.
@@ -1335,12 +2085,12 @@ __asm__(".globl func_801F64A4\nfunc_801F64A4:\n\t.word 0x27BDFFB8\n\t.word 0xAFB
  * Chains: func_801F64A4 (header/portrait), func_801F3DE4 (stats block),
  * func_801F6234 (HP/status bar), func_801F605C (ability/junction summary).
  */
-s32 func_801F65F0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 ret;
+void *func_801F65F0(void *a0, void *a1, s32 a2, s32 a3, CharacterData *a4, CharMenuInfo *a5) {
+    void *ret;
 
     ret = func_801F64A4(a0, a1, a2, a3, a4, a5, 1);
-    ret = func_801F3DE4(*(s32 *)a5, *(s32 *)(a5 + 4), a0, ret, a2 + 0x20, a3 + 0x7C, 7);
-    ret = func_801F6234(a0, ret, a2 + 0xD0, a3 + 0x39, *(u16 *)(a5 + 0xE));
+    ret = func_801F3DE4(a5->currentExp, a5->expToNextLevel, a0, ret, a2 + 0x20, a3 + 0x7C, 7);
+    ret = func_801F6234(a0, ret, a2 + 0xD0, a3 + 0x39, a5->statusFlags);
     return func_801F605C(a0, ret, a2 + 0x10E, a3 + 0x38, a5);
 }
 
@@ -1367,13 +2117,13 @@ void func_801F66B0(s32 ctx, s32 dl, s32 x, s32 y, s32 weaponId) {
 
     x += 0xC8;
     y += 0x79;
-    g_menuDisplayCfg.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
     x += 9;
-    g_menuDisplayCfg.w = 0x9A;
+    g_menuDisplayCfg.windowBackgroundRect.w = 154;
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.y = y;
-    g_menuDisplayCfg.h = 0x16;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
     y += 7;
     name = getWeaponName(weaponId);
     dl = func_801F0FEC(ctx, dl, x, y, name, 7);
@@ -1442,7 +2192,34 @@ s32 func_801F6800(u16 flags, s32 max, s32 current) {
     return current;
 }
 
-__asm__(".globl func_801F6888\nfunc_801F6888:\n\t.word 0x240600FF\n\t.word 0x00003821\n\t.word 0x3C028008\n\t.word 0x2444D5F8\n\t.word 0x24050007\n\t.word 0x90830012\n\t.word 0x00000000\n\t.word 0x0066102A\n\t.word 0x10400002\n\t.word 0x00E3102A\n\t.word 0x00603021\n\t.word 0x10400002\n\t.word 0x00000000\n\t.word 0x00603821\n\t.word 0x24A5FFFF\n\t.word 0x04A1FFF5\n\t.word 0x24840018\n\t.word 0x3C028007\n\t.word 0x24447EBC\n\t.word 0x00002821\n\t.word 0x2488F4BC\n\t.word 0x24090001\n\t.word 0x90830000\n\t.word 0x24840001\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x1040000A\n\t.word 0x24840001\n\t.word 0x0066102A\n\t.word 0x14400007\n\t.word 0x00E3102A\n\t.word 0x14400005\n\t.word 0x00661823\n\t.word 0x91020B18\n\t.word 0x00691804\n\t.word 0x00431025\n\t.word 0xA1020B18\n\t.word 0x24A50001\n\t.word 0x28A200C6\n\t.word 0x1440FFEE\n\t.word 0x00000000\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void func_801F6888(void) {
+    u8 *item;
+    s32 i;
+    s32 minAmmo = 255;
+    s32 maxAmmo = 0;
+    ShotEntry *shot = g_kernel.shot;
+    for (i = 7; i >= 0; i--, shot++) {
+        s32 ammoItem = shot->ammoItem;
+        if (ammoItem < minAmmo) {
+            minAmmo = ammoItem;
+        }
+        if (maxAmmo < ammoItem) {
+            maxAmmo = ammoItem;
+        }
+    }
+    item = &g_gameState.mainData.itemSlots[0].id;
+    for (i = 0; i < ITEM_SLOT_COUNT; i++) {
+        s32 id = *item++;
+        s32 count = *item++;
+        if (count != 0 && id >= minAmmo && maxAmmo >= id) {
+            u8 newLimits = g_gameState.mainData.limitBreaks.irvineLimits;
+            id = 1 << (id - minAmmo);
+            newLimits |= id;
+            g_gameState.mainData.limitBreaks.irvineLimits = newLimits;
+        }
+    }
+}
 
 /**
  * @brief Initialize the main menu state.
@@ -1457,9 +2234,9 @@ void func_801F6934(void) {
     D_801FAB7C = 0;
     recalcPartyStats();
     ctx = func_801F179C(func_801F2458, func_801F4A98);
-    func_801F1D2C((s32)&D_800562A4, (s32)&D_801F7DF4, (s32)D_801F8BB8);
-    func_801F1D2C(0, (s32)&D_801F7E00, (s32)D_801F889C);
-    func_801F1D2C(0, (s32)&D_801F7E0C, (s32)&D_801F87B8);
+    func_801F1D2C(&D_800562A4, &D_801F7DF4, D_801F8BB8);
+    func_801F1D2C(NULL, &D_801F7E00, D_801F889C);
+    func_801F1D2C(NULL, &D_801F7E0C, &D_801F87B8);
     func_801F1CAC();
     if (ctx != NULL) {
         D_801FAB28 = 0x1000;
@@ -1516,7 +2293,22 @@ s32 func_801F6B28(s32 a0) {
     return D_801F7F98[D_801F889C[a0].type];
 }
 
-__asm__(".globl func_801F6B54\nfunc_801F6B54:\n\t.word 0x27BDFFB0\n\t.word 0xAFB3003C\n\t.word 0x00809821\n\t.word 0xAFB50044\n\t.word 0x00A0A821\n\t.word 0xAFB40040\n\t.word 0x00C0A021\n\t.word 0xAFB10034\n\t.word 0x3C028007\n\t.word 0xAFB20038\n\t.word 0x8FB20060\n\t.word 0x24427808\n\t.word 0xAFBF0048\n\t.word 0xAFB00030\n\t.word 0x00128080\n\t.word 0x02128021\n\t.word 0x00108080\n\t.word 0x02128023\n\t.word 0x001080C0\n\t.word 0x02028021\n\t.word 0x96040096\n\t.word 0x92120008\n\t.word 0x0C07CFED\n\t.word 0x00E08821\n\t.word 0x02402021\n\t.word 0x0C008393\n\t.word 0x00409021\n\t.word 0x02602021\n\t.word 0x02A02821\n\t.word 0x02803021\n\t.word 0x02203821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x24060144\n\t.word 0x26870068\n\t.word 0x26310002\n\t.word 0x3C038008\n\t.word 0x00121180\n\t.word 0x8C633848\n\t.word 0x24420002\n\t.word 0xAFB10010\n\t.word 0xAFA20018\n\t.word 0x0C00C03E\n\t.word 0xAFA30014\n\t.word 0x2404000B\n\t.word 0x0C0083E1\n\t.word 0x0040A821\n\t.word 0x96040000\n\t.word 0x90460001\n\t.word 0x0C00BCA5\n\t.word 0x27A50020\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x90500001\n\t.word 0x0C0083E1\n\t.word 0x2404000B\n\t.word 0x27A40020\n\t.word 0x24050004\n\t.word 0x90470000\n\t.word 0x0C00BCBB\n\t.word 0x02003021\n\t.word 0x02602021\n\t.word 0x02A02821\n\t.word 0x26860074\n\t.word 0x02203821\n\t.word 0x27A20020\n\t.word 0xAFA20010\n\t.word 0x0C00B15B\n\t.word 0xAFB20014\n\t.word 0x8FBF0048\n\t.word 0x8FB50044\n\t.word 0x8FB40040\n\t.word 0x8FB3003C\n\t.word 0x8FB20038\n\t.word 0x8FB10034\n\t.word 0x8FB00030\n\t.word 0x27BD0050\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId) {
+    u8 buffer[16];
+    u32 color;
+    u8 *chrName;
+    void *prim2;
+    CharacterData *chr = &g_gameState.chars[charId];
+    charId = chr->characterId;
+    color = func_801F3FB4(chr->statusFlags);
+    chrName = getCharName(charId);
+    prim2 = func_801F0FEC(ot, prim, x, y, chrName, color);
+    prim = drawIconClut(ot, prim2, ICON_HP_YELLOW, x + 104, y + 2, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+    intToDecStringShort(chr->currentHp, buffer, getMenuString(11)[1]);
+    replaceLeadingZeros(buffer, 4, getMenuString(11)[1], getMenuString(11)[0]);
+    return func_8002C56C(ot, prim, x + 116, y + 2, buffer, color);
+}
 
 /**
  * @brief Render a column of bitmask-selected entries inside a 168x120 panel.
@@ -1546,15 +2338,51 @@ void *func_801F6C9C(s32 ctx, s32 dl, s32 x, s32 y, s32 a4, u16 mask) {
         }
     }
     cfg->iconType = 0x49;
-    cfg->w = 0xA8;
+    cfg->windowBackgroundRect.w = 168;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->h = 0x78;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 120;
     return DrawMenuWindow(ctx, dl, a4, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-__asm__(".globl func_801F6D88\nfunc_801F6D88:\n\t.word 0x27BDFFB8\n\t.word 0xAFB7003C\n\t.word 0x0080B821\n\t.word 0xAFB50034\n\t.word 0x00A0A821\n\t.word 0xAFB40030\n\t.word 0x8FB40058\n\t.word 0x3C028020\n\t.word 0xAFBE0040\n\t.word 0x245EAB00\n\t.word 0xAFBF0044\n\t.word 0xAFB60038\n\t.word 0xAFB3002C\n\t.word 0xAFB20028\n\t.word 0xAFB10024\n\t.word 0xAFB00020\n\t.word 0xAFA60050\n\t.word 0x06800049\n\t.word 0xAFA70054\n\t.word 0x0C07D5E9\n\t.word 0x02802021\n\t.word 0x02802021\n\t.word 0x0C07D5F7\n\t.word 0x00409821\n\t.word 0x02802021\n\t.word 0x0C07D63B\n\t.word 0x00409021\n\t.word 0x02802021\n\t.word 0x0C07D64E\n\t.word 0x00408821\n\t.word 0x02602021\n\t.word 0x3084FFFF\n\t.word 0x0C07CFED\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x02E02821\n\t.word 0x8FA30054\n\t.word 0x02A03021\n\t.word 0x24760008\n\t.word 0x8FA30050\n\t.word 0x00408021\n\t.word 0xAFB00014\n\t.word 0xAFB60010\n\t.word 0x0C07CEAF\n\t.word 0x24670008\n\t.word 0x02802021\n\t.word 0x8FA30054\n\t.word 0x02E02821\n\t.word 0x24760006\n\t.word 0x8FA30050\n\t.word 0x00403021\n\t.word 0xAFB60010\n\t.word 0x0C07D906\n\t.word 0x24670048\n\t.word 0x02402021\n\t.word 0x02202821\n\t.word 0x8FA30050\n\t.word 0x02E03021\n\t.word 0x24740008\n\t.word 0x8FA30054\n\t.word 0x00403821\n\t.word 0xAFB00018\n\t.word 0xAFB40010\n\t.word 0x24760017\n\t.word 0x0C07CF38\n\t.word 0xAFB60014\n\t.word 0x0040A821\n\t.word 0x00008021\n\t.word 0x8FA30050\n\t.word 0x3273007E\n\t.word 0x24740052\n\t.word 0x8FA30054\n\t.word 0x3C118008\n\t.word 0x24760008\n\t.word 0x02131007\n\t.word 0x30420001\n\t.word 0x1040000A\n\t.word 0x02E02021\n\t.word 0x02A02821\n\t.word 0x26060110\n\t.word 0x02803821\n\t.word 0x8E223848\n\t.word 0x26940011\n\t.word 0xAFB60010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x0040A821\n\t.word 0x26100001\n\t.word 0x2A020010\n\t.word 0x1440FFF1\n\t.word 0x02131007\n\t.word 0x02E02021\n\t.word 0x02A02821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24020052\n\t.word 0xA3C20010\n\t.word 0xA3C00011\n\t.word 0x97A30050\n\t.word 0x240200A8\n\t.word 0xA7C30000\n\t.word 0x97A30054\n\t.word 0xA7C20004\n\t.word 0x24020028\n\t.word 0xA7C20006\n\t.word 0x0C07BE6B\n\t.word 0xA7C30002\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void *func_801F6D88(void *ot, void *prim, s32 x, s32 y, s32 gfId) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    if (gfId >= 0) {
+        s32 i;
+        u16 statusFlags = func_801F57A4(gfId);
+        u32 curHp = func_801F57DC(gfId);
+        u32 maxHp = func_801F58EC(gfId);
+        u32 level = func_801F5938(gfId);
+        u32 color = func_801F3FB4(statusFlags);
+        s32 x2 = x + 8;
+        s32 y2 = y + 8;
+        prim = func_801F3ABC(level, ot, prim, x2, y2, color);
+        x2 = x + 72;
+        y2 = y + 6;
+        prim = func_801F6418(gfId, ot, prim, x2, y2);
+        x2 = x + 8;
+        y2 = y + 23;
+        prim = func_801F3CE0(curHp, maxHp, ot, prim, x2, y2, color);
+        x2 = x + 82;
+        y2 = y + 8;
+        statusFlags &= STATUS_ICON_MASK;
+        for (i = 0; i < GF_COUNT; i++) {
+            if (statusFlags >> i & 1) {
+                prim = drawIcon(ot, prim, i + ICON_STATUS_KO, x2, y2, g_menuTint[MENU_TINT_NORMAL]);
+                x2 += 17;
+            }
+        }
+    }
+    cfg->iconType = ICON_STATUS;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 168;
+    cfg->windowBackgroundRect.h = 40;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /* ======================================================================== */
 /* Config/Settings Display                                                  */
@@ -1562,7 +2390,7 @@ __asm__(".globl func_801F6D88\nfunc_801F6D88:\n\t.word 0x27BDFFB8\n\t.word 0xAFB
 
 /** @brief Get packed cursor coordinates (D_801FACE4 << 16 | D_801FACE2). */
 s32 func_801F6F6C(void) {
-    return (D_801FACE4 << 16) | D_801FACE2;
+    return ((u16) D_801FACE4 << 16) | (u16) D_801FACE2;
 }
 
 /** @brief Render menu item at grid position derived from hi/lo nibbles of a0. */
@@ -1574,12 +2402,70 @@ void func_801F6F88(s32 a0) {
     func_801F0994(lo | hi, (u16)val, (val >> 16) + lo * 13);
 }
 
-__asm__(".globl func_801F6FE4\nfunc_801F6FE4:\n\t.word 0x27BDFFC0\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0xAFB70034\n\t.word 0x00E0B821\n\t.word 0xAFBF0038\n\t.word 0xAFB60030\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0x1EE00003\n\t.word 0xAFB00018\n\t.word 0x0807DC46\n\t.word 0x00A01021\n\t.word 0x0C07C0FA\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x3C028020\n\t.word 0x3C148020\n\t.word 0x8C48ACC8\n\t.word 0x2682ACD8\n\t.word 0x3C168020\n\t.word 0x26D5AB00\n\t.word 0x24120007\n\t.word 0x8683ACD8\n\t.word 0x84420002\n\t.word 0x2471000A\n\t.word 0x11000008\n\t.word 0x24500007\n\t.word 0x02602021\n\t.word 0x02203021\n\t.word 0x02003821\n\t.word 0xAFA80010\n\t.word 0x0C07C3FB\n\t.word 0xAFB20014\n\t.word 0x00402821\n\t.word 0x3C028020\n\t.word 0x8451ACE2\n\t.word 0x3C028020\n\t.word 0x8450ACE4\n\t.word 0x3C028020\n\t.word 0x8C48ACCC\n\t.word 0x02602021\n\t.word 0xAFB20014\n\t.word 0x02203021\n\t.word 0x02003821\n\t.word 0x0C07C3FB\n\t.word 0xAFA80010\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x02203021\n\t.word 0x3C028020\n\t.word 0x8C48ACD0\n\t.word 0x2607000D\n\t.word 0xAFB20014\n\t.word 0x0C07C3FB\n\t.word 0xAFA80010\n\t.word 0x24030056\n\t.word 0xA2A30010\n\t.word 0xA2A00011\n\t.word 0x2686ACD8\n\t.word 0x26C5AB00\n\t.word 0x88C30003\n\t.word 0x98C30000\n\t.word 0x88C40007\n\t.word 0x98C40004\n\t.word 0xA8A30003\n\t.word 0xB8A30000\n\t.word 0xA8A40007\n\t.word 0xB8A40004\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x0C07BE6B\n\t.word 0x02E03021\n\t.word 0x8FBF0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void *func_801F6FE4(void *ot, void *prim, s32 arg2, s32 progress) {
+    MenuDisplayConfig *cfg;
+    s32 x;
+    s32 y;
+    u8 *ptr;
+    s32 color;
+    if (progress <= 0) {
+        return prim;
+    }
+    prim = func_801F03E8(ot, prim);
+    cfg = &g_menuDisplayCfg;
+    color = DIALOG_COLOR_WHITE;
+    x = D_801FACD8.x + 10;
+    y = D_801FACD8.y + 7;
+    ptr = D_801FACC8;
+    if (ptr != NULL) {
+        prim = func_801F0FEC(ot, prim, x, y, ptr, color);
+    }
+    x = D_801FACE2;
+    y = D_801FACE4;
+    ptr = D_801FACCC;
+    prim = func_801F0FEC(ot, prim, x, y, ptr, color);
+    y += 13;
+    ptr = D_801FACD0;
+    prim = func_801F0FEC(ot, prim, x, y, ptr, color);
+    cfg->iconType = ICON_NOTICE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect = D_801FACD8;
+    return DrawMenuWindow(ot, prim, progress, g_menuTint[MENU_TINT_NORMAL]);
+}
 
-__asm__(".globl func_801F7148\nfunc_801F7148:\n\t.word 0x27BDFFD8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFB10014\n\t.word 0x00A08821\n\t.word 0xAFB20018\n\t.word 0x00C09021\n\t.word 0xAFB40020\n\t.word 0x00E0A021\n\t.word 0xAFBF0024\n\t.word 0x16200004\n\t.word 0xAFB3001C\n\t.word 0x0C07DABF\n\t.word 0x2404002F\n\t.word 0x00408821\n\t.word 0x16400004\n\t.word 0x00000000\n\t.word 0x0C07DABF\n\t.word 0x24040030\n\t.word 0x00409021\n\t.word 0x12000006\n\t.word 0x3C028020\n\t.word 0xAC50ACC8\n\t.word 0x0C00B9D1\n\t.word 0x02002021\n\t.word 0x0807DC6E\n\t.word 0x00408021\n\t.word 0x00008021\n\t.word 0x00109C02\n\t.word 0x3210FFFF\n\t.word 0x02202021\n\t.word 0x3C028020\n\t.word 0xAC44ACCC\n\t.word 0x3C028020\n\t.word 0x3C038020\n\t.word 0xAC52ACD0\n\t.word 0x2402016C\n\t.word 0x00501023\n\t.word 0x00021042\n\t.word 0xA462ACD8\n\t.word 0x2463ACD8\n\t.word 0x26020014\n\t.word 0xA4620004\n\t.word 0x2662002C\n\t.word 0xA4740002\n\t.word 0xA4620006\n\t.word 0x3C038020\n\t.word 0x24020180\n\t.word 0x00501023\n\t.word 0x00021042\n\t.word 0x0C00B9E9\n\t.word 0xA462ACE0\n\t.word 0x00408021\n\t.word 0x0C00B9E9\n\t.word 0x02402021\n\t.word 0x0202102B\n\t.word 0x10400004\n\t.word 0x02002021\n\t.word 0x0C00B9E9\n\t.word 0x02402021\n\t.word 0x00402021\n\t.word 0x3C038020\n\t.word 0x24020180\n\t.word 0x00441023\n\t.word 0x00021042\n\t.word 0x3C048020\n\t.word 0xA462ACE2\n\t.word 0x3C028020\n\t.word 0x9442ACDA\n\t.word 0x2663000B\n\t.word 0x00431021\n\t.word 0xA482ACE4\n\t.word 0x8FBF0024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+void func_801F7148(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+    u32 h;
+    u32 w;
+    if (arg1 == NULL) {
+        arg1 = func_801F6AFC(47);
+    }
+    if (arg2 == NULL) {
+        arg2 = func_801F6AFC(48);
+    }
+    if (arg0 != NULL) {
+        D_801FACC8 = arg0;
+        w = getTextSize(arg0);
+    } else {
+        w = 0;
+    }
+    h = w >> 0x10;
+    w &= 0xFFFF;
+    D_801FACCC = arg1;
+    D_801FACD0 = arg2;
+    D_801FACD8.x = (364 - w) / 2;
+    D_801FACD8.w = w + 20;
+    D_801FACD8.y = arg3;
+    D_801FACD8.h = h + 44;
+    D_801FACE0 = (384 - w) / 2;
+    w = getFirstLineWidth(arg1);
+    w = CLAMP(w, getFirstLineWidth(arg2), w);
+    D_801FACE2 = (384 - w) / 2;
+    D_801FACE4 = h + 11 + D_801FACDA;
+}
 
 /** @brief Render config option (simplified wrapper for func_801F7148). */
-void func_801F728C(s32 a0, s32 a1) {
+void func_801F728C(u8 *a0, s32 a1) {
     func_801F7148(a0, 0, 0, a1);
 }
 
@@ -1655,21 +2541,77 @@ void func_801F739C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, MenuRowCallback a5) {
     func_801EFBB4(a0, ret2, a5);
 }
 
-__asm__(".globl func_801F7454\nfunc_801F7454:\n\t.word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB00010\n\t.word 0x00C08021\n\t.word 0x00003021\n\t.word 0x00111080\n\t.word 0x00511021\n\t.word 0x00021080\n\t.word 0x00511023\n\t.word 0x000210C0\n\t.word 0x3C038007\n\t.word 0x24637818\n\t.word 0x00431821\n\t.word 0x00C02021\n\t.word 0x24070001\n\t.word 0x24650001\n\t.word 0xAFBF001C\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x00871004\n\t.word 0x00C23025\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x1642000F\n\t.word 0x00000000\n\t.word 0x90A20000\n\t.word 0x00000000\n\t.word 0x1040000B\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x00402021\n\t.word 0x00701821\n\t.word 0x28620064\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24030064\n\t.word 0xA0A30000\n\t.word 0x0807DD62\n\t.word 0x00641023\n\t.word 0x24A50002\n\t.word 0x24840001\n\t.word 0x28820020\n\t.word 0x1440FFE5\n\t.word 0x24630002\n\t.word 0x00063027\n\t.word 0x14C00003\n\t.word 0x00C02021\n\t.word 0x0807DD62\n\t.word 0x00001021\n\t.word 0x0C00D6A9\n\t.word 0x00002821\n\t.word 0x06000006\n\t.word 0x00402021\n\t.word 0x2A020065\n\t.word 0x10400004\n\t.word 0x24030064\n\t.word 0x0807DD54\n\t.word 0x02001821\n\t.word 0x00001821\n\t.word 0x00608021\n\t.word 0x02001021\n\t.word 0x3C058007\n\t.word 0x24A57378\n\t.word 0x00042040\n\t.word 0x00111880\n\t.word 0x00711821\n\t.word 0x00031880\n\t.word 0x00711823\n\t.word 0x000318C0\n\t.word 0x00832021\n\t.word 0x00852021\n\t.word 0xA09204A0\n\t.word 0xA08204A1\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+s32 func_801F7454(s32 charId, s32 magicId, s32 amount) {
+    s32 i;
+    u32 mask = 0;
+    MagicSlot *magic = g_gameState.chars[charId].magic;
+    for (i = 0; i < 32; magic++, i++) {
+        if (magic->magicId != 0) {
+            mask |= 1 << i;
+        }
+        if (magicId == magic->magicId && magic->quantity != 0) {
+            s32 qtyNew = magic->quantity;
+            s32 qtyOld = qtyNew;
+            qtyNew += amount;
+            if (qtyNew >= 100) {
+                qtyNew = 100;
+            }
+            magic->quantity = qtyNew;
+            return qtyNew - qtyOld;
+        }
+    }
+    mask = ~mask;
+    if (mask == 0) {
+        return 0;
+    }
+    i = findNthSetBit(mask, 0);
+    amount = CLAMP(amount, 0, 100);
+    g_gameState.chars[charId].magic[i].magicId = magicId;
+    g_gameState.chars[charId].magic[i].quantity = amount;
+    return amount;
+}
 
 /** @brief Apply junction change, then update cursor and recalculate party stats. */
-s32 func_801F75A4(s32 a0) {
-    s32 result = func_801F7454(a0);
+s32 func_801F75A4(s32 a0, s32 a1, s32 a2) {
+    s32 result = func_801F7454(a0, a1, a2);
     func_801F1B4C(a0);
     func_801F5400(a0);
     return result;
 }
 
-__asm__(".globl func_801F75EC\nfunc_801F75EC:\n\t.word 0x00041080\n\t.word 0x00441021\n\t.word 0x00024880\n\t.word 0x01241023\n\t.word 0x000210C0\n\t.word 0x3C038007\n\t.word 0x24637818\n\t.word 0x10C00025\n\t.word 0x00434021\n\t.word 0x00003821\n\t.word 0x2463FB60\n\t.word 0x01205021\n\t.word 0x25090001\n\t.word 0x91020000\n\t.word 0x00000000\n\t.word 0x14A20019\n\t.word 0x24E70001\n\t.word 0x91270000\n\t.word 0x00000000\n\t.word 0x00E63823\n\t.word 0x04E10002\n\t.word 0x00000000\n\t.word 0x00003821\n\t.word 0x14E0000F\n\t.word 0x01441023\n\t.word 0xA1000000\n\t.word 0x00003021\n\t.word 0x000210C0\n\t.word 0x00431821\n\t.word 0x00662021\n\t.word 0x908204EC\n\t.word 0x00000000\n\t.word 0x14450002\n\t.word 0x00000000\n\t.word 0xA08004EC\n\t.word 0x24C60001\n\t.word 0x28C20013\n\t.word 0x1440FFF8\n\t.word 0x00662021\n\t.word 0x0807DDA8\n\t.word 0xA1270000\n\t.word 0x25290002\n\t.word 0x28E20020\n\t.word 0x1440FFE1\n\t.word 0x25080002\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+void func_801F75EC(s32 charId, s32 magicId, s32 amount) {
+    s32 i;
+    MagicSlot *magic = g_gameState.chars[charId].magic;
+    if (amount == 0) {
+        return;
+    }
+    for (i = 0; i < 32; magic++, i++) {
+        if (magicId == magic->magicId) {
+            s32 qty = magic->quantity;
+            qty -= amount;
+            if (qty < 0) {
+                qty = 0;
+            }
+            if (qty == 0) {
+                s32 j;
+                magic->magicId = 0;
+                for (j = 0; j < 19; j++) {
+                    if (g_gameState.chars[charId].junctions[j] == magicId) {
+                        g_gameState.chars[charId].junctions[j] = 0;
+                    }
+                }
+            }
+            magic->quantity = qty;
+            return;
+        }
+    }
+}
 
 /** @brief Remove junction, then update cursor and recalculate party stats. */
-void func_801F76A8(s32 a0) {
-    func_801F75EC(a0);
+void func_801F76A8(s32 a0, s32 a1, s32 a2) {
+    func_801F75EC(a0, a1, a2);
     func_801F1B4C(a0);
     func_801F5400(a0);
 }

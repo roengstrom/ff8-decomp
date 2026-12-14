@@ -1,5 +1,6 @@
 #include "common.h"
 #include "gamestate.h"
+#include "kernel.h"
 #include "input/gamepad.h"
 #include "menu.h"
 #include "menumain2.h"
@@ -10,8 +11,27 @@
 #include "snd_sfx.h"
 
 extern u8 D_80056290[];
+extern u8 D_80083756;
 
-__asm__(".section .rodata\n.align 3\n.globl jtbl_801F7E18\njtbl_801F7E18:\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77AC\n.word .L801F77C8\n.word .L801F77BC\n.word .L801F77D4\n.word .L801F77D4\n.word .L801F77D4\n.word .L801F77D4\n.word .L801F77E0\n.word .L801F77E0\n.word .L801F77E0\n.word .L801F77E0\n.section .text\n.globl func_801F776C\n.type func_801F776C, @function\nfunc_801F776C:\n.ent func_801F776C\n.word 0x3C028008\n.word 0x2446901C\n.word 0x00041100\n.word 0x00441023\n.word 0x00021080\n.word 0x00463021\n.word 0x2CA20013\n.word 0x10400018\n.word 0x3C02801F\n.word 0x24427E18\n.word 0x00051880\n.word 0x00621821\n.word 0x8C620000\n.word 0x00000000\n.word 0x00400008\n.word 0x00000000\n.globl .L801F77AC\n.L801F77AC:\n.word 0x00C51021\n.word 0x90420017\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77BC\n.L801F77BC:\n.word 0x94C20026\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77C8\n.L801F77C8:\n.word 0x90C20020\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77D4\n.L801F77D4:\n.word 0x90C20022\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77E0\n.L801F77E0:\n.word 0x94C20028\n.word 0x0807DDFC\n.word 0x00000000\n.globl .L801F77EC\n.L801F77EC:\n.word 0x00001021\n.globl .L801F77F0\n.L801F77F0:\n.word 0x03E00008\n.word 0x00000000\n.size func_801F776C, . - func_801F776C\n.end func_801F776C");
+======
+s32 func_801F776C(s32 magicId, s32 junctionType) {
+    MagicEntry* magic = g_kernel.magic;
+    magic = &magic[magicId];
+    switch (junctionType) {
+    case 0 ... 8:
+        return magic->statJunction[junctionType];
+    case 10:
+        return magic->atkStatuses;
+    case 9:
+        return magic->atkElement;
+    case 11 ... 14:
+        return magic->defElement;
+    case 15 ... 18:
+        return magic->defStatuses;
+    default:
+        return 0;
+    }
+}
 
 /**
  * @brief Find ability slot by ID in character data.
@@ -111,7 +131,16 @@ void func_801F7A08(void) {
     }
 }
 
-__asm__(".globl func_801F7A54\nfunc_801F7A54:\n\t.word 0x3C028008\n\t.word 0x3C038008\n\t.word 0x90633756\n\t.word 0x00000000\n\t.word 0x10600018\n\t.word 0x244480D8\n\t.word 0x9082FFC2\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400014\n\t.word 0x2402FFFF\n\t.word 0x84840010\n\t.word 0x00000000\n\t.word 0x28820064\n\t.word 0x14400005\n\t.word 0x24030064\n\t.word 0x28820C1D\n\t.word 0x10400002\n\t.word 0x24030C1C\n\t.word 0x00801821\n\t.word 0x00602021\n\t.word 0x3C0251EB\n\t.word 0x3442851F\n\t.word 0x00820018\n\t.word 0x000417C3\n\t.word 0x00002810\n\t.word 0x00051943\n\t.word 0x0807DEB3\n\t.word 0x00621023\n\t.word 0x2402FFFF\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+s32 func_801F7A54(void) {
+    FieldVars *fieldVars = &g_gameState.fieldVars;
+    if (D_80083756 != 0 && !(g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED)) {
+        s32 seedExp = (s16)fieldVars->seedExp;
+        seedExp = CLAMP(seedExp, 100, 3100);
+        return seedExp / 100;
+    }
+    return -1;
+}
 
 /**
  * @brief Scale a value by 100 and store it clamped to [100, 3100] in g_gameState.fieldVars.seedExp.
@@ -227,7 +256,7 @@ s32 func_801F7C20(s32 a0) {
 }
 
 /** @brief Render save/card-related text (convert value to string, draw at position). */
-void func_801F7C98(s32 a0, s32 a1) {
+void func_801F7C98(s32 a0, u8 *a1) {
     u8 buf[16];
     intToDecStringShort(a0, buf, 0x30);
     copyString(a1, D_80056290);

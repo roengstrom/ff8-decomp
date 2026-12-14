@@ -9,12 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -62,28 +56,8 @@ jobs:
       - name: Generate progress report
         run: make report
 
-      - name: Generate progress site and badges
-        if: github.event_name != 'pull_request'
-        run: .venv/bin/python tools/generate_progress_site.py
-        env:
-          PAGES_BASE_URL: https://roengstrom.github.io/ff8-decomp
-
       - name: Upload progress report artifact
         uses: actions/upload-artifact@v4
         with:
           name: SLUS_008.92_report
           path: build/report.json
-
-      - name: Setup Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-
-      - name: Deploy Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/deploy-pages@v4

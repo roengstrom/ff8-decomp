@@ -229,39 +229,24 @@ typedef struct {
 #define BATTLE_ITEM_COUNT 0x20
 #define BATTLE_ITEM_ID_LIMIT (BATTLE_ITEM_COUNT + 1)
 
-/* ======================================================================== */
-/* Triple Triad Cards                                                       */
-/* ======================================================================== */
+#define TRIPLE_TRIAD_COMMON_CARD_COUNT 77
+#define TRIPLE_TRIAD_RARE_CARD_COUNT 33
+#define TRIPLE_TRIAD_CARD_COUNT (TRIPLE_TRIAD_COMMON_CARD_COUNT + TRIPLE_TRIAD_RARE_CARD_COUNT)
+#define TRIPLE_TRIAD_FIRST_RARE_CARD TRIPLE_TRIAD_COMMON_CARD_COUNT
 
-/**
- * @brief Triple Triad card collection (128 bytes).
- *
- * At g_gameState + 0x12E0 (0x80078658).
- */
 typedef struct {
-    /* 0x00 */ u8 cards[77];          /**< Common card slots (one per card type).
-                                           Bit 7 = "owned / has been acquired" flag,
-                                           bits 0..6 = count (0..127). Byte is 0
-                                           when the card has never been obtained;
-                                           becomes 0x80 | count once acquired. */
-    /* 0x4D */ u8 cardLocations[33];  /**< Current location ID for each rare card (77..109).
-                                           Specifies where in the world the card sits;
-                                           the Queen of Cards uses this to relocate
-                                           cards between regions. Confirmed values:
-                                              0x00 — Used up (consumed by Card Mod)
-                                              0x01 — Queen of Cards (in transit)
-                                              0x10 — Garden hallway
-                                              0xF0 — Squall (in the player's deck)
-                                           Remaining IDs map to specific NPCs / rooms
-                                           and are not yet fully cataloged. */
-    /* 0x6E */ u8 rareCards[5];       /**< Rare card flags. */
-    /* 0x73 */ u8 pad73;              /**< Padding. */
-    /* 0x74 */ u16 victories;         /**< TT win count. */
-    /* 0x76 */ u16 defeats;           /**< TT loss count. */
-    /* 0x78 */ u16 draws;             /**< TT draw count. */
-    /* 0x7A */ u16 pad7A;             /**< Unknown. */
-    /* 0x7C */ s32 rngState;           /**< PRNG state (LCG: seed * 69069 + 1). */
+    /* 0x00 */ u8 cards[TRIPLE_TRIAD_COMMON_CARD_COUNT];
+    /* 0x4D */ u8 cardLocations[TRIPLE_TRIAD_RARE_CARD_COUNT];
+    /* 0x6E */ u8 rareCards[2];
+    /* 0x70 */ u32 unk70; // probably part of rareCards since it gets iterated up to 4
+    /* 0x74 */ u16 victories;
+    /* 0x76 */ u16 defeats;
+    /* 0x78 */ u16 draws;
+    /* 0x7A */ u16 pad7A;
+    /* 0x7C */ s32 rngState;
 } TripleTriadData; /* 0x80 = 128 bytes */
+
+#define TRIPLE_TRIAD_FLAG_01000000 0x01000000
 
 /** @brief Returns a pointer to the Triple Triad save-data block (win/loss tallies, etc.). */
 extern TripleTriadData *getTripleTriadData(void);
@@ -276,30 +261,58 @@ extern TripleTriadData *getTripleTriadData(void);
  * At g_gameState + 0x1360 (0x800786D8).
  */
 typedef struct {
-    /* 0x00 */ u8 flags;              /**< Flags: bit0=enabled, bit1=in world, bit2=MiniMog found,
-                                           bit3=Demon King defeated, bit4=Koko kidnapped,
-                                           bit5=Hurry!, bit6=Koko met, bit7=Event Wait off. */
-    /* 0x01 */ u8 level;              /**< Boko's level. */
-    /* 0x02 */ u8 currentHp;          /**< Boko's current HP. */
-    /* 0x03 */ u8 maxHp;              /**< Boko's max HP. */
-    /* 0x04 */ u16 weapon;            /**< Weapon bitfield (4 bits per weapon). */
-    /* 0x06 */ u8 rank;               /**< Boko's rank. */
-    /* 0x07 */ u8 move;               /**< Move type (1-6). */
-    /* 0x08 */ u32 saveCount;         /**< Chocobo World save count. */
-    /* 0x0C */ u16 idRelated;         /**< Unknown ID field. */
-    /* 0x0E */ u8 pad0E[6];           /**< Unknown. */
-    /* 0x14 */ u8 itemClassACount;    /**< Class A items found. */
-    /* 0x15 */ u8 itemClassBCount;    /**< Class B items found. */
-    /* 0x16 */ u8 itemClassCCount;    /**< Class C items found. */
-    /* 0x17 */ u8 itemClassDCount;    /**< Class D items found. */
-    /* 0x18 */ u8 pad18[16];          /**< Unknown. */
-    /* 0x28 */ u32 associatedSaveId;  /**< Associated main save ID. */
-    /* 0x2C */ u8 pad2C;              /**< Unknown. */
-    /* 0x2D */ u8 bokoAttack;         /**< Boko attack level (star count bitfield). */
-    /* 0x2E */ u8 pad2E;              /**< Unknown. */
-    /* 0x2F */ u8 homeWalking;        /**< Home walking distance. */
-    /* 0x30 */ u8 pad30[16];          /**< Unknown. */
+    /* 0x00 */ u8 flags; // see enum ChocoboWorldFlag
+    /* 0x01 */ u8 bokoLevel;
+    /* 0x02 */ u8 currentHp; // binary coded decimal, i.e. 0x25 = 25 hp, not 37
+    /* 0x03 */ u8 maxHp; // binary coded decimal, i.e. 0x25 = 25 hp, not 37
+    /* 0x04 */ u16 weaponDamageDigits; // four damage values, one per 4 bits. Each hit deals one at random; 0 misses
+    /* 0x06 */ u8 idRank; // value is 0-6, boosts various values. Is based off the id, see CalculateBokoIdRank
+    /* 0x07 */ u8 moveRange; // the MOVE menu setting, 0-5 shown as 1-6: how many cells away Boko turns toward an event
+    /* 0x08 */ u32 saveCount;
+    /* 0x0C */ u16 id; // msb is a flag for whether Boko exists or not in this game
+    /* 0x0E */ u8 bokoLocation; // see enum BokoLocation
+    /* 0x0F */ u8 bokoWalkDirection; // see enum BokoWalkDirection
+    /* 0x10 */ u16 bokoX; // fixed point, 1.0 = 0x400 (one map cell)
+    /* 0x12 */ u16 bokoY; // fixed point, 1.0 = 0x400 (one map cell)
+    /* 0x14 */ u8 itemClassCounts[4];
+    /* 0x18 */ u8 eventCells[8][2]; // 8 (x, y) map cells where Boko meets an event
+    /* 0x28 */ u32 pairingId;
+    /* 0x2C */ u8 randomTableIndex; // Chocobo World's position in its table of random numbers
+    /* 0x2D */ u8 bokoAttack; // 0-3, the stars on Boko's status. See enum BokoAttack
+    /* 0x2E */ u8 unk2E;
+    /* 0x2F */ u8 chocoboWorldMode; // the screen Chocobo World resumes on. FF8 sets 7, Boko arriving
+    /* 0x30 */ u8 pad30[2];
+    /* 0x32 */ u16 levelUpGrid; // 3x3 grid, one bit per marked cell. A full row, column or diagonal levels Boko up
+    /* 0x34 */ u8 pad34[12];
 } ChocoboWorldData; /* 0x40 = 64 bytes */
+
+typedef enum {
+    CHOCOBO_WORLD_BOKO_ACQUIRED = 0x1,
+    CHOCOBO_WORLD_BOKO_AWAY = 0x2,
+    CHOCOBO_WORLD_MINIMOG_FOUND = 0x4,
+    CHOCOBO_WORLD_MINIMOG_WITH_BOKO = 0x8
+} ChocoboWorldFlag;
+
+typedef enum {
+    BOKO_LOCATION_AT_HOME = 0,
+    BOKO_LOCATION_SENT_TO_CHOCOBO_WORLD = 1,
+    BOKO_LOCATION_IN_CHOCOBO_WORLD = 2,
+    BOKO_LOCATION_CALLED_HOME = 3
+} BokoLocation;
+
+typedef enum {
+    BOKO_WALK_DIRECTION_RIGHT = 0,
+    BOKO_WALK_DIRECTION_UP = 1,
+    BOKO_WALK_DIRECTION_LEFT = 2,
+    BOKO_WALK_DIRECTION_DOWN = 3
+} BokoWalkDirection;
+
+typedef enum {
+    BOKO_ATTACK_CHOCOFIRE = 0,
+    BOKO_ATTACK_CHOCOFLAME = 1,
+    BOKO_ATTACK_CHOCOMETEOR = 2,
+    BOKO_ATTACK_CHOCOBOCLE = 3
+} BokoAttack;
 
 /* ======================================================================== */
 /* Full Game State Layout                                                   */
@@ -336,13 +349,15 @@ typedef struct {
     /* 0x20 */ LimitBreakData limitBreaks;                /**< Limit break progress (16 bytes). */
     /* 0x30 */ u8            battleOrder[32];              /**< Battle item menu ordering. */
     /* 0x50 */ ItemSlot      itemSlots[198];  /**< Item inventory (198 slots). */
-    /* 0x1DC */ volatile s32 playTimeSeconds;             /**< @c 0xCD0: play time in seconds; @ref VsyncHandler steps it every ~59.8 vsyncs (a second on NTSC). */
+    /* 0x1DC */ volatile s32 playTimeSeconds; /**< @c 0xCD0: play time in seconds; @ref VsyncHandler steps it every ~59.8 vsyncs (a second on NTSC). */
     /* 0x1E0 */ volatile s32 countdownTimer; /**< @c 0xCD4: countdown in seconds. Set/get by field event opcodes, decremented by @ref VsyncHandler at the play time's rate while nonzero; drawn as MM:SS through @c g_engine.countdown. */
     /* 0x1E4 */ u8           pad1E4[0x04];
-    /* 0x1E8 */ s32          fieldCDC;                     /**< Snapshotted by @c func_800BFBBC into @c FieldVars.field14. */
-    /* 0x1EC */ u16          fieldCE0;                     /**< Snapshotted by @c func_800BFBBC into @c FieldVars.field18. */
-    /* 0x1EE */ u16          fieldCE2;                     /**< Snapshotted by @c func_800BFBBC into @c FieldVars.field1A. */
-    /* 0x1F0 */ u8           pad1F0[0x20];                 /**< Battle vars / misc (continued). */
+    /* 0x1E8 */ s32 battlesWon;
+    /* 0x1EC */ u16 battlesLost;
+    /* 0x1EE */ u16 battlesEscaped;
+    /* 0x1F0 */ u8 pad1F0[0xC]; /**< Battle vars / misc (continued). */
+    /* 0x1FC */ s32 unk1FC;
+    /* 0x200 */ u8 pad200[0x10];
     /* 0x210 */ u32          array210[2];
     /* 0x218 */ u32          array[1];                      /* used in func_8009F52C */
     /* 0x21C */ u8           pad21C[0x10];                 /**< Battle vars / misc (continued). */  
@@ -368,38 +383,39 @@ typedef struct {
     /* 0x1C */ u8 fieldRngOffset;
 } FieldStateSnapshot; /* 0x1E = 30 bytes (29 data + 1 trailing pad, u16-aligned) */
 
-/**
- * @brief Full game state (g_gameState at 0x80077378, 0x13A0 bytes).
- *
- * Sections not yet mapped to named structs are left as padding arrays.
- * Use this for struct-based field access; for raw pointer arithmetic
- * use (s32)&g_gameState to prevent CC1PSX symbol+constant folding.
- */
 typedef struct {
-    /* 0x000 */ u8                pad000[4];                   /**< Save header prefix. */
-    /* 0x004 */ u16               unk004;
-    /* 0x006 */ u8                pad006[0x018 - 0x006];
-    /* 0x018 */ u8                squallName[12];              /**< Squall's name (null-terminated). */
-    /* 0x024 */ u8                rinoaName[12];               /**< Rinoa's name (null-terminated). */
-    /* 0x030 */ u8                angeloName[12];              /**< Angelo's name (null-terminated). */
-    /* 0x03C */ u8                bokoName[12];                /**< Boko's name (null-terminated). */
-    /* 0x048 */ u8                unk048;
-    /* 0x049 */ u8                pad049[7];
-    /* 0x050 */ GfSaveData        gfs[GF_COUNT];               /**< GF save data (16 × 68 bytes). */
-    /* 0x490 */ CharacterData     chars[CHARACTER_COUNT];      /**< Character data (8 × 152 bytes). */
-    /* 0x950 */ ShopData          shops[SHOP_COUNT];           /**< Shop inventory (20 × 20 bytes). */
-    /* 0xAE0 */ GameConfig        config;                      /**< Game config (20 bytes). */
-    /* 0xAF4 */ SaveMainData      mainData;                     /**< Party/items/battle state (580 bytes). */
-    /* 0xD38 */ u8                battleParty[4];              /**< Battle party member IDs (mirrors party.partyMembers). */
-    /* 0xD3C */ u8                padD3C[4];        /**< Battle vars / misc. */
+    /* 0x000 */ u16 checksum;
+    /* 0x002 */ u16 writeMarker;
+    /* 0x004 */ u16 locationId;
+    /* 0x006 */ u16 leaderHp;
+    /* 0x008 */ u16 leaderMaxHp;
+    /* 0x00A */ u16 saveCount;
+    /* 0x00C */ u32 gil;
+    /* 0x010 */ u32 playTimeSeconds;
+    /* 0x014 */ u8 leaderLevel;
+    /* 0x015 */ u8 partyCharacterIds[3];
+    /* 0x018 */ u8 squallName[12];
+    /* 0x024 */ u8 rinoaName[12];
+    /* 0x030 */ u8 angeloName[12];
+    /* 0x03C */ u8 bokoName[12];
+    /* 0x048 */ u8 disc;
+    /* 0x049 */ u8 pad049[3];
+    /* 0x04C */ u32 saveSequence;
+    /* 0x050 */ GfSaveData gfs[GF_COUNT];
+    /* 0x490 */ CharacterData chars[CHARACTER_COUNT];
+    /* 0x950 */ ShopData shops[SHOP_COUNT];
+    /* 0xAE0 */ GameConfig config;
+    /* 0xAF4 */ SaveMainData mainData;
+    /* 0xD38 */ u8 battleParty[4];
+    /* 0xD3C */ u8 padD3C[4];
     /* 0xD40 */ FieldStateSnapshot fieldStateSnapshot;
-    /* 0xD5E */ u8                padD5D[2];        /**< Battle vars / misc (continued). */
-    /* 0xD60 */ FieldVars         fieldVars;                   /**< Steps, SeeD rank, counters (@c &g_gameState.fieldVars == @c g_fieldVars). */
-    /* 0xE58 */ u8                padE58[0x08];                /**< Trailing 8 bytes of the 0xD60 region; not part of @ref FieldVars (the field-reset wipe stops at 0xE58) and read by nothing so far. */
-    /* 0xE60 */ u8                padE60[0x400];               /**< Field script vars, TT rules. */
-    /* 0x1260 */ u8               pad1260[0x80];               /**< World map position/vehicles. */
-    /* 0x12E0 */ TripleTriadData  cards;                    /**< Triple Triad data (128 bytes). */
-    /* 0x1360 */ ChocoboWorldData chocobo;                 /* D_800786D8 *< Chocobo World data (64 bytes). */
+    /* 0xD5E */ u8 padD5D[2];
+    /* 0xD60 */ FieldVars fieldVars;
+    /* 0xE58 */ u8 padE58[0x08];
+    /* 0xE60 */ u8 padE60[0x400];
+    /* 0x1260 */ u8 pad1260[0x80];
+    /* 0x12E0 */ TripleTriadData cards;
+    /* 0x1360 */ ChocoboWorldData chocobo;
 } GameState; /* 0x13A0 = 5024 bytes */
 
 /* SaveMainData.partyLockFlag bits. Only bit 0 has a confirmed meaning; the
@@ -408,6 +424,13 @@ typedef struct {
 #define PARTY_LOCK_FLAG_02 0x02  /**< Purpose unknown; set by the field engine. */
 #define PARTY_LOCK_FLAG_10 0x10  /**< Purpose unknown; set and cleared by the field engine. */
 #define PARTY_LOCK_FLAG_20 0x20  /**< Purpose unknown; set and cleared by the field engine. */
+
+#define ANGELO_COMPLETED_FLAG_02 0x02
+#define ANGELO_COMPLETED_FLAG_04 0x04
+#define ANGELO_COMPLETED_FLAG_08 0x08
+#define ANGELO_COMPLETED_FLAG_20 0x20
+#define ANGELO_COMPLETED_FLAG_40 0x40
+#define ANGELO_COMPLETED_FLAG_80 0x80
 
 /** @brief Main game state (BSS at 0x80077378). */
 extern GameState g_gameState;
@@ -460,8 +483,23 @@ extern u8  D_80078DF8;
 /** @brief Per-area sub-table pointer (snapshot of @c D_800DE4E4); written by @c func_800BFBBC. */
 extern u16 *D_800852F0;
 
+typedef enum {
+    TUTORIAL_UNLOCK_TOMB_OF_THE_UNKNOWN_KING = 0x05,
+    TUTORIAL_UNLOCK_CHARACTER_REPORT = 0x3C,
+    TUTORIAL_UNLOCK_GF_REPORT = 0x3D,
+    TUTORIAL_UNLOCK_SWITCH = 0x46,
+    TUTORIAL_UNLOCK_MINIMOG = 0x48,
+    TUTORIAL_UNLOCK_CACTUAR = 0x56,
+    TUTORIAL_UNLOCK_TONBERRY = 0x57,
+    TUTORIAL_UNLOCK_RIBBON = 0x7B,
+    TUTORIAL_UNLOCK_PROOF_OF_OMEGA = 0x7F
+} TutorialUnlockFlag;
+
 /* --- Save / GF / chocobo-world state setters --- */
 extern void setGfExists(s32 gfId);
+extern void SetTutorialUnlockFlag(s32 bitIdx);
+extern void ClearTutorialUnlockFlag(s32 bitIdx);
+extern s32 TestTutorialUnlockFlag(s32 bitIdx);
 
 /** @brief Card / character refresh hook: invoked when a party member
  *         changes; refreshes derived character data. */
@@ -480,7 +518,7 @@ extern void setPartyLeader(s32 charId);
 extern u32 func_80036EC0(void);
 
 extern void func_800370AC(s32 arg0);
-extern u8 *getChocoboWorldPtr(void);
+extern ChocoboWorldData *GetChocoboWorldData(void);
 extern void enableChocoboWorld(void);
 
 #endif /* GAMESTATE_H */

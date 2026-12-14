@@ -105,23 +105,28 @@ binaries:
     - [0x4860C, c, bc_object22]
     - [0x499B4, bin]
   - [0x54C48]
-- name: battle_render
+- name: debug
   sha1: 035161ef7e9d3e7122649c3841f193e12c189589
   options:
-    target_path: original/bin/battle/battle_render.ovl
-    src_path: src/ovl/battle_render
-    symbol_addrs_path: [config/symbols.main.txt, config/symbols.battle_render.txt]
+    target_path: original/bin/battle/debug.ovl
+    symbol_addrs_path: [config/symbols.main.txt, config/symbols.debug.txt]
     section_order: [.rodata, .text, .data, .bss]
   segments:
-  - name: battle_render
+  - name: debug
     type: code
     start: 0x0
     vram: 0x80098000
     subsegments:
-    - [0x0, rodata]
-    - [0x28, .rodata, battle_render]
-    - [0x238, c, battle_render]
-    - [0x353C, bin]
+    - [0x0, .rodata, debug]
+    - [0x24, pad]
+    - [0x28, .rodata, debug_menu]
+    - [0x238, c, debug]
+    - [0xC68, c, debug_menu]
+    - [0x353C, .data, debug]
+    - [0x3554, .data, debug_menu]
+    - [0x35B4, databin, debug_font]
+    - [0xB7D4, databin, debug_font_large]
+    - [0x139F4, data]
   - [0x139F8]
 - name: field
   sha1: ff84df55a00419a4a7a2b87ddeaf7cda5213b949
@@ -130,6 +135,7 @@ binaries:
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.field.txt, config/symbols.field.private.txt]
     elf_path: build/field/field.elf
     asm_path: asm/field
+    hasm_in_src_path: true
     build_path: build/field
     section_order: [.rodata, .text, .data, .bss]
   segments:
@@ -141,6 +147,7 @@ binaries:
     - [0x0, rodata]
     - [0x8, .rodata, fe_object1]
     - [0x3C, .rodata, fe_object1_2]
+    - [0x6C, .rodata, fe_object1_2b]
     - [0x90, .rodata, fe_object1_3]
     - [0xC0, .rodata, fe_object1b]
     - [0x174, .rodata, fe_object4]
@@ -152,9 +159,12 @@ binaries:
     - [0x2F0, rodata]
     - [0x314, c, fe_object1]
     - [0x90F4, c, fe_object1_2]
+    - [0x99B8, hasm, 99B8]
+    - [0x9BB8, c, fe_object1_2b]
     - [0xDFA4, c, fe_object1_3]
     - [0xE3AC, c, fe_object1b]
     - [0x14B10, c, fe_object2]
+    - [0x14BD4, hasm, 14BD4]
     - [0x157AC, c, fe_object3]
     - [0x15B68, c, fe_object4]
     - [0x1885C, c, fe_object5]
@@ -402,8 +412,7 @@ binaries:
     - [0x0, c, menusav]
     - [0x91E0, rodata]
     - [0x91F0, .rodata, menusav]
-    - [0x9334, pad]
-    - [0x9338, rodata]
+    - [0x9524, rodata]
   - [0x9A90]
 - name: menushop
   sha1: b968bdd8b9335ffa5e998ea8ef985cfc1863c2db
@@ -644,7 +653,7 @@ binaries:
     - [0x18CC, rodata]
     - [0x1A60, .rodata, psxsdk/libgpu]
     - [0x1C2C, .rodata, psxsdk/libcard]
-    - [0x1C4C, .rodata, psxsdk/libsnd]
+    - [0x1C4C, .rodata, psxsdk/libmcx]
     - [0x1D2C, c, psxsdk/crt0]
     # crt0's own data (D_800115DC/D_800115E0, referenced by start.s), physically
     # between crt0's text and main's text. It must stay a separate subsegment —
@@ -714,7 +723,8 @@ binaries:
     - [0x38454, c, psxsdk/libc]
     - [0x38E34, c, psxsdk/libgpu]
     - [0x3E024, c, psxsdk/libcard]
-    - [0x3E7F4, c, psxsdk/libsnd]
+    - [0x3E784, c, psxsdk/libmcx]
+    - [0x41E84, c, psxsdk/libc/index]
     - [0x41E94, .data, main]
     - [0x41E9C, data]
     - [0x88140, .data, wm2field]

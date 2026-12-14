@@ -152,7 +152,7 @@ void func_80036D44(s32 mask) {
             continue;
         }
         chr = &g_gameState.chars[slot];
-        if (chr->exists & 0x8) {
+        if (chr->exists & CHAR_FLAG_UNK08) {
             chr->characterId = abilityId;
             new_var = mask & (1 << (abilityId - 8));
             if (new_var) {
@@ -351,7 +351,7 @@ void func_800370AC(s32 itemId) {
  * @brief Set a bit in the global bitfield array g_gameState.mainData.unk2F.
  * @param a0 Bit index to set.
  */
-void setFieldFlag(s32 bitIdx) {
+void SetTutorialUnlockFlag(s32 bitIdx) {
     u8 *base = g_gameState.mainData.unk2F;
     s32 byteIdx = bitIdx / 8;
     base[byteIdx] |= (1 << (bitIdx & 7));
@@ -362,7 +362,7 @@ void setFieldFlag(s32 bitIdx) {
  * @brief Clear a bit in the global bitfield array g_gameState.mainData.unk2F.
  * @param a0 Bit index to clear.
  */
-void clearFieldFlag(s32 bitIdx) {
+void ClearTutorialUnlockFlag(s32 bitIdx) {
     u8 *base = g_gameState.mainData.unk2F;
     s32 byteIdx = bitIdx / 8;
     base[byteIdx] &= ~(1 << (bitIdx & 7));
@@ -374,7 +374,7 @@ void clearFieldFlag(s32 bitIdx) {
  * @param a0 Bit index to test.
  * @return Non-zero if bit is set, zero otherwise.
  */
-s32 testFieldFlag(s32 bitIdx) {
+s32 TestTutorialUnlockFlag(s32 bitIdx) {
     u8 *base = g_gameState.mainData.unk2F;
     s32 byteIdx = bitIdx / 8;
     return base[byteIdx] & (1 << (bitIdx & 7));
@@ -413,13 +413,13 @@ void func_80037240(void) {
 
 
 /** @brief Returns a pointer to global g_gameState.chocobo. */
-u8 *getChocoboWorldPtr(void) {
+ChocoboWorldData *GetChocoboWorldData(void) {
     return &g_gameState.chocobo;
 }
 
 
 /** @brief Sets bit 0x1 in the byte at g_gameState.chocobo. */
 void enableChocoboWorld(void) {
-    u8 *p = getChocoboWorldPtr();
-    *p |= 0x1;
+    ChocoboWorldData *p = GetChocoboWorldData();
+    p->flags |= CHOCOBO_WORLD_BOKO_ACQUIRED;
 }

@@ -33,6 +33,8 @@
 // TODO: Drop this and include the prototype from the owner.
 extern s32 applyButtonRemapTranslation(s32 arg);
 
+static void *func_800A3EE0(P_TAG *ot, SPRT *sprt, s32 x, u32 value, u32 color, s32 clut);
+
 /**
  * @brief Reset and configure the seven dialogs.
  *
@@ -1509,40 +1511,71 @@ void *func_800A3D2C(void *otBase, void *pkt, s32 x, s32 y, s32 cardImg, s32 col)
     return pkt;
 }
 
-/**
- * @brief Render a right-aligned decimal number (e.g. a Triple Triad score/count)
- *        as a row of 12x12 textured SPRTs, linked into @p ot.
- *
- * Formats @p number into the digit-string buffer @ref D_801D49B8 via
- * @ref intToDecString, then:
- *  - Skips leading '1'-valued glyphs (the formatter's leading-zero placeholder),
- *    advancing @c str, capped at ~9.
- *  - Sums the per-glyph widths (low nibble of byte 0 of each char-table entry,
- *    table = `&D_8008371C - 4`, 1-indexed) over the remaining digits.
- *  - Subtracts that total from the x-coordinate to right-align the number.
- *  - Emits one 12x12 SPRT per glyph: colour = @p color, len = 4, w/h = 0xC000C,
- *    u/v from the char-table entry's `+2` halfword, x/y from @p xy (low s16 = x,
- *    high s16 = y), clut = `(clutPage << 6) + 0x3812` (getClut(288, 224+pal)).
- *    Glyphs at or left of the clip edge @ref D_801D4B18 are written but not
- *    linked (skipped). Each linked SPRT splices into @p ot via @c addPrimFast
- *    ($s4 temp); x advances by the glyph width after each.
- *  - Appends a trailing 0xE100041F tpage primitive ($s7 temp) and returns the
- *    next packet slot (prim + 8).
- *
- * @param ot       OT slot the SPRT chain links into (addPrimFast head).
- * @param prim     Packet buffer cursor (SPRT-sized, 0x14 bytes/glyph).
- * @param xy       Packed position: low s16 = x, high s16 = y.
- * @param number   Value to format and render.
- * @param color    Packed r/g/b/code stored into each SPRT (arg4, on stack).
- * @param clutPage Palette page; clut = (clutPage << 6) + 0x3812 (arg5, on stack).
- * @return Pointer to the next free packet slot (`(u8 *)prim + 8`).
- *
- * @note Decompiled to exact-instruction-count clean C (132/132); not yet
- *       byte-matched — the residual is register allocation (the prim/x s-reg
- *       priority and gcc's `prim + 0x10` IV-base choice). Permuter seed +
- *       ot_inline.h are in permuter/func_800A3EE0/. Purpose inferred from the code.
- */
-__asm__(".globl func_800A3EE0\nfunc_800A3EE0:\n\t.word 0x27BDFFC8\n\t.word 0xAFB50024\n\t.word 0x0080A821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB10014\n\t.word 0x00C08821\n\t.word 0x00E02021\n\t.word 0x3C028008\n\t.word 0xAFB3001C\n\t.word 0x2453371C\n\t.word 0xAFBE0030\n\t.word 0x8FBE0048\n\t.word 0x2673FFFC\n\t.word 0xAFBF0034\n\t.word 0xAFB7002C\n\t.word 0xAFB60028\n\t.word 0xAFB40020\n\t.word 0xAFB00010\n\t.word 0x0011B403\n\t.word 0x00118C00\n\t.word 0x00118C03\n\t.word 0x3C10801D\n\t.word 0x261049B8\n\t.word 0x02002821\n\t.word 0x0C00BC8F\n\t.word 0x24060001\n\t.word 0x00001821\n\t.word 0x24040001\n\t.word 0x92020000\n\t.word 0x00000000\n\t.word 0x14440004\n\t.word 0x24630001\n\t.word 0x28620009\n\t.word 0x1440FFFA\n\t.word 0x26100001\n\t.word 0x00001821\n\t.word 0x02002021\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x10400008\n\t.word 0x24840001\n\t.word 0x00021080\n\t.word 0x00531021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x3042000F\n\t.word 0x08028FDE\n\t.word 0x00621821\n\t.word 0x02238823\n\t.word 0x02002021\n\t.word 0x24090004\n\t.word 0x8FA2004C\n\t.word 0x3C06000C\n\t.word 0x34C6000C\n\t.word 0x3C08801D\n\t.word 0x26430010\n\t.word 0x00021180\n\t.word 0x24473812\n\t.word 0x90820000\n\t.word 0x00000000\n\t.word 0x10400019\n\t.word 0x24840001\n\t.word 0x00021080\n\t.word 0x02622821\n\t.word 0x94A20002\n\t.word 0xAC7EFFF4\n\t.word 0xA069FFF3\n\t.word 0xAC660000\n\t.word 0xA462FFFC\n\t.word 0x95024B18\n\t.word 0xA471FFF8\n\t.word 0xA476FFFA\n\t.word 0x0051102A\n\t.word 0x10400007\n\t.word 0xA467FFFE\n\t.word 0x00120A00\n\t.word 0x8AB40002\n\t.word 0xAAA10002\n\t.word 0xAA540002\n\t.word 0x24630014\n\t.word 0x26520014\n\t.word 0x90A20000\n\t.word 0x00000000\n\t.word 0x3042000F\n\t.word 0x08028FF3\n\t.word 0x02228821\n\t.word 0x3C03E100\n\t.word 0x3463041F\n\t.word 0x24020001\n\t.word 0xA2420003\n\t.word 0xAE430004\n\t.word 0x00120A00\n\t.word 0x8AB70002\n\t.word 0xAAA10002\n\t.word 0xAA570002\n\t.word 0x26420008\n\t.word 0x8FBF0034\n\t.word 0x8FBE0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+======
+static void *func_800A3EE0(P_TAG *ot, SPRT *sprt, s32 x, u32 value, u32 color, s32 clut) {
+    FontGlyph *table;
+    u8 *digits;
+    u8 *p;
+    s32 y;
+    s32 i;
+    s32 width;
+
+    table = D_8008371C;
+    table--;
+    if (value == 0) {
+        digits = &D_801D49B8[9];
+    }
+    y = x >> 16;
+    x <<= 16;
+    x >>= 16;
+    intToDecString(value, D_801D49B8, 1);
+    digits = D_801D49B8;
+    for (i = 0; i < 9; i++) {
+        if (*digits != 1) {
+            break;
+        }
+        digits++;
+    }
+
+    width = 0;
+    p = digits;
+    while (1) {
+        s32 c = *p++;
+        if (c == 0) {
+            break;
+        }
+        width += table[c].width & 0xF;
+    }
+    x -= width;
+
+    p = digits;
+    while (1) {
+        s32 c = *p++;
+        FontGlyph *g;
+        u16 uv;
+        if (c == 0) {
+            break;
+        }
+        g = &table[c];
+        uv = g->uv;
+        setSprtRGBC(sprt, color);
+        setlen(sprt, 4);
+        sprt->x0 = x;
+        sprt->y0 = y;
+        sprt->clut = getClut(288, 224) + (clut << 6);
+        setSprtUV(sprt, uv);
+        setSprtWH(sprt, 0xC000C);
+        if (D_801D4B18 < x) {
+            addPrimFast(ot, sprt);
+            sprt++;
+        }
+        x += g->width & 0xF;
+    }
+
+    setDrawTPage((DR_TPAGE *)sprt, 1, 0, getTPage(0, 0, 960, 256));
+    addPrimFast(ot, sprt);
+    return (DR_TPAGE *)sprt + 1;
+}
 
 /**
  * @brief Wrapper for func_800A3EE0 that selects a lookup table entry based on the 5th argument.
@@ -1688,8 +1721,8 @@ void *func_800A42D0(void *otBase, void *pkt)
  */
 s32 func_800A443C(s32 a0) {
     s32 saved = a0;
-    s32 lock = getDisplayListHead();
-    s32 result = (s32)func_800A42D0((void *)saved, (void *)lock);
+    void *lock = getDisplayListHead();
+    void *result = func_800A42D0((void *)saved, lock);
     return storeGpuPacket(result);
 }
 

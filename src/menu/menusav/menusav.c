@@ -1,62 +1,81 @@
 #include "common.h"
 #include "menu.h"
+#include "main.h"
 #include "menumain.h"
 #include "menumain2.h"
 #include "menumain2b.h"
 #include "menu_tint.h"
 #include "menusav.h"
+#include "memlayout.h"
 #include "gamestate.h"
 #include "overlay.h"
+#include "imgtoc.h"
 #include "snd_sfx.h"
 #include "party_stats.h"
 #include "cdrom.h"
 #include "menumain3.h"
+#include "btl_anim.h"
+#include "btl_anim_packet.h"
+#include "battle_results/number.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/kernel.h"
+#include "psxsdk/libmcx.h"
 #include "memcard.h"
+#include "menugrp.h"
+#include "game.h"
+#include "render.h"
+#include "psxsdk/libgte.h"
+#include "ui/icon.h"
+#include "ui/sprite.h"
+#include "ui/font.h"
+#include "ui/text.h"
+#include "ui/window.h"
+#include "ui/gauge.h"
+#include "numstr.h"
 
-extern u8 D_801EC294;
-extern u8 D_801EC301;
-extern s32 D_8005620C;
-extern u8 D_80097424[];
-extern u8 D_801EBD5C[];
-extern u16 D_801EBD24[];
-extern s32 D_801EC2E4;
+#ifdef ADD_OMITTED_INCLUDES
+#include "snd_init.h"
+#endif
+
+extern u8 g_chocoboWorldChanged;
+extern u8 g_pocketStationCheckPort;
+extern u8 g_pocketStationCheckState; // see enum PocketStationCheckState
+extern u16 g_maxHpBonusByIdRank[];
 
 typedef enum {
     SAVE_MENU_INIT = 0x00,
-    SAVE_MENU_CARD_SELECT_FADE_IN = 0x01,
+    SAVE_MENU_MEMORY_CARD_SELECT_FADE_IN = 0x01,
     SAVE_MENU_TITLE_INIT = 0x02,
-    SAVE_MENU_UNK_03 = 0x03,
-    SAVE_MENU_UNK_04 = 0x04,
-    SAVE_MENU_UNK_05 = 0x05,
+    SAVE_MENU_TITLE_WAIT_CD = 0x03,
+    SAVE_MENU_TITLE_FADE_IN = 0x04,
+    SAVE_MENU_TITLE_FADE_IN_DONE = 0x05,
     SAVE_MENU_TITLE_INPUT = 0x06,
-    SAVE_MENU_UNK_07 = 0x07,
-    SAVE_MENU_CARD_SELECT_ENTER = 0x08,
-    SAVE_MENU_CARD_CHECK_FAILED = 0x09,
-    SAVE_MENU_UNK_0A = 0x0A,
-    SAVE_MENU_UNK_0B = 0x0B,
-    SAVE_MENU_CARD_SELECT_INPUT = 0x0C,
-    SAVE_MENU_UNK_0D = 0x0D,
-    SAVE_MENU_UNK_0E = 0x0E,
+    SAVE_MENU_START_NEW_GAME = 0x07,
+    SAVE_MENU_MEMORY_CARD_SELECT_ENTER = 0x08,
+    SAVE_MENU_MEMORY_CARD_CHECK_FAILED = 0x09,
+    SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT = 0x0A,
+    SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET = 0x0B,
+    SAVE_MENU_MEMORY_CARD_SELECT_INPUT = 0x0C,
+    SAVE_MENU_MEMORY_CARD_SELECT_FADE_OUT = 0x0D,
+    SAVE_MENU_CHOCOBO_START = 0x0E,
     SAVE_MENU_CHOCOBO_WAIT = 0x0F,
-    SAVE_MENU_UNK_10 = 0x10,
-    SAVE_MENU_UNK_11 = 0x11,
+    SAVE_MENU_CHOCOBO_RETURN = 0x10,
+    SAVE_MENU_CHOCOBO_RETURN_FADE_IN = 0x11,
     SAVE_MENU_LIST_OPEN = 0x12,
     SAVE_MENU_LIST_PREPARE = 0x13,
-    SAVE_MENU_LIST_CHECK_CARD = 0x14,
+    SAVE_MENU_LIST_CHECK_MEMORY_CARD = 0x14,
     SAVE_MENU_LIST_READ_DIRECTORY = 0x15,
     SAVE_MENU_LIST_NEXT_BLOCK = 0x16,
-    SAVE_MENU_LIST_WAIT_CARD = 0x17,
+    SAVE_MENU_LIST_WAIT_MEMORY_CARD = 0x17,
     SAVE_MENU_LIST_WAIT_READ = 0x18,
-    SAVE_MENU_UNK_19 = 0x19,
+    SAVE_MENU_LIST_RECHECK_MEMORY_CARD = 0x19,
     SAVE_MENU_LIST_LOADED = 0x1A,
     SAVE_MENU_LIST_ENTER = 0x1B,
-    SAVE_MENU_UNK_1C = 0x1C,
+    SAVE_MENU_LIST_WAIT_CD = 0x1C,
     SAVE_MENU_LIST_SHOW = 0x1D,
     SAVE_MENU_LIST_INPUT = 0x1E,
-    SAVE_MENU_NO_CARD = 0x1F,
-    SAVE_MENU_NO_CARD_WAIT = 0x20,
+    SAVE_MENU_NO_MEMORY_CARD = 0x1F,
+    SAVE_MENU_NO_MEMORY_CARD_WAIT = 0x20,
     SAVE_MENU_PAGE_LEFT_START = 0x21,
     SAVE_MENU_PAGE_LEFT_SLIDE = 0x22,
     SAVE_MENU_PAGE_RIGHT_START = 0x23,
@@ -82,10 +101,10 @@ typedef enum {
     SAVE_MENU_UNK_37 = 0x37,
     SAVE_MENU_SAVE_WRITE = 0x38,
     SAVE_MENU_SAVE_WRITE_DONE = 0x39,
-    SAVE_MENU_UNK_3A = 0x3A,
-    SAVE_MENU_UNK_3B = 0x3B,
-    SAVE_MENU_UNK_3C = 0x3C,
-    SAVE_MENU_UNK_3D = 0x3D,
+    SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM = 0x3A,
+    SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM = 0x3B,
+    SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY = 0x3C,
+    SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY = 0x3D,
     SAVE_MENU_UNK_3E = 0x3E,
     SAVE_MENU_SAVE_WRITE_2 = 0x3F,
     SAVE_MENU_UNK_40 = 0x40,
@@ -102,10 +121,31 @@ typedef enum {
     SAVE_MENU_LOAD_DAMAGED = 0x4B,
     SAVE_MENU_UNK_4C = 0x4C,
     SAVE_MENU_CHOCOBO_CHANGED = 0x4D,
-    SAVE_MENU_UNK_4E = 0x4E,
+    SAVE_MENU_CHOCOBO_CHANGED_WAIT = 0x4E,
     SAVE_MENU_EXIT_START = 0x4F,
     SAVE_MENU_EXIT = 0x50,
 } SaveMenuState;
+
+typedef enum {
+    SAVE_MENU_LAYOUT_TITLE = 0,
+    SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT = 1,
+    SAVE_MENU_LAYOUT_READING_LIST = 2,
+    SAVE_MENU_LAYOUT_CHECK_FAILED = 3,
+    SAVE_MENU_LAYOUT_OVERWRITE_PROMPT = 4,
+    SAVE_MENU_LAYOUT_LIST = 5,
+    SAVE_MENU_LAYOUT_LOADING = 6,
+    SAVE_MENU_LAYOUT_SAVING = 7,
+    SAVE_MENU_LAYOUT_FORMAT_PROMPT = 8,
+    SAVE_MENU_LAYOUT_SAVE_FAILED = 9,
+    SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS = 10,
+    SAVE_MENU_LAYOUT_NO_SAVE_DATA = 11,
+    SAVE_MENU_LAYOUT_LOAD_FAILED = 12,
+    SAVE_MENU_LAYOUT_SAVE_DAMAGED = 13,
+    SAVE_MENU_LAYOUT_CHOCOBO_WORLD_CHANGED = 14,
+    SAVE_MENU_LAYOUT_FORMATTING = 15,
+    SAVE_MENU_LAYOUT_FORMAT_FAILED = 16,
+    SAVE_MENU_LAYOUT_FORMATTING_COMPLETE = 17,
+} SaveMenuLayout;
 
 typedef enum {
     BLOCK_UNUSED = 0,
@@ -118,395 +158,707 @@ typedef enum {
 } BlockStatus;
 
 typedef struct {
-    /** 0x00 */ s32 task[4];
-    /** 0x10 */ u16 state;
-    /** 0x12 */ u8 pad12[0xE];
-    /** 0x20 */ s32 helpMsg;
-    /** 0x24 */ s32 infoMsg;
-    /** 0x28 */ s32 fileHandle;
-    /** 0x2C */ u8 hasPocketStation[2];
-    /** 0x2E */ u8 cardStatus[2];
-    /** 0x30 */ u16 cardColumnWidth; // on the memory card select screen, box for the "Final Fantasy VIII" text
-    /** 0x32 */ u16 cardColumnX; // x position of the column holding the memory card boxes on memory card select screen
-    /** 0x34 */ u16 chocoboColumnWidth; // on memory card select screen, box width for Chocobo world container
-    /** 0x36 */ u16 chocoboColumnX; // on memory card select screen, x position of the chocobo world column
-    /** 0x38 */ u16 slotLabelWidth; // on the memory card select screen, box for the Slot 1/Slot 2 text
-    /** 0x3A */ u8 pad3A[2];
-    /** 0x3C */ s16 timer;
-    /** 0x3E */ u16 progress;
-    /** 0x40 */ u16 progressLimit;
-    /** 0x42 */ s16 pageSlide;
-    /** 0x44 */ u8 pad44[2];
-    /** 0x46 */ s16 brightness;
-    /** 0x48 */ u8 layout;
-    /** 0x49 */ u8 isLoading;
-    /** 0x4A */ u8 selectedBlock;
-    /** 0x4B */ u8 anyCardReady;
-    /** 0x4C */ u8 unk4C;
-    /** 0x4D */ u8 freeBlocks;
-    /** 0x4E */ u8 scanBlock;
-    /** 0x4F */ u8 yesNoCursor;
-    /** 0x50 */ u8 titleCursor;
-    /** 0x51 */ u8 showProgress;
-    /** 0x52 */ u8 savedPopupTimer;
-    /** 0x53 */ u8 cardReadyResult;
-    /** 0x54 */ u8 noCardPolls;
-    /** 0x55 */ u8 showChocoboColumn;
-    /** 0x56 */ u8 columnCursor;
-    /** 0x57 */ u8 pollPort;
-    /** 0x58 */ u8 selectedCard;
-    /** 0x59 */ u8 unk59;
-    /** 0x5A */ u16 writeSize;
-    /** 0x5C */ u16 titleMenuX;
-    /** 0x5E */ u8 readRetries;
-} SaveMenuCtx;
+    /** 0x00 */ u8 magic[2]; // "SC"
+    /** 0x02 */ u8 type;
+    /** 0x03 */ u8 blockCount;
+    /** 0x04 */ u8 documentName[64];
+    /** 0x44 */ u8 pad44[12];
+    /** 0x50 */ u16 fileListIconCount;
+    /** 0x52 */ u8 fileType[4]; // "MCX0" in a PocketStation program, "CRD0" in a data file
+    /** 0x56 */ u8 gameSelectionPageCount;
+    /** 0x57 */ u8 deviceDriverCount;
+    /** 0x58 */ u8 pad58[4];
+    /** 0x5C */ u32 programStart;
+    /** 0x60 */ u16 clut[16];
+} MemoryCardTitleFrame;
 
 typedef struct {
-    /** 0x00 */ u8 pad0[0x4C];
+    /** 0x00 */ MemoryCardTitleFrame title;
+    /** 0x80 */ u8 icon[128]; // 16x16, 4 bits per pixel
+    /** 0x100 */ u8 fileListIcon[128]; // 32x32, 1 bit per pixel, shown in the PocketStation's file list
+} MemoryCardFileHeader;
+
+typedef struct {
+    /** 0x00 */ u16 checksum;
+    /** 0x02 */ u16 writeMarker;
+    /** 0x04 */ u16 locationId;
+    /** 0x06 */ u16 leaderHp;
+    /** 0x08 */ u16 leaderMaxHp;
+    /** 0x0A */ u16 saveCount;
+    /** 0x0C */ u32 gil;
+    /** 0x10 */ u32 playTimeSeconds;
+    /** 0x14 */ u8 leaderLevel;
+    /** 0x15 */ u8 partyCharacterIds[3];
+    /** 0x18 */ u8 squallName[12];
+    /** 0x24 */ u8 rinoaName[12];
+    /** 0x30 */ u8 angeloName[12];
+    /** 0x3C */ u8 bokoName[12];
+    /** 0x48 */ u8 disc;
+    /** 0x49 */ u8 pad49[3];
     /** 0x4C */ u32 saveSequence;
-    /** 0x50 */ u8 pad50[2];
-    /** 0x52 */ u8 unk52[4];
+    /** 0x50 */ u8 pad50[0x30];
 } SaveBlockHeader;
 
 typedef struct {
-    /** 0x000 */ u16 checksum;
-    /** 0x002 */ u8 pad2[8];
-    /** 0x00A */ u16 unkA;
-    /** 0x00C */ u8 padC[0xCC4];
-    /** 0xCD0 */ s32 playTimeSeconds;
-    /** 0xCD4 */ u8 padCD4[8];
-    /** 0xCDC */ u16 fieldCDC;
-    /** 0xCDE */ u8 padCDE[2];
-    /** 0xCE0 */ u16 fieldCE0;
-    /** 0xCE2 */ u16 fieldCE2;
-    /** 0xCE4 */ u8 padCE4[0x6BC];
-    /** 0x13A0 */ u16 checksumCopy;
+    /** 0x000 */ MemoryCardFileHeader card;
+    /** 0x180 */ SaveBlockHeader save;
+} SaveHeaders;
+
+#define SAVE_BLOCK_HEADERS ((SaveBlockHeader *)MENU_LOAD_BUFFER_ADDR)
+
+// A colour word with its r, g and b at half or three quarters, the top byte kept.
+#define halfBrightness(c) ((((c) >> 1) & 0x7F7F7F) | ((c) & 0xFF000000))
+#define threeQuarterBrightness(c) (((((c) >> 1) & 0x7F7F7F) + (((c) >> 2) & 0x3F3F3F)) | ((c) & 0xFF000000))
+
+#define scaleByte(byte, n) (((n) * (u8)(byte)) >> 8)
+
+#define SAVE_MARKER_COMPLETE 0x08FF
+#define SAVE_MARKER_INCOMPLETE 0xFFFF
+
+#define SJIS_DIGIT_ZERO 0x824F // https://en.wikipedia.org/wiki/Shift_JIS
+
+typedef struct {
+    /** 0x0000 */ GameState state;
+    /** 0x13A0 */ u16 checksum;
 } SaveData;
 
-extern u8 D_80085148[];
-extern u32 highestSaveSequence;
-extern u8 D_801EC2A0[];
+typedef struct {
+    /** 0x0000 */ MemoryCardFileHeader card;
+    /** 0x0180 */ SaveData data;
+} SaveFile;
+
+typedef enum {
+    CHOCOBO_WORLD_PROGRAM_LOAD_WAIT_FOR_CD = 0,
+    CHOCOBO_WORLD_PROGRAM_LOAD_START = 1,
+    CHOCOBO_WORLD_PROGRAM_LOAD_LOADING = 2,
+    CHOCOBO_WORLD_PROGRAM_LOAD_DONE = 3
+} ChocoboWorldProgramLoadState;
+
+typedef enum {
+    POCKETSTATION_CHECK_NO_REQUEST = 0,
+    POCKETSTATION_CHECK_REQUEST_SENT = 1
+} PocketStationCheckState;
+
+typedef enum {
+    CHOCOBO_WORLD_STEP_OPEN = 0x00,
+    CHOCOBO_WORLD_STEP_FADE_IN = 0x01,
+    CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION = 0x02,
+    CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION_NEXT_FRAME = 0x03,
+    CHOCOBO_WORLD_STEP_CHECK_CARD = 0x04,
+    CHOCOBO_WORLD_STEP_FIND_PROGRAM_FILE = 0x05,
+    CHOCOBO_WORLD_STEP_COUNT_FREE_BLOCKS = 0x06,
+    CHOCOBO_WORLD_STEP_SHOW_DOWNLOAD_PROMPT = 0x07,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_PROMPT = 0x08,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_AGAIN = 0x09,
+    CHOCOBO_WORLD_STEP_PREPARE_DOWNLOAD = 0x0A,
+    CHOCOBO_WORLD_STEP_WAIT_FOR_PROGRAM_LOAD = 0x0B,
+    CHOCOBO_WORLD_STEP_SHOW_FORMAT_PROMPT = 0x0C,
+    CHOCOBO_WORLD_STEP_FORMAT_PROMPT = 0x0D,
+    CHOCOBO_WORLD_STEP_FORMAT_DELAY_1 = 0x0E,
+    CHOCOBO_WORLD_STEP_FORMAT_DELAY_2 = 0x0F,
+    CHOCOBO_WORLD_STEP_FORMAT = 0x10,
+    CHOCOBO_WORLD_STEP_SHOW_FORMAT_COMPLETE = 0x11,
+    CHOCOBO_WORLD_STEP_FORMAT_COMPLETE = 0x12,
+    CHOCOBO_WORLD_STEP_START_DOWNLOAD = 0x13,
+    CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_IN = 0x14,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_1 = 0x15,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_2 = 0x16,
+    CHOCOBO_WORLD_STEP_WRITE_DOWNLOAD_PART = 0x17,
+    CHOCOBO_WORLD_STEP_START_DOWNLOAD_PAGE_WAIT = 0x18,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_PAGE_WAIT = 0x19,
+    CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_OUT = 0x1A,
+    CHOCOBO_WORLD_STEP_FADE_NEXT_DOWNLOAD_PAGE_IN = 0x1B,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_COMPLETE = 0x1C,
+    CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED = 0x1D,
+    CHOCOBO_WORLD_STEP_CHECK_RUNNING_PROGRAM = 0x1E,
+    CHOCOBO_WORLD_STEP_UNUSED_CLOSE = 0x1F,
+    CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED = 0x20,
+    CHOCOBO_WORLD_STEP_SHOW_START_UP_PROMPT = 0x21,
+    CHOCOBO_WORLD_STEP_START_UP_PROMPT = 0x22,
+    CHOCOBO_WORLD_STEP_START_PROGRAM = 0x23,
+    CHOCOBO_WORLD_STEP_OPEN_MENU = 0x24,
+    CHOCOBO_WORLD_STEP_WAIT_FOR_CD = 0x25,
+    CHOCOBO_WORLD_STEP_SLIDE_MENU_IN = 0x26,
+    CHOCOBO_WORLD_STEP_MENU = 0x27,
+    CHOCOBO_WORLD_STEP_WORLD = 0x28,
+    CHOCOBO_WORLD_STEP_WORLD_DONE = 0x29,
+    CHOCOBO_WORLD_STEP_DO_OVER = 0x2A,
+    CHOCOBO_WORLD_STEP_DO_OVER_CONFIRMED = 0x2B,
+    CHOCOBO_WORLD_STEP_DO_OVER_DONE = 0x2C,
+    CHOCOBO_WORLD_STEP_HOME = 0x2D,
+    CHOCOBO_WORLD_STEP_BUILD_RECEIVED_ITEMS = 0x2E,
+    CHOCOBO_WORLD_STEP_SHOW_RECEIVED_ITEMS = 0x2F,
+    CHOCOBO_WORLD_STEP_SLIDE_RECEIVED_ITEMS_IN = 0x30,
+    CHOCOBO_WORLD_STEP_RECEIVED_ITEMS_SHOWN = 0x31,
+    CHOCOBO_WORLD_STEP_RECEIVED_ITEMS = 0x32,
+    CHOCOBO_WORLD_STEP_TURN_RECEIVED_ITEMS_PAGE = 0x33,
+    CHOCOBO_WORLD_STEP_ADD_RECEIVED_ITEMS = 0x34,
+    CHOCOBO_WORLD_STEP_SLIDE_RECEIVED_ITEMS_OUT = 0x35,
+    CHOCOBO_WORLD_STEP_OPEN_HOW_TO_PLAY = 0x36,
+    CHOCOBO_WORLD_STEP_LOAD_HOW_TO_PLAY_PICTURE = 0x37,
+    CHOCOBO_WORLD_STEP_FADE_MENU_OUT = 0x38,
+    CHOCOBO_WORLD_STEP_WAIT_FOR_HOW_TO_PLAY_PICTURE = 0x39,
+    CHOCOBO_WORLD_STEP_SHOW_HOW_TO_PLAY_PAGE = 0x3A,
+    CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_IN = 0x3B,
+    CHOCOBO_WORLD_STEP_HOW_TO_PLAY_PAGE_SHOWN = 0x3C,
+    CHOCOBO_WORLD_STEP_HOW_TO_PLAY = 0x3D,
+    CHOCOBO_WORLD_STEP_TURN_HOW_TO_PLAY_PAGE = 0x3E,
+    CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT = 0x3F,
+    CHOCOBO_WORLD_STEP_WAIT_FOR_NEXT_HOW_TO_PLAY_PICTURE = 0x40,
+    CHOCOBO_WORLD_STEP_CLOSE_HOW_TO_PLAY = 0x41,
+    CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT_TO_MENU = 0x42,
+    CHOCOBO_WORLD_STEP_HIDE_HOW_TO_PLAY_PAGE = 0x43,
+    CHOCOBO_WORLD_STEP_WAIT_FOR_MENU_PICTURE = 0x44,
+    CHOCOBO_WORLD_STEP_FADE_MENU_IN = 0x45,
+    CHOCOBO_WORLD_STEP_CLOSE = 0x46,
+    CHOCOBO_WORLD_STEP_FADE_OUT_AND_CLOSE = 0x47,
+    CHOCOBO_WORLD_STEP_SHOW_YES_NO_PROMPT = 0x48,
+    CHOCOBO_WORLD_STEP_YES_NO_PROMPT = 0x49,
+    CHOCOBO_WORLD_STEP_SHOW_MESSAGE = 0x4A,
+    CHOCOBO_WORLD_STEP_MESSAGE = 0x4B
+} ChocoboWorldMenuStep;
+
+typedef struct {
+    /** 0x00 */ s32 task[4];
+    /** 0x10 */ u16 step; // see enum ChocoboWorldMenuStep
+    /** 0x12 */ u8 pad12[4];
+    /** 0x16 */ u16 nextStep;
+    /** 0x18 */ u16 cancelStep;
+    /** 0x1A */ u16 cardErrorStep;
+    /** 0x1C */ u8 pad1C[4];
+    /** 0x20 */ u8 *helpText;
+    /** 0x24 */ u8 *messageText;
+    /** 0x28 */ SaveMenuCtx *unk28;
+    /** 0x2C */ s16 fade;
+    /** 0x2E */ s16 pageFade;
+    /** 0x30 */ s16 timer;
+    /** 0x32 */ s16 statusWindowSlide; // fixed point decimal 1.0 = ONE (0x1000)
+    /** 0x34 */ s16 receivedItemsSlide;
+    /** 0x36 */ s16 menuFade;
+    /** 0x38 */ s16 receivedItemsPageSlide;
+    /** 0x3A */ u8 receivedItemsPage;
+    /** 0x3B */ u8 previousReceivedItemsPage;
+    /** 0x3C */ u8 selectedCard;
+    /** 0x3D */ u8 isChocoboWorldConfirmationVisible;
+    /** 0x3E */ u8 unk3E;
+    /** 0x3F */ s8 promptCursor;
+    /** 0x40 */ u8 pad40;
+    /** 0x41 */ u8 isPageVisible;
+    /** 0x42 */ u8 unk42;
+    /** 0x43 */ u8 pad43;
+    /** 0x44 */ u8 programLoadState; // see enum ChocoboWorldProgramLoadState
+    /** 0x45 */ u8 enabledMenuEntries;
+    /** 0x46 */ s8 menuCursor;
+    /** 0x47 */ s8 unk47;
+    /** 0x48 */ u8 receivedItemCount;
+    /** 0x49 */ u8 wasMinimogFoundThisTrip;
+    /** 0x4A */ u8 unk4A;
+    /** 0x4B */ u8 shownPage;
+    /** 0x4C */ u8 pad4C;
+    /** 0x4D */ u8 unk4D;
+    /** 0x4E */ u8 pageCount;
+    /** 0x4F */ u8 pageCursor;
+    /** 0x50 */ u8 foundItemClassCounts[4];
+    /** 0x54 */ s16 unk54;
+    /** 0x56 */ u8 unk56;
+} ChocoboWorldMenuCtx;
+
+#define memoryCardPort(slot) ((slot) << 4)
+
+typedef enum {
+    MEMORY_CARD_STATUS_NOT_READY = -1,
+    MEMORY_CARD_STATUS_UNCHANGED = 0,
+    MEMORY_CARD_STATUS_CHANGED = 1,
+    MEMORY_CARD_STATUS_NO_CARD = 3,
+    MEMORY_CARD_STATUS_NOT_POCKETSTATION = 4
+} MemoryCardStatus;
+
+#define MEMORY_CARD_STATUS_POCKETSTATION 0x10
+#define CHOCOBO_WORLD_MENU_WORLD (1 << 0)
+#define CHOCOBO_WORLD_MENU_HOME (1 << 1)
+#define CHOCOBO_WORLD_MENU_DO_OVER (1 << 2)
+#define CHOCOBO_WORLD_MENU_HOW_TO_PLAY (1 << 3)
+#define CHOCOBO_WORLD_ID_BOKO_EXISTS (1 << 15)
+#define CHOCOBO_WORLD_MAP_SIZE 18 // i.e. this number squared is the number of map cells.
+#define CHOCOBO_WORLD_SAVE_DATA_ADDR 0x200 // PocketStation RAM address of Chocobo World's live save data
+#define CHOCOBO_WORLD_INCOMING_DATA_ADDR 0x280 // PocketStation RAM address of the copy FF8 hands to Chocobo World
+#define BOKO_LOCATION_NOT_READ_YET 0xFF
+#define POCKETSTATION_TRANSFER_MAX_TRIES 8
+#define CHOCOBO_WORLD_PROGRAM_ADDR (MENU_SUBOVERLAY_ADDR + 0x800)
+
+typedef struct {
+    /** 0x0 */ u16 id;
+    /** 0x2 */ u16 weaponDamageDigits;
+    /** 0x4 */ u8 hp; // BCD
+    /** 0x5 */ u8 kind;
+    /** 0x6 */ s16 attackGauge;
+} ChocoboWorldFighter;
+
+typedef struct {
+    /** 0x00 */ ChocoboWorldData boko;
+    /** 0x40 */ u8 reserved40[0x20];
+    /** 0x60 */ ChocoboWorldFighter linkOut;
+    /** 0x68 */ u8 reserved68[8];
+    /** 0x70 */ ChocoboWorldFighter player;
+    /** 0x78 */ ChocoboWorldFighter enemy;
+} ChocoboWorldSaveData;
+
+typedef union {
+    u8 bytes[0x12];
+    struct {
+        /** 0x00 */ u16 dirIndex; // name from OpenPSK
+        /** 0x02 */ u8 unk2[2];
+        /** 0x04 */ s32 serialNumber;
+        /** 0x08 */ u8 currentDate[4];
+        /** 0x0C */ u8 currentTime[4];
+        /** 0x10 */ u8 unk10[2];
+    } fields;
+} McxAllInfoState;
+
+extern u8 g_mostRecentSaveBlock[];
+extern u32 D_80097424[];
+extern u32 g_highestSaveSequence;
+extern u8 g_memoryCardBlockStatus[MEMORY_CARD_NUM_BLOCKS];
 extern u16 D_801EC290;
 extern u16 D_801EC292;
 extern u16 D_80083792[];
 extern char D_801EB9E0[];
 extern char D_801EB9E4[];
+extern MemoryCardFileHeader *g_saveHeaderTemplates[16];
 extern char D_8005624C[];
+extern char D_80056260[];
+extern u8 D_801EBD34[];
+extern ST_D_801FAB98 D_801EBD38[];
+extern u8 g_chocoboWorldHowToPlayPageList[];
+extern u16 g_chocoboWorldMenuEntryTextIds[];
+extern u16 D_801EBD54[];
+extern MagazinePageEntry g_chocoboWorldHowToPlayPages[];
+extern u8 g_chocoboWorldItemClassTable[];
+extern struct DIRENTRY D_801EC2B0;
+extern s32 D_801EC2D0;
+extern McxAllInfoState D_801EC2E0;
+extern u8 D_801EC2F4;
+extern u8 D_801EC2F5;
+extern s32 D_801EC2F8;
 
-void initCardDataBlock(void);
-void initCardEventHandlers(void);
-void setModeBit(s32);
-void dispatchVsyncCallback(void);
-void loadSubOverlay(s32, s32);
-s32 pollCardReady(s32);
-s32 pollCardStatus(s32);
-void copyString(char *, char *);
-s32 openFirstFileRetry(s32, char *, struct DIRENTRY *);
-s32 cardNextFile(struct DIRENTRY *);
-s32 btlStrlen(char *);
-s32 compareBytes(void *, void *, s32);
-s32 readCardFileSync(s32, char *, s32, s32, s32);
-s32 pollCardEventsDiscard(void);
-void closeFileDescriptorWrapper(s32);
-void markCardBusy(s32);
-s32 createCardFile(s32, char *, s32);
-s32 writeCardSector(s32, char *, s32, s32, s32);
-void btlMemcpyForward(s32, void *, s32);
-static void func_801EAE74(void);
-static void func_801EAE4C(void);
-void func_801F1D34(s32);
-s32 func_801F6800(u16, s32, s32);
-void func_801F7C98(s32, char *);
-void func_801F7954(void);
-void func_801F7928(void);
-void func_801F7A08(void);
-static void func_801E73C0(void);
-static void func_801E73E8(void);
-static void func_801E7408(void);
-void func_801F728C(s32, s32);
-s32 func_801EFFB8(void);
-static void func_801E283C(void);
-static void func_801E2860(void);
-s32 func_801E2958(s32, s32);
-s32 func_801E2AB0(s32, s32);
-void func_801E2DDC(SaveMenuCtx *);
-s32 func_801E2E9C(SaveMenuCtx *);
-void func_801E2F6C(void);
+static void ResetPocketStationCheck(void);
+static void ClearPocketStationExecFlag(void);
+static void ClearGameState(void);
+static void ResetTripleTriadDataWrapper(void);
+static void RecalcPartyStatsWrapper(void);
+static void ResetTripleTriadData(void);
+static s32 ConvertBcdByteToBinary(s32 a0);
+static s32 GetRandom8BitNumber(void);
+static s32 GetHeaderSize(void);
+static void *GetSaveBlockHeader(s32 block);
+static MemoryCardFileHeader *GetSaveErrorHeader(void);
+static void ClearSaveMenuBuffer(void);
+static void LoadInitOut(void);
+static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst);
+static s32 BuildSaveFile(s32 slot, u8 *dst);
+static void PollMemoryCardSlots(SaveMenuCtx *ctx);
+static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx);
+static void InitNewGameNamesAndParty(void);
+static void *DrawSaveMenuHelpWindow(void *ot, void *prim, s32 x, s32 y, u8 *text);
+static void *DrawSaveMenuSlotLabelWindow(SaveMenuCtx *ctx, void *ot, P_TAG *prim, s32 x, s32 y, s32 card);
+static void *DrawSaveMenuMemoryCardWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 card);
+static void *DrawSaveMenuChocoboWorldWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 card);
+static void *SaveFileDrawPartyPortraits(void *ot, void *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawPartyLeaderName(void *ot, void *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawDisc(void *ot, void *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawGilAmount(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawLevel(void *ot, SPRT *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawPlaytime(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawLocationName(void *ot, void *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawBlockNumber(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot);
+static void *SaveFileDrawLocationBox(void *ot, void *prim, s32 x, s32 y);
+static void *SaveFileDrawBlock(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 block);
+static void *SaveFileDrawList(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuCheckFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuDoNotRemoveMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuSaveFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuNoEmptyBlocksMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuChocoboWorldChangedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuLoadFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuNoSaveDataMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuSaveDamagedMessage(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuInfoWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *DrawTitleNewGameContinue(SaveMenuCtx *ctx, void *ot, void *prim);
+static void *DrawSaveMenuFormattingMessage(void *ot, void *prim);
+static void *DrawSaveMenuFormattingCompleteMessage(void *ot, void *prim);
+static void *DrawSaveMenuFormatFailedMessage(void *ot, void *prim);
+static void *DrawSaveMenuProgressBar(void *ot, void *prim, s32 progress);
+static void *DrawSaveMenuDataSavedMessage(void *ot, void *prim, s32 timer, s32 row);
+static TSPRT *DrawTitleArt(void *ot, TSPRT *prim, s32 brightness);
+static s32 ConvertBcdLevelToBinary(s32 bcd);
+static void *DrawChocoboWorldSelectedMemoryCardBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
+static void *DrawChocoboWorldTitleBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
+static void *DrawChocoboWorldHelpBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
+static void *DrawChocoboWorldMessageBox(void *ot, void *prim, u8 *text);
+static void WriteTenDecimalDigits(u32 value, u8 *buf, s32 digitOffset);
+static void WriteThreeDecimalDigits(u32 value, u8 *buf, s32 digitOffset);
+static s32 ConvertBinaryToBcd(s32 value);
+static u8 AddToBcdByte(u8 bcd, s32 delta);
+static u8 SubtractFromBcdByte(u8 bcd, s32 delta);
+static s32 CalculateBokoIdFromSerialNumber(void);
+static s32 CalculateBokoMaxHp(s32 bcdLevel, s32 idRank);
+static s32 RollBokoWeaponDamageDigits(u8 bcdBudget);
+static s32 GetRandomChocoboWorldMapCell(s32 bokoX, s32 bokoY);
+static s32 IsChocoboWorldMapCellFree(s32 x, s32 y, s32 eventCellCount, u8 *eventCells);
+static void WriteEightHexDigits(s32 value, u8 *buf, s32 digitOffset);
+static void MoveChocoboWorldEventCellToRandomLocation(ChocoboWorldData *cw, s32 eventCellIndex);
+static void RandomizeChocoboWorldEventCells(void);
+static void RelocateChocoboWorldEventCellUnderBoko(void);
+static void RefreshChocoboWorldMap(void);
+static void StartNewChocoboWorldMap(void);
+static void InitNewBoko(void);
+static u8 *GetChocoboWorldHowToPlayText(s32 textId);
+static SpriteTable *GetMenuImageBufferTable(void);
+static void *DrawChocoboWorldHowToPlayPictures(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
+        MagazinePageEntry *magPage);
+static void *DrawChocoboWorldHowToPlayText(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
+        MagazinePageEntry *magPage);
+static void *DrawChocoboWorldHowToPlayPageWindow(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
+        MagazinePageEntry *magPage);
+static void *DrawChocoboWorldHowToPlayPage(void *ot, void *prim, s32 x, s32 y, MagazinePageEntry *magPage);
+static void *DrawChocoboWorldWarningBox(void *ot, void *prim, s32 a2, s32 y, s32 scale);
+static void *DrawChocoboWorldMenuEntriesBox(void *ot, void *prim, s32 x, s32 y, s32 mask);
+static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 color, u32 a, u32 b);
+static void *DrawChocoboWorldBokoLevel(void *ot, void *prim, s32 x, s32 y, s32 color, s32 value);
+static void *DrawChocoboWorldBcdDigits(void *ot, void *prim, s32 x, s32 y, s32 color, s32 value, s32 digits);
+static void *DrawChocoboWorldStatusBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *DrawChocoboWorldBokoStatus(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *DrawChocoboWorldMenu(ChocoboWorldMenuCtx *ctx, void *ot, void *prim);
+static void *DrawChocoboWorldMiniMogStatus(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *DrawChocoboWorldReceivedItemsBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *DrawChocoboWorldReceivedItemRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
+static s32 CalculateBokoIdRank(s32 value);
+static void *DrawSaveMenu(SaveMenuCtx *ctx, void *ot, void *prim);
+static void InitSaveMenuContext(s32 unused, SaveMenuCtx *ctx);
 
-static void func_801E2CE8(SaveMenuCtx *a0, s32 a1, s32 a2);
-static s32 func_801E2ECC(SaveMenuCtx *a0, s32 a1);
-static s32 func_801E3098(SaveMenuCtx *ctx);
-static void func_801E7B18(s32 a0);
+static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column);
+static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column);
+static s32 SaveMenuUpdate(SaveMenuCtx *ctx);
+static void LoadHowToPlayPicture(s32 pictureNumber);
+static s32 WriteChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data);
+static MagazinePageEntry *GetChocoboWorldHowToPlayPage(s32 pageNumber);
+static void UpdateChocoboWorldMenu(ChocoboWorldMenuCtx *ctx);
+static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx);
+static s32 BringBokoHomeFromPocketStation(ChocoboWorldMenuCtx *ctx, ChocoboWorldData *pocketStationData);
+static void PrepareBokoForChocoboWorld(ChocoboWorldSaveData *pocketStationData);
+static void MarkBokoSentToChocoboWorld(void);
+static void DrawChocoboWorldMenuCursor(ChocoboWorldMenuCtx *ctx, s32 isActive, s32 cursorRow);
+static s32 ReadChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data);
+static void UpdateChocoboWorldProgramLoad(ChocoboWorldMenuCtx *ctx);
+static s32 PollPocketStationCheck(s32 port);
+static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout);
+static s32 HidePocketStationTransferDisplay(s32 enabled, s32 port);
 
-/**
- * @brief Compute save slot data address.
- *
- * Returns a pointer into the D_801D3000 region at offset a0 * 128.
- *
- * @param a0 Save slot index.
- * @return Pointer to save slot data.
- */
-s32 func_801E2800(s32 a0) {
-    return (s32)0x801D3000 + (a0 << 7);
+static void *GetSaveBlockHeader(s32 block) {
+    return &SAVE_BLOCK_HEADERS[block];
 }
 
-/**
- * @brief Set D_801EC294 flag to 1.
- */
-void func_801E2814(void) {
-    D_801EC294 = 1;
+static void SetChocoboWorldChanged(void) {
+    g_chocoboWorldChanged = 1;
 }
 
-/**
- * @brief Return save data buffer size constant.
- *
- * @return Always 0x180.
- */
-s32 func_801E2824(void) {
-    return 0x180;
+static s32 GetHeaderSize(void) {
+    return sizeof(MemoryCardFileHeader);
 }
 
-/**
- * @brief Read save system state pointer.
- *
- * @return Value of D_8005620C.
- */
-s32 func_801E282C(void) {
-    return D_8005620C;
+static MemoryCardFileHeader *GetSaveErrorHeader(void) {
+    return g_saveHeaderTemplates[0];
 }
 
-/**
- * @brief Clear 0x2000 bytes of sprite buffer at 0x801D1000.
- */
-static void func_801E283C(void) {
-    u8 *ptr = (u8 *)0x801D1000;
-    s32 count = 0x2000;
-    do {
-        *ptr = 0;
-        count--;
-        ptr++;
-    } while (count > 0);
-}
+static void ClearSaveMenuBuffer(void) {
+    u8 *buf = (u8 *)MENU_SUBOVERLAY_ADDR;
+    s32 count;
 
-/**
- * @brief Load sprite data for save menu slot 0x12.
- *
- * Clears the sprite buffer, initiates a DMA read of sprite data
- * to 0x801D1000, waits for completion, then copies the data to
- * the game state region using table entry 0x12 from D_80097424.
- */
-static void func_801E2860(void) {
-    s32 v0;
-    s32 idx = 0x12;
-
-    func_801E283C();
-    loadOverlayDirect(idx, 0x801D1000);
-    do {
-        v0 = pollCdReadStatus();
-    } while (v0 != 0);
-    {
-        s32 base = D_80097424;
-        s32 entry = *(s32 *)(base + idx * 8);
-        btlMemcpyForward(0x801D1000, g_gameState.gfs, entry);
+    for (count = MENU_LOAD_BUFFER_ADDR - MENU_SUBOVERLAY_ADDR; count > 0; count--) {
+        *buf++ = 0;
     }
 }
 
-/**
- * @brief Encode a two-digit number as character codes into a buffer.
- *
- * Divides a1 by 10 to get tens and ones digits, adds 0x824F offset
- * to each, then stores as 4 bytes (high/low of tens, high/low of ones)
- * into buffer at a0.
- *
- * @param a0 Output buffer (4 bytes written, pointer advanced to 5th byte).
- * @param a1 Value to encode (0-99).
- * @return Pointer past the last written byte.
- */
-s32 func_801E28C8(u8 *a0, s32 a1) {
-    s32 v1 = a1 / 10;
-    a1 = a1 - v1 * 10;
-    v1 += 0x824F;
-    a1 += 0x824F;
-    *a0 = v1 >> 8;
-    a0++;
-    *a0 = v1;
-    a0++;
-    *a0 = a1 >> 8;
-    a0++;
-    *a0 = a1;
-    return (s32)(a0 + 1);
+static void LoadInitOut(void) {
+    s32 id = DISC_FILE_INIT_OUT;
+    s32 size;
+
+    ClearSaveMenuBuffer();
+    LoadDiscFile(id, MENU_SUBOVERLAY_ADDR);
+    while (pollCdReadStatus() != 0);
+    size = D_80097424[id * 2];
+    btlMemcpyForward((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)g_gameState.gfs, size);
+}
+
+static u8 *WriteTwoDigitNumber(u8 *dst, s32 value) {
+    s32 tens = value / 10;
+    s32 ones = value % 10;
+
+    // The SJIS encoding has 0-9 all in a row, use encoded 0 as offset and add number
+    tens += SJIS_DIGIT_ZERO;
+    ones += SJIS_DIGIT_ZERO;
+    *dst++ = tens >> 8;
+    *dst++ = tens;
+    *dst++ = ones >> 8;
+    *dst++ = ones;
+    return dst;
+}
+
+static s32 IsSaveFullyWritten(s32 block) {
+    SaveBlockHeader *header = GetSaveBlockHeader(block);
+
+    return header->writeMarker == SAVE_MARKER_COMPLETE;
 }
 
 /**
- * @brief Check if save slot halfword equals 0x8FF.
+ * @brief Build the headers of a save file.
  *
- * Calls func_801E2800 to get save slot address, loads halfword
- * at offset +2, and returns whether it equals 0x8FF.
+ * The title shows the play time, and the save is marked as fully written. It also lists the block as an FF8 save.
  *
- * @param a0 Save slot index.
- * @return 1 if halfword equals 0x8FF, 0 otherwise.
+ * @param slot Save slot on the memory card, 0 to 14.
+ * @param dst Buffer for the headers.
+ * @return Number of bytes to write to the card.
  */
-s32 func_801E292C(s32 a0) {
-    s32 result = func_801E2800(a0);
-    return *(u16 *)(result + 2) == 0x8FF;
-}
+static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst) {
+    SaveBlockHeader *saveHeader;
+    u32 playTime;
+    u8 *cursor;
+    s32 hours;
+    s32 minutes;
 
-s32 func_801E2958(s32 arg0, s32 arg1) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFB3001C\n\t.word 0x24930001\n\t.word 0x3C038005\n\t.word 0x2463620C\n\t.word 0x00131080\n\t.word 0x00431021\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x8C510000\n\t.word 0x0C078A00\n\t.word 0x2664FFFF\n\t.word 0x02402821\n\t.word 0x24060180\n\t.word 0x00408021\n\t.word 0x240208FF\n\t.word 0xA6020002\n\t.word 0x0C00A8C6\n\t.word 0x02202021\n\t.word 0x02002021\n\t.word 0x26450180\n\t.word 0x0C00A8C6\n\t.word 0x24060080\n\t.word 0x8E100010\n\t.word 0x0C010CB6\n\t.word 0x00000000\n\t.word 0x14400007\n\t.word 0x3C0251EB\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02020019\n\t.word 0x00003810\n\t.word 0x08078A7F\n\t.word 0x00078142\n\t.word 0x3442851F\n\t.word 0x02020019\n\t.word 0x00003810\n\t.word 0x00078102\n\t.word 0x26510004\n\t.word 0x0C00A8BD\n\t.word 0x02202021\n\t.word 0x02228821\n\t.word 0x2E021770\n\t.word 0x10400002\n\t.word 0x2403176F\n\t.word 0x02001821\n\t.word 0x00608021\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02020019\n\t.word 0x02202021\n\t.word 0x00003810\n\t.word 0x00079142\n\t.word 0x02402821\n\t.word 0x00051100\n\t.word 0x00451023\n\t.word 0x00021080\n\t.word 0x0C078A32\n\t.word 0x02029023\n\t.word 0x00408821\n\t.word 0x02202021\n\t.word 0x3C05801F\n\t.word 0x0C00A8B1\n\t.word 0x24A5BD34\n\t.word 0x0C00A8BD\n\t.word 0x02202021\n\t.word 0x02222021\n\t.word 0x0C078A32\n\t.word 0x02402821\n\t.word 0x3C02801F\n\t.word 0x2442C29F\n\t.word 0x02621021\n\t.word 0x24030001\n\t.word 0xA0430000\n\t.word 0x24020200\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028");
-}
+======
+    // Copy this block's card header template, then its save header marked as fully written.
+    slot++;
+    cursor = (u8 *)g_saveHeaderTemplates[slot];
+    saveHeader = GetSaveBlockHeader(slot - 1);
+    saveHeader->writeMarker = SAVE_MARKER_COMPLETE;
+    btlMemcpyForward(cursor, (u8 *)&dst->card, sizeof(dst->card));
+    btlMemcpyForward((u8 *)saveHeader, (u8 *)&dst->save, sizeof(dst->save));
 
-s32 func_801E2AB0(s32 arg0, s32 arg1) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0x3C028005\n\t.word 0xAFB10014\n\t.word 0x8C51620C\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0xAFB00010\n\t.word 0xAFBF001C\n\t.word 0x0C078A0F\n\t.word 0x00A08021\n\t.word 0x02002821\n\t.word 0x24060180\n\t.word 0x0C00A8C6\n\t.word 0x02202021\n\t.word 0x26100180\n\t.word 0x3C048007\n\t.word 0x24847378\n\t.word 0x02002821\n\t.word 0x9482000A\n\t.word 0x240613A4\n\t.word 0x24420001\n\t.word 0x0C00A8C6\n\t.word 0xA482000A\n\t.word 0x24041350\n\t.word 0x26050050\n\t.word 0x0C00DDED\n\t.word 0xA60013A0\n\t.word 0x00403021\n\t.word 0xA6060000\n\t.word 0xA60613A0\n\t.word 0x00003021\n\t.word 0x00C02021\n\t.word 0x240300FF\n\t.word 0x3402FFFF\n\t.word 0xA6020002\n\t.word 0x02041021\n\t.word 0x90420AF4\n\t.word 0x00000000\n\t.word 0x14430037\n\t.word 0x00000000\n\t.word 0x24840001\n\t.word 0x28820003\n\t.word 0x1440FFF9\n\t.word 0x02041021\n\t.word 0x00002021\n\t.word 0x3C028008\n\t.word 0x24428720\n\t.word 0x000618C0\n\t.word 0x00661823\n\t.word 0x00031880\n\t.word 0x00661821\n\t.word 0x00031900\n\t.word 0x00621821\n\t.word 0x906201B8\n\t.word 0x240700FF\n\t.word 0xA2020014\n\t.word 0x02042821\n\t.word 0x90A30AF4\n\t.word 0x00000000\n\t.word 0x10670007\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x000210C0\n\t.word 0x02021021\n\t.word 0x90430498\n\t.word 0x24840001\n\t.word 0x28820003\n\t.word 0x1440FFF2\n\t.word 0xA0A30015\n\t.word 0x3C038008\n\t.word 0x24638720\n\t.word 0x000610C0\n\t.word 0x00461023\n\t.word 0x00021080\n\t.word 0x00461021\n\t.word 0x00021100\n\t.word 0x00431021\n\t.word 0x94430172\n\t.word 0x00000000\n\t.word 0xA6030006\n\t.word 0x94420174\n\t.word 0x00000000\n\t.word 0xA6020008\n\t.word 0x3C028008\n\t.word 0x9042809A\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x8E020B10\n\t.word 0x08078B0F\n\t.word 0xAE02000C\n\t.word 0x08078AD8\n\t.word 0x00803021\n\t.word 0x8E020B0C\n\t.word 0x00000000\n\t.word 0xAE02000C\n\t.word 0x3C05801F\n\t.word 0x02402021\n\t.word 0x8CA2C298\n\t.word 0x8E030CD0\n\t.word 0x24420001\n\t.word 0xAE030010\n\t.word 0xACA2C298\n\t.word 0x0C078A00\n\t.word 0xAE02004C\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x0C00A8C6\n\t.word 0x24060080\n\t.word 0x24021580\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
-}
-
-/** @brief Draw inner panel with section id 0x5 and clear flag. */
-s32 func_801E2C90(s32 a0) {
-    return func_801F08D4(1, 5, a0, 0);
-}
-
-/** @brief Draw inner panel with section id 0x5 and set flag. */
-s32 func_801E2CBC(s32 a0) {
-    return func_801F08D4(1, 5, a0, 1);
-}
-
-/**
- * @brief Render save slot label at computed Y position.
- * @param a0 Save data pointer (halfwords at offsets 0x32 and 0x36)
- * @param a1 Width selector (non-zero = 0x98, zero = 0x64)
- * @param a2 Offset selector (non-zero = use offset 0x36, zero = use 0x32)
- */
-static void func_801E2CE8(SaveMenuCtx *a0, s32 a1, s32 a2) {
-    s32 width = 0x64;
-    s32 ypos;
-
-    if (a1 != 0) {
-        width = 0x98;
-    }
-    if (a2 != 0) {
-        ypos = a0->chocoboColumnX + 7;
+    // Play time in minutes. The counter ticks every 59.8 frames, so a minute is 60 ticks on NTSC and 50 on PAL.
+    playTime = saveHeader->playTimeSeconds;
+    if (GetVideoMode() == MODE_NTSC) {
+        playTime /= 60;
     } else {
-        ypos = a0->cardColumnX + 7;
+        playTime /= 50;
     }
-    func_801F0994(0, ypos, width);
+
+    // Append the play time to the title as hours and minutes, at most 99:59.
+    cursor = dst->card.title.documentName;
+    cursor += btlStrlen(cursor);
+    playTime = min(playTime, 5999);
+    minutes = playTime % 60;
+    hours = playTime / 60;
+    cursor = WriteTwoDigitNumber(cursor, hours);
+    btlStrcat2(cursor, D_801EBD34);
+    WriteTwoDigitNumber(cursor + btlStrlen(cursor), minutes);
+
+    g_memoryCardBlockStatus[slot - 1] = BLOCK_FF8_SAVE;
+    return sizeof(*dst);
 }
 
 /**
- * @brief Render save slot label at computed Y position.
- * @param a0 First parameter passed through to func_801F0954
- * @param a1 Second parameter passed through to func_801F0954
- * @param a2 Row index (multiplied by 24 and offset by 0xA3 for Y position)
+ * @brief Build a whole save file from the current game state.
+ *
+ * The file is the card header, then the game state with its checksum, padded with zeros to a whole card frame.
+ * It starts with the error header and the save marked as not fully written, until BuildSaveHeaders writes the
+ * slot's own headers. It also updates the save list's copy of the slot's header.
+ *
+ * @param slot Save slot on the memory card, 0 to 14.
+ * @param dst Buffer for the file.
+ * @return Number of bytes to write to the card.
  */
-void func_801E2D38(s32 a0, s32 a1, s32 a2) {
-    func_801F0954(1, a0, a1, a2 * 24 + 0xA3);
-}
+static s32 BuildSaveFile(s32 slot, u8 *dst) {
+    MemoryCardFileHeader *src;
+    SaveData *save;
+    s32 i;
+    s32 leader;
+    s32 id;
 
-/**
- * @brief Render a save slot indicator icon at a grid position.
- *
- * Divides @p a0 by 3 to get the remainder, computes a y-coordinate
- * as remainder * 53 + 0x3C, and renders via func_801F0994 at
- * position (0, 0x22, y).
- *
- * @param a0 Linear save slot index.
- */
-void func_801E2D78(s32 a0) {
-    func_801F0994(0, 0x22, (a0 % 3) * 53 + 0x3C);
-}
+    // Clear the buffer, so the file is padded with zeros up to a whole card frame.
+    src = g_saveHeaderTemplates[0];
+    ClearSaveMenuBuffer();
 
-/**
- * @brief Process memory card read result and update save slot status.
- *
- * Reads card data via func_801EAE98 using a0[0x57] as the read mode.
- * If read succeeds, extracts status bits and stores them:
- * - Mode 0 (first read): stores to a0[0x2E], a0[0x2C], clears
- *   D_80085148 if no data, sets a0[0x57] to 0x10
- * - Mode != 0 (second read): stores to a0[0x2F], a0[0x2D], clears
- *   D_80085149 if no data, sets a0[0x57] to 0
- *
- * @param a0 Save context pointer.
- */
-void func_801E2DDC(SaveMenuCtx *arg0) {
-    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0014\n\t.word 0x92040057\n\t.word 0x0C07ABA6\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x2402FFFF\n\t.word 0x10620021\n\t.word 0x00000000\n\t.word 0x92020057\n\t.word 0x00000000\n\t.word 0x14400010\n\t.word 0x2402FFEF\n\t.word 0x00621024\n\t.word 0xA202002E\n\t.word 0x304200EF\n\t.word 0x10400002\n\t.word 0x3C028008\n\t.word 0xA0405148\n\t.word 0x30620010\n\t.word 0x10400003\n\t.word 0x24020001\n\t.word 0x08078B92\n\t.word 0xA202002C\n\t.word 0xA200002C\n\t.word 0x24020010\n\t.word 0x08078BA2\n\t.word 0xA2020057\n\t.word 0x00621024\n\t.word 0xA202002F\n\t.word 0x304200EF\n\t.word 0x10400002\n\t.word 0x3C028008\n\t.word 0xA0405149\n\t.word 0x30620010\n\t.word 0x10400003\n\t.word 0x24020001\n\t.word 0x08078BA1\n\t.word 0xA202002D\n\t.word 0xA200002D\n\t.word 0xA2000057\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018");
-}
+======
+    // Start with the error header, which the second write replaces with the slot's own header.
+    btlMemcpyForward((u8 *)src, dst, sizeof(MemoryCardFileHeader));
+    dst += sizeof(MemoryCardFileHeader);
 
-/**
- * @brief Check save slot validity flags and store result.
- *
- * Sets a0[0x4B] to 1 if either a0[0x2E] or a0[0x2F] is less than 2,
- * otherwise stores (a0[0x2E] < 2).
- *
- * @param a0 Save context pointer.
- * @return The stored flag value.
- */
-/**
- * @brief Check if either save slot flag indicates availability.
- *
- * If byte at a0+0x2F >= 2, result is 1. Otherwise result is
- * whether byte at a0+0x2E < 2. Stores and returns the result.
- *
- * @param a0 Save context pointer.
- * @return 1 if available, 0 otherwise.
- */
-s32 func_801E2E9C(SaveMenuCtx *a0) {
-    s32 ready;
+    // Copy the game state after the card header.
+    g_gameState.saveCount++;
+    btlMemcpyForward((u8 *)&g_gameState, dst, sizeof(SaveData));
+    save = (SaveData *)dst;
 
-    /* Both arms are the same; this shape is what makes cc1 emit the target. */
-    if (ready) {
-        ready = a0->cardStatus[0] < 2;
-    } else {
-        ready = a0->cardStatus[0] < 2;
-    }
-    if (a0->cardStatus[1] < 2) {
-        ready = 1;
-    }
-    a0->anyCardReady = ready;
-    return ready;
-}/**
- * @brief Select and decode a string ID based on save slot status.
- *
- * Reads the active slot index from a0[0x58], checks the status byte
- * at offset 0x2E of that slot. Depending on a1 (mode selector):
- * - a1 != 0: checks slot status and sub-status byte at 0x2C
- *   to determine string ID (0x20 or 0x25)
- * - a1 == 0: checks slot status and flag at a0[0x49]
- *   to determine string ID (0x28, 0x1F, or 0x0A)
- *
- * @param a0 Save context pointer.
- * @param a1 Mode selector (0 or non-zero).
- * @return Decoded string pointer.
- */
-static s32 func_801E2ECC(SaveMenuCtx *a0, s32 a1) {
-    s32 idx;
-    s32 v0;
+    // Checksum the state from the GF records to the end, and mark the save as not fully written yet.
+    save->checksum = 0;
+    leader = func_800377B4(0x1350, (u8 *)save->state.gfs);
+    save->state.checksum = leader;
+    save->checksum = leader;
+    save->state.writeMarker = SAVE_MARKER_INCOMPLETE;
 
-    idx = a0->selectedCard;
-    v0 = a0->cardStatus[idx];
-
-    if (a1 != 0) {
-        if ((u32)v0 < 2) {
-            if (a0->hasPocketStation[idx] == 1) {
-                return func_801E2CBC(0x20);
-            }
-            return func_801E2C90(0x25);
+    // Fill in the summary that the save list shows. The leader is the first filled party slot.
+    leader = 0;
+    for (i = 0; i < 3; i++) {
+        if (save->state.mainData.party.partyMembers[i] != 0xFF) {
+            leader = i;
+            break;
         }
-        return func_801E2C90(0x25);
-    } else {
-        if ((u32)v0 < 2) {
-            s32 id = 0x1F;
-            if (a0->isLoading == 1) {
-                id = 0x28;
-            }
-            return func_801E2CBC(id);
+    }
+    save->state.leaderLevel = g_battleChars.chars[leader].currentLevel;
+    for (i = 0; i < 3; i++) {
+        id = save->state.mainData.party.partyMembers[i];
+        if (id != 0xFF) {
+            id = save->state.chars[id].characterId;
         }
-        return func_801E2C90(0x0A);
+        save->state.partyCharacterIds[i] = id;
+    }
+    save->state.leaderHp = g_battleChars.chars[leader].currentHp;
+    save->state.leaderMaxHp = g_battleChars.chars[leader].maxHp;
+    if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
+        save->state.gil = save->state.mainData.party.dreamGil;
+    } else {
+        save->state.gil = save->state.mainData.party.gil;
+    }
+    save->state.playTimeSeconds = save->state.mainData.playTimeSeconds;
+    save->state.saveSequence = ++g_highestSaveSequence;
+
+    // Update the save list's copy of this slot's header.
+    btlMemcpyForward((u8 *)save, GetSaveBlockHeader(slot), sizeof(SaveBlockHeader));
+
+    // The card writes whole frames.
+    return (sizeof(SaveFile) + MEMORY_CARD_FRAME_SIZE - 1) / MEMORY_CARD_FRAME_SIZE * MEMORY_CARD_FRAME_SIZE;
+}
+
+static u8 *GetSaveMenuLabel(SaveMenuText id) {
+    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_LABEL);
+}
+
+static u8 *GetSaveMenuHelpText(SaveMenuText id) {
+    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_HELP);
+}
+
+static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column) {
+    s32 y = slot ? 152 : 100;
+    s32 x = column ? ctx->chocoboColumnX + 7 : ctx->cardColumnX + 7;
+
+    func_801F0994(0, x, y);
+}
+
+/**
+ * @brief Draw the title menu's hand pointer next to a row.
+ *
+ * @param brightness The hand's brightness in fixed point. ONE (4096) draws it at
+ * full brightness, and 0 makes it black.
+ * @param x The screen X the hand points at.
+ * @param row 0 for NEW GAME, 1 for Continue.
+ */
+static void DrawTitleHandPointer(s32 brightness, s32 x, s32 row) {
+    func_801F0954(1, brightness, x, row * 24 + 163);
+}
+
+static void DrawHandPointerAtMemoryCardBlock(s32 block) {
+    func_801F0994(0, 34, (block % 3) * 53 + 60);
+}
+
+static void PollMemoryCardSlots(SaveMenuCtx *ctx) {
+    s32 status;
+
+    status = PollPocketStationCheck(ctx->pollPort);
+    if (status != MEMORY_CARD_STATUS_NOT_READY) {
+        if (ctx->pollPort == memoryCardPort(0)) {
+            ctx->cardStatus[0] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
+            if (ctx->cardStatus[0] != MEMORY_CARD_STATUS_UNCHANGED) {
+                // Memory card has changed, so clear which block has most recent save
+                g_mostRecentSaveBlock[0] = 0;
+            }
+            if (status & MEMORY_CARD_STATUS_POCKETSTATION) {
+                ctx->hasPocketStation[0] = 1;
+            } else {
+                ctx->hasPocketStation[0] = 0;
+            }
+            ctx->pollPort = memoryCardPort(1);
+        } else {
+            ctx->cardStatus[1] = status & ~MEMORY_CARD_STATUS_POCKETSTATION;
+            if (ctx->cardStatus[1] != MEMORY_CARD_STATUS_UNCHANGED) {
+                // Memory card has changed, so clear which block has most recent save
+                g_mostRecentSaveBlock[1] = 0;
+            }
+            if (status & MEMORY_CARD_STATUS_POCKETSTATION) {
+                ctx->hasPocketStation[1] = 1;
+            } else {
+                ctx->hasPocketStation[1] = 0;
+            }
+            ctx->pollPort = memoryCardPort(0);
+        }
     }
 }
 
-void func_801E2F6C(void) {
-    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0x2404002B\n\t.word 0xAFBF0014\n\t.word 0x0C078B24\n\t.word 0xAFB00010\n\t.word 0x3C108007\n\t.word 0x26107390\n\t.word 0x02002021\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002C\n\t.word 0x2604000C\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002D\n\t.word 0x26040018\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002E\n\t.word 0x26040024\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x0C078B24\n\t.word 0x2404002F\n\t.word 0x26040AE4\n\t.word 0x0C00A8AA\n\t.word 0x00402821\n\t.word 0x240500FF\n\t.word 0x2606FFE8\n\t.word 0x00C02021\n\t.word 0x2610FFEB\n\t.word 0x90830AF4\n\t.word 0x00000000\n\t.word 0x1065000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x000210C0\n\t.word 0x00461021\n\t.word 0x94420524\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA0850AF4\n\t.word 0x90830D38\n\t.word 0x00000000\n\t.word 0x1065000C\n\t.word 0x00031080\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x00431023\n\t.word 0x000210C0\n\t.word 0x00461021\n\t.word 0x94420524\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0xA0850D38\n\t.word 0x24840001\n\t.word 0x0090102A\n\t.word 0x1440FFDF\n\t.word 0x3C038007\n\t.word 0x240208FF\n\t.word 0xA462737A\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018");
+======
+static s32 IsAnyMemoryCardInserted(SaveMenuCtx *ctx) {
+    s32 anyMemoryCardInserted;
+    u32 cardStatus;
+
+    cardStatus = ctx->cardStatus[0];
+    anyMemoryCardInserted = cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED;
+    cardStatus = ctx->cardStatus[1];
+    if (cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED) {
+        anyMemoryCardInserted = 1;
+    }
+    ctx->anyCardReady = anyMemoryCardInserted;
+
+    return anyMemoryCardInserted;
 }
 
-static s32 func_801E3098(SaveMenuCtx *ctx) {
+static u8 *GetHelpTextForSelectedSlot(SaveMenuCtx *ctx, s32 column) {
+    s32 slot;
+    s32 cardStatus;
+
+    slot = ctx->selectedCard;
+    cardStatus = ctx->cardStatus[slot];
+
+    if (column != 0) {
+        if (cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED) {
+            if (ctx->hasPocketStation[slot] == 1) {
+                return GetSaveMenuHelpText(SAVE_TEXT_CHOCOBO_WORLD);
+            }
+            return GetSaveMenuLabel(SAVE_TEXT_NO_POCKETSTATION);
+        }
+        return GetSaveMenuLabel(SAVE_TEXT_NO_POCKETSTATION);
+    } else {
+        if (cardStatus == MEMORY_CARD_STATUS_UNCHANGED || cardStatus == MEMORY_CARD_STATUS_CHANGED) {
+            s32 id = SAVE_TEXT_FINAL_FANTASY_SAVE;
+            if (ctx->isLoading == 1) {
+                id = SAVE_TEXT_FINAL_FANTASY_LOAD;
+            }
+            return GetSaveMenuHelpText(id);
+        }
+        return GetSaveMenuLabel(SAVE_TEXT_NO_MEMORY_CARD);
+    }
+}
+
+static void InitNewGameNamesAndParty(void) {
+    s32 i;
+    s32 id;
+
+    copyString(g_gameState.squallName, GetSaveMenuLabel(SAVE_TEXT_SQUALL));
+    copyString(g_gameState.rinoaName, GetSaveMenuLabel(SAVE_TEXT_RINOA));
+    copyString(g_gameState.angeloName, GetSaveMenuLabel(SAVE_TEXT_ANGELO));
+    copyString(g_gameState.bokoName, GetSaveMenuLabel(SAVE_TEXT_BOKO));
+    copyString(g_gameState.mainData.party.grieverName, GetSaveMenuLabel(SAVE_TEXT_GRIEVER));
+    for (i = 0; i < 3; i++) {
+        id = g_gameState.mainData.party.partyMembers[i];
+        if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
+            g_gameState.mainData.party.partyMembers[i] = PARTY_SLOT_EMPTY;
+        }
+        id = g_gameState.battleParty[i];
+        if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
+            g_gameState.battleParty[i] = PARTY_SLOT_EMPTY;
+        }
+    }
+    g_gameState.writeMarker = SAVE_MARKER_COMPLETE;
+}
+
+static s32 SaveMenuUpdate(SaveMenuCtx *ctx) {
     struct DIRENTRY dirEntry;
     char fileNames[16][32];
     char searchPattern[32];
@@ -590,26 +942,26 @@ dispatch:
             break;
         }
         ctx->selectedBlock = 0xFF;
-        *stepPtr = SAVE_MENU_CARD_SELECT_FADE_IN;
-        ctx->cardStatus[0] = 3;
-        ctx->cardStatus[1] = 3;
+        *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_FADE_IN;
+        ctx->cardStatus[0] = MEMORY_CARD_STATUS_NO_CARD;
+        ctx->cardStatus[1] = MEMORY_CARD_STATUS_NO_CARD;
         ctx->hasPocketStation[0] = 0;
         ctx->hasPocketStation[1] = 0;
         ctx->selectedCard = 0;
         initCardDataBlock();
-        func_801EAE74();
+        ResetPocketStationCheck();
         break;
-    case SAVE_MENU_CARD_SELECT_FADE_IN:
-        ctx->layout = 1;
+    case SAVE_MENU_MEMORY_CARD_SELECT_FADE_IN:
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
         ctx->brightness += 0x199;
-        func_801E2DDC(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
-        if (ctx->brightness >= 0x1000) {
-            ctx->brightness = 0x1000;
-            *stepPtr = SAVE_MENU_CARD_SELECT_ENTER;
+        PollMemoryCardSlots(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
+        if (ctx->brightness >= ONE) {
+            ctx->brightness = ONE;
+            *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
         }
         func_801F0948(ctx->brightness);
-        func_801E2CE8(ctx, ctx->selectedCard, ctx->columnCursor);
+        DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
     case SAVE_MENU_TITLE_INIT:
         one = 1;
@@ -617,133 +969,133 @@ dispatch:
         if (ctx->isLoading == one) {
             func_801F1DB0(0);
         }
-        ctx->pollPort = 0;
-        ctx->layout = 0;
+        ctx->pollPort = memoryCardPort(0);
+        ctx->layout = SAVE_MENU_LAYOUT_TITLE;
         ctx->titleCursor = one;
         initCardDataBlock();
-        func_801EAE74();
-        func_801E2D38(0, ctx->titleMenuX, ctx->titleCursor);
-        *stepPtr = SAVE_MENU_UNK_03;
+        ResetPocketStationCheck();
+        DrawTitleHandPointer(0, ctx->titleMenuX, ctx->titleCursor);
+        *stepPtr = SAVE_MENU_TITLE_WAIT_CD;
         break;
-    case SAVE_MENU_UNK_03:
-        func_801E2DDC(ctx);
-        func_801E2E9C(ctx);
+    case SAVE_MENU_TITLE_WAIT_CD:
+        PollMemoryCardSlots(ctx);
+        IsAnyMemoryCardInserted(ctx);
         if (pollCdReadStatus() == 0) {
-            *stepPtr = SAVE_MENU_UNK_04;
+            *stepPtr = SAVE_MENU_TITLE_FADE_IN;
         }
-        func_801E2D38(0, ctx->titleMenuX, ctx->titleCursor);
+        DrawTitleHandPointer(0, ctx->titleMenuX, ctx->titleCursor);
         break;
-    case SAVE_MENU_UNK_04:
-        func_801E2DDC(ctx);
-        func_801E2E9C(ctx);
+    case SAVE_MENU_TITLE_FADE_IN:
+        PollMemoryCardSlots(ctx);
+        IsAnyMemoryCardInserted(ctx);
         ctx->brightness += 0x199;
-        if (ctx->brightness >= 0x1000) {
-            ctx->brightness = 0x1000;
-            state = SAVE_MENU_UNK_05;
+        if (ctx->brightness >= ONE) {
+            ctx->brightness = ONE;
+            state = SAVE_MENU_TITLE_FADE_IN_DONE;
             goto dispatch;
         }
-        func_801E2D38(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
+        DrawTitleHandPointer(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
         break;
-    case SAVE_MENU_UNK_05:
-        func_801E2DDC(ctx);
-        func_801E2E9C(ctx);
+    case SAVE_MENU_TITLE_FADE_IN_DONE:
+        PollMemoryCardSlots(ctx);
+        IsAnyMemoryCardInserted(ctx);
         *stepPtr = SAVE_MENU_TITLE_INPUT;
     case SAVE_MENU_TITLE_INPUT:
-        func_801E2DDC(ctx);
-        slotAvailable = func_801E2E9C(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        PollMemoryCardSlots(ctx);
+        slotAvailable = IsAnyMemoryCardInserted(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (inputRepeat & (PADLup | PADLdown)) {
             ctx->unk4C = 0xFF;
             ctx->titleCursor = func_801F6768(inputRepeat, 2, ctx->titleCursor);
         }
-        func_801E2D38(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
+        DrawTitleHandPointer(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
         if (inputNew & PADRdown) {
             if (ctx->titleCursor != 0) {
                 if (slotAvailable != 0) {
                     sendSpuCommand(2);
-                    func_801EAE4C();
+                    ClearPocketStationExecFlag();
                     initCardEventHandlers();
-                    *stepPtr = SAVE_MENU_CARD_SELECT_ENTER;
+                    *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
                 } else {
                     sendSpuCommand(5);
                 }
             } else {
-                *stepPtr = SAVE_MENU_UNK_07;
+                *stepPtr = SAVE_MENU_START_NEW_GAME;
             }
         }
         break;
-    case SAVE_MENU_UNK_07:
+    case SAVE_MENU_START_NEW_GAME:
         playSoundEffect(0xC);
         playSoundEffect(0xD);
         playSoundEffect(0xE);
         playSoundEffect(0xF);
-        func_801E73C0();
-        func_801E73E8();
-        func_801E2860();
-        func_801E7408();
-        func_801E2F6C();
+        ClearGameState();
+        ResetTripleTriadDataWrapper();
+        LoadInitOut();
+        RecalcPartyStatsWrapper();
+        InitNewGameNamesAndParty();
         setModeBit(1);
         func_801F7954();
         func_801F798C();
         func_801F7928();
-        func_801E2D38(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
-        D_80085148[0] = 0;
-        D_80085148[1] = 0;
+        DrawTitleHandPointer(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
+        g_mostRecentSaveBlock[0] = 0;
+        g_mostRecentSaveBlock[1] = 0;
         *stepPtr = SAVE_MENU_EXIT_START;
         break;
-    case SAVE_MENU_CARD_SELECT_ENTER:
-        ctx->pollPort = 0;
-        ctx->layout = 1;
+    case SAVE_MENU_MEMORY_CARD_SELECT_ENTER:
+        ctx->pollPort = memoryCardPort(0);
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
         ctx->showProgress = 0;
         ctx->savedPopupTimer = 0;
         initCardDataBlock();
-        func_801EAE74();
-        *stepPtr = SAVE_MENU_CARD_SELECT_INPUT;
-        func_801E2CE8(ctx, ctx->selectedCard, ctx->columnCursor);
+        ResetPocketStationCheck();
+        *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_INPUT;
+        DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
-    case SAVE_MENU_CARD_CHECK_FAILED:
+    case SAVE_MENU_MEMORY_CARD_CHECK_FAILED:
         sendSpuCommand(5);
-        ctx->layout = 3;
+        ctx->layout = SAVE_MENU_LAYOUT_CHECK_FAILED;
         ctx->showProgress = 0;
         ctx->timer = 60;
-        ctx->helpMsg = 0;
+        ctx->helpMsg = NULL;
         initCardDataBlock();
-        func_801EAE74();
-        *stepPtr = SAVE_MENU_UNK_0A;
-    case SAVE_MENU_UNK_0A:
-        func_801E2DDC(ctx);
+        ResetPocketStationCheck();
+        *stepPtr = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT;
+    case SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT:
+        PollMemoryCardSlots(ctx);
         ctx->timer--;
         if (inputNew & (PADRup | PADRdown)) {
             func_801F7BEC(inputNew);
             ctx->timer = 0;
         }
         if (ctx->timer <= 0) {
-            *stepPtr = SAVE_MENU_UNK_0B;
+            *stepPtr = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
         }
         break;
-    case SAVE_MENU_UNK_0B:
-        ctx->layout = 1;
-        ctx->cardStatus[ctx->selectedCard] = 3;
+    case SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET:
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
+        ctx->cardStatus[ctx->selectedCard] = MEMORY_CARD_STATUS_NO_CARD;
         ctx->hasPocketStation[ctx->selectedCard] = 0;
-        D_80085148[ctx->selectedCard] = 0;
+        g_mostRecentSaveBlock[ctx->selectedCard] = 0;
         ctx->selectedBlock = 0xFF;
-        func_801E2DDC(ctx);
-        state = SAVE_MENU_CARD_SELECT_ENTER;
+        PollMemoryCardSlots(ctx);
+        state = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
         goto dispatch;
-    case SAVE_MENU_CARD_SELECT_INPUT:
-        func_801E2DDC(ctx);
+    case SAVE_MENU_MEMORY_CARD_SELECT_INPUT:
+        PollMemoryCardSlots(ctx);
         // The mask is redundant on a u16, but the original has this andi.
         repeat = inputRepeat & 0xFFFF;
         ctx->selectedCard = func_801F6768(repeat, 2, ctx->selectedCard);
-        if (ctx->showChocoboColumn != 0) {
+        if (ctx->showChocoboColumn) {
             ctx->columnCursor = func_801F6800(repeat, 2, ctx->columnCursor);
         }
-        func_801E2CE8(ctx, ctx->selectedCard, ctx->columnCursor);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+        DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (inputNew & PADRup) {
             sendSpuCommand(3);
             if (ctx->isLoading == 0) {
-                if (D_801EC294 != 0) {
+                if (g_chocoboWorldChanged != 0) {
                     *stepPtr = SAVE_MENU_CHOCOBO_CHANGED;
                 } else {
                     *stepPtr = SAVE_MENU_EXIT_START;
@@ -753,22 +1105,22 @@ dispatch:
             }
         }
         if (inputNew & PADRdown) {
-            if (ctx->cardStatus[ctx->selectedCard] < 2) {
+            if (ctx->cardStatus[ctx->selectedCard] == MEMORY_CARD_STATUS_UNCHANGED || ctx->cardStatus[ctx->selectedCard] == MEMORY_CARD_STATUS_CHANGED) {
                 if (ctx->columnCursor != 0) {
                     if (ctx->hasPocketStation[ctx->selectedCard] == 1) {
                         sendSpuCommand(2);
-                        func_801EAE4C();
+                        ClearPocketStationExecFlag();
                         initCardEventHandlers();
                         dispatchVsyncCallback();
-                        loadSubOverlay(7, 0x801CD000);
-                        loadSubOverlay(0x5A, 0x801CE800);
-                        loadOverlayWithTimCallback(0xC, 0x801D3000);
-                        *stepPtr = SAVE_MENU_UNK_0D;
+                        loadSubOverlay(7, MENU_IMAGE_ADDR);
+                        loadSubOverlay(MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_TEXT, CHOCOBO_WORLD_HOW_TO_PLAY_TEXT_ADDR);
+                        loadOverlayWithTimCallback(0xC, MENU_LOAD_BUFFER_ADDR);
+                        *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_FADE_OUT;
                     } else {
                         sendSpuCommand(5);
                     }
                 } else {
-                    func_801EAE4C();
+                    ClearPocketStationExecFlag();
                     initCardEventHandlers();
                     sendSpuCommand(2);
                     *stepPtr = SAVE_MENU_LIST_OPEN;
@@ -778,63 +1130,63 @@ dispatch:
             }
         }
         break;
-    case SAVE_MENU_UNK_0D:
+    case SAVE_MENU_MEMORY_CARD_SELECT_FADE_OUT:
         ctx->brightness -= 0x199;
         if (ctx->brightness <= 0) {
             ctx->brightness = 0;
-            *stepPtr = SAVE_MENU_UNK_0E;
+            *stepPtr = SAVE_MENU_CHOCOBO_START;
         }
         func_801F0948(ctx->brightness);
-        func_801E2CE8(ctx, ctx->selectedCard, ctx->columnCursor);
+        DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
-    case SAVE_MENU_UNK_0E:
+    case SAVE_MENU_CHOCOBO_START:
         func_801F0C5C(0x1B, ctx);
         *stepPtr = SAVE_MENU_CHOCOBO_WAIT;
         break;
     case SAVE_MENU_CHOCOBO_WAIT:
         if (func_801F0D84() == 6 || func_801F0D84() == 0x10) {
-            *stepPtr = SAVE_MENU_UNK_10;
+            *stepPtr = SAVE_MENU_CHOCOBO_RETURN;
         }
         break;
-    case SAVE_MENU_UNK_10:
+    case SAVE_MENU_CHOCOBO_RETURN:
         initCardDataBlock();
-        func_801EAE74();
-        *stepPtr = SAVE_MENU_UNK_11;
+        ResetPocketStationCheck();
+        *stepPtr = SAVE_MENU_CHOCOBO_RETURN_FADE_IN;
         break;
-    case SAVE_MENU_UNK_11:
+    case SAVE_MENU_CHOCOBO_RETURN_FADE_IN:
         ctx->brightness += 0x199;
-        func_801E2DDC(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
-        if (ctx->brightness >= 0x1000) {
-            ctx->brightness = 0x1000;
+        PollMemoryCardSlots(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
+        if (ctx->brightness >= ONE) {
+            ctx->brightness = ONE;
             if (pollCdReadStatus() == 0) {
-                *stepPtr = SAVE_MENU_CARD_SELECT_ENTER;
+                *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
             }
         }
         func_801F0948(ctx->brightness);
-        func_801E2CE8(ctx, ctx->selectedCard, ctx->columnCursor);
+        DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
     case SAVE_MENU_LIST_OPEN:
-        ctx->layout = 2;
+        ctx->layout = SAVE_MENU_LAYOUT_READING_LIST;
         ctx->scanBlock = 0;
         ctx->readRetries = 0;
         slotStatus = ctx->cardStatus[ctx->selectedCard];
-        highestSaveSequence = 0;
-        ctx->infoMsg = func_801E2C90(ctx->selectedCard + 0x22);
+        g_highestSaveSequence = 0;
+        ctx->infoMsg = GetSaveMenuLabel(SAVE_TEXT_CARD_IN_USE_SLOT_1 + ctx->selectedCard);
         if (slotStatus == 1) {
-            ctx->helpMsg = func_801E2C90(0x19);
-            D_80085148[ctx->selectedCard] = 0;
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD_2);
+            g_mostRecentSaveBlock[ctx->selectedCard] = 0;
             ctx->selectedBlock = 0xFF;
         } else {
-            ctx->helpMsg = func_801E2C90(0x10);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD);
         }
         *stepPtr = SAVE_MENU_LIST_PREPARE;
         break;
     case SAVE_MENU_LIST_PREPARE:
-        *stepPtr = SAVE_MENU_LIST_CHECK_CARD;
+        *stepPtr = SAVE_MENU_LIST_CHECK_MEMORY_CARD;
         break;
-    case SAVE_MENU_LIST_CHECK_CARD:
-        result = pollCardReady(ctx->selectedCard << 4);
+    case SAVE_MENU_LIST_CHECK_MEMORY_CARD:
+        result = pollCardReady(memoryCardPort(ctx->selectedCard));
         switch (result) {
         case 0:
             ctx->showProgress = 1;
@@ -848,7 +1200,7 @@ dispatch:
         case 3:
         default:
             ctx->selectedBlock = 0xFF;
-            state = SAVE_MENU_CARD_CHECK_FAILED;
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
             goto dispatch;
         }
         *stepPtr = SAVE_MENU_LIST_READ_DIRECTORY;
@@ -856,11 +1208,11 @@ dispatch:
     case SAVE_MENU_LIST_READ_DIRECTORY:
         ctx->showProgress = 1;
         ctx->progress = 0;
-        ctx->helpMsg = func_801E2C90(0x10);
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD);
         ctx->progress = 0x100;
         if (ctx->cardReadyResult == 2) {
-            for (i = 0; i < 15; i++) {
-                D_801EC2A0[i] = BLOCK_UNUSED;
+            for (i = 0; i < MEMORY_CARD_NUM_BLOCKS; i++) {
+                g_memoryCardBlockStatus[i] = BLOCK_UNUSED;
             }
             ctx->freeBlocks = i;
         } else {
@@ -868,7 +1220,7 @@ dispatch:
             fileCount = 0;
             dirEntry.name[0] = 0;
             fileNames[0][0] = 0;
-            fileFound = openFirstFileRetry(ctx->selectedCard << 4, searchPattern, &dirEntry);
+            fileFound = openFirstFileRetry(memoryCardPort(ctx->selectedCard), searchPattern, &dirEntry);
             nameTable = fileNames;
             if (fileFound != 0) {
                 copyString(*nameTable, dirEntry.name);
@@ -887,32 +1239,32 @@ dispatch:
                     copyString(nameTable[fileCount], dirEntry.name);
                 }
             }
-            ctx->freeBlocks = 15 - usedBytes / 8192;
+            ctx->freeBlocks = MEMORY_CARD_TOTAL_CAPACITY / MEMORY_CARD_BLOCK_SIZE - usedBytes / MEMORY_CARD_BLOCK_SIZE;
             matchCount = 0;
             hasSharedFile = 0;
-            for (i = 0; i < 15; i++) {
-                D_801EC2A0[i] = BLOCK_UNUSED;
+            for (i = 0; i < MEMORY_CARD_NUM_BLOCKS; i++) {
+                g_memoryCardBlockStatus[i] = BLOCK_UNUSED;
                 for (j = 0; j < fileCount; j++) {
                     func_801F7C98(i, searchPattern);
                     if (compareBytes(fileNames[j], D_8005624C, btlStrlen(D_8005624C)) != 0) {
                         hasSharedFile = 1;
                     }
                     if (compareBytes(searchPattern, fileNames[j], btlStrlen(searchPattern)) != 0) {
-                        D_801EC2A0[i] = BLOCK_FF8_SAVE;
+                        g_memoryCardBlockStatus[i] = BLOCK_FF8_SAVE;
                         matchCount++;
                         break;
                     }
                 }
             }
-            blocksLeft = (15 - ctx->freeBlocks) - matchCount;
+            blocksLeft = (MEMORY_CARD_NUM_BLOCKS - ctx->freeBlocks) - matchCount;
             ctx->unk59 = hasSharedFile;
             if (hasSharedFile == 1) {
                 blocksLeft -= 7;
             }
             matchCount = 14;
             while (blocksLeft > 0) {
-                if (D_801EC2A0[matchCount] == BLOCK_UNUSED) {
-                    D_801EC2A0[matchCount] = BLOCK_OTHER_TITLE;
+                if (g_memoryCardBlockStatus[matchCount] == BLOCK_UNUSED) {
+                    g_memoryCardBlockStatus[matchCount] = BLOCK_OTHER_TITLE;
                     blocksLeft--;
                 }
                 matchCount--;
@@ -920,8 +1272,8 @@ dispatch:
             if (hasSharedFile != 0) {
                 blocksLeft = 7;
                 while (blocksLeft > 0) {
-                    if (D_801EC2A0[matchCount] == BLOCK_UNUSED) {
-                        D_801EC2A0[matchCount] = BLOCK_CHOCOBO_WORLD;
+                    if (g_memoryCardBlockStatus[matchCount] == BLOCK_UNUSED) {
+                        g_memoryCardBlockStatus[matchCount] = BLOCK_CHOCOBO_WORLD;
                         blocksLeft--;
                     }
                     matchCount--;
@@ -932,8 +1284,8 @@ dispatch:
         *stepPtr = SAVE_MENU_LIST_NEXT_BLOCK;
         break;
     case SAVE_MENU_LIST_NEXT_BLOCK:
-        if (ctx->scanBlock >= 15) {
-            state = SAVE_MENU_UNK_19;
+        if (ctx->scanBlock >= MEMORY_CARD_NUM_BLOCKS) {
+            state = SAVE_MENU_LIST_RECHECK_MEMORY_CARD;
             goto dispatch;
         }
         ctx->progress += 0x40;
@@ -941,16 +1293,16 @@ dispatch:
         if (ctx->progress > ctx->progressLimit) {
             ctx->progress = ctx->progressLimit;
         }
-        slotStates = D_801EC2A0;
+        slotStates = g_memoryCardBlockStatus;
         if (slotStates[ctx->scanBlock] == BLOCK_FF8_SAVE) {
             func_801F7C98(ctx->scanBlock, slotName);
-            result = readCardFileSync(ctx->selectedCard << 4, slotName, func_801E2800(ctx->scanBlock), 0x80, 0x180);
+            result = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName, GetSaveBlockHeader(ctx->scanBlock), MEMORY_CARD_FRAME_SIZE, 0x180);
             ctx->fileHandle = result;
             if (result == -1) {
                 slotStates[ctx->scanBlock] = BLOCK_UNUSED;
                 ctx->selectedBlock = 0xFF;
                 ctx->showProgress = 0;
-                state = SAVE_MENU_CARD_CHECK_FAILED;
+                state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
                 goto dispatch;
             }
             ctx->timer = 60;
@@ -958,13 +1310,13 @@ dispatch:
             break;
         }
         if (slotStates[ctx->scanBlock] == BLOCK_CHOCOBO_WORLD && ctx->unk59 != 0) {
-            result = readCardFileSync(ctx->selectedCard << 4, D_8005624C, func_801E2800(ctx->scanBlock), 0x80, 0);
+            result = readCardFileSync(memoryCardPort(ctx->selectedCard), D_8005624C, GetSaveBlockHeader(ctx->scanBlock), MEMORY_CARD_FRAME_SIZE, 0);
             ctx->fileHandle = result;
             if (result == -1) {
                 slotStates[ctx->scanBlock] = BLOCK_UNUSED;
                 ctx->selectedBlock = 0xFF;
                 ctx->showProgress = 0;
-                state = SAVE_MENU_CARD_CHECK_FAILED;
+                state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
                 goto dispatch;
             }
             ctx->timer = 60;
@@ -972,23 +1324,23 @@ dispatch:
             break;
         }
         initCardDataBlock();
-        poll1 = pollCardStatus(ctx->selectedCard << 4);
+        poll1 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll1 != -1) {
             if (poll1 != 0) {
                 if (poll1 != 1 || ctx->cardReadyResult != 2) {
-                    state = SAVE_MENU_CARD_CHECK_FAILED;
+                    state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
                     goto dispatch;
                 }
             }
         }
-        *stepPtr = SAVE_MENU_LIST_WAIT_CARD;
+        *stepPtr = SAVE_MENU_LIST_WAIT_MEMORY_CARD;
         break;
-    case SAVE_MENU_LIST_WAIT_CARD:
-        poll2 = pollCardStatus(ctx->selectedCard << 4);
+    case SAVE_MENU_LIST_WAIT_MEMORY_CARD:
+        poll2 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll2 != -1) {
             if (poll2 != 0) {
                 if (poll2 != 1 || ctx->cardReadyResult != 2) {
-                    state = SAVE_MENU_CARD_CHECK_FAILED;
+                    state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
                     goto dispatch;
                 }
             }
@@ -1009,24 +1361,27 @@ dispatch:
         switch (poll3) {
         case 0:
             closeFileDescriptorWrapper(ctx->fileHandle);
-            if (D_801EC2A0[ctx->scanBlock] == BLOCK_CHOCOBO_WORLD && ctx->unk59 != 0) {
+            if (g_memoryCardBlockStatus[ctx->scanBlock] == BLOCK_CHOCOBO_WORLD && ctx->unk59 != 0) {
+                MemoryCardTitleFrame *title;
+
                 ctx->unk59 = 0;
-                if (compareBytes(((SaveBlockHeader *)func_801E2800(ctx->scanBlock))->unk52, D_801EB9E4, 4) == 0) {
-                    for (slotIndex = 0; slotIndex < 15; slotIndex++) {
-                        if (D_801EC2A0[slotIndex] == BLOCK_CHOCOBO_WORLD) {
-                            D_801EC2A0[slotIndex] = BLOCK_CHOCOBO_WORLD_FAILED;
+                title = GetSaveBlockHeader(ctx->scanBlock);
+                if (compareBytes(title->fileType, D_801EB9E4, 4) == 0) {
+                    for (slotIndex = 0; slotIndex < MEMORY_CARD_NUM_BLOCKS; slotIndex++) {
+                        if (g_memoryCardBlockStatus[slotIndex] == BLOCK_CHOCOBO_WORLD) {
+                            g_memoryCardBlockStatus[slotIndex] = BLOCK_CHOCOBO_WORLD_FAILED;
                         }
                     }
                 }
             } else {
-                SaveBlockHeader *header = (SaveBlockHeader *)func_801E2800(ctx->scanBlock);
+                SaveBlockHeader *header = GetSaveBlockHeader(ctx->scanBlock);
 
-                if (highestSaveSequence < header->saveSequence) {
-                    highestSaveSequence = header->saveSequence;
-                    D_80085148[ctx->selectedCard] = ctx->scanBlock;
+                if (g_highestSaveSequence < header->saveSequence) {
+                    g_highestSaveSequence = header->saveSequence;
+                    g_mostRecentSaveBlock[ctx->selectedCard] = ctx->scanBlock;
                 }
-                if (func_801E292C(ctx->scanBlock) == 0) {
-                    D_801EC2A0[ctx->scanBlock] = BLOCK_DAMAGED;
+                if (IsSaveFullyWritten(ctx->scanBlock) == 0) {
+                    g_memoryCardBlockStatus[ctx->scanBlock] = BLOCK_DAMAGED;
                 }
             }
             ctx->readRetries = 0;
@@ -1043,7 +1398,7 @@ dispatch:
                 goto dispatch;
             }
             ctx->showProgress = 0;
-            state = SAVE_MENU_CARD_CHECK_FAILED;
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
             goto dispatch;
         default:
             ctx->timer--;
@@ -1052,33 +1407,33 @@ dispatch:
             }
             closeFileDescriptorWrapper(ctx->fileHandle);
             ctx->showProgress = 0;
-            state = SAVE_MENU_CARD_CHECK_FAILED;
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
             goto dispatch;
         }
         break;
-    case SAVE_MENU_UNK_19:
+    case SAVE_MENU_LIST_RECHECK_MEMORY_CARD:
         initCardEventHandlers();
         initCardDataBlock();
         initCardEventHandlers();
-        result = pollCardReady(ctx->selectedCard << 4);
+        result = pollCardReady(memoryCardPort(ctx->selectedCard));
         switch (result) {
         case 0:
-            ctx->progress = 0x1000;
+            ctx->progress = ONE;
             *stepPtr = SAVE_MENU_LIST_LOADED;
             break;
         case 2:
-            ctx->progress = 0x1000;
+            ctx->progress = ONE;
             ctx->cardReadyResult = result;
-            for (clearSlot = 0; clearSlot < 15; clearSlot++) {
-                D_801EC2A0[clearSlot] = BLOCK_UNUSED;
+            for (clearSlot = 0; clearSlot < MEMORY_CARD_NUM_BLOCKS; clearSlot++) {
+                g_memoryCardBlockStatus[clearSlot] = BLOCK_UNUSED;
             }
-            ctx->freeBlocks = 15;
+            ctx->freeBlocks = MEMORY_CARD_NUM_BLOCKS;
             *stepPtr = SAVE_MENU_LIST_LOADED;
             break;
         case 3:
             sendSpuCommand(5);
             ctx->selectedBlock = 0xFF;
-            state = SAVE_MENU_CARD_CHECK_FAILED;
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
             goto dispatch;
         default:
             sendSpuCommand(5);
@@ -1089,8 +1444,8 @@ dispatch:
         ctx->showProgress = 0;
         if (ctx->isLoading == 1) {
             freeCount = 0;
-            for (slot = 0; slot < 15; slot++) {
-                if (D_801EC2A0[slot] == BLOCK_FF8_SAVE) {
+            for (slot = 0; slot < MEMORY_CARD_NUM_BLOCKS; slot++) {
+                if (g_memoryCardBlockStatus[slot] == BLOCK_FF8_SAVE) {
                     freeCount++;
                 }
             }
@@ -1101,12 +1456,12 @@ dispatch:
         }
         if (ctx->isLoading == 0) {
             usedCount = 0;
-            for (slotB = 0; slotB < 15; slotB++) {
-                if (D_801EC2A0[slotB] == BLOCK_OTHER_TITLE) {
+            for (slotB = 0; slotB < MEMORY_CARD_NUM_BLOCKS; slotB++) {
+                if (g_memoryCardBlockStatus[slotB] == BLOCK_OTHER_TITLE) {
                     usedCount++;
                 }
             }
-            if (usedCount == 15) {
+            if (usedCount == MEMORY_CARD_NUM_BLOCKS) {
                 state = SAVE_MENU_NO_EMPTY_BLOCKS;
                 goto dispatch;
             }
@@ -1118,39 +1473,39 @@ dispatch:
         initCardEventHandlers();
         initCardDataBlock();
         if (ctx->selectedBlock == 0xFF) {
-            ctx->selectedBlock = D_80085148[ctx->selectedCard];
+            ctx->selectedBlock = g_mostRecentSaveBlock[ctx->selectedCard];
         }
-        *stepPtr = SAVE_MENU_UNK_1C;
-    case SAVE_MENU_UNK_1C:
+        *stepPtr = SAVE_MENU_LIST_WAIT_CD;
+    case SAVE_MENU_LIST_WAIT_CD:
         if (pollCdReadStatus() != 0) {
             break;
         }
         state = SAVE_MENU_LIST_SHOW;
         goto dispatch;
     case SAVE_MENU_LIST_SHOW:
-        ctx->layout = 5;
+        ctx->layout = SAVE_MENU_LAYOUT_LIST;
         if (ctx->isLoading == 0) {
-            ctx->helpMsg = func_801E2C90(4);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHOOSE_BLOCK_TO_SAVE);
         } else {
-            ctx->helpMsg = func_801E2C90(0x1D);
+            ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHOOSE_BLOCK_TO_LOAD);
         }
         initCardEventHandlers();
         initCardDataBlock();
         ctx->noCardPolls = 0;
-        func_801E2D78(ctx->selectedBlock);
+        DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
         *stepPtr = SAVE_MENU_LIST_INPUT;
         break;
-    case SAVE_MENU_NO_CARD:
+    case SAVE_MENU_NO_MEMORY_CARD:
         ctx->savedPopupTimer = 0;
-        ctx->helpMsg = func_801E2C90(0xA);
-        for (fillSlot = 0; fillSlot < 15; fillSlot++) {
-            D_801EC2A0[fillSlot] = BLOCK_NO_CARD;
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_NO_MEMORY_CARD);
+        for (fillSlot = 0; fillSlot < MEMORY_CARD_NUM_BLOCKS; fillSlot++) {
+            g_memoryCardBlockStatus[fillSlot] = BLOCK_NO_CARD;
         }
-        D_80085148[ctx->selectedCard] = 0;
-        markCardBusy(ctx->selectedCard << 4);
-        *stepPtr = SAVE_MENU_NO_CARD_WAIT;
-    case SAVE_MENU_NO_CARD_WAIT:
-        if ((u32)pollCardStatus(ctx->selectedCard << 4) < 2) {
+        g_mostRecentSaveBlock[ctx->selectedCard] = 0;
+        markCardBusy(memoryCardPort(ctx->selectedCard));
+        *stepPtr = SAVE_MENU_NO_MEMORY_CARD_WAIT;
+    case SAVE_MENU_NO_MEMORY_CARD_WAIT:
+        if ((u32)pollCardStatus(memoryCardPort(ctx->selectedCard)) < 2) {
             *stepPtr = SAVE_MENU_LIST_OPEN;
         }
         if (inputNew & PADRup) {
@@ -1158,18 +1513,18 @@ dispatch:
             ctx->savedPopupTimer = 0;
             ctx->selectedBlock = 0xFF;
             initCardDataBlock();
-            func_801EAE74();
-            state = SAVE_MENU_UNK_0B;
+            ResetPocketStationCheck();
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
             goto dispatch;
         }
         break;
     case SAVE_MENU_LIST_INPUT:
-        poll4 = pollCardStatus(ctx->selectedCard << 4);
+        poll4 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll4 != -1) {
             if (poll4 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
-                    state = SAVE_MENU_NO_CARD;
+                    state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
             } else {
@@ -1191,11 +1546,11 @@ dispatch:
             *stepPtr = SAVE_MENU_PAGE_RIGHT_START;
         }
         ctx->selectedBlock = moved + row * 3;
-        func_801E2D78(ctx->selectedBlock);
+        DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
         if (inputNew & PADRdown) {
             ctx->savedPopupTimer = 0;
             if (ctx->isLoading == 1) {
-                if (D_801EC2A0[ctx->selectedBlock] == BLOCK_FF8_SAVE) {
+                if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_FF8_SAVE) {
                     sendSpuCommand(2);
                     initCardEventHandlers();
                     *stepPtr = SAVE_MENU_LOAD_OPEN;
@@ -1203,7 +1558,7 @@ dispatch:
                     sendSpuCommand(5);
                 }
             } else {
-                switch (D_801EC2A0[ctx->selectedBlock]) {
+                switch (g_memoryCardBlockStatus[ctx->selectedBlock]) {
                 case BLOCK_FF8_SAVE:
                 case BLOCK_DAMAGED:
                     sendSpuCommand(2);
@@ -1225,7 +1580,7 @@ dispatch:
             sendSpuCommand(3);
             ctx->savedPopupTimer = 0;
             ctx->selectedBlock = 0xFF;
-            state = SAVE_MENU_CARD_SELECT_ENTER;
+            state = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
             goto dispatch;
         }
         break;
@@ -1240,14 +1595,14 @@ dispatch:
         ctx->selectedBlock = colUp + rowUp * 3;
         sendSpuCommand(1);
         ctx->pageSlide = -0xF80;
-        func_801E2D78(ctx->selectedBlock);
-        poll5 = pollCardStatus(ctx->selectedCard << 4);
+        DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
+        poll5 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll5 != -1) {
             if (poll5 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
-                    state = SAVE_MENU_NO_CARD;
+                    state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
             } else {
@@ -1257,20 +1612,20 @@ dispatch:
         *stepPtr = SAVE_MENU_PAGE_LEFT_SLIDE;
         break;
     case SAVE_MENU_PAGE_LEFT_SLIDE:
-        poll6 = pollCardStatus(ctx->selectedCard << 4);
+        poll6 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll6 != -1) {
             if (poll6 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
-                    state = SAVE_MENU_NO_CARD;
+                    state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
             } else {
                 ctx->noCardPolls = 0;
             }
         }
-        func_801E2D78(ctx->selectedBlock);
+        DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
         ctx->pageSlide += 0x80;
         if (ctx->pageSlide >= 0) {
             ctx->pageSlide = 0;
@@ -1294,14 +1649,14 @@ dispatch:
         ctx->selectedBlock = colDown + rowDown * 3;
         sendSpuCommand(1);
         ctx->pageSlide = 0xF80;
-        func_801E2D78(ctx->selectedBlock);
-        poll7 = pollCardStatus(ctx->selectedCard << 4);
+        DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
+        poll7 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll7 != -1) {
             if (poll7 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
-                    state = SAVE_MENU_NO_CARD;
+                    state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
             } else {
@@ -1311,20 +1666,20 @@ dispatch:
         *stepPtr = SAVE_MENU_PAGE_RIGHT_SLIDE;
         break;
     case SAVE_MENU_PAGE_RIGHT_SLIDE:
-        poll8 = pollCardStatus(ctx->selectedCard << 4);
+        poll8 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll8 != -1) {
             if (poll8 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
-                    state = SAVE_MENU_NO_CARD;
+                    state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
             } else {
                 ctx->noCardPolls = 0;
             }
         }
-        func_801E2D78(ctx->selectedBlock);
+        DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
         ctx->pageSlide -= 0x80;
         if (ctx->pageSlide <= 0) {
             ctx->pageSlide = 0;
@@ -1340,26 +1695,26 @@ dispatch:
     case SAVE_MENU_NO_EMPTY_BLOCKS:
         sendSpuCommand(5);
         initCardDataBlock();
-        ctx->layout = 0xA;
+        ctx->layout = SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS;
         ctx->timer = 300;
         *stepPtr = SAVE_MENU_MESSAGE_WAIT;
         break;
     case SAVE_MENU_NO_SAVE_DATA:
         sendSpuCommand(5);
         initCardDataBlock();
-        ctx->layout = 0xB;
+        ctx->layout = SAVE_MENU_LAYOUT_NO_SAVE_DATA;
         ctx->timer = 300;
         *stepPtr = SAVE_MENU_MESSAGE_WAIT;
         break;
     case SAVE_MENU_MESSAGE_WAIT:
         ctx->noCardPolls = 0;
         ctx->timer--;
-        poll9 = pollCardStatus(ctx->selectedCard << 4);
+        poll9 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll9 != -1) {
             if (poll9 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
-                    state = SAVE_MENU_UNK_0B;
+                    state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
                     goto dispatch;
                 }
             } else {
@@ -1371,24 +1726,24 @@ dispatch:
             ctx->timer = 0;
         }
         if (ctx->timer <= 0) {
-            *stepPtr = SAVE_MENU_CARD_SELECT_ENTER;
+            *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
         }
         break;
     case SAVE_MENU_OVERWRITE_OPEN:
-        ctx->layout = 4;
+        ctx->layout = SAVE_MENU_LAYOUT_OVERWRITE_PROMPT;
         ctx->yesNoCursor = 1;
-        func_801F728C(func_801E2C90(5), 0x54);
+        func_801F728C(GetSaveMenuLabel(SAVE_TEXT_OVERWRITE), 0x54);
         initCardDataBlock();
         ctx->noCardPolls = 0;
         *stepPtr = SAVE_MENU_OVERWRITE_INPUT;
     case SAVE_MENU_OVERWRITE_INPUT:
-        poll10 = pollCardStatus(ctx->selectedCard << 4);
+        poll10 = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (poll10 != -1) {
             if (poll10 == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 4) {
-                    ctx->layout = 5;
-                    state = SAVE_MENU_NO_CARD;
+                    ctx->layout = SAVE_MENU_LAYOUT_LIST;
+                    state = SAVE_MENU_NO_MEMORY_CARD;
                     goto dispatch;
                 }
             } else {
@@ -1417,15 +1772,15 @@ dispatch:
         }
     case SAVE_MENU_UNK_36:
         initCardDataBlock();
-        if (D_801EC2A0[ctx->selectedBlock] == BLOCK_UNUSED) {
-            blockSize = func_801E2AB0(ctx->selectedBlock, 0x801D1000);
-            if (ctx->freeBlocks < (blockSize + 0x1FFF) / 8192) {
+        if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
+            blockSize = BuildSaveFile(ctx->selectedBlock, (u8 *)MENU_SUBOVERLAY_ADDR);
+            if (ctx->freeBlocks < (blockSize + MEMORY_CARD_BLOCK_SIZE - 1) / MEMORY_CARD_BLOCK_SIZE) {
                 state = SAVE_MENU_SAVE_NO_ROOM;
                 goto dispatch;
             }
         }
-        ctx->layout = 7;
-        ctx->helpMsg = func_801E2C90(9);
+        ctx->layout = SAVE_MENU_LAYOUT_SAVING;
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_SAVING);
         *stepPtr = SAVE_MENU_UNK_37;
         break;
     case SAVE_MENU_UNK_37:
@@ -1436,15 +1791,15 @@ dispatch:
         ctx->progress = 0;
         func_801F7C98(ctx->selectedBlock, slotName);
         func_801F7A08();
-        writeSize = func_801E2AB0(ctx->selectedBlock, 0x801D1000);
+        writeSize = BuildSaveFile(ctx->selectedBlock, (u8 *)MENU_SUBOVERLAY_ADDR);
         ctx->writeSize = writeSize;
-        if (D_801EC2A0[ctx->selectedBlock] == BLOCK_UNUSED) {
-            if (createCardFile(ctx->selectedCard << 4, slotName, writeSize) == -1) {
+        if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
+            if (createCardFile(memoryCardPort(ctx->selectedCard), slotName, writeSize) == -1) {
                 state = SAVE_MENU_SAVE_FAILED;
                 goto dispatch;
             }
         }
-        poll11 = writeCardSector(ctx->selectedCard << 4, slotName, 0x801D1000, writeSize, 0);
+        poll11 = writeCardSector(memoryCardPort(ctx->selectedCard), slotName, (u8 *)MENU_SUBOVERLAY_ADDR, writeSize, 0);
         ctx->timer = 300;
         ctx->fileHandle = poll11;
         if (poll11 != writeSize) {
@@ -1456,28 +1811,28 @@ dispatch:
     case SAVE_MENU_SAVE_WRITE_DONE:
         *stepPtr = SAVE_MENU_UNK_3E;
         break;
-    case SAVE_MENU_UNK_3A:
+    case SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM:
         func_801F7C98(ctx->scanBlock, slotName2);
-        result = readCardFileSync(ctx->selectedCard << 4, slotName2, 0x801D1000, 0x80, 0x180);
+        result = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName2, (u8 *)MENU_SUBOVERLAY_ADDR, MEMORY_CARD_FRAME_SIZE, 0x180);
         ctx->fileHandle = result;
         if (result == -1) {
             state = SAVE_MENU_SAVE_FAILED;
             goto dispatch;
         }
         ctx->progress += 0x2A;
-        *stepPtr = SAVE_MENU_UNK_3B;
-    case SAVE_MENU_UNK_3B:
+        *stepPtr = SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM;
+    case SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM:
         poll12 = pollCardEventsDiscard();
         ctx->progress += 0x2A;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         switch (poll12) {
         case 0:
             closeFileDescriptorWrapper(ctx->fileHandle);
             // The original reads these words of the save buffer through hard-coded addresses.
-            D_801EC290 = *(u16 *)0x801D1000;
-            *stepPtr = SAVE_MENU_UNK_3C;
+            D_801EC290 = *(u16 *)MENU_SUBOVERLAY_ADDR;
+            *stepPtr = SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY;
             break;
         case 1:
         case 2:
@@ -1497,30 +1852,30 @@ dispatch:
             goto dispatch;
         }
         break;
-    case SAVE_MENU_UNK_3C:
+    case SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY:
         ctx->progress += 0x2A;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         func_801F7C98(ctx->scanBlock, slotName3);
-        result = readCardFileSync(ctx->selectedCard << 4, slotName3, 0x801D2380, 0x80, 0x1A7);
+        result = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName3, (u8 *)MENU_SUBOVERLAY_ADDR + 0x1380, MEMORY_CARD_FRAME_SIZE, 0x1A7);
         ctx->fileHandle = result;
         if (result == -1) {
             state = SAVE_MENU_SAVE_FAILED;
             goto dispatch;
         }
         ctx->progress += 0x2A;
-        *stepPtr = SAVE_MENU_UNK_3D;
-    case SAVE_MENU_UNK_3D:
+        *stepPtr = SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY;
+    case SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY:
         poll13 = pollCardEventsDiscard();
         ctx->progress += 0x2A;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         switch (poll13) {
         case 0:
             closeFileDescriptorWrapper(ctx->fileHandle);
-            if (D_801EC290 != (D_801EC292 = *(u16 *)0x801D23A0)) {
+            if (D_801EC290 != (D_801EC292 = ((SaveData *)MENU_SUBOVERLAY_ADDR)->checksum)) {
                 state = SAVE_MENU_SAVE_FAILED;
                 goto dispatch;
             }
@@ -1546,18 +1901,18 @@ dispatch:
         break;
     case SAVE_MENU_UNK_3E:
         ctx->progress += 0x2A;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         *stepPtr = SAVE_MENU_SAVE_WRITE_2;
     case SAVE_MENU_SAVE_WRITE_2:
         ctx->progress += 0x2A;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         func_801F7C98(ctx->selectedBlock, slotName4);
-        writeSize2 = func_801E2958(ctx->selectedBlock, 0x801D1000);
-        poll14 = writeCardSector(ctx->selectedCard << 4, slotName4, 0x801D1000, writeSize2, 0);
+        writeSize2 = BuildSaveHeaders(ctx->selectedBlock, (SaveHeaders *)MENU_SUBOVERLAY_ADDR);
+        poll14 = writeCardSector(memoryCardPort(ctx->selectedCard), slotName4, (u8 *)MENU_SUBOVERLAY_ADDR, writeSize2, 0);
         ctx->writeSize = writeSize2;
         ctx->timer = 300;
         ctx->fileHandle = poll14;
@@ -1566,12 +1921,12 @@ dispatch:
             goto dispatch;
         }
         playSoundEffect(0x13);
-        D_801EC294 = 0;
+        g_chocoboWorldChanged = 0;
         *stepPtr = SAVE_MENU_UNK_40;
         break;
     case SAVE_MENU_UNK_40:
         ctx->progress += 0x2A;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         *stepPtr = SAVE_MENU_SAVE_DONE;
@@ -1584,18 +1939,18 @@ dispatch:
     case SAVE_MENU_SAVE_FAILED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 9;
+        ctx->layout = SAVE_MENU_LAYOUT_SAVE_FAILED;
         *stepPtr = SAVE_MENU_UNK_44;
         break;
     case SAVE_MENU_SAVE_NO_ROOM:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xA;
+        ctx->layout = SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS;
         *stepPtr = SAVE_MENU_UNK_44;
         break;
     case SAVE_MENU_LOAD_OPEN:
-        ctx->layout = 6;
-        ctx->helpMsg = func_801E2C90(8);
+        ctx->layout = SAVE_MENU_LAYOUT_LOADING;
+        ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_LOADING);
         ctx->showProgress = 1;
         ctx->progress = 0;
         *stepPtr = SAVE_MENU_UNK_46;
@@ -1603,12 +1958,12 @@ dispatch:
         *stepPtr = SAVE_MENU_UNK_47;
     case SAVE_MENU_UNK_47:
         func_801F7C98(ctx->selectedBlock, slotName5);
-        if (D_801EC2A0[ctx->selectedBlock] == BLOCK_UNUSED) {
+        if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
             *stepPtr = SAVE_MENU_LOAD_READ_FAILED;
         }
-        func_801E283C();
-        func_801E283C();
-        poll15 = readCardFileSync(ctx->selectedCard << 4, slotName5, 0x801D1000, 0x1400, 0x180);
+        ClearSaveMenuBuffer();
+        ClearSaveMenuBuffer();
+        poll15 = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName5, (u8 *)MENU_SUBOVERLAY_ADDR, 0x1400, 0x180);
         ctx->timer = 300;
         ctx->fileHandle = poll15;
         if (poll15 == -1) {
@@ -1619,7 +1974,7 @@ dispatch:
     case SAVE_MENU_LOAD_WAIT:
         poll16 = pollCardEventsDiscard();
         ctx->progress += 0x33;
-        if (ctx->progress >= 0x1000) {
+        if (ctx->progress >= ONE) {
             ctx->progress = 0xFCD;
         }
         switch (poll16) {
@@ -1643,22 +1998,22 @@ dispatch:
         }
         break;
     case SAVE_MENU_LOAD_VERIFY:
-        save = (SaveData *)0x801D1000;
-        checksum = func_800377B4(0x1350, (u8 *)0x801D1050);
+        save = (SaveData *)MENU_SUBOVERLAY_ADDR;
+        checksum = func_800377B4(0x1350, (u8 *)(MENU_SUBOVERLAY_ADDR + 0x50));
         // The first compare uses the raw return value, the second the narrowed one.
-        if (checksum == save->checksum && (u16)checksum == save->checksumCopy) {
-            sum0 = save->playTimeSeconds;
-            sum1 = save->fieldCDC + sum0;
-            partial = save->unkA + sum1;
-            D_80083792[0] = partial + save->fieldCE0 + save->fieldCE2;
-            ctx->progress = 0x1000;
-            btlMemcpyForward(0x801D1000, &g_gameState, 0x13A4);
+        if (checksum == save->state.checksum && (u16)checksum == save->checksum) {
+            sum0 = save->state.mainData.playTimeSeconds;
+            sum1 = (u16)save->state.mainData.battlesWon + sum0;
+            partial = save->state.saveCount + sum1;
+            D_80083792[0] = partial + save->state.mainData.battlesLost + save->state.mainData.battlesEscaped;
+            ctx->progress = ONE;
+            btlMemcpyForward((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)&g_gameState, 0x13A4);
             recalcPartyStats();
             func_801F7954();
             func_801F798C();
             func_801F7928();
             playSoundEffect(0x13);
-            D_801EC294 = 0;
+            g_chocoboWorldChanged = 0;
             *stepPtr = SAVE_MENU_EXIT_START;
             break;
         }
@@ -1668,18 +2023,18 @@ dispatch:
     case SAVE_MENU_LOAD_READ_FAILED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xC;
+        ctx->layout = SAVE_MENU_LAYOUT_LOAD_FAILED;
         *stepPtr = SAVE_MENU_UNK_4C;
         break;
     case SAVE_MENU_LOAD_DAMAGED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xD;
+        ctx->layout = SAVE_MENU_LAYOUT_SAVE_DAMAGED;
         *stepPtr = SAVE_MENU_UNK_4C;
         break;
     case SAVE_MENU_FORMAT_PROMPT_OPEN:
-        func_801F728C(func_801E2C90(ctx->selectedCard + 0xB), 0x42);
-        ctx->layout = 8;
+        func_801F728C(GetSaveMenuLabel(SAVE_TEXT_FORMAT_SLOT_1 + ctx->selectedCard), 0x42);
+        ctx->layout = SAVE_MENU_LAYOUT_FORMAT_PROMPT;
         ctx->yesNoCursor = 1;
         initCardDataBlock();
         *stepPtr = SAVE_MENU_UNK_26;
@@ -1687,13 +2042,13 @@ dispatch:
     case SAVE_MENU_UNK_26:
         *stepPtr = SAVE_MENU_UNK_27;
     case SAVE_MENU_UNK_27:
-        ctx->helpMsg = 0;
+        ctx->helpMsg = NULL;
         *stepPtr = SAVE_MENU_UNK_28;
     case SAVE_MENU_UNK_28:
-        result = pollCardStatus(ctx->selectedCard << 4);
+        result = pollCardStatus(memoryCardPort(ctx->selectedCard));
         if (result == 3) {
             initCardEventHandlers();
-            state = SAVE_MENU_UNK_0B;
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
             goto dispatch;
         }
         ctx->yesNoCursor = func_801F6768(inputRepeat, 2, ctx->yesNoCursor);
@@ -1713,15 +2068,15 @@ dispatch:
         }
         break;
     case SAVE_MENU_UNK_29:
-        ctx->helpMsg = 0;
-        ctx->layout = 0xF;
+        ctx->helpMsg = NULL;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMATTING;
         *stepPtr = SAVE_MENU_UNK_2A;
         break;
     case SAVE_MENU_UNK_2A:
         *stepPtr = SAVE_MENU_UNK_2B;
         break;
     case SAVE_MENU_UNK_2B:
-        result = func_800379AC(ctx->selectedCard << 4);
+        result = func_800379AC(memoryCardPort(ctx->selectedCard));
         if (result == 1) {
             ctx->cardReadyResult = 0;
             *stepPtr = SAVE_MENU_FORMAT_OK;
@@ -1730,20 +2085,20 @@ dispatch:
         *stepPtr = SAVE_MENU_FORMAT_FAILED;
         break;
     case SAVE_MENU_FORMAT_OK:
-        ctx->layout = 0x11;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMATTING_COMPLETE;
         ctx->timer = 60;
         playSoundEffect(0x10);
         initCardDataBlock();
         *stepPtr = SAVE_MENU_UNK_2D;
         break;
     case SAVE_MENU_UNK_2D:
-        result = pollCardStatus(ctx->selectedCard << 4);
+        result = pollCardStatus(memoryCardPort(ctx->selectedCard));
         ctx->timer--;
         if (result != -1) {
             if (result == 3) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 4) {
-                    state = SAVE_MENU_UNK_0B;
+                    state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
                     goto dispatch;
                 }
             } else {
@@ -1761,7 +2116,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_FORMAT_FAILED:
-        ctx->layout = 0x10;
+        ctx->layout = SAVE_MENU_LAYOUT_FORMAT_FAILED;
         sendSpuCommand(5);
         *stepPtr = SAVE_MENU_UNK_2F;
         break;
@@ -1770,32 +2125,32 @@ dispatch:
     case SAVE_MENU_UNK_4C:
         if (inputNew & (PADRup | PADRdown)) {
             func_801F7BEC(inputNew);
-            state = SAVE_MENU_UNK_0B;
+            state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
             goto dispatch;
         }
         break;
     case SAVE_MENU_CHOCOBO_CHANGED:
         sendSpuCommand(5);
         ctx->showProgress = 0;
-        ctx->layout = 0xE;
+        ctx->layout = SAVE_MENU_LAYOUT_CHOCOBO_WORLD_CHANGED;
         initCardDataBlock();
-        func_801EAE74();
-        *stepPtr = SAVE_MENU_UNK_4E;
+        ResetPocketStationCheck();
+        *stepPtr = SAVE_MENU_CHOCOBO_CHANGED_WAIT;
         break;
-    case SAVE_MENU_UNK_4E:
-        func_801E2DDC(ctx);
-        ctx->helpMsg = func_801E2ECC(ctx, ctx->columnCursor);
+    case SAVE_MENU_CHOCOBO_CHANGED_WAIT:
+        PollMemoryCardSlots(ctx);
+        ctx->helpMsg = GetHelpTextForSelectedSlot(ctx, ctx->columnCursor);
         if (inputNew & (PADRup | PADRdown)) {
             func_801F7BEC(inputNew);
-            D_801EC294 = 0;
-            *stepPtr = SAVE_MENU_CARD_SELECT_ENTER;
+            g_chocoboWorldChanged = 0;
+            *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
         }
         break;
     case SAVE_MENU_EXIT_START:
-        func_801EAE4C();
+        ClearPocketStationExecFlag();
         initCardEventHandlers();
-        loadOverlayWithTimCallback(9, 0x801CD000);
-        loadOverlayWithTimCallback(0xA, 0x801D5000);
+        loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+        loadOverlayWithTimCallback(0xA, MENU_UNK_801D5000_ADDR);
         *stepPtr = SAVE_MENU_EXIT;
     case SAVE_MENU_EXIT:
         ctx->brightness -= 0x199;
@@ -1805,19 +2160,19 @@ dispatch:
             func_801F18FC(ctx->task);
             func_801F0BB0();
             if (ctx->isLoading == 1) {
-                func_801F1D34(0);
+                func_801F1D34(NULL);
             }
         }
         if (ctx->isLoading == 1) {
             if (ctx->titleCursor == 0) {
-                func_801E2D38(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
+                DrawTitleHandPointer(ctx->brightness, ctx->titleMenuX, ctx->titleCursor);
                 break;
             }
             func_801F1DB0(ctx->brightness);
             break;
         }
         func_801F0948(ctx->brightness);
-        func_801E2CE8(ctx, ctx->selectedCard, ctx->columnCursor);
+        DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
         break;
     }
     if (ctx->savedPopupTimer != 0) {
@@ -1830,786 +2185,2760 @@ dispatch:
 }
 
 
-void func_801E5464(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0x8FA20040\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB30024\n\t.word 0x00C09821\n\t.word 0xAFB40028\n\t.word 0x00E0A021\n\t.word 0xAFB20020\n\t.word 0x3C128020\n\t.word 0xAFB00018\n\t.word 0x2650AB00\n\t.word 0x10400008\n\t.word 0xAFBF002C\n\t.word 0x2666000A\n\t.word 0x26870009\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x00402821\n\t.word 0x3C02001A\n\t.word 0x34420144\n\t.word 0x02202021\n\t.word 0x24061000\n\t.word 0x3C038008\n\t.word 0x8C673848\n\t.word 0x24030055\n\t.word 0xA2030010\n\t.word 0xA2000011\n\t.word 0xA653AB00\n\t.word 0xA6140002\n\t.word 0x0C07BE6B\n\t.word 0xAE020004\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
+======
+static void *DrawSaveMenuHelpWindow(void *ot, void *prim, s32 x, s32 y, u8 *text) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-void func_801E5510(void *arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0x00C02821\n\t.word 0xAFB40028\n\t.word 0x00E0A021\n\t.word 0xAFB30024\n\t.word 0x3C138020\n\t.word 0xAFB00018\n\t.word 0xAFBF002C\n\t.word 0xAFB20020\n\t.word 0x8C820024\n\t.word 0x8FB20040\n\t.word 0x10400009\n\t.word 0x2670AB00\n\t.word 0x02202021\n\t.word 0x26860020\n\t.word 0x26470007\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x00402821\n\t.word 0x3C020016\n\t.word 0x344200F4\n\t.word 0x02202021\n\t.word 0x24061000\n\t.word 0x3C038008\n\t.word 0x8C673848\n\t.word 0x24030057\n\t.word 0xA2030010\n\t.word 0xA2000011\n\t.word 0xA674AB00\n\t.word 0xA6120002\n\t.word 0x0C07BE6B\n\t.word 0xAE020004\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
-
-void func_801E55C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB40028\n\t.word 0x0080A021\n\t.word 0xAFB20020\n\t.word 0x8FB20040\n\t.word 0x8FA40044\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0xAFB1001C\n\t.word 0x24F1FFFC\n\t.word 0xAFBF002C\n\t.word 0x2652FFF8\n\t.word 0x0C078B24\n\t.word 0x24840002\n\t.word 0x02602021\n\t.word 0x02002821\n\t.word 0x26260007\n\t.word 0x26470006\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x3C028020\n\t.word 0x2443AB00\n\t.word 0xA0600010\n\t.word 0xA0600011\n\t.word 0xA451AB00\n\t.word 0xA4720002\n\t.word 0x96880038\n\t.word 0x24020015\n\t.word 0xA4620006\n\t.word 0x0C07BE6B\n\t.word 0xA4680004\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
-
-void func_801E5688(void *arg0, s32 arg1, s16 arg3, s32 arg4, s32 arg5) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFBE0038\n\t.word 0x0080F021\n\t.word 0xAFB5002C\n\t.word 0x00A0A821\n\t.word 0xAFB60030\n\t.word 0x8FB60050\n\t.word 0xAFB70034\n\t.word 0x00E0B821\n\t.word 0xAFB00018\n\t.word 0x8FB00054\n\t.word 0xAFB40028\n\t.word 0x24140001\n\t.word 0xAFBF003C\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0x32020001\n\t.word 0xAFB60010\n\t.word 0x0C079571\n\t.word 0xAFA20014\n\t.word 0x00409021\n\t.word 0x03D08021\n\t.word 0x3C088020\n\t.word 0x9202002E\n\t.word 0x00000000\n\t.word 0x2C420002\n\t.word 0x10400002\n\t.word 0x2513AB00\n\t.word 0x24140007\n\t.word 0x2404001F\n\t.word 0x26F00007\n\t.word 0x0C078B24\n\t.word 0x26D10010\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x02003021\n\t.word 0x02203821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB40014\n\t.word 0x02A02021\n\t.word 0x00402821\n\t.word 0x3C028008\n\t.word 0x24061000\n\t.word 0x8C473848\n\t.word 0x3C088020\n\t.word 0xA2600010\n\t.word 0xA2600011\n\t.word 0xA517AB00\n\t.word 0xA6760002\n\t.word 0x97C30030\n\t.word 0x24020022\n\t.word 0xA6620006\n\t.word 0x0C07BE6B\n\t.word 0xA6630004\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040");
-}
-
-void func_801E579C(void *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFBE0038\n\t.word 0x0080F021\n\t.word 0xAFB5002C\n\t.word 0x00A0A821\n\t.word 0xAFB60030\n\t.word 0x8FB60050\n\t.word 0xAFB70034\n\t.word 0x00E0B821\n\t.word 0xAFB00018\n\t.word 0x8FB00054\n\t.word 0xAFB30024\n\t.word 0x24130001\n\t.word 0xAFBF003C\n\t.word 0xAFB40028\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0x32020001\n\t.word 0xAFB60010\n\t.word 0x0C079571\n\t.word 0xAFA20014\n\t.word 0x00409021\n\t.word 0x03D01821\n\t.word 0x3C088020\n\t.word 0x9062002E\n\t.word 0x00000000\n\t.word 0x2C420002\n\t.word 0x10400002\n\t.word 0x2514AB00\n\t.word 0x24130007\n\t.word 0x9062002C\n\t.word 0x00000000\n\t.word 0x14400002\n\t.word 0x24040020\n\t.word 0x00009821\n\t.word 0x26F00007\n\t.word 0x0C078B24\n\t.word 0x26D10010\n\t.word 0x02A02021\n\t.word 0x02402821\n\t.word 0x02003021\n\t.word 0x02203821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02A02021\n\t.word 0x00402821\n\t.word 0x3C028008\n\t.word 0x24061000\n\t.word 0x8C473848\n\t.word 0x3C088020\n\t.word 0xA2800010\n\t.word 0xA2800011\n\t.word 0xA517AB00\n\t.word 0xA6960002\n\t.word 0x97C30034\n\t.word 0x24020022\n\t.word 0xA6820006\n\t.word 0x0C07BE6B\n\t.word 0xA6830004\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040");
-}
-
-/**
- * @brief Render save menu entry with string ID 0x26 (save slot label).
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E58C0(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x26);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
-}
-
-/**
- * @brief Render save menu entry with string ID 0x0F.
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E591C(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x0F);
-    func_801F4274(a1, a2, v0, 0xC0, 0x87, 0x1000);
-}
-
-/**
- * @brief Render save menu entry with string ID 0x12.
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E5978(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x12);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
-}
-
-/**
- * @brief Render save menu entry with string ID 0x18.
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E59D4(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x18);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
-}
-
-/**
- * @brief Render save menu entry with string ID 0x27.
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E5A30(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x27);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
-}
-
-/**
- * @brief Render save menu entry with string ID 0x13.
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E5A8C(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x13);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
-}
-
-/**
- * @brief Conditionally render a save menu entry based on status.
- *
- * Checks the signed halfword at a0[0x3C]. If positive, selects
- * string ID 0x29 (if a0[0x53] == 2) or 0x1C (otherwise), and
- * renders via func_801E2C90 + func_801F4274.
- *
- * @param a0 Save context pointer.
- * @param a1 X position for rendering.
- * @param a2 Y position for rendering.
- * @return Render result, or a2 if skipped.
- */
-s32 func_801E5AE8(u8 *a0, s32 a1, s32 a2) {
-    s32 s0 = a2;
-    if (*(s16 *)(a0 + 0x3C) > 0) {
-        s32 id = 0x1C;
-        if (a0[0x53] == 2) {
-            id = 0x29;
-        }
-        s0 = func_801F4274(a1, s0, func_801E2C90(id), 0xC0, 0x6B, 0x1000);
+    if (text != NULL) {
+        prim = func_801F0FEC(ot, prim, x + 10, y + 9, text, DIALOG_COLOR_WHITE);
     }
-    return s0;
+    cfg->iconType = ICON_HELP;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 324, 26);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-/**
- * @brief Render save menu entry with string ID 0x17.
- * @param a0 Unused parameter
- * @param a1 X position for rendering
- * @param a2 Y position for rendering
- */
-void func_801E5B70(s32 a0, s32 a1, s32 a2) {
-    s32 v0 = func_801E2C90(0x17);
-    func_801F4274(a1, a2, v0, 0xC0, 0x6B, 0x1000);
+static void *DrawSaveMenuInfoWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+
+    ctx->infoMsg = ctx->infoMsg; // matching hack
+    if (ctx->infoMsg != NULL) {
+        prim = func_801F0FEC(ot, prim, x + 32, y + 7, ctx->infoMsg, DIALOG_COLOR_WHITE);
+    }
+    cfg->iconType = ICON_INFO;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 244, 22);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-/**
- * @brief Look up save slot data and render with func_801F3824.
- *
- * Calls func_801E2800 with the 5th argument to get a save slot pointer,
- * loads the word at offset 0xC, then passes it as the 5th stack arg
- * to func_801F3824 along with adjusted copies of the original arguments.
- *
- * @param a0 First render parameter (passed through).
- * @param a1 Second render parameter (passed through).
- * @param a2 Third render parameter (0x100 added).
- * @param a3 Fourth render parameter (0x14 added).
- * @param stack_arg Save slot index for func_801E2800.
- */
-/**
- * @brief Look up save slot data and render with func_801F3824.
- *
- * Calls func_801E2800 with the 5th argument to get a save slot pointer,
- * loads the word at offset 0xC, then passes it as the 5th stack arg
- * to func_801F3824 along with adjusted copies of the original arguments.
- *
- * @param a0 First render parameter (passed through).
- * @param a1 Second render parameter (passed through).
- * @param a2 Third render parameter (0x100 added).
- * @param a3 Fourth render parameter (0x14 added).
- * @param stack_arg Save slot index for func_801E2800.
- */
-void func_801F3824(void *, void *, s32, s32, u32);
+======
+static void *DrawSaveMenuSlotLabelWindow(SaveMenuCtx *ctx, void *ot, P_TAG *prim, s32 x, s32 y, s32 card) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-void func_801E5BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    register s32 s3 asm("$19") = arg0;
-    register s32 s2 asm("$18") = arg1;
-    register s32 s0 asm("$16") = arg2 + 0x100;
-    register s32 s1 asm("$17") = arg3 + 0x14;
-    u8 *p = (u8 *)func_801E2800(arg4);
-    func_801F3824((void *)s3, (void *)s2, s0, s1, *(u32 *)(p + 0xC));
+    x -= 4;
+    y -= 8;
+    prim = func_801F0FEC(ot, prim, x + 7, y + 6, GetSaveMenuLabel(SAVE_TEXT_SLOT_1 + card), DIALOG_COLOR_WHITE);
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = ctx->slotLabelWidth;
+    cfg->windowBackgroundRect.h = 21;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
+static void *DrawSaveMenuMemoryCardWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 card) {
+    MenuDisplayConfig *cfg;
+    s32 color;
+    s32 textX;
+    s32 textY;
 
-
-void func_801E5C38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB40038\n\t.word 0x0080A021\n\t.word 0x8FA40050\n\t.word 0xAFB1002C\n\t.word 0x00A08821\n\t.word 0xAFB00028\n\t.word 0x00C08021\n\t.word 0xAFB20030\n\t.word 0x00E09021\n\t.word 0xAFBF003C\n\t.word 0x0C078A00\n\t.word 0xAFB30034\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x24060148\n\t.word 0x260700C4\n\t.word 0x3C038008\n\t.word 0x26520013\n\t.word 0x8C633848\n\t.word 0x00409821\n\t.word 0xAFB20010\n\t.word 0x0C00BFCD\n\t.word 0xAFA30014\n\t.word 0x2404000B\n\t.word 0x00408821\n\t.word 0x0C0083E1\n\t.word 0x261000E4\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x90420002\n\t.word 0x92630048\n\t.word 0x02403821\n\t.word 0xA3A00019\n\t.word 0x00431021\n\t.word 0xA3A20018\n\t.word 0x27A20018\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x0C00B15B\n\t.word 0xAFA20014\n\t.word 0x8FBF003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040");
+    prim = DrawSaveMenuSlotLabelWindow(ctx, ot, prim, x, y, card & 1);
+    color = DIALOG_COLOR_GRAY;
+    cfg = &g_menuDisplayCfg;
+    if (ctx->cardStatus[card] == MEMORY_CARD_STATUS_UNCHANGED || ctx->cardStatus[card] == MEMORY_CARD_STATUS_CHANGED) {
+        color = DIALOG_COLOR_WHITE;
+    }
+    textX = x + 7;
+    textY = y + 16;
+    prim = func_801F0FEC(ot, prim, textX, textY, GetSaveMenuLabel(SAVE_TEXT_FINAL_FANTASY_SAVE), color);
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = ctx->cardColumnWidth;
+    cfg->windowBackgroundRect.h = 34;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
+static void *DrawSaveMenuChocoboWorldWindow(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 card) {
+    MenuDisplayConfig *cfg;
+    s32 color;
+    s32 textX;
+    s32 textY;
 
-
-void func_801E5D04(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0x8FA40048\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB20020\n\t.word 0x00C09021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFBF0030\n\t.word 0xAFB5002C\n\t.word 0x0C078A00\n\t.word 0xAFB40028\n\t.word 0x26550088\n\t.word 0x2404000B\n\t.word 0x0040A021\n\t.word 0x0C0083E1\n\t.word 0x26310011\n\t.word 0x0C07DABF\n\t.word 0x24040012\n\t.word 0x02602021\n\t.word 0x02002821\n\t.word 0x02A03021\n\t.word 0x02203821\n\t.word 0x24100007\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB00014\n\t.word 0x265500B0\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x00118C00\n\t.word 0x32A6FFFF\n\t.word 0x92870014\n\t.word 0x02263025\n\t.word 0x0C00CCB1\n\t.word 0xAFB00010\n\t.word 0x8FBF0030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038");
+    prim = DrawSaveMenuSlotLabelWindow(ctx, ot, prim, x, y, card & 1);
+    color = DIALOG_COLOR_GRAY;
+    cfg = &g_menuDisplayCfg;
+    if (ctx->cardStatus[card] == MEMORY_CARD_STATUS_UNCHANGED || ctx->cardStatus[card] == MEMORY_CARD_STATUS_CHANGED) {
+        color = DIALOG_COLOR_WHITE;
+    }
+    if (ctx->hasPocketStation[card] == 0) {
+        color = 0;
+    }
+    textX = x + 7;
+    textY = y + 16;
+    prim = func_801F0FEC(ot, prim, textX, textY, GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD), color);
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = ctx->chocoboColumnWidth;
+    cfg->windowBackgroundRect.h = 34;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-void func_801E5DC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    register s32 s3 asm("$19") = arg0;
-    register s32 s2 asm("$18") = arg1;
-    register s32 s0 asm("$16") = arg2 + 0x100;
-    register s32 s1 asm("$17") = arg3 + 8;
-    u8 *p = (u8 *)func_801E2800(arg4);
-    func_801F3270((void *)s3, (void *)s2, s0, s1, *(u32 *)(p + 0x10));
+static void *DrawSaveMenuCheckFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_CHECK_FAILED);
+    return func_801F4274(ot, prim, text, 192, 107, ONE);
 }
 
-/**
- * @brief Look up save slot data and render with func_801F3270.
- *
- * Calls func_801E2800 with the 5th argument to get a save slot pointer,
- * loads the word at offset 0x10, then passes it as the 5th stack arg
- * to func_801F3270 along with adjusted copies of the original arguments.
- *
- * @param a0 First render parameter (passed through).
- * @param a1 Second render parameter (passed through).
- * @param a2 Third render parameter (0x100 added).
- * @param a3 Fourth render parameter (0x8 added).
- * @param stack_arg Save slot index for func_801E2800.
- */
+======
+static void *DrawSaveMenuDoNotRemoveMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_DO_NOT_REMOVE);
+    return func_801F4274(ot, prim, text, 192, 135, ONE);
+}
 
+static void *DrawSaveMenuSaveFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_SAVE_FAILED);
+    return func_801F4274(ot, prim, text, 192, 107, ONE);
+}
 
-s32 func_801E5E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    register s32 s6 asm("$22") = arg0;
-    register s32 s2 asm("$18") = arg1;
-    register s32 s1 asm("$17") = arg2 + 0x16;
-    register s32 s0 asm("$16") = 0;
-    register s32 s5 asm("$21") = 0xFF;
-    register s32 s4 asm("$20") = arg3 + 2;
-    register u8 *s3 asm("$19");
-    u8 id;
-    u8 *q;
+static void *DrawSaveMenuNoEmptyBlocksMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_NO_EMPTY_BLOCKS);
+    return func_801F4274(ot, prim, text, 192, 107, ONE);
+}
 
-    s3 = (u8 *)func_801E2800(arg4);
-    do {
-        q = s3 + s0;
-        id = q[0x15];
-        if (id != s5) {
-            s2 = (s32)DrawPortraitNormalTint((void *)s6, (void *)s2, id, s1, s4);
+static void *DrawSaveMenuChocoboWorldChangedMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD_CHANGED);
+    return func_801F4274(ot, prim, text, 192, 107, ONE);
+}
+
+static void *DrawSaveMenuLoadFailedMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_LOAD_FAILED);
+    return func_801F4274(ot, prim, text, 192, 107, ONE);
+}
+
+static void *DrawSaveMenuNoSaveDataMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    s32 id;
+
+    if (ctx->timer > 0) {
+        id = SAVE_TEXT_NO_SAVE_DATA;
+        if (ctx->cardReadyResult == 2) {
+            id = SAVE_TEXT_NOT_FORMATTED;
         }
-        s0++;
-        s1 += 0x22;
-    } while (s0 < 3);
-    return s2;
+        prim = func_801F4274(ot, prim, GetSaveMenuLabel(id), 192, 107, ONE);
+    }
+    return prim;
 }
 
-void func_801E5EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFDC0\n\t.word 0xAFA40240\n\t.word 0x8FA40250\n\t.word 0xAFB70234\n\t.word 0x00A0B821\n\t.word 0xAFB00218\n\t.word 0x00C08021\n\t.word 0xAFB1021C\n\t.word 0x00E08821\n\t.word 0xAFB20220\n\t.word 0x27B20018\n\t.word 0xAFB60230\n\t.word 0x24160003\n\t.word 0xAFBF023C\n\t.word 0xAFBE0238\n\t.word 0xAFB5022C\n\t.word 0xAFB40228\n\t.word 0x0C078A00\n\t.word 0xAFB30224\n\t.word 0x24550018\n\t.word 0x24540024\n\t.word 0x24530030\n\t.word 0x261E0088\n\t.word 0x94440004\n\t.word 0x0C07D8C9\n\t.word 0x26310025\n\t.word 0x00408021\n\t.word 0x92030000\n\t.word 0x00000000\n\t.word 0x10600027\n\t.word 0x26100001\n\t.word 0x14760022\n\t.word 0x24020034\n\t.word 0x92030000\n\t.word 0x00000000\n\t.word 0x10620011\n\t.word 0x26100001\n\t.word 0x28620035\n\t.word 0x10400005\n\t.word 0x24020030\n\t.word 0x10620008\n\t.word 0x02402021\n\t.word 0x080797F9\n\t.word 0xA2560000\n\t.word 0x24020040\n\t.word 0x1062000C\n\t.word 0x02402021\n\t.word 0x080797F9\n\t.word 0xA2560000\n\t.word 0x0C00A8AA\n\t.word 0x02A02821\n\t.word 0x080797F5\n\t.word 0x02A02021\n\t.word 0x02402021\n\t.word 0x0C00A8AA\n\t.word 0x02802821\n\t.word 0x080797F5\n\t.word 0x02802021\n\t.word 0x0C00A8AA\n\t.word 0x02602821\n\t.word 0x02602021\n\t.word 0x0C00A8BD\n\t.word 0x00000000\n\t.word 0x080797D3\n\t.word 0x02429021\n\t.word 0x26520001\n\t.word 0xA2430000\n\t.word 0x080797D3\n\t.word 0x26520001\n\t.word 0x27A40018\n\t.word 0x27B00118\n\t.word 0x02002821\n\t.word 0x2406FFFF\n\t.word 0x0C00BDA2\n\t.word 0xA2400000\n\t.word 0x02E02821\n\t.word 0x03C03021\n\t.word 0x24020007\n\t.word 0x8FA40240\n\t.word 0x02203821\n\t.word 0xAFB00010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x8FBF023C\n\t.word 0x8FBE0238\n\t.word 0x8FB70234\n\t.word 0x8FB60230\n\t.word 0x8FB5022C\n\t.word 0x8FB40228\n\t.word 0x8FB30224\n\t.word 0x8FB20220\n\t.word 0x8FB1021C\n\t.word 0x8FB00218\n\t.word 0x27BD0240");
+static void *DrawSaveMenuSaveDamagedMessage(SaveMenuCtx *ctx, void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_SAVE_DAMAGED);
+    return func_801F4274(ot, prim, text, 192, 107, ONE);
 }
 
-s32 func_801E6060(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0x8FA40040\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB1001C\n\t.word 0x24D10088\n\t.word 0xAFB20020\n\t.word 0xAFBF0028\n\t.word 0x0C078A00\n\t.word 0x24F20004\n\t.word 0x00403021\n\t.word 0x240400FF\n\t.word 0x00001821\n\t.word 0x00803821\n\t.word 0x00C32821\n\t.word 0x90A20015\n\t.word 0x00000000\n\t.word 0x1447000A\n\t.word 0x24630001\n\t.word 0x28620003\n\t.word 0x1440FFF9\n\t.word 0x240200FF\n\t.word 0x10820016\n\t.word 0x02001021\n\t.word 0x14800006\n\t.word 0x24020004\n\t.word 0x0807983D\n\t.word 0x24C20018\n\t.word 0x90A40015\n\t.word 0x08079830\n\t.word 0x240200FF\n\t.word 0x10820003\n\t.word 0x24C20024\n\t.word 0x0C008393\n\t.word 0x00000000\n\t.word 0x02602021\n\t.word 0xAFA20010\n\t.word 0x24020007\n\t.word 0x02002821\n\t.word 0x02203021\n\t.word 0x02403821\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x00408021\n\t.word 0x02001021\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+static void *SaveFileDrawGilAmount(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot) {
+    SaveBlockHeader *data;
+
+    x += 256;
+    y += 20;
+    data = GetSaveBlockHeader(slot);
+    prim = func_801F3824(ot, prim, x, y, data->gil);
+    return prim;
 }
 
-void func_801F0884(s32, s32, s32, void *, u32);
+static void *SaveFileDrawDisc(void *ot, void *prim, s32 x, s32 y, s32 slot) {
+    SaveBlockHeader *data;
+    u8 buf[16];
+    s32 tx;
 
-void func_801E613C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB30034\n\t.word 0x00809821\n\t.word 0xAFB1002C\n\t.word 0x00A08821\n\t.word 0x27A50018\n\t.word 0xAFB20030\n\t.word 0x24D20003\n\t.word 0x8FA40050\n\t.word 0x24060038\n\t.word 0xAFB00028\n\t.word 0x00E08021\n\t.word 0xAFBF0038\n\t.word 0x0C00BCA5\n\t.word 0x24840001\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x00108400\n\t.word 0x3252FFFF\n\t.word 0x3C028008\n\t.word 0x02123025\n\t.word 0x8C423848\n\t.word 0x27A7001B\n\t.word 0x0C07C221\n\t.word 0xAFA20010\n\t.word 0x8FBF0038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040");
+    data = GetSaveBlockHeader(slot);
+    tx = x + 196;
+    prim = drawIcon(ot, prim, ICON_DISC, tx, y + 19, g_menuTint[MENU_TINT_NORMAL]);
+    tx = x + 228;
+    buf[0] = getMenuString(0xB)[2] + data->disc;
+    buf[1] = 0;
+    return func_8002C56C(ot, prim, tx, y + 19, buf, DIALOG_COLOR_WHITE);
 }
 
-/**
- * @brief Build a parameter struct on the stack and call func_8002B898.
- *
- * Constructs a 3-field struct: {u16 a2+0x80, u16 a3+0x1F, u32 0x1600D0}
- * and passes it along with g_menuTint[MENU_TINT_NORMAL] to func_8002B898.
- *
- * @param a0 First parameter (passed through).
- * @param a1 Second parameter (passed through).
- * @param a2 Width value (0x80 added).
- * @param a3 Height value (0x1F added).
- */
-void func_801E61C0(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 buf[2];
-    *(u16 *)((u8 *)buf + 0) = a2 + 0x80;
-    *(u16 *)((u8 *)buf + 2) = a3 + 0x1F;
-    *(s32 *)((u8 *)buf + 4) = 0x1600D0;
-    func_8002B898(a0, a1, (s32)buf, g_menuTint[MENU_TINT_NORMAL]);
+static void *SaveFileDrawLevel(void *ot, SPRT *prim, s32 x, s32 y, s32 slot) {
+    SaveBlockHeader *data;
+    s32 color;
+    s32 tx;
+    s32 ty;
+
+    data = GetSaveBlockHeader(slot);
+    tx = x + 136;
+    ty = y + 17;
+    getMenuString(0xB);
+    color = DIALOG_COLOR_WHITE;
+    prim = func_801F0FEC(ot, prim, tx, ty, func_801F6AFC(0x12), color);
+    tx = x + 176;
+    return drawNumberMenuTint(ot, prim, (ty << 16) | (tx & 0xFFFF), data->leaderLevel, color);
 }
 
-void func_801E6204(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFB8\n\t.word 0xAFB40030\n\t.word 0x00A0A021\n\t.word 0xAFB00020\n\t.word 0x00C08021\n\t.word 0xAFB7003C\n\t.word 0x00E0B821\n\t.word 0x3C028008\n\t.word 0xAFB10024\n\t.word 0x8C513848\n\t.word 0x24080001\n\t.word 0xAFB50034\n\t.word 0x24150007\n\t.word 0xAFB3002C\n\t.word 0x26F30018\n\t.word 0xAFBE0040\n\t.word 0x8FBE005C\n\t.word 0x3C02801F\n\t.word 0xAFB60038\n\t.word 0x8FB60058\n\t.word 0x2442C2A0\n\t.word 0xAFBF0044\n\t.word 0xAFB20028\n\t.word 0xAFA40048\n\t.word 0xAFA80018\n\t.word 0x03C21021\n\t.word 0x90430000\n\t.word 0x00000000\n\t.word 0x2C620007\n\t.word 0x1040008B\n\t.word 0x26D20015\n\t.word 0x3C02801F\n\t.word 0x2442BB38\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.globl .L801E62A0\n.L801E62A0:\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C07970E\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C0796F3\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C079818\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C079741\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C07978C\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C079771\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x02C03821\n\t.word 0x0C0797B8\n\t.word 0xAFBE0010\n\t.word 0x02802021\n\t.word 0x00402821\n\t.word 0x02E03021\n\t.word 0x0C079870\n\t.word 0x02C03821\n\t.word 0x0807992A\n\t.word 0x00408021\n\t.globl .L801E6364\n.L801E6364:\n\t.word 0x8FA80048\n\t.word 0x00000000\n\t.word 0x91030049\n\t.word 0x24020001\n\t.word 0x14620002\n\t.word 0x24040024\n\t.word 0x2404001B\n\t.word 0x0C078B24\n\t.word 0x00000000\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x02603021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB50014\n\t.word 0x0807992A\n\t.word 0x00408021\n\t.globl .L801E63AC\n.L801E63AC:\n\t.word 0x0C078B24\n\t.word 0x24040020\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x02603021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB50014\n\t.word 0x0807991E\n\t.word 0x00408021\n\t.globl .L801E63D8\n.L801E63D8:\n\t.word 0x0C078B24\n\t.word 0x2404002A\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x02603021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB50014\n\t.word 0x0807991E\n\t.word 0x00408021\n\t.globl .L801E6404\n.L801E6404:\n\t.word 0x0C078B24\n\t.word 0x24040021\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x02603021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB50014\n\t.word 0x0807991E\n\t.word 0x00408021\n\t.globl .L801E6430\n.L801E6430:\n\t.word 0x0C078B24\n\t.word 0x24040011\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x02603021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB50014\n\t.word 0x8FA80048\n\t.word 0x00408021\n\t.word 0x91030049\n\t.word 0x24020001\n\t.word 0x14620010\n\t.word 0x3C02007F\n\t.word 0x08079920\n\t.word 0x34427F7F\n\t.globl .L801E6474\n.L801E6474:\n\t.word 0xAFA00018\n\t.word 0x3C02007F\n\t.word 0x34427F7F\n\t.word 0x3C04003F\n\t.word 0x34843F3F\n\t.word 0x00111842\n\t.word 0x00621824\n\t.word 0x00111082\n\t.word 0x00441024\n\t.word 0x00621821\n\t.word 0x3C02FF00\n\t.word 0x02221024\n\t.word 0x00628825\n\t.word 0x8FA80018\n\t.word 0x00000000\n\t.word 0x11000007\n\t.word 0x02802021\n\t.word 0xAFBE0010\n\t.word 0x02002821\n\t.word 0x02E03021\n\t.word 0x0C07984F\n\t.word 0x02C03821\n\t.word 0x00408021\n\t.word 0x3C020035\n\t.word 0x34420150\n\t.word 0x02802021\n\t.word 0x02002821\n\t.word 0x24061000\n\t.word 0x02203821\n\t.word 0x3C088020\n\t.word 0x2508AB00\n\t.word 0xA1000010\n\t.word 0xA1000011\n\t.word 0xA5170000\n\t.word 0xA5160002\n\t.word 0x0C07BE6B\n\t.word 0xAD020004\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048");
+static void *SaveFileDrawPlaytime(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot) {
+    SaveBlockHeader *data;
+
+    x += 256;
+    y += 8;
+    data = GetSaveBlockHeader(slot);
+    prim = func_801F3270(ot, prim, x, y, data->playTimeSeconds);
+    return prim;
 }
 
-void func_801E653C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB60030\n\t.word 0x0080B021\n\t.word 0xAFBF003C\n\t.word 0xAFBE0038\n\t.word 0xAFB70034\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x92C3004A\n\t.word 0x3C02AAAA\n\t.word 0x3442AAAB\n\t.word 0x00620019\n\t.word 0x00A0F021\n\t.word 0x24140018\n\t.word 0x24130038\n\t.word 0x86C40042\n\t.word 0x3C028020\n\t.word 0x2457AB00\n\t.word 0x00004010\n\t.word 0x00081042\n\t.word 0x304200FF\n\t.word 0x00021840\n\t.word 0x1080003B\n\t.word 0x0062A821\n\t.word 0x04810002\n\t.word 0x00801821\n\t.word 0x00031823\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x2463003F\n\t.word 0x00031983\n\t.word 0x3C028020\n\t.word 0x2442A3C8\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94720000\n\t.word 0x0481000E\n\t.word 0x26B10003\n\t.word 0x3C028888\n\t.word 0x34428889\n\t.word 0x02220018\n\t.word 0x00129023\n\t.word 0x001117C3\n\t.word 0x00004010\n\t.word 0x01111821\n\t.word 0x000318C3\n\t.word 0x00621823\n\t.word 0x00031100\n\t.word 0x00431023\n\t.word 0x0807998A\n\t.word 0x02228823\n\t.word 0x26B1FFFD\n\t.word 0x06210003\n\t.word 0x00121040\n\t.word 0x26B1000C\n\t.word 0x00121040\n\t.word 0x00521021\n\t.word 0x000211C0\n\t.word 0x04410003\n\t.word 0x00029303\n\t.word 0x24420FFF\n\t.word 0x00029303\n\t.word 0x18800003\n\t.word 0x0292A021\n\t.word 0x08079996\n\t.word 0x2694FE80\n\t.word 0x26940180\n\t.word 0x00008021\n\t.word 0x02C02021\n\t.word 0x03C02821\n\t.word 0x02803821\n\t.word 0x02111021\n\t.word 0xAFB30010\n\t.word 0x0C079881\n\t.word 0xAFA20014\n\t.word 0x00403021\n\t.word 0x26100001\n\t.word 0x2A020003\n\t.word 0x1440FFF5\n\t.word 0x26730035\n\t.word 0x26540018\n\t.word 0x24130038\n\t.word 0x00008021\n\t.word 0x02C02021\n\t.word 0x03C02821\n\t.word 0x02803821\n\t.word 0x02151021\n\t.word 0xAFB30010\n\t.word 0x0C079881\n\t.word 0xAFA20014\n\t.word 0x00403021\n\t.word 0x26100001\n\t.word 0x2A020003\n\t.word 0x1440FFF5\n\t.word 0x26730035\n\t.word 0x3C02801F\n\t.word 0x9043C2A0\n\t.word 0x24020004\n\t.word 0x10620011\n\t.word 0x03C02021\n\t.word 0x00C02821\n\t.word 0x3C028008\n\t.word 0x24070003\n\t.word 0x8C463848\n\t.word 0x24020010\n\t.word 0xA6E20000\n\t.word 0x24020038\n\t.word 0xA6E20002\n\t.word 0x24020160\n\t.word 0xA6E20004\n\t.word 0x2402004F\n\t.word 0xA2E00010\n\t.word 0xA2E00011\n\t.word 0x0C07D7D8\n\t.word 0xA6E20006\n\t.word 0x00403021\n\t.word 0x00C01021\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040");
+static void *SaveFileDrawPartyPortraits(void *ot, void *prim, s32 x, s32 y, s32 slot) {
+    SaveBlockHeader *data;
+    s32 i;
+    s32 id;
+    s32 px;
+    s32 py;
+
+    px = x + 22;
+    py = y + 2;
+    data = GetSaveBlockHeader(slot);
+    for (i = 0; i < 3; i++) {
+        id = data->partyCharacterIds[i];
+        if (id != 0xFF) {
+            prim = DrawPortraitNormalTint(ot, prim, id, px, py);
+        }
+        px += 34;
+    }
+    return prim;
 }
 
-void func_801E6754(void *arg0, void *arg1, s32 arg2) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0xAFB1001C\n\t.word 0x00C08821\n\t.word 0xAFB20020\n\t.word 0x24120007\n\t.word 0xAFBF002C\n\t.word 0xAFB30024\n\t.word 0x9613005C\n\t.word 0x0C078B24\n\t.word 0x24040014\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x240700A3\n\t.word 0xAFA20010\n\t.word 0xAFB20014\n\t.word 0x0C07C3FB\n\t.word 0x02603021\n\t.word 0x00408821\n\t.word 0x0C078B24\n\t.word 0x24040015\n\t.word 0x9203004B\n\t.word 0x00000000\n\t.word 0x14600002\n\t.word 0x02802021\n\t.word 0x24120001\n\t.word 0x02202821\n\t.word 0x02603021\n\t.word 0x240700BB\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB20014\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+static void *SaveFileDrawLocationName(void *ot, void *prim, s32 x, s32 y, s32 slot) {
+    u8 buf[0x100];
+    u8 out[0x100];
+    SaveBlockHeader *data;
+    u8 *angelo;
+    u8 *rinoa;
+    u8 *squall;
+    u8 *src;
+    u8 *dst;
+    s32 ctrl;
+    s32 c;
+    s32 tx;
+    s32 ty;
+
+    dst = buf;
+    ctrl = 3;
+    data = GetSaveBlockHeader(slot);
+    squall = data->squallName;
+    rinoa = data->rinoaName;
+    angelo = data->angeloName;
+    tx = x + 136;
+    ty = y + 37;
+    src = func_801F6324(data->locationId);
+    while (1) {
+        c = *src++;
+        if (c == 0) {
+            break;
+        }
+        if (c == ctrl) {
+            c = *src++;
+            switch (c) {
+            case 0x30:
+                copyString(dst, squall);
+                dst += btlStrlen(squall);
+                continue;
+            case 0x34:
+                copyString(dst, rinoa);
+                dst += btlStrlen(rinoa);
+                continue;
+            case 0x40:
+                copyString(dst, angelo);
+                dst += btlStrlen(angelo);
+                continue;
+            default:
+                *dst++ = ctrl;
+                break;
+            }
+        }
+        *dst++ = c;
+    }
+    *dst = 0;
+    decodeMessage(buf, out, -1);
+    prim = func_801F0FEC(ot, prim, tx, ty, out, DIALOG_COLOR_WHITE);
+    return prim;
 }
 
-/**
- * @brief Render save menu entry with string ID 0x0D.
- * @param a0 X position for rendering
- * @param a1 Y position for rendering
- */
-void func_801E6804(s32 a0, s32 a1) {
-    s32 v0 = func_801E2C90(0x0D);
-    func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
+static void *SaveFileDrawPartyLeaderName(void *ot, void *prim, s32 x, s32 y, s32 slot) {
+    SaveBlockHeader *data;
+    s32 i;
+    s32 id;
+    u8 *name;
+    s32 tx;
+    s32 ty;
+
+    tx = x + 136;
+    ty = y + 4;
+    data = GetSaveBlockHeader(slot);
+    id = PARTY_SLOT_EMPTY;
+    for (i = 0; i < 3; i++) {
+        if (data->partyCharacterIds[i] != PARTY_SLOT_EMPTY) {
+            id = data->partyCharacterIds[i];
+            break;
+        }
+    }
+    if (id != PARTY_SLOT_EMPTY) {
+        if (id == CHAR_SQUALL) {
+            name = data->squallName;
+        } else if (id == CHAR_RINOA) {
+            name = data->rinoaName;
+        } else {
+            name = getCharName(id);
+        }
+        prim = func_801F0FEC(ot, prim, tx, ty, name, DIALOG_COLOR_WHITE);
+    }
+    return prim;
 }
 
-/**
- * @brief Render save menu entry with string ID 0x0E.
- * @param a0 X position for rendering
- * @param a1 Y position for rendering
- */
-void func_801E6860(s32 a0, s32 a1) {
-    s32 v0 = func_801E2C90(0x0E);
-    func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
+static void *SaveFileDrawBlockNumber(void *ot, TSPRT *prim, s32 x, s32 y, s32 slot) {
+    u8 buf[16];
+    s32 tx;
+
+    tx = x + 3;
+    intToDecStringShort(slot + 1, buf, 56);
+    prim = func_801F0884(ot, prim, (y << 16) | (tx & 0xFFFF), &buf[3], g_menuTint[MENU_TINT_NORMAL]);
+    return prim;
 }
 
-/**
- * @brief Render save menu entry with string ID 0x16.
- * @param a0 X position for rendering
- * @param a1 Y position for rendering
- */
-void func_801E68BC(s32 a0, s32 a1) {
-    s32 v0 = func_801E2C90(0x16);
-    func_801F4274(a0, a1, v0, 0xC0, 0x64, 0x1000);
+static void *SaveFileDrawLocationBox(void *ot, void *prim, s32 x, s32 y) {
+    RECT rect;
+
+    rect.x = x + 128;
+    rect.y = y + 31;
+    setRectWidthHeight(&rect, 208, 22);
+    return func_8002B898(ot, prim, &rect, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-void func_801E6918(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x00807821\n\t.word 0x00061080\n\t.word 0x00461021\n\t.word 0x00021140\n\t.word 0x04410002\n\t.word 0x00A06021\n\t.word 0x24420FFF\n\t.word 0x00021B03\n\t.word 0x3063FFFE\n\t.word 0x240D0070\n\t.word 0x240E006D\n\t.word 0x3C0A8008\n\t.word 0x8D483848\n\t.word 0x24020002\n\t.word 0xA1820003\n\t.word 0x3C02E200\n\t.word 0x3C098020\n\t.word 0x2524AB00\n\t.word 0x240B0068\n\t.word 0x24050064\n\t.word 0xAD820004\n\t.word 0xAD800008\n\t.word 0x000C0A00\n\t.word 0x89E70002\n\t.word 0xA9E10002\n\t.word 0xA9870002\n\t.word 0x258C000C\n\t.word 0x3C07E100\n\t.word 0x34E7041E\n\t.word 0x3C02E201\n\t.word 0x344203FF\n\t.word 0x24060007\n\t.word 0xAD820008\n\t.word 0x24020008\n\t.word 0xA582001E\n\t.word 0x3C023950\n\t.word 0xA1860003\n\t.word 0xAD870004\n\t.word 0xAD80000C\n\t.word 0xA58D0014\n\t.word 0xA58E0016\n\t.word 0xA583001C\n\t.word 0xAD820018\n\t.word 0xAD880010\n\t.word 0xA1850013\n\t.word 0x000C0A00\n\t.word 0x89F80002\n\t.word 0xA9E10002\n\t.word 0xA9980002\n\t.word 0x258C0020\n\t.word 0x240D006F\n\t.word 0x240E006C\n\t.word 0x3C02E201\n\t.word 0x34428BFF\n\t.word 0x3C030008\n\t.word 0x346300A2\n\t.word 0xAD820008\n\t.word 0x3C023890\n\t.word 0xAD880010\n\t.word 0xA1860003\n\t.word 0xAD870004\n\t.word 0xAD80000C\n\t.word 0xA1850013\n\t.word 0xA58D0014\n\t.word 0xA58E0016\n\t.word 0xAD83001C\n\t.word 0xAD820018\n\t.word 0x000C0A00\n\t.word 0x89F90002\n\t.word 0xA9E10002\n\t.word 0xA9990002\n\t.word 0x3C030018\n\t.word 0x346300B0\n\t.word 0x24020057\n\t.word 0xA0820010\n\t.word 0xA0800011\n\t.word 0xA52BAB00\n\t.word 0xA4850002\n\t.word 0xAC830004\n\t.word 0x01E02021\n\t.word 0x25850020\n\t.word 0x8D473848\n\t.word 0x0C07BE6B\n\t.word 0x24061000\n\t.word 0x8FBF0010\n\t.word 0x27BD0018");
+static void *SaveFileDrawBlock(SaveMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, s32 block) {
+    s32 showFrame;
+    u32 color;
+    s32 textColor;
+    s32 tx;
+    s32 ty;
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+
+    color = g_menuTint[MENU_TINT_NORMAL];
+    showFrame = 1;
+    textColor = DIALOG_COLOR_WHITE;
+    tx = x + 24;
+    ty = y + 21;
+    switch (g_memoryCardBlockStatus[block]) {
+    case BLOCK_FF8_SAVE:
+        prim = SaveFileDrawDisc(ot, prim, x, y, block);
+        prim = SaveFileDrawGilAmount(ot, prim, x, y, block);
+        prim = SaveFileDrawPartyLeaderName(ot, prim, x, y, block);
+        prim = SaveFileDrawLevel(ot, prim, x, y, block);
+        prim = SaveFileDrawPartyPortraits(ot, prim, x, y, block);
+        prim = SaveFileDrawPlaytime(ot, prim, x, y, block);
+        prim = SaveFileDrawLocationName(ot, prim, x, y, block);
+        prim = SaveFileDrawLocationBox(ot, prim, x, y);
+        break;
+    case BLOCK_DAMAGED:
+        prim = func_801F0FEC(ot, prim, tx, ty, GetSaveMenuLabel(ctx->isLoading == 1 ? SAVE_TEXT_CANT_LOAD_DAMAGED : SAVE_TEXT_DATA_DAMAGED), textColor);
+        break;
+    case BLOCK_CHOCOBO_WORLD:
+        prim = func_801F0FEC(ot, prim, tx, ty, GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD), textColor);
+        color = threeQuarterBrightness(color);
+        break;
+    case BLOCK_CHOCOBO_WORLD_FAILED:
+        prim = func_801F0FEC(ot, prim, tx, ty, GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD_BAD_DOWNLOAD), textColor);
+        color = threeQuarterBrightness(color);
+        break;
+    case BLOCK_OTHER_TITLE:
+        prim = func_801F0FEC(ot, prim, tx, ty, GetSaveMenuLabel(SAVE_TEXT_OTHER_TITLE), textColor);
+        color = threeQuarterBrightness(color);
+        break;
+    case BLOCK_UNUSED:
+        prim = func_801F0FEC(ot, prim, tx, ty, GetSaveMenuLabel(SAVE_TEXT_UNUSED_BLOCK), textColor);
+        if (ctx->isLoading == 1) {
+            color = threeQuarterBrightness(color);
+        }
+        break;
+    case BLOCK_NO_CARD:
+        showFrame = 0;
+        color = threeQuarterBrightness(color);
+        break;
+    }
+    if (showFrame) {
+        prim = SaveFileDrawBlockNumber(ot, prim, x, y, block);
+    }
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 336, 53);
+    return DrawMenuWindow(ot, prim, ONE, color);
 }
 
-void func_801F4168(s32, s32, s32, s32, s32, s32, s32);
+static void *SaveFileDrawList(SaveMenuCtx *ctx, void *ot, void *prim) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 slide;
+    s32 first;
+    s32 other;
+    s32 pos;
 
-void func_801E6A80(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0xAFB3002C\n\t.word 0x00809821\n\t.word 0xAFB20028\n\t.word 0x00A09021\n\t.word 0xAFB00020\n\t.word 0x00E08021\n\t.word 0x00101040\n\t.word 0x00501021\n\t.word 0x00021080\n\t.word 0x00501021\n\t.word 0x00021080\n\t.word 0x02028021\n\t.word 0xAFB10024\n\t.word 0x24111000\n\t.word 0x28C20008\n\t.word 0x10400002\n\t.word 0xAFBF0030\n\t.word 0x00068A40\n\t.word 0x0C078B24\n\t.word 0x2404001A\n\t.word 0x02602021\n\t.word 0x26030044\n\t.word 0xAFA30010\n\t.word 0x24030057\n\t.word 0x02402821\n\t.word 0x00403021\n\t.word 0x240700C0\n\t.word 0xAFB10014\n\t.word 0x0C07D05A\n\t.word 0xAFA30018\n\t.word 0x8FBF0030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0038");
+    first = ctx->selectedBlock / 3 * 3;
+    x = 24;
+    y = 56;
+    pos = ctx->pageSlide;
+    if (pos != 0) {
+        slide = g_menuEasingTable[ABS(pos) / 64];
+        if (pos < 0) {
+            other = first + 3;
+            other %= MEMORY_CARD_NUM_BLOCKS;
+            slide = -slide;
+        } else {
+            other = first - 3;
+            if (other < 0) {
+                other = first + MEMORY_CARD_NUM_BLOCKS - 3;
+            }
+        }
+        slide = slide * 384 / ONE;
+        x += slide;
+        if (pos > 0) {
+            x -= 384;
+        } else {
+            x += 384;
+        }
+        for (i = 0; i < 3; i++) {
+            prim = SaveFileDrawBlock(ctx, ot, prim, x, y, i + other);
+            y += 53;
+        }
+        x = slide + 24;
+        y = 56;
+    }
+    for (i = 0; i < 3; i++) {
+        prim = SaveFileDrawBlock(ctx, ot, prim, x, y, i + first);
+        y += 53;
+    }
+    if (g_memoryCardBlockStatus[0] != BLOCK_NO_CARD) {
+        cfg->iconType = ICON_NONE;
+        cfg->iconSubType = 0;
+        cfg->windowBackgroundRect.x = 16;
+        cfg->windowBackgroundRect.y = 56;
+        cfg->windowBackgroundRect.w = 352;
+        cfg->windowBackgroundRect.h = 79;
+        prim = func_801F5F60(ot, prim, g_menuTint[MENU_TINT_NORMAL], 3);
+    }
+    return prim;
 }
 
-__asm__(".globl func_801E6B1C\nfunc_801E6B1C:\n\t.word 0x04C10002\n\t.word 0x00000000\n\t.word 0x24C6001F\n\t.word 0x00063143\n\t.word 0x00004821\n\t.word 0x01204021\n\t.word 0x0100C821\n\t.word 0x01003821\n\t.word 0x24180005\n\t.word 0x240F0010\n\t.word 0x00E07021\n\t.word 0x3C0BE100\n\t.word 0x356B0400\n\t.word 0x240D0064\n\t.word 0x240C0080\n\t.word 0x24A30012\n\t.word 0x312203FF\n\t.word 0x00021183\n\t.word 0x34420080\n\t.word 0x01E21025\n\t.word 0x004B1025\n\t.word 0xAC62FFF2\n\t.word 0x24020091\n\t.word 0xA4620004\n\t.word 0x240236A0\n\t.word 0xA078FFF1\n\t.word 0xA06DFFF9\n\t.word 0xA066FFF6\n\t.word 0xA066FFF7\n\t.word 0xA066FFF8\n\t.word 0xA468FFFA\n\t.word 0xA479FFFC\n\t.word 0xA46C0002\n\t.word 0xA060FFFE\n\t.word 0xA060FFFF\n\t.word 0xA4620000\n\t.word 0x00050A00\n\t.word 0x888A0002\n\t.word 0xA8810002\n\t.word 0xA8AA0002\n\t.word 0x24630018\n\t.word 0x24A50018\n\t.word 0x24E70080\n\t.word 0x25080080\n\t.word 0x28E20180\n\t.word 0x1440FFE2\n\t.word 0x25290040\n\t.word 0x03E00008\n\t.word 0x00A01021\n");
+static void *DrawTitleNewGameContinue(SaveMenuCtx *ctx, void *ot, void *prim) {
+    s32 x;
+    s32 color;
+    u8 *text;
 
-void func_801E6BE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB1001C\n\t.word 0x00808821\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0xAFBF0028\n\t.word 0xAFB30024\n\t.word 0xAFB00018\n\t.word 0x86220046\n\t.word 0x00000000\n\t.word 0x104000F7\n\t.word 0x00C08021\n\t.word 0x0C00AA22\n\t.word 0x00000000\n\t.word 0x0C07C6BF\n\t.word 0x00409821\n\t.word 0x86240046\n\t.word 0x0C00B9F1\n\t.word 0x00000000\n\t.word 0x92220052\n\t.word 0x00000000\n\t.word 0x1040000F\n\t.word 0x02402021\n\t.word 0x9227004A\n\t.word 0x3C02AAAA\n\t.word 0x3442AAAB\n\t.word 0x00E20019\n\t.word 0x02002821\n\t.word 0x92260052\n\t.word 0x00004010\n\t.word 0x00081842\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00E23823\n\t.word 0x0C079AA0\n\t.word 0x30E700FF\n\t.word 0x00408021\n\t.word 0x92220051\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x02402021\n\t.word 0x9626003E\n\t.word 0x0C079A46\n\t.word 0x02002821\n\t.word 0x00408021\n\t.word 0x92230048\n\t.word 0x00000000\n\t.word 0x2C620012\n\t.word 0x104000B5\n\t.word 0x3C02801F\n\t.word 0x2442BB58\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.globl .L801E6CC4\n.L801E6CC4:\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x02003021\n\t.word 0x0C0799D5\n\t.word 0xAE200020\n\t.word 0x02402021\n\t.word 0x86260046\n\t.word 0x0C079AC7\n\t.word 0x00402821\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6CF0\n.L801E6CF0:\n\t.word 0x0C078B24\n\t.word 0x24040001\n\t.word 0x92230055\n\t.word 0x00000000\n\t.word 0x10600024\n\t.word 0xAE220024\n\t.word 0x24030054\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x96270032\n\t.word 0x02003021\n\t.word 0xAFA30010\n\t.word 0x0C0795A2\n\t.word 0xAFA00014\n\t.word 0x24030088\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x00403021\n\t.word 0x96270032\n\t.word 0x24100001\n\t.word 0xAFA30010\n\t.word 0x0C0795A2\n\t.word 0xAFB00014\n\t.word 0x24030054\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x96270036\n\t.word 0x00403021\n\t.word 0xAFA30010\n\t.word 0x0C0795E7\n\t.word 0xAFA00014\n\t.word 0x24030088\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x96270036\n\t.word 0x00403021\n\t.word 0xAFA30010\n\t.word 0x0C0795E7\n\t.word 0xAFB00014\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.word 0x24030054\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x96270032\n\t.word 0x02003021\n\t.word 0xAFA30010\n\t.word 0x0C0795A2\n\t.word 0xAFA00014\n\t.word 0x24030088\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x00403021\n\t.word 0x96270032\n\t.word 0x24020001\n\t.word 0xAFA30010\n\t.word 0x0C0795A2\n\t.word 0xAFA20014\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6DE0\n.L801E6DE0:\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C079630\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6DF8\n.L801E6DF8:\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x08079BDB\n\t.word 0x02003021\n\t.globl .L801E6E08\n.L801E6E08:\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x24060001\n\t.word 0x0C07DBF9\n\t.word 0x24071000\n\t.word 0x00408021\n\t.globl .L801E6E20\n.L801E6E20:\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C07994F\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6E38\n.L801E6E38:\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x08079BDB\n\t.word 0x02003021\n\t.globl .L801E6E48\n.L801E6E48:\n\t.word 0xAE200020\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C0796BA\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6E64\n.L801E6E64:\n\t.word 0xAE200020\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C0796A3\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6E80\n.L801E6E80:\n\t.word 0xAE200020\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C0796DC\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6E9C\n.L801E6E9C:\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x08079BDB\n\t.word 0x02003021\n\t.globl .L801E6EAC\n.L801E6EAC:\n\t.word 0xAE200020\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C07965E\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6EC8\n.L801E6EC8:\n\t.word 0xAE200020\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C079675\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6EE4\n.L801E6EE4:\n\t.word 0xAE200020\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x0C07968C\n\t.word 0x02003021\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6F00\n.L801E6F00:\n\t.word 0xAE200020\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x24060001\n\t.word 0x0C07DBF9\n\t.word 0x24071000\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6F20\n.L801E6F20:\n\t.word 0xAE200020\n\t.word 0x02402021\n\t.word 0x0C079A01\n\t.word 0x02002821\n\t.word 0x08079BD9\n\t.word 0x02202021\n\t.globl .L801E6F38\n.L801E6F38:\n\t.word 0xAE200020\n\t.word 0x02402021\n\t.word 0x0C079A2F\n\t.word 0x02002821\n\t.word 0x08079BDE\n\t.word 0x00408021\n\t.globl .L801E6F50\n.L801E6F50:\n\t.word 0xAE200020\n\t.word 0x02402021\n\t.word 0x0C079A18\n\t.word 0x02002821\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x00403021\n\t.word 0x0C079647\n\t.word 0x00000000\n\t.word 0x00408021\n\t.word 0x92220048\n\t.word 0x00000000\n\t.word 0x10400015\n\t.word 0x24030006\n\t.word 0x02202021\n\t.word 0x02402821\n\t.word 0x02603021\n\t.word 0x24070018\n\t.word 0x0C079544\n\t.word 0xAFA30010\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x2406001E\n\t.word 0x8E220020\n\t.word 0x2407001D\n\t.word 0x0C079519\n\t.word 0xAFA20010\n\t.word 0x0C07BFEE\n\t.word 0x00409821\n\t.word 0x24030018\n\t.word 0x10430003\n\t.word 0x00000000\n\t.word 0x0C07C76C\n\t.word 0x24041000\n\t.word 0x0C07C6C4\n\t.word 0x00000000\n\t.word 0x0C00AA2E\n\t.word 0x02602021\n\t.word 0x02001021\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+    x = ctx->titleMenuX;
+    color = DIALOG_COLOR_WHITE;
+    prim = func_801F0FEC(ot, prim, x, 163, GetSaveMenuLabel(SAVE_TEXT_NEW_GAME), color);
+    text = GetSaveMenuLabel(SAVE_TEXT_CONTINUE);
+    if (!ctx->anyCardReady) {
+        color = DIALOG_COLOR_GRAY;
+    }
+    return func_801F0FEC(ot, prim, x, 187, text, color);
 }
 
-void func_801E700C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0x92430055\n\t.word 0x24020003\n\t.word 0xA2400057\n\t.word 0xA242002E\n\t.word 0xA242002F\n\t.word 0xA240002C\n\t.word 0x1060001D\n\t.word 0xA240002D\n\t.word 0x0C078B24\n\t.word 0x2404001F\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x24040020\n\t.word 0x2442000E\n\t.word 0xA6420030\n\t.word 0x96420030\n\t.word 0x241000C0\n\t.word 0x02021023\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0x24420010\n\t.word 0x0C078B24\n\t.word 0xA6420032\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x96430030\n\t.word 0x2442000E\n\t.word 0xA6420034\n\t.word 0x02038023\n\t.word 0x001017C2\n\t.word 0x02028021\n\t.word 0x00108043\n\t.word 0x261000C0\n\t.word 0x08079C3A\n\t.word 0xA6500036\n\t.word 0x0C078B24\n\t.word 0x2404001F\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x2442000E\n\t.word 0xA6420030\n\t.word 0x96430030\n\t.word 0x24020180\n\t.word 0x00431023\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA6420032\n\t.word 0x0C078B24\n\t.word 0x24040002\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x00408821\n\t.word 0x0C078B24\n\t.word 0x24040003\n\t.word 0x00408021\n\t.word 0x0C00B9E9\n\t.word 0x02002021\n\t.word 0x0222102A\n\t.word 0x10400005\n\t.word 0x02201021\n\t.word 0x0C00B9E9\n\t.word 0x02002021\n\t.word 0x08079C4C\n\t.word 0x2451000E\n\t.word 0x2451000E\n\t.word 0xA6510038\n\t.word 0x0C078B24\n\t.word 0x24040006\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x00408821\n\t.word 0x0C078B24\n\t.word 0x24040007\n\t.word 0x00408021\n\t.word 0x0C00B9E9\n\t.word 0x02002021\n\t.word 0x0222102A\n\t.word 0x10400003\n\t.word 0x00000000\n\t.word 0x0C00B9E9\n\t.word 0x02002021\n\t.word 0xAE400020\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
+static void *DrawSaveMenuFormattingMessage(void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING);
+    return func_801F4274(ot, prim, text, 192, 100, ONE);
 }
 
-void func_801E7190(void) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB10014\n\t.word 0x00808821\n\t.word 0x3C04801E\n\t.word 0x24843098\n\t.word 0x3C05801E\n\t.word 0x24A56BE0\n\t.word 0xAFBF0018\n\t.word 0x0C07C5E7\n\t.word 0xAFB00010\n\t.word 0x24040008\n\t.word 0x0C07C76F\n\t.word 0x00408021\n\t.word 0x0C00E1C2\n\t.word 0x00000000\n\t.word 0x12000016\n\t.word 0xA2000055\n\t.word 0x0C07BFEE\n\t.word 0x00000000\n\t.word 0x24030018\n\t.word 0x1043000A\n\t.word 0x02202021\n\t.word 0x0C00DCB4\n\t.word 0x00000000\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x30420001\n\t.word 0x10400002\n\t.word 0x24020001\n\t.word 0xA2020055\n\t.word 0x02202021\n\t.word 0x0C079C03\n\t.word 0x02002821\n\t.word 0x02002021\n\t.word 0x24020001\n\t.word 0xA2000049\n\t.word 0x0C078C26\n\t.word 0xA2020048\n\t.word 0x0C07BFEE\n\t.word 0x00000000\n\t.word 0x24030018\n\t.word 0x14430005\n\t.word 0x3C02801F\n\t.word 0xA6000046\n\t.word 0x0C07C76C\n\t.word 0x00002021\n\t.word 0x3C02801F\n\t.word 0xA040C294\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
+static void *DrawSaveMenuFormattingCompleteMessage(void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMATTING_COMPLETE);
+    return func_801F4274(ot, prim, text, 192, 100, ONE);
 }
 
-void func_801E7268(void) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0x3C04801E\n\t.word 0x24843098\n\t.word 0x3C05801E\n\t.word 0x24A56BE0\n\t.word 0xAFBF0018\n\t.word 0x0C07C5E7\n\t.word 0xAFB10014\n\t.word 0x3C038007\n\t.word 0x24637378\n\t.word 0x24040002\n\t.word 0x00408821\n\t.word 0xA4600AE4\n\t.word 0x0C07DE63\n\t.word 0xA0640AE3\n\t.word 0x0C07DE4A\n\t.word 0x00000000\n\t.word 0x0C07DE55\n\t.word 0x00000000\n\t.word 0x0C07BFEE\n\t.word 0x00000000\n\t.word 0x24030019\n\t.word 0x14430005\n\t.word 0x3C04801F\n\t.word 0x0C07C74D\n\t.word 0x2484BD38\n\t.word 0x0C07C76C\n\t.word 0x00002021\n\t.word 0x0C00E1C2\n\t.word 0x00000000\n\t.word 0x24040010\n\t.word 0x3C05801D\n\t.word 0x0C00D87E\n\t.word 0x34A51000\n\t.word 0x12200020\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x0C079C03\n\t.word 0xA2200055\n\t.word 0x24040014\n\t.word 0x24020001\n\t.word 0xA2220049\n\t.word 0x0C078B24\n\t.word 0xA2200048\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x24040015\n\t.word 0x0C078B24\n\t.word 0x00408021\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x0202102A\n\t.word 0x10400006\n\t.word 0x02001821\n\t.word 0x0C078B24\n\t.word 0x24040015\n\t.word 0x0C00B9E9\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x24020180\n\t.word 0x00431023\n\t.word 0x00021FC2\n\t.word 0x00431021\n\t.word 0x00021043\n\t.word 0xA622005C\n\t.word 0x0C078C26\n\t.word 0x02202021\n\t.word 0x3C02801F\n\t.word 0x0C010CB6\n\t.word 0xA040C294\n\t.word 0x24030001\n\t.word 0x14430006\n\t.word 0x3C028008\n\t.word 0x24422DD0\n\t.word 0x2403000D\n\t.word 0xA04301E0\n\t.word 0x24030004\n\t.word 0xA04301E1\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
+static void *DrawSaveMenuFormatFailedMessage(void *ot, void *prim) {
+    u8 *text = GetSaveMenuLabel(SAVE_TEXT_FORMAT_FAILED);
+    return func_801F4274(ot, prim, text, 192, 100, ONE);
 }
 
-/** @brief Call memzero16 with g_gameState and 0x13A. */
-static void func_801E73C0(void) {
-    memzero16(&g_gameState, 0x13A);
+static void *DrawSaveMenuProgressBar(void *ot, void *prim, s32 progress) {
+    MenuDisplayConfig *cfg;
+    DR_TWIN *texWindow;
+    ModeSprt *sprite;
+    u32 color;
+    s32 w;
+    s32 x;
+    s32 y;
+    s32 wx;
+    s32 wy;
+
+    w = progress * 160 / ONE;
+    w &= 0xFFFE;
+    x = 112;
+    y = 109;
+    color = g_menuTint[MENU_TINT_NORMAL];
+    texWindow = prim;
+    setTexWindowOff(texWindow);
+    cfg = &g_menuDisplayCfg;
+    wx = 104;
+    wy = 100;
+    addPrimFast(ot, texWindow);
+    prim = texWindow + 1;
+    sprite = prim;
+    setSprtMode(sprite, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(0, 16, 8, 8));
+    setSprtRGBC(sprite, color);
+    setSprtCode(sprite);
+    setXY0(sprite, x, y);
+    setWH(sprite, w, 8);
+    setSprtUVClut(sprite, 0, 0, getClut(ICON_CLUT_X, GAUGE_FILL_CLUT_Y));
+    addPrimFast(ot, sprite);
+    prim = sprite + 1;
+    sprite = prim;
+    x = 111;
+    y = 108;
+    setSprtRGBC(sprite, color);
+    setSprtMode(sprite, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(16, 24, 8, 8));
+    setSprtCode(sprite);
+    setXY0(sprite, x, y);
+    setSprtWH(sprite, 0x800A2);
+    setSprtUVClut(sprite, 0, 0, getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y));
+    addPrimFast(ot, sprite);
+    prim = sprite + 1;
+    cfg->iconType = ICON_INFO;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = wx;
+    cfg->windowBackgroundRect.y = wy;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 176, 24);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-/**
- * @brief Wrapper that calls func_801E7428 (save menu handler).
- */
-static void func_801E73E8(void) {
-    func_801E7428();
+static void *DrawSaveMenuDataSavedMessage(void *ot, void *prim, s32 timer, s32 row) {
+    s32 scale;
+
+    row *= 53;
+    scale = ONE;
+    if (timer < 8) {
+        scale = timer << 9;
+    }
+    prim = func_801F4168(ot, prim, GetSaveMenuLabel(SAVE_TEXT_DATA_SAVED), 192, row + 68, scale, ICON_INFO);
+    return prim;
 }
 
-/**
- * @brief Wrapper that calls recalcPartyStats (save menu input handler).
- */
-static void func_801E7408(void) {
+static TSPRT *DrawTitleArt(void *ot, TSPRT *prim, s32 brightness) {
+    s32 i;
+    s32 c;
+    s32 x;
+    s32 y;
+    s32 tx;
+    s32 ty;
+
+    c = brightness / 32;
+    tx = 0;
+    x = 0;
+    y = 0;
+    ty = 256;
+    for (i = 0; i < 384; i += 128, x += 128, tx += 64) {
+        setTSprtFull(prim, 1, 0, getTPage(1, 0, tx, ty));
+        setRGB0(prim, c, c, c);
+        setXY0(prim, x, y);
+        setWH(prim, 128, 145);
+        setUV0(prim, 0, 0);
+        prim->clut = getClut(512, 218);
+        addPrimFast(ot, prim);
+        prim++;
+    }
+    return prim;
+}
+
+static void *DrawSaveMenu(SaveMenuCtx *ctx, void *ot, void *prim) {
+    void *head;
+    s32 y;
+
+    if (ctx->brightness != 0) {
+        head = getDisplayListHead();
+        func_801F1AFC();
+        setMenuBrightness(ctx->brightness);
+        if (ctx->savedPopupTimer != 0) {
+            prim = DrawSaveMenuDataSavedMessage(ot, prim, ctx->savedPopupTimer, (u8)(ctx->selectedBlock % 3));
+        }
+        if (ctx->showProgress != 0) {
+            prim = DrawSaveMenuProgressBar(ot, prim, ctx->progress);
+        }
+        switch (ctx->layout) {
+        case SAVE_MENU_LAYOUT_TITLE:
+            ctx->helpMsg = NULL;
+            prim = DrawTitleNewGameContinue(ctx, ot, prim);
+            prim = DrawTitleArt(ot, prim, ctx->brightness);
+            break;
+        case SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT:
+            ctx->infoMsg = GetSaveMenuLabel(SAVE_TEXT_MEMORY_CARD);
+            if (ctx->showChocoboColumn) {
+                y = 84;
+                prim = DrawSaveMenuMemoryCardWindow(ctx, ot, prim, ctx->cardColumnX, y, 0);
+                y = 136;
+                prim = DrawSaveMenuMemoryCardWindow(ctx, ot, prim, ctx->cardColumnX, y, 1);
+                y = 84;
+                prim = DrawSaveMenuChocoboWorldWindow(ctx, ot, prim, ctx->chocoboColumnX, y, 0);
+                y = 136;
+                prim = DrawSaveMenuChocoboWorldWindow(ctx, ot, prim, ctx->chocoboColumnX, y, 1);
+            } else {
+                y = 84;
+                prim = DrawSaveMenuMemoryCardWindow(ctx, ot, prim, ctx->cardColumnX, y, 0);
+                y = 136;
+                prim = DrawSaveMenuMemoryCardWindow(ctx, ot, prim, ctx->cardColumnX, y, 1);
+            }
+            break;
+        case SAVE_MENU_LAYOUT_CHECK_FAILED:
+            prim = DrawSaveMenuCheckFailedMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_READING_LIST:
+            prim = DrawSaveMenuDoNotRemoveMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_OVERWRITE_PROMPT:
+            prim = func_801F6FE4(ot, prim, 1, ONE);
+        case SAVE_MENU_LAYOUT_LIST:
+            prim = SaveFileDrawList(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_LOADING:
+            prim = DrawSaveMenuDoNotRemoveMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_NO_SAVE_DATA:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuNoSaveDataMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_LOAD_FAILED:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuLoadFailedMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_SAVE_DAMAGED:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuSaveDamagedMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_SAVING:
+            prim = DrawSaveMenuDoNotRemoveMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_SAVE_FAILED:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuSaveFailedMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuNoEmptyBlocksMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_CHOCOBO_WORLD_CHANGED:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuChocoboWorldChangedMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_FORMAT_PROMPT:
+            ctx->helpMsg = NULL;
+            prim = func_801F6FE4(ot, prim, 1, ONE);
+            break;
+        case SAVE_MENU_LAYOUT_FORMATTING:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuFormattingMessage(ot, prim);
+            prim = DrawSaveMenuDoNotRemoveMessage(ctx, ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_FORMAT_FAILED:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuFormatFailedMessage(ot, prim);
+            break;
+        case SAVE_MENU_LAYOUT_FORMATTING_COMPLETE:
+            ctx->helpMsg = NULL;
+            prim = DrawSaveMenuFormattingCompleteMessage(ot, prim);
+            prim = DrawSaveMenuDoNotRemoveMessage(ctx, ot, prim);
+            break;
+        }
+        if (ctx->layout != SAVE_MENU_LAYOUT_TITLE) {
+            y = 6;
+            head = DrawSaveMenuInfoWindow(ctx, ot, head, 24, y);
+            head = DrawSaveMenuHelpWindow(ot, head, 30, 29, ctx->helpMsg);
+            if (func_801EFFB8() != 0x18) {
+                func_801F1DB0(ONE);
+            }
+        }
+        func_801F1B10();
+        storeGpuPacket(head);
+    }
+    return prim;
+}
+
+static void InitSaveMenuContext(s32 unused, SaveMenuCtx *ctx) {
+    s32 width;
+    s32 max;
+    u8 *text;
+
+    ctx->pollPort = memoryCardPort(0);
+    ctx->cardStatus[0] = MEMORY_CARD_STATUS_NO_CARD;
+    ctx->cardStatus[1] = MEMORY_CARD_STATUS_NO_CARD;
+    ctx->hasPocketStation[0] = 0;
+    ctx->hasPocketStation[1] = 0;
+    if (ctx->showChocoboColumn) {
+        ctx->cardColumnWidth = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_FINAL_FANTASY_SAVE)) + 14;
+        ctx->cardColumnX = (192 - ctx->cardColumnWidth) / 2 + 16;
+        ctx->chocoboColumnWidth = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD)) + 14;
+        ctx->chocoboColumnX = (192 - ctx->cardColumnWidth) / 2 + 192;
+    } else {
+        ctx->cardColumnWidth = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_FINAL_FANTASY_SAVE)) + 14;
+        ctx->cardColumnX = (384 - ctx->cardColumnWidth) / 2;
+    }
+    width = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_SLOT_1));
+    text = GetSaveMenuLabel(SAVE_TEXT_SLOT_2);
+    if (width < getFirstLineWidth(text)) {
+        max = getFirstLineWidth(text);
+    } else {
+        max = width;
+    }
+    width = max + 14;
+    ctx->slotLabelWidth = width;
+    width = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_YES));
+    text = GetSaveMenuLabel(SAVE_TEXT_NO);
+    if (width < getFirstLineWidth(text)) {
+        max = getFirstLineWidth(text);
+    } else {
+        max = width;
+    }
+    width = max + 14;
+    ctx->helpMsg = NULL;
+}
+
+void OpenSaveMenu(s32 unused) {
+    SaveMenuCtx *ctx;
+
+    ctx = func_801F179C((MenuTickCallback)SaveMenuUpdate, (MenuDrawCallback)DrawSaveMenu);
+    func_801F1DBC(8);
+    setCdBusyFlag();
+    ctx->showChocoboColumn = 0;
+    if (ctx != NULL) {
+        if (func_801EFFB8() != 0x18 && (GetChocoboWorldData()->flags & CHOCOBO_WORLD_BOKO_ACQUIRED)) {
+            ctx->showChocoboColumn = 1;
+        }
+        InitSaveMenuContext(unused, ctx);
+        ctx->isLoading = 0;
+        ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
+        SaveMenuUpdate(ctx);
+    }
+    if (func_801EFFB8() == 0x18) {
+        ctx->brightness = 0;
+        func_801F1DB0(0);
+    }
+    g_chocoboWorldChanged = 0;
+}
+
+void OpenTitleMenu(s32 a0) {
+    SaveMenuCtx *ctx;
+    s32 width;
+    s32 max;
+
+    ctx = func_801F179C((MenuTickCallback)SaveMenuUpdate, (MenuDrawCallback)DrawSaveMenu);
+    g_gameState.config.flags = 0;
+    g_gameState.config.analogVolume = 2;
+    func_801F798C();
+    func_801F7928();
+    func_801F7954();
+    if (func_801EFFB8() == 0x19) {
+        func_801F1D34(D_801EBD38);
+        func_801F1DB0(0);
+    }
+    setCdBusyFlag();
+    loadOverlayWithTimCallback(0x10, MENU_SUBOVERLAY_ADDR);
+    if (ctx != NULL) {
+        ctx->showChocoboColumn = 0;
+        InitSaveMenuContext(a0, ctx);
+        ctx->isLoading = 1;
+        ctx->layout = SAVE_MENU_LAYOUT_TITLE;
+        width = (s32)GetSaveMenuLabel(SAVE_TEXT_NEW_GAME); // matching hack
+        width = getFirstLineWidth((u8 *)width);
+        if (width < getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_CONTINUE))) {
+            max = getFirstLineWidth(GetSaveMenuLabel(SAVE_TEXT_CONTINUE));
+        } else {
+            max = width;
+        }
+        ctx->titleMenuX = (384 - max) / 2;
+        SaveMenuUpdate(ctx);
+    }
+    g_chocoboWorldChanged = 0;
+    if (GetVideoMode() == MODE_PAL) {
+        g_engine.repeatDelays.b.lo = 13;
+        g_engine.repeatDelays.b.hi = 4;
+    }
+}
+
+static void ClearGameState(void) {
+    // division by 16 because memzero16 reset chunks of 16 bytes, so this clears the entire gamestate
+    memzero16((s32 *)&g_gameState, sizeof(GameState) / 16);
+}
+
+static void ResetTripleTriadDataWrapper(void) {
+    ResetTripleTriadData();
+}
+
+static void RecalcPartyStatsWrapper(void) {
     recalcPartyStats();
 }
 
-/**
- * @brief Initialize save menu handler state.
- *
- * Gets the save handler context, clears the first 0x6E bytes and bytes
- * 0x6E-0x72, clears bit 24 of the flags word at offset 0x70, sets
- * the word at 0x7C to 1, then registers 0x21 menu items via
- * modifyItemQuantity.
- */
-void func_801E7428(void) {
-    s32 s0;
-    u8 *a1 = (u8 *)getTripleTriadData();
-    s32 v0;
+static void ResetTripleTriadData(void) {
+    s32 i;
+    TripleTriadData *tt = getTripleTriadData();
+    u8 *p;
 
-    s0 = 0x6D;
-    v0 = (s32)a1 + 0x6D;
-    do {
-        *(u8 *)v0 = 0;
-        s0--;
-        v0--;
-    } while (s0 >= 0);
-
-    s0 = 4;
-    v0 = (s32)a1 + 4;
-    do {
-        *(u8 *)(v0 + 0x6E) = 0;
-        s0--;
-        v0--;
-    } while (s0 >= 0);
-
-    *(s32 *)(a1 + 0x70) = *(s32 *)(a1 + 0x70) & (s32)0xFEFFFFFF;
-    *(s32 *)(a1 + 0x7C) = 1;
-
-    s0 = 0;
-    do {
-        modifyItemQuantity(s0 + 0x4D, s0 + 0xC8);
-        s0++;
-    } while (s0 < 0x21);
-}
-
-/**
- * @brief Read save menu checksum value.
- * @return Value of D_801EC2E4.
- */
-s32 func_801E74BC(void) {
-    return D_801EC2E4;
-}
-
-/** @brief Draw inner panel with section id 0xE and clear flag. */
-s32 func_801E74CC(s32 a0) {
-    return func_801F08D4(1, 0xE, a0, 0);
-}
-
-/** @brief Draw inner panel with section id 0xE and set flag. */
-s32 func_801E74F8(s32 a0) {
-    return func_801F08D4(1, 0xE, a0, 1);
-}
-
-/**
- * @brief Compute save menu state from input flags.
- *
- * Returns -1 if input is -1, clears bit 4 and returns the result
- * if bit 4 is set, otherwise returns 4.
- *
- * @param a0 Input flags value.
- * @return Processed state value.
- */
-s32 func_801E7524(s32 a0) {
-    if (a0 == -1) {
-        return -1;
+    // The card counts and the rare cards' locations, cleared as one run of bytes.
+    p = tt->cards;
+    for (i = 0; i < TRIPLE_TRIAD_CARD_COUNT; i++) {
+        p[i] = 0;
     }
-    if ((a0 & 0x10) == 0) {
-        return 4;
+    for (i = 0; i < 5; i++) {
+        tt->rareCards[i] = 0;
     }
-    return a0 & ~0x10;
+    tt->unk70 &= ~TRIPLE_TRIAD_FLAG_01000000;
+    tt->rngState = 1;
+    for (i = 0; i < TRIPLE_TRIAD_RARE_CARD_COUNT; i++) {
+        modifyItemQuantity(i + TRIPLE_TRIAD_FIRST_RARE_CARD, i + 200);
+    }
 }
 
-/**
- * @brief Compute XOR checksum from game state fields.
- *
- * XORs three values from the g_gameState region (at offsets 0xCD0, 0xB0C,
- * and 0xCDC with the latter shifted left 16), then XORs with the result
- * of func_801E74BC.
- *
- * @return XOR checksum value.
- */
-s32 func_801E7550(void) {
+static s32 GetPocketStationSerialNumber(void) {
+    return D_801EC2E0.fields.serialNumber;
+}
+
+static u8 *GetChocoboWorldLabel(ChocoboWorldText id) {
+    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_LABEL);
+}
+
+static u8 *GetChocoboWorldHelpText(ChocoboWorldText id) {
+    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_HELP);
+}
+
+static s32 GetPocketStationCardStatus(s32 cardStatus) {
+    if (cardStatus == MEMORY_CARD_STATUS_NOT_READY) {
+        return MEMORY_CARD_STATUS_NOT_READY;
+    }
+    if ((cardStatus & MEMORY_CARD_STATUS_POCKETSTATION) == 0) {
+        return MEMORY_CARD_STATUS_NOT_POCKETSTATION;
+    }
+    return cardStatus & ~MEMORY_CARD_STATUS_POCKETSTATION;
+}
+
+static s32 CalculateChocoboWorldPairingId(void) {
     s32 result;
 
-    result = g_gameState.mainData.playTimeSeconds ^ g_gameState.mainData.party.gil ^ (g_gameState.mainData.fieldCDC << 0x10);
-    return result ^ func_801E74BC();
+    result = g_gameState.mainData.playTimeSeconds ^ g_gameState.mainData.party.gil ^ (g_gameState.mainData.battlesWon << 16);
+    return result ^ GetPocketStationSerialNumber();
 }
 
-/**
- * @brief Compute and store save data checksum fields.
- *
- * Gets save data pointer, checks bit 15 of halfword at offset 0xC.
- * If not set, calls several computation functions and stores results
- * at offsets 0x28 (XOR checksum) and 0x2C (combined checksum byte).
- */
-void func_801E7598(void) {
-    s32 s0;
-    u8 *s1 = (u8 *)getChocoboWorldPtr();
-    if ((*(u16 *)(s1 + 0xC) & 0x8000) == 0) {
-        func_801EB928();
-        func_801EB890();
-        *(s32 *)(s1 + 0x28) = func_801E7550();
-        s0 = func_801EB0B8();
-        s0 += func_801E74BC();
-        s1[0x2C] = s0;
+static void CreateBokoIfMissing(void) {
+    s32 sum;
+    ChocoboWorldData *chocoboWorld = GetChocoboWorldData();
+
+    if (!(chocoboWorld->id & CHOCOBO_WORLD_ID_BOKO_EXISTS)) {
+        InitNewBoko();
+        StartNewChocoboWorldMap();
+        chocoboWorld->pairingId = CalculateChocoboWorldPairingId();
+        sum = GetRandom8BitNumber();
+        sum += GetPocketStationSerialNumber();
+        chocoboWorld->randomTableIndex = sum;
     }
 }
 
-/**
- * @brief Process save menu input and update state flags.
- *
- * Reads a gamepad input byte from s0[0x3C], shifts left 4,
- * passes through func_801EAE98 then func_801E7524. Based on result:
- * - 0: checks flags at s1[0] and updates s0[0x45] with bit manipulation
- * - -1: stores 8 to s0[0x45]
- * - positive: stores result to s0[0x45]
- *
- * @param a0 Save menu context pointer.
- * @return Processed input result.
- */
-/**
- * @brief Process save menu input and update state flags.
- *
- * Reads a gamepad input byte from a0[0x3C], shifts left 4,
- * passes through func_801EAE98 then func_801E7524. Based on result:
- * - 0: checks flags at save data and updates a0[0x45] with bit manipulation
- * - -1: stores 8 to a0[0x45]
- * - positive: stores result to a0[0x45]
- *
- * @param a0 Save menu context pointer.
- * @return Processed input result.
- */
-void func_801E760C(void *arg0, s32 arg1, s32 arg2) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0x0C00DCB4\n\t.word 0xAFB10014\n\t.word 0x9204003C\n\t.word 0x00408821\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x10600008\n\t.word 0x00000000\n\t.word 0x1C600016\n\t.word 0x24020008\n\t.word 0x2402FFFF\n\t.word 0x10620014\n\t.word 0x24020008\n\t.word 0x08079DAA\n\t.word 0xA2020045\n\t.word 0x92240000\n\t.word 0x00000000\n\t.word 0x30820001\n\t.word 0x1040000D\n\t.word 0x30820002\n\t.word 0x10400006\n\t.word 0x00000000\n\t.word 0x92020045\n\t.word 0x00000000\n\t.word 0x34420006\n\t.word 0x08079DA9\n\t.word 0x304200FE\n\t.word 0x92020045\n\t.word 0x00000000\n\t.word 0x34420005\n\t.word 0x304200FD\n\t.word 0xA2020045\n\t.word 0x00601021\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
-}
-
-void func_801E76C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB3001C\n\t.word 0x00809821\n\t.word 0xAFB20018\n\t.word 0x00A09021\n\t.word 0xAFBF0020\n\t.word 0xAFB10014\n\t.word 0x0C00DCB4\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0xA2600049\n\t.word 0x8E030028\n\t.word 0x8E420028\n\t.word 0x00000000\n\t.word 0x14620044\n\t.word 0x00001021\n\t.word 0x92440014\n\t.word 0x0C07AC25\n\t.word 0x00000000\n\t.word 0xA2620050\n\t.word 0x92440015\n\t.word 0x0C07AC25\n\t.word 0x00000000\n\t.word 0xA2620051\n\t.word 0x92440016\n\t.word 0x0C07AC25\n\t.word 0x00000000\n\t.word 0xA2620052\n\t.word 0x92440017\n\t.word 0x0C07AC25\n\t.word 0x00000000\n\t.word 0x02003821\n\t.word 0x02403021\n\t.word 0xA2620053\n\t.word 0x92110000\n\t.word 0x26480040\n\t.word 0x32310005\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x32220004\n\t.word 0x1440000A\n\t.word 0x00000000\n\t.word 0x92420000\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x0C00DC66\n\t.word 0x24040048\n\t.word 0x24020001\n\t.word 0xA2620049\n\t.word 0x92020000\n\t.word 0x9603000C\n\t.word 0x304200FD\n\t.word 0x00511025\n\t.word 0x34638000\n\t.word 0xA2020000\n\t.word 0xA603000C\n\t.word 0x92420001\n\t.word 0x00000000\n\t.word 0x10400004\n\t.word 0x24020064\n\t.word 0x92440001\n\t.word 0x0C07AC25\n\t.word 0x00000000\n\t.word 0xA2020001\n\t.word 0x92020002\n\t.word 0x00000000\n\t.word 0x14400002\n\t.word 0x24020001\n\t.word 0xA2020002\n\t.word 0x0C07ADDA\n\t.word 0x00000000\n\t.word 0x24020001\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028");
-}
-
-void func_801E7830(u8 *arg0) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB00010\n\t.word 0x00808021\n\t.word 0xAFBF0018\n\t.word 0x0C00DCB4\n\t.word 0xAFB10014\n\t.word 0x02002021\n\t.word 0x0C00DE25\n\t.word 0x00408821\n\t.word 0x02003821\n\t.word 0x02203021\n\t.word 0x26280040\n\t.word 0x8CC20000\n\t.word 0x8CC30004\n\t.word 0x8CC40008\n\t.word 0x8CC5000C\n\t.word 0xACE20000\n\t.word 0xACE30004\n\t.word 0xACE40008\n\t.word 0xACE5000C\n\t.word 0x24C60010\n\t.word 0x14C8FFF6\n\t.word 0x24E70010\n\t.word 0x92020000\n\t.word 0xA2000014\n\t.word 0xA2000015\n\t.word 0xA2000016\n\t.word 0xA2000017\n\t.word 0x34420002\n\t.word 0xA2020000\n\t.word 0x92230001\n\t.word 0x24020064\n\t.word 0x14620003\n\t.word 0x00000000\n\t.word 0x08079E34\n\t.word 0xA2000001\n\t.word 0x92040001\n\t.word 0x0C07AC77\n\t.word 0x00000000\n\t.word 0xA2020001\n\t.word 0x9602000C\n\t.word 0x24030001\n\t.word 0xA203000E\n\t.word 0x30427FFF\n\t.word 0xA602000C\n\t.word 0x8FBF0018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
-}
-
-/**
- * @brief Initialize save data structure with checksum and set active flag.
- *
- * Calls getChocoboWorldPtr to get the save data pointer, then func_801E74BC to
- * compute a checksum/value which is stored at offset 0x14. Sets bit 0x2
- * in the flags byte at offset 0x0.
- */
-void func_801E78FC(void) {
-    u8 *s0 = (u8 *)getChocoboWorldPtr();
-    s32 v0 = func_801E74BC();
-    *(s32 *)(s0 + 0x14) = v0;
-    s0[0] |= 2;
-}
-
-s32 func_801E7938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0010\n\t.word 0x24080027\n\t.word 0x04C10002\n\t.word 0x00C01821\n\t.word 0x24C30003\n\t.word 0x84840032\n\t.word 0x00031883\n\t.word 0x00031880\n\t.word 0x00C31823\n\t.word 0x00031100\n\t.word 0x00431023\n\t.word 0x04810002\n\t.word 0x24470041\n\t.word 0x2484003F\n\t.word 0x00041983\n\t.word 0x3C028020\n\t.word 0x2442A3C8\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94630000\n\t.word 0x00000000\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x000211C0\n\t.word 0x04410003\n\t.word 0x00021B03\n\t.word 0x24420FFF\n\t.word 0x00021B03\n\t.word 0x00A02021\n\t.word 0x00002821\n\t.word 0x0C07C28D\n\t.word 0x01033023\n\t.word 0x8FBF0010\n\t.word 0x27BD0018");
-}
-
-void func_801E79CC(void *arg0, s32 arg1, s32 arg2) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0x240200FF\n\t.word 0xAFB00018\n\t.word 0x00008021\n\t.word 0xAFB20020\n\t.word 0x241200FF\n\t.word 0xAFBF0028\n\t.word 0xA222000E\n\t.word 0x02202821\n\t.word 0x9264003C\n\t.word 0x24060200\n\t.word 0x24070080\n\t.word 0x0C013BDA\n\t.word 0x00042100\n\t.word 0x10400004\n\t.word 0x00002021\n\t.word 0x00802821\n\t.word 0x0C0139C8\n\t.word 0x27A60010\n\t.word 0x0C01098D\n\t.word 0x00002021\n\t.word 0x9222000E\n\t.word 0x00000000\n\t.word 0x14520006\n\t.word 0x24020008\n\t.word 0x26100001\n\t.word 0x2A020008\n\t.word 0x1440FFED\n\t.word 0x02202821\n\t.word 0x24020008\n\t.word 0x16020002\n\t.word 0x24020002\n\t.word 0xAFA20010\n\t.word 0x8FA20010\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
-
-/**
- * @brief Poll for card data availability, up to 8 attempts.
- *
- * Tries func_8004F200 up to 8 times. If it succeeds, extracts
- * data via sfxUpdate and stores status 2. Returns the
- * result from the stack local.
- *
- * @param a0 Save context pointer (byte at 0x3C used as port).
- * @param a1 Second parameter for func_8004F200.
- * @return Card data result, or 2 if successful.
- */
-s32 func_801E7A84(u8 *a0, s32 a1) {
-    s32 s0 = 0;
+======
+static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx) {
+    ChocoboWorldMenuCtx *task;
+    ChocoboWorldData *cw;
     s32 result;
 
-    do {
-        if (func_8004F200(a0[0x3C] << 4, a1, 0x280, 0x80) != 0) {
-            sfxUpdate(0, 0, &result);
+    task = ctx; // matching hack
+    cw = GetChocoboWorldData();
+    result = memoryCardPort(task->selectedCard);
+    result = PollPocketStationCheck(result);
+    result = GetPocketStationCardStatus(result);
+    switch (result) {
+    case MEMORY_CARD_STATUS_UNCHANGED:
+        if (cw->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
+            if (cw->flags & CHOCOBO_WORLD_BOKO_AWAY) {
+                task->enabledMenuEntries = (task->enabledMenuEntries | CHOCOBO_WORLD_MENU_HOME | CHOCOBO_WORLD_MENU_DO_OVER) & ~CHOCOBO_WORLD_MENU_WORLD;
+            } else {
+                task->enabledMenuEntries = (task->enabledMenuEntries | CHOCOBO_WORLD_MENU_WORLD | CHOCOBO_WORLD_MENU_DO_OVER) & ~CHOCOBO_WORLD_MENU_HOME;
+            }
+        }
+        break;
+    case MEMORY_CARD_STATUS_NOT_READY:
+        break;
+    case MEMORY_CARD_STATUS_CHANGED:
+    default:
+        task->enabledMenuEntries = CHOCOBO_WORLD_MENU_HOW_TO_PLAY;
+        break;
+    }
+    return result;
+}
+
+static s32 BringBokoHomeFromPocketStation(ChocoboWorldMenuCtx *ctx, ChocoboWorldData *pocketStationData) {
+    ChocoboWorldData *saveData;
+    s32 flagsBeforeImport;
+
+    saveData = GetChocoboWorldData();
+    ctx->wasMinimogFoundThisTrip = 0;
+
+    // Refuse a Boko that was sent out from another save or PocketStation
+    if (saveData->pairingId != pocketStationData->pairingId) {
+        return 0;
+    }
+    ctx->foundItemClassCounts[0] = ConvertBcdByteToBinary(pocketStationData->itemClassCounts[0]);
+    ctx->foundItemClassCounts[1] = ConvertBcdByteToBinary(pocketStationData->itemClassCounts[1]);
+    ctx->foundItemClassCounts[2] = ConvertBcdByteToBinary(pocketStationData->itemClassCounts[2]);
+    ctx->foundItemClassCounts[3] = ConvertBcdByteToBinary(pocketStationData->itemClassCounts[3]);
+
+    // Keep the save's own acquired and MiniMog flags, then take the PocketStation's copy
+    flagsBeforeImport = saveData->flags;
+    flagsBeforeImport &= CHOCOBO_WORLD_BOKO_ACQUIRED | CHOCOBO_WORLD_MINIMOG_FOUND;
+    *saveData = *pocketStationData;
+    if (!(flagsBeforeImport & CHOCOBO_WORLD_MINIMOG_FOUND) &&
+        (pocketStationData->flags & CHOCOBO_WORLD_MINIMOG_FOUND)) {
+        SetTutorialUnlockFlag(TUTORIAL_UNLOCK_MINIMOG);
+        ctx->wasMinimogFoundThisTrip = 1;
+    }
+
+    saveData->flags = (saveData->flags & ~CHOCOBO_WORLD_BOKO_AWAY) | flagsBeforeImport;
+    // The id was just overwritten by the PocketStation's copy, which never has FF8's exists bit, so set it again
+    saveData->id |= CHOCOBO_WORLD_ID_BOKO_EXISTS;
+
+    // The PocketStation keeps the level in BCD, with 0 meaning level 100
+    if (pocketStationData->bokoLevel == 0) {
+        saveData->bokoLevel = 100;
+    } else {
+        saveData->bokoLevel = ConvertBcdByteToBinary(pocketStationData->bokoLevel);
+    }
+    if (saveData->currentHp == 0) {
+        saveData->currentHp = 1;
+    }
+
+    RelocateChocoboWorldEventCellUnderBoko();
+    return 1;
+}
+
+static void PrepareBokoForChocoboWorld(ChocoboWorldSaveData *pocketStationData) {
+    ChocoboWorldData *saveData;
+
+    saveData = GetChocoboWorldData();
+    mcZeroFrame(pocketStationData);
+    pocketStationData->boko = *saveData;
+    pocketStationData->boko.itemClassCounts[0] = 0;
+    pocketStationData->boko.itemClassCounts[1] = 0;
+    pocketStationData->boko.itemClassCounts[2] = 0;
+    pocketStationData->boko.itemClassCounts[3] = 0;
+    pocketStationData->boko.flags |= CHOCOBO_WORLD_BOKO_AWAY;
+    if (saveData->bokoLevel == 100) {
+        pocketStationData->boko.bokoLevel = 0; // 0 = 100 for Bcd
+    } else {
+        pocketStationData->boko.bokoLevel = ConvertBinaryToBcd(pocketStationData->boko.bokoLevel);
+    }
+    pocketStationData->boko.bokoLocation = BOKO_LOCATION_SENT_TO_CHOCOBO_WORLD;
+    pocketStationData->boko.id &= ~CHOCOBO_WORLD_ID_BOKO_EXISTS;
+}
+
+static void MarkBokoSentToChocoboWorld(void) {
+    ChocoboWorldData *cw = GetChocoboWorldData();
+
+    // Weird. itemClassCounts is never read as a serial number. Possibly a design before pairingId was introduced?
+    *(s32 *)cw->itemClassCounts = GetPocketStationSerialNumber();
+    cw->flags |= CHOCOBO_WORLD_BOKO_AWAY;
+}
+
+static void DrawChocoboWorldMenuCursor(ChocoboWorldMenuCtx *ctx, s32 isActive, s32 cursorRow) {
+    s32 x;
+    s32 y;
+    s32 slide;
+
+    x = 39;
+    y = (cursorRow % 4) * 15 + 65;
+    slide = g_menuEasingTable[ctx->statusWindowSlide / 64];
+    slide = slide * 384 / ONE;
+    x -= slide;
+    func_801F0A34(isActive, 0, x, y);
+}
+
+/**
+ * @brief Read Chocobo World's live save data out of the PocketStation's RAM.
+ *
+ * @param ctx Chocobo World menu; its selectedCard picks the memory card slot to read from.
+ * @param data Receives the save data.
+ * @return McxErrSuccess when the data arrived, McxErrInvalid when nothing arrived after
+ *         POCKETSTATION_TRANSFER_MAX_TRIES tries, or another McxErr code the last read reported.
+ */
+static s32 ReadChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data) {
+    s32 i;
+    long result;
+
+    data->boko.bokoLocation = BOKO_LOCATION_NOT_READ_YET;
+    for (i = 0; i < POCKETSTATION_TRANSFER_MAX_TRIES; i++) {
+        if (McxGetMem(memoryCardPort(ctx->selectedCard), (u8 *)data, CHOCOBO_WORLD_SAVE_DATA_ADDR,
+                sizeof(ChocoboWorldSaveData)) != 0) {
+            McxSync(0, NULL, &result);
+        }
+        VSync(0);
+        if (data->boko.bokoLocation != BOKO_LOCATION_NOT_READ_YET) {
             break;
         }
-        s0++;
-    } while (s0 < 8);
+    }
+    if (i == POCKETSTATION_TRANSFER_MAX_TRIES) {
+        result = McxErrInvalid;
+    }
+    return result;
+}
 
-    if (s0 == 8) {
-        result = 2;
+/**
+ * @brief Write save data to Chocobo World's incoming copy in the PocketStation's RAM.
+ *
+ * @param ctx Chocobo World menu; its selectedCard picks the memory card slot to write to.
+ * @param data The save data to write.
+ * @return McxErrSuccess when the write finished, McxErrInvalid when it couldn't start after
+ *         POCKETSTATION_TRANSFER_MAX_TRIES tries, or another McxErr code the write reported.
+ */
+static s32 WriteChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data) {
+    s32 tries = 0;
+    long result;
+
+    do {
+        if (McxSetMem(memoryCardPort(ctx->selectedCard), (u8 *)data, CHOCOBO_WORLD_INCOMING_DATA_ADDR,
+                sizeof(ChocoboWorldSaveData)) != 0) {
+            McxSync(0, NULL, &result);
+            break;
+        }
+        tries++;
+    } while (tries < POCKETSTATION_TRANSFER_MAX_TRIES);
+
+    if (tries == POCKETSTATION_TRANSFER_MAX_TRIES) {
+        result = McxErrInvalid;
     }
 
     return result;
 }
 
-/** @brief Call loadSubOverlay with a0 + 0xB4 and 0x801D3000. */
-static void func_801E7B18(s32 a0) {
-    loadSubOverlay(a0 + 0xB4, 0x801D3000);
+static void LoadHowToPlayPicture(s32 pictureNumber) {
+    loadSubOverlay(pictureNumber + MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_PICTURES, MENU_LOAD_BUFFER_ADDR);
+}
+
+static MagazinePageEntry *GetChocoboWorldHowToPlayPage(s32 pageNumber) {
+    MagazinePageEntry *base = g_chocoboWorldHowToPlayPages;
+    return &base[pageNumber];
 }
 
 /**
- * @brief Compute pointer to save slot data entry by index.
- * @param a0 Save slot index (stride 68).
- * @return Address of D_801EBD5C + a0 * 68.
- *
+ * @brief Move loading the Chocobo World program from the disc into RAM on by one step.
  */
-s32 func_801E7B40(s32 a0) {
-    s32 base = D_801EBD5C;
-    return base + a0 * 68;
-}
-
-/**
- * @brief Advance save data loading state machine.
- *
- * Polls pollCdReadStatus for DMA completion. When complete, advances
- * the state byte at a0[0x44]:
- * - State 0: transition to 1
- * - State 1: initiate read via loadSubOverlay, transition to 2
- * - State 2: transition to 3
- * - State 3+: no-op
- *
- * @param a0 Save context pointer.
- */
-/**
- * @brief Advance save data loading state machine.
- *
- * Polls pollCdReadStatus for DMA completion. When complete, advances
- * the state byte at a0[0x44]:
- * - State 0: transition to 1
- * - State 1: initiate read via loadSubOverlay, transition to 2
- * - State 2: transition to 3
- * - State 3+: no-op
- *
- * @param a0 Save context pointer.
- */
-void func_801E7B5C(u8 *arg0) {
-    if (pollCdReadStatus() != 0) return;
-    switch (arg0[0x44]) {
-    case 0:
-        arg0[0x44] = 1;
-        break;
-    case 1:
-        loadSubOverlay(3, 0x801D1800);
-        arg0[0x44] = 2;
-        break;
-    case 2:
-        arg0[0x44] = 3;
-        break;
+======
+static void UpdateChocoboWorldProgramLoad(ChocoboWorldMenuCtx *ctx) {
+    if (pollCdReadStatus() == 0) {
+        switch (ctx->programLoadState) {
+        case CHOCOBO_WORLD_PROGRAM_LOAD_WAIT_FOR_CD:
+            ctx->programLoadState = CHOCOBO_WORLD_PROGRAM_LOAD_START;
+            break;
+        case CHOCOBO_WORLD_PROGRAM_LOAD_START:
+            loadSubOverlay(MNGRP_CHOCOBO_WORLD_PROGRAM, CHOCOBO_WORLD_PROGRAM_ADDR);
+            ctx->programLoadState = CHOCOBO_WORLD_PROGRAM_LOAD_LOADING;
+            break;
+        case CHOCOBO_WORLD_PROGRAM_LOAD_LOADING:
+            ctx->programLoadState = CHOCOBO_WORLD_PROGRAM_LOAD_DONE;
+            break;
+        }
     }
 }
 
-__asm__(".globl func_801E7BE8\nfunc_801E7BE8:\n\t.word 0x27BDFE88\n\t.word 0xAFB40160\n\t.word 0x0080A021\n\t.word 0xAFB60168\n\t.word 0x26960010\n\t.word 0x3C028020\n\t.word 0x2442AB00\n\t.word 0xAFBF0174\n\t.word 0xAFBE0170\n\t.word 0xAFB7016C\n\t.word 0xAFB50164\n\t.word 0xAFB3015C\n\t.word 0xAFB20158\n\t.word 0xAFB10154\n\t.word 0xAFB00150\n\t.word 0x945E001A\n\t.word 0x9452001C\n\t.word 0x96820010\n\t.word 0x00000000\n\t.word 0x3043FFFF\n\t.word 0x2C62004C\n\t.word 0x104006DA\n\t.word 0x3C02801F\n\t.word 0x2442BBB0\n\t.word 0x00031880\n\t.word 0x00621821\n\t.word 0x8C620000\n\t.word 0x00000000\n\t.word 0x00400008\n\t.word 0x00000000\n\t.globl .L801E7C60\n.L801E7C60:\n\t.word 0x0C079D33\n\t.word 0x00002021\n\t.word 0xAE820020\n\t.word 0x0807A5E8\n\t.word 0x24020001\n\t.globl .L801E7C74\n.L801E7C74:\n\t.word 0x9682002C\n\t.word 0x00000000\n\t.word 0x24420100\n\t.word 0xA682002C\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x144006C5\n\t.word 0x24021000\n\t.word 0x0C00D780\n\t.word 0xA682002C\n\t.word 0x144006C1\n\t.word 0x24020002\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.globl .L801E7CB0\n.L801E7CB0:\n\t.word 0x00002021\n\t.word 0x0C079D33\n\t.word 0xA2800056\n\t.word 0xAE820020\n\t.word 0x0807A5E8\n\t.word 0x24020003\n\t.globl .L801E7CC8\n.L801E7CC8:\n\t.word 0x0807A5E8\n\t.word 0x24020004\n\t.globl .L801E7CD0\n.L801E7CD0:\n\t.word 0x0C07AB9D\n\t.word 0x2410FFFF\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x00402021\n\t.word 0x1090FFFB\n\t.word 0x00000000\n\t.word 0x0C079D49\n\t.word 0x00000000\n\t.word 0x2C420002\n\t.word 0x14400009\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0C00A32D\n\t.word 0xA280003E\n\t.word 0x9284003C\n\t.word 0x0C00A454\n\t.word 0x00042100\n\t.word 0x00402021\n\t.word 0x10800005\n\t.word 0x24020002\n\t.word 0x14820005\n\t.word 0x00000000\n\t.word 0x24020001\n\t.word 0xA282003E\n\t.word 0x0807A5E8\n\t.word 0x24020005\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E7D7C\n.L801E7D7C:\n\t.word 0x9282003E\n\t.word 0x00000000\n\t.word 0x14400009\n\t.word 0x00001021\n\t.word 0x3C058005\n\t.word 0x24A5624C\n\t.word 0x3C06801F\n\t.word 0xA0C0C2B0\n\t.word 0x9284003C\n\t.word 0x24C6C2B0\n\t.word 0x0C00A554\n\t.word 0x00042100\n\t.word 0x14400005\n\t.word 0x3C02801F\n\t.word 0x3403FFFF\n\t.word 0xAC43C2D0\n\t.word 0x0807A5E8\n\t.word 0x24020006\n\t.word 0x0807A5E8\n\t.word 0x2402001E\n\t.globl .L801E7DCC\n.L801E7DCC:\n\t.word 0x9282003E\n\t.word 0x00000000\n\t.word 0x14400012\n\t.word 0x00008021\n\t.word 0x3C05801F\n\t.word 0x24A5BBA0\n\t.word 0x27A60018\n\t.word 0xA3A00018\n\t.word 0x9284003C\n\t.word 0x0C00A554\n\t.word 0x00042100\n\t.word 0x1040000A\n\t.word 0x02001821\n\t.word 0x8FA20030\n\t.word 0x27A40018\n\t.word 0x0C00A574\n\t.word 0x02028021\n\t.word 0x1440FFFB\n\t.word 0x02001821\n\t.word 0x08079F89\n\t.word 0x00000000\n\t.word 0x02001821\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24631FFF\n\t.word 0x00031B43\n\t.word 0x2402000F\n\t.word 0x00431023\n\t.word 0xA2820042\n\t.word 0x304200FF\n\t.word 0x2C420007\n\t.word 0x14400003\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x24020007\n\t.word 0x0C079D33\n\t.word 0x24040002\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E7E78\n.L801E7E78:\n\t.word 0x0C07AB9D\n\t.word 0x24100001\n\t.word 0x0C00C35E\n\t.word 0x24040010\n\t.word 0x24040001\n\t.word 0x0C079D33\n\t.word 0xA280003F\n\t.word 0x00402021\n\t.word 0x0C07DCA3\n\t.word 0x24050046\n\t.word 0x240400B4\n\t.word 0x3C05801D\n\t.word 0x34A53000\n\t.word 0x0C00D87E\n\t.word 0xA290003D\n\t.word 0x3C02801F\n\t.word 0xA050C2F4\n\t.word 0x24020008\n\t.word 0xA2800044\n\t.word 0xA6C20000\n\t.globl .L801E7EC8\n.L801E7EC8:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x02802021\n\t.word 0x0C079ED7\n\t.word 0x00408021\n\t.word 0x2A020002\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x2A02FFFF\n\t.word 0x10400009\n\t.word 0x03C02021\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x8286003F\n\t.word 0x0C07D9DA\n\t.word 0x24050002\n\t.word 0x00022600\n\t.word 0x00042603\n\t.word 0x0C07DBE2\n\t.word 0xA282003F\n\t.word 0x32420040\n\t.word 0x1040000C\n\t.word 0x32420010\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x8282003F\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0xA280003D\n\t.word 0x08079FDB\n\t.word 0x24020046\n\t.word 0x2402000A\n\t.word 0xA6C20000\n\t.word 0x32420010\n\t.word 0x1040060C\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040003\n\t.word 0x0807A5E8\n\t.word 0x24020046\n\t.globl .L801E7F8C\n.L801E7F8C:\n\t.word 0x240400B4\n\t.word 0x3C05801D\n\t.word 0x0C00D87E\n\t.word 0x34A53000\n\t.word 0x3C02801F\n\t.word 0x24030001\n\t.word 0xA043C2F4\n\t.word 0x2402000A\n\t.word 0x0807A5E8\n\t.word 0xA2800044\n\t.globl .L801E7FB4\n.L801E7FB4:\n\t.word 0x0C07AB93\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x2402000B\n\t.globl .L801E7FC4\n.L801E7FC4:\n\t.word 0x0C079ED7\n\t.word 0x02802021\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x28620002\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x2862FFFF\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x92830044\n\t.word 0x24020003\n\t.word 0x146205E0\n\t.word 0x00000000\n\t.word 0x9282003E\n\t.word 0x00000000\n\t.word 0x144005DA\n\t.word 0x2402000C\n\t.word 0x0807A5E8\n\t.word 0x24020013\n\t.globl .L801E8044\n.L801E8044:\n\t.word 0x24040010\n\t.word 0x0C00C35E\n\t.word 0xAE800020\n\t.word 0x9284003C\n\t.word 0x0C079D33\n\t.word 0x24840008\n\t.word 0x0C07AB9D\n\t.word 0x00408021\n\t.word 0x02002021\n\t.word 0x24050037\n\t.word 0x24100001\n\t.word 0x0C07DCA3\n\t.word 0xA290003F\n\t.word 0x2402000D\n\t.word 0xA290003D\n\t.word 0xA6C20000\n\t.globl .L801E8084\n.L801E8084:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x28620002\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x2862FFFF\n\t.word 0x10400009\n\t.word 0x03C02021\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x8286003F\n\t.word 0x0C07D9DA\n\t.word 0x24050002\n\t.word 0x00022600\n\t.word 0x00042603\n\t.word 0x0C07DBE2\n\t.word 0xA282003F\n\t.word 0x32420040\n\t.word 0x104005AC\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x8282003F\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0xA280003D\n\t.word 0x0807A04D\n\t.word 0x24020046\n\t.word 0x0C078B24\n\t.word 0x2404000D\n\t.word 0xAE820024\n\t.word 0x24020001\n\t.word 0xA6820030\n\t.word 0x2402000E\n\t.word 0xA6C20000\n\t.word 0x32420010\n\t.word 0x1040059A\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040003\n\t.word 0x0807A5E8\n\t.word 0x24020046\n\t.globl .L801E8154\n.L801E8154:\n\t.word 0x0807A5E8\n\t.word 0x2402000F\n\t.globl .L801E815C\n.L801E815C:\n\t.word 0x0807A5E8\n\t.word 0x24020010\n\t.globl .L801E8164\n.L801E8164:\n\t.word 0x9284003C\n\t.word 0x0C00DE6B\n\t.word 0x00042100\n\t.word 0x24030001\n\t.word 0x14430003\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x24020011\n\t.word 0x0C079D33\n\t.word 0x2404002A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E81A4\n.L801E81A4:\n\t.word 0x0C00C35E\n\t.word 0x24040010\n\t.word 0x0C078B24\n\t.word 0x2404000E\n\t.word 0xAE820024\n\t.word 0x2402003C\n\t.word 0xA6820030\n\t.word 0x0807A5E8\n\t.word 0x24020012\n\t.globl .L801E81C8\n.L801E81C8:\n\t.word 0x96820030\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6820030\n\t.word 0x32420050\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x0C07DEFB\n\t.word 0x02402021\n\t.word 0xA6800030\n\t.word 0x86820030\n\t.word 0x00000000\n\t.word 0x1C40056B\n\t.word 0x24020013\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.globl .L801E8208\n.L801E8208:\n\t.word 0x24040014\n\t.word 0x0C079D33\n\t.word 0xA280004A\n\t.word 0xAE820020\n\t.word 0x24020001\n\t.word 0xA2820041\n\t.word 0x24020014\n\t.word 0xA680002E\n\t.word 0x0807A5E8\n\t.word 0xA280004B\n\t.globl .L801E8230\n.L801E8230:\n\t.word 0x9682002E\n\t.word 0x00000000\n\t.word 0x24420199\n\t.word 0xA682002E\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400556\n\t.word 0x24021000\n\t.word 0xA682002E\n\t.word 0x0807A5E8\n\t.word 0x24020015\n\t.globl .L801E8260\n.L801E8260:\n\t.word 0x0807A5E8\n\t.word 0x24020016\n\t.globl .L801E8268\n.L801E8268:\n\t.word 0x0807A5E8\n\t.word 0x24020017\n\t.globl .L801E8270\n.L801E8270:\n\t.word 0x9282004B\n\t.word 0x24134000\n\t.word 0x24170002\n\t.word 0x14570002\n\t.word 0x0002AB80\n\t.word 0x24136000\n\t.word 0x1440004F\n\t.word 0x3C06801D\n\t.word 0x0C078A09\n\t.word 0x00000000\n\t.word 0x3C038005\n\t.word 0x2471624C\n\t.word 0x02202821\n\t.word 0x9284003C\n\t.word 0x3406E000\n\t.word 0x00408021\n\t.word 0x0C00A5A0\n\t.word 0x00042100\n\t.word 0x00401821\n\t.word 0x2402FFFF\n\t.word 0x1062FE5B\n\t.word 0x2402001D\n\t.word 0x1477001C\n\t.word 0x27A60040\n\t.word 0x02202821\n\t.word 0x9284003C\n\t.word 0x24070080\n\t.word 0xAFA00010\n\t.word 0x0C00A790\n\t.word 0x00042100\n\t.word 0x24030080\n\t.word 0x14430013\n\t.word 0x00000000\n\t.word 0x27A40092\n\t.word 0x3C05801F\n\t.word 0x24A5BBA4\n\t.word 0x0C00A8DB\n\t.word 0x24060004\n\t.word 0x1040000C\n\t.word 0x24020001\n\t.word 0x24040009\n\t.word 0x3C05801D\n\t.word 0x34A55000\n\t.word 0xA2800041\n\t.word 0xAE800020\n\t.word 0x0C00D87E\n\t.word 0xA282004A\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x24020020\n\t.word 0x0C078A0B\n\t.word 0x00000000\n\t.word 0x00402021\n\t.word 0x3C05801D\n\t.word 0x34A51000\n\t.word 0x0C00A8C6\n\t.word 0x02003021\n\t.word 0x3C04801D\n\t.word 0x34841004\n\t.word 0x3C058005\n\t.word 0x24020007\n\t.word 0x3C01801D\n\t.word 0xA0221003\n\t.word 0x0C00A8AA\n\t.word 0x24A56260\n\t.word 0x24040001\n\t.word 0x00803021\n\t.word 0x9285003C\n\t.word 0x24070036\n\t.word 0x0C07AC03\n\t.word 0x00052900\n\t.word 0x3C058005\n\t.word 0x24A5624C\n\t.word 0x3C06801D\n\t.word 0x34C61000\n\t.word 0x9284003C\n\t.word 0x02003821\n\t.word 0xAFA00010\n\t.word 0x0C00A6E8\n\t.word 0x00042100\n\t.word 0x00401821\n\t.word 0x14700020\n\t.word 0x02639823\n\t.word 0x02A3A821\n\t.word 0x3C06801D\n\t.word 0x34C61800\n\t.word 0x3C028005\n\t.word 0x2451624C\n\t.word 0x02202821\n\t.word 0x02A63021\n\t.word 0x9284003C\n\t.word 0x02603821\n\t.word 0xAFB50010\n\t.word 0x0C00A6E8\n\t.word 0x00042100\n\t.word 0x14530012\n\t.word 0x24020002\n\t.word 0x9283004B\n\t.word 0x00000000\n\t.word 0x14620027\n\t.word 0x00000000\n\t.word 0x0C078A09\n\t.word 0x24130080\n\t.word 0x02202821\n\t.word 0x3C06801D\n\t.word 0x34C61880\n\t.word 0x2450FF80\n\t.word 0x02003821\n\t.word 0x9284003C\n\t.word 0xAFB30010\n\t.word 0x0C00A6E8\n\t.word 0x00042100\n\t.word 0x10500007\n\t.word 0x02202821\n\t.word 0x9285003C\n\t.word 0x24040001\n\t.word 0x0C07AC15\n\t.word 0x00052900\n\t.word 0x08079F0C\n\t.word 0x2402001D\n\t.word 0x3C06801D\n\t.word 0x34C61800\n\t.word 0x9284003C\n\t.word 0x24070080\n\t.word 0xAFA00010\n\t.word 0x0C00A6E8\n\t.word 0x00042100\n\t.word 0x24040001\n\t.word 0x9285003C\n\t.word 0x00408021\n\t.word 0x0C07AC15\n\t.word 0x00052900\n\t.word 0x1613FFF1\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404001A\n\t.word 0xAE820020\n\t.word 0x0C00C35E\n\t.word 0x24040013\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x24020018\n\t.globl .L801E84B0\n.L801E84B0:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x24420001\n\t.word 0x2C420002\n\t.word 0x1040FFDF\n\t.word 0x3C03801F\n\t.word 0x9282004B\n\t.word 0x2463BD54\n\t.word 0x00021040\n\t.word 0x00431021\n\t.word 0x94420000\n\t.word 0x00000000\n\t.word 0xA6820054\n\t.word 0x0807A5E8\n\t.word 0x24020019\n\t.globl .L801E84F8\n.L801E84F8:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x24420001\n\t.word 0x2C420002\n\t.word 0x1040FFCD\n\t.word 0x24020002\n\t.word 0x9283004B\n\t.word 0x00000000\n\t.word 0x14620006\n\t.word 0x32420040\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0xA6800054\n\t.word 0x96820054\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6820054\n\t.word 0x00021400\n\t.word 0x04410494\n\t.word 0x2402001A\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.globl .L801E8564\n.L801E8564:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x24420001\n\t.word 0x2C420002\n\t.word 0x1040FDAB\n\t.word 0x2402001D\n\t.word 0x9682002E\n\t.word 0x00000000\n\t.word 0x2442FE67\n\t.word 0xA682002E\n\t.word 0x00021400\n\t.word 0x1C400482\n\t.word 0x00000000\n\t.word 0x9282004B\n\t.word 0xA680002E\n\t.word 0x24420001\n\t.word 0xA282004B\n\t.word 0x304200FF\n\t.word 0x2C420003\n\t.word 0x14400478\n\t.word 0x2402001B\n\t.word 0x2402001C\n\t.word 0x0807A5E8\n\t.word 0xA2800041\n\t.globl .L801E85D0\n.L801E85D0:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x24420001\n\t.word 0x2C420002\n\t.word 0x1040FD90\n\t.word 0x2402001D\n\t.word 0x9682002E\n\t.word 0x00000000\n\t.word 0x24420199\n\t.word 0xA682002E\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400465\n\t.word 0x24021000\n\t.word 0x0C07AB93\n\t.word 0xA682002E\n\t.word 0x0807A5E8\n\t.word 0x24020016\n\t.globl .L801E8628\n.L801E8628:\n\t.word 0x0C079D33\n\t.word 0x2404001A\n\t.word 0x24030001\n\t.word 0x3C10801F\n\t.word 0xA283004A\n\t.word 0x9203C2F4\n\t.word 0x00000000\n\t.word 0x10600006\n\t.word 0xAE820020\n\t.word 0x24040009\n\t.word 0x3C05801D\n\t.word 0x0C00D87E\n\t.word 0x34A55000\n\t.word 0xA200C2F4\n\t.word 0x0807A5E8\n\t.word 0x24020002\n\t.globl .L801E8668\n.L801E8668:\n\t.word 0x24040007\n\t.word 0xA2800041\n\t.word 0x0C079D33\n\t.word 0xAE800020\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E8690\n.L801E8690:\n\t.word 0x0C00A32D\n\t.word 0x3C10801F\n\t.word 0x0C07AB93\n\t.word 0x00000000\n\t.word 0x9284003C\n\t.word 0x2605C2E0\n\t.word 0x0C014270\n\t.word 0x00042100\n\t.word 0x14400009\n\t.word 0x00002021\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x00802821\n\t.word 0x0C0139C8\n\t.word 0x27A600C0\n\t.word 0x8FA300C0\n\t.word 0x9605C2E0\n\t.word 0x2C620003\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x10600006\n\t.word 0x00000000\n\t.word 0x0807A1DB\n\t.word 0x00000000\n\t.word 0x24020003\n\t.word 0x14620017\n\t.word 0x00000000\n\t.word 0x10A00011\n\t.word 0x3C02801F\n\t.word 0x8C42C2D0\n\t.word 0x00000000\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x2442003F\n\t.word 0x00021183\n\t.word 0x10A2000B\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x24040004\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0807A5E8\n\t.word 0x24020021\n\t.word 0x0807A5E8\n\t.word 0x24020024\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E878C\n.L801E878C:\n\t.word 0x0807A5E8\n\t.word 0x24020046\n\t.globl .L801E8794\n.L801E8794:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x28620002\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x2862FFFF\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0C00D780\n\t.word 0x00000000\n\t.word 0x144003EE\n\t.word 0x24020002\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.globl .L801E87FC\n.L801E87FC:\n\t.word 0x0C00C35E\n\t.word 0x24040010\n\t.word 0x0C079D33\n\t.word 0x24040005\n\t.word 0x0C07AB9D\n\t.word 0x00408821\n\t.word 0xA280003F\n\t.word 0x0C00DEB7\n\t.word 0x24100042\n\t.word 0x24030004\n\t.word 0x14430002\n\t.word 0x02202021\n\t.word 0x24100038\n\t.word 0x0C07DCA3\n\t.word 0x02002821\n\t.word 0x24020001\n\t.word 0xA282003D\n\t.word 0x0807A5E8\n\t.word 0x24020022\n\t.globl .L801E8848\n.L801E8848:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x28620002\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x2862FFFF\n\t.word 0x10400009\n\t.word 0x03C02021\n\t.word 0x0C079D33\n\t.word 0x2404000A\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x8286003F\n\t.word 0x0C07D9DA\n\t.word 0x24050002\n\t.word 0x00022600\n\t.word 0x00042603\n\t.word 0x0C07DBE2\n\t.word 0xA282003F\n\t.word 0x32420040\n\t.word 0x1040000C\n\t.word 0x32420010\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x8282003F\n\t.word 0x00000000\n\t.word 0x10400003\n\t.word 0xA280003D\n\t.word 0x0807A239\n\t.word 0x24020046\n\t.word 0x24020023\n\t.word 0xA6C20000\n\t.word 0x32420010\n\t.word 0x104003AE\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040003\n\t.word 0x0807A5E8\n\t.word 0x24020046\n\t.globl .L801E8904\n.L801E8904:\n\t.word 0x3C058005\n\t.word 0x24A5624C\n\t.word 0x27A600C8\n\t.word 0x9284003C\n\t.word 0x24070080\n\t.word 0xAFA00010\n\t.word 0x0C00A790\n\t.word 0x00042100\n\t.word 0x24030002\n\t.word 0xAFA30148\n\t.word 0x24030080\n\t.word 0x14430023\n\t.word 0x27A4011A\n\t.word 0x3C05801F\n\t.word 0x24A5BBA4\n\t.word 0x0C00A8DB\n\t.word 0x24060004\n\t.word 0x10400011\n\t.word 0x00000000\n\t.word 0x3C02801F\n\t.word 0x9283003C\n\t.word 0x8C45C2D0\n\t.word 0x00000000\n\t.word 0x04A10002\n\t.word 0x00032100\n\t.word 0x24A5003F\n\t.word 0x00052983\n\t.word 0x0C013B19\n\t.word 0x00003021\n\t.word 0x00002021\n\t.word 0x00802821\n\t.word 0x0C0139C8\n\t.word 0x27A60148\n\t.word 0x0807A270\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404001B\n\t.word 0x00402021\n\t.word 0x0C07DCA3\n\t.word 0x24050042\n\t.word 0x24020009\n\t.word 0xA6820016\n\t.word 0x24020046\n\t.word 0xA6820018\n\t.word 0xA682001A\n\t.word 0x0807A5E8\n\t.word 0x24020048\n\t.word 0x8FA20148\n\t.word 0x00000000\n\t.word 0x14400005\n\t.word 0x00000000\n\t.word 0x0C01098D\n\t.word 0x24040004\n\t.word 0x0807A5E8\n\t.word 0x24020002\n\t.word 0x0C079D33\n\t.word 0x24040013\n\t.word 0xAE820024\n\t.word 0x24020046\n\t.word 0xA6820016\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E8A00\n.L801E8A00:\n\t.word 0x0C079D66\n\t.word 0x00000000\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x24021000\n\t.word 0xA6820032\n\t.word 0x24020008\n\t.word 0xA2820045\n\t.word 0x0807A5E8\n\t.word 0x24020025\n\t.globl .L801E8A28\n.L801E8A28:\n\t.word 0x0C00D780\n\t.word 0x00000000\n\t.word 0x1440035D\n\t.word 0x24020026\n\t.word 0x08079F0C\n\t.word 0xA6C20000\n\t.globl .L801E8A40\n.L801E8A40:\n\t.word 0x96820032\n\t.word 0x02802021\n\t.word 0x2442FF56\n\t.word 0x0C079D83\n\t.word 0xA6820032\n\t.word 0x92820045\n\t.word 0x00000000\n\t.word 0x30420002\n\t.word 0x10400003\n\t.word 0x24020001\n\t.word 0x0807A29D\n\t.word 0xA2820046\n\t.word 0xA2800046\n\t.word 0x86820032\n\t.word 0x00000000\n\t.word 0x1C4002E7\n\t.word 0x02802021\n\t.word 0x24020027\n\t.word 0xA6800032\n\t.word 0x0807A587\n\t.word 0xA6C20000\n\t.globl .L801E8A94\n.L801E8A94:\n\t.word 0x03C02021\n\t.word 0x82860046\n\t.word 0x24050004\n\t.word 0x0C07D9DA\n\t.word 0xA2800056\n\t.word 0x02802021\n\t.word 0x24050001\n\t.word 0x00023600\n\t.word 0x00063603\n\t.word 0x0C079E4E\n\t.word 0xA2820046\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x3C04801F\n\t.word 0x82830046\n\t.word 0x2484BD4C\n\t.word 0x00031840\n\t.word 0x00641821\n\t.word 0x94640000\n\t.word 0x0C079D3E\n\t.word 0x00408021\n\t.word 0x24110001\n\t.word 0x16110005\n\t.word 0xAE820020\n\t.word 0x24021000\n\t.word 0xA6820032\n\t.word 0x0807A5E8\n\t.word 0x24020002\n\t.word 0x32420010\n\t.word 0x10400006\n\t.word 0x32420040\n\t.word 0x0C00C352\n\t.word 0x24040003\n\t.word 0x24020046\n\t.word 0xA6C20000\n\t.word 0x32420040\n\t.word 0x10400320\n\t.word 0x00000000\n\t.word 0x92820045\n\t.word 0x82830046\n\t.word 0x00000000\n\t.word 0x00621007\n\t.word 0x30420001\n\t.word 0x1040001B\n\t.word 0x00000000\n\t.word 0x1071000D\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x1060FC35\n\t.word 0x24020028\n\t.word 0x0807A5EA\n\t.word 0x00000000\n\t.word 0x10620009\n\t.word 0x24020003\n\t.word 0x1062000B\n\t.word 0x00000000\n\t.word 0x0807A5EA\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x08079F0C\n\t.word 0x2402002D\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x08079F0C\n\t.word 0x2402002A\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x08079F0C\n\t.word 0x24020036\n\t.word 0x0C00C352\n\t.word 0x24040005\n\t.word 0x0807A5EA\n\t.word 0x00000000\n\t.globl .L801E8BC0\n.L801E8BC0:\n\t.word 0x3C10801D\n\t.word 0x0C07AB93\n\t.word 0x36101000\n\t.word 0x02802021\n\t.word 0x3C05801D\n\t.word 0x0C079E73\n\t.word 0x34A51000\n\t.word 0x14400010\n\t.word 0x00000000\n\t.word 0x9202000E\n\t.word 0x00000000\n\t.word 0x10400017\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040005\n\t.word 0x0C079D33\n\t.word 0x24040015\n\t.word 0xAE820024\n\t.word 0x24020027\n\t.word 0xA6820016\n\t.word 0x24020002\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404000C\n\t.word 0xAE820024\n\t.word 0x24020027\n\t.word 0xA6820016\n\t.word 0x24020002\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x3C04801D\n\t.word 0x0C079E0C\n\t.word 0x34841000\n\t.word 0x02802021\n\t.word 0x3C05801D\n\t.word 0x0C079EA1\n\t.word 0x34A51000\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404000C\n\t.word 0xAE820024\n\t.word 0x24020024\n\t.word 0xA6820016\n\t.word 0x24020002\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0C078A05\n\t.word 0x00000000\n\t.word 0x0C079E3F\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x24020029\n\t.globl .L801E8CBC\n.L801E8CBC:\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x24020027\n\t.word 0x08079F0C\n\t.word 0xA6C20000\n\t.globl .L801E8CD0\n.L801E8CD0:\n\t.word 0x3C10801D\n\t.word 0x0C07AB93\n\t.word 0x36101000\n\t.word 0x24020001\n\t.word 0xA2820056\n\t.word 0x02802021\n\t.word 0x3C05801D\n\t.word 0x0C079E73\n\t.word 0x34A51000\n\t.word 0x14400012\n\t.word 0x00000000\n\t.word 0x9202000E\n\t.word 0x00000000\n\t.word 0x10400002\n\t.word 0x24040016\n\t.word 0x24040017\n\t.word 0x0C079D33\n\t.word 0x00000000\n\t.word 0x00402021\n\t.word 0x0C07DCA3\n\t.word 0x2405003E\n\t.word 0x2402002B\n\t.word 0xA6820016\n\t.word 0x24020027\n\t.word 0xA6820018\n\t.word 0xA682001A\n\t.word 0x0807A5E8\n\t.word 0x24020048\n\t.word 0x0C079D33\n\t.word 0x2404000C\n\t.word 0xAE820024\n\t.word 0x24020027\n\t.word 0xA6820016\n\t.word 0x24020002\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E8D64\n.L801E8D64:\n\t.word 0x3C04801D\n\t.word 0x34841000\n\t.word 0x0C079E0C\n\t.word 0xA2800056\n\t.word 0x0C079D54\n\t.word 0x00000000\n\t.word 0x02802021\n\t.word 0x3C05801D\n\t.word 0x00408021\n\t.word 0x3C01801D\n\t.word 0xAC301028\n\t.word 0x0C079EA1\n\t.word 0x34A51000\n\t.word 0x1040000C\n\t.word 0x00000000\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x0C079D33\n\t.word 0x2404000C\n\t.word 0xAE820024\n\t.word 0x24020024\n\t.word 0xA6820016\n\t.word 0x24020002\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.word 0x0C078A05\n\t.word 0x00000000\n\t.word 0x0C079E3F\n\t.word 0x00000000\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x0C00DCB4\n\t.word 0x00000000\n\t.word 0xAC500028\n\t.word 0x0807A5E8\n\t.word 0x2402002C\n\t.globl .L801E8DF8\n.L801E8DF8:\n\t.word 0x0C07AB9D\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x24020027\n\t.globl .L801E8E08\n.L801E8E08:\n\t.word 0x02802021\n\t.word 0x24050001\n\t.word 0x3C11801D\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x36311000\n\t.word 0x02802021\n\t.word 0x3C05801D\n\t.word 0x0C079E73\n\t.word 0x34A51000\n\t.word 0x2404000C\n\t.word 0x0C079D33\n\t.word 0x00408021\n\t.word 0x16000018\n\t.word 0xAE820024\n\t.word 0x02802021\n\t.word 0x3C05801D\n\t.word 0x0C079DB1\n\t.word 0x34A51000\n\t.word 0x1040000F\n\t.word 0x02802021\n\t.word 0x24020003\n\t.word 0xA222000E\n\t.word 0x3C05801D\n\t.word 0x0C079EA1\n\t.word 0x34A51000\n\t.word 0x1440000B\n\t.word 0x00000000\n\t.word 0x0C079D54\n\t.word 0x00000000\n\t.word 0xAE220028\n\t.word 0x0C078A05\n\t.word 0xA220000E\n\t.word 0x0807A5E8\n\t.word 0x2402002E\n\t.word 0x0C079D33\n\t.word 0x24040018\n\t.word 0xAE820024\n\t.word 0x24020027\n\t.word 0xA6820016\n\t.word 0x24020002\n\t.word 0xA6820018\n\t.word 0x0807A5E8\n\t.word 0x2402004A\n\t.globl .L801E8EB8\n.L801E8EB8:\n\t.word 0x0C00DCB4\n\t.word 0x3C15801D\n\t.word 0x02802021\n\t.word 0x24050001\n\t.word 0x36B53000\n\t.word 0x82860046\n\t.word 0x241000C6\n\t.word 0x0C079E4E\n\t.word 0xAFA2014C\n\t.word 0xA2A00000\n\t.word 0x2610FFFF\n\t.word 0x0601FFFD\n\t.word 0x26B50001\n\t.word 0x00009821\n\t.word 0x3C02801F\n\t.word 0x245EC08C\n\t.word 0x3C15801D\n\t.word 0x36B53000\n\t.word 0x02608021\n\t.word 0x02809021\n\t.word 0x92420050\n\t.word 0x00000000\n\t.word 0x1040001E\n\t.word 0x00008821\n\t.word 0x03D0B821\n\t.word 0x0C07AC2E\n\t.word 0x00000000\n\t.word 0x00401821\n\t.word 0x04610003\n\t.word 0x000211C3\n\t.word 0x2462007F\n\t.word 0x000211C3\n\t.word 0x000211C0\n\t.word 0x00621023\n\t.word 0x00021080\n\t.word 0x00571021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x02A21821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x24420001\n\t.word 0xA0620000\n\t.word 0x304200FF\n\t.word 0x2C420064\n\t.word 0x14400002\n\t.word 0x24020064\n\t.word 0xA0620000\n\t.word 0x92420050\n\t.word 0x26310001\n\t.word 0x0222102A\n\t.word 0x1440FFE5\n\t.word 0x26730001\n\t.word 0x26100001\n\t.word 0x2A020004\n\t.word 0x1440FFDC\n\t.word 0x26520001\n\t.word 0x92820049\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x00000000\n\t.word 0x92A20041\n\t.word 0x26730001\n\t.word 0x24420001\n\t.word 0xA2A20041\n\t.word 0x16600005\n\t.word 0x3C12801D\n\t.word 0x0C01098D\n\t.word 0x24040004\n\t.word 0x0807A5E8\n\t.word 0x24020027\n\t.word 0x36523000\n\t.word 0x3C11801D\n\t.word 0x36313100\n\t.word 0x00009821\n\t.word 0x02608021\n\t.word 0x24170064\n\t.word 0x24150041\n\t.word 0x92420000\n\t.word 0x00000000\n\t.word 0x10400015\n\t.word 0x00000000\n\t.word 0x16170003\n\t.word 0x00000000\n\t.word 0x0C00DC66\n\t.word 0x2404007B\n\t.word 0x16150009\n\t.word 0x00000000\n\t.word 0x8FA8014C\n\t.word 0x00000000\n\t.word 0x91020000\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x2410006E\n\t.word 0xA2300000\n\t.word 0x26310001\n\t.word 0x92420000\n\t.word 0x26730001\n\t.word 0xA2220000\n\t.word 0x26310001\n\t.word 0x26100001\n\t.word 0x2A0200C7\n\t.word 0x1440FFE5\n\t.word 0x26520001\n\t.word 0x2402002F\n\t.word 0x0807A5E8\n\t.word 0xA2930048\n\t.globl .L801E906C\n.L801E906C:\n\t.word 0x0C079D33\n\t.word 0x24040012\n\t.word 0x02802021\n\t.word 0xAE820020\n\t.word 0x24021000\n\t.word 0xA280003A\n\t.word 0x0C079D83\n\t.word 0xA6820034\n\t.word 0x24020030\n\t.word 0xA6C20000\n\t.globl .L801E9094\n.L801E9094:\n\t.word 0x02802021\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x00002821\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x96820034\n\t.word 0x00000000\n\t.word 0x2442FF56\n\t.word 0xA6820034\n\t.word 0x00021400\n\t.word 0x1C4001B9\n\t.word 0x24020031\n\t.word 0x0807A5E8\n\t.word 0xA6800034\n\t.globl .L801E90D0\n.L801E90D0:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x02802021\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x00002821\n\t.word 0x0807A5E8\n\t.word 0x24020032\n\t.globl .L801E90F0\n.L801E90F0:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x02802021\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x00002821\n\t.word 0x32420040\n\t.word 0x104001A6\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040008\n\t.word 0x9285003A\n\t.word 0x92840048\n\t.word 0x24A20001\n\t.word 0x00021840\n\t.word 0x00621821\n\t.word 0x00031880\n\t.word 0x00621823\n\t.word 0x0064182A\n\t.word 0x14600003\n\t.word 0x24030E67\n\t.word 0x0807A5E8\n\t.word 0x24020034\n\t.word 0x9282003A\n\t.word 0xA285003B\n\t.word 0xA6830038\n\t.word 0x24420001\n\t.word 0xA282003A\n\t.word 0x0807A5E8\n\t.word 0x24020033\n\t.globl .L801E9168\n.L801E9168:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x96820038\n\t.word 0x00000000\n\t.word 0x2442FE67\n\t.word 0xA6820038\n\t.word 0x00021400\n\t.word 0x1C400005\n\t.word 0x32420040\n\t.word 0x24020032\n\t.word 0xA6800038\n\t.word 0xA6C20000\n\t.word 0x32420040\n\t.word 0x10400003\n\t.word 0x24020032\n\t.word 0x08079F0C\n\t.word 0xA6800038\n\t.word 0x02802021\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x00002821\n\t.word 0x0807A5EA\n\t.word 0x00000000\n\t.globl .L801E91C4\n.L801E91C4:\n\t.word 0x3C10801D\n\t.word 0x36103100\n\t.word 0x92820048\n\t.word 0x00008821\n\t.word 0x1040000B\n\t.word 0xAE800020\n\t.word 0x92040000\n\t.word 0x26100001\n\t.word 0x92050000\n\t.word 0x0C00840D\n\t.word 0x26100001\n\t.word 0x92820048\n\t.word 0x26310001\n\t.word 0x0222102A\n\t.word 0x1440FFF7\n\t.word 0x00000000\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x0C07DA22\n\t.word 0x00000000\n\t.word 0x24020035\n\t.word 0xA6C20000\n\t.globl .L801E921C\n.L801E921C:\n\t.word 0x02802021\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x00002821\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x96820034\n\t.word 0x00000000\n\t.word 0x244200AA\n\t.word 0xA6820034\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x14400155\n\t.word 0x24021000\n\t.word 0xA6820034\n\t.word 0x0807A5E8\n\t.word 0x24020027\n\t.globl .L801E9264\n.L801E9264:\n\t.word 0x02802021\n\t.word 0x24020037\n\t.word 0xA280004F\n\t.word 0x0807A587\n\t.word 0xA6C20000\n\t.globl .L801E9278\n.L801E9278:\n\t.word 0x3C02801F\n\t.word 0x9283004F\n\t.word 0x2442BD3C\n\t.word 0x00621821\n\t.word 0x90640000\n\t.word 0x0C079ED0\n\t.word 0x00000000\n\t.word 0x90440017\n\t.word 0x0C079EC6\n\t.word 0x00000000\n\t.word 0x3C03801F\n\t.word 0x24020001\n\t.word 0xA062C2F4\n\t.word 0x24020038\n\t.word 0xA6C20000\n\t.globl .L801E92B4\n.L801E92B4:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x96820036\n\t.word 0x00000000\n\t.word 0x2442FE67\n\t.word 0xA6820036\n\t.word 0x00021400\n\t.word 0x1C4000D2\n\t.word 0x02802021\n\t.word 0x3C02801F\n\t.word 0x9283004F\n\t.word 0x2442BD3C\n\t.word 0xA6800036\n\t.word 0x00621821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0xA282004B\n\t.word 0x24020039\n\t.word 0x0807A587\n\t.word 0xA6C20000\n\t.globl .L801E9304\n.L801E9304:\n\t.word 0x0C00D780\n\t.word 0x00000000\n\t.word 0x14400126\n\t.word 0x2402003A\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.globl .L801E931C\n.L801E931C:\n\t.word 0x3C04801D\n\t.word 0x0C00D7DC\n\t.word 0x34843000\n\t.word 0x24040025\n\t.word 0x24020001\n\t.word 0x0C079D33\n\t.word 0xA2820041\n\t.word 0xAE820020\n\t.word 0x0807A5E8\n\t.word 0x2402003B\n\t.globl .L801E9344\n.L801E9344:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x9682002E\n\t.word 0x00000000\n\t.word 0x24420199\n\t.word 0xA682002E\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x1440010F\n\t.word 0x24021000\n\t.word 0xA682002E\n\t.word 0x0807A5E8\n\t.word 0x2402003C\n\t.globl .L801E937C\n.L801E937C:\n\t.word 0x2402003D\n\t.word 0xA6C20000\n\t.globl .L801E9384\n.L801E9384:\n\t.word 0x03C02021\n\t.word 0x9290004F\n\t.word 0x9285004E\n\t.word 0x0C07DA00\n\t.word 0x02003021\n\t.word 0x02802021\n\t.word 0x0C079D83\n\t.word 0xA282004F\n\t.word 0x9282004F\n\t.word 0x00000000\n\t.word 0x10500002\n\t.word 0x2402003E\n\t.word 0xA6C20000\n\t.word 0x32420010\n\t.word 0x104000FA\n\t.word 0x00000000\n\t.word 0x0C00C352\n\t.word 0x24040003\n\t.word 0x0807A5E8\n\t.word 0x24020041\n\t.globl .L801E93D4\n.L801E93D4:\n\t.word 0x3C02801F\n\t.word 0x9283004F\n\t.word 0x2442BD3C\n\t.word 0x00621821\n\t.word 0x90640000\n\t.word 0x0C079ED0\n\t.word 0x00000000\n\t.word 0x90440017\n\t.word 0x0C079EC6\n\t.word 0x00000000\n\t.word 0x0807A5E8\n\t.word 0x2402003F\n\t.globl .L801E9404\n.L801E9404:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x9682002E\n\t.word 0x00000000\n\t.word 0x2442FE67\n\t.word 0xA682002E\n\t.word 0x00021400\n\t.word 0x1C4000E1\n\t.word 0x3C02801F\n\t.word 0x9283004F\n\t.word 0x2442BD3C\n\t.word 0xA680002E\n\t.word 0x00621821\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0xA282004B\n\t.word 0x0807A5E8\n\t.word 0x24020040\n\t.globl .L801E944C\n.L801E944C:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x0C00D780\n\t.word 0x00000000\n\t.word 0x144000D2\n\t.word 0x2402003A\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.globl .L801E946C\n.L801E946C:\n\t.word 0x24040009\n\t.word 0x3C05801D\n\t.word 0x0C00D834\n\t.word 0x34A55000\n\t.word 0x24020042\n\t.word 0xA6C20000\n\t.globl .L801E9484\n.L801E9484:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x9682002E\n\t.word 0x00000000\n\t.word 0x2442FE67\n\t.word 0xA682002E\n\t.word 0x00021400\n\t.word 0x1C4000C1\n\t.word 0x24020043\n\t.word 0x0807A5E8\n\t.word 0xA680002E\n\t.globl .L801E94B0\n.L801E94B0:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x24020044\n\t.word 0x0807A5E8\n\t.word 0xA2800041\n\t.globl .L801E94C4\n.L801E94C4:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x0C00D780\n\t.word 0x00000000\n\t.word 0x144000B4\n\t.word 0x3C04801D\n\t.word 0x0C00D7DC\n\t.word 0x34845000\n\t.word 0x3C02801F\n\t.word 0xA040C2F4\n\t.word 0x3C02801F\n\t.word 0x9283004F\n\t.word 0x2442BD3C\n\t.word 0x00621821\n\t.word 0x90640000\n\t.word 0x0C079D3E\n\t.word 0x00000000\n\t.word 0x92830045\n\t.word 0xAE820020\n\t.word 0x24020008\n\t.word 0x14620007\n\t.word 0x24021000\n\t.word 0xA6820032\n\t.word 0xA6820036\n\t.word 0x24020001\n\t.word 0xA282004A\n\t.word 0x0807A5E8\n\t.word 0x24020002\n\t.word 0x0807A5E8\n\t.word 0x24020045\n\t.globl .L801E953C\n.L801E953C:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x96820036\n\t.word 0x00000000\n\t.word 0x24420199\n\t.word 0xA6820036\n\t.word 0x00021400\n\t.word 0x00021403\n\t.word 0x28421000\n\t.word 0x1440002E\n\t.word 0x02802021\n\t.word 0x24021000\n\t.word 0xA6820036\n\t.word 0x24020027\n\t.word 0x0807A587\n\t.word 0xA6C20000\n\t.globl .L801E957C\n.L801E957C:\n\t.word 0x00002821\n\t.word 0x24060010\n\t.word 0x3C02801F\n\t.word 0xA280003D\n\t.word 0x8C44C2F8\n\t.word 0x0C004D3C\n\t.word 0x00A03821\n\t.word 0x0C07AB93\n\t.word 0x3C10801F\n\t.word 0x9202C2F4\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x24040009\n\t.word 0x3C05801D\n\t.word 0x0C00D87E\n\t.word 0x34A55000\n\t.word 0xA200C2F4\n\t.word 0x24020047\n\t.word 0x0807A583\n\t.word 0xA6C20000\n\t.globl .L801E95CC\n.L801E95CC:\n\t.word 0x9682002C\n\t.word 0x00000000\n\t.word 0x2442FF00\n\t.word 0xA682002C\n\t.word 0x00021400\n\t.word 0x1C40000A\n\t.word 0x3C02801F\n\t.word 0x8C44C2F8\n\t.word 0x0C004C40\n\t.word 0xA680002C\n\t.word 0x0C00D704\n\t.word 0x00000000\n\t.word 0x0C07C63F\n\t.word 0x02802021\n\t.word 0x0C07C2EC\n\t.word 0x00000000\n\t.word 0x86820036\n\t.word 0x00000000\n\t.word 0x10400064\n\t.word 0x02802021\n\t.word 0x82860046\n\t.word 0x0C079E4E\n\t.word 0x24050001\n\t.word 0x0807A5EA\n\t.word 0x00000000\n\t.globl .L801E9630\n.L801E9630:\n\t.word 0x24020001\n\t.word 0xA282003F\n\t.word 0x0C07AB9D\n\t.word 0xA282003D\n\t.word 0x0807A5E8\n\t.word 0x24020049\n\t.globl .L801E9648\n.L801E9648:\n\t.word 0x9284003C\n\t.word 0x0C07ABA6\n\t.word 0x00042100\n\t.word 0x0C079D49\n\t.word 0x00402021\n\t.word 0x00401821\n\t.word 0x28620002\n\t.word 0x10400003\n\t.word 0x2862FFFF\n\t.word 0x10400004\n\t.word 0x03C02021\n\t.word 0x9682001A\n\t.word 0x0807A5E8\n\t.word 0xA280003D\n\t.word 0x8286003F\n\t.word 0x0C07D9DA\n\t.word 0x24050002\n\t.word 0x00402021\n\t.word 0x32420010\n\t.word 0x10400006\n\t.word 0xA284003F\n\t.word 0x0C00C352\n\t.word 0x24040003\n\t.word 0x96820018\n\t.word 0x0807A5E8\n\t.word 0xA280003D\n\t.word 0x32420040\n\t.word 0x1040000A\n\t.word 0x00042600\n\t.word 0x0C00C352\n\t.word 0x24040002\n\t.word 0x8282003F\n\t.word 0x00000000\n\t.word 0x10400033\n\t.word 0xA280003D\n\t.word 0x96820018\n\t.word 0x0807A5EA\n\t.word 0xA6C20000\n\t.word 0x0C07DBE2\n\t.word 0x00042603\n\t.word 0x0807A5EA\n\t.word 0x00000000\n\t.globl .L801E96F0\n.L801E96F0:\n\t.word 0x24020258\n\t.word 0xA280003D\n\t.word 0x0C07AB9D\n\t.word 0xA6820030\n\t.word 0x2402004B\n\t.word 0x0807A5E8\n\t.word 0xA2800047\n\t.globl .L801E970C\n.L801E970C:\n\t.word 0x0C079D83\n\t.word 0x02802021\n\t.word 0x00401821\n\t.word 0x2402FFFF\n\t.word 0x10620007\n\t.word 0x24040001\n\t.word 0x14640002\n\t.word 0x24020003\n\t.word 0xA2840047\n\t.word 0x14620002\n\t.word 0x00000000\n\t.word 0xA2840047\n\t.word 0x96820030\n\t.word 0x00000000\n\t.word 0x2442FFFF\n\t.word 0xA6820030\n\t.word 0x32420050\n\t.word 0x10400004\n\t.word 0x00000000\n\t.word 0x0C07DEFB\n\t.word 0x02402021\n\t.word 0xA6800030\n\t.word 0x86820030\n\t.word 0x00000000\n\t.word 0x1C40000E\n\t.word 0x00000000\n\t.word 0x82820047\n\t.word 0x00000000\n\t.word 0x10400007\n\t.word 0xA6800030\n\t.word 0x96830018\n\t.word 0x24021000\n\t.word 0xA6820032\n\t.word 0xA6820034\n\t.word 0x0807A5EA\n\t.word 0xA6C30000\n\t.word 0x96820016\n\t.word 0x00000000\n\t.word 0xA6C20000\n\t.word 0x8683002C\n\t.word 0x86820036\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630FFF\n\t.word 0x0C07C252\n\t.word 0x00032303\n\t.word 0x8FBF0174\n\t.word 0x8FBE0170\n\t.word 0x8FB7016C\n\t.word 0x8FB60168\n\t.word 0x8FB50164\n\t.word 0x8FB40160\n\t.word 0x8FB3015C\n\t.word 0x8FB20158\n\t.word 0x8FB10154\n\t.word 0x8FB00150\n\t.word 0x27BD0178\n\t.word 0x03E00008\n\t.word 0x00000000\n");
+static void UpdateChocoboWorldMenu(ChocoboWorldMenuCtx *ctx) {
+    u16 repeat;
+    u16 pressed;
+    u16 state;
+    u16 *stepPtr;
 
-void func_801E9804(void *arg0, s32 arg1) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0xAFBF0024\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x9084003C\n\t.word 0x00C08021\n\t.word 0x0C079D33\n\t.word 0x2484002B\n\t.word 0x00408821\n\t.word 0x0C00B9E9\n\t.word 0x02202021\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x24060072\n\t.word 0x00C23023\n\t.word 0x000617C2\n\t.word 0x00C23021\n\t.word 0x00063043\n\t.word 0x24C60018\n\t.word 0x2407000D\n\t.word 0x24020007\n\t.word 0xAFB10010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x3C090006\n\t.word 0x35290018\n\t.word 0x3C080016\n\t.word 0x35080072\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x3C038020\n\t.word 0x8C473848\n\t.word 0x2462AB00\n\t.word 0xA0400010\n\t.word 0xA0400011\n\t.word 0xAC69AB00\n\t.word 0x0C07BE6B\n\t.word 0xAC480004\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028");
-}
+    repeat = g_menuDisplayCfg.inputRepeat;
+    pressed = g_menuDisplayCfg.inputNew;
+    stepPtr = &ctx->step;
+    state = *stepPtr;
+dispatch:
+    switch (state) {
+    case CHOCOBO_WORLD_STEP_OPEN:
+        ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_CHECKING_POCKETSTATION);
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_IN;
+        break;
+    case CHOCOBO_WORLD_STEP_FADE_IN:
+        ctx->fade += 0x100;
+        if (ctx->fade >= ONE) {
+            ctx->fade = ONE;
+            if (pollCdReadStatus() == 0) {
+                *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            }
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION:
+        ctx->unk56 = 0;
+        ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_CHECKING_POCKETSTATION);
+        *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION_NEXT_FRAME;
+        break;
+    case CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION_NEXT_FRAME:
+        *stepPtr = CHOCOBO_WORLD_STEP_CHECK_CARD;
+        break;
+    case CHOCOBO_WORLD_STEP_CHECK_CARD: {
+        s32 status;
 
-void func_801E98C8(void *arg0, s32 arg1) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0x24040020\n\t.word 0xAFBF0024\n\t.word 0x0C078B24\n\t.word 0xAFB1001C\n\t.word 0x00408821\n\t.word 0x0C00B9E9\n\t.word 0x02202021\n\t.word 0x02402021\n\t.word 0x02002821\n\t.word 0x24060082\n\t.word 0x00C23023\n\t.word 0x000617C2\n\t.word 0x00C23021\n\t.word 0x00063043\n\t.word 0x24C6008A\n\t.word 0x2407000D\n\t.word 0x24020007\n\t.word 0xAFB10010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x3C090006\n\t.word 0x3529008A\n\t.word 0x3C080016\n\t.word 0x35080082\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x3C038020\n\t.word 0x8C473848\n\t.word 0x2462AB00\n\t.word 0xA0400010\n\t.word 0xA0400011\n\t.word 0xAC69AB00\n\t.word 0x0C07BE6B\n\t.word 0xAC480004\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028");
-}
-
-void func_801E9988(void *arg0, s32 arg1) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0x00C01021\n\t.word 0xAFB20020\n\t.word 0x3C128020\n\t.word 0xAFBF0024\n\t.word 0xAFB00018\n\t.word 0x8C830020\n\t.word 0x00000000\n\t.word 0x10600009\n\t.word 0x2650AB00\n\t.word 0x02202021\n\t.word 0x00402821\n\t.word 0x24060028\n\t.word 0x24070026\n\t.word 0x24020007\n\t.word 0xAFA30010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x3C08001D\n\t.word 0x3508001E\n\t.word 0x3C03001A\n\t.word 0x34630144\n\t.word 0x02202021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24020055\n\t.word 0xA2020010\n\t.word 0xA2000011\n\t.word 0xAE48AB00\n\t.word 0x0C07BE6B\n\t.word 0xAE030004\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028");
-}
-
-/**
- * @brief Render a centered text string in the save menu.
- *
- * If the string pointer a2 is non-null, computes the pixel width
- * via measureMessage and func_801F7394, centers it within 0xD8 pixels,
- * and renders via func_801F4274.
- *
- * @param a0 First render parameter (passed through).
- * @param a1 Second render parameter / default return value.
- * @param a2 String pointer (null to skip rendering).
- * @return Render result from func_801F4274, or a1 if a2 is null.
- */
-s32 func_801E9A30(s32 a0, s32 a1, s32 a2) {
-    s32 s0 = a1;
-    if (a2 != 0) {
-        s32 v0 = measureMessage(a2);
-        v0 = func_801F7394((u32)v0 >> 16);
-        s0 = func_801F4274(a0, s0, a2, 0xC0, (u32)(0xD8 - v0) >> 1, 0x1000);
+        ResetPocketStationCheck();
+        do {
+            status = PollPocketStationCheck(memoryCardPort(ctx->selectedCard));
+        } while (status == MEMORY_CARD_STATUS_NOT_READY);
+        status = GetPocketStationCardStatus(status);
+        if (status < 0 || status >= 2) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        } else {
+            ctx->unk3E = 0;
+            initCardEventHandlers();
+            status = pollCardReady(memoryCardPort(ctx->selectedCard));
+            switch (status) {
+            case 2:
+                ctx->unk3E = 1;
+            case 0:
+                *stepPtr = CHOCOBO_WORLD_STEP_FIND_PROGRAM_FILE;
+                break;
+            default:
+                ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+                ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+                ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+                *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+                break;
+            }
+        }
+        break;
     }
-    return s0;
+    case CHOCOBO_WORLD_STEP_FIND_PROGRAM_FILE: {
+        s32 found;
+
+        if (ctx->unk3E == 0) {
+            D_801EC2B0.name[0] = 0;
+            found = openFirstFileRetry(memoryCardPort(ctx->selectedCard), D_8005624C, &D_801EC2B0);
+        } else {
+            found = 0;
+        }
+        if (found == 0) {
+            D_801EC2D0 = 0xFFFF;
+            *stepPtr = CHOCOBO_WORLD_STEP_COUNT_FREE_BLOCKS;
+        } else {
+            *stepPtr = CHOCOBO_WORLD_STEP_CHECK_RUNNING_PROGRAM;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_COUNT_FREE_BLOCKS: {
+        struct DIRENTRY entry;
+        s32 usedBytes;
+        s32 found;
+
+        if (ctx->unk3E == 0) {
+            entry.name[0] = 0;
+            found = openFirstFileRetry(memoryCardPort(ctx->selectedCard), "*", &entry);
+            for (usedBytes = 0; found != 0; found = cardNextFile(&entry)) {
+                usedBytes += entry.size;
+            }
+        } else {
+            usedBytes = 0;
+        }
+        ctx->unk42 = MEMORY_CARD_TOTAL_CAPACITY / MEMORY_CARD_BLOCK_SIZE - usedBytes / MEMORY_CARD_BLOCK_SIZE;
+        if (ctx->unk42 >= 7) {
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_DOWNLOAD_PROMPT;
+        } else {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_NOT_DOWNLOADED_NO_SPACE);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_SHOW_DOWNLOAD_PROMPT:
+        ResetPocketStationCheck();
+        playSoundEffect(0x10);
+        ctx->promptCursor = 0;
+        func_801F728C(GetChocoboWorldLabel(CHOCOBO_TEXT_NOT_DOWNLOADED), 0x46);
+        ctx->isChocoboWorldConfirmationVisible = 1;
+        loadOverlayWithTimCallback(MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_PICTURES, MENU_LOAD_BUFFER_ADDR);
+        D_801EC2F4 = 1;
+        ctx->programLoadState = CHOCOBO_WORLD_PROGRAM_LOAD_WAIT_FOR_CD;
+        *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_PROMPT;
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_PROMPT: {
+        u32 status;
+
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
+        UpdateChocoboWorldProgramLoad(ctx);
+        // The result is held unsigned and compared signed. A signed variable makes gcc merge the two compares.
+        if ((s32)status >= 2 || (s32)status < -1) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+            break;
+        }
+        ctx->promptCursor = func_801F6768(repeat, 2, ctx->promptCursor);
+        func_801F6F88(ctx->promptCursor);
+        if (pressed & PADRdown) {
+            sendSpuCommand(2);
+            ctx->isChocoboWorldConfirmationVisible = 0;
+            if (ctx->promptCursor != 0) {
+                *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+            } else {
+                *stepPtr = CHOCOBO_WORLD_STEP_PREPARE_DOWNLOAD;
+            }
+        }
+        if (pressed & PADRup) {
+            sendSpuCommand(3);
+            *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_AGAIN:
+        loadOverlayWithTimCallback(MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_PICTURES, MENU_LOAD_BUFFER_ADDR);
+        D_801EC2F4 = 1;
+        ctx->programLoadState = CHOCOBO_WORLD_PROGRAM_LOAD_WAIT_FOR_CD;
+        *stepPtr = CHOCOBO_WORLD_STEP_PREPARE_DOWNLOAD;
+        break;
+    case CHOCOBO_WORLD_STEP_PREPARE_DOWNLOAD:
+        ClearPocketStationExecFlag();
+        *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_PROGRAM_LOAD;
+        break;
+    case CHOCOBO_WORLD_STEP_WAIT_FOR_PROGRAM_LOAD: {
+        s32 status;
+
+        UpdateChocoboWorldProgramLoad(ctx);
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+            status < -1) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+            break;
+        }
+        if (ctx->programLoadState == CHOCOBO_WORLD_PROGRAM_LOAD_DONE) {
+            if (ctx->unk3E == 0) {
+                *stepPtr = CHOCOBO_WORLD_STEP_START_DOWNLOAD;
+            } else {
+                *stepPtr = CHOCOBO_WORLD_STEP_SHOW_FORMAT_PROMPT;
+            }
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_SHOW_FORMAT_PROMPT: {
+        u8 *text;
+
+        ctx->helpText = NULL;
+        playSoundEffect(0x10);
+        text = GetChocoboWorldLabel(CHOCOBO_TEXT_FORMAT_SLOT_1 + ctx->selectedCard);
+        ResetPocketStationCheck();
+        ctx->promptCursor = 1;
+        func_801F728C(text, 0x37);
+        ctx->isChocoboWorldConfirmationVisible = 1;
+        *stepPtr = CHOCOBO_WORLD_STEP_FORMAT_PROMPT;
+    }
+    case CHOCOBO_WORLD_STEP_FORMAT_PROMPT: {
+        s32 status;
+
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+            status < -1) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+            break;
+        }
+        ctx->promptCursor = func_801F6768(repeat, 2, ctx->promptCursor);
+        func_801F6F88(ctx->promptCursor);
+        if (pressed & PADRdown) {
+            sendSpuCommand(2);
+            ctx->isChocoboWorldConfirmationVisible = 0;
+            if (ctx->promptCursor != 0) {
+                *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+            } else {
+                ctx->messageText = GetSaveMenuLabel(SAVE_TEXT_FORMATTING);
+                ctx->timer = 1;
+                *stepPtr = CHOCOBO_WORLD_STEP_FORMAT_DELAY_1;
+            }
+            if (pressed & PADRup) {
+                sendSpuCommand(3);
+                *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+            }
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_FORMAT_DELAY_1:
+        *stepPtr = CHOCOBO_WORLD_STEP_FORMAT_DELAY_2;
+        break;
+    case CHOCOBO_WORLD_STEP_FORMAT_DELAY_2:
+        *stepPtr = CHOCOBO_WORLD_STEP_FORMAT;
+        break;
+    case CHOCOBO_WORLD_STEP_FORMAT:
+        if (func_800379AC(memoryCardPort(ctx->selectedCard)) == 1) {
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_FORMAT_COMPLETE;
+        } else {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_FORMAT_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_SHOW_FORMAT_COMPLETE:
+        playSoundEffect(0x10);
+        ctx->messageText = GetSaveMenuLabel(SAVE_TEXT_FORMATTING_COMPLETE);
+        ctx->timer = 0x3C;
+        *stepPtr = CHOCOBO_WORLD_STEP_FORMAT_COMPLETE;
+        break;
+    case CHOCOBO_WORLD_STEP_FORMAT_COMPLETE:
+        ctx->timer--;
+        if (pressed & (PADRup | PADRdown)) {
+            func_801F7BEC(pressed);
+            ctx->timer = 0;
+        }
+        if (ctx->timer <= 0) {
+            *stepPtr = CHOCOBO_WORLD_STEP_START_DOWNLOAD;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_START_DOWNLOAD:
+        ctx->unk4A = 0;
+        ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_DOWNLOADING);
+        ctx->isPageVisible = 1;
+        ctx->pageFade = 0;
+        ctx->shownPage = 0;
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_IN;
+        break;
+    case CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_IN:
+        ctx->pageFade += 0x199;
+        if (ctx->pageFade >= ONE) {
+            ctx->pageFade = ONE;
+            *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_1;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_1:
+        *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_2;
+        break;
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_2:
+        *stepPtr = CHOCOBO_WORLD_STEP_WRITE_DOWNLOAD_PART;
+        break;
+    case CHOCOBO_WORLD_STEP_WRITE_DOWNLOAD_PART: {
+        MemoryCardTitleFrame header;
+        s32 headerSize;
+        s32 iconsSize;
+        s32 written;
+        s32 size;
+        s32 titleSize;
+        s32 offset;
+        s32 result;
+
+        offset = ctx->shownPage << 0xE;
+        size = 0x4000;
+        if (ctx->shownPage == 2) {
+            size = 0x6000;
+        }
+        if (ctx->shownPage == 0) {
+            headerSize = GetHeaderSize();
+            result = createCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, 0xE000);
+            if (result == -1) {
+                state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+                goto dispatch;
+            }
+            if (result == 2 && readCardCreate(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0) == MEMORY_CARD_FRAME_SIZE && compareBytes(header.fileType, "MCX0", 4) != 0) {
+                ctx->isPageVisible = 0;
+                ctx->helpText = NULL;
+                ctx->unk4A = 1;
+                loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
+                ResetPocketStationCheck();
+                *stepPtr = CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED;
+                break;
+            }
+            btlMemcpyForward((u8 *)GetSaveErrorHeader(), (u8 *)MENU_SUBOVERLAY_ADDR, headerSize);
+            ((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.blockCount = 7;
+            copyString(((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.documentName, D_80056260);
+            ShowPocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard), 1, 0x36);
+            result = writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR,
+                headerSize, 0);
+            size -= result;
+            if (result != headerSize) {
+                HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
+                state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+                goto dispatch;
+            }
+            offset += result;
+        }
+        if (writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + offset,
+                size, offset) != size) {
+            HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
+            state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+            goto dispatch;
+        }
+        if (ctx->shownPage == 2) {
+            titleSize = MEMORY_CARD_FRAME_SIZE;
+            iconsSize = GetHeaderSize() - MEMORY_CARD_FRAME_SIZE;
+            if (writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C,
+                    (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + MEMORY_CARD_FRAME_SIZE, iconsSize, titleSize) != iconsSize) {
+                HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
+                state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+                goto dispatch;
+            }
+            written = writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR,
+                MEMORY_CARD_FRAME_SIZE, 0);
+            HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
+            if (written != titleSize) {
+                state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+                goto dispatch;
+            }
+            ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_DOWNLOAD_COMPLETE);
+            playSoundEffect(0x13);
+        }
+        ResetPocketStationCheck();
+        *stepPtr = CHOCOBO_WORLD_STEP_START_DOWNLOAD_PAGE_WAIT;
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_START_DOWNLOAD_PAGE_WAIT: {
+        s32 status;
+
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
+        if (status != -1 && status != 0) {
+            state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+            goto dispatch;
+        }
+        ctx->unk54 = D_801EBD54[ctx->shownPage];
+        *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_PAGE_WAIT;
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_PAGE_WAIT: {
+        s32 status;
+
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
+        if (status != -1 && status != 0) {
+            state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+            goto dispatch;
+        }
+        if (ctx->shownPage == 2 && (pressed & PADRdown)) {
+            sendSpuCommand(2);
+            ctx->unk54 = 0;
+        }
+        if (--ctx->unk54 < 0) {
+            *stepPtr = CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_OUT;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_FADE_DOWNLOAD_PAGE_OUT: {
+        s32 status;
+
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
+        if (status != -1 && status != 0) {
+            state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+            goto dispatch;
+        }
+        ctx->pageFade -= 0x199;
+        if (ctx->pageFade <= 0) {
+            ctx->pageFade = 0;
+            ctx->shownPage++;
+            if (ctx->shownPage >= 3) {
+                ctx->isPageVisible = 0;
+                *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_COMPLETE;
+            } else {
+                *stepPtr = CHOCOBO_WORLD_STEP_FADE_NEXT_DOWNLOAD_PAGE_IN;
+            }
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_FADE_NEXT_DOWNLOAD_PAGE_IN: {
+        s32 status;
+
+        status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)));
+        if (status != -1 && status != 0) {
+            state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
+            goto dispatch;
+        }
+        ctx->pageFade += 0x199;
+        if (ctx->pageFade >= ONE) {
+            ctx->pageFade = ONE;
+            ClearPocketStationExecFlag();
+            *stepPtr = CHOCOBO_WORLD_STEP_DOWNLOAD_DELAY_2;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_COMPLETE: {
+        u8 *text;
+
+        text = GetChocoboWorldLabel(CHOCOBO_TEXT_DOWNLOAD_COMPLETE);
+        ctx->unk4A = 1;
+        ctx->helpText = text;
+        if (D_801EC2F4 != 0) {
+            loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
+            D_801EC2F4 = 0;
+        }
+        *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED:
+        ctx->isPageVisible = 0;
+        ctx->helpText = NULL;
+        ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_DOWNLOAD_FAILED);
+        ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+        ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+        *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        break;
+    case CHOCOBO_WORLD_STEP_CHECK_RUNNING_PROGRAM: {
+        unsigned long status;
+        s32 value;
+
+        initCardEventHandlers();
+        ClearPocketStationExecFlag();
+        if (McxAllInfo(memoryCardPort(ctx->selectedCard), D_801EC2E0.bytes) == 0) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        } else {
+            McxSync(0, 0, &status);
+            value = D_801EC2E0.fields.dirIndex;
+            switch (status) {
+            case 0:
+            case 3:
+                if (value != 0 && value != D_801EC2D0 / 64) {
+                    ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_OTHER_TITLE_RUNNING);
+                    ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+                    ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+                    *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+                } else {
+                    *stepPtr = value == 0 ? 0x21 : 0x24;
+                }
+                break;
+            case 1:
+            case 2:
+            default:
+                ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+                ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+                ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+                *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+                break;
+            }
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_UNUSED_CLOSE:
+        *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+        break;
+    case CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED: {
+        s32 status;
+
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+            status < -1) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+            break;
+        }
+        if (pollCdReadStatus() == 0) {
+            *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_SHOW_START_UP_PROMPT: {
+        s32 y;
+        u8 *text;
+
+        playSoundEffect(0x10);
+        text = GetChocoboWorldLabel(CHOCOBO_TEXT_START_UP);
+        ResetPocketStationCheck();
+        ctx->promptCursor = 0;
+        y = 0x42;
+        if (GetGameVersion() == VERSION_SPAIN) {
+            y = 0x38;
+        }
+        func_801F728C(text, y);
+        ctx->isChocoboWorldConfirmationVisible = 1;
+        *stepPtr = CHOCOBO_WORLD_STEP_START_UP_PROMPT;
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_START_UP_PROMPT: {
+        s32 status;
+
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+            status < -1) {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+            break;
+        }
+        ctx->promptCursor = func_801F6768(repeat, 2, ctx->promptCursor);
+        func_801F6F88(ctx->promptCursor);
+        if (pressed & PADRdown) {
+            sendSpuCommand(2);
+            ctx->isChocoboWorldConfirmationVisible = 0;
+            if (ctx->promptCursor != 0) {
+                *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+            } else {
+                *stepPtr = CHOCOBO_WORLD_STEP_START_PROGRAM;
+            }
+        }
+        if (pressed & PADRup) {
+            sendSpuCommand(3);
+            *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_START_PROGRAM: {
+        MemoryCardTitleFrame header;
+        unsigned long status;
+        s32 bytesRead;
+
+        bytesRead = readCardCreate(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0);
+        status = 2;
+        if (bytesRead == MEMORY_CARD_FRAME_SIZE) {
+            if (compareBytes(header.fileType, "MCX0", 4) != 0) {
+                func_8004EC64(memoryCardPort(ctx->selectedCard), D_801EC2D0 / 64, 0);
+                McxSync(0, 0, &status);
+            } else {
+                func_801F728C(GetChocoboWorldLabel(CHOCOBO_TEXT_DOWNLOAD_AGAIN), 0x42);
+                ctx->nextStep = CHOCOBO_WORLD_STEP_DOWNLOAD_AGAIN;
+                ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+                ctx->cardErrorStep = CHOCOBO_WORLD_STEP_CLOSE;
+                *stepPtr = CHOCOBO_WORLD_STEP_SHOW_YES_NO_PROMPT;
+                break;
+            }
+        }
+        if (status == 0) {
+            VSync(4);
+            *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+        } else {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_START_UP_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_CLOSE;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CLOSE;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_OPEN_MENU:
+        CreateBokoIfMissing();
+        ResetPocketStationCheck();
+        ctx->statusWindowSlide = ONE;
+        ctx->enabledMenuEntries = CHOCOBO_WORLD_MENU_HOW_TO_PLAY;
+        *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_CD;
+        break;
+    case CHOCOBO_WORLD_STEP_WAIT_FOR_CD:
+        if (pollCdReadStatus() == 0) {
+            state = *stepPtr = CHOCOBO_WORLD_STEP_SLIDE_MENU_IN;
+            goto dispatch;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_SLIDE_MENU_IN:
+        ctx->statusWindowSlide -= 0xAA;
+        UpdateChocoboWorldMenuEntries(ctx);
+        if (ctx->enabledMenuEntries & CHOCOBO_WORLD_MENU_HOME) {
+            ctx->menuCursor = 1;
+        } else {
+            ctx->menuCursor = 0;
+        }
+        if (ctx->statusWindowSlide <= 0) {
+            ctx->statusWindowSlide = 0;
+            *stepPtr = CHOCOBO_WORLD_STEP_MENU;
+        }
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        break;
+    case CHOCOBO_WORLD_STEP_MENU: {
+        s32 status;
+
+        ctx->unk56 = 0;
+        ctx->menuCursor = func_801F6768(repeat, 4, ctx->menuCursor);
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        status = UpdateChocoboWorldMenuEntries(ctx);
+        ctx->helpText = GetChocoboWorldHelpText(g_chocoboWorldMenuEntryTextIds[ctx->menuCursor]);
+        if (status == 1) {
+            ctx->statusWindowSlide = ONE;
+            *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            break;
+        }
+        if (pressed & PADRup) {
+            sendSpuCommand(3);
+            *stepPtr = CHOCOBO_WORLD_STEP_CLOSE;
+        }
+        if (pressed & PADRdown) {
+            if ((ctx->enabledMenuEntries >> ctx->menuCursor) & 1) {
+                switch (ctx->menuCursor) {
+                case 0:
+                    state = CHOCOBO_WORLD_STEP_WORLD;
+                    goto dispatch;
+                case 1:
+                    sendSpuCommand(2);
+                    state = CHOCOBO_WORLD_STEP_HOME;
+                    goto dispatch;
+                case 2:
+                    sendSpuCommand(2);
+                    state = CHOCOBO_WORLD_STEP_DO_OVER;
+                    goto dispatch;
+                case 3:
+                    sendSpuCommand(2);
+                    state = CHOCOBO_WORLD_STEP_OPEN_HOW_TO_PLAY;
+                    goto dispatch;
+                }
+            } else {
+                sendSpuCommand(5);
+            }
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_WORLD: {
+        ChocoboWorldSaveData *record;
+
+        record = (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR;
+        ClearPocketStationExecFlag();
+        if (ReadChocoboWorldSaveData(ctx, record) == 0) {
+            if (record->boko.bokoLocation != BOKO_LOCATION_AT_HOME) {
+                sendSpuCommand(5);
+                ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_ALREADY_HAS_CHICOBO);
+                ctx->nextStep = CHOCOBO_WORLD_STEP_MENU;
+                ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+                *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+                break;
+            }
+        } else {
+            ResetPocketStationCheck();
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_MENU;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+            break;
+        }
+        sendSpuCommand(2);
+        PrepareBokoForChocoboWorld(record);
+        if (WriteChocoboWorldSaveData(ctx, record) != 0) {
+            ResetPocketStationCheck();
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_OPEN_MENU;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        } else {
+            SetChocoboWorldChanged();
+            MarkBokoSentToChocoboWorld();
+            *stepPtr = CHOCOBO_WORLD_STEP_WORLD_DONE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_WORLD_DONE:
+        ResetPocketStationCheck();
+        state = *stepPtr = CHOCOBO_WORLD_STEP_MENU;
+        goto dispatch;
+    case CHOCOBO_WORLD_STEP_DO_OVER: {
+        s32 id;
+        ChocoboWorldSaveData *record;
+
+        record = (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR;
+        ClearPocketStationExecFlag();
+        ctx->unk56 = 1;
+        if (ReadChocoboWorldSaveData(ctx, record) == 0) {
+            id = CHOCOBO_TEXT_CANT_RETURN_HOME;
+            if (record->boko.bokoLocation != BOKO_LOCATION_AT_HOME) {
+                id = CHOCOBO_TEXT_DELETE_CHICOBO;
+            }
+            func_801F728C(GetChocoboWorldLabel(id), 0x3E);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_DO_OVER_CONFIRMED;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_MENU;
+            ctx->cardErrorStep = CHOCOBO_WORLD_STEP_MENU;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_YES_NO_PROMPT;
+        } else {
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_MENU;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_DO_OVER_CONFIRMED: {
+        s32 saveId;
+
+        ctx->unk56 = 0;
+        PrepareBokoForChocoboWorld((ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR);
+        saveId = CalculateChocoboWorldPairingId();
+        ((ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR)->boko.pairingId = saveId;
+        if (WriteChocoboWorldSaveData(ctx, (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR) != 0) {
+            ResetPocketStationCheck();
+            ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
+            ctx->nextStep = CHOCOBO_WORLD_STEP_OPEN_MENU;
+            ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        } else {
+            SetChocoboWorldChanged();
+            MarkBokoSentToChocoboWorld();
+            UpdateChocoboWorldMenuEntries(ctx);
+            GetChocoboWorldData()->pairingId = saveId;
+            *stepPtr = CHOCOBO_WORLD_STEP_DO_OVER_DONE;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_DO_OVER_DONE:
+        ResetPocketStationCheck();
+        *stepPtr = CHOCOBO_WORLD_STEP_MENU;
+        break;
+    case CHOCOBO_WORLD_STEP_HOME: {
+        s32 result;
+        ChocoboWorldSaveData *record;
+
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        record = (ChocoboWorldSaveData *)MENU_SUBOVERLAY_ADDR;
+        result = ReadChocoboWorldSaveData(ctx, record);
+        ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_EXCHANGE_FAILED);
+        if (result == 0) {
+            if (BringBokoHomeFromPocketStation(ctx, &record->boko) == 0) {
+                ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_CHICOBO_FROM_OTHER_SAVE);
+            } else {
+                record->boko.bokoLocation = BOKO_LOCATION_CALLED_HOME;
+                if (WriteChocoboWorldSaveData(ctx, record) == 0) {
+                    record->boko.pairingId = CalculateChocoboWorldPairingId();
+                    record->boko.bokoLocation = BOKO_LOCATION_AT_HOME;
+                    SetChocoboWorldChanged();
+                    *stepPtr = CHOCOBO_WORLD_STEP_BUILD_RECEIVED_ITEMS;
+                    break;
+                }
+            }
+        }
+        ctx->nextStep = CHOCOBO_WORLD_STEP_MENU;
+        ctx->cancelStep = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+        *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_BUILD_RECEIVED_ITEMS: {
+        ChocoboWorldData *cw;
+        u8 *count;
+        u8 *dst;
+        u8 *src;
+        s32 total;
+        u8 *counts;
+        u8 *table;
+        s32 row;
+        s32 i;
+        s32 j;
+
+        cw = GetChocoboWorldData();
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        counts = (u8 *)MENU_LOAD_BUFFER_ADDR;
+        for (i = 0; i < 0xC7; i++) {
+            *counts = 0;
+            counts++;
+        }
+        total = 0;
+        table = g_chocoboWorldItemClassTable;
+        counts = (u8 *)MENU_LOAD_BUFFER_ADDR;
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < ctx->foundItemClassCounts[i]; j++) {
+                row = GetRandom8BitNumber() % 128;
+                count = &counts[(table + i)[row * 4]];
+                (*count)++;
+                if (*count >= 100) {
+                    *count = 100;
+                }
+                total++;
+            }
+        }
+        if (ctx->wasMinimogFoundThisTrip != 0) {
+            total++;
+            counts[0x41]++;
+        }
+        if (total == 0) {
+            VSync(4);
+            *stepPtr = CHOCOBO_WORLD_STEP_MENU;
+        } else {
+            src = (u8 *)MENU_LOAD_BUFFER_ADDR;
+            dst = (u8 *)(MENU_LOAD_BUFFER_ADDR + 0x100);
+            total = 0;
+            for (i = 0; i < 0xC7; i++) {
+                if (*src != 0) {
+                    if (i == 0x64) {
+                        SetTutorialUnlockFlag(TUTORIAL_UNLOCK_RIBBON);
+                    }
+                    /**
+                     * Bug: a Mog's Amulet found before MiniMog becomes a Magic Stone by changing the loop counter
+                     * i itself. Every later item is then given the ID 0x2D above its own, and the items from 0x9A
+                     * up are never handed out.
+                     * TODO: Verify bug with debugger
+                     */
+                    if (i == 0x41 && !(cw->flags & CHOCOBO_WORLD_MINIMOG_FOUND)) {
+                        i = 0x6E;
+                    }
+                    *dst = i;
+                    dst++;
+                    total++;
+                    *dst = *src;
+                    dst++;
+                }
+                src++;
+            }
+            ctx->receivedItemCount = total;
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_RECEIVED_ITEMS;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_SHOW_RECEIVED_ITEMS:
+        ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_RECEIVED_ITEMS);
+        ctx->receivedItemsPage = 0;
+        ctx->receivedItemsSlide = ONE;
+        UpdateChocoboWorldMenuEntries(ctx);
+        *stepPtr = CHOCOBO_WORLD_STEP_SLIDE_RECEIVED_ITEMS_IN;
+    case CHOCOBO_WORLD_STEP_SLIDE_RECEIVED_ITEMS_IN:
+        DrawChocoboWorldMenuCursor(ctx, 0, ctx->menuCursor);
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->receivedItemsSlide -= 0xAA;
+        if (ctx->receivedItemsSlide <= 0) {
+            ctx->receivedItemsSlide = 0;
+            *stepPtr = CHOCOBO_WORLD_STEP_RECEIVED_ITEMS_SHOWN;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_RECEIVED_ITEMS_SHOWN:
+        UpdateChocoboWorldMenuEntries(ctx);
+        DrawChocoboWorldMenuCursor(ctx, 0, ctx->menuCursor);
+        *stepPtr = CHOCOBO_WORLD_STEP_RECEIVED_ITEMS;
+        break;
+    case CHOCOBO_WORLD_STEP_RECEIVED_ITEMS:
+        UpdateChocoboWorldMenuEntries(ctx);
+        DrawChocoboWorldMenuCursor(ctx, 0, ctx->menuCursor);
+        if (pressed & PADRdown) {
+            sendSpuCommand(8);
+            if ((ctx->receivedItemsPage + 1) * 11 >= ctx->receivedItemCount) {
+                *stepPtr = CHOCOBO_WORLD_STEP_ADD_RECEIVED_ITEMS;
+            } else {
+                ctx->previousReceivedItemsPage = ctx->receivedItemsPage;
+                ctx->receivedItemsPageSlide = 0xE67;
+                ctx->receivedItemsPage++;
+                *stepPtr = CHOCOBO_WORLD_STEP_TURN_RECEIVED_ITEMS_PAGE;
+            }
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_TURN_RECEIVED_ITEMS_PAGE:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->receivedItemsPageSlide -= 0x199;
+        if (ctx->receivedItemsPageSlide <= 0) {
+            ctx->receivedItemsPageSlide = 0;
+            *stepPtr = CHOCOBO_WORLD_STEP_RECEIVED_ITEMS;
+        }
+        if (pressed & PADRdown) {
+            ctx->receivedItemsPageSlide = 0;
+            state = CHOCOBO_WORLD_STEP_RECEIVED_ITEMS;
+            goto dispatch;
+        }
+        DrawChocoboWorldMenuCursor(ctx, 0, ctx->menuCursor);
+        break;
+    case CHOCOBO_WORLD_STEP_ADD_RECEIVED_ITEMS: {
+        u8 item;
+        u8 count;
+        u8 *src;
+        s32 i;
+
+        src = (u8 *)(MENU_LOAD_BUFFER_ADDR + 0x100);
+        ctx->helpText = NULL;
+        for (i = 0; i < ctx->receivedItemCount; i++) {
+            item = *src;
+            src++;
+            count = *src;
+            src++;
+            addItemToInventory(item, count);
+        }
+        UpdateChocoboWorldMenuEntries(ctx);
+        func_801F6888();
+        *stepPtr = CHOCOBO_WORLD_STEP_SLIDE_RECEIVED_ITEMS_OUT;
+    }
+    case CHOCOBO_WORLD_STEP_SLIDE_RECEIVED_ITEMS_OUT:
+        DrawChocoboWorldMenuCursor(ctx, 0, ctx->menuCursor);
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->receivedItemsSlide += 0xAA;
+        if (ctx->receivedItemsSlide >= ONE) {
+            ctx->receivedItemsSlide = ONE;
+            *stepPtr = CHOCOBO_WORLD_STEP_MENU;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_OPEN_HOW_TO_PLAY:
+        ctx->pageCursor = 0;
+        *stepPtr = CHOCOBO_WORLD_STEP_LOAD_HOW_TO_PLAY_PICTURE;
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        break;
+    case CHOCOBO_WORLD_STEP_LOAD_HOW_TO_PLAY_PICTURE:
+        LoadHowToPlayPicture(
+                GetChocoboWorldHowToPlayPage(g_chocoboWorldHowToPlayPageList[ctx->pageCursor])->pageTexture);
+        D_801EC2F4 = 1;
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_MENU_OUT;
+    case CHOCOBO_WORLD_STEP_FADE_MENU_OUT:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->menuFade -= 0x199;
+        if (ctx->menuFade <= 0) {
+            ctx->menuFade = 0;
+            ctx->shownPage = g_chocoboWorldHowToPlayPageList[ctx->pageCursor];
+            *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_HOW_TO_PLAY_PICTURE;
+        }
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        break;
+    case CHOCOBO_WORLD_STEP_WAIT_FOR_HOW_TO_PLAY_PICTURE:
+        if (pollCdReadStatus() == 0) {
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_HOW_TO_PLAY_PAGE;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_SHOW_HOW_TO_PLAY_PAGE:
+        loadTimImage((u8 *)MENU_LOAD_BUFFER_ADDR);
+        ctx->isPageVisible = 1;
+        ctx->helpText = GetChocoboWorldLabel(CHOCOBO_TEXT_SCROLL_HINT);
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_IN;
+        break;
+    case CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_IN:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->pageFade += 0x199;
+        if (ctx->pageFade >= ONE) {
+            ctx->pageFade = ONE;
+            *stepPtr = CHOCOBO_WORLD_STEP_HOW_TO_PLAY_PAGE_SHOWN;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_HOW_TO_PLAY_PAGE_SHOWN:
+        *stepPtr = CHOCOBO_WORLD_STEP_HOW_TO_PLAY;
+    case CHOCOBO_WORLD_STEP_HOW_TO_PLAY: {
+        s32 cursor;
+
+        cursor = ctx->pageCursor;
+        ctx->pageCursor = func_801F6800(repeat, ctx->pageCount, cursor);
+        UpdateChocoboWorldMenuEntries(ctx);
+        if (ctx->pageCursor != cursor) {
+            *stepPtr = CHOCOBO_WORLD_STEP_TURN_HOW_TO_PLAY_PAGE;
+        }
+        if (pressed & PADRup) {
+            sendSpuCommand(3);
+            *stepPtr = CHOCOBO_WORLD_STEP_CLOSE_HOW_TO_PLAY;
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_TURN_HOW_TO_PLAY_PAGE:
+        LoadHowToPlayPicture(
+                GetChocoboWorldHowToPlayPage(g_chocoboWorldHowToPlayPageList[ctx->pageCursor])->pageTexture);
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT;
+        break;
+    case CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->pageFade -= 0x199;
+        if (ctx->pageFade <= 0) {
+            ctx->pageFade = 0;
+            ctx->shownPage = g_chocoboWorldHowToPlayPageList[ctx->pageCursor];
+            *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_NEXT_HOW_TO_PLAY_PICTURE;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_WAIT_FOR_NEXT_HOW_TO_PLAY_PICTURE:
+        UpdateChocoboWorldMenuEntries(ctx);
+        if (pollCdReadStatus() == 0) {
+            *stepPtr = CHOCOBO_WORLD_STEP_SHOW_HOW_TO_PLAY_PAGE;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_CLOSE_HOW_TO_PLAY:
+        loadSubOverlay(9, MENU_UNK_801D5000_ADDR);
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT_TO_MENU;
+    case CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT_TO_MENU:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->pageFade -= 0x199;
+        if (ctx->pageFade <= 0) {
+            ctx->pageFade = 0;
+            *stepPtr = CHOCOBO_WORLD_STEP_HIDE_HOW_TO_PLAY_PAGE;
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_HIDE_HOW_TO_PLAY_PAGE:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->isPageVisible = 0;
+        *stepPtr = CHOCOBO_WORLD_STEP_WAIT_FOR_MENU_PICTURE;
+        break;
+    case CHOCOBO_WORLD_STEP_WAIT_FOR_MENU_PICTURE:
+        UpdateChocoboWorldMenuEntries(ctx);
+        if (pollCdReadStatus() == 0) {
+            loadTimImage((u8 *)MENU_UNK_801D5000_ADDR);
+            D_801EC2F4 = 0;
+            ctx->helpText = GetChocoboWorldHelpText(g_chocoboWorldHowToPlayPageList[ctx->pageCursor]);
+            if (ctx->enabledMenuEntries == 8) {
+                ctx->statusWindowSlide = ONE;
+                ctx->menuFade = ONE;
+                ctx->unk4A = 1;
+                *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
+            } else {
+                *stepPtr = CHOCOBO_WORLD_STEP_FADE_MENU_IN;
+            }
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_FADE_MENU_IN:
+        UpdateChocoboWorldMenuEntries(ctx);
+        ctx->menuFade += 0x199;
+        if (ctx->menuFade >= ONE) {
+            ctx->menuFade = ONE;
+            *stepPtr = CHOCOBO_WORLD_STEP_MENU;
+        }
+        DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        break;
+    case CHOCOBO_WORLD_STEP_CLOSE:
+        ctx->isChocoboWorldConfirmationVisible = 0;
+        sndSeqPlayPan7bit(D_801EC2F8, 0, 0x10, 0);
+        ClearPocketStationExecFlag();
+        if (D_801EC2F4 != 0) {
+            loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
+            D_801EC2F4 = 0;
+        }
+        *stepPtr = CHOCOBO_WORLD_STEP_FADE_OUT_AND_CLOSE;
+        if (ctx->menuFade != 0) {
+            DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_FADE_OUT_AND_CLOSE:
+        ctx->fade -= 0x100;
+        if (ctx->fade <= 0) {
+            ctx->fade = 0;
+            sndCmd21(D_801EC2F8);
+            dispatchDrawCallback();
+            func_801F18FC(ctx->task);
+            func_801F0BB0();
+        }
+        if (ctx->menuFade != 0) {
+            DrawChocoboWorldMenuCursor(ctx, 1, ctx->menuCursor);
+        }
+        break;
+    case CHOCOBO_WORLD_STEP_SHOW_YES_NO_PROMPT:
+        ctx->promptCursor = 1;
+        ctx->isChocoboWorldConfirmationVisible = 1;
+        ResetPocketStationCheck();
+        *stepPtr = CHOCOBO_WORLD_STEP_YES_NO_PROMPT;
+        break;
+    case CHOCOBO_WORLD_STEP_YES_NO_PROMPT: {
+        s32 status;
+
+        if ((status = GetPocketStationCardStatus(PollPocketStationCheck(memoryCardPort(ctx->selectedCard)))) >= 2 ||
+            status < -1) {
+            ctx->isChocoboWorldConfirmationVisible = 0;
+            *stepPtr = ctx->cardErrorStep;
+            break;
+        }
+        ctx->promptCursor = func_801F6768(repeat, 2, ctx->promptCursor);
+        if (pressed & PADRup) {
+            sendSpuCommand(3);
+            ctx->isChocoboWorldConfirmationVisible = 0;
+            *stepPtr = ctx->cancelStep;
+        } else if (pressed & PADRdown) {
+            sendSpuCommand(2);
+            ctx->isChocoboWorldConfirmationVisible = 0;
+            if (ctx->promptCursor != 0) {
+                *stepPtr = ctx->cancelStep;
+            } else {
+                *stepPtr = ctx->nextStep;
+            }
+        } else {
+            func_801F6F88(ctx->promptCursor);
+        }
+        break;
+    }
+    case CHOCOBO_WORLD_STEP_SHOW_MESSAGE:
+        ctx->isChocoboWorldConfirmationVisible = 0;
+        ctx->timer = 0x258;
+        ResetPocketStationCheck();
+        ctx->unk47 = 0;
+        *stepPtr = CHOCOBO_WORLD_STEP_MESSAGE;
+        break;
+    case CHOCOBO_WORLD_STEP_MESSAGE: {
+        s32 status;
+
+        status = UpdateChocoboWorldMenuEntries(ctx);
+        if (status != -1) {
+            if (status == 1) {
+                ctx->unk47 = 1;
+            }
+            if (status == 3) {
+                ctx->unk47 = 1;
+            }
+        }
+        ctx->timer--;
+        if (pressed & (PADRup | PADRdown)) {
+            func_801F7BEC(pressed);
+            ctx->timer = 0;
+        }
+        if (ctx->timer <= 0) {
+            ctx->timer = 0;
+            if (ctx->unk47 != 0) {
+                ctx->statusWindowSlide = ONE;
+                ctx->receivedItemsSlide = ONE;
+                *stepPtr = ctx->cancelStep;
+            } else {
+                *stepPtr = ctx->nextStep;
+            }
+        }
+        break;
+    }
+    }
+    func_801F0948(ctx->fade * ctx->menuFade / ONE);
+}
+
+static void *DrawChocoboWorldSelectedMemoryCardBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim) {
+    MenuDisplayConfig *cfg;
+    u8 *text;
+
+    text = GetChocoboWorldLabel(CHOCOBO_TEXT_POCKETSTATION_SLOT_1 + ctx->selectedCard);
+    prim = func_801F0FEC(ot, prim, (114 - getFirstLineWidth(text)) / 2 + 24, 13, text, DIALOG_COLOR_WHITE);
+    cfg = &g_menuDisplayCfg;
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    setRectXY(&cfg->windowBackgroundRect, 24, 6);
+    setRectWidthHeight(&cfg->windowBackgroundRect, 114, 22);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
+
+static void *DrawChocoboWorldTitleBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim) {
+    MenuDisplayConfig *cfg;
+    u8 *text;
+
+    text = GetSaveMenuLabel(SAVE_TEXT_CHOCOBO_WORLD);
+    prim = func_801F0FEC(ot, prim, (130 - getFirstLineWidth(text)) / 2 + 138, 13, text, DIALOG_COLOR_WHITE);
+    cfg = &g_menuDisplayCfg;
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    setRectXY(&cfg->windowBackgroundRect, 138, 6);
+    setRectWidthHeight(&cfg->windowBackgroundRect, 130, 22);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
+
+static void *DrawChocoboWorldHelpBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+
+    if (ctx->helpText != NULL) {
+        prim = func_801F0FEC(ot, prim, 40, 38, ctx->helpText, DIALOG_COLOR_WHITE);
+    }
+    cfg->iconType = ICON_HELP;
+    cfg->iconSubType = 0;
+    setRectXY(&cfg->windowBackgroundRect, 30, 29);
+    setRectWidthHeight(&cfg->windowBackgroundRect, 324, 26);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
- * @brief Look up sprite data address from table at 0x801CE800.
+ * @brief Draw the message box centred on the screen, or nothing when text is NULL.
  *
- * Reads halfword offset at index a0 from the table, adds to base.
+ * @return Updated next free address in the primitive buffer.
+ */
+static void *DrawChocoboWorldMessageBox(void *ot, void *prim, u8 *text) {
+    if (text != NULL) {
+        u32 height = measureMessage(text);
+        height = func_801F7394(height >> 16);
+        prim = func_801F4274(ot, prim, text, 192, (216 - height) >> 1, ONE);
+    }
+    return prim;
+}
+
+static u8 *GetChocoboWorldHowToPlayText(s32 textId) {
+    Mngrp_string *table = (Mngrp_string *)CHOCOBO_WORLD_HOW_TO_PLAY_TEXT_ADDR;
+    return (u8 *)table + table->offsets[textId];
+}
+
+static SpriteTable *GetMenuImageBufferTable(void) {
+    return (SpriteTable *)MENU_IMAGE_ADDR;
+}
+
+static void *DrawChocoboWorldHowToPlayPictures(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
+        MagazinePageEntry *magPage) {
+    s32 i;
+    MagazinePageOverlay *picOverlay;
+
+    picOverlay = magPage->pictureOverlays;
+    for (i = 0; i < 4; i++, picOverlay++) {
+        if (picOverlay->id != INVALID_ID) {
+            s32 x = cfg->windowBackgroundRect.x + picOverlay->x;
+            s32 y = cfg->windowBackgroundRect.y + picOverlay->y;
+            prim = DrawSpriteFromTable(ot, prim, GetMenuImageBufferTable(), picOverlay->id, x, y, color);
+        }
+    }
+    return prim;
+}
+
+static void *DrawChocoboWorldHowToPlayText(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
+        MagazinePageEntry *magPage) {
+    s32 i;
+    void *pkt;
+    MagazinePageOverlay *textOverlay;
+
+    textOverlay = magPage->textOverlays;
+    for (i = 0; i < 4; i++, textOverlay++) {
+        if (textOverlay->id != INVALID_ID) {
+            s32 x = cfg->windowBackgroundRect.x + textOverlay->x;
+            s32 y = cfg->windowBackgroundRect.y + textOverlay->y;
+            if (!(i & 1)) {
+                pkt = getDisplayListHead();
+                storeGpuPacket(prim);
+            }
+            drawMessageText(ot, x, y, GetChocoboWorldHowToPlayText(textOverlay->id));
+            if (!(i & 1)) {
+                prim = getDisplayListHead();
+                storeGpuPacket(pkt);
+            }
+        }
+    }
+    return prim;
+}
+
+static void *DrawChocoboWorldHowToPlayPageWindow(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
+        MagazinePageEntry *magPage) {
+    prim = DrawChocoboWorldHowToPlayText(ot, prim, cfg, color, magPage);
+    prim = DrawChocoboWorldHowToPlayPictures(ot, prim, cfg, color, magPage);
+    g_menuDisplayCfg.iconType = ICON_NONE;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect = cfg->windowBackgroundRect;
+    return DrawMenuWindow(ot, prim, ONE, color);
+}
+
+static void *DrawChocoboWorldHowToPlayPage(void *ot, void *prim, s32 x, s32 y, MagazinePageEntry *magPage) {
+    g_menuDisplayCfg.windowBackgroundRect.x = magPage->windowX + x;
+    g_menuDisplayCfg.windowBackgroundRect.y = magPage->windowY + y;
+    g_menuDisplayCfg.windowBackgroundRect.w = magPage->windowWidth;
+    g_menuDisplayCfg.windowBackgroundRect.h = magPage->windowHeight;
+    return DrawChocoboWorldHowToPlayPageWindow(ot, prim, &g_menuDisplayCfg, g_menuTint[MENU_TINT_NORMAL], magPage);
+}
+
+static void *DrawChocoboWorldWarningBox(void *ot, void *prim, s32 a2, s32 y, s32 scale) {
+    MenuDisplayConfig *cfg;
+    u8 *text;
+    u32 size;
+    u32 width;
+    s32 x;
+    s32 screenWidth;
+
+    if (scale == 0) {
+        return prim;
+    }
+    screenWidth = 384;
+    prim = func_801EF8D8(ot, prim);
+    text = GetChocoboWorldLabel(CHOCOBO_TEXT_DO_NOT_REMOVE);
+    size = measureMessage(text);
+    width = size & 0xFFFF;
+    size >>= 16;
+    size = (size + 4) / 16 * 13;
+    x = (screenWidth - width) / 2;
+    prim = func_801F0FEC(ot, prim, x, y + 9, text, DIALOG_COLOR_WHITE);
+    x -= 10;
+    cfg = &g_menuDisplayCfg;
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = width + 20;
+    cfg->windowBackgroundRect.h = size + 18;
+    return DrawMenuWindow(ot, prim, scale, g_menuTint[MENU_TINT_NORMAL]);
+}
+
+static void *DrawChocoboWorldMenuEntriesBox(void *ot, void *prim, s32 x, s32 y, s32 mask) {
+    MenuDisplayConfig *cfg;
+    s32 i;
+    s32 color;
+    s32 tx;
+    s32 ty;
+    s32 bit;
+
+    cfg = &g_menuDisplayCfg;
+    tx = x + 13;
+    ty = y + 9;
+    for (i = 0; i < 4; i++) {
+        bit = 1 << i;
+        if (mask & bit) {
+            color = DIALOG_COLOR_WHITE;
+        } else {
+            color = DIALOG_COLOR_GRAY;
+        }
+        prim = func_801F0FEC(ot, prim, tx, ty, GetChocoboWorldLabel(g_chocoboWorldMenuEntryTextIds[i]), color);
+        ty += 15;
+    }
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 96, 78);
+    prim = DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return prim;
+}
+
+static void *DrawChocoboWorldReceivedItemRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
+    MenuDisplayConfig *cfg;
+    u8 *items;
+    s32 index;
+    s32 id;
+    s32 count;
+    s32 rowX;
+    s32 rowY;
+    s32 offsetX;
+    s32 offsetY;
+    s32 countX;
+    s32 color;
+
+    color = DIALOG_COLOR_WHITE;
+    cfg = &g_menuDisplayCfg;
+    index = page * 11 + rowInPage;
+    items = (u8 *)cfg->dataPtr;
+    if (index >= cfg->itemId) {
+        return prim;
+    }
+    items += index * 2;
+    id = items[0];
+    count = rowX = items[1]; // matching hack
+    offsetX = x + 13;
+    rowX = cfg->windowBackgroundRect.x + offsetX;
+    offsetY = rowInPage * 13 + 9;
+    rowY = cfg->windowBackgroundRect.y + offsetY;
+    prim = drawIcon(ot, prim, func_801F6B28(id) + 223, rowX, rowY - 2, g_menuTint[MENU_TINT_NORMAL]);
+    prim = func_801F0FEC(ot, prim, rowX + 13, rowY, getItemName(id), color);
+    countX = rowX + 145;
+    return drawNumberMenuTint(ot, prim, (rowY << 16) | (countX & 0xFFFF), count, color);
+}
+
+static void *DrawChocoboWorldReceivedItemsBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+
+    cfg->iconType = ICON_ITEM;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 166, 160);
+    cfg->columnCount = 11;
+    cfg->windowBackgroundRect.y = y;
+    cfg->pageStart = ctx->receivedItemsPage;
+    cfg->pageEnd = ctx->previousReceivedItemsPage;
+    cfg->scrollOffset = ctx->receivedItemsPageSlide;
+    cfg->dataPtr = MENU_LOAD_BUFFER_ADDR + 0x100;
+    cfg->itemId = ctx->receivedItemCount;
+    prim = func_801F5EFC(ot, prim, x + 28, y, g_menuTint[MENU_TINT_NORMAL], ctx->receivedItemsPage);
+    if (ctx->receivedItemCount >= 12) {
+        prim = func_801F5F60(ot, prim, g_menuTint[MENU_TINT_NORMAL], 2);
+    }
+    return func_801EFBB4(ot, prim, DrawChocoboWorldReceivedItemRow);
+}
+
+static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 color, u32 a, u32 b) {
+    u8 hex[9];
+    u8 text[32];
+    u8 *p;
+
+    WriteEightHexDigits(a, hex, g_numberFormat.digits[0]);
+    hex[8] = 0;
+    if (a >= 0x10) {
+        p = &hex[6];
+    } else {
+        p = &hex[7];
+    }
+    copyString(text, p);
+    btlStrcat2(text, func_801F6AFC(0x10));
+    WriteEightHexDigits(b, hex, g_numberFormat.digits[0]);
+    hex[8] = 0;
+    if (b >= 0x10) {
+        p = &hex[6];
+    } else {
+        p = &hex[7];
+    }
+    btlStrcat2(text, p);
+    prim = func_801F0FEC(ot, prim, x, y, text, color);
+    return prim;
+}
+
+static void *DrawChocoboWorldBokoLevel(void *ot, void *prim, s32 x, s32 y, s32 color, s32 value) {
+    u8 buf[16];
+    u8 *p;
+
+    intToDecStringShort(value, buf, g_numberFormat.digits[0]);
+    replaceLeadingZeros(buf, 4, g_numberFormat.digits[0], g_numberFormat.unk12);
+    p = buf;
+    while (*p == g_numberFormat.unk12) {
+        p++;
+    }
+    prim = func_801F0FEC(ot, prim, x, y, p, color);
+    return prim;
+}
+
+/**
+ * @brief Draw the lowest digits of a BCD value, leading zeros included. digits says how many.
  *
- * @param a0 Sprite index.
- * @return Base address + halfword offset from table entry.
+ * @return Updated next free address in the primitive buffer.
  */
-s32 func_801E9AB4(s32 a0) {
-    s32 base = 0x801CE800;
-    return *(u16 *)(base + a0 * 2 + 2) + base;
+static void *DrawChocoboWorldBcdDigits(void *ot, void *prim, s32 x, s32 y, s32 color, s32 value, s32 digits) {
+    u8 buf[9];
+
+    WriteEightHexDigits(value, buf, g_numberFormat.digits[0]);
+    buf[8] = 0;
+    return func_801F0FEC(ot, prim, x, y, &buf[8 - digits], color);
 }
 
-/** @brief Return base address of save sprite data (0x801CD000). */
-s32 func_801E9AD0(void) {
-    return 0x801CD000;
+static void *DrawChocoboWorldMiniMogStatus(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+    ChocoboWorldData *cw;
+    u32 color;
+    s32 textColor;
+    s32 tx;
+    s32 ty;
+
+    cw = GetChocoboWorldData();
+    if (!(cw->flags & CHOCOBO_WORLD_MINIMOG_FOUND)) {
+        return prim;
+    }
+    color = g_menuTint[MENU_TINT_NORMAL];
+    textColor = DIALOG_COLOR_WHITE;
+    if (!(cw->flags & CHOCOBO_WORLD_MINIMOG_WITH_BOKO) || (cw->flags & CHOCOBO_WORLD_BOKO_AWAY)) {
+        color = halfBrightness(color);
+        textColor = DIALOG_COLOR_GRAY;
+    }
+    tx = x + 177;
+
+    do { } while (0); // matching hack
+    ty = y + 20;
+    prim = func_801F0FEC(ot, prim, tx, ty, func_801F6AFC(0x12), textColor);
+    prim = DrawChocoboWorldBokoLevel(ot, prim, x + 205, ty, textColor, cw->bokoLevel);
+    ty = y + 7;
+    prim = func_801F0FEC(ot, prim, tx, ty, GetChocoboWorldLabel(CHOCOBO_TEXT_MOG), textColor);
+    return DrawPortrait(ot, prim, 13, x + 139, ty, color);
 }
 
-void func_801E9ADC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFB8\n\t.word 0x8FA20058\n\t.word 0xAFB7003C\n\t.word 0x0080B821\n\t.word 0xAFB50034\n\t.word 0x00A0A821\n\t.word 0xAFB60038\n\t.word 0x00C0B021\n\t.word 0xAFBE0040\n\t.word 0x00E0F021\n\t.word 0xAFB40030\n\t.word 0x0000A021\n\t.word 0xAFBF0044\n\t.word 0xAFB3002C\n\t.word 0xAFB20028\n\t.word 0xAFB10024\n\t.word 0xAFB00020\n\t.word 0x24530024\n\t.word 0x24520027\n\t.word 0x92430000\n\t.word 0x240200FF\n\t.word 0x10620011\n\t.word 0x00000000\n\t.word 0x86D10000\n\t.word 0x96630000\n\t.word 0x86D00002\n\t.word 0x9242FFFF\n\t.word 0x02238821\n\t.word 0x0C07A6B4\n\t.word 0x02028021\n\t.word 0x02E02021\n\t.word 0x02A02821\n\t.word 0x92470000\n\t.word 0x00403021\n\t.word 0xAFB10010\n\t.word 0xAFB00014\n\t.word 0x0C00DDAA\n\t.word 0xAFBE0018\n\t.word 0x0040A821\n\t.word 0x26940001\n\t.word 0x26520004\n\t.word 0x2A820004\n\t.word 0x1440FFE8\n\t.word 0x26730004\n\t.word 0x02A01021\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048");
+======
+static void *DrawChocoboWorldBokoStatus(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+    ChocoboWorldData *cw;
+    u32 color;
+    s32 textColor;
+    s32 i;
+    s32 tx;
+    s32 ty;
+    s32 tmp;
+    s32 iconX;
+
+    cw = GetChocoboWorldData();
+    color = g_menuTint[MENU_TINT_NORMAL];
+    textColor = DIALOG_COLOR_WHITE;
+    if ((cw->flags & CHOCOBO_WORLD_BOKO_AWAY) || ctx->unk56 != 0) {
+        textColor = DIALOG_COLOR_GRAY;
+        color = halfBrightness(color);
+    }
+
+    do { } while (0); // matching hack
+    tx = x + 49;
+    ty = y + 7;
+    prim = func_801F0FEC(ot, prim, tx, ty, g_gameState.bokoName, textColor);
+    ty = y + 20;
+    tmp = (s32)func_801F6AFC(0x12);
+    prim = func_801F0FEC(ot, prim, tx, ty, (u8 *)tmp, textColor);
+    tmp = x + 89;
+    prim = DrawChocoboWorldBokoLevel(ot, prim, tmp, ty, textColor, cw->bokoLevel);
+    ty = y + 7;
+    prim = DrawPortrait(ot, prim, 14, x + 11, ty, color);
+    ty = y + 33;
+    tmp = (s32)func_801F6AFC(0x11);
+    prim = func_801F0FEC(ot, prim, tx, ty, (u8 *)tmp, textColor);
+    tmp = x + 89;
+    prim = DrawChocoboWorldBokoHp(ot, prim, tmp, ty, textColor, cw->currentHp, cw->maxHp);
+    ty = y + 46;
+    tmp = (s32)GetChocoboWorldLabel(CHOCOBO_TEXT_ID);
+    prim = func_801F0FEC(ot, prim, tx, ty, (u8 *)tmp, textColor);
+    tmp = x + 89;
+    prim = DrawChocoboWorldBcdDigits(ot, prim, tmp, ty, textColor, cw->id, 3);
+    ty = y + 59;
+    tmp = (s32)GetChocoboWorldLabel(CHOCOBO_TEXT_WPN);
+    prim = func_801F0FEC(ot, prim, tx, ty, (u8 *)tmp, textColor);
+    tmp = x + 89;
+    prim = DrawChocoboWorldBcdDigits(ot, prim, tmp, ty, textColor, cw->weaponDamageDigits, 4);
+    iconX = x + 13;
+    for (i = 0; i < cw->bokoAttack; i++) {
+        prim = drawIcon(ot, prim, ICON_YELLOW_STAR, iconX, ty, g_menuTint[MENU_TINT_NORMAL]);
+        iconX += 10;
+    }
+    return prim;
 }
 
-void func_801E9BC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0x8FA20048\n\t.word 0xAFB60028\n\t.word 0x00A0B021\n\t.word 0xAFBE0030\n\t.word 0x00C0F021\n\t.word 0xAFB20018\n\t.word 0x00009021\n\t.word 0xAFBF0034\n\t.word 0xAFB7002C\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB10014\n\t.word 0xAFB00010\n\t.word 0xAFA40038\n\t.word 0x24550034\n\t.word 0x24500037\n\t.word 0x92030000\n\t.word 0x240200FF\n\t.word 0x1062001C\n\t.word 0x32510001\n\t.word 0x87C50000\n\t.word 0x96A30000\n\t.word 0x87C40002\n\t.word 0x9202FFFF\n\t.word 0x00A39821\n\t.word 0x16200006\n\t.word 0x0082A021\n\t.word 0x0C00AA22\n\t.word 0x00000000\n\t.word 0x02C02021\n\t.word 0x0C00AA2E\n\t.word 0x0040B821\n\t.word 0x92040000\n\t.word 0x0C07A6AD\n\t.word 0x00000000\n\t.word 0x02602821\n\t.word 0x02803021\n\t.word 0x8FA40038\n\t.word 0x0C00BAB4\n\t.word 0x00403821\n\t.word 0x16200006\n\t.word 0x00000000\n\t.word 0x0C00AA22\n\t.word 0x00000000\n\t.word 0x0040B021\n\t.word 0x0C00AA2E\n\t.word 0x02E02021\n\t.word 0x26520001\n\t.word 0x26100004\n\t.word 0x2A420004\n\t.word 0x1440FFDD\n\t.word 0x26B50004\n\t.word 0x02C01021\n\t.word 0x8FBF0034\n\t.word 0x8FBE0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038");
+static void *DrawChocoboWorldStatusBox(ChocoboWorldMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+    MenuDisplayConfig *cfg;
+
+    prim = DrawChocoboWorldBokoStatus(ctx, ot, prim, x, y);
+    prim = DrawChocoboWorldMiniMogStatus(ctx, ot, prim, x, y);
+    cfg = &g_menuDisplayCfg;
+    cfg->iconType = ICON_STATUS;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    setRectWidthHeight(&cfg->windowBackgroundRect, 236, 78);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-void func_801E9CD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB20020\n\t.word 0x00809021\n\t.word 0xAFB00018\n\t.word 0x00C08021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFB30024\n\t.word 0x8FB30040\n\t.word 0xAFBF0028\n\t.word 0x0C07A6F1\n\t.word 0xAFB30010\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x02003021\n\t.word 0x02203821\n\t.word 0x0C07A6B7\n\t.word 0xAFB30010\n\t.word 0x3C048020\n\t.word 0x2483AB00\n\t.word 0xA0600010\n\t.word 0xA0600011\n\t.word 0x2487AB00\n\t.word 0x8A030003\n\t.word 0x9A030000\n\t.word 0x8A050007\n\t.word 0x9A050004\n\t.word 0xA8E30003\n\t.word 0xB8E30000\n\t.word 0xA8E50007\n\t.word 0xB8E50004\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x0C07BE6B\n\t.word 0x02203821\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
+static void *DrawChocoboWorldMenu(ChocoboWorldMenuCtx *ctx, void *ot, void *prim) {
+    s32 slide;
+    s32 listSlide;
+    s32 listX;
+    s32 x;
+    s32 y;
+    s32 fade;
+    MagazinePageEntry *entry;
+
+    func_801F1AFC();
+    setMenuBrightness(ctx->fade);
+    prim = DrawChocoboWorldSelectedMemoryCardBox(ctx, ot, prim);
+    prim = DrawChocoboWorldTitleBox(ctx, ot, prim);
+    prim = DrawChocoboWorldHelpBox(ctx, ot, prim);
+    if (ctx->isPageVisible != 0) {
+        setTextBrightness(ctx->pageFade);
+        setMenuBrightness(ctx->pageFade);
+        entry = g_chocoboWorldHowToPlayPages;
+        entry += ctx->shownPage;
+        prim = DrawChocoboWorldHowToPlayPage(ot, prim, 0, 0, entry);
+        setMenuBrightness(ctx->fade);
+    }
+    if (ctx->receivedItemsSlide != ONE) {
+        listSlide = g_menuEasingTable[ctx->receivedItemsSlide / 64];
+        listSlide = listSlide * 60 / ONE;
+        listX = listSlide + 192;
+        func_801F0FD0(26, 192);
+        prim = DrawChocoboWorldReceivedItemsBox(ctx, ot, prim, listX, 56);
+        func_801F0FD0(0, 0);
+    }
+    if (ctx->isChocoboWorldConfirmationVisible != 0) {
+        prim = func_801F6FE4(ot, prim, 1, ONE);
+    }
+    if (ctx->timer != 0) {
+        prim = DrawChocoboWorldMessageBox(ot, prim, ctx->messageText);
+    }
+    setMenuBrightness(ctx->fade * ctx->menuFade / ONE);
+    if (ctx->statusWindowSlide != ONE) {
+        x = 26;
+        slide = g_menuEasingTable[ctx->statusWindowSlide / 64];
+        slide = slide * 384 / ONE;
+        x -= slide;
+        prim = DrawChocoboWorldMenuEntriesBox(ot, prim, x, 56, ctx->enabledMenuEntries);
+        x = 123;
+        x -= slide;
+        slide = ctx->fade;
+        setMenuBrightness(ctx->menuFade * slide / ONE);
+        prim = DrawChocoboWorldStatusBox(ctx, ot, prim, x, 56);
+    }
+    if (ctx->unk4A != 0 && ctx->unk4D == 0) {
+        y = 160;
+        if (GetGameVersion() == VERSION_SPAIN) {
+            y = 144;
+        }
+        fade = (ctx->receivedItemsSlide - 0x800) * 2;
+        if (fade < 0) {
+            fade = 0;
+        }
+        fade = ctx->fade * fade / ONE;
+        fade = fade * ctx->menuFade / ONE;
+        setMenuBrightness(fade);
+        prim = DrawChocoboWorldWarningBox(ot, prim, 0, y, ONE);
+    }
+    setMenuBrightness(ctx->fade);
+    func_801F1B10();
+    return prim;
+}
+
+void OpenChocoboWorldMenu(SaveMenuCtx *ctx) {
+    ChocoboWorldMenuCtx *task;
+    s32 i;
+
+    task = func_801F179C((MenuTickCallback)UpdateChocoboWorldMenu, (MenuDrawCallback)DrawChocoboWorldMenu);
+    func_801F1D2C(NULL, "mmag2.bin", g_chocoboWorldHowToPlayPages);
+    func_801F1D2C(NULL, "cyocobo.bin", g_chocoboWorldItemClassTable);
+    D_801EC2F8 = sndPlayBankSfx(g_chocoboWorldMusic, 0, 0x80, 0x7F);
+    func_801F0948(0);
+    D_801EC2F4 = 0;
+    if (task != NULL) {
+        i = 0;
+        while (1) {
+            if (g_chocoboWorldHowToPlayPageList[i] == 0xFF) {
+                break;
+            }
+            i++;
+        }
+        task->pageCount = i;
+        task->unk28 = ctx;
+        task->selectedCard = ctx->selectedCard;
+        task->helpText = NULL;
+        task->statusWindowSlide = ONE;
+        task->receivedItemsSlide = ONE;
+        task->isChocoboWorldConfirmationVisible = 0;
+        task->isPageVisible = 0;
+        task->pageCursor = 0;
+        task->unk4A = 1;
+        task->menuFade = ONE;
+        task->unk56 = 0;
+        UpdateChocoboWorldMenu(task);
+        D_801EC2F5 = 0xFF;
+    }
 }
 
 /**
- * @brief Copy rectangle parameters with offset and dispatch rendering.
+ * @brief Ask the PocketStation library to clear the application flag.
+ */
+static void ClearPocketStationExecFlag(void) {
+    s32 port = 0;
+    s32 block = 0;
+    s32 exec = 0;
+
+    // Block 0 is outside the 1-15 that McxExecFlag accepts, so the request is always rejected and nothing is sent.
+    McxExecFlag(port, block, exec);
+}
+
+static void ResetPocketStationCheck(void) {
+    ClearPocketStationExecFlag();
+    g_pocketStationCheckState = POCKETSTATION_CHECK_NO_REQUEST;
+}
+
+static s32 PollPocketStationCheck(s32 port) {
+    s32 state;
+    s32 result;
+    s32 flags;
+    long status;
+
+    state = g_pocketStationCheckState;
+    flags = 0;
+    result = MEMORY_CARD_STATUS_NOT_READY;
+    switch (state) {
+    case POCKETSTATION_CHECK_NO_REQUEST:
+        if (McxCardType(port) != 0) {
+            g_pocketStationCheckState = POCKETSTATION_CHECK_REQUEST_SENT;
+            g_pocketStationCheckPort = port;
+        }
+        break;
+    case POCKETSTATION_CHECK_REQUEST_SENT:
+        switch (McxSync(1, 0, &status)) {
+        case McxSyncRun:
+            break;
+        case McxSyncNone:
+            g_pocketStationCheckState = POCKETSTATION_CHECK_NO_REQUEST;
+            break;
+        case McxSyncFin:
+            switch (status) {
+            case McxErrSuccess:
+                flags = MEMORY_CARD_STATUS_POCKETSTATION;
+                result = readCardStatusDiscard(g_pocketStationCheckPort) != 0;
+                break;
+            case McxErrNoCard:
+                markCardBusy(g_pocketStationCheckPort);
+                result = MEMORY_CARD_STATUS_NO_CARD;
+                break;
+            case McxErrInvalid:
+                result = readCardStatusDiscard(g_pocketStationCheckPort) != 0;
+                break;
+            case McxErrNewCard:
+                result = MEMORY_CARD_STATUS_CHANGED;
+                markCardBusy(g_pocketStationCheckPort);
+                flags = MEMORY_CARD_STATUS_POCKETSTATION;
+                break;
+            default:
+                result = MEMORY_CARD_STATUS_NOT_READY;
+                break;
+            }
+            break;
+        }
+        break;
+    }
+    return result | flags;
+}
+
+/**
+ * @brief Show the PocketStation's data transfer display and wait for its answer.
  *
- * Copies 4 halfwords from the 5th arg pointer into g_menuDisplayCfg,
- * adding a2 to the X coordinate and a3 to the Y coordinate.
- * Then calls func_801E9CD4 with the modified display config.
- *
- * @param a0 First render parameter (passed through).
- * @param a1 Second render parameter (passed through).
- * @param a2 X offset added to source X coordinate.
- * @param a3 Y offset added to source Y coordinate.
- * @param src Pointer to source rectangle (4 halfwords: x, y, w, h).
+ * @return McxErrSuccess, McxErrNoCard, McxErrInvalid or McxErrNewCard, or 0 when nothing was sent.
  */
-void func_801E9D84(s32 a0, s32 a1, s32 a2, s32 a3, u16 *src) {
-    g_menuDisplayCfg.x = src[0] + a2;
-    g_menuDisplayCfg.y = src[1] + a3;
-    g_menuDisplayCfg.w = src[2];
-    g_menuDisplayCfg.h = src[3];
-    func_801E9CD4(a0, a1, (s32)&g_menuDisplayCfg, g_menuTint[MENU_TINT_NORMAL], (s32)src);
-}
-
-void func_801E9DE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB60030\n\t.word 0x8FB60050\n\t.word 0xAFB5002C\n\t.word 0x0080A821\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0xAFB70034\n\t.word 0x00E0B821\n\t.word 0xAFBF0038\n\t.word 0xAFB40028\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0x12C0002F\n\t.word 0xAFB00018\n\t.word 0x0C07BE36\n\t.word 0x24100180\n\t.word 0x00409821\n\t.word 0x0C079D33\n\t.word 0x24040003\n\t.word 0x00409021\n\t.word 0x0C00B9A0\n\t.word 0x02402021\n\t.word 0x0040A021\n\t.word 0x3291FFFF\n\t.word 0x0014A402\n\t.word 0x26830004\n\t.word 0x00031902\n\t.word 0x00031040\n\t.word 0x00431021\n\t.word 0x00021080\n\t.word 0x0043A021\n\t.word 0x02118023\n\t.word 0x00108042\n\t.word 0x02A02021\n\t.word 0x02602821\n\t.word 0x02003021\n\t.word 0x26E70009\n\t.word 0x24020007\n\t.word 0xAFB20010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x2610FFF6\n\t.word 0x02A02021\n\t.word 0x00402821\n\t.word 0x02C03021\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x3C028020\n\t.word 0x2443AB00\n\t.word 0x26310014\n\t.word 0xA0600010\n\t.word 0xA0600011\n\t.word 0xA450AB00\n\t.word 0x26820012\n\t.word 0xA4770002\n\t.word 0xA4710004\n\t.word 0x0C07BE6B\n\t.word 0xA4620006\n\t.word 0x0807A7B8\n\t.word 0x00000000\n\t.word 0x02601021\n\t.word 0x8FBF0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040");
-}
-
-void func_801E9F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB60030\n\t.word 0x0080B021\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0x3C028020\n\t.word 0xAFB5002C\n\t.word 0x2455AB00\n\t.word 0xAFB70034\n\t.word 0xAFA60048\n\t.word 0x24D7000D\n\t.word 0xAFB40028\n\t.word 0xAFA7004C\n\t.word 0x24F40009\n\t.word 0xAFB00018\n\t.word 0x00008021\n\t.word 0xAFBE0038\n\t.word 0x241E0001\n\t.word 0x3C02801F\n\t.word 0xAFB30024\n\t.word 0x2453BD4C\n\t.word 0xAFBF003C\n\t.word 0xAFB20020\n\t.word 0x8FA80050\n\t.word 0x021E1004\n\t.word 0x01021024\n\t.word 0x10400002\n\t.word 0x24120001\n\t.word 0x24120007\n\t.word 0x96640000\n\t.word 0x26730002\n\t.word 0x0C079D33\n\t.word 0x26100001\n\t.word 0x02C02021\n\t.word 0x02202821\n\t.word 0x02E03021\n\t.word 0x02803821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB20014\n\t.word 0x00408821\n\t.word 0x2A020004\n\t.word 0x1440FFEC\n\t.word 0x2694000F\n\t.word 0x3C03004E\n\t.word 0x34630060\n\t.word 0x02C02021\n\t.word 0x02202821\n\t.word 0x3C028008\n\t.word 0x8C473848\n\t.word 0x24061000\n\t.word 0xA2A00010\n\t.word 0xA2A00011\n\t.word 0x97A80048\n\t.word 0x00000000\n\t.word 0xA6A80000\n\t.word 0x97A8004C\n\t.word 0xAEA30004\n\t.word 0x0C07BE6B\n\t.word 0xA6A80002\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040");
-}
-
-void func_801EA034(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0xAFB5002C\n\t.word 0x0080A821\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0x3C098020\n\t.word 0x2528AB00\n\t.word 0xAFB60030\n\t.word 0x00061040\n\t.word 0x00461021\n\t.word 0x00021080\n\t.word 0x00461023\n\t.word 0x00471021\n\t.word 0xAFBF0034\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0xAFB1001C\n\t.word 0xAFB00018\n\t.word 0x9103001E\n\t.word 0x8D050020\n\t.word 0x0043182A\n\t.word 0x10600031\n\t.word 0x24160007\n\t.word 0x00021040\n\t.word 0x00A22821\n\t.word 0x90B20000\n\t.word 0x8530AB00\n\t.word 0x8FA20048\n\t.word 0x85110002\n\t.word 0x90B30001\n\t.word 0x02402021\n\t.word 0x2442000D\n\t.word 0x02028021\n\t.word 0x00071040\n\t.word 0x00471021\n\t.word 0x00021080\n\t.word 0x00471021\n\t.word 0x24420009\n\t.word 0x0C07DACA\n\t.word 0x02228821\n\t.word 0x02A02021\n\t.word 0x02802821\n\t.word 0x244600DF\n\t.word 0x02003821\n\t.word 0x3C028008\n\t.word 0x8C433848\n\t.word 0x2622FFFE\n\t.word 0xAFA20010\n\t.word 0x0C00BFCD\n\t.word 0xAFA30014\n\t.word 0x0040A021\n\t.word 0x0C008338\n\t.word 0x02402021\n\t.word 0x02A02021\n\t.word 0x02802821\n\t.word 0x2606000D\n\t.word 0x02203821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB60014\n\t.word 0x02A02021\n\t.word 0x00402821\n\t.word 0x26100091\n\t.word 0x00118C00\n\t.word 0x3210FFFF\n\t.word 0x02303025\n\t.word 0x02603821\n\t.word 0x0C00CCB1\n\t.word 0xAFB60010\n\t.word 0x0807A855\n\t.word 0x00000000\n\t.word 0x02801021\n\t.word 0x8FBF0034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0038");
-}
-
-void func_801EA180(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB20020\n\t.word 0x00A09021\n\t.word 0x3C0500A0\n\t.word 0x34A500A6\n\t.word 0x3C08801D\n\t.word 0x3C048020\n\t.word 0x2483AB00\n\t.word 0x8FA90038\n\t.word 0x2402004C\n\t.word 0xAFBF0024\n\t.word 0xAFB1001C\n\t.word 0xA0620010\n\t.word 0x2402000B\n\t.word 0x35083100\n\t.word 0xA0600011\n\t.word 0xA487AB00\n\t.word 0xAC650004\n\t.word 0xA0620013\n\t.word 0xA4690002\n\t.word 0x9202003A\n\t.word 0x02402021\n\t.word 0xA0620016\n\t.word 0x9202003B\n\t.word 0x00C02821\n\t.word 0xA0620017\n\t.word 0x96020038\n\t.word 0x3C118008\n\t.word 0xAC680020\n\t.word 0xA4620014\n\t.word 0x92080048\n\t.word 0x8E223848\n\t.word 0x24E6001C\n\t.word 0xAFA20010\n\t.word 0xA068001E\n\t.word 0x9202003A\n\t.word 0x01203821\n\t.word 0x0C07D7BF\n\t.word 0xAFA20014\n\t.word 0x92030048\n\t.word 0x00000000\n\t.word 0x2C63000C\n\t.word 0x14600006\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x8E263848\n\t.word 0x0C07D7D8\n\t.word 0x24070002\n\t.word 0x02402021\n\t.word 0x00402821\n\t.word 0x3C06801F\n\t.word 0x0C07BEED\n\t.word 0x24C6A034\n\t.word 0x8FBF0024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0028");
-}
-
-void func_801EA278(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFF98\n\t.word 0xAFB40058\n\t.word 0x00C0A021\n\t.word 0x3C028008\n\t.word 0xAFB00048\n\t.word 0x8FB0007C\n\t.word 0x90463858\n\t.word 0xAFB30054\n\t.word 0x00809821\n\t.word 0xAFB1004C\n\t.word 0x00A08821\n\t.word 0xAFB5005C\n\t.word 0x00E0A821\n\t.word 0xAFB20050\n\t.word 0x8FB20080\n\t.word 0x27A50018\n\t.word 0xAFBF0060\n\t.word 0x0C07AC6B\n\t.word 0x02002021\n\t.word 0x2E100010\n\t.word 0x16000003\n\t.word 0xA3A00020\n\t.word 0x0807A8B7\n\t.word 0x27A5001E\n\t.word 0x27A5001F\n\t.word 0x27B00028\n\t.word 0x0C00A8AA\n\t.word 0x02002021\n\t.word 0x0C07DABF\n\t.word 0x24040010\n\t.word 0x02002021\n\t.word 0x0C00A8B1\n\t.word 0x00402821\n\t.word 0x02402021\n\t.word 0x3C028008\n\t.word 0x90463858\n\t.word 0x0C07AC6B\n\t.word 0x27A50018\n\t.word 0x2E420010\n\t.word 0x14400003\n\t.word 0xA3A00020\n\t.word 0x0807A8CA\n\t.word 0x27A5001E\n\t.word 0x27A5001F\n\t.word 0x27B00028\n\t.word 0x0C00A8B1\n\t.word 0x02002021\n\t.word 0x02602021\n\t.word 0x02202821\n\t.word 0x02803021\n\t.word 0x8FA20078\n\t.word 0x02A03821\n\t.word 0xAFB00010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x8FBF0060\n\t.word 0x8FB5005C\n\t.word 0x8FB40058\n\t.word 0x8FB30054\n\t.word 0x8FB20050\n\t.word 0x8FB1004C\n\t.word 0x8FB00048\n\t.word 0x27BD0068");
-}
-
-void func_801EA37C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFB20030\n\t.word 0x00809021\n\t.word 0xAFB1002C\n\t.word 0x00A08821\n\t.word 0xAFB30034\n\t.word 0x00C09821\n\t.word 0xAFB40038\n\t.word 0x00E0A021\n\t.word 0xAFB00028\n\t.word 0x3C108008\n\t.word 0x8FA40054\n\t.word 0x92063858\n\t.word 0xAFBF003C\n\t.word 0x0C00BCA5\n\t.word 0x27A50018\n\t.word 0x27A40018\n\t.word 0x92063858\n\t.word 0x26103858\n\t.word 0x92070012\n\t.word 0x0C00BCBB\n\t.word 0x24050004\n\t.word 0x93A40018\n\t.word 0x92020012\n\t.word 0x00000000\n\t.word 0x14820007\n\t.word 0x27A30018\n\t.word 0x24630001\n\t.word 0x90620000\n\t.word 0x00000000\n\t.word 0x1044FFFD\n\t.word 0x24630001\n\t.word 0x2463FFFF\n\t.word 0x02402021\n\t.word 0x02202821\n\t.word 0x02603021\n\t.word 0x8FA20050\n\t.word 0x02803821\n\t.word 0xAFA30010\n\t.word 0x0C07C3FB\n\t.word 0xAFA20014\n\t.word 0x8FBF003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0040");
-}
-
-void func_801EA444(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFB8\n\t.word 0xAFB20030\n\t.word 0x00809021\n\t.word 0xAFB40038\n\t.word 0x00C0A021\n\t.word 0x3C028008\n\t.word 0x8FA4005C\n\t.word 0x90463858\n\t.word 0xAFB1002C\n\t.word 0x8FB10058\n\t.word 0xAFB30034\n\t.word 0x00A09821\n\t.word 0xAFB5003C\n\t.word 0x00E0A821\n\t.word 0xAFB00028\n\t.word 0x8FB00060\n\t.word 0xAFBF0040\n\t.word 0x0C07AC6B\n\t.word 0x27A50018\n\t.word 0x02402021\n\t.word 0x02602821\n\t.word 0x02803021\n\t.word 0x27A20020\n\t.word 0x00501023\n\t.word 0x02A03821\n\t.word 0xA3A00020\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB10014\n\t.word 0x8FBF0040\n\t.word 0x8FB5003C\n\t.word 0x8FB40038\n\t.word 0x8FB30034\n\t.word 0x8FB20030\n\t.word 0x8FB1002C\n\t.word 0x8FB00028\n\t.word 0x27BD0048");
-}
-
-void func_801EA4E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFC0\n\t.word 0xAFBE0038\n\t.word 0x8FBE0050\n\t.word 0xAFB60030\n\t.word 0x00A0B021\n\t.word 0xAFB1001C\n\t.word 0x00C08821\n\t.word 0xAFB70034\n\t.word 0x00E0B821\n\t.word 0xAFBF003C\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB30024\n\t.word 0xAFB20020\n\t.word 0x0C00DCB4\n\t.word 0xAFB00018\n\t.word 0x0040A021\n\t.word 0x92820000\n\t.word 0x00000000\n\t.word 0x30420004\n\t.word 0x14400003\n\t.word 0x3C028008\n\t.word 0x0807A983\n\t.word 0x02201021\n\t.word 0x8E830000\n\t.word 0x8C553848\n\t.word 0x24020008\n\t.word 0x3063000A\n\t.word 0x10620009\n\t.word 0x24130007\n\t.word 0x3C02007F\n\t.word 0x34427F7F\n\t.word 0x00151842\n\t.word 0x00621824\n\t.word 0x3C02FF00\n\t.word 0x02A21024\n\t.word 0x0062A825\n\t.word 0x24130001\n\t.word 0x26F000B1\n\t.word 0x27D20014\n\t.word 0x0C07DABF\n\t.word 0x24040012\n\t.word 0x02C02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02C02021\n\t.word 0x00402821\n\t.word 0x26E600CD\n\t.word 0xAFB30010\n\t.word 0x92820001\n\t.word 0x02403821\n\t.word 0x0C07A8DF\n\t.word 0xAFA20014\n\t.word 0x00408821\n\t.word 0x27D20007\n\t.word 0x0C079D33\n\t.word 0x24040027\n\t.word 0x02C02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02C02021\n\t.word 0x00402821\n\t.word 0x2406000D\n\t.word 0x26E7008B\n\t.word 0xAFB20010\n\t.word 0x0C00DD68\n\t.word 0xAFB50014\n\t.word 0x8FBF003C\n\t.word 0x8FBE0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040");
-}
-
-void func_801EA640(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFB8\n\t.word 0xAFB00020\n\t.word 0x00808021\n\t.word 0xAFB7003C\n\t.word 0x00A0B821\n\t.word 0xAFB10024\n\t.word 0x00C08821\n\t.word 0xAFBE0040\n\t.word 0x00E0F021\n\t.word 0xAFBF0044\n\t.word 0xAFB60038\n\t.word 0xAFB50034\n\t.word 0xAFB40030\n\t.word 0xAFB3002C\n\t.word 0x0C00DCB4\n\t.word 0xAFB20028\n\t.word 0x0040A821\n\t.word 0x3C038008\n\t.word 0x92A20000\n\t.word 0x8C763848\n\t.word 0x30420002\n\t.word 0x14400005\n\t.word 0x24130007\n\t.word 0x92020056\n\t.word 0x00000000\n\t.word 0x10400009\n\t.word 0x00000000\n\t.word 0x24130001\n\t.word 0x3C02007F\n\t.word 0x34427F7F\n\t.word 0x00161842\n\t.word 0x00621824\n\t.word 0x3C02FF00\n\t.word 0x02C21024\n\t.word 0x0062B025\n\t.word 0x27D00031\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x3C028007\n\t.word 0x8FA80058\n\t.word 0x244273B4\n\t.word 0xAFA20010\n\t.word 0xAFB30014\n\t.word 0x0C07C3FB\n\t.word 0x25070007\n\t.word 0x00408821\n\t.word 0x8FA80058\n\t.word 0x24040012\n\t.word 0x0C07DABF\n\t.word 0x25120014\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02E02021\n\t.word 0x00402821\n\t.word 0x27C60059\n\t.word 0x02403821\n\t.word 0xAFB30010\n\t.word 0x92A20001\n\t.word 0x0000A021\n\t.word 0x0C07A8DF\n\t.word 0xAFA20014\n\t.word 0x02E02021\n\t.word 0x00402821\n\t.word 0x2406000E\n\t.word 0x8FA80058\n\t.word 0x27C7000B\n\t.word 0xAFB60014\n\t.word 0x25120007\n\t.word 0x0C00DD68\n\t.word 0xAFB20010\n\t.word 0x00408821\n\t.word 0x8FA80058\n\t.word 0x24040011\n\t.word 0x0C07DABF\n\t.word 0x25120021\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02E02021\n\t.word 0x00402821\n\t.word 0xAFB30010\n\t.word 0x92A20002\n\t.word 0x27C60059\n\t.word 0xAFA20014\n\t.word 0x92A20003\n\t.word 0x02403821\n\t.word 0x0C07A89E\n\t.word 0xAFA20018\n\t.word 0x00408821\n\t.word 0x8FA80058\n\t.word 0x24040028\n\t.word 0x0C079D33\n\t.word 0x2512002E\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02E02021\n\t.word 0x00402821\n\t.word 0x27C60059\n\t.word 0x02403821\n\t.word 0xAFB30010\n\t.word 0x96A3000C\n\t.word 0x24020003\n\t.word 0xAFA20018\n\t.word 0x0C07A911\n\t.word 0xAFA30014\n\t.word 0x00408821\n\t.word 0x8FA80058\n\t.word 0x24040029\n\t.word 0x0C079D33\n\t.word 0x2512003B\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB30014\n\t.word 0x02E02021\n\t.word 0x00402821\n\t.word 0x27C60059\n\t.word 0x02403821\n\t.word 0xAFB30010\n\t.word 0x96A30004\n\t.word 0x24020004\n\t.word 0xAFA20018\n\t.word 0x0C07A911\n\t.word 0xAFA30014\n\t.word 0x00408821\n\t.word 0x92A2002D\n\t.word 0x00000000\n\t.word 0x10400011\n\t.word 0x27D0000D\n\t.word 0x3C138008\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x240600D5\n\t.word 0x02003821\n\t.word 0x2610000A\n\t.word 0x8E623848\n\t.word 0x26940001\n\t.word 0xAFB20010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x92A3002D\n\t.word 0x00000000\n\t.word 0x0283182A\n\t.word 0x1460FFF2\n\t.word 0x00408821\n\t.word 0x02201021\n\t.word 0x8FBF0044\n\t.word 0x8FBE0040\n\t.word 0x8FB7003C\n\t.word 0x8FB60038\n\t.word 0x8FB50034\n\t.word 0x8FB40030\n\t.word 0x8FB3002C\n\t.word 0x8FB20028\n\t.word 0x8FB10024\n\t.word 0x8FB00020\n\t.word 0x27BD0048");
-}
-
-void func_801EA904(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0xAFB00018\n\t.word 0x00A08021\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFB20020\n\t.word 0x8FB20040\n\t.word 0xAFBF0028\n\t.word 0x0C07A990\n\t.word 0xAFB20010\n\t.word 0x02602021\n\t.word 0x02002821\n\t.word 0x00403021\n\t.word 0x02203821\n\t.word 0x0C07A938\n\t.word 0xAFB20010\n\t.word 0x3C09004E\n\t.word 0x352900EC\n\t.word 0x02002021\n\t.word 0x00402821\n\t.word 0x24061000\n\t.word 0x3C028008\n\t.word 0x3C088020\n\t.word 0x2503AB00\n\t.word 0x8C473848\n\t.word 0x24020052\n\t.word 0xA0620010\n\t.word 0xA0600011\n\t.word 0xA511AB00\n\t.word 0xA4720002\n\t.word 0x0C07BE6B\n\t.word 0xAC690004\n\t.word 0x8FBF0028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
-
-void func_801EA9AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB30024\n\t.word 0x00809821\n\t.word 0xAFB40028\n\t.word 0x00A0A021\n\t.word 0xAFB1001C\n\t.word 0x00C08821\n\t.word 0xAFBF002C\n\t.word 0xAFB20020\n\t.word 0x0C07C6BF\n\t.word 0xAFB00018\n\t.word 0x8664002C\n\t.word 0x0C00B9F1\n\t.word 0x00000000\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x0C07A601\n\t.word 0x02203021\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x0C07A632\n\t.word 0x00403021\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x0C07A662\n\t.word 0x00403021\n\t.word 0x92630041\n\t.word 0x00000000\n\t.word 0x10600017\n\t.word 0x00408821\n\t.word 0x8664002E\n\t.word 0x0C00B255\n\t.word 0x00000000\n\t.word 0x8664002E\n\t.word 0x0C00B9F1\n\t.word 0x00000000\n\t.word 0x3C02801F\n\t.word 0x2442BD5C\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x00003021\n\t.word 0x9268004B\n\t.word 0x00C03821\n\t.word 0x00081900\n\t.word 0x00681821\n\t.word 0x00031880\n\t.word 0x00621021\n\t.word 0x0C07A761\n\t.word 0xAFA20010\n\t.word 0x8664002C\n\t.word 0x0C00B9F1\n\t.word 0x00408821\n\t.word 0x86630034\n\t.word 0x24021000\n\t.word 0x10620021\n\t.word 0x00000000\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x2463003F\n\t.word 0x00031983\n\t.word 0x3C028020\n\t.word 0x2442A3C8\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94700000\n\t.word 0x00000000\n\t.word 0x00101100\n\t.word 0x00501023\n\t.word 0x00021080\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.word 0x00028303\n\t.word 0x2404001A\n\t.word 0x240500C0\n\t.word 0x0C07C3F4\n\t.word 0x261000C0\n\t.word 0x24020038\n\t.word 0xAFA20010\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x02203021\n\t.word 0x0C07A860\n\t.word 0x02003821\n\t.word 0x00408821\n\t.word 0x00002021\n\t.word 0x0C07C3F4\n\t.word 0x00802821\n\t.word 0x9262003D\n\t.word 0x00000000\n\t.word 0x10400006\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x24060001\n\t.word 0x0C07DBF9\n\t.word 0x24071000\n\t.word 0x00408821\n\t.word 0x86620030\n\t.word 0x00000000\n\t.word 0x10400005\n\t.word 0x02802021\n\t.word 0x8E660024\n\t.word 0x0C07A68C\n\t.word 0x02202821\n\t.word 0x00408821\n\t.word 0x8663002C\n\t.word 0x86620036\n\t.word 0x00000000\n\t.word 0x00620018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630FFF\n\t.word 0x0C00B9F1\n\t.word 0x00032303\n\t.word 0x86630032\n\t.word 0x24021000\n\t.word 0x1062002D\n\t.word 0x00000000\n\t.word 0x04610002\n\t.word 0x2412001A\n\t.word 0x2463003F\n\t.word 0x00031983\n\t.word 0x3C028020\n\t.word 0x2442A3C8\n\t.word 0x00031840\n\t.word 0x00621821\n\t.word 0x94700000\n\t.word 0x00000000\n\t.word 0x00101040\n\t.word 0x00501021\n\t.word 0x000211C0\n\t.word 0x04410003\n\t.word 0x00028303\n\t.word 0x24420FFF\n\t.word 0x00028303\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x02503023\n\t.word 0x24070038\n\t.word 0x2412007B\n\t.word 0x92620045\n\t.word 0x02509023\n\t.word 0x0C07A7C4\n\t.word 0xAFA20010\n\t.word 0x8670002C\n\t.word 0x86630036\n\t.word 0x00000000\n\t.word 0x00700018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00408821\n\t.word 0x24630FFF\n\t.word 0x0C00B9F1\n\t.word 0x00032303\n\t.word 0x24020038\n\t.word 0xAFA20010\n\t.word 0x02602021\n\t.word 0x02802821\n\t.word 0x02203021\n\t.word 0x0C07AA41\n\t.word 0x02403821\n\t.word 0x00408821\n\t.word 0x9262004A\n\t.word 0x00000000\n\t.word 0x1040002A\n\t.word 0x00000000\n\t.word 0x9262004D\n\t.word 0x00000000\n\t.word 0x14400026\n\t.word 0x00000000\n\t.word 0x0C00DEB7\n\t.word 0x241000A0\n\t.word 0x24030004\n\t.word 0x14430002\n\t.word 0x00000000\n\t.word 0x24100090\n\t.word 0x86620034\n\t.word 0x00000000\n\t.word 0x2442F800\n\t.word 0x00022040\n\t.word 0x04810002\n\t.word 0x00000000\n\t.word 0x00002021\n\t.word 0x8662002C\n\t.word 0x00000000\n\t.word 0x00440018\n\t.word 0x00001812\n\t.word 0x04610002\n\t.word 0x00000000\n\t.word 0x24630FFF\n\t.word 0x86620036\n\t.word 0x00032303\n\t.word 0x00820018\n\t.word 0x00001012\n\t.word 0x04410002\n\t.word 0x00000000\n\t.word 0x24420FFF\n\t.word 0x0C00B9F1\n\t.word 0x00022303\n\t.word 0x24021000\n\t.word 0xAFA20010\n\t.word 0x02802021\n\t.word 0x02202821\n\t.word 0x00003021\n\t.word 0x0C07A77A\n\t.word 0x02003821\n\t.word 0x00408821\n\t.word 0x8664002C\n\t.word 0x0C00B9F1\n\t.word 0x00000000\n\t.word 0x0C07C6C4\n\t.word 0x00000000\n\t.word 0x02201021\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
-
-void func_801EAD28(void) {
-    __asm__ __volatile__(".word 0x27BDFFE0\n\t.word 0xAFB20018\n\t.word 0x00809021\n\t.word 0x3C04801E\n\t.word 0x24847BE8\n\t.word 0x3C05801F\n\t.word 0x24A5A9AC\n\t.word 0xAFBF001C\n\t.word 0xAFB10014\n\t.word 0x0C07C5E7\n\t.word 0xAFB00010\n\t.word 0x00002021\n\t.word 0x3C05801F\n\t.word 0x24A5BCE0\n\t.word 0x3C06801F\n\t.word 0x24C6BD5C\n\t.word 0x0C07C74B\n\t.word 0x00408021\n\t.word 0x00002021\n\t.word 0x3C05801F\n\t.word 0x24A5BCEC\n\t.word 0x3C06801F\n\t.word 0x0C07C74B\n\t.word 0x24C6C08C\n\t.word 0x3C048006\n\t.word 0x2484F188\n\t.word 0x00002821\n\t.word 0x24060080\n\t.word 0x0C004C1F\n\t.word 0x2407007F\n\t.word 0x00002021\n\t.word 0x3C03801F\n\t.word 0x0C07C252\n\t.word 0xAC62C2F8\n\t.word 0x3C02801F\n\t.word 0x1200001E\n\t.word 0xA040C2F4\n\t.word 0x00001821\n\t.word 0x3C02801F\n\t.word 0x2444BD3C\n\t.word 0x241100FF\n\t.word 0x00641021\n\t.word 0x90420000\n\t.word 0x00000000\n\t.word 0x10510003\n\t.word 0x24020001\n\t.word 0x0807AB73\n\t.word 0x24630001\n\t.word 0x02002021\n\t.word 0xA203004E\n\t.word 0x24031000\n\t.word 0xAE120028\n\t.word 0x92450058\n\t.word 0xAC800020\n\t.word 0xA4830032\n\t.word 0xA4830034\n\t.word 0xA080003D\n\t.word 0xA0800041\n\t.word 0xA080004F\n\t.word 0xA082004A\n\t.word 0xA4830036\n\t.word 0xA0800056\n\t.word 0x0C079EFA\n\t.word 0xA085003C\n\t.word 0x3C02801F\n\t.word 0xA051C2F5\n\t.word 0x8FBF001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0020");
-}
-
-/** @brief Call sfxInit with all arguments set to zero. */
-static void func_801EAE4C(void) {
-    sfxInit(0, 0, 0);
-}
-
-/**
- * @brief Call func_801EAE4C then clear D_801EC301.
- */
-/**
- * @brief Call func_801EAE4C then clear D_801EC301.
- */
-static void func_801EAE74(void) {
-    func_801EAE4C();
-    D_801EC301 = 0;
-}
-
-void func_801EAE98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    __asm__ __volatile__(".word 0x27BDFFD0\n\t.word 0xAFB20020\n\t.word 0x3C12801F\n\t.word 0xAFB00018\n\t.word 0x9250C301\n\t.word 0xAFB40028\n\t.word 0x0080A021\n\t.word 0xAFB30024\n\t.word 0x00009821\n\t.word 0xAFB1001C\n\t.word 0x2411FFFF\n\t.word 0x12000006\n\t.word 0xAFBF002C\n\t.word 0x24020001\n\t.word 0x1202000B\n\t.word 0x02331025\n\t.word 0x0807ABFA\n\t.word 0x00000000\n\t.word 0x0C014212\n\t.word 0x02802021\n\t.word 0x1040003E\n\t.word 0x24020001\n\t.word 0xA242C301\n\t.word 0x3C02801F\n\t.word 0x0807ABF9\n\t.word 0xA054C300\n\t.word 0x24040001\n\t.word 0x00002821\n\t.word 0x0C0139C8\n\t.word 0x27A60010\n\t.word 0x10400034\n\t.word 0x00000000\n\t.word 0x1C400005\n\t.word 0x00000000\n\t.word 0x10510007\n\t.word 0x02331025\n\t.word 0x0807ABFA\n\t.word 0x00000000\n\t.word 0x10500005\n\t.word 0x00000000\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x0807ABF9\n\t.word 0xA240C301\n\t.word 0x8FA30010\n\t.word 0x00000000\n\t.word 0x10620011\n\t.word 0x28620002\n\t.word 0x10400005\n\t.word 0x24020002\n\t.word 0x10600009\n\t.word 0x2411FFFF\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x1062000F\n\t.word 0x24020003\n\t.word 0x10620013\n\t.word 0x2411FFFF\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0807ABEE\n\t.word 0x24130010\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0C00A2D6\n\t.word 0x24110003\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0C00A2DE\n\t.word 0x00000000\n\t.word 0x0807ABF9\n\t.word 0x0002882B\n\t.word 0x24110001\n\t.word 0x3C02801F\n\t.word 0x9044C300\n\t.word 0x0C00A2D6\n\t.word 0x24130010\n\t.word 0x0807ABFA\n\t.word 0x02331025\n\t.word 0x02331025\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030");
-}
-
-/**
- * @brief Conditionally read card data and extract value.
- * @param a0 Enable flag (non-zero to proceed)
- * @param a1 First parameter for func_800502C8
- * @param a2 Second parameter for func_800502C8
- * @param a3 Third parameter for func_800502C8
- * @return Extracted card data value, or 0 if disabled or read fails
- */
-s32 func_801EB00C(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 result = 0;
-    if (a0 != 0) {
-        if (func_800502C8(a1, a2, a3) != 0) {
-            sfxUpdate(0, 0, &result);
+======
+static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout) {
+    long result = 0;
+    if (enabled) {
+        if (McxShowTrans(port, dir, timeout) != 0) {
+            McxSync(0, 0, &result);
         }
     }
     return result;
 }
 
 /**
- * @brief Conditionally check card status and extract value.
- * @param a0 Enable flag (non-zero to proceed)
- * @param a1 Parameter for func_800503F8
- * @return Extracted card status value, or 0 if disabled or check fails
+ * @brief Hide the PocketStation's data transfer display and wait for its answer.
+ *
+ * @return McxErrSuccess, McxErrNoCard, McxErrInvalid or McxErrNewCard, or 0 when nothing was sent.
  */
-s32 func_801EB054(s32 a0, s32 a1) {
-    s32 result = 0;
-    if (a0 != 0) {
-        if (func_800503F8(a1) != 0) {
-            sfxUpdate(0, 0, &result);
+static s32 HidePocketStationTransferDisplay(s32 enabled, s32 port) {
+    long result = 0;
+    if (enabled) {
+        if (McxHideTrans(port) != 0) {
+            McxSync(0, 0, &result);
         }
     }
     return result;
@@ -2618,166 +4947,135 @@ s32 func_801EB054(s32 a0, s32 a1) {
 /**
  * @brief Convert a BCD-encoded byte to binary.
  *
- * Extracts high nibble, multiplies by 10, adds low nibble.
+ * See https://en.wikipedia.org/wiki/Binary-coded_decimal
  *
- * @param a0 BCD-encoded byte value.
  * @return Binary value (0-99).
  */
-s32 func_801EB094(s32 a0) {
+static s32 ConvertBcdByteToBinary(s32 a0) {
     s32 hi = (u32)(a0 & 0xFF) >> 4;
     return (hi * 10 + (a0 & 0xF)) & 0xFF;
 }
 
-/**
- * @brief Get low byte of save data value via signed modulo.
- * @return Low byte (0-255) of the value returned by func_801F6A5C
- */
-s32 func_801EB0B8(void) {
+static s32 GetRandom8BitNumber(void) {
     return (u8)(func_801F6A5C() % 256);
 }
 
-/**
- * @brief Convert a value to variable-radix digit string using D_801EBCF8 table.
- *
- * For each entry in the radix table, repeatedly subtracts the divisor from
- * a0 to extract a digit, adds the character offset a2, and stores the
- * result into output buffer a1. Null-terminates the output.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
- */
-/**
- * @brief Convert a value to variable-radix digit string using D_801EBCF8 table.
- *
- * For each entry in the radix table, repeatedly subtracts the divisor from
- * a0 to extract a digit, adds the character offset a2, and stores the
- * result into output buffer a1. Null-terminates the output.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
- */
-/**
- * @brief Convert a value to variable-radix digit string using D_801EBCF8 table.
- *
- * For each entry in the radix table, repeatedly subtracts the divisor from
- * a0 to extract a digit, adds the character offset a2, and stores the
- * result into output buffer a1. Null-terminates the output.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
- */
-extern u32 D_801EBCF8[];
-extern u32 D_801EBD14[];
+======
+static const u32 s_powersOfTen[] = {
+    1000000000, 100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1, 0,
+};
 
-void func_801EB0F4(u32 value, s8 *out, s32 offset) {
-    u32 *table = D_801EBCF8;
-    while (*table != 0) {
-        u32 div;
-        s32 digit = 0;
-        __asm__ __volatile__("" : "+r"(digit));
-        div = *table++;
-        while (value >= div) {
-            value -= div;
+/**
+ * @brief Write value as ten decimal digits, most significant first, followed by a 0. buf needs room for 11 bytes.
+ *
+ * Adds digitOffset to each output digit, examples:
+ *   - 123 with digitOffset 0 outputs [0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
+ *   - 123 with digitOffset 5 outputs [5, 5, 5, 5, 5, 5, 5, 6, 7, 8]
+ */
+======
+static void WriteTenDecimalDigits(u32 value, u8 *buf, s32 digitOffset) {
+    const u32 *currentPowerOfTen;
+    u32 placeValue;
+    s32 digit;
+
+    currentPowerOfTen = s_powersOfTen;
+    while (*currentPowerOfTen != 0) {
+        digit = 0;
+        placeValue = *currentPowerOfTen++;
+        while (value >= placeValue) {
+            value -= placeValue;
             digit++;
         }
-        digit += offset;
-        *out++ = (s8)digit;
+        digit += digitOffset;
+        *buf++ = digit;
     }
-    *out = 0;
-}
-
-void func_801EB150(u32 value, s8 *out, s32 offset) {
-    u32 *table = D_801EBD14;
-    while (*table != 0) {
-        u32 div;
-        s32 digit = 0;
-        __asm__ __volatile__("" : "+r"(digit));
-        div = *table++;
-        while (value >= div) {
-            value -= div;
-            digit++;
-        }
-        digit += offset;
-        *out++ = (s8)digit;
-    }
-    *out = 0;
+    *buf = 0;
 }
 
 /**
- * @brief Convert a value to variable-radix digit string using D_801EBD14 table.
+ * @brief Write value as three decimal digits, most significant first, followed by a 0. buf needs room for 4 bytes.
  *
- * Same algorithm as func_801EB0F4 but uses the D_801EBD14 radix table.
- *
- * @param a0 Value to convert.
- * @param a1 Output character buffer.
- * @param a2 Character offset added to each digit.
+ * Adds digitOffset to each output digit, examples:
+ *   - 123 with digitOffset 0 outputs [1, 2, 3]
+ *   - 123 with digitOffset 5 outputs [6, 7, 8]
+ *   - 1234 with digitOffset 0 outputs [12, 3, 4], because there is no place for the thousands
  */
+static void WriteThreeDecimalDigits(u32 value, u8 *buf, s32 digitOffset) {
+    const u32 *currentPowerOfTen;
+    u32 placeValue;
+    s32 digit;
 
+    currentPowerOfTen = &s_powersOfTen[7];
+    while (*currentPowerOfTen != 0) {
+        digit = 0;
+        placeValue = *currentPowerOfTen++;
+        while (value >= placeValue) {
+            value -= placeValue;
+            digit++;
+        }
+        digit += digitOffset;
+        *buf++ = digit;
+    }
+    *buf = 0;
+}
 
 /**
- * @brief Convert a 32-bit value to 8 hex digit characters.
+ * @brief Write value as eight hexadecimal digits, most significant first, followed by a 0. buf needs room for 9 bytes.
  *
- * Extracts nibbles from a0 (LSB first) and writes them as characters
- * (with offset a2) into buffer a1, right-to-left. Null-terminates.
- *
- * @param a0 Value to convert.
- * @param a1 Output buffer pointer (writes 9 bytes: 8 chars + null).
- * @param a2 Character offset added to each nibble value.
+ * Adds digitOffset to each output digit, examples:
+ *   - 0x123 with digitOffset 0 outputs [0, 0, 0, 0, 0, 1, 2, 3]
+ *   - 0x123 with digitOffset 5 outputs [5, 5, 5, 5, 5, 6, 7, 8]
+ *   - 0xAB with digitOffset 0 outputs [0, 0, 0, 0, 0, 0, 10, 11]
  */
-void func_801EB1AC(s32 a0, u8 *a1, s32 a2) {
+static void WriteEightHexDigits(s32 value, u8 *buf, s32 digitOffset) {
     s32 i;
-    a1 += 8;
-    *a1 = 0;
-    i = 7;
-    do {
-        a1--;
-        *a1 = (a0 & 0xF) + a2;
-        i--;
-        a0 = (u32)a0 >> 4;
-    } while (i >= 0);
+
+    buf += 8;
+    *buf = 0;
+    for (i = 0; i < 8; i++) {
+        buf--;
+        *buf = (value & 0xF) + digitOffset;
+        value = (u32)value >> 4;
+    }
 }
 
 /**
- * @brief Accumulate 3 nibbles into a 12-bit value from func_801EB150 output.
+ * @brief Convert a binary value to BCD, one decimal digit per nibble.
  *
- * Calls func_801EB150 to fill a 3-byte buffer, then combines the bytes as:
- * result = (byte0 << 8) | (byte1 << 4) | byte2.
+ * See https://en.wikipedia.org/wiki/Binary-coded_decimal
  *
- * @param a0 Parameter passed to func_801EB150
- * @return 12-bit accumulated value
+ * Examples:
+ *   - 47 returns 0x047
+ *   - 123 returns 0x123
+ *   - 1234 returns 0xC34, because its first digit comes out as 12 (see WriteThreeDecimalDigits)
  *
+ * @return The BCD value. Only values below 1000 convert correctly.
  */
-s32 func_801EB1DC(s32 a0) {
+static s32 ConvertBinaryToBcd(s32 value) {
     u8 buf[8];
     s32 result;
     s32 i;
     u8 *ptr;
 
-    func_801EB150(a0, buf, 0);
+    WriteThreeDecimalDigits(value, buf, 0);
     ptr = buf;
     result = 0;
-    i = 2;
-    do {
+    for (i = 0; i < 3; i++) {
         result = result << 4;
         result = result + *ptr;
         ptr++;
-        i--;
-    } while (i >= 0);
+    }
     return result;
 }
 
 /**
- * @brief Convert BCD value, add offset, clamp to 99, and encode.
+ * @brief Add delta to a two-digit BCD byte, stopping at 99.
  *
- * Converts a0 from BCD (upper nibble * 10 + lower nibble), adds a1,
- * clamps to maximum 99 (0x63), then encodes via func_801EB1DC.
+ * Examples:
+ *   - 0x25 plus 10 returns 0x35
+ *   - 0x95 plus 10 returns 0x99
  *
- * @param a0 BCD-encoded input value
- * @param a1 Offset to add
- * @return Encoded result masked to byte
+ * @return The BCD result.
  */
 s32 func_801EB224(s32 a0, s32 a1) {
     s32 value;
@@ -2791,14 +5089,13 @@ s32 func_801EB224(s32 a0, s32 a1) {
 }
 
 /**
- * @brief Convert BCD value, subtract offset, clamp to 0, and encode.
+ * @brief Subtract delta from a two-digit BCD byte, stopping at 0.
  *
- * Converts a0 from BCD (upper nibble * 10 + lower nibble), subtracts a1,
- * clamps to minimum 0, then encodes via func_801EB1DC.
+ * Examples:
+ *   - 0x25 minus 10 returns 0x15
+ *   - 0x05 minus 10 returns 0x00
  *
- * @param a0 BCD-encoded input value
- * @param a1 Offset to subtract
- * @return Encoded result masked to byte
+ * @return The BCD result.
  */
 s32 func_801EB270(s32 a0, s32 a1) {
     s32 value;
@@ -2812,13 +5109,13 @@ s32 func_801EB270(s32 a0, s32 a1) {
 }
 
 /**
- * @brief Convert BCD-encoded byte to decimal, or return 100 if zero.
+ * @brief Convert a BCD level byte to binary. Two BCD digits stop at 99, so 0 stands for level 100.
  *
- * If a0 is zero, returns 100 (0x64). Otherwise extracts high nibble,
- * multiplies by 10, adds low nibble for BCD-to-binary conversion.
+ * Examples:
+ *   - 0x47 returns 47
+ *   - 0x00 returns 100
  *
- * @param a0 BCD-encoded value.
- * @return Decimal value, or 100 if input is zero.
+ * @return The level, from 1 to 100.
  */
 /**
  * @brief Convert BCD-encoded byte to decimal, or return 100 if zero.
@@ -2853,205 +5150,286 @@ s32 func_801EB2B8(s32 a0)
  */
 s32 func_801EB2E4(void) {
     u8 buf[16];
-    s32 v0;
+    s32 value;
 
-    v0 = func_801E74BC();
-    func_801EB0F4(v0 & 0xFFFFFF, buf, 0);
+    value = GetPocketStationSerialNumber();
+    WriteTenDecimalDigits(value & 0xFFFFFF, buf, 0);
     return (buf[7] << 8) + (buf[8] << 4) + buf[9];
 }
 
-s32 func_801EB334(s32 value) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0xAFB00020\n\t.word 0x27B00010\n\t.word 0x02002821\n\t.word 0xAFBF0024\n\t.word 0x0C07AC6B\n\t.word 0x00003021\n\t.word 0x92060006\n\t.word 0x92050007\n\t.word 0x92070005\n\t.word 0x00061880\n\t.word 0x00661821\n\t.word 0x00031840\n\t.word 0x00A31821\n\t.word 0x00071040\n\t.word 0x00471021\n\t.word 0x000210C0\n\t.word 0x00471021\n\t.word 0x00021080\n\t.word 0x00621821\n\t.word 0x24020007\n\t.word 0x14A20004\n\t.word 0x24040006\n\t.word 0x14C50002\n\t.word 0x24040005\n\t.word 0x24040004\n\t.word 0x00A61021\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24040003\n\t.word 0x14A60004\n\t.word 0x00000000\n\t.word 0x14E60002\n\t.word 0x00000000\n\t.word 0x24040002\n\t.word 0x14600002\n\t.word 0x24020309\n\t.word 0x24040001\n\t.word 0x14620002\n\t.word 0x24020008\n\t.word 0x24040001\n\t.word 0x14620002\n\t.word 0x240200D3\n\t.word 0x24040001\n\t.word 0x14620003\n\t.word 0x00801021\n\t.word 0x00002021\n\t.word 0x00801021\n\t.word 0x8FBF0024\n\t.word 0x8FB00020\n\t.word 0x27BD0028");
+======
+/**
+ * A lucky number grade of the id's three digits, from 0 (best) to 6. A lower rank adds more to max HP and gives
+ * better odds of rare items in Chocobo World:
+ *   - Rank 0: 211 (1 id), max HP +10
+ *   - Rank 1: 000, 008 and 777 (3 ids), max HP +6
+ *   - Rank 2: the other ids with three equal digits, 111 to 999 (8 ids), max HP +4
+ *   - Rank 3: ids ending in 00 other than 000, 100 to 900 (9 ids), max HP +3
+ *   - Rank 4: ids ending in 77 other than 777, 077 to 977 (9 ids), max HP +2
+ *   - Rank 5: ids ending in 7 but not in 77, such as 007 and 127 (90 ids), max HP +1
+ *   - Rank 6: every other id (880 ids), no bonus
+ *
+ * It only changes with the id: when Boko is created, and when Boko takes another Boko's id after an infrared
+ * link battle between two PocketStations.
+ *
+ * The special ids are probably in-jokes: 211 for February 11, 1999, the day Final Fantasy VIII came out in
+ * Japan; 008 for Final Fantasy VIII; 777 as the classic lucky number; and 000 as the round number.
+ *
+ * @return The rank, from 0 (best) to 6.
+ */
+static s32 CalculateBokoIdRank(s32 value) {
+    u8 buf[9];
+    u8 *digits;
+    s32 d5;
+    s32 d6;
+    s32 d7;
+    s32 n;
+    s32 result;
+
+    digits = buf;
+    WriteEightHexDigits(value, digits, 0);
+    d5 = digits[5];
+    d6 = digits[6];
+    d7 = digits[7];
+    n = d7 + d6 * 10 + d5 * 100;
+    result = 6;
+    if (d7 == 7) {
+        result = 5;
+        if (d6 == 7) {
+            result = 4;
+        }
+    }
+    if (d7 + d6 == 0) {
+        result = 3;
+    }
+    if (d7 == d6 && d5 == d6) {
+        result = 2;
+    }
+    if (n == 0) {
+        result = 1;
+    }
+    if (n == 777) {
+        result = 1;
+    }
+    if (n == 8) {
+        result = 1;
+    }
+    if (n == 211) {
+        result = 0;
+    }
+    return result;
+}
+
+======
+static s32 CalculateBokoMaxHp(s32 bcdLevel, s32 idRank) {
+    s32 value;
+    s32 base;
+
+    value = ConvertBcdLevelToBinary(bcdLevel & 0xFF);
+    base = g_maxHpBonusByIdRank[idRank];
+    value = (value >> 2) + 6;
+    return ConvertBinaryToBcd(base + value);
 }
 
 /**
- * @brief Look up save icon display value from table.
+ * @brief Roll a weapon's four damage digits, one per nibble, from a BCD budget such as Boko's max HP.
  *
- * Converts a0 to BCD via func_801EB2B8 (masked to byte), shifts right by 2
- * and adds 6, then adds the halfword from D_801EBD24[a1] to compute
- * the final value passed to func_801EB1DC.
+ * About a third of the time each digit, from the left, is a random 0 to 9 taken out of what is left of the
+ * budget. Otherwise the budget is scaled by a random 50 to almost 100 percent and shared evenly over the four
+ * digits, with any remainder going to the first ones. A digit never goes past 9, and 0000 becomes 0001.
  *
- * @param a0 Input value (masked to byte)
- * @param a1 Table index into D_801EBD24
- * @return Result of func_801EB1DC
+ * Examples:
+ *   - budget 0x06 shared evenly at 50 percent: 3 is shared out as 0x1110
+ *   - budget 0x06 shared evenly at almost 100 percent: 5 is shared out as 0x2111
+ *   - budget 0x20 rolled digit by digit, with rolls of 9, 7, 3 and 1: 0x9731
+ *
+ * @return The four digits, one per nibble, e.g. 0x2111.
  */
-s32 func_801EB408(s32 a0, s32 a1) {
-    s32 v0;
-    s32 a0_new;
+static s32 RollBokoWeaponDamageDigits(u8 bcdBudget) {
+    s32 n;
+    s32 result;
+    s32 i;
+    s32 max;
+    s32 digit;
+    s32 roll;
+    s32 base;
 
-    v0 = func_801EB2B8(a0 & 0xFF);
-    a0_new = D_801EBD24[a1];
-    v0 = (v0 >> 2) + 6;
-    return func_801EB1DC(a0_new + v0);
-}
-
-s32 func_801EB458(s32 arg0) {
-    __asm__ __volatile__(".word 0x27BDFFD8\n\t.word 0x308200FF\n\t.word 0x00021102\n\t.word 0x00021880\n\t.word 0x00621821\n\t.word 0x00031840\n\t.word 0x3084000F\n\t.word 0xAFB00010\n\t.word 0x00648021\n\t.word 0xAFB20018\n\t.word 0x00009021\n\t.word 0xAFBF0020\n\t.word 0xAFB3001C\n\t.word 0x0C07AC2E\n\t.word 0xAFB10014\n\t.word 0x304200FF\n\t.word 0x2C4200A5\n\t.word 0x14400014\n\t.word 0x02409821\n\t.word 0x2A020009\n\t.word 0x14400002\n\t.word 0x02008821\n\t.word 0x24110009\n\t.word 0x0C07AC2E\n\t.word 0x00129100\n\t.word 0x26230001\n\t.word 0x304200FF\n\t.word 0x00620018\n\t.word 0x26730001\n\t.word 0x00002812\n\t.word 0x00051203\n\t.word 0x02028023\n\t.word 0x02429021\n\t.word 0x2A620004\n\t.word 0x1440FFF1\n\t.word 0x2A020009\n\t.word 0x0807AD52\n\t.word 0x00000000\n\t.word 0x0C07AC2E\n\t.word 0x24130003\n\t.word 0x304200FF\n\t.word 0x00021042\n\t.word 0x24420080\n\t.word 0x02020018\n\t.word 0x00008012\n\t.word 0x00108203\n\t.word 0x00102083\n\t.word 0x32100003\n\t.word 0x00129100\n\t.word 0x1A000003\n\t.word 0x00801821\n\t.word 0x2610FFFF\n\t.word 0x24630001\n\t.word 0x2862000A\n\t.word 0x14400002\n\t.word 0x00000000\n\t.word 0x24030009\n\t.word 0x2673FFFF\n\t.word 0x0661FFF5\n\t.word 0x02439021\n\t.word 0x16400003\n\t.word 0x02401021\n\t.word 0x24120001\n\t.word 0x02401021\n\t.word 0x8FBF0020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0028");
+    n = (bcdBudget >> 4) * 10 + (bcdBudget & 0xF);
+    result = 0;
+    if ((u8)GetRandom8BitNumber() >= 165) {
+        for (i = 0; i < 4; i++) {
+            max = n;
+            if (n >= 9) {
+                max = 9;
+            }
+            result <<= 4;
+            roll = scaleByte(GetRandom8BitNumber(), max + 1);
+            n -= roll;
+            result += roll;
+        }
+    } else {
+        n *= ((u8)GetRandom8BitNumber() >> 1) + 128;
+        n >>= 8;
+        base = n >> 2;
+        n &= 3;
+        for (i = 0; i < 4; i++) {
+            result <<= 4;
+            digit = base;
+            if (n > 0) {
+                n--;
+                digit++;
+            }
+            if (digit >= 10) {
+                digit = 9;
+            }
+            result += digit;
+        }
+    }
+    if (result == 0) {
+        result = 1;
+    }
+    return result;
 }
 
 /**
- * @brief Find a unique coordinate pair by repeated random sampling.
+ * @brief Get random cell of Chocobo World's 18 by 18 map that Boko isn't currently in.
  *
- * Extracts target x from a0>>10 and target y from a1>>10. Repeatedly
- * calls func_801EB0B8 to get random values, converting to coordinates
- * via (val * 9) >> 7. Loops until the generated coordinates differ
- * from the targets.
- *
- * @param a0 Target x coordinate (encoded in bits 10+).
- * @param a1 Target y coordinate (encoded in bits 10+).
- * @return Combined coordinate: x | (y << 8).
+ * @return The cell packed as x | y << 8.
  */
-s32 func_801EB578(s32 a0, s32 a1) {
-    s32 targetX = a0 >> 10;
-    s32 targetY = a1 >> 10;
+static s32 GetRandomChocoboWorldMapCell(s32 bokoX, s32 bokoY) {
+    s32 targetX = bokoX >> 10;
+    s32 targetY = bokoY >> 10;
     s32 x, y;
 
     do {
-        x = (u32)((func_801EB0B8() & 0xFF) * 9) >> 7;
-        y = (u32)((func_801EB0B8() & 0xFF) * 9) >> 7;
+        x = scaleByte(GetRandom8BitNumber(), CHOCOBO_WORLD_MAP_SIZE);
+        y = scaleByte(GetRandom8BitNumber(), CHOCOBO_WORLD_MAP_SIZE);
     } while (x == targetX && y == targetY);
 
     return x | (y << 8);
 }
 
-/**
- * @brief Search a byte-pair table for a matching entry.
- *
- * Iterates through @p count consecutive byte pairs in @p table.
- * Returns 0 if a pair matching (@p key1, @p key2) is found,
- * or 1 if no match exists.
- *
- * @param key1 First byte to match.
- * @param key2 Second byte to match.
- * @param count Number of pairs to search.
- * @param table Pointer to byte pair array.
- * @return 0 if match found, 1 otherwise.
- */
-s32 func_801EB5F0(s32 key1, s32 key2, s32 count, u8 *table) {
+static s32 IsChocoboWorldMapCellFree(s32 x, s32 y, s32 eventCellCount, u8 *eventCells) {
     s32 i;
 
-    for (i = 0; i < count; i++) {
-        u8 first = *table++;
-        u8 second = *table++;
+    for (i = 0; i < eventCellCount; i++) {
+        u8 eventCellX = *eventCells++;
+        u8 eventCellY = *eventCells++;
 
-        if (key1 == first && key2 == second)
+        if (x == eventCellX && y == eventCellY)
             return 0;
     }
 
     return 1;
 }
 
-void func_801EB630(u8 *arg0, s32 arg1) {
-    u8 *out = arg0 + (arg1 * 2);
-    register u32 s0 asm("$16");
-    register u32 s1 asm("$17");
+======
+static void MoveChocoboWorldEventCellToRandomLocation(ChocoboWorldData *cw, s32 eventCellIndex) {
+    u32 x;
+    u32 y;
 
-    do {
-        s0 = (u32)func_801EB578(*(u16 *)(arg0 + 0x10), *(u16 *)(arg0 + 0x12));
-        s1 = s0 >> 8;
-        s0 &= 0xFF;
-    } while (func_801EB5F0(s0, s1, 8, arg0 + 0x18) == 0);
-
-    out[0x18] = (u8)s0;
-    out[0x19] = (u8)s1;
-}
-
-void func_801EB6B4(void) {
-    register u8 *s4 asm("$20");
-    register u8 *s3 asm("$19");
-    register u16 s6 asm("$22");
-    register u16 s5 asm("$21");
-    register s32 s2 asm("$18");
-    register u32 s0 asm("$16");
-    register u32 s1 asm("$17");
-
-    s4 = getChocoboWorldPtr();
-    s2 = 0;
-    s3 = s4;
-    s6 = *(u16 *)(s4 + 0x10);
-    s5 = *(u16 *)(s4 + 0x12);
-    do {
-        do {
-            s0 = (u32)func_801EB578(s6, s5);
-            s1 = s0 >> 8;
-            s0 &= 0xFF;
-        } while (func_801EB5F0(s0, s1, s2, s4 + 0x18) == 0);
-        s3[0x18] = (u8)s0;
-        s3[0x19] = (u8)s1;
-        __asm__ __volatile__("" : : : "memory");
-        s2++;
-        s3 += 2;
-    } while (s2 < 8);
-}
-
-void func_801EB768(void *arg0) {
-    __asm__ __volatile__(".word 0x27BDFFC8\n\t.word 0xAFBF0034\n\t.word 0xAFBE0030\n\t.word 0xAFB7002C\n\t.word 0xAFB60028\n\t.word 0xAFB50024\n\t.word 0xAFB40020\n\t.word 0xAFB3001C\n\t.word 0xAFB20018\n\t.word 0xAFB10014\n\t.word 0x0C00DCB4\n\t.word 0xAFB00010\n\t.word 0x00009821\n\t.word 0x0040A021\n\t.word 0x02809021\n\t.word 0x96960010\n\t.word 0x96950012\n\t.word 0x0016F283\n\t.word 0x0015BA83\n\t.word 0x92420018\n\t.word 0x00000000\n\t.word 0x17C20013\n\t.word 0x00000000\n\t.word 0x92420019\n\t.word 0x00000000\n\t.word 0x16E2000F\n\t.word 0x02C02021\n\t.word 0x0C07AD5E\n\t.word 0x02A02821\n\t.word 0x00408021\n\t.word 0x00108A02\n\t.word 0x321000FF\n\t.word 0x02002021\n\t.word 0x02202821\n\t.word 0x02603021\n\t.word 0x0C07AD7C\n\t.word 0x26870018\n\t.word 0x1040FFF5\n\t.word 0x02C02021\n\t.word 0xA2500018\n\t.word 0xA2510019\n\t.word 0x26730001\n\t.word 0x2A620008\n\t.word 0x1440FFE7\n\t.word 0x26520002\n\t.word 0x8FBF0034\n\t.word 0x8FBE0030\n\t.word 0x8FB7002C\n\t.word 0x8FB60028\n\t.word 0x8FB50024\n\t.word 0x8FB40020\n\t.word 0x8FB3001C\n\t.word 0x8FB20018\n\t.word 0x8FB10014\n\t.word 0x8FB00010\n\t.word 0x27BD0038");
-}
-
-/**
- * @brief Update save data byte at offset 3 based on bytes at offsets 1 and 6.
- *
- * Gets save data pointer via getChocoboWorldPtr, refreshes via func_801EB6B4,
- * then computes a new value from bytes at offsets 1 and 6 using func_801EB408.
- */
-void func_801EB850(void) {
-    u8 *s0 = (u8 *)getChocoboWorldPtr();
-    func_801EB6B4();
-    s0[3] = func_801EB408(s0[1], s0[6]);
-}
-
-/**
- * @brief Compute and store save data timing values.
- *
- * Gets save data pointer, computes values from func_801EB408 and
- * func_801EB0B8, transforms with multiply-shift (val * 9 >> 7),
- * and stores at offsets 0x03, 0x10, 0x12, 0x32 in the save data.
- * Finally calls func_801EB850 to update checksum.
- */
-void func_801EB890(void) {
-    __asm__ __volatile__(".word 0x27BDFFE8\n\t.word 0xAFBF0014\n\t.word 0x0C00DCB4\n\t.word 0xAFB00010\n\t.word 0x00408021\n\t.word 0x92040001\n\t.word 0x92050006\n\t.word 0x0C07AD02\n\t.word 0x00000000\n\t.word 0x0C07AC2E\n\t.word 0xA2020003\n\t.word 0x304200FF\n\t.word 0x000218C0\n\t.word 0x00621821\n\t.word 0x000319C2\n\t.word 0x0C07AC2E\n\t.word 0xA6030010\n\t.word 0x304200FF\n\t.word 0x000218C0\n\t.word 0x00621821\n\t.word 0x96020010\n\t.word 0x000319C2\n\t.word 0xA6030012\n\t.word 0x00031A80\n\t.word 0xA6030012\n\t.word 0x24630200\n\t.word 0xA6000032\n\t.word 0xA6030012\n\t.word 0x00021280\n\t.word 0xA6020010\n\t.word 0x24420200\n\t.word 0x0C07AE14\n\t.word 0xA6020010\n\t.word 0x8FBF0014\n\t.word 0x8FB00010\n\t.word 0x27BD0018");
-}
-
-/**
- * @brief Initialize save data structure with default values.
- *
- * Gets save data pointer, computes initial color and timing values
- * via func_801EB2E4, func_801EB334, func_801EB408, func_801EB458.
- * Sets various flag bytes and clears timing fields.
- */
-void func_801EB928(void) {
-    s32 s0 = 1;
-    u8 *s1 = (u8 *)getChocoboWorldPtr();
-    s32 v0;
-    s32 a0;
-
-    v0 = func_801EB2E4();
-    v0 |= 0x8000;
-    *(u16 *)(s1 + 0xC) = v0;
-    a0 = *(u16 *)(s1 + 0xC);
-    s1[1] = s0;
-    v0 = func_801EB334(a0);
-    s1[6] = v0;
-    v0 = func_801EB408(s1[1], s1[6]);
-    s1[3] = v0;
-    s1[2] = v0;
-    v0 = func_801EB458(s1[3]);
-    *(u16 *)(s1 + 4) = v0;
-    s1[7] = 4;
-    s1[0xF] = 2;
-    s1[0] = s0;
-    s1[0x2F] = 7;
-    s1[0x2C] = 0;
-    {
-        s32 i = 3;
-        u8 *p = s1 + 3;
-        do {
-            *(p + 0x14) = 0;
-            i--;
-            p--;
-        } while (i >= 0);
+    while (1) {
+        x = GetRandomChocoboWorldMapCell(cw->bokoX, cw->bokoY);
+        y = x >> 8;
+        x &= 0xFF;
+        if (IsChocoboWorldMapCellFree(x, y, 8, cw->eventCells[0]) != 0) {
+            cw->eventCells[eventCellIndex][0] = x;
+            cw->eventCells[eventCellIndex][1] = y;
+            break;
+        }
     }
-    s1[0x2E] = 0;
-    *(s32 *)(s1 + 8) = 0;
-    s1[0x2D] = 0;
+}
+
+static void RandomizeChocoboWorldEventCells(void) {
+    ChocoboWorldData *cw;
+    s32 i;
+    s32 posX;
+    s32 posY;
+    u32 x;
+    u32 y;
+
+    cw = GetChocoboWorldData();
+    posX = cw->bokoX;
+    posY = cw->bokoY;
+    for (i = 0; i < 8; i++) {
+        do {
+            x = GetRandomChocoboWorldMapCell(posX, posY);
+            y = x >> 8;
+            x &= 0xFF;
+        } while (IsChocoboWorldMapCellFree(x, y, i, cw->eventCells[0]) == 0);
+        cw->eventCells[i][0] = x;
+        cw->eventCells[i][1] = y;
+    }
+}
+
+static void RelocateChocoboWorldEventCellUnderBoko(void) {
+    ChocoboWorldData *cw;
+    s32 i;
+    s32 posX;
+    s32 posY;
+    s32 cellX;
+    s32 cellY;
+    u32 x;
+    u32 y;
+
+    cw = GetChocoboWorldData();
+    posX = cw->bokoX;
+    posY = cw->bokoY;
+    cellX = posX >> 10;
+    cellY = posY >> 10;
+    for (i = 0; i < 8; i++) {
+        if (cellX == cw->eventCells[i][0] && cellY == cw->eventCells[i][1]) {
+            do {
+                x = GetRandomChocoboWorldMapCell(posX, posY);
+                y = x >> 8;
+                x &= 0xFF;
+            } while (IsChocoboWorldMapCellFree(x, y, i, cw->eventCells[0]) == 0);
+            cw->eventCells[i][0] = x;
+            cw->eventCells[i][1] = y;
+        }
+    }
+}
+
+static void RefreshChocoboWorldMap(void) {
+    ChocoboWorldData *cw = GetChocoboWorldData();
+
+    RandomizeChocoboWorldEventCells();
+    cw->maxHp = CalculateBokoMaxHp(cw->bokoLevel, cw->idRank);
+}
+
+static void StartNewChocoboWorldMap(void) {
+    ChocoboWorldData *cw;
+
+    cw = GetChocoboWorldData();
+    cw->maxHp = CalculateBokoMaxHp(cw->bokoLevel, cw->idRank);
+    cw->bokoX = scaleByte(GetRandom8BitNumber(), CHOCOBO_WORLD_MAP_SIZE);
+    cw->bokoY = scaleByte(GetRandom8BitNumber(), CHOCOBO_WORLD_MAP_SIZE);
+    cw->bokoX <<= 10;
+    cw->bokoY <<= 10;
+    cw->bokoX += 0x200;
+    cw->bokoY += 0x200;
+    cw->levelUpGrid = 0;
+    RefreshChocoboWorldMap();
+}
+
+static void InitNewBoko(void) {
+    ChocoboWorldData *cw = GetChocoboWorldData();
+    s32 i;
+
+    cw->id = CalculateBokoIdFromSerialNumber() | CHOCOBO_WORLD_ID_BOKO_EXISTS;
+    cw->bokoLevel = 1;
+    cw->idRank = CalculateBokoIdRank(cw->id);
+    cw->currentHp = cw->maxHp = CalculateBokoMaxHp(cw->bokoLevel, cw->idRank);
+    cw->weaponDamageDigits = RollBokoWeaponDamageDigits(cw->maxHp);
+    cw->moveRange = 4;
+    cw->bokoWalkDirection = BOKO_WALK_DIRECTION_LEFT;
+    cw->flags = CHOCOBO_WORLD_BOKO_ACQUIRED;
+    cw->chocoboWorldMode = 7;
+    cw->randomTableIndex = 0;
+    for (i = 0; i < 4; i++) {
+        cw->itemClassCounts[i] = 0;
+    }
+    cw->unk2E = 0;
+    cw->saveCount = 0;
+    cw->bokoAttack = 0;
 }

@@ -1,4 +1,5 @@
 #include "snd_sfx.h"
+#include "btl_anim.h"
 #include "character.h"
 #include "common.h"
 #include "game.h"
@@ -7,15 +8,13 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
 #include "menumain3.h"
 #include "card.h"
 #include "menumgc.h"
 #include "numstr.h"
 #include "psxsdk/libetc.h"
 
-extern s32 getMagicNamePtr(s32 a0);
-extern u8 *getCharName(s32 a0);
-extern void copyString(s32 a0, s32 a1);
 
 
 extern s32 popcount(s32 a0);
@@ -74,14 +73,14 @@ escape:
             goto copy_check;
 esc26:
             {
-                s32 val = getMagicNamePtr(spellId);
-                copyString((s32)local_buf, val);
+                u8 *val = getMagicNamePtr(spellId);
+                copyString(local_buf, val);
                 goto copy_check;
             }
 esc27:
             {
                 u8 *val = getCharName(g_gameState.chars[charIdx].characterId);
-                copyString((s32)local_buf, (s32)val);
+                copyString(local_buf, val);
             }
 copy_check:
             while (*p)
@@ -2591,15 +2590,15 @@ __asm__(".globl func_801EB0F4\nfunc_801EB0F4:\n\t.word 0x27BDFFD0\n\t.word 0xAFB
  * @param xExtra    X offset from func_801EFBB4 (5th stack arg).
  * @return Updated packet cursor from func_801F0FEC, or @p arg1 if the item is null.
  */
-s32 func_801EB1A0(s32 ctx, s32 arg1, s32 index, s32 a3_unused, s32 xExtra) {
+void *func_801EB1A0(void *ctx, void *arg1, s32 index, s32 a3_unused, s32 xExtra) {
     u8 buf[0x80];
-    s32 result = arg1;
+    void *result = arg1;
     u8 *itemText = ((u8 **)g_menuDisplayCfg.dataPtr)[index];
 
     if (itemText != NULL) {
         s32 deltaX = xExtra + 0xA;
-        s32 x = g_menuDisplayCfg.x + deltaX;
-        s32 y = g_menuDisplayCfg.y + 9;
+        s32 x = g_menuDisplayCfg.windowBackgroundRect.x + deltaX;
+        s32 y = g_menuDisplayCfg.windowBackgroundRect.y + 9;
 
         decodeMessage(itemText, buf, -1);
         result = func_801F0FEC(ctx, arg1, x, y, buf, 7);
@@ -2620,7 +2619,7 @@ s32 func_801EB1A0(s32 ctx, s32 arg1, s32 index, s32 a3_unused, s32 xExtra) {
  * @param a3 Y position for menu display.
  * @param arg4 Y2 position for menu display.
  */
-void func_801EB250(u8 *a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
+void func_801EB250(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4) {
     u8 *cfg = (u8 *)&g_menuDisplayCfg;
 
     *(u8 *)(cfg + 0x10) = 0x55;

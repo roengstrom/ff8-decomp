@@ -8,6 +8,9 @@
 #include "psxsdk/libgte.h"
 #include "main.h"
 
+/** Analog axes sampled per frame: X, Y and the second stick's pair, per gamepad. */
+#define WORLD_PAD_AXES   8
+
 /* Projection scratch: worldPosToCell writes @c proj and returns @c angle. The
    trailing @c pad keeps the buffer 0x20 bytes (gcc reserves the full slot).
 
@@ -48,6 +51,11 @@ typedef struct {
     s32 baseLba; /* sector number of id 0; LoadDataFromDisc reads baseLba + id */
 } CdSection;
 
+typedef struct {
+    SVECTOR unk0;
+    s8 unk8[8];
+} ST_D_800C9758; /* 0x10 bytes */
+
 extern u8        D_800C4DCC[];
 extern u8        D_800C4FD3;
 extern u8        D_800C4FD4;
@@ -73,19 +81,28 @@ extern s32       D_800C4D34;
 extern s16       D_800C4D48;
 extern s32       D_800C4D50;          /* external trigger flag */
 extern s32       D_800C4D54;
-extern CmdDesc  *D_800C4D68;
+extern WorldBlockPolygon *D_800C4D68;
 extern s32       D_800C4D78;
 extern s32       D_800C4D7C;
+extern u32 D_800C4DB8;
 extern s32       D_800C4D90;
 extern s32       D_800C4D94;
+extern VECTOR D_800C9700;
 extern s32       D_800C9714;
-extern u8        D_800C9758[];        /* 15-byte light-matrix work buffer */
+extern ST_D_800C9758 D_800C9758[];        /* 15-byte light-matrix work buffer */
 extern u32      *D_800C97A0;
+extern void *D_800D2120;
+extern void *D_800CA034;
+extern void *D_800D228C;
+extern void *D_800C9E84;
+extern void *D_800C96FC;
 extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */
 extern s32       D_800C4F2C[];   /* destination slot table A */
-extern s32       D_800C4F4C[];   /* destination slot table B (0x10-byte stride records) */
+extern s32 D_800C96D8[WORLD_PAD_AXES]; /**< Analog axes sampled this frame;
+                                           element 0 is pad 0's X, compared against 0x7F
+                                           +- 0x2D/0x2E to pick a bank. */
 extern s32       D_800C97E0, D_800C97E4, D_800C9E58, D_800C9E80, D_800C4F14;
 extern s32       D_800C9FE0, D_800C97DC;
 extern s32       D_800C9FC8, D_800C9FB0, D_800C9FCC, D_800C9FB4, D_800C9FD0, D_800C9FB8;
@@ -95,24 +112,22 @@ extern DISPENV   D_80082C18;      /* active display environment */
 extern u32       D_800D2278[];
 extern VECTOR    D_800980DC;   /* constant view offset {0, 0, -0x1800, 0} */
 extern VECTOR    D_800C9748;   /* mirrored copy of the transformed position */
-extern CmdDesc  *D_800C4D6C;
+extern WorldBlockPolygon *D_800C4D6C;
 extern SVECTOR   D_800C9778[];     /* base angles passed to the fan-placement probe */
 extern RECT      D_800C8698;
 extern u8        D_800980CC[]; /* "x:\USPC\WORLD" — dev-filesystem prefix (13 chars + NUL) */
 extern POLY_FT4  D_800C8648[2]; /* double-buffered worldmap quad primitive */
 
 extern void func_8009C528(s32 rc);
-extern void func_8009FEDC(u8 *work, u8 type);
+extern void func_8009FEDC(ST_D_800C9758 *work, u8 type);
 extern void func_800A5D10(void);
 extern s32 getFieldTextSpeed(void); /* defined u16 in 283B0.c; read full-width here */
 extern s32  sndProcessAudio(s32 a, s32 b);
 extern s32  sndGetStatus(void);
-extern s32  getScrollState(s32 key, u8 *p18, s32 *p1C, s32 *p20, s32 *p24, s32 *p28);
-extern void func_8009CDC4(s32 a, s32 b);
 extern void func_8009CE40(void);
 extern s32  func_8009D7D8(s32 a);
 extern void func_8009C478(s32 *src, s32 x, s32 y);
-extern CmdDesc *glyphAt(GlyphQuery *v, AngleSlot *out);
+extern WorldBlockPolygon *glyphAt(GlyphQuery *v, AngleSlot *out);
 extern s32 func_800BEC1C(s32 kind);
 extern void sndSeqSetTempoAlt(s32 tempo);
 extern void sndSetMasterVolume(s32 vol);
@@ -124,8 +139,9 @@ extern void sndSeqPlayPan7bit(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32  func_800997E8(u16 *out);
 extern void func_80099F78(void);
 extern void func_8009A954(void);
-extern void func_8009AEE4(s32 id);
-extern void func_8009B954(s32 a, s32 b, s32 c);
+extern s32 func_8009AEE4(s32 id);
+extern void func_8009B550(s32 slotIdx, s32 strIdx, u8 *text, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+extern void func_8009B954(s32 x, s32 y, s32 isInitializing);
 
 extern s32 func_8009B358(s32 slotIdx, s32 strIdx, u8 *text);
 

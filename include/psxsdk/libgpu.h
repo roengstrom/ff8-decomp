@@ -121,8 +121,14 @@ typedef struct {
 /* Initialise a gouraud-shaded textured 4-vertex polygon (len=12 words, code=0x3C). */
 #define setPolyGT4(p)    setlen(p, 12), setcode(p, 0x3c)
 
+/* Initialise an 8x8 sprite primitive (len=3 words, code=0x74). */
+#define setSprt8(p)      setlen(p, 3),  setcode(p, 0x74)
+
 /* Initialise a 16x16 sprite primitive (len=3 words, code=0x7C). */
 #define setSprt16(p)     setlen(p, 3),  setcode(p, 0x7c)
+
+/* Initialise a free-size sprite primitive (len=4 words, code=0x64). */
+#define setSprt(p)       setlen(p, 4),  setcode(p, 0x64)
 
 /* Toggle semi-transparency / shading bits in the primitive's code byte. */
 #define setSemiTrans(p, abe) \
@@ -149,6 +155,21 @@ typedef struct {
 #define setDrawTPage(p, dfe, dtd, tpage) \
     setlen(p, 1), \
     ((u32 *)(p))[1] = _get_mode(dfe, dtd, tpage)
+
+#define _get_tw(tw) \
+    (tw ? ((0xe2000000) | ((((tw)->y & 0xff) >> 3) << 15) | \
+     ((((tw)->x & 0xff) >> 3) << 10) | (((~((tw)->h - 1) & 0xff) >> 3) << 5) | \
+     (((~((tw)->w - 1) & 0xff) >> 3))) : 0)
+
+#define setTexWindow(p, tw) \
+    setlen(p, 2), \
+    ((u32 *)(p))[1] = _get_tw(tw), \
+    ((u32 *)(p))[2] = 0
+
+#define setDrawMode(p, dfe, dtd, tpage, tw) \
+    setlen(p, 2), \
+    ((u32 *)p)[1] = _get_mode(dfe, dtd, tpage), \
+    ((u32 *)p)[2] = _get_tw((RECT *)tw)
 
 /* Store a tpage / clut into a primitive's tpage / clut field. */
 #define setTPage(p, tp, abr, x, y) \
@@ -490,6 +511,8 @@ void SetDrawTPage(void *p, s32 dfe, s32 dtd, u16 tpage);
 void SetTile(void *p);
 void SetSprt(SPRT *p);
 u16 GetClut(s32 x, s32 y);
+u16 LoadClut(u32 *clut, s32 x, s32 y);
+u16 LoadTPage(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h);
 u16 GetTPage(s32 tp, s32 abr, s32 x, s32 y);
 
 #endif /* LIBGPU_H */

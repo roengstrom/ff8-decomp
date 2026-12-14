@@ -22,6 +22,10 @@ extern volatile s16 g_bufferIndex;
 extern volatile u8 g_fadeMode;
 extern u32 g_orderingTablePtrs[];
 
+#define CHOCOBO_WORLD_MUSIC_SIZE 0x200
+
+extern u8 g_chocoboWorldMusic[CHOCOBO_WORLD_MUSIC_SIZE];
+
 extern volatile s32 g_secondTicker;
 extern u16 g_vsyncDone;
 

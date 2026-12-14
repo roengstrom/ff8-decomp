@@ -306,6 +306,8 @@ enum {
     ICON_DISC = 0x148
 };
 
+#define ICON_NONE 0
+
 /** @brief u, v and CLUT-offset bits of @c IconCell.texInfo. */
 #define ICON_UVCLUT_MASK 0x07CFFFFF
 

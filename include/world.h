@@ -71,7 +71,7 @@ typedef struct WorldObject {
 } WorldObject;
 
 /**
- * @brief One 0x9000-byte section of the world data region table.
+ * @brief Represents a 0x9000 byte world segment (part of wmx.obj file).
  *
  * Pointed-to by @c D_800C4D5C as an array indexed by @c sectionIdx.
  * The section begins with a 1-byte @c key (used by lookup helpers to
@@ -87,35 +87,44 @@ typedef struct {
     /* 0x00 */ u8 key;               /**< Section type/key byte. */
     /* 0x01 */ u8 pad01[3];
     /* 0x04 */ u32 offsets[9215];    /**< Fills section up to 0x9000 total. */
-} WorldSection;
+} WorldSegment;
 
 /**
- * @brief World-engine command descriptor (16 bytes).
- *
- * Used by dispatch functions that peek the current command's
- * @c type / @c flag / @c param. The current active descriptor is pointed
- * to by D_800C4D64, D_800C4D68, D_800C4D6C (three slots).
+ * Represents a polygon from a world block (part of wmx.obj file).
  */
 typedef struct {
-    u8 unk_00[0xD];
-    u8 type;        /**< 0x0D: Command type byte. */
-    u8 flag;        /**< 0x0E: Command flag byte. */
-    u8 param;       /**< 0x0F: Command parameter byte. */
-} CmdDesc;
+    /* 0x00 */ u8 vertices[3];
+    /* 0x03 */ u8 normals[3];
+    /* 0x06 */ u16 uv0;
+    /* 0x08 */ u16 uv1;
+    /* 0x0A */ u16 uv2;
+    /* 0x0C */ u8 tpageClut;
+    /* 0x0D */ u8 groundType;
+    /* 0x0E */ u8 textureFlags;
+    /* 0x0F */ u8 walkabilityFlags;
+} WorldBlockPolygon; /* 0x10 bytes */
 
-/* Per-code visibility bits of CmdDesc.param, tested by the world placement
- * gates (func_800A45D8 / func_800A4670 / func_800A2D50) after packing the
- * descriptor as type | flag << 8 | param << 16. Meanings unknown beyond the
- * code range each bit answers for -- placeholder names. */
-#define CMDPAR_VIS_00_09   0x80  /**< codes 0x00..0x09 and 0x80 */
-#define CMDPAR_VIS_20_28   0x40  /**< codes 0x20..0x28 and 0x84 (kind gate) */
-#define CMDPAR_VIS_30      0x20  /**< code 0x30 (kind gate) */
-#define CMDPAR_VIS_31      0x10  /**< code 0x31 (kind gate) */
-#define CMDPAR_MODE_20_28  0x04  /**< codes 0x20..0x28 and 0x84 (mode gate) */
-#define CMDPAR_MODE_30     0x02  /**< code 0x30 (mode gate) */
-#define CMDPAR_MODE_31     0x01  /**< code 0x31 (mode gate) */
-/** Mode-gate bit for code 0x32, in CmdDesc.flag. */
-#define CMDFLAG_MODE_32    0x80
+typedef enum {
+    POLYGON_TEXTURE_UNK_01 = 0x01,
+    POLYGON_TEXTURE_UNK_02 = 0x02,
+    POLYGON_TEXTURE_UNK_04 = 0x04,
+    POLYGON_TEXTURE_UNK_08 = 0x08,
+    POLYGON_TEXTURE_UNK_10 = 0x10,
+    POLYGON_TEXTURE_UNK_20 = 0x20,
+    POLYGON_TEXTURE_UNK_40 = 0x40,
+    POLYGON_TEXTURE_UNK_80 = 0x80,
+} PolygonTextureFlag;
+
+typedef enum {
+    POLYGON_WALKABILITY_UNK_01 = 0x01,
+    POLYGON_WALKABILITY_UNK_02 = 0x02,
+    POLYGON_WALKABILITY_UNK_04 = 0x04,
+    POLYGON_WALKABILITY_UNK_08 = 0x08,
+    POLYGON_WALKABILITY_CHOCOBO = 0x10,
+    POLYGON_WALKABILITY_BALAMB_GARDEN = 0x20,
+    POLYGON_WALKABILITY_CAR = 0x40,
+    POLYGON_WALKABILITY_ON_FOOT = 0x80,
+} PolygonWalkabilityFlag;
 
 /**
  * @brief Slot entry in the D_800DBFB8 table (stride 40 bytes).
@@ -126,11 +135,13 @@ typedef struct {
 typedef struct {
     /* 0x00 */ VECTOR position;     /**< Slot world position (vx/vy/vz; vy compared to world camera angle). */
     /* 0x10 */ s8 marker;           /**< Scan terminator / type byte. */
-    /* 0x11 */ u8 pad11;
+    /* 0x11 */ u8 unk11;
     /* 0x12 */ s8 lookupIdx;        /**< Index into D_800DDB00 when >= 0. */
-    /* 0x13 */ u8 pad13;
+    /* 0x13 */ s8 unk13;
     /* 0x14 */ SVECTOR vec;         /**< First 8 bytes of the tail — vy/vz used by func_800BDxxx perturb-and-emit helpers. */
-    /* 0x1C */ u8 tail[0x0C];       /**< Remaining 12 bytes of the tail. */
+    /* 0x1C */ u8 pad1C[8];
+    /* 0x24 */ s8 unk24;
+    /* 0x25 */ u8 pad25[3];
 } SlotEntry; /* 0x28 = 40 bytes */
 
 /**
@@ -154,7 +165,9 @@ typedef struct {
     u8 val0;        /* 0x00 */
     u8 val1;        /* 0x01 */
     u8 key;         /* 0x02 */
-    u8 pad03[9];    /* 0x03 */
+    u8  pad03;      /* 0x03 */
+    s32 field04;    /* 0x04 */
+    s32 field08;    /* 0x08 */
 } Entry12;
 
 /**
@@ -167,6 +180,11 @@ typedef struct {
     u32 length;
     Entry12 entries[1];
 } KeyBuffer;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+} ST_D_800C5984;
 
 /* world globals (we_object7) */
 extern s32 D_800C4D2C;
@@ -206,7 +224,7 @@ extern s32 D_800C5D54;
  * u32 byte-offsets to the actual entry payloads.
  */
 extern u8 *D_800C976C;
-extern u8  D_800C5984[];
+extern ST_D_800C5984 D_800C5984[];
 extern u16 D_800C5C44[];
 extern s32 D_800C97A4;
 extern s32 D_800C9878;
@@ -240,13 +258,13 @@ extern s32            D_800C4D20;
 extern s32            D_800C4D30;        /**< World-map zoom/scale constant (set by setupWorldMapView).
                                                Stored as a word, but @ref func_800A8270 uses only its low
                                                half — hence the @c (u16) cast at that one site. */
-extern s32            D_800C4D38;        /**< World dispatch code / map id. */
+extern u32            D_800C4D38;        /**< World dispatch code / map id. */
 extern s32            D_800C4D3C;
 extern s32            D_800C4D4C;
-extern WorldSection  *D_800C4D5C;        /**< World data region table base (stride 0x9000). */
+extern WorldSegment  *D_800C4D5C; /**< World data region table base (stride 0x9000). */
 extern u16            D_800C4D60;
-extern CmdDesc       *D_800C4D64;        /**< Active command descriptor (slot 0). */
-extern CmdDesc       *D_800C4D74;        /**< Active command descriptor (slot 1). */
+extern WorldBlockPolygon *D_800C4D64; /**< Active polygon (slot 0). */
+extern WorldBlockPolygon *D_800C4D74; /**< Active polygon (slot 1). */
 extern s32            D_800C4D84;
 extern s32            D_800C4D88;
 extern s32            D_800C4DA8;
@@ -397,6 +415,24 @@ typedef struct {
     u8  sel69;          /**< 0x69: 2-bit selector consumed when D_800C971C != 0. */
 } Entity;
 
+typedef struct {
+    /* 0x00 */ VECTOR pos; // world position; func_800B01A0 projects it.
+    /* 0x10 */ SVECTOR screen; // projected screen-space position (x, y, z).
+    /* 0x18 */ s16 unk18; // roll/twist angle — zeroed when target valid.
+    /* 0x1A */ s16 yaw; // yaw angle to target (atan2 + 0x800 bias).
+    /* 0x1C */ s16 pitch; // pitch angle to target.
+    /* 0x1E */ u8 pad1E[2];
+    /* 0x20 */ s32 prevWord; // Snapshot of @c currWord, refreshed each tick.
+    /* 0x24 */ s32 currWord;
+    /* 0x28 */ s16 prevHalf; // Snapshot of @c currHalf.
+    /* 0x2A */ s16 currHalf;
+    /* 0x2C */ s16 unk2C; // scratch halfword filled by func_800B01A0.
+    /* 0x2E */ s8 targetIdx; // relative index of the chained target entry (0 = none).
+    /* 0x2F */ s8 status; // -1 = uninitialized, 1 = visible/active.
+    /* 0x30 */ s8 unk30; // secondary status byte.
+    /* 0x31 */ u8 pad31[3];
+} TrackEntry; /* 0x34 bytes */
+
 /**
  * @brief Per-actor 36-byte state record indexed by actor id.
  *
@@ -405,14 +441,21 @@ typedef struct {
  * @c unk1F (signed phase byte read by @c func_800B674C).
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[2];
-    /* 0x02 */ s8 unk02;            /**< Signed counter / clamp value. */
-    /* 0x03 */ u8 unk03;            /**< Byte counter (range-checked against 1..2). */
-    /* 0x04 */ u8 pad04[0x1A];
-    /* 0x1E */ s8 flag1E;           /**< -1 disables actor; otherwise active. */
-    /* 0x1F */ s8 unk1F;            /**< Signed phase byte (-1, 0, 1). */
-    /* 0x20 */ u8 pad20[4];
-} ActorRecord;                       /* 0x24 bytes */
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ s8 count; // Signed counter / clamp value.
+    /* 0x03 */ u8 unk03; // Byte counter (range-checked against 1..2).
+    /* 0x04 */ u8 unk04[4];
+    /* 0x08 */ u8 unk08[4];
+    /* 0x0C */ u32 *unk0C;
+    /* 0x10 */ s32 field10;
+    /* 0x14 */ s32 field14;
+    /* 0x18 */ TrackEntry *entries;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s8 flag1E; // -1 disables actor; otherwise active.
+    /* 0x1F */ s8 unk1F; // Signed phase byte (-1, 0, 1).
+    /* 0x20 */ u32 field20;
+} ActorRecord; /* 0x24 bytes */
 
 /**
  * @brief 32-byte node in a sorted keyframe list traversed by @c func_800B674C.
@@ -533,9 +576,11 @@ typedef struct {
  * @c bytes pair selects per-action data via the 0xFF2E handler.
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0x18];
-    /* 0x18 */ Track tracks[2];   /**< Track A at 0x18, Track B at 0x24. */
-    /* 0x30 */ u8 pad30[0x38];
+    /* 0x00 */ Track tracks[6];
+    /* 0x48 */ u8 pad48[0x1A];
+    /* 0x62 */ s8 unk62;
+    /* 0x63 */ s8 unk63;
+    /* 0x64 */ u8 pad64[4];
     /* 0x68 */ SceneState scene;  /**< Saved scene state; the world entry loop
                                        saves the whole record here on a cold
                                        start and restores @c cmd from it on a
@@ -547,7 +592,7 @@ typedef struct {
     /* 0x7E */ u8 pad7E[2];
 } Slot;
 
-/** @c Slot.unk6C bit mirroring @c CmdDesc.flag bit 0x08 (hence the shift by 5). */
+/** @c Slot.unk6C bit mirroring @c WorldBlockPolygon.textureFlags bit 0x08 (hence the shift by 5). */
 #define SLOT_FLAG_CMD_MIRROR 0x100
 
 /**
@@ -577,9 +622,7 @@ typedef struct {
 
 extern BattleSceneCtx D_800CA040;       /**< Worldmap "no-battle" sentinel — also functions as an empty BattleSceneCtx. */
 extern s16         D_800C53B8[];        /**< Bone-id table (used by we_object4). */
-extern s32 func_800AF28C(ScriptOp *p);
 extern s32 func_800BEFC4(void);
-extern void func_800BD82C(u8 *actor, SlotEntry *slot, s32 marker, s32 flag, SVECTOR *rot, VECTOR *trans);
 
 /**
  * @brief Pair of rotation source vectors at known offsets. Pointed to by

@@ -43,13 +43,11 @@ typedef enum {
 } FadeMode;
 
 #define PACKET_BUFFER_SIZE 0x6000
-#define CHOCOBO_WORLD_MUSIC_SIZE 0x200
 
 extern u8 g_vsyncSkip;
 extern volatile s32 g_countdownTicker;
 extern u8 g_soundEffectData[];
 extern u8 g_packetBuffer[PACKET_BUFFER_SIZE];
-extern u8 g_chocoboWorldMusic[CHOCOBO_WORLD_MUSIC_SIZE];
 
 /** @brief Global field ids of the maps a new game and a game over go to. */
 #define FIELD_ID_START0 74 /**< start0, the first map of a new game. */
@@ -133,8 +131,7 @@ static void VsyncHandler(void) {
         return;
     }
 
-    // This function is called 59.8 times per second (on NTSC).
-    // Make use of that fact to tick the in-game clock.
+    // Tick the in-game clock every 59.8 vsyncs, which is a second on NTSC.
     g_secondTicker += CLOCK_TICKS_PER_VSYNC;
     if (g_secondTicker >> CLOCK_ONE_SECOND_BIT) {
         g_gameState.mainData.playTimeSeconds++;

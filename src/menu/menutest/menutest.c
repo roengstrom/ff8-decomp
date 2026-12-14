@@ -1,4 +1,5 @@
 #include "common.h"
+#include "memlayout.h"
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
@@ -20,7 +21,7 @@ typedef struct {
     /* 0x24 */ s16 intensity;    /**< Menu color intensity. */
     /* 0x26 */ s16 score;        /**< Questions answered correctly. */
     /* 0x28 */ u8 pad28[2];
-    /* 0x2A */ s16 scroll;       /**< Scroll position, looked up in the D_801FA3C8 falloff table. */
+    /* 0x2A */ s16 scroll;       /**< Scroll position, looked up in the g_menuEasingTable falloff table. */
     /* 0x2C */ u8 levelPicked;   /**< 1 when the tutorial menu picked a level (func_801E28D4() != 0xFF). */
     /* 0x2D */ u8 level;         /**< Test level, 0-based. */
     /* 0x2E */ u8 unk2E;
@@ -68,7 +69,7 @@ extern u8 g_testQuestionText[];
 extern u8 g_testHeaderText[];
 extern TestChoiceMark g_testChoiceMarks[];
 extern u8 D_801FABD4;
-extern u32 D_801E69B8;
+extern u8 D_801E69B8[];
 
 /** Center offset: maxW = width, tw = (maxW - tw) / 2 */
 #define CalcCenter(maxW, tw, w) \
@@ -83,7 +84,7 @@ u8 *func_801E5800(s32 a0) {
 
 /**
  * Places the cursor on choice @c state->choice: its g_testChoiceMarks position
- * from the text origin (0x22, 0x23), slid left by the D_801FA3C8 falloff of
+ * from the text origin (0x22, 0x23), slid left by the g_menuEasingTable falloff of
  * @c state->scroll, passed to func_801F0A34.
  * @param a0 Display mode parameter (passed through to func_801F0A34)
  * @param state Test menu state.
@@ -102,7 +103,7 @@ void func_801E582C(s32 a0, TestMenuState *state) {
     x += 0x22;
     y += 0x23;
     if (scroll < 0) scroll += 0x3F;
-    v1 = D_801FA3C8[scroll >> 6];
+    v1 = g_menuEasingTable[scroll >> 6];
     v0 = (v1 * 3) << 7;
     if (v0 < 0) v0 += 0xFFF;
     func_801F0A34(a0, 0, x - (v0 >> 12), y);
@@ -198,29 +199,28 @@ __asm__(".section .rodata\n.align 3\n.globl jtbl_801E6948\njtbl_801E6948:\n.word
  * @param a1 OT pointer
  * @return Result of DrawMenuWindow
  */
-s32 func_801E64B4(s32 a0, s32 a1) {
-    s32 disp = a0;
-    s32 ot = a1;
+void *func_801E64B4(P_TAG *a0, SPRT *a1) {
     u8 *text = g_testHeaderText;
     s32 maxW;
     s32 v0;
     s32 buf;
 
-    v0 = measureMessage(ot + text - ot); // liveness trick: the extra uses of ot put it in s1
+    v0 = measureMessage(text);
     CalcCenter(maxW, v0, 0xF4); // the macro's do/break/while(1) shape puts maxW in s3
-    drawMessageText(disp, v0 + 0x18, 0xC, text);
+    drawMessageText(a0, v0 + 0x18, 0xC, text);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = 0x18;
-    g_menuDisplayCfg.y = 6;
-    g_menuDisplayCfg.w = maxW;
-    g_menuDisplayCfg.h = 0x16;
-    return DrawMenuWindow(disp, ot, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 6;
+    g_menuDisplayCfg.windowBackgroundRect.w = maxW;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
+    a1 = DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return a1;
 }
 
 /**
  * Sets up GPU display for the scrollable text body area.
- * Computes scroll offset from D_801FA3C8 animation table (same pattern as
+ * Computes scroll offset from g_menuEasingTable animation table (same pattern as
  * func_801E582C), draws text at the scroll-adjusted X position via drawMessageText,
  * then configures two g_menuDisplayCfg display regions:
  * first (0x1C, 0x21, 0x148, 0x9F) submitted via func_801EF800,
@@ -230,36 +230,35 @@ s32 func_801E64B4(s32 a0, s32 a1) {
  * @param a2 OT pointer
  * @return Result of DrawMenuWindow
  */
-s32 func_801E6570(TestMenuState *state, s32 a1, s32 a2) {
-    s32 disp = a1;
+void *func_801E6570(TestMenuState *state, P_TAG *a1, DR_AREA *a2) {
     s32 x = 0x22;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    s32 scroll = a2 + state->scroll - a2; // liveness trick: the extra uses of a2 put it in s0
+    s32 scroll = state->scroll;
     s32 v0;
     s32 v1;
 
     if (scroll < 0) scroll += 0x3F;
-    v1 = D_801FA3C8[scroll >> 6]; // own variable: puts the lhu result in v0 for the multiply
+    v1 = g_menuEasingTable[scroll >> 6]; // own variable: puts the lhu result in v0 for the multiply
     v0 = (v1 * 3) << 7;
     if (v0 < 0) v0 += 0xFFF;
     x -= v0 >> 12;
 
-    a2 = func_801EF8D8(disp, a2);
-    drawMessageText(disp, x, 0x23, g_testQuestionText);
+    a2 = func_801EF8D8(a1, a2);
+    drawMessageText(a1, x, 0x23, g_testQuestionText);
 
-    cfg->x = 0x1C;
-    cfg->y = 0x21;
-    cfg->w = 0x148;
-    cfg->h = 0x9F;
-    v0 = func_801EF800(disp, a2, cfg);
+    cfg->windowBackgroundRect.x = 28;
+    cfg->windowBackgroundRect.y = 33;
+    cfg->windowBackgroundRect.w = 328;
+    cfg->windowBackgroundRect.h = 159;
+    a2 = func_801EF800(a1, a2, &cfg->windowBackgroundRect);
 
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->x = 0x18;
-    cfg->y = 0x1D;
-    cfg->w = 0x150;
-    cfg->h = 0xA7;
-    return DrawMenuWindow(disp, v0, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    cfg->windowBackgroundRect.x = 24;
+    cfg->windowBackgroundRect.y = 29;
+    cfg->windowBackgroundRect.w = 336;
+    cfg->windowBackgroundRect.h = 167;
+    return DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
@@ -272,22 +271,21 @@ s32 func_801E6570(TestMenuState *state, s32 a1, s32 a2) {
  * @param a2 OT pointer
  * @return Result of DrawMenuWindow
  */
-s32 func_801E66A8(TestMenuState *state, s32 a1, s32 a2) {
-    s32 disp = a1;
-    s32 ot = a2;
+void *func_801E66A8(TestMenuState *state, P_TAG *a1, SPRT *a2) {
     s32 maxW;
     s32 v0;
 
-    v0 = measureMessage(ot + state->text - ot); // liveness trick: the extra uses of ot put it in s0
+    v0 = measureMessage(state->text);
     CalcCenter(maxW, v0, 0x150);
-    drawMessageText(disp, v0 + 0x18, 0xC8, state->text);
+    drawMessageText(a1, v0 + 0x18, 0xC8, state->text);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = 0x18;
-    g_menuDisplayCfg.y = 0xC4;
-    g_menuDisplayCfg.w = maxW;
-    g_menuDisplayCfg.h = 0x14;
-    return DrawMenuWindow(disp, ot, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 196;
+    g_menuDisplayCfg.windowBackgroundRect.w = maxW;
+    g_menuDisplayCfg.windowBackgroundRect.h = 20;
+    a2 = DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return a2;
 }
 
 /**
@@ -297,8 +295,8 @@ s32 func_801E66A8(TestMenuState *state, s32 a1, s32 a2) {
  * @param a2 Display buffer 2
  * @return Final display buffer pointer from func_801F1B10
  */
-s32 func_801E6760(TestMenuState *state, s32 a1, s32 a2) {
-    s32 v0;
+void *func_801E6760(TestMenuState *state, P_TAG *a1, void *a2) {
+    void *v0;
 
     func_801F1AFC();
     setMenuBrightness(state->intensity);
@@ -333,7 +331,7 @@ void func_801E67F0(void) {
         return;
     }
     state->score = 0;
-    func_801F1D34(&D_801E69B8);
+    func_801F1D34(D_801E69B8);
     func_801F1DB0(0);
     v0 = func_801E28D4();
     if (v0 == 0xFF) {

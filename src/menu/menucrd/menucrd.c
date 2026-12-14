@@ -6,6 +6,7 @@
 #include "menumain2.h"
 #include "menumain2b.h"
 #include "menucrd.h"
+#include "memlayout.h"
 #include "overlay.h"
 #include "psxsdk/libgte.h"
 #include "ui/icon.h"
@@ -44,13 +45,15 @@ extern s16 getGameStateS16(void);
 
 void func_801E582C(CardMenuState *state);
 void func_801E5ABC(CardMenuState *state);
-s32 func_801E5F7C(s32, s32, s32, s32, s32);
-s32 DrawCardPicture(CardMenuState *state, s32 ot, s32 head, s32 x, s32 y);
-s32 func_801E67E4(s32, s32, s32, s32, s32);
-s32 func_801E69AC(CardMenuState *state, s32 a1, s32 a2);
+void *func_801E5F7C(void *, void *, s32, s32, s32);
+void *DrawCardPicture(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
+void *func_801E67E4(void *, void *, s32, s32, s32);
+void *func_801E69AC(CardMenuState *state, void *a1, void *a2);
+void *func_801E66AC(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
+void *func_801E634C(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuState *, void *, void *, s32, s32);
-static s32 DrawCardInfoPanel(CardMenuState *, s32, s32, s32, s32);
+static void *DrawCardInfoPanel(CardMenuState *, void *, void *, s32, s32);
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 u8 *func_801E5800(s32 a0) {
@@ -216,21 +219,21 @@ __asm__(".globl func_801E5F7C\nfunc_801E5F7C:\n\t.word 0x27BDFBC8\n\t.word 0xAFB
  * @param a3 Dialog type identifier
  * @param stackArg Scroll offset
  */
-s32 func_801E6058(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
+void *func_801E6058(CardMenuState *state, void *a1, void *a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = a3;
-    g_menuDisplayCfg.w = 0xF5;
-    g_menuDisplayCfg.h = 0x16;
+    g_menuDisplayCfg.windowBackgroundRect.x = a3;
+    g_menuDisplayCfg.windowBackgroundRect.w = 245;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
     g_menuDisplayCfg.columnCount = 1;
     g_menuDisplayCfg.pageStart = 0;
     g_menuDisplayCfg.pageEnd = 1;
-    g_menuDisplayCfg.y = stackArg;
+    g_menuDisplayCfg.windowBackgroundRect.y = stackArg;
     g_menuDisplayCfg.scrollOffset = state->scroll;
     g_menuDisplayCfg.dataPtr = (s32)state->rowText;
     g_menuDisplayCfg.itemId = state->card;
     g_menuDisplayCfg.itemAttr = state->unk2C;
-    func_801EFBB4(a1, a2, func_801E5F7C);
+    return func_801EFBB4(a1, a2, func_801E5F7C);
 }
 
 __asm__(".globl func_801E60E8\nfunc_801E60E8:\n\t.word 0x27BDFFC0\n\t.word 0xAFB70034\n\t.word 0x0080B821\n\t.word 0xAFB1001C\n\t.word 0x00A08821\n\t.word 0xAFB00018\n\t.word 0x00E08021\n\t.word 0x00061040\n\t.word 0x00461021\n\t.word 0x00021080\n\t.word 0x00461023\n\t.word 0xAFB60030\n\t.word 0x0050B021\n\t.word 0x02C02021\n\t.word 0xAFBF0038\n\t.word 0xAFB5002C\n\t.word 0xAFB40028\n\t.word 0xAFB30024\n\t.word 0x0C008EC5\n\t.word 0xAFB20020\n\t.word 0x0040A821\n\t.word 0x06A10003\n\t.word 0x02E02021\n\t.word 0x0807987E\n\t.word 0x02201021\n\t.word 0x02202821\n\t.word 0x240600D7\n\t.word 0x24140001\n\t.word 0x3C078020\n\t.word 0x24E2AB00\n\t.word 0x84430002\n\t.word 0x00101040\n\t.word 0x00501021\n\t.word 0x00021080\n\t.word 0x00501021\n\t.word 0x84E7AB00\n\t.word 0x00621821\n\t.word 0x8FA20050\n\t.word 0x24720008\n\t.word 0xAFB20010\n\t.word 0x00E29821\n\t.word 0x3C028008\n\t.word 0x8C423848\n\t.word 0x26670007\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x00408821\n\t.word 0x12A00002\n\t.word 0x26700015\n\t.word 0x24140007\n\t.word 0x0C008E95\n\t.word 0x02C02021\n\t.word 0x02E02021\n\t.word 0x02202821\n\t.word 0x02003021\n\t.word 0x02403821\n\t.word 0xAFA20010\n\t.word 0x0C07C3FB\n\t.word 0xAFB40014\n\t.word 0x2670009A\n\t.word 0x02E02021\n\t.word 0x00402821\n\t.word 0x00121400\n\t.word 0x3206FFFF\n\t.word 0x00463025\n\t.word 0x02A03821\n\t.word 0x0C00CCB1\n\t.word 0xAFB40010\n\t.word 0x8FBF0038\n\t.word 0x8FB70034\n\t.word 0x8FB60030\n\t.word 0x8FB5002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0040\n\t.word 0x03E00008\n\t.word 0x00000000\n");
@@ -268,7 +271,7 @@ __asm__(".globl DrawCardPicture\nDrawCardPicture:\n\t.word 0x27BDFFD8\n\t.word 0
 
 __asm__(".globl func_801E634C\nfunc_801E634C:\n\t.word 0x27BDFFD0\n\t.word 0xAFB00018\n\t.word 0x00808021\n\t.word 0xAFB30024\n\t.word 0x00A09821\n\t.word 0x02602021\n\t.word 0x00C02821\n\t.word 0x2406004D\n\t.word 0xAFB1001C\n\t.word 0x00E08821\n\t.word 0xAFB40028\n\t.word 0x3C148008\n\t.word 0xAFB20020\n\t.word 0x8FB20040\n\t.word 0x8E823848\n\t.word 0x2627007F\n\t.word 0xAFBF002C\n\t.word 0xAFB20010\n\t.word 0x0C00BFCD\n\t.word 0xAFA20014\n\t.word 0x3C048020\n\t.word 0x2487AB00\n\t.word 0x24030059\n\t.word 0xA0E30010\n\t.word 0x240300A1\n\t.word 0xA0E00011\n\t.word 0xA491AB00\n\t.word 0xA4E30004\n\t.word 0x2403009F\n\t.word 0xA4E30006\n\t.word 0x2403000B\n\t.word 0xA4F20002\n\t.word 0xA0E30013\n\t.word 0x9203002A\n\t.word 0x02602021\n\t.word 0xA0E30016\n\t.word 0x9203002B\n\t.word 0x00402821\n\t.word 0xA0E30017\n\t.word 0x96030028\n\t.word 0x8E823848\n\t.word 0x26260028\n\t.word 0xACF00020\n\t.word 0xAFA20010\n\t.word 0xA4E30014\n\t.word 0x8202002A\n\t.word 0x02403821\n\t.word 0x0C07D7BF\n\t.word 0xAFA20014\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x8E863848\n\t.word 0x0C07D7D8\n\t.word 0x24070003\n\t.word 0x02602021\n\t.word 0x00402821\n\t.word 0x3C06801E\n\t.word 0x0C07BEED\n\t.word 0x24C660E8\n\t.word 0x8FBF002C\n\t.word 0x8FB40028\n\t.word 0x8FB30024\n\t.word 0x8FB20020\n\t.word 0x8FB1001C\n\t.word 0x8FB00018\n\t.word 0x27BD0030\n\t.word 0x03E00008\n\t.word 0x00000000\n");
 
-static s32 DrawCardInfoPanel(CardMenuState *state, s32 ot, s32 head, s32 x, s32 y) {
+static void *DrawCardInfoPanel(CardMenuState *state, void *ot, void *head, s32 x, s32 y) {
     s32 value;
     s32 i;
     s32 posX;
@@ -306,20 +309,20 @@ static s32 DrawCardInfoPanel(CardMenuState *state, s32 ot, s32 head, s32 x, s32 
             }
             posX = x + g_cardRankOffsets[i].vx;
             posY = y + g_cardRankOffsets[i].vy;
-            head = (s32)drawIcon((void *)ot, (void *)head, icon, posX, posY, g_menuTint[MENU_TINT_NORMAL]);
+            head = drawIcon(ot, head, icon, posX, posY, g_menuTint[MENU_TINT_NORMAL]);
         }
     } else {
         posX = x + 0x57;
         posY = y + 6;
-        head = (s32)DrawCardBacksideSprite(state, (void *)ot, (void *)head, posX, posY);
+        head = DrawCardBacksideSprite(state, ot, head, posX, posY);
     }
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->w = 0xA1;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->h = 0x4C;
-    head = (s32)DrawMenuWindow((void *)ot, (void *)head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
+    cfg->windowBackgroundRect.w = 161;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 76;
+    head = DrawMenuWindow(ot, head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
     return head;
 }
 
@@ -336,21 +339,21 @@ __asm__(".globl func_801E67E4\nfunc_801E67E4:\n\t.word 0x27BDFBC8\n\t.word 0xAFB
  * @param a3 Dialog type identifier
  * @param stackArg Scroll offset
  */
-s32 func_801E6920(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
+void *func_801E6920(CardMenuState *state, void *a1, void *a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = a3;
-    g_menuDisplayCfg.w = 0x150;
-    g_menuDisplayCfg.h = 0x16;
+    g_menuDisplayCfg.windowBackgroundRect.x = a3;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
     g_menuDisplayCfg.columnCount = 1;
     g_menuDisplayCfg.pageStart = 0;
     g_menuDisplayCfg.pageEnd = 1;
-    g_menuDisplayCfg.y = stackArg;
+    g_menuDisplayCfg.windowBackgroundRect.y = stackArg;
     g_menuDisplayCfg.scrollOffset = state->scroll;
     g_menuDisplayCfg.dataPtr = (s32)state->rowText;
     g_menuDisplayCfg.itemId = state->card;
     g_menuDisplayCfg.itemAttr = state->unk2C;
-    func_801EFBB4(a1, a2, func_801E67E4);
+    return func_801EFBB4(a1, a2, func_801E67E4);
 }
 
 /**
@@ -366,8 +369,8 @@ s32 func_801E6920(CardMenuState *state, s32 a1, s32 a2, s32 a3, s32 stackArg) {
  * @param a2 Y base position
  * @return Final render chain result
  */
-s32 func_801E69AC(CardMenuState *state, s32 a1, s32 a2) {
-    s32 result;
+void *func_801E69AC(CardMenuState *state, void *a1, void *a2) {
+    void *result;
     s32 saved;
     s32 v1;
 

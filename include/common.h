@@ -87,6 +87,8 @@ typedef union {
 /* Clamp value to [lo, hi] range. */
 #define CLAMP(val, lo, hi) ((val) < (lo) ? (lo) : (val) > (hi) ? (hi) : (val))
 
+#define min(a, b) ((a) > (b) ? (b) : (a))
+
 /* Absolute value. Uppercase so it does not shadow libc/builtin abs() (some
  * TUs need that form). Uses `<=` rather than `<` on the sign test so the
  * compiler emits `blez` for the branch, matching the original codegen
@@ -115,7 +117,7 @@ typedef union {
  * both instructions (text/drawDialogText).
  */
 #define GP_ALLOC(ptr, size) \
-    asm volatile("addu %0, $gp, $zero\n\taddi $gp, $gp, %1" : "=r"(ptr) : "i"(size))
+    asm volatile("addu %0, $gp, $0\n\taddi $gp, $gp, %1" : "=r"(ptr) : "i"(size))
 
 /* Free `size` bytes from the GP stack (reverses GP_ALLOC). */
 #define GP_FREE(size) \
@@ -123,8 +125,8 @@ typedef union {
 
 /* Combined GP save+set macro — saves $gp to `saved`, then points $gp at `addr`. */
 #define GP_SAVE_SET(saved, addr) \
-    asm volatile("addu %0, $gp, $zero" : "=r"(saved)); \
-    asm volatile("addu $gp, %0, $zero" : : "r"(addr))
+    asm volatile("addu %0, $gp, $0" : "=r"(saved)); \
+    asm volatile("addu $gp, %0, $0" : : "r"(addr))
 
 /* GP_SAVE_SET onto the scratchpad (0x1F800300). The compiler materializes the address. */
 #define GP_SAVE_SCRATCH(saved) GP_SAVE_SET(saved, (u8 *)0x1F800300)
@@ -135,8 +137,8 @@ typedef union {
  * `saved` lives on the stack, its reload lands between them (text/drawMessageText).
  */
 #define GP_RESTORE_RET(saved, ret) \
-    asm volatile("addu %0, $gp, $zero" : "=r"(ret)); \
-    asm volatile("addu $gp, %0, $zero" : : "r"(saved))
+    asm volatile("addu %0, $gp, $0" : "=r"(ret)); \
+    asm volatile("addu $gp, %0, $0" : : "r"(saved))
 
 /**
  * optimized version of PsyQ's addPrim macro that saves 10 instructions
@@ -193,8 +195,24 @@ static inline u32 linkPacket(u32 head, void *p) {
     return tag;
 }
 
+#define setSprtRGBC(p, word) (*(u32 *)&(p)->r0 = (word))
+#define setSprtUV(p, uv) (*(u16 *)&(p)->u0 = (uv))
+#define setSprtWH(p, word) (*(u32 *)&(p)->w = (word))
+#define setSprtUVClut(p, u, v, clut) (*(u32 *)&(p)->u0 = (u) | ((v) << 8) | ((clut) << 16))
+
 /** @brief GP0(E2h) word that turns the texture window off. */
 #define TEXWINDOW_OFF 0xE2000000
+
+#define setTexWindowOff(p) \
+    setlen(p, 2), \
+    (p)->code[0] = TEXWINDOW_OFF, \
+    (p)->code[1] = 0
+
+#define getTexWindow(x, y, w, h) \
+    (0xE2000000 | ((((y) & 0xFF) >> 3) << 15) | ((((x) & 0xFF) >> 3) << 10) | \
+     (((~((h) - 1) & 0xFF) >> 3) << 5) | ((~((w) - 1) & 0xFF) >> 3))
+
+#define getDrawTPage(dfe, dtd, tpage) _get_mode(dfe, dtd, tpage)
 
 /** @brief A sprite that carries its own draw mode and texture window (tag length 7). */
 typedef struct {
@@ -207,6 +225,10 @@ typedef struct {
     u16 clut;
     u16 w, h;
 } ModeSprt;
+
+#define setSprtMode(p, dfe, dtd, tpage, tw) \
+    (setlen(p, 7), (p)->drawMode = getDrawTPage(dfe, dtd, tpage), (p)->texWindow[0] = (tw), (p)->texWindow[1] = 0)
+#define setSprtCode(p) ((p)->code = 0x64)
 
 // GPU semi-transparency modes, the abr argument of GetTPage.
 typedef enum {

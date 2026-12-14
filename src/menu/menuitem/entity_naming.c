@@ -84,12 +84,12 @@ static void func_801E9EA8(EntityNamingMenuState *, s32);
 static void func_801E9F94(EntityNamingMenuState *);
 static void *MenuDrawPortraitNormalTint(void *, void *, s32, s32, s32);
 static void *func_801EA538(EntityNamingMenuState *, void *, DR_TPAGE *, s32, s32);
-static void *func_801EA714(void *, void *, s32, s32);
+static void *func_801EA714(void *, P_TAG *, s32, s32);
 static void *func_801EA7E0(EntityNamingMenuState *, void *, void *, s32, s32);
 static void *func_801EA8F0(void *, DR_TPAGE *, s32, s32, u16, s32);
 static void *func_801EAA04(EntityNamingMenuState *, void *, void *, s32, s32);
 static void *func_801EAB00(EntityNamingMenuState *, void *, void *, s32, s32);
-static void *func_801EAB8C(void *, void *, s32, s32);
+static void *func_801EAB8C(void *, P_TAG *, s32, s32);
 static void *func_801EAC54(EntityNamingMenuState *, void *, void *);
 static void func_801EAD64(void);
 
@@ -550,10 +550,10 @@ static void *func_801EA538(EntityNamingMenuState *s, void *ot, DR_TPAGE *prim, s
     }
     gs->iconType = ICON_NAME;
     gs->iconSubType = 0;
-    gs->x = x;
-    gs->y = y;
-    gs->w = 258;
-    gs->h = 32;
+    gs->windowBackgroundRect.x = x;
+    gs->windowBackgroundRect.y = y;
+    gs->windowBackgroundRect.w = 258;
+    gs->windowBackgroundRect.h = 32;
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -568,16 +568,16 @@ static void *func_801EA538(EntityNamingMenuState *s, void *ot, DR_TPAGE *prim, s
  * @param y Y coordinate of the panel.
  * @return Updated next free address in the primitive buffer.
  */
-static void *func_801EA714(void *ot, void *prim, s32 x, s32 y) {
+static void *func_801EA714(void *ot, P_TAG *prim, s32 x, s32 y) {
     s32 strX = x + 8;
     s32 strY = y + 8;
     prim = func_801F0FEC(ot, prim, strX, strY, func_801E9E7C(STRING_NAME_THE_CHARACTER), DIALOG_COLOR_WHITE);
     g_menuDisplayCfg.iconType = ICON_HELP;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.y = y;
-    g_menuDisplayCfg.w = 258;
-    g_menuDisplayCfg.h = 26;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = 258;
+    g_menuDisplayCfg.windowBackgroundRect.h = 26;
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -611,10 +611,10 @@ static void *func_801EA7E0(EntityNamingMenuState *s, void *ot, void *prim, s32 x
     }
     gs->iconType = 0;
     gs->iconSubType = 0;
-    gs->x = x;
-    gs->y = y;
-    gs->w = 80;
-    gs->h = 125;
+    gs->windowBackgroundRect.x = x;
+    gs->windowBackgroundRect.y = y;
+    gs->windowBackgroundRect.w = 80;
+    gs->windowBackgroundRect.h = 125;
     prim = DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
     return prim;
 }
@@ -734,10 +734,10 @@ static void *func_801EAB00(EntityNamingMenuState *s, void *ot, void *prim, s32 x
     prim = func_801EAA04(s, ot, prim, x + 8, y + 10);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.y = y;
-    g_menuDisplayCfg.w = 258;
-    g_menuDisplayCfg.h = 125;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = 258;
+    g_menuDisplayCfg.windowBackgroundRect.h = 125;
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -752,16 +752,16 @@ static void *func_801EAB00(EntityNamingMenuState *s, void *ot, void *prim, s32 x
  * @param y Y coordinate of the panel.
  * @return Updated next free address in the primitive buffer.
  */
-static void *func_801EAB8C(void *ot, void *prim, s32 x, s32 y) {
+static void *func_801EAB8C(void *ot, P_TAG *prim, s32 x, s32 y) {
     s32 strX = x + 7;
     s32 strY = y + 6;
     prim = func_801F0FEC(ot, prim, strX, strY, func_801E9E7C(STRING_NAME_INPUT), DIALOG_COLOR_WHITE);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.y = y;
-    g_menuDisplayCfg.w = 90;
-    g_menuDisplayCfg.h = 22;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = 90;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -817,7 +817,7 @@ static void func_801EAD64(void) {
     func_801F0948(0);
     index = func_801F000C() & 0x7F;
     if (index - 3 < 16) {
-        setFieldFlag(index + 70);
+        SetTutorialUnlockFlag(index + 70);
     }
     if (s != NULL) {
         gs = &g_gameState;

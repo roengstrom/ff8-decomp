@@ -67,9 +67,10 @@ static u32 mcXorChecksum(u8 *frame) {
 
 /**
  * @brief Zero 128 bytes of memory (memory card frame header size).
- * @param ptr Pointer to the buffer to clear.
+ * @param buf Pointer to the buffer to clear.
  */
-void mcZeroFrame(u8 *ptr) {
+void mcZeroFrame(void *buf) {
+    u8 *ptr = buf;
     s32 count = 128;
     do {
         *ptr++ = 0;

@@ -42,8 +42,8 @@ static void func_801E58EC(s32 a0, s32 a1);
 static void func_801E5918(s32 a0, s32 a1, s32 a2);
 static u8  *func_801E59A0(s32 a0);
 static u8  *func_801E59CC(s32 a0);
-static void func_801E61A0(u8 *text, s32 data, s32 value, s32 x, s32 y);
-static s32  func_801E67A8(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
+static void func_801E61A0(u8 *text, void *data, void *value, s32 x, s32 y);
+static void *func_801E67A8(s32 a0, void *a1, void *a2, s32 a3, s32 arg4);
 
 /** @brief Config menu entry point — delegates to func_801F798C. */
 void func_801E5800(s32 a0) {
@@ -129,7 +129,7 @@ static void func_801E58EC(s32 a0, s32 a1) {
  * @brief Render a config option value at a computed grid position.
  *
  * Computes a horizontal offset by looking up a volume/level table entry
- * from D_801FA3C8 (indexed by a2 / 64), scaling it by 150/4096, and
+ * from g_menuEasingTable (indexed by a2 / 64), scaling it by 150/4096, and
  * adding 0x5A. Reads the y-offset from the D_801E7094 config entry table
  * at index a1 (byte at offset 3) and adds 0x2F. Then renders via
  * func_801F0A34.
@@ -139,7 +139,7 @@ static void func_801E58EC(s32 a0, s32 a1) {
  * @param a2 Raw value (divided by 64 to index the table).
  */
 static void func_801E5918(s32 a0, s32 a1, s32 a2) {
-    a2 = D_801FA3C8[a2 / 64];
+    a2 = g_menuEasingTable[a2 / 64];
     a2 = a2 * 150 / 4096;
     func_801F0A34(a0, 0, a2 + 0x5A, D_801E7094[a1].unk03 + 0x2F);
 }
@@ -170,7 +170,7 @@ __asm__(".section .rodata\n.align 3\n.globl jtbl_801E6F6C\njtbl_801E6F6C:\n.word
  * @param x X position of the panel.
  * @param y Y position of the panel.
  */
-static void func_801E61A0(u8 *text, s32 data, s32 value, s32 x, s32 y)
+static void func_801E61A0(u8 *text, void *data, void *value, s32 x, s32 y)
 {
     MenuDisplayConfig *s = &g_menuDisplayCfg;
     s32 xoff = x + 10;
@@ -183,10 +183,10 @@ static void func_801E61A0(u8 *text, s32 data, s32 value, s32 x, s32 y)
 
     s->iconType = 0x55;
     s->iconSubType = 0;
-    s->x = x;
-    s->w = 0xF4;
-    s->y = y;
-    s->h = 0x16;
+    s->windowBackgroundRect.x = x;
+    s->windowBackgroundRect.w = 244;
+    s->windowBackgroundRect.y = y;
+    s->windowBackgroundRect.h = 22;
 
     DrawMenuWindow(data, value, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -210,7 +210,7 @@ __asm__(".globl func_801E6538\nfunc_801E6538:\n\t.word 0x27BDFFB8\n\t.word 0x3C0
  * @param a3 X position for the display panel.
  * @param arg4 Y position for the display panel.
  */
-static s32 func_801E67A8(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
+static void *func_801E67A8(s32 a0, void *a1, void *a2, s32 a3, s32 arg4) {
     s32 cfg = (s32)&g_menuDisplayCfg;
 
     *(u8 *)(cfg + 0x10) = 0;

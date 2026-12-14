@@ -10,7 +10,7 @@
 #include "world/we_object1.h"
 #include "world/we_object9.h"
 
-
+static void func_800AB8C0(u32 arg0, u32 arg1);
 
 /**
  * @brief Spawn a pair of POLY_FT4 quads into one of two world-scene icon
@@ -137,32 +137,137 @@ void func_800AB540(s32 screenX, s32 screenY, s32 mode) {
     }
 }
 
-/**
- * @brief Spawn one of the 64 in-world icon slots (kind 0x10 / 0x11).
- *
- * Copies the per-call SVECTOR rotation from @c D_800C9770[1] into
- * a local buffer, gets a world position via @ref func_800BC544, then —
- * based on @p kind — selects a per-kind parameter block at
- * @c D_800C5480 + 0x280 (kind < 10 || == 0x80) or @c +0x2A8 (== 0x31)
- * and searches the 64-entry pool at @c D_800D9CB0 for the first slot
- * whose @c count is below its @c limit. The found slot is seeded with
- * its kind tag (0x10 / 0x11), the per-kind frame cap, life=0x1000, the
- * world position, the (yaw-adjusted) rotation, and a projected screen
- * XYZ obtained by running the per-kind SVECTOR offset through @c RotMatrix
- * + the GTE @c mvmva. Always restores @c &D_800C9838 to the rot/trans
- * matrices on exit.
- *
- * @param kind Discriminator: 0..9 / 0x80 spawn kind 0x10, 0x31 spawns
- *             kind 0x11, anything else is a no-op for the spawn path.
- * @param dir  Yaw flip — non-zero adds +0x80 to @c rot.vy, zero adds -0x80.
- * @param a2   Passed through to @ref func_800BC544 (camera distance / mode).
- *
- * @see https://decomp.me/scratch/KwpzK — plateau at 85.49%, blocked on
- *      gcc-2.7.2 picking s1 for the slot pointer where the original picked
- *      s0 (reusing kind's register). Reordering declarations to free s0
- *      first breaks the prologue stack layout.
- */
-__asm__(".globl func_800AB8C0\nfunc_800AB8C0:\n\t.word 0x27BDFF88\n\t.word 0xAFB00060\n\t.word 0x00808021\n\t.word 0xAFB10064\n\t.word 0x00A08821\n\t.word 0x3C02800D\n\t.word 0x24429770\n\t.word 0x3C04800D\n\t.word 0x24849868\n\t.word 0xAFBF0070\n\t.word 0xAFB3006C\n\t.word 0xAFB20068\n\t.word 0x8847000B\n\t.word 0x98470008\n\t.word 0x8848000F\n\t.word 0x9848000C\n\t.word 0xABA70013\n\t.word 0xBBA70010\n\t.word 0xABA80017\n\t.word 0xBBA80014\n\t.word 0x0C02F151\n\t.word 0x27A50018\n\t.word 0x2E02000A\n\t.word 0x14400003\n\t.word 0x24020080\n\t.word 0x16020062\n\t.word 0x24020031\n\t.word 0x87A20012\n\t.word 0x12200003\n\t.word 0x00000000\n\t.word 0x0802AE51\n\t.word 0x24420080\n\t.word 0x2442FF80\n\t.word 0xA7A20012\n\t.word 0x3C02800E\n\t.word 0x24509CB0\n\t.word 0x27B20028\n\t.word 0x27A60010\n\t.word 0x3C02800C\n\t.word 0x24425480\n\t.word 0x24530280\n\t.word 0x26030C00\n\t.word 0x0203102B\n\t.word 0x104000BD\n\t.word 0x00008821\n\t.word 0x00602821\n\t.word 0x26040028\n\t.word 0x90820001\n\t.word 0x90830000\n\t.word 0x00000000\n\t.word 0x0043102B\n\t.word 0x10400006\n\t.word 0x3C02800E\n\t.word 0x26100030\n\t.word 0x0205102B\n\t.word 0x1440FFF7\n\t.word 0x24840030\n\t.word 0x3C02800E\n\t.word 0x2442A8B0\n\t.word 0x0202102B\n\t.word 0x104000AC\n\t.word 0x24020010\n\t.word 0xA202002A\n\t.word 0xA2000029\n\t.word 0x92630012\n\t.word 0x24021000\n\t.word 0xA602002C\n\t.word 0xA2030028\n\t.word 0x8FA20018\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8FA2001C\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8FA20020\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x88C70003\n\t.word 0x98C70000\n\t.word 0x88C80007\n\t.word 0x98C80004\n\t.word 0xABA7003B\n\t.word 0xBBA70038\n\t.word 0xABA8003F\n\t.word 0xBBA8003C\n\t.word 0x27A40038\n\t.word 0x8BA7003B\n\t.word 0x9BA70038\n\t.word 0x8BA8003F\n\t.word 0x9BA8003C\n\t.word 0xAA07001B\n\t.word 0xBA070018\n\t.word 0xAA08001F\n\t.word 0xBA08001C\n\t.word 0x0C0103F9\n\t.word 0x27A50040\n\t.word 0x27A20040\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0xAFA0005C\n\t.word 0xAFA00058\n\t.word 0xAFA00054\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x26620018\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0x0802AF0D\n\t.word 0x00000000\n\t.word 0x1602006D\n\t.word 0x3C10800D\n\t.word 0x87A20012\n\t.word 0x12200003\n\t.word 0x00000000\n\t.word 0x0802AEB4\n\t.word 0x24420080\n\t.word 0x2442FF80\n\t.word 0xA7A20012\n\t.word 0x3C02800E\n\t.word 0x24509CB0\n\t.word 0x27B20028\n\t.word 0x27A60010\n\t.word 0x3C02800C\n\t.word 0x24425480\n\t.word 0x245302A8\n\t.word 0x26030C00\n\t.word 0x0203102B\n\t.word 0x1040005A\n\t.word 0x00008821\n\t.word 0x00602821\n\t.word 0x26040028\n\t.word 0x90820001\n\t.word 0x90830000\n\t.word 0x00000000\n\t.word 0x0043102B\n\t.word 0x10400006\n\t.word 0x3C02800E\n\t.word 0x26100030\n\t.word 0x0205102B\n\t.word 0x1440FFF7\n\t.word 0x24840030\n\t.word 0x3C02800E\n\t.word 0x2442A8B0\n\t.word 0x0202102B\n\t.word 0x10400049\n\t.word 0x24020011\n\t.word 0xA202002A\n\t.word 0xA2000029\n\t.word 0x92630012\n\t.word 0x24021000\n\t.word 0xA602002C\n\t.word 0xA2030028\n\t.word 0x8FA20018\n\t.word 0x00000000\n\t.word 0xAE020000\n\t.word 0x8FA2001C\n\t.word 0x00000000\n\t.word 0xAE020004\n\t.word 0x8FA20020\n\t.word 0x00000000\n\t.word 0xAE020008\n\t.word 0x88C70003\n\t.word 0x98C70000\n\t.word 0x88C80007\n\t.word 0x98C80004\n\t.word 0xABA7003B\n\t.word 0xBBA70038\n\t.word 0xABA8003F\n\t.word 0xBBA8003C\n\t.word 0x27A40038\n\t.word 0x8BA7003B\n\t.word 0x9BA70038\n\t.word 0x8BA8003F\n\t.word 0x9BA8003C\n\t.word 0xAA07001B\n\t.word 0xBA070018\n\t.word 0xAA08001F\n\t.word 0xBA08001C\n\t.word 0x0C0103F9\n\t.word 0x27A50040\n\t.word 0x27A20040\n\t.word 0x8C4C0000\n\t.word 0x8C4D0004\n\t.word 0x48CC0000\n\t.word 0x48CD0800\n\t.word 0x8C4C0008\n\t.word 0x8C4D000C\n\t.word 0x8C4E0010\n\t.word 0x48CC1000\n\t.word 0x48CD1800\n\t.word 0x48CE2000\n\t.word 0xAFA0005C\n\t.word 0xAFA00058\n\t.word 0xAFA00054\n\t.word 0x8C4C0014\n\t.word 0x8C4D0018\n\t.word 0x48CC2800\n\t.word 0x8C4E001C\n\t.word 0x48CD3000\n\t.word 0x48CE3800\n\t.word 0x26620018\n\t.word 0xC8400000\n\t.word 0xC8410004\n\t.word 0x00000000\n\t.word 0x00000000\n\t.word 0x4A480012\n\t.word 0xEA590000\n\t.word 0xEA5A0004\n\t.word 0xEA5B0008\n\t.word 0x97A20028\n\t.word 0x00000000\n\t.word 0xA6020020\n\t.word 0x97A2002C\n\t.word 0x00000000\n\t.word 0xA6020022\n\t.word 0x97A20030\n\t.word 0x00000000\n\t.word 0xA6020024\n\t.word 0x3C10800D\n\t.word 0x26109838\n\t.word 0x0C0101A9\n\t.word 0x02002021\n\t.word 0x0C0101CD\n\t.word 0x02002021\n\t.word 0x8FBF0070\n\t.word 0x8FB3006C\n\t.word 0x8FB20068\n\t.word 0x8FB10064\n\t.word 0x8FB00060\n\t.word 0x03E00008\n\t.word 0x27BD0078\n");
+======
+static void func_800AB8C0(u32 arg0, u32 arg1) {
+    SVECTOR camRot;
+    VECTOR pos;
+    VECTOR vel;
+    SVECTOR camRotCopy;
+    MATRIX matrix;
+    Slot30 *slot;
+    VECTOR *pVel;
+    SVECTOR *pCamRot;
+    KindParams *kindParamsBase;
+    KindParams *kindParams;
+    s32 unused;
+    Slot30 *slotEnd;
+    u8 *ptr;
+    MATRIX *pMatrix;
+
+    camRot = D_800C9770[1];
+    func_800BC544(&D_800C9868, &pos);
+
+    if (arg0 < 10 || arg0 == 128) {
+        camRot.vy += arg1 ? 128 : -128;
+        slot = D_800D9CB0;
+        pVel = &vel;
+        pCamRot = &camRot;
+        kindParamsBase = D_800C5480;
+        kindParams = &kindParamsBase[16];
+        unused = 0;
+        if (slot < &D_800D9CB0[64]) {
+            slotEnd = &D_800D9CB0[64];
+            ptr = &slot->limit;
+            while (1) {
+                if (ptr[1] >= ptr[0]) {
+                    break;
+                }
+                slot++;
+                ptr += sizeof(Slot30);
+                if (slot >= slotEnd) {
+                    break;
+                }
+            }
+            if ((MATRIX *)slot < &D_800DA8B0) {
+                slot->kind = 16;
+                slot->count = 0;
+                slot->limit = kindParams->limit;
+                slot->scale = ONE;
+                do {
+                    slot->pos.vx = pos.vx;
+                    slot->pos.vy = pos.vy;
+                    slot->pos.vz = pos.vz;
+                } while (0);
+                camRotCopy = *pCamRot;
+                slot->rot = camRotCopy;
+                pMatrix = &matrix;
+                pMatrix = RotMatrix(&camRotCopy, pMatrix);
+                pMatrix = &matrix;
+
+                if (unused) unused++; // match hack
+
+                gte_SetRotMatrix(pMatrix);
+                matrix.t[2] = 0;
+                matrix.t[1] = 0;
+                matrix.t[0] = 0;
+                gte_SetTransMatrix(pMatrix);
+                gte_ldv0(&kindParams->offset);
+                gte_mvmva(1, 0, 0, 0, 0);
+                goto setVelocity;
+            }
+        }
+    } else if (arg0 == 49) {
+        camRot.vy += arg1 ? 128 : -128;
+        slot = D_800D9CB0;
+        pVel = &vel;
+        pCamRot = &camRot;
+        kindParamsBase = D_800C5480;
+        kindParams = &kindParamsBase[17];
+        unused = 0;
+        if (slot < &D_800D9CB0[64]) {
+            slotEnd = &D_800D9CB0[64];
+            ptr = &slot->limit;
+            while (1) {
+                if (ptr[1] >= ptr[0]) {
+                    break;
+                }
+                slot++;
+                ptr += sizeof(Slot30);
+                if (slot >= slotEnd) {
+                    break;
+                }
+            }
+
+            if (unused) unused++; // match hack
+
+            if ((MATRIX *)slot < &D_800DA8B0) {
+                slot->kind = 17;
+                slot->count = 0;
+                slot->limit = kindParams->limit;
+                slot->scale = ONE;
+                do {
+                    slot->pos.vx = pos.vx;
+                    slot->pos.vy = pos.vy;
+                    slot->pos.vz = pos.vz;
+                } while (0);
+                camRotCopy = *pCamRot;
+                slot->rot = camRotCopy;
+                pMatrix = &matrix;
+                pMatrix = RotMatrix(&camRotCopy, pMatrix);
+                pMatrix = &matrix;
+                gte_SetRotMatrix(pMatrix);
+                matrix.t[2] = 0;
+                matrix.t[1] = 0;
+                matrix.t[0] = 0;
+                gte_SetTransMatrix(pMatrix);
+
+                pVel++; pVel--; // match hack
+
+                gte_ldv0(&kindParams->offset);
+                gte_mvmva(1, 0, 0, 0, 0);
+
+                setVelocity:
+                gte_stlvnl(pVel);
+                slot->vel.vx = vel.vx;
+                slot->vel.vy = vel.vy;
+                slot->vel.vz = vel.vz;
+            }
+        }
+    }
+
+    SetRotMatrix(&D_800C9838);
+    SetTransMatrix(&D_800C9838);
+}
 
 
 

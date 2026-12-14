@@ -33,6 +33,8 @@ typedef struct {
     u8 result; // a BattleResult
     u8 sealedAbilities; // see @c SealedAbilityFlag
     u8  unk9;            /**< Bit 0 toggles the @c FieldVars.soundBankSelector at field-VM init. */
+    u8 padA[2];
+    u32 unkC;
 } BattleConfig;
 
 /** @brief Clipped rectangle result: the clipped rect + saved pre-clip position. */
@@ -478,12 +480,6 @@ typedef struct {
     u8 statusAlt[2][4];
 } CardDataBlock;
 
-/** Memory card constants. */
-#define CARD_BLOCK_SIZE      0x2000   /**< 8KB per block. */
-#define CARD_TOTAL_CAPACITY  0x1E000  /**< 120KB (15 blocks). */
-#define CARD_OPEN_CREATE     0x200    /**< Open flag: create file. */
-#define CARD_OPEN_READWRITE  1        /**< Open flag: read/write. */
-
 /** @brief Battle OT buffer state. */
 typedef struct {
     s32 pktAlloc;
@@ -745,7 +741,7 @@ typedef struct {
 
 extern s16             D_8005F11C;
 extern u8              D_8005F170;   /**< Cleared once at boot by loadKernel and set only by
-                                            battle_render's entry, which only RunBattleModes state 4
+                                            the debug overlay's entry, which only RunBattleModes state 4
                                             reaches; gates the magic menu's refill-all shortcut. */
 extern BattleCharState g_battleChars;  // 0x80078720
 extern BattleConfig    g_battleConfig; // 0x80082C08

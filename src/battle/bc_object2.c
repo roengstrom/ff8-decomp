@@ -948,7 +948,7 @@ s32 func_8009D7D8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
             break;
 
         case 17:
-            var_s0 = (D_80082C14 / 1000) * arg2;
+            var_s0 = (g_battleConfig.unkC / 1000) * arg2;
             break;
 
         default: 
@@ -2242,7 +2242,7 @@ s32 func_800A085C(void) {
 u8 func_800A08C0(void) {
     u8 var_v0;
 
-    var_v0 = g_gameState.chocobo.level;
+    var_v0 = g_gameState.chocobo.bokoLevel;
     if (var_v0 == 0) {
         return 1;
     }

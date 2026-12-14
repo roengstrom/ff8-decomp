@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game.h"
 #include "psxsdk/libgte.h"
 #include "world.h"
 #include "world/we_object6.h"
@@ -31,7 +32,7 @@ __asm__(".globl func_800B368C\nfunc_800B368C:\n\t.word 0x27BDFF90\n\t.word 0xAFB
  *
  * @param obj Tracking object array header.
  */
-void func_800B3868(TrackObj *obj) {
+void func_800B3868(ActorRecord *obj) {
     TrackEntry *current;
     TrackEntry *target;
     s32 viewX;
@@ -152,7 +153,7 @@ s32 func_800B7080(s32 idx, s32 count) {
 
     e = &D_800DD6A8[i];
     if (e->flag1E != -1) {
-        count = e->unk02 - (count + one);
+        count = e->count - (count + one);
     }
 
     cmds  = D_800C5C44;

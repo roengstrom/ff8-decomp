@@ -7,6 +7,7 @@
 #include "menumain3.h"
 #include "gamestate.h"
 #include "battle.h"
+#include "btl_anim.h"
 #include "ui/icon.h"
 #include "snd_sfx.h"
 #include "ui/font.h"
@@ -953,7 +954,7 @@ void snapshotJunctionPreview(s32 charIdx) {
     g_gameState.chars[charIdx].junctedGfs = g_junctionChars[charIdx].junctedGfs;
     buildAvailableAbilities(charIdx);
     syncCharacterHp(charIdx);
-    btlMemcpyForward(&g_battleChars, &g_junctionPreview, sizeof(BattleCharData));
+    btlMemcpyForward((u8 *)&g_battleChars, (u8 *)&g_junctionPreview, sizeof(BattleCharData));
     g_gameState.chars[charIdx].junctedGfs = saved;
     func_801F1B4C(charIdx);
 }
@@ -1150,7 +1151,7 @@ void initJunctionChars(s32 mask) {
 /**
  * @brief Render stat effectiveness indicator bar.
  *
- * Computes x position from a stat scaling lookup table (D_801FA3C8)
+ * Computes x position from a stat scaling lookup table (g_menuEasingTable)
  * and y position from the current stat slot, then calls func_801F0A34
  * to draw the indicator at that position.
  *
@@ -1173,7 +1174,7 @@ void renderStatEffectBar(s32 renderCtx, JunctionMenuCtx *ctx) {
         }
         idx >>= 6;
         tableIdx = idx;
-        scaled = D_801FA3C8[tableIdx];
+        scaled = g_menuEasingTable[tableIdx];
         scaled = (scaled * 150) / 4096;
 
         row = slot - ((slot / 4) * 4);
@@ -2102,7 +2103,7 @@ dispatch:
                 if (col < 0) {
                     adj = col + 0x3F;
                 }
-                col = D_801FA3C8[adj >> 6];
+                col = g_menuEasingTable[adj >> 6];
                 grp = -(col * 0xC0);
             }
             if (grp < 0) {
@@ -2322,7 +2323,7 @@ dispatch:
                 if (col < 0) {
                     adj = col + 0x3F;
                 }
-                col = D_801FA3C8[adj >> 6];
+                col = g_menuEasingTable[adj >> 6];
                 grp = -(col * 0xC0);
             }
             if (grp < 0) {
@@ -3147,11 +3148,11 @@ s32 encodeBattleAbilityFlags(BattleCharData *charData) {
  * @param magicId Spell under the magic-list cursor (unused).
  * @return Updated draw cursor.
  */
-s32 renderStatTableA(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junction, s32 magicId) {
+void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32 junction, s32 magicId) {
     StatTableEntry *entry;
     MenuDisplayConfig *cfg;
     s32 i;
-    s32 cy2;
+    void *cy2;
     s32 x, y;
     s32 baseFlags, currentFlags;
     u32 baseVal, currentVal;
@@ -3217,7 +3218,7 @@ s32 renderStatTableA(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junct
         x += 0x39;
         y += 4;
         if (indicator != 7) {
-            cy2 = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+            cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
@@ -3233,10 +3234,10 @@ s32 renderStatTableA(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junct
         cfg->iconType = 0xD0;
     }
     cfg->iconSubType = 0;
-    cfg->x = xBase;
-    cfg->y = yBase;
-    cfg->w = 0xDA;
-    cfg->h = 0x59;
+    cfg->windowBackgroundRect.x = xBase;
+    cfg->windowBackgroundRect.y = yBase;
+    cfg->windowBackgroundRect.w = 218;
+    cfg->windowBackgroundRect.h = 89;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3251,12 +3252,12 @@ s32 renderStatTableA(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junct
  * @param yBase Base Y position (offset +0x78 applied).
  * @return Updated draw cursor.
  */
-s32 renderStatTableB(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
+void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     StatTableEntry *entry;
     MenuDisplayConfig *cfg;
     u8 *fmtResult;
     s32 i;
-    s32 cy2;
+    void *cy2;
     s32 x, y;
     u32 baseVal, currentVal;
     s32 indicator, color;
@@ -3300,7 +3301,7 @@ s32 renderStatTableB(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
         x += 0x39;
         y += 4;
         if (indicator != 7) {
-            cy2 = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+            cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
@@ -3316,10 +3317,10 @@ s32 renderStatTableB(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
         cfg->iconType = 0xD1;
     }
     cfg->iconSubType = 0;
-    cfg->x = xBase;
-    cfg->y = yBase;
-    cfg->w = 0xDA;
-    cfg->h = 0x60;
+    cfg->windowBackgroundRect.x = xBase;
+    cfg->windowBackgroundRect.y = yBase;
+    cfg->windowBackgroundRect.w = 218;
+    cfg->windowBackgroundRect.h = 96;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3340,12 +3341,12 @@ s32 renderStatTableB(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
  * @param magicId Spell under the magic-list cursor (unused).
  * @return Updated draw cursor.
  */
-s32 renderStatTableC(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junction, s32 magicId) {
+void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32 junction, s32 magicId) {
     StatTableEntry *entry;
     MenuDisplayConfig *cfg;
     u8 *fmtResult;
     s32 i;
-    s32 cy2;
+    void *cy2;
     s32 x, y;
     u8 *bufPtr;
     s32 baseFlags, currentFlags;
@@ -3405,7 +3406,7 @@ s32 renderStatTableC(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junct
         x += 0x39;
         y += 4;
         if (indicator != 7) {
-            cy2 = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+            cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
@@ -3421,10 +3422,10 @@ s32 renderStatTableC(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junct
         cfg->iconType = 0xD2;
     }
     cfg->iconSubType = 0;
-    cfg->x = xBase;
-    cfg->y = yBase;
-    cfg->w = 0xDA;
-    cfg->h = 0x43;
+    cfg->windowBackgroundRect.x = xBase;
+    cfg->windowBackgroundRect.y = yBase;
+    cfg->windowBackgroundRect.w = 218;
+    cfg->windowBackgroundRect.h = 67;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3444,13 +3445,13 @@ s32 renderStatTableC(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase, s32 junct
  * @param yBase Base Y position (offset +0x93 applied).
  * @return Updated draw cursor.
  */
-s32 renderStatTableD(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
+void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     StatTableEntry *entry;
     MenuDisplayConfig *cfg;
     u8 *fmtResult;
     s32 tmp2;          /* second offset temp; declared here for register allocation */
     s32 i;
-    s32 cy2;
+    void *cy2;
     s32 x;
     u8 *previewBase;   /* cached preview-data base; placement fixes the base-load order */
     s32 y;
@@ -3502,7 +3503,7 @@ s32 renderStatTableD(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
         x += 0x39;
         y += 4;
         if (indicator != 7) {
-            cy2 = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
+            cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
@@ -3518,10 +3519,10 @@ s32 renderStatTableD(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
         cfg->iconType = 0xD3;
     }
     cfg->iconSubType = 0;
-    cfg->x = xBase;
-    cfg->y = yBase;
-    cfg->w = 0xDA;
-    cfg->h = 0x43;
+    cfg->windowBackgroundRect.x = xBase;
+    cfg->windowBackgroundRect.y = yBase;
+    cfg->windowBackgroundRect.w = 218;
+    cfg->windowBackgroundRect.h = 67;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3538,7 +3539,7 @@ s32 renderStatTableD(s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
  * @param y Base Y position.
  * @return Updated draw cursor.
  */
-s32 renderStatGrid(s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderStatGrid(void *renderCtx, void *cursorY, s32 x, s32 y) {
     s32 i = 0;
     s32 row, rem;
     s32 xPos, yPos;
@@ -3546,7 +3547,7 @@ s32 renderStatGrid(s32 renderCtx, s32 cursorY, s32 x, s32 y) {
     s32 gfInfo;
     s32 yOff;
     u8 *namePtr;
-    s32 ctx = renderCtx + 0x10;
+    void *ctx = renderCtx + 0x10;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     AbilityListEntry *table;
 
@@ -3571,10 +3572,10 @@ s32 renderStatGrid(s32 renderCtx, s32 cursorY, s32 x, s32 y) {
 
     cfg->iconType = 0x5E;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->w = 0x150;
-    cfg->y = y;
-    cfg->h = 0xA0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.w = 336;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 160;
     return DrawMenuWindow(ctx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3591,11 +3592,12 @@ s32 renderStatGrid(s32 renderCtx, s32 cursorY, s32 x, s32 y) {
  * @param x Base X position.
  * @param y Base Y position (on stack).
  */
-s32 renderStatDeltaBar(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderStatDeltaBar(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     s16 statBuf[36];
     MenuDisplayConfig *cfg;
-    s32 result;
+    void *result;
     s32 barX;
+    s32 barY;
     s32 animScale;
     s32 h;
 
@@ -3623,28 +3625,25 @@ s32 renderStatDeltaBar(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, 
         barX = barX + 62;
     }
 
-    {
-        s32 barY = y + 6;
-        result = func_801EF8D8(renderCtx, cursorY);
-        cursorY = barY;
-    }
+    barY = y + 6;
+    result = func_801EF8D8(renderCtx, cursorY);
 
-    result = func_801F5A38(renderCtx, result, barX, cursorY,
+    result = func_801F5A38(renderCtx, result, barX, barY,
                            11, ctx->dataPtr, ctx->statInfo[ctx->unk4E]);
 
-    cfg->x = x + 2;
-    h = (cursorY = 18);
-    cfg->y = y;
-    cfg->w = 240;
-    cfg->h = h;
+    cfg->windowBackgroundRect.x = x + 2;
+    h = (barY = 18);
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 240;
+    cfg->windowBackgroundRect.h = h;
     result = func_801EF800(renderCtx, result, cfg);
 
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->w = 244;
-    cfg->h = h;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 244;
+    cfg->windowBackgroundRect.h = h;
     return DrawMenuWindow(renderCtx, result, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3663,7 +3662,7 @@ s32 renderStatDeltaBar(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, 
  * @param y Base Y position (on stack).
  * @return Updated cursor Y position.
  */
-s32 renderStatDeltaBarExt(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderStatDeltaBarExt(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     s16 statBuf[36];
     s32 scale;
     MenuDisplayConfig *cfg;
@@ -3702,20 +3701,20 @@ s32 renderStatDeltaBarExt(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 
     prod = (delta + 0x1A) * scale;
     barW = (rem244 + prod) / 4096;
 
-    g_menuDisplayCfg.x = x + 0x1A;
-    g_menuDisplayCfg.y = y;
-    g_menuDisplayCfg.w = barW - 0x26;
+    g_menuDisplayCfg.windowBackgroundRect.x = x + 26;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = barW - 38;
     h = 0x12;
-    g_menuDisplayCfg.h = 0x12;
+    g_menuDisplayCfg.windowBackgroundRect.h = 18;
 
     cursorY = func_801EF800(renderCtx, cursorY, cfg);
 
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.y = y;
-    g_menuDisplayCfg.w = barW;
-    g_menuDisplayCfg.h = h;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = barW;
+    g_menuDisplayCfg.windowBackgroundRect.h = h;
 
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -3734,15 +3733,15 @@ s32 renderStatDeltaBarExt(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 
  * @param xOffset X offset from stack argument.
  * @return Updated cursor Y position, unchanged when the item slot is empty.
  */
-s32 renderMagicItemCallback(s32 renderCtx, s32 cursorY, s32 itemIdx, s32 columnIdx, s32 xOffset) {
+void *renderMagicItemCallback(void *renderCtx, void *cursorY, s32 itemIdx, s32 columnIdx, s32 xOffset) {
     u8  buf[0x80];
-    s32 result = cursorY;
+    void *result = cursorY;
     u8 *itemText = ((u8 **)g_menuDisplayCfg.dataPtr)[itemIdx];
 
     if (itemText != NULL) {
         s32 deltaX = xOffset + 0xA;
-        s32 x = g_menuDisplayCfg.x + deltaX;
-        s32 y = g_menuDisplayCfg.y + 9;
+        s32 x = g_menuDisplayCfg.windowBackgroundRect.x + deltaX;
+        s32 y = g_menuDisplayCfg.windowBackgroundRect.y + 9;
 
         decodeMessage(itemText, buf, -1);
         result = func_801F0FEC(renderCtx, cursorY, x, y, buf, 7);
@@ -3765,16 +3764,16 @@ s32 renderMagicItemCallback(s32 renderCtx, s32 cursorY, s32 itemIdx, s32 columnI
  * @param y Panel y position.
  * @return Updated draw cursor.
  */
-s32 setupMagicListPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 callbackParam, s16 x, s16 y) {
+void *setupMagicListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *callbackParam, s16 x, s16 y) {
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.w = 0x144;
-    g_menuDisplayCfg.h = 0x1A;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.w = 324;
+    g_menuDisplayCfg.windowBackgroundRect.h = 26;
     g_menuDisplayCfg.columnCount = 1;
     g_menuDisplayCfg.pageStart = 0;
     g_menuDisplayCfg.pageEnd = 1;
-    g_menuDisplayCfg.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.scrollOffset = ctx->unk34;
     g_menuDisplayCfg.dataPtr = (s32)&ctx->itemPtr;
 
@@ -3808,7 +3807,7 @@ s32 setupMagicListPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 callbackParam, 
  * @param yBase Base Y position.
  * @return Updated draw cursor.
  */
-s32 renderGfMagicGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 xBase, s32 yBase) {
+void *renderGfMagicGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 i = 0;
     s32 color;
@@ -3842,19 +3841,19 @@ s32 renderGfMagicGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 xBas
             }
 
             namePtr = getMagicNamePtr(i + 0x40);
-            cursorY = (s32)drawDecodedText((P_TAG *)renderCtx, (TSPRT *)cursorY, x, y - 3, namePtr, color);
+            cursorY = drawDecodedText(renderCtx, cursorY, x, y - 3, namePtr, color);
         }
     } while (++i < numGfs);
 
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->x = xBase;
-    cfg->w = 0xB0;
-    cfg->y = yBase;
+    cfg->windowBackgroundRect.x = xBase;
+    cfg->windowBackgroundRect.w = 176;
+    cfg->windowBackgroundRect.y = yBase;
     /* Regalloc: cursorY++/-- boosts cursorY priority to s3 over x(s4) */
     cursorY++;
     cursorY--;
-    cfg->h = 0x5E;
+    cfg->windowBackgroundRect.h = 94;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -3877,7 +3876,7 @@ s32 renderGfMagicGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 xBas
  * @param xOff Column X offset (on stack).
  * @return Updated draw cursor position.
  */
-s32 renderGfMagicEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 xOff) {
+void *renderGfMagicEntry(void *renderCtx, void *cursorY, s32 col, s32 row, s32 xOff) {
     s32 idx;
     s32 color;
     s32 ysum;
@@ -3893,14 +3892,14 @@ s32 renderGfMagicEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 xOff) {
             color = gf->charIdx == g_menuDisplayCfg.itemAttr;
         }
         namePtr = getMagicNamePtr(idx + 0x40);
-        cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.x + xOff, 7 + g_menuDisplayCfg.y + row * 13, namePtr, color);
+        cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.windowBackgroundRect.x + xOff, 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13, namePtr, color);
         if (gf->charIdx != 0xFF) {
-            ysum = 7 + g_menuDisplayCfg.y + row * 13;
-            xsum = 0x6C + g_menuDisplayCfg.x + xOff;
+            ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
+            xsum = 0x6C + g_menuDisplayCfg.windowBackgroundRect.x + xOff;
             cursorY = drawIcon(renderCtx, cursorY, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
         }
-        ysum = 7 + g_menuDisplayCfg.y + row * 13;
-        xsum = 0x90 + g_menuDisplayCfg.x + xOff;
+        ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
+        xsum = 0x90 + g_menuDisplayCfg.windowBackgroundRect.x + xOff;
         cursorY = drawNumberMenuTint(renderCtx, cursorY, (ysum << 16) | (xsum & 0xFFFF), gf->level, color);
     }
     return cursorY;
@@ -3923,16 +3922,16 @@ s32 renderGfMagicEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 xOff) {
  * @param y Base Y position (on stack).
  * @return Updated draw cursor.
  */
-s32 renderGfMagicPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
-    s32 result;
+void *renderGfMagicPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
+    void *result;
 
     g_menuDisplayCfg.iconType = 0x50;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.w = 0x9A;
-    g_menuDisplayCfg.h = 0x40;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.w = 154;
+    g_menuDisplayCfg.windowBackgroundRect.h = 64;
     g_menuDisplayCfg.columnCount = 4;
-    g_menuDisplayCfg.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.pageStart = ctx->unk44;
     g_menuDisplayCfg.pageEnd = ctx->unk45;
     g_menuDisplayCfg.scrollOffset = ctx->unk34;
@@ -3987,8 +3986,7 @@ s32 checkJunctionCompat(s32 currentMask, s32 availMask, s32 abilityBit) {
  * @param gfIdx GF index (-1 for default).
  * @return Updated cursor Y position.
  */
-s32 renderJunctionSlotDetail(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 wideMode, s32 slotIdx,
-                             s32 charIdx, s32 gfIdx) {
+void *renderJunctionSlotDetail(void *renderCtx, void *cursorY, s32 x, s32 y, s32 wideMode, s32 slotIdx, s32 charIdx, s32 gfIdx) {
     /* Regalloc: availFlags declared before entry — the pair spills, and the
        declaration order sets their stack-slot order. */
     s32 availFlags, gfFlags;
@@ -4019,7 +4017,7 @@ s32 renderJunctionSlotDetail(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 wideM
     available = checkJunctionCompat(availFlags, gfFlags, abilityBit);
 
     xPos = x;
-    cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, entry->labelId, xPos, y, g_menuTint[MENU_TINT_NORMAL],
+    cursorY = drawIconClut(renderCtx, cursorY, entry->labelId, xPos, y, g_menuTint[MENU_TINT_NORMAL],
                             (!available) ? 0x1C0 : 0x80);
 
     if (wideMode) {
@@ -4075,7 +4073,7 @@ s32 renderJunctionSlotDetail(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 wideM
     xPos = x + 0x6A;
     yPos = y + 2;
     if (icon != 7) {
-        cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, icon, xPos, yPos, g_menuTint[MENU_TINT_NORMAL], (available * 64) + 2);
+        cursorY = drawIconClut(renderCtx, cursorY, icon, xPos, yPos, g_menuTint[MENU_TINT_NORMAL], (available * 64) + 2);
     }
 
     if (flags & 1) {
@@ -4121,7 +4119,7 @@ s32 renderJunctionSlotDetail(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 wideM
  * @param gfIdx GF index (-1 for default/none).
  * @return Updated cursor Y position.
  */
-s32 renderHpJunctionSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
+void *renderHpJunctionSlot(void *renderCtx, void *cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
     JunctionGfEntry *gfEntry;
     s32 available;
 
@@ -4141,12 +4139,12 @@ s32 renderHpJunctionSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, 
         y--;
         do { cursorY++; cursorY--; } while (0);
 
-        return (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_STATUS_ATTACK, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
+        return drawIconClut(renderCtx, cursorY, ICON_JUNCTION_STATUS_ATTACK, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
     }
 }
 
 /** @brief Render junction ability slot — checks combined ability bits 0x19000. */
-s32 renderStatusDefSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
+void *renderStatusDefSlot(void *renderCtx, void *cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
     JunctionGfEntry *gfEntry;
     s32 available;
 
@@ -4165,12 +4163,12 @@ s32 renderStatusDefSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s
         y--;
         do { cursorY++; cursorY--; } while (0);
 
-        return (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_STATUS_DEFENSE, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
+        return drawIconClut(renderCtx, cursorY, ICON_JUNCTION_STATUS_DEFENSE, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
     }
 }
 
 /** @brief Render junction ability slot — checks ability bit 0x200. */
-s32 renderElemAtkSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
+void *renderElemAtkSlot(void *renderCtx, void *cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
     JunctionGfEntry *gfEntry;
     s32 available;
 
@@ -4189,12 +4187,12 @@ s32 renderElemAtkSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32
         y--;
         do { cursorY++; cursorY--; } while (0);
 
-        return (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_ELEMENTAL_ATTACK, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
+        return drawIconClut(renderCtx, cursorY, ICON_JUNCTION_ELEMENTAL_ATTACK, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
     }
 }
 
 /** @brief Render junction ability slot — checks ability bits 0x6800. */
-s32 renderElemDefSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
+void *renderElemDefSlot(void *renderCtx, void *cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
     JunctionGfEntry *gfEntry;
     s32 available;
 
@@ -4213,7 +4211,7 @@ s32 renderElemDefSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32
         y--;
         do { cursorY++; cursorY--; } while (0);
 
-        return (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_ELEMENTAL_DEFENSE, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
+        return drawIconClut(renderCtx, cursorY, ICON_JUNCTION_ELEMENTAL_DEFENSE, x, y, menuCol, (!available) ? 0x1C0 : 0x80);
     }
 }
 
@@ -4233,7 +4231,7 @@ s32 renderElemDefSlot(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32
  * @param gfIdx GF index (-1 for default).
  * @return Updated cursor Y position.
  */
-s32 renderElemJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
+void *renderElemJunctionPanel(void *renderCtx, void *cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
     JunctionGfEntry *gfEntry;
     JunctionMenuEntry *junc;
     s32 available;
@@ -4258,7 +4256,7 @@ s32 renderElemJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charId
     available = checkJunctionCompat(junc->availFlags, gfEntry->abilityFlags, 0x200);
     xPos = x + 0x10;
     yPos = y + 4;
-    cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_ELEMENTAL_ATTACK, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
+    cursorY = drawIconClut(renderCtx, cursorY, ICON_JUNCTION_ELEMENTAL_ATTACK, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
                             (!available) ? 0x1C0 : 0x80);
     magicId = g_gameState.chars[charIdx].junctions[JUNCTION_ATK_ELEM];
     if (magicId == 0) {
@@ -4277,7 +4275,7 @@ s32 renderElemJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charId
         /* No defensive slots available — draw a single empty row. */
         xPos = x + 0x10;
         yPos = y + 0x11;
-        cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_ELEMENTAL_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL], 0x1C0);
+        cursorY = drawIconClut(renderCtx, cursorY, ICON_JUNCTION_ELEMENTAL_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL], 0x1C0);
         xPos = x + 0x30;
         name = renderInnerPanel(0x1A);
         cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, name, 0);
@@ -4286,7 +4284,7 @@ s32 renderElemJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charId
             available = checkJunctionCompat(i < charSlots, i < gfSlots, 1);
             xPos = x + 0x10;
             yPos = y + 0x11 + i * 13;
-            cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_ELEMENTAL_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
+            cursorY = drawIconClut(renderCtx, cursorY, ICON_JUNCTION_ELEMENTAL_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
                                     (!available) ? 0x1C0 : 0x80);
             xPos = x + 0x30;
             magicId = g_gameState.chars[charIdx].junctions[JUNCTION_DEF_ELEM_0 + i];
@@ -4316,7 +4314,7 @@ s32 renderElemJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charId
  * @param gfIdx GF index (-1 for default).
  * @return Updated cursor Y position.
  */
-s32 renderStatusJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
+void *renderStatusJunctionPanel(void *renderCtx, void *cursorY, s32 x, s32 y, s32 charIdx, s32 gfIdx) {
     JunctionGfEntry *gfEntry;
     JunctionMenuEntry *junc;
     s32 available;
@@ -4340,7 +4338,7 @@ s32 renderStatusJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 char
     available = checkJunctionCompat(junc->availFlags, gfEntry->abilityFlags, 0x400);
     xPos = x + 0x10;
     yPos = y + 4;
-    cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_STATUS_ATTACK, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
+    cursorY = drawIconClut(renderCtx, cursorY, ICON_JUNCTION_STATUS_ATTACK, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
                             (!available) ? 0x1C0 : 0x80);
     magicId = g_gameState.chars[charIdx].junctions[JUNCTION_ATK_STATUS];
     if (magicId == 0) {
@@ -4359,7 +4357,7 @@ s32 renderStatusJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 char
         /* No defensive slots available — draw a single empty row. */
         xPos = x + 0x10;
         yPos = y + 0x11;
-        cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_STATUS_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL], 0x1C0);
+        cursorY = drawIconClut(renderCtx, cursorY, ICON_JUNCTION_STATUS_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL], 0x1C0);
         xPos = x + 0x30;
         name = renderInnerPanel(0x1A);
         cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, name, 0);
@@ -4368,7 +4366,7 @@ s32 renderStatusJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 char
             available = checkJunctionCompat(i < charSlots, i < gfSlots, 1);
             xPos = x + 0x10;
             yPos = y + 0x11 + i * 13;
-            cursorY = (s32)drawIconClut((void *)renderCtx, (TSPRT *)cursorY, ICON_JUNCTION_STATUS_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
+            cursorY = drawIconClut(renderCtx, cursorY, ICON_JUNCTION_STATUS_DEFENSE, xPos, yPos, g_menuTint[MENU_TINT_NORMAL],
                                     (!available) ? 0x1C0 : 0x80);
             xPos = x + 0x30;
             magicId = g_gameState.chars[charIdx].junctions[JUNCTION_DEF_STATUS_0 + i];
@@ -4401,7 +4399,7 @@ s32 renderStatusJunctionPanel(s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 char
  * @param showGf Whether to show GF junction preview info.
  * @return Updated cursor Y position.
  */
-s32 renderJunctionStatPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 showGf) {
+void *renderJunctionStatPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y, s32 showGf) {
     s32 i;
     s32 col;
     s32 row;
@@ -4455,13 +4453,13 @@ s32 renderJunctionStatPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s3
  * @param renderParam Render parameter passed to DrawMenuWindow (on stack).
  * @return Updated draw cursor.
  */
-s32 setupStatBorderPanel(s32 ctx, s32 mode, s32 x, s32 y, s32 renderParam) {
+void *setupStatBorderPanel(void *ctx, void *mode, s32 x, s32 y, s32 renderParam) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.w = 0x150;
-    g_menuDisplayCfg.h = 0x48;
-    g_menuDisplayCfg.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.h = 72;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
     return DrawMenuWindow(ctx, mode, renderParam, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -4478,7 +4476,7 @@ s32 setupStatBorderPanel(s32 ctx, s32 mode, s32 x, s32 y, s32 renderParam) {
  * @param x Panel X position.
  * @param y Panel Y position (on stack).
  */
-s32 renderJunctionHeader(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderJunctionHeader(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     u8 *p1, *p2;
     s32 xPos, yPos;
@@ -4521,10 +4519,10 @@ s32 renderJunctionHeader(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x
 
     cfg->iconType = 0;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->w = 0xAE;
-    cfg->h = 0x16;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 174;
+    cfg->windowBackgroundRect.h = 22;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -4544,8 +4542,8 @@ s32 renderJunctionHeader(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x
  * @param showGf Whether to show GF index info (passed to renderJunctionStatPanel).
  * @return Updated draw cursor.
  */
-s32 renderJunctionComposite(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y, s32 scale, s32 showGf) {
-    s32 result;
+void *renderJunctionComposite(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y, s32 scale, s32 showGf) {
+    void *result;
 
     result = func_801EF8D8(renderCtx, cursorY);
     result = renderJunctionStatPanel(ctx, renderCtx, result, x + ctx->unk38, y, showGf);
@@ -4588,7 +4586,7 @@ s32 renderJunctionComposite(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s3
  * @param xOff Column X offset (on stack).
  * @return Updated draw cursor position.
  */
-s32 renderMagicJunctionEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 xOff) {
+void *renderMagicJunctionEntry(void *renderCtx, void *cursorY, s32 col, s32 row, s32 xOff) {
     s32 slot;
     s32 color;
     s32 magicId;
@@ -4609,8 +4607,8 @@ s32 renderMagicJunctionEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 x
 
     if (magicId != 0 && qty != 0) {
         if (func_801F1CE8(charIdx, magicId) != 0) {
-            ysum = 7 + g_menuDisplayCfg.y + row * 13;
-            xsum = 0x49 + g_menuDisplayCfg.x + xOff;
+            ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
+            xsum = 0x49 + g_menuDisplayCfg.windowBackgroundRect.x + xOff;
             cursorY = drawIcon(renderCtx, cursorY, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
             color = 1;
         }
@@ -4619,9 +4617,9 @@ s32 renderMagicJunctionEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 x
             color = 0;
         }
         namePtr = getMagicNamePtr(magicId);
-        cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.x + xOff, 7 + g_menuDisplayCfg.y + row * 13, namePtr, color);
-        ysum = 7 + g_menuDisplayCfg.y + row * 13;
-        xsum = 0x6C + g_menuDisplayCfg.x + xOff;
+        cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.windowBackgroundRect.x + xOff, 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13, namePtr, color);
+        ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
+        xsum = 0x6C + g_menuDisplayCfg.windowBackgroundRect.x + xOff;
         cursorY = drawNumberMenuTint(renderCtx, cursorY, (ysum << 16) | (xsum & 0xFFFF), qty, color);
     }
     return cursorY;
@@ -4645,14 +4643,14 @@ s32 renderMagicJunctionEntry(s32 renderCtx, s32 cursorY, s32 col, s32 row, s32 x
  * @param y Panel Y position (on stack).
  * @return Updated draw cursor.
  */
-s32 renderMagicListPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderMagicListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     g_menuDisplayCfg.iconType = 0x4A;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = x;
-    g_menuDisplayCfg.w = 0x78;
-    g_menuDisplayCfg.h = 0x40;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.w = 120;
+    g_menuDisplayCfg.windowBackgroundRect.h = 64;
     g_menuDisplayCfg.columnCount = 4;
-    g_menuDisplayCfg.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.pageStart = ctx->unk44;
     g_menuDisplayCfg.pageEnd = ctx->unk45;
     g_menuDisplayCfg.scrollOffset = ctx->unk34;
@@ -4685,7 +4683,7 @@ s32 renderMagicListPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x
  * @param panelX Panel X position (5th arg, on stack).
  * @return Updated cursorY after rendering.
  */
-s32 renderAbilityListEntry(s32 ctx, s32 cursorY, s32 row, s32 col, s32 panelX) {
+void *renderAbilityListEntry(void *ctx, void *cursorY, s32 row, s32 col, s32 panelX) {
     u8 *data;
     s32 idx;
     s32 cfgX;
@@ -4700,8 +4698,8 @@ s32 renderAbilityListEntry(s32 ctx, s32 cursorY, s32 row, s32 col, s32 panelX) {
     data = (u8 *)g_menuDisplayCfg.dataPtr;
     if (data != 0) {
         idx = (row * 11) + col;
-        cfgX = g_menuDisplayCfg.x;
-        cfgY = g_menuDisplayCfg.y;
+        cfgX = g_menuDisplayCfg.windowBackgroundRect.x;
+        cfgY = g_menuDisplayCfg.windowBackgroundRect.y;
         if (idx < g_menuDisplayCfg.itemId) {
             colY = col * 13;
             {
@@ -4785,19 +4783,19 @@ s32 renderAbilityListEntry(s32 ctx, s32 cursorY, s32 row, s32 col, s32 panelX) {
  * @param y Panel Y position (on stack).
  * @return Updated draw cursor.
  */
-s32 renderAbilityListPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderAbilityListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 panelX = x + 0xC6;
     s32 type;
 
     cfg->iconType = 0x5E;
     cfg->iconSubType = 0;
-    cfg->x = panelX;
-    cfg->w = 0xA2;
-    cfg->h = 0xA0;
+    cfg->windowBackgroundRect.x = panelX;
+    cfg->windowBackgroundRect.w = 162;
+    cfg->windowBackgroundRect.h = 160;
     cfg->columnCount = 0xB;
     y = y + 0x38;
-    cfg->y = y;
+    cfg->windowBackgroundRect.y = y;
     cfg->pageStart = ctx->unk44;
     cfg->pageEnd = ctx->unk45;
     cfg->scrollOffset = ctx->unk34;
@@ -4846,7 +4844,7 @@ s32 renderAbilityListPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32
  * @param y Panel Y position (on stack).
  * @return Updated display-list cursor from @c DrawMenuWindow.
  */
-s32 renderStatRowGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderStatRowGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     /* FIXME: regalloc hack — the inline base-pointer assignment below (a pointer to the
      * whole array, not an element) is what forces g_charMenuInfo's base into the register
@@ -4866,7 +4864,7 @@ s32 renderStatRowGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s
     xPos = x + 0x21;
     yPos = y + 9;
     highlight = 7;
-    title = getBattleCommandName((*(cmiTable = &g_charMenuInfo))[ctx->charIdx].unk12);
+    title = getBattleCommandName((*(cmiTable = &g_charMenuInfo))[ctx->charIdx].commandIds[0]);
     cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, title, highlight);
 
     for (i = 0; i < 3; i++) {
@@ -4901,10 +4899,10 @@ s32 renderStatRowGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s
 
     cfg->iconType = 0x48;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->w = 0xAE;
-    cfg->h = 0x48;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 174;
+    cfg->windowBackgroundRect.h = 72;
     return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -4927,7 +4925,7 @@ s32 renderStatRowGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s
  * @note The @c result++/result-- pair is a no-op that pins the accumulator to
  *       the register the original codegen used; it emits no instructions.
  */
-s32 renderGfCompatGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderGfCompatGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     MenuDisplayConfig *cfg;
     s32 result;
     s32 gf, y2, i;
@@ -4956,10 +4954,10 @@ s32 renderGfCompatGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, 
     }
     cfg->iconType = 0x5E;
     cfg->iconSubType = 0;
-    cfg->x = x;
-    cfg->y = y;
-    cfg->w = 0xAE;
-    cfg->h = 0x48;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 174;
+    cfg->windowBackgroundRect.h = 72;
     return DrawMenuWindow(renderCtx, result, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
@@ -4968,7 +4966,7 @@ s32 renderGfCompatGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, 
  *
  * Drives the junction menu's character-switch animation. The slide offset
  * (ctx->slideOffset, animated ±0xF80 -> 0 by junctionMenuUpdate) is eased
- * through the D_801FA3C8 scale table and converted to a pixel offset
+ * through the g_menuEasingTable scale table and converted to a pixel offset
  * (0x180 = one panel width). While the slide is active, the outgoing
  * character's panel (ctx->prevCharIdx) is drawn one panel width to the
  * side, then the current character's panel (ctx->charIdx) is drawn at the
@@ -4981,7 +4979,7 @@ s32 renderGfCompatGrid(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, 
  * @param y         Panel Y position (on stack).
  * @return Updated draw cursor.
  */
-s32 renderCharSwitchPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 x, s32 y) {
+void *renderCharSwitchPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 y) {
     s16 slide;
     s32 scale;
     s32 idx;
@@ -5000,7 +4998,7 @@ s32 renderCharSwitchPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 
     scale = slide;
     idx = abs(scale);
     y2 = y;
-    scale = D_801FA3C8[idx / 64];
+    scale = g_menuEasingTable[idx / 64];
     if (slide < 0) {
         scale = -scale;
     }
@@ -5040,16 +5038,16 @@ s32 renderCharSwitchPanel(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY, s32 
  * @param charIdx Character index (0-7), or 0xFF to skip name rendering.
  * @return Updated Y cursor position.
  */
-s32 renderCharNameBar(s32 renderCtx, s32 cursorY, s32 x, s32 height, s32 charIdx) {
+void *renderCharNameBar(void *renderCtx, void *cursorY, s32 x, s32 height, s32 charIdx) {
     CharMenuInfo *menuInfo;
 
-    g_menuDisplayCfg.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
     x += 9;
-    g_menuDisplayCfg.y = height;
-    g_menuDisplayCfg.w = 0x9A;
+    g_menuDisplayCfg.windowBackgroundRect.y = height;
+    g_menuDisplayCfg.windowBackgroundRect.w = 154;
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.h = 0x16;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
     height += 7;
 
     do {
@@ -5075,7 +5073,7 @@ static inline s32 fixedToInt(s32 v) {
 /**
  * @brief Eased slide factor for a signed animation counter.
  *
- * Looks the magnitude of @p t up in the D_801FA3C8 falloff table and gives
+ * Looks the magnitude of @p t up in the g_menuEasingTable falloff table and gives
  * the result the sign of @p t, so a panel can slide in from either side.
  *
  * @param t Animation counter (-0x1000..0x1000).
@@ -5085,9 +5083,9 @@ static inline s32 signedEase(s32 t) {
     s32 v;
 
     if (t < 0) {
-        v = -D_801FA3C8[-t / 64];
+        v = -g_menuEasingTable[-t / 64];
     } else {
-        v = D_801FA3C8[t / 64];
+        v = g_menuEasingTable[t / 64];
     }
     return v;
 }
@@ -5096,7 +5094,7 @@ static inline s32 signedEase(s32 t) {
  * @brief Render callback for the junction menu.
  *
  * Main rendering dispatcher for all junction menu states. Eases
- * ctx->statScale through the D_801FA3C8 falloff table into a slide factor,
+ * ctx->statScale through the g_menuEasingTable falloff table into a slide factor,
  * draws the two stat delta bars, then switches on ctx->unk42 to render the
  * panel of the current mode:
  *   - Case 1: func_801F6FE4 at full scale, only while ctx->unk5C is not negative
@@ -5119,8 +5117,8 @@ static inline s32 signedEase(s32 t) {
  *       discards it (JNC_STAT_TABLE_SLIDE_X is 0); the original binary still
  *       carries the dead load of ctx->unk36 that this leaves behind.
  */
-s32 renderJunctionMenu(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY) {
-    s32 dl;
+void *renderJunctionMenu(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY) {
+    void *dl;
     s32 scale;
     s32 x;
     s32 pos;
@@ -5134,7 +5132,7 @@ s32 renderJunctionMenu(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY) {
     dl = getDisplayListHead();
     scale = ctx->statScale;
     scale = 0x1000 - scale;
-    scale = D_801FA3C8[scale / 64];
+    scale = g_menuEasingTable[scale / 64];
     pos = 10;
     func_801F1AFC();
     setMenuBrightness(ctx->unk3A);
@@ -5156,7 +5154,7 @@ s32 renderJunctionMenu(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY) {
     case 4:
         if (ctx->unk64 != 0) {
             cursorY = renderStatGrid(renderCtx, cursorY,
-                                     fixedToInt(D_801FA3C8[0x40 - ctx->unk64 / 64] * 0x180) + 0x18, 0x38);
+                                     fixedToInt(g_menuEasingTable[0x40 - ctx->unk64 / 64] * 0x180) + 0x18, 0x38);
         }
         if (scale < 0x1000) {
             pos = 0x18;
@@ -5185,7 +5183,7 @@ s32 renderJunctionMenu(JunctionMenuCtx *ctx, s32 renderCtx, s32 cursorY) {
         magicId = g_gameState.chars[ctx->charIdx].magic[ctx->unk50].magicId;
         ease = ctx->unk36;
         x = fixedToInt(signedEase(ease) * JNC_STAT_TABLE_SLIDE_X);
-        ease = D_801FA3C8[ctx->unk36 / 64];
+        ease = g_menuEasingTable[ctx->unk36 / 64];
         pos = fixedToInt(ease * JNC_STAT_TABLE_SLIDE_Y);
         switch (type) {
         case JUNCTION_ATK_STATUS:

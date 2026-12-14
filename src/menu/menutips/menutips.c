@@ -2,6 +2,10 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
+#include "btl_anim.h"
+#include "btl_anim_packet.h"
+#include "gamestate.h"
 #include "menutips.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
@@ -179,15 +183,15 @@ typedef struct {
 
 void func_801E597C(s32 a0) {
     TipsBufHeader *ret;
-    s32 buf;
+    u8 *buf;
 
-    buf = (s32)(ret = (TipsBufHeader *)func_801E5958(a0));
+    buf = (u8 *)(ret = (TipsBufHeader *)func_801E5958(a0));
     D_801EC410 = 0;
     D_801EC412 = ret->unk0;
     D_801EC414 = ret->unk2;
     D_801EC416 = ret->unk4;
     buf += 8;
-    copyString((s32)D_801E7B10, buf);
+    copyString(D_801E7B10, buf);
     buf += btlStrlen(buf);
     D_801EC410 = func_801E6018(buf + 1, (s32)D_801E8310, (s32)D_801EC310);
 }
@@ -247,9 +251,9 @@ typedef struct {
     char pad4CC[0x520 - (0x8C + 0x44 * 16)];
     CharKillView charKills[8];     /**< Character kill/KO counts (CharacterData.kills/kos x 8). */
     char pad9E0[0xCDC - (0x520 + 0x98 * 8)];
-    s32 miscCount;                 /**< Misc battle counter (g_gameState + 0xCDC). */
-    u16 miscCount1;                /**< Misc counter 1 (g_gameState + 0xCE0). */
-    u16 miscCount2;                /**< Misc counter 2 (g_gameState + 0xCE2). */
+    s32 battlesWon;
+    u16 battlesLost;
+    u16 battlesEscaped;
     char padCE4[0xD23 - 0xCE4];
     u8 varFlags[1];                /**< Variable visibility bitfield (g_gameState + 0xD23). */
 } GameStatsView;
@@ -334,8 +338,8 @@ void func_801E64B0(s32 a0) {
  * @param a1 OT pointer.
  * @return Updated OT pointer from DrawMenuWindow.
  */
-s32 func_801E6514(s32 a0, s32 a1) {
-    s32 ot = a1;
+void *func_801E6514(P_TAG *a0, SPRT *a1) {
+    SPRT *ot = a1;
     u8 *resource;
     s32 tw;
     s32 width;
@@ -383,10 +387,10 @@ s32 func_801E6514(s32 a0, s32 a1) {
  * @param arg1 OT pointer.
  * @return Updated OT pointer from DrawMenuWindow.
  */
-s32 func_801E6668(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+void *func_801E6668(P_TAG *arg0, void *arg1) {
+    void *temp_s0;
     s32 var_a3;
-    s32 var_s1;
+    void *var_s1;
 
     var_s1 = arg1;
     temp_s0 = getDisplayListHead();
@@ -396,10 +400,10 @@ s32 func_801E6668(s32 arg0, s32 arg1) {
     storeGpuPacket(temp_s0);
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.x = 0x18;
-    g_menuDisplayCfg.y = 0x1D;
-    g_menuDisplayCfg.w = 0x150;
-    g_menuDisplayCfg.h = 0xA7;
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 29;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.h = 167;
     var_a3 = D_801EC414 != 0xFFFF;
     if (D_801EC416 != 0xFFFF) {
         var_a3 |= 2;
@@ -421,23 +425,16 @@ s32 func_801E6668(s32 arg0, s32 arg1) {
  * @param a1 OT pointer.
  * @return Updated OT pointer from DrawMenuWindow.
  */
-s32 func_801E6768(s32 a0, s32 a1) {
-    u8 *new_var;
-    s32 ot;
-    s32 disp;
-    if (1) {
-        disp = a0;
-        ot = a1;
-        new_var = D_801E7B10;
-        drawMessageText(disp, 0x24, 0xC, (((s32)new_var) + ot) - ot);
-        g_menuDisplayCfg.iconType = 0;
-        g_menuDisplayCfg.iconSubType = 0;
-        g_menuDisplayCfg.x = 0x18;
-        g_menuDisplayCfg.y = 6;
-    }
-    g_menuDisplayCfg.w = 0xF4;
-    g_menuDisplayCfg.h = 0x16;
-    return DrawMenuWindow(disp, ot, ONE, g_menuTint[MENU_TINT_NORMAL]);
+void *func_801E6768(P_TAG *a0, SPRT *a1) {
+    drawMessageText(a0, 0x24, 0xC, D_801E7B10);
+    g_menuDisplayCfg.iconType = 0;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 6;
+    g_menuDisplayCfg.windowBackgroundRect.w = 244;
+    g_menuDisplayCfg.windowBackgroundRect.h = 22;
+    a1 = DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return a1;
 }
 
 /**
@@ -452,10 +449,10 @@ s32 func_801E6768(s32 a0, s32 a1) {
  * @param a2 OT pointer.
  * @return Updated OT pointer, or a2 if no active display.
  */
-s32 func_801E67F4(s32 a0, s32 a1, s32 a2) {
+void *func_801E67F4(s32 a0, P_TAG *a1, void *a2) {
     s32 state = a0;
-    s32 disp = a1;
-    s32 ot = a2;
+    P_TAG *disp = a1;
+    void *ot = a2;
 
     if (*(s16 *)(state + 0x2A) != 0) {
         func_801F1AFC();
@@ -476,12 +473,6 @@ typedef struct {
     u8 pad;
 } TipsEntry;
 
-typedef struct {
-    u8 flags;
-    u8 unk[0x2C];
-    u8 value2D;
-} TipsState;
-
 extern TipsEntry D_801E6AC0[];
 
 /**
@@ -489,12 +480,12 @@ extern TipsEntry D_801E6AC0[];
  *
  * Iterates D_801E6AC0 until an entry with id 0xFF is found. For each entry,
  * checks bit (id - 0x5C) in the flags returned by func_801F72B4(). If set,
- * calls clearFieldFlag(valueA) and uses valueB as the arg to setFieldFlag;
- * otherwise calls clearFieldFlag(valueB) and uses valueA. After the loop,
- * calls getChocoboWorldPtr() to get a state pointer, and if its flags field has
- * bit 0 set, returns value2D.
+ * calls ClearTutorialUnlockFlag(valueA) and uses valueB as the arg to SetTutorialUnlockFlag;
+ * otherwise calls ClearTutorialUnlockFlag(valueB) and uses valueA. After the loop,
+ * calls GetChocoboWorldData() to get a state pointer, and if its flags field has
+ * bit 0 set, returns bokoAttack.
  *
- * @return value2D from the state struct if flags bit 0 is set; undefined otherwise.
+ * @return bokoAttack from the state struct if flags bit 0 is set; undefined otherwise.
  */
 u8 func_801E688C(void) {
     s32 temp_s4;
@@ -502,7 +493,7 @@ u8 func_801E688C(void) {
     u8 temp_s2;
     int temp_v0;
     u8 var_a0;
-    TipsState *temp_v0_2;
+    ChocoboWorldData *temp_v0_2;
     TipsEntry *var_s3;
 
     var_s3 = D_801E6AC0;
@@ -515,19 +506,19 @@ u8 func_801E688C(void) {
             break;
         }
         if (((unsigned long)temp_s4) & (1 << (temp_v0 - 0x5C))) {
-            clearFieldFlag(temp_s2);
+            ClearTutorialUnlockFlag(temp_s2);
             var_a0 = temp_s1;
         } else {
-            clearFieldFlag(temp_s1);
+            ClearTutorialUnlockFlag(temp_s1);
             var_a0 = temp_s2;
         }
-        setFieldFlag(var_a0);
+        SetTutorialUnlockFlag(var_a0);
         var_s3++;
     }
 
-    temp_v0_2 = getChocoboWorldPtr();
-    if (temp_v0_2->flags & 1) {
-        return temp_v0_2->value2D;
+    temp_v0_2 = GetChocoboWorldData();
+    if (temp_v0_2->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
+        return temp_v0_2->bokoAttack;
     }
 }
 

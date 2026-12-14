@@ -35,9 +35,6 @@ typedef enum {
     STRING_JUNK_SHOP_CANT_REMODEL_YOUR_WEAPON = 78,
 } StringCode;
 
-/** @brief @c iconType value for a window without a header icon. */
-#define ICON_NONE 0
-
 extern WeaponRecipe D_801E9BA0[WEAPON_RECIPE_COUNT]; /**< Junk shop weapon recipes (mwepon.bin content). */
 extern u8 D_801E9D2C[68]; /**< Weapon names (mwepon.msg content). */
 extern u8 D_801EB088[ITEM_PRICE_COUNT]; /**< Item quantities. */
@@ -47,7 +44,7 @@ extern s32 D_801EB2E8; /**< ID of the selected character at the junk shop. */
 
 void func_801E5C08(u32);
 s32 func_801E5D28(void);
-s32 func_801E77EC(s32, s32, s32, s32, s32);
+void *func_801E77EC(s32, void *, void *, s32, s32);
 u8* func_801E7CFC(s32);
 void func_801E7D30(u8*, u8*);
 u32 func_801E7E1C(s32);

@@ -35,7 +35,7 @@ typedef struct {
 
 // same as setTSprtFull but doesn't set code. Probably a FIXME is needed here to fix the functions that are using this
 #define setTSprt(p, dfe, dtd, tpage) \
-    (setlen(p, 5), (p)->drawMode = _get_mode(dfe, dtd, tpage))
+    (setlen(p, 5), (p)->drawMode = getDrawTPage(dfe, dtd, tpage))
 
 #define setTSprtFull(p, dfe, dtd, tpage) (setTSprt(p, dfe, dtd, tpage), (p)->code = 0x64)
 
