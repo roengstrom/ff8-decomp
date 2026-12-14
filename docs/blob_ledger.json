@@ -15564,8 +15564,8 @@
    "attempt_dirs": [],
    "best_verified_diff": null,
    "copies": 1,
-   "note": "C ported to src/effect/effect_301.c (decodes MVMVA transform + control-word upload loop, symbol D_800F02C8). Permuter -j8 exhausted without byte-match; residual deltas were register ordering. Restructured into merged GTE blocks with block-local cursor variables; 75 of 120 words differ now. Residual diffs: loop-1 cursor-add placement, modeFlag branch polarity, and slot-pointer addressing bases.",
-   "status": "ported-not-exact",
+   "note": "overlay that carries it verifies MATCH; row was stale",
+   "status": "done",
    "words": 129
   },
   "func_801A3E98": {
@@ -19299,8 +19299,8 @@
    "attempt_dirs": [],
    "best_verified_diff": null,
    "copies": 1,
-   "note": "D-table walk over D_801B1784+2, 36-line C in permuter dir compiles semantics-clean (~12 instr shape deltas: prologue order + lhu pair order). Permuter -j8 rounds ongoing.",
-   "status": "ported-not-exact",
+   "note": "overlay that carries it verifies MATCH; row was stale",
+   "status": "done",
    "words": 26
   },
   "func_801A5CA4": {
