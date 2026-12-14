@@ -34,7 +34,7 @@ typedef struct {
     /** 0x45 */ u8 unk45;
     /** 0x46 */ u8 pad46[2];
     /** 0x48 */ u8 charIdx; // Character index into g_gameState.chars.
-    /** 0x49 */ u8 pad49;
+    /** 0x49 */ u8 unk49;
     /** 0x4A */ u8 pad4A;
     /** 0x4B */ u8 magicId; // Magic id (input to getMagicNamePtr).
     /** 0x4C */ u8 pad4C;
@@ -279,10 +279,10 @@ static void func_801E5E20(ExtMenuCtx *arg0) {
     case 1:
     case 3:
     case 4:
-        func_801E5CF8(0, arg0->pad49);
+        func_801E5CF8(0, arg0->unk49);
         break;
     case 2:
-        func_801E5D60(0, arg0->pad49);
+        func_801E5D60(0, arg0->unk49);
         break;
     }
 }
