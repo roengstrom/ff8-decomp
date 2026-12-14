@@ -1,4 +1,7 @@
 #include "common.h"
+#include "ability_list.h"
+#include "battle.h"
+#include "btl_anim.h"
 #include "battle_results/number.h"
 #include "menu.h"
 #include "menumain.h"
@@ -10,11 +13,32 @@
 #include "gamestate.h"
 #include "item.h"
 #include "psxsdk/libgte.h"
+#include "ui/text.h"
+
+typedef struct {
+    /** 0x00 */ u16 unk00;
+    /** 0x02 */ u16 unk02;
+    /** 0x04 */ u8 unk04;
+    /** 0x05 */ u8 unk05;
+    /** 0x06 */ u8 unk06;
+    /** 0x07 */ u8 unk07;
+} func_801E59A0_arg1;
 
 extern u8 D_801E8C10[];
 extern u8 D_801E8C20[];
+extern u8 D_801E8D00[];
+extern u8 D_801E8D80[];
 extern u8 D_801E9600[];
 void *func_801E7D88(void *, void *, s32, s32, s32);
+
+static s32 func_801E5880(s32 arg0);
+static u8 *func_801E595C(u8 *arg0);
+static u8 *func_801E59A0(s32 arg0, func_801E59A0_arg1 *arg1);
+static u8 *func_801E5A1C(s32 arg0, func_801E59A0_arg1 *arg1);
+static u8 *func_801E5A88(void);
+static void func_801E5A94(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2);
+static u8 *func_801E5AF8(s32 arg0, func_801E59A0_arg1 *arg1);
+static s32 func_801E5B88(s32 arg0, func_801E59A0_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /**
  * @brief Clear 8 bytes of extension state at D_801E8C10.
@@ -54,55 +78,134 @@ u8 *func_801E5854(s32 a0) {
     return func_801F08D4(1, 2, a0, 0);
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5880);
+static s32 func_801E5880(s32 arg0) {
+    AbilityListEntry entries[22];
+    s32 maxLevel = 0;
+    s32 i;
 
-/**
- * @brief Return GF/summon data address if enabled, else return 0.
- * @param a0 Enable flag (non-zero to load D_801E8D80)
- * @return Address of D_801E8D80 after calling copyString, or 0
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E595C);
+    for (i = 0; i < GF_COUNT; i++) {
+        if (g_gameState.gfs[i].exists & GF_EXISTS) {
+            s32 remaining = func_800369CC(i, entries, 0);
+            AbilityListEntry *entry;
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E59A0);
-
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5A1C);
-
-/**
- * @brief Return pointer to extended menu data area.
- *
- * @return Address of D_801E9600.
- */
-s32 func_801E5A88(void) {
-    return (s32)D_801E9600;
+            for (entry = entries; remaining > 0; remaining--, entry++) {
+                if (entry->slotIndex == arg0 && maxLevel < g_battleChars.gfs[i].level) {
+                    maxLevel = g_battleChars.gfs[i].level;
+                }
+            }
+        }
+    }
+    return maxLevel;
 }
 
-/**
- * @brief Copy extension string data from table to output buffer.
- *
- * Gets the base address from func_801E5A88, adds the offset from *a1,
- * then copies bytes until a sentinel value of 2 is found.
- * Terminates the output by calling copyString.
- *
- * @param a0 Unused
- * @param a1 Pointer to u16 offset into the string table
- * @param a2 Output buffer pointer
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5A94);
+static u8 *func_801E595C(u8 *arg0) {
+    if (arg0 != NULL) {
+        copyString(D_801E8D80, arg0);
+        return D_801E8D80;
+    }
+    return NULL;
+}
 
-/**
- * @brief Filter string data from extension table, removing sentinel bytes.
- *
- * Calls func_801E5A88 to get the base address, adds the u16 offset from *a1,
- * skips past leading sentinel bytes (value 2), then copies non-sentinel,
- * non-zero bytes into D_801E8D00. Returns pointer to D_801E8D00.
- *
- * @param a0 Unused
- * @param a1 Pointer to u16 offset into string table
- * @return Pointer to filtered string in D_801E8D00
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5AF8);
+static u8 *func_801E59A0(s32 arg0, func_801E59A0_arg1 *arg1) {
+    s32 id = arg1->unk05;
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5B88);
+    switch (arg0) {
+    case 2:
+        return getMagicNamePtr(id);
+    case 0:
+    case 1:
+    case 3:
+        return getItemName(id);
+    case 4:
+        return func_80023A54(id);
+    default:
+        return NULL;
+    }
+}
+
+static u8 *func_801E5A1C(s32 arg0, func_801E59A0_arg1 *arg1) {
+    s32 id = arg1->unk07;
+
+    switch (arg0) {
+    case 0:
+    case 2:
+        return getMagicNamePtr(id);
+    case 1:
+    case 3:
+        return getItemName(id);
+    case 4:
+        return getItemName(id);
+    default:
+        return NULL;
+    }
+}
+
+static u8 *func_801E5A88(void) {
+    return D_801E9600;
+}
+
+static void func_801E5A94(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2) {
+    u8 *text = func_801E5A88();
+
+    text += arg1->unk00;
+    while (1) {
+        s32 ch = *text++;
+
+        if (ch == MSG_NEWLINE) {
+            break;
+        }
+        *arg2++ = ch;
+    }
+    copyString(arg2, text);
+}
+
+static u8 *func_801E5AF8(s32 arg0, func_801E59A0_arg1 *arg1) {
+    u8 *buffer = D_801E8D00;
+    u8 *dst = buffer;
+    u8 *text = func_801E5A88();
+
+    text += arg1->unk00;
+    do {
+    } while (*text++ != MSG_NEWLINE);
+
+    while (1) {
+        s32 ch = *text++;
+
+        if (ch == MSG_END) {
+            break;
+        }
+        if (ch != MSG_NEWLINE) {
+            *dst++ = ch;
+        }
+    }
+    *dst = MSG_END;
+    return buffer;
+}
+
+static s32 func_801E5B88(s32 arg0, func_801E59A0_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    func_801E59A0_arg1 *entry = arg1;
+    s32 id = arg3;
+    s32 result = 0;
+    s32 i;
+
+    if (arg0 == 4) {
+        id--;
+    }
+    for (i = 0; i < arg2; i++, entry++) {
+        if (entry->unk05 != id) {
+            continue;
+        }
+        if (arg5 < entry->unk04) {
+            result = 0;
+        } else if (arg4 < entry->unk06) {
+            result = -(i + 1);
+        } else {
+            result = i + 1;
+        }
+        break;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5C08);
 
