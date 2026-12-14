@@ -44620,8 +44620,8 @@
    "note": "instruction-identical; src already carries matching C body"
   },
   "func_801A7BF4": {
-   "status": "blocked",
-   "note": "seed instruction-identical (43 ops) but D_801D82xx data has no definition in any binary; cannot land in src until symbol ownership resolved"
+   "status": "done",
+   "note": "the D_801D82xx copy is effect_331's; its src already carries the matching body with alias globals. effect_263's same-named function is the D_801EAAAC one and matches too."
   }
  },
  "final_state": {
