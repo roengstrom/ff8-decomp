@@ -36,7 +36,7 @@ typedef struct {
     /** 0x48 */ u8 charIdx; // Character index into g_gameState.chars.
     /** 0x49 */ u8 pad49;
     /** 0x4A */ u8 pad4A;
-    /** 0x4B */ u8 magicId;
+    /** 0x4B */ u8 magicId; // Magic id (input to getMagicNamePtr).
     /** 0x4C */ u8 pad4C;
     /** 0x4D */ u8 unk4D;
     /** 0x4E */ u8 unk4E;
