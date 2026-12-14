@@ -5,19 +5,19 @@
 
 extern u8 D_800EF72C[];
 extern u8 D_800F05C8[];
-extern u8 D_800F0290[];
+extern s16 D_800F0290[];
 extern u8 D_800F02F8[];
 extern u8 D_800F0308[];
 extern u8 D_800F0408[];
 extern u8 D_800F0578[];
-extern u8 D_800F082C[];
-extern u8 D_800F085C[];
+extern s32 D_800F082C;
+extern s32 D_800F085C;
 extern u8 D_800F0830[];
 extern u8 D_800F1668[];
 extern u8 D_800E3DA8[];
 extern u8 D_800F05F0[];
-extern u8 D_800F0854[];
-extern u8 D_80170000[];
+extern u16 D_800F0854;
+extern s32 D_80170000[];
 
 void func_800B5B48(void);
 void func_800B8314(void);
@@ -302,11 +302,12 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6C98);
  * @param a0 Compressed value with bit 12 as format flag.
  * @return Decoded signed 16-bit value.
  */
-s16 func_800B6D88(s32 a0) {
-    if (a0 & 0x1000) {
-        return *(s16 *)(D_800F0290 + (a0 & 0xFFF) * 2);
+s16 func_800B6D88(u32 arg0) {
+    if (arg0 & 0x1000) {
+        return D_800F0290[arg0 % 4096];
     }
-    return (s16)a0;
+    
+    return arg0;
 }
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B6DBC);
@@ -648,21 +649,19 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object10", func_800B9078);
  * @note The colour stores are volatile: without it the three bytes are merged
  *       into one halfword and a byte.
  */
-void func_800B9114(s32 a0) {
-    BattleTint *tint;
-    s32 i = 0;
-    tint = D_800EF738;
-    for (; i < 4; i++) {
-        *(volatile u8 *)&tint->r = 0;
-        *(volatile u8 *)&tint->g = 0;
-        *(volatile u8 *)&tint->b = 0;
-        tint++;
+void func_800B9114(s32 arg0) {
+    u16 *result;
+    s32 i;
+    
+    for (i = 0; i < 4; i++) {
+        D_800EF738[i].r = 0;
+        D_800EF738[i].g = 0;
+        D_800EF738[i].b = 0;
     }
-    {
-        u8 *result = func_800B2C58(func_800B9078);
-        *(u16 *)(result + 0xC) = 0;
-        *(u16 *)(result + 0xE) = a0;
-    }
+    
+    result = (u16*) func_800B2C58(func_800B9078);
+    result[6] = 0;
+    result[7] = arg0;
 }
 
 /**
@@ -673,11 +672,12 @@ void func_800B9114(s32 a0) {
  *
  * @param a0 Pointer (the word at a0-4 is the frame count).
  */
-void func_800B9174(u8 *a0) {
-    s32 val = *(s32 *)(a0 - 4);
-    if (*(u16 *)D_800F0854 < val) {
-        *(u16 *)D_800F0854 = val;
-        *(s32 *)D_800F085C = (s32)D_80170000 - *(u16 *)D_800F0854 * 8;
+void func_800B9174(s32 *a0) {
+    s32 val = *(a0 - 1);
+    
+    if (D_800F0854 < val) {
+        D_800F0854 = val;
+        D_800F085C = (s32) D_80170000 - (D_800F0854 * 8);
     }
 }
 
@@ -687,7 +687,7 @@ void func_800B9174(u8 *a0) {
  * @param size Byte count to align.
  */
 void func_800B91B4(s32 size) {
-    *(s32 *)D_800F082C = (size + 3) & ~3;
+    D_800F082C = (size + 3) & ~3;
 }
 
 /**
@@ -696,7 +696,7 @@ void func_800B91B4(s32 size) {
  * @return D_800F085C - D_800F082C.
  */
 s32 func_800B91CC(void) {
-    return *(s32 *)D_800F085C - *(s32 *)D_800F082C;
+    return D_800F085C - D_800F082C;
 }
 
 /**
