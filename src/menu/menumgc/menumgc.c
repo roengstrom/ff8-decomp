@@ -2667,10 +2667,10 @@ void func_801EBBE4(MagicMenuCtx *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4)
     g_menuDisplayCfg.iconType = 0x4F;
     g_menuDisplayCfg.iconSubType = 0;
     temp = arg4;
-    g_menuDisplayCfg.x = arg3;
-    g_menuDisplayCfg.y = temp;
-    g_menuDisplayCfg.w = arg0->promptWidth;
-    g_menuDisplayCfg.h = 0x33;
+    g_menuDisplayCfg.windowBackgroundRect.x = arg3;
+    g_menuDisplayCfg.windowBackgroundRect.y = temp;
+    g_menuDisplayCfg.windowBackgroundRect.w = arg0->promptWidth;
+    g_menuDisplayCfg.windowBackgroundRect.h = 0x33;
     DrawMenuWindow(ot, p3, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
 }
 
