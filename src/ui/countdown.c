@@ -2,7 +2,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
 #include "battle_anim.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "gamestate.h"
 #include "numstr.h"
 #include "ui/countdown.h"

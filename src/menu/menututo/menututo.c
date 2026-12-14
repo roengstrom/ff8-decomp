@@ -1,6 +1,6 @@
 #include "common.h"
 #include "battle_results/number.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "gamestate.h"
 #include "overlay.h"
 #include "menu.h"

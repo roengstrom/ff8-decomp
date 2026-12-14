@@ -1,5 +1,5 @@
 #include "snd_sfx.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "character.h"
 #include "common.h"
 #include "game.h"

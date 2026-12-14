@@ -1,5 +1,5 @@
 #include "common.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "menu.h"
 #include "psxsdk/libc.h"
 #include "psxsdk/libetc.h"

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "gamestate.h"
 #include "ui/countdown.h"
-#include "input/vibration.h"
+#include "peripherals/vibration.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
 #include "psxsdk/libetc.h"
@@ -19,8 +19,8 @@
 #include "world/we_object10.h"
 #include "world/we_object13.h"
 #include "main.h"
-#include "input/gamepad.h"
-#include "btl_anim.h"
+#include "peripherals/gamepad.h"
+#include "ui/display.h"
 
 #define SP_SAVE_SCRATCH(slot)                                                  \
     asm volatile("addu  $t0, %0, $zero\n\t"                                    \

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ability_list.h"
 #include "battle.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "battle_results/number.h"
 #include "menu.h"
 #include "menumain.h"

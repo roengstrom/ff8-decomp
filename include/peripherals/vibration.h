@@ -1,5 +1,5 @@
-#ifndef INPUT_VIBRATION_H
-#define INPUT_VIBRATION_H
+#ifndef PERIPHERALS_VIBRATION_H
+#define PERIPHERALS_VIBRATION_H
 
 #include "common.h"
 

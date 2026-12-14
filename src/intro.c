@@ -6,7 +6,7 @@
 #include "cd.h"
 #include "cdrom.h"
 #include "snd_init.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libcd.h"

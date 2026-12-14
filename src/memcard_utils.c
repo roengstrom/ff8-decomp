@@ -1,5 +1,5 @@
 #include "common.h"
-#include "memcard.h"
+#include "memcard_utils.h"
 
 extern u8 g_gameVersion;
 

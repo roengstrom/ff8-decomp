@@ -6,7 +6,7 @@
 #include "psxsdk/r3000.h"
 #include "battle.h"
 #include "field_init.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 
 enum {
     CONTROLLER_PORT_1 = 0x00,

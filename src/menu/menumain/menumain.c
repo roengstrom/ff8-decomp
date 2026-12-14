@@ -1,6 +1,6 @@
 #include "battle_results/draw.h"
 #include "common.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_tint.h"

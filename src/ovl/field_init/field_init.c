@@ -7,7 +7,7 @@
 #include "gamestate.h"
 #include "field_init.h"
 #include "field_init_font.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "psxsdk/libapi.h"
 #include "psxsdk/libmcx.h"
 #include "imgtoc.h"

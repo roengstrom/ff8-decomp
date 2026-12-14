@@ -1,8 +1,8 @@
 #include "common.h"
 #include "battle_anim.h"
-#include "btl_anim.h"
-#include "input/gamepad.h"
-#include "input/vibration.h"
+#include "ui/display.h"
+#include "peripherals/gamepad.h"
+#include "peripherals/vibration.h"
 
 /* --- Private types --- */
 

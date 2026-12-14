@@ -6,14 +6,14 @@
 #include "sound.h"
 #include "snd_init.h"
 #include "snd_sfx.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "psxsdk/libc.h"
 #include "psxsdk/libgpu.h"
 #include "battle.h"
 #include "ui/window.h"
 #include "battle_anim.h"
 #include "menu_tint.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "ui/icon.h"
 #include "tripletriad/be_object1.h"
 #include "tripletriad/be_object1b.h"
@@ -29,7 +29,7 @@
 /** @brief @c DialogConfig.flags: the rect's x/y is the box's center, not its corner. */
 #define DIALOG_CONFIG_CENTER_BOX 0x04
 
-/* s32 view: input/button_remap.h's u16 (u16) makes the caller mask the argument and result. */
+/* s32 view: peripherals/button_remap.h's u16 (u16) makes the caller mask the argument and result. */
 // TODO: Drop this and include the prototype from the owner.
 extern s32 applyButtonRemapTranslation(s32 arg);
 
@@ -1716,13 +1716,12 @@ void *func_800A42D0(void *otBase, void *pkt)
  * @brief Apply func_800A42D0 with VSync lock/unlock.
  *
  * @param a0 Parameter passed through to func_800A42D0.
- * @return Result of storeGpuPacket (VSync unlock).
  */
-s32 func_800A443C(s32 a0) {
+void func_800A443C(s32 a0) {
     s32 saved = a0;
     void *lock = getDisplayListHead();
     void *result = func_800A42D0((void *)saved, lock);
-    return storeGpuPacket(result);
+    storeGpuPacket(result);
 }
 
 /**

@@ -1,5 +1,5 @@
-#ifndef MEMCARD_H
-#define MEMCARD_H
+#ifndef MEMCARD_UTILS_H
+#define MEMCARD_UTILS_H
 
 #include "common.h"
 

@@ -1,5 +1,5 @@
-#ifndef INPUT_GAMEPAD_H
-#define INPUT_GAMEPAD_H
+#ifndef PERIPHERALS_GAMEPAD_H
+#define PERIPHERALS_GAMEPAD_H
 
 #include "common.h"
 #include "psxsdk/libgpu.h"
@@ -64,4 +64,4 @@ void InitGamePadSystem(void);
 void SetMouseBounds(RECT *rect);
 void SetMousePosition(s32 idx, s16 x, s16 y);
 
-#endif /* INPUT_GAMEPAD_H */
+#endif /* PERIPHERALS_GAMEPAD_H */

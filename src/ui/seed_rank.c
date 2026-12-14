@@ -2,7 +2,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
 #include "battle_anim.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "numstr.h"
 #include "ui/icon.h"
 #include "ui/seed_rank.h"
