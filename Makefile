@@ -238,7 +238,7 @@ MKPSXISO_DIR := tools/mkpsxiso
 
 # Build mkpsxiso/dumpsxiso (configures on first run)
 mkpsxiso:
-	cd $(MKPSXISO_DIR) && { [ -f build/CMakeCache.txt ] || cmake --preset release; } && cmake --build --preset release
+	cd $(MKPSXISO_DIR) && ( [ -f build/Release/mkpsxiso ] || ( { [ -f build/CMakeCache.txt ] || cmake --preset release; } && cmake --build --preset release ) )
 
 extract:
 	$(PYTHON) tools/extract/extractdisc.py
