@@ -19747,8 +19747,8 @@
    "attempt_dirs": [],
    "best_verified_diff": null,
    "copies": 1,
-   "note": "",
-   "status": "queued",
+   "note": "seed ported with GTE __asm__ volatile block; 81/83 op diffs; permuter running",
+   "status": "attempted",
    "words": 119
   },
   "func_801A6110": {
@@ -23423,8 +23423,8 @@
    "attempt_dirs": [],
    "best_verified_diff": null,
    "copies": 1,
-   "note": "",
-   "status": "queued",
+   "note": "seed ported: byte-table scan loop, fp dispatch via D_801AF0E4[idx*4]; permuter running",
+   "status": "attempted",
    "words": 110
   },
   "func_801A7A2C": {
