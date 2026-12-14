@@ -9516,8 +9516,8 @@
    "attempt_dirs": [],
    "best_verified_diff": 0,
    "copies": 1,
-   "note": "Audited against built objects: word-exact vs expected across effect_075, effect_211, effect_256, effect_264, effect_018, effect_269\u2026 (6-copy row). C source holds no raw .word blob.",
-   "status": "already-c",
+   "note": "seed ported; GAS lacks mvmva mnemonic so .word 0x1200484A used; permuter running",
+   "status": "attempted",
    "words": 320
   },
   "func_801A0E64": {
@@ -44614,6 +44614,14 @@
    "note": "",
    "status": "queued",
    "words": 586
+  },
+  "func_801A7094": {
+   "status": "done",
+   "note": "instruction-identical; src already carries matching C body"
+  },
+  "func_801A7BF4": {
+   "status": "blocked",
+   "note": "seed instruction-identical (43 ops) but D_801D82xx data has no definition in any binary; cannot land in src until symbol ownership resolved"
   }
  },
  "final_state": {
