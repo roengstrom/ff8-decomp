@@ -210,3 +210,5 @@ g_currentPageCardTable = 0x801E7870; // size:0xF4
 * You must understand the code you commit. If you can't explain what a change does and why, it isn't ready to be committed.
 
 * Run `make full` to verify that the whole pipeline still builds and that the code matches before creating a pull request.
+
+* Keep pull requests small. Strive for fewer than 400 changed lines of code per pull request.

@@ -209,7 +209,13 @@ only for comments that span several lines. A struct field's offset goes in front
 
 ## Git
 
-- One topic per PR, kept small.
+- One topic per PR, kept small. The target is fewer than 400 changed lines of code.
+- The target is not a hard limit. A larger PR is fine when the kind of change makes it large,
+  for example a rename that touches many places.
+- Keep an eye on the size while you work: `git diff --shortstat main...` counts the lines the
+  branch's commits change. When the work is growing past the target and it isn't that kind of
+  change, tell the person you're working with and suggest splitting it into stacked branches,
+  one PR each.
 - Commit messages: a short subject in the imperative ("Decompile the gamestate sprite
   drawers"), and at most a sentence or two of body. No match statuses etc.
 - No AI attribution: no `Co-Authored-By` trailer naming an AI, no "Generated with" line in a
