@@ -210,3 +210,11 @@ g_currentPageCardTable = 0x801E7870; // size:0xF4
 * You must understand the code you commit. If you can't explain what a change does and why, it isn't ready to be committed.
 
 * Run `make full` to verify that the whole pipeline still builds and that the code matches before creating a pull request.
+
+* Keep pull requests small. Strive for fewer than 400 changed lines of code per pull request. This is a guideline and may of course be exceeded when it's reasonable. For example if you rename a symbol and it touches a lot of code or when a decomped function is larger than 400 lines of code and you want to add it to the project.
+
+## AI usage
+
+* We accept using AI as a tool when working in this project but we don't accept AI slop. You may use AI to help out with the decompilation of a function or help with debugging and/or understanding the code. But you, the human, is the author and you should be able to answer for your contribution. This project is by humans, for humans.
+
+* When you use an AI agent, don't override [AGENTS.md](AGENTS.md) with your own instructions. Have the agent follow the rules.
