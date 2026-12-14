@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gamestate.h"
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
@@ -40,6 +41,19 @@ typedef struct {
     /** 0x2E */ u8 flag_2E;
 } CfgContext;
 
+typedef struct {
+    /** 0x00 */ u16 unk00;
+    /** 0x02 */ u16 unk02;
+    /** 0x04 */ u16 unk04;
+    /** 0x06 */ u16 unk06;
+    /** 0x08 */ u16 unk08;
+    /** 0x0A */ u16 unk0A;
+    /** 0x0C */ void (*unk0C)();
+} func_801E6E58_entry;
+
+extern func_801E6E58_entry D_801E6FD4[];
+extern u16 D_801E70EC;
+
 /** Terminator id closing the config option table. */
 #define CFG_ENTRY_END 0xFF
 
@@ -47,7 +61,7 @@ typedef struct {
 extern CfgEntry D_801E7094[];
 
 /* All file-local; the overlay is a single translation unit and only
-   func_801E5800 is reached from outside it. */
+   func_801E5800 and func_801E6E58 are reached from outside it. */
 static s32  func_801E5820(CfgContext *arg0);
 static void func_801E587C(CfgContext *cfg);
 static void func_801E58EC(s32 a0, s32 a1);
@@ -61,6 +75,8 @@ static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2);
 
+// The C compiler cannot see the definitions supplied by INCLUDE_ASM.
+void func_801E59F8(CfgContext *arg0);
 void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 void *func_801E698C(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 
@@ -320,4 +336,38 @@ static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2) {
     return arg2;
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6E58);
+void func_801E6E58(s32 arg0) {
+    CfgContext *ctx;
+    s32 kind;
+    const void *config;
+    func_801E6E58_entry *entry;
+
+    ctx = func_801F179C(func_801E59F8, func_801E6D34);
+    config = &g_gameState.config;
+    D_801E70EC = 0;
+    func_801F0948(0);
+    while (1) {
+        entry = &D_801E6FD4[D_801E70EC];
+        if (entry->unk00 == 0xFFFF) {
+            break;
+        }
+        kind = entry->unk06;
+        if (kind < 6) {
+            if (kind >= 3) {
+                // For these entries, unk08 is a byte offset into GameConfig.
+                const u8 *bytes = config;
+
+                entry->unk0A = (4 - bytes[entry->unk08]) * 1024;
+            }
+        }
+        D_801E70EC++;
+    }
+    if (ctx != NULL) {
+        func_801E587C(ctx);
+        ctx->unk24 = 0;
+        ctx->unk26 = ONE;
+        ctx->unk29 = 0;
+        ctx->unk2B = func_801E5820(ctx);
+        func_801E59F8(ctx);
+    }
+}
