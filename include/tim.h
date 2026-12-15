@@ -19,6 +19,8 @@ typedef struct {
     u32 data[1]; /**< 0x0C: section data, as the words LoadImage takes. */
 } TimSection;
 
+#define nextTimSection(section) ((TimSection *)((u8 *)(section) + (section)->len))
+
 /**
  * @brief PS1 standard TIM image file header.
  *

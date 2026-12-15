@@ -119,7 +119,7 @@ void func_8002C3AC(NameFont *font, s32 useTimPosition) {
     p = (u8 *)font + font->timOffset;
     tim = (Tim *)p;
     clut = &tim->clut;
-    pixels = (TimSection *)((u8 *)clut + tim->clut.len);
+    pixels = nextTimSection(clut);
     pixRect = pixels->rect;
     /* p is reused for the widths: a pointer of its own takes other registers */
     p = (u8 *)font;

@@ -85,7 +85,7 @@ static void LoadWm2FieldTable(void);
 static void InitSoundEngine(void);
 static void LoadBootOverlay(void);
 static void LoadSystemFont(void);
-static void InitGamePadsAndMemoryCards(void);
+static void InitEngine(void);
 static void InitSystemData(void);
 static void LoadDiscTableOfContents(void);
 static void PrepareFadePass(s32 step);
@@ -268,10 +268,10 @@ static void LoadSystemFont(void) {
     while (DrawSync(1));
 }
 
-static void InitGamePadsAndMemoryCards(void) {
+static void InitEngine(void) {
     LoadBootOverlay();
     func_80098390();
-    initBattleDisplay();
+    InitGamePadsAndMemoryCards();
 }
 
 static void InitSystemData(void) {
@@ -283,7 +283,7 @@ static void InitSystemData(void) {
     LoadDataFromDisc(g_systemFileDescs[1].sector, g_systemFileDescs[1].size, SCRATCH_PTR, NULL);
     while (UpdateCdRead() != CD_READ_IDLE);
 
-    loadBattleTimImage(SCRATCH_ADDR);
+    UploadIconsToVram(SCRATCH_PTR);
 
     // sfx_003.akao - chocobo world song played in the save menu
     LoadDataFromDisc(g_systemFileDescs[3].sector, g_systemFileDescs[3].size, NAME_DICTIONARY_PTR, NULL);
@@ -387,7 +387,7 @@ void ff8main(void) {
     InitSoundEngine();
     LoadBootOverlay();
     BootMain();
-    InitGamePadsAndMemoryCards();
+    InitEngine();
     LoadWm2FieldTable();
     while (1) {
         LoadIntroOverlay();

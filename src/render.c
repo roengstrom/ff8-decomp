@@ -48,8 +48,6 @@ s32 findNthSetBit(s32 a0, s32 a1) {
 
 
 extern u8 D_80085138;
-extern s32 D_80083798;
-extern s32 D_8008379C;
 
 /**
  * @brief Finds the bit position in @p a0 of the @p a1-th set bit (0-indexed).
@@ -114,28 +112,23 @@ s32 func_80035B70(s32 arg0, s32 arg1) {
 }
 
 
-/** @brief Stores a word to global D_80083798. */
-void setVsyncCallback(s32 a0) {
-    D_80083798 = a0;
+/** @brief Install @p callback as the hook that silences the scene's sound. */
+void setVsyncCallback(SoundCallback callback) {
+    g_engine.silenceSoundCallback = callback;
 }
 
 
-/** @brief Stores a word to global D_8008379C. */
-void setDrawCallback(s32 a0) {
-    D_8008379C = a0;
+/** @brief Install @p callback as the hook that brings the scene's sound back. */
+void setDrawCallback(SoundCallback callback) {
+    g_engine.restoreSoundCallback = callback;
 }
 
 
-/**
- * @brief Dispatch a VSync callback or execute default VSync actions.
- *
- * If D_80083798 is non-NULL, calls it as a function pointer. Otherwise,
- * calls sndEnableReverb with parameters 1 and 3 sequentially.
- */
+/** @brief Silence the scene's sound: call silenceSoundCallback, or pause the music and the stream when none is set. */
 void dispatchVsyncCallback(void) {
-    void (*fp)(void) = (void (*)(void))D_80083798;
-    if (fp != 0) {
-        fp();
+    SoundCallback callback = g_engine.silenceSoundCallback;
+    if (callback != NULL) {
+        callback();
     } else {
         sndEnableReverb(1);
         sndEnableReverb(3);
@@ -143,16 +136,11 @@ void dispatchVsyncCallback(void) {
 }
 
 
-/**
- * @brief Dispatch a draw callback or execute default draw actions.
- *
- * If D_8008379C is non-NULL, calls it as a function pointer. Otherwise,
- * calls sndDisableReverb with parameters 3 and 1 sequentially.
- */
+/** @brief Restore the scene's sound: call restoreSoundCallback, or resume the music and the stream when none is set. */
 void dispatchDrawCallback(void) {
-    void (*fp)(void) = (void (*)(void))D_8008379C;
-    if (fp != 0) {
-        fp();
+    SoundCallback callback = g_engine.restoreSoundCallback;
+    if (callback != NULL) {
+        callback();
     } else {
         sndDisableReverb(3);
         sndDisableReverb(1);

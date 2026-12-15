@@ -2,6 +2,7 @@
 #include "memlayout.h"
 #include "cd.h"
 #include "battle.h"
+#include "peripherals/memcard.h"
 #include "main.h"
 #include "gf.h"
 #include "gamestate.h"
@@ -89,7 +90,7 @@ void func_800980B0(void) {
 void func_800980D0(void) {
     s32 i, j;
 
-    setCardFlag(-1);
+    SetLastMemoryCardResult(MEMORY_CARD_STATUS_NOT_READY);
     func_8004D8C4(0);
     func_8004D930();
     _bu_init();
@@ -118,7 +119,7 @@ void func_800980D0(void) {
 
     for (j = 0; j < 4; j++) {
         for (i = 0; i < 2; i++) {
-            s32 id = packCardId(i, j);
+            s32 id = PackMemoryCardChannel(i, j);
             markCardBusy(id);
             setCardStatusSecondary(id, 0);
         }

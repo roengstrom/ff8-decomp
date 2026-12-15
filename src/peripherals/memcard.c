@@ -1,5 +1,6 @@
 #include "common.h"
 #include "psxsdk/libpad.h"
+#include "psxsdk/libetc.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libmcx.h"
 #include "battle.h"
@@ -11,42 +12,43 @@
 #include "psxsdk/libapi.h"
 #include "psxsdk/kernel.h"
 
-
-void callCdTick(void);
+static void ShutdownPeripherals(void);
+static void StoreIconGrays(u16 *clut);
+static void SetPocketStationExecFlag(int port, int block, int exec);
+static int SyncPocketStation(int mode, long *cmds, long *result);
+static void CopyString2(u8 *dst, u8 *src);
+static void AppendString2(u8 *dst, u8 *src);
+static void CopyBytes2(u8 *src, u8 *dst, s32 numBytes);
+static void WaitVSync(s32 mode);
+static void WaitForMemoryCardPort(s32 chan);
+static void ShutdownPocketStation(void);
 void shutdownCardSubsystem(void);
 void initBattleSubsystems(void);
 
 extern CardDataBlock g_cardData;
-extern s8 g_cardFlag; /**< D_80082FD4: Memory card operation status flag. */
+extern s8 g_lastMemoryCardResult;
 extern u8 g_paletteIndices[];
 
-void initBattleDisplay(void) {
+void InitGamePadsAndMemoryCards(void) {
     func_800982D8();
     func_800980D0();
     InitGamePadSystem();
-    g_engine.field6FC = 0;
-    g_engine.field9C2 = 0x4611;
-    g_engine.field9C8 = 0;
-    g_engine.field9CC = 0;
+    g_engine.nameDictionary = 0;
+    g_engine.menuRandomSeed = 0x4611;
+    g_engine.silenceSoundCallback = NULL;
+    g_engine.restoreSoundCallback = NULL;
 }
 
-
-/** @brief Calls initBattleSubsystems, callCdTick, and shutdownCardSubsystem in sequence. */
-void shutdownAnimSubsystem(void) {
+static void ShutdownPeripherals(void) {
     initBattleSubsystems();
-    callCdTick();
+    ShutdownPocketStation();
     shutdownCardSubsystem();
 }
 
-
 /**
- * @brief Convert 3 RGB555 CLUT entries to RGB888 palette colors.
- * @param clut Pointer to RGB555 color lookup table.
- *
- * Reads entries at indices g_paletteIndices[0..2] (3, 5, 6), converts from
- * RGB555 to RGB888 with bit extension, and stores as 0x40BBGGRR.
+ * @brief Look at icon.tim and store three shades of grey from its .tim palette.
  */
-void convertClutPalette(u16 *clut) {
+static void StoreIconGrays(u16 *clut) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
@@ -58,9 +60,15 @@ void convertClutPalette(u16 *clut) {
         g &= 0xF8;
         b &= 0xF8;
 
-        if (r) r |= 7;
-        if (g) g |= 7;
-        if (b) b |= 7;
+        if (r) {
+            r |= 7;
+        }
+        if (g) {
+            g |= 7;
+        }
+        if (b) {
+            b |= 7;
+        }
 
         g &= 0xFF;
         b &= 0xFF;
@@ -68,117 +76,81 @@ void convertClutPalette(u16 *clut) {
     }
 }
 
-
-/**
- * @brief Load a TIM image (CLUT + pixels) into VRAM, preserving a region.
- * @param data TIM image with CLUT and pixel sections.
- */
-void loadBattleTimImage(Tim *data) {
+void UploadIconsToVram(Tim *iconTim) {
     RECT rect;
-    u8 storeBuf[0x100];
+    u32 savedArea[16 * 8 / 2];
 
-    TimSection *clut = &data->clut;
-    TimSection *pixels = (TimSection *)((u8 *)clut + clut->len);
+    TimSection *clut = &iconTim->clut;
+    TimSection *pixels = nextTimSection(clut);
     rect = pixels->rect;
-    rect.x = 0x380;
-    rect.y = 0x100;
+    rect.x = ICON_TPAGE_X;
+    rect.y = ICON_TPAGE_Y;
     LoadImage(&rect, pixels->data);
     DrawSync(0);
 
-    rect.x = 0x110;
-    rect.y = 0xE8;
-    rect.w = 0x10;
-    rect.h = 0x8;
-    StoreImage(&rect, storeBuf);
+    setRECT(&rect, 272, 232, 16, 8);
+    StoreImage(&rect, savedArea);
     DrawSync(0);
 
     rect = clut->rect;
-    rect.x = 0x100;
-    rect.y = 0xE0;
-    convertClutPalette((u16 *)clut->data); /* the CLUT's 16-bit colours */
+    rect.x = ICON_CLUT_X;
+    rect.y = ICON_CLUT_Y;
+    StoreIconGrays((u16 *)clut->data); // the CLUT's 16-bit colours
     LoadImage(&rect, clut->data);
     DrawSync(0);
 
-    rect.x = 0x110;
-    rect.y = 0xE8;
-    rect.w = 0x10;
-    rect.h = 0x8;
-    LoadImage(&rect, storeBuf);
+    setRECT(&rect, 272, 232, 16, 8);
+    LoadImage(&rect, savedArea);
     DrawSync(0);
 }
 
-
-/** @brief Wrapper that calls McxExecFlag. */
-void callSfxInit(int port, int block, int exec) {
+static void SetPocketStationExecFlag(int port, int block, int exec) {
     McxExecFlag(port, block, exec);
 }
 
-
-/** @brief Wrapper that calls McxSync. */
-int callSfxUpdate(int mode, long *cmds, long *result) {
+static int SyncPocketStation(int mode, long *cmds, long *result) {
     return McxSync(mode, cmds, result);
 }
 
-
-void callCdTick(void) {
+static void ShutdownPocketStation(void) {
     McxStopCom();
 }
 
-
-/**
- * @brief Copy a null-terminated string from src to dst (strcpy implementation).
- * @param dst Destination buffer.
- * @param src Source null-terminated string.
- */
-void btlStrcpy(u8 *dst, u8 *src) {
-    s32 c;
-    do {
-        c = *src++;
-        *dst++ = c;
-    } while (c != 0);
+static void CopyString2(u8 *dst, u8 *src) {
+    while ((*dst++ = *src++) != 0);
 }
 
-
-/**
- * @brief Append a null-terminated string to dst (strcat implementation).
- * @param dst Destination buffer containing an existing null-terminated string.
- * @param src Source null-terminated string to append.
- */
-void btlStrcat(u8 *dst, u8 *src) {
-    do { } while (*dst++);
-    btlStrcpy(dst - 1, src);
+static void AppendString2(u8 *dst, u8 *src) {
+    while (*dst++);
+    CopyString2(dst - 1, src);
 }
 
-
-/**
- * @brief Copy a block of bytes from src to dst (memcpy implementation).
- * @param src Source buffer.
- * @param dst Destination buffer.
- * @param numBytes Number of bytes to copy.
- */
-void btlMemcpy(u8 *src, u8 *dst, s32 numBytes) {
+static void CopyBytes2(u8 *src, u8 *dst, s32 numBytes) {
     while (numBytes > 0) {
         *dst++ = *src++;
         numBytes--;
     }
 }
 
-
 /**
  * @brief Wait for vertical sync (VSync wrapper).
- * @param mode VSync mode parameter (passed to VSync).
+ * @param mode Passed to VSync:
+ *        0 waits for the next vertical blank.
+ *        1 waits for nothing and returns the time since the last VSync(1) or VSync(n), in horizontal blanks.
+ *        n > 1 waits until n vertical blanks have passed since the last VSync(1) or VSync(n).
+ *        A negative value waits for nothing and returns the number of vertical blanks since boot.
  */
-void waitVSync(s32 mode) { VSync(); }
-
+static void WaitVSync(s32 mode) {
+    VSync(mode);
+}
 
 /**
  * @brief Set the memory card operation flag.
- * @param val Value to store in g_cardFlag.
+ * @param val Value to store in g_lastMemoryCardResult.
  */
-void setCardFlag(s8 val) {
-    g_cardFlag = val;
+void SetLastMemoryCardResult(s8 val) {
+    g_lastMemoryCardResult = val;
 }
-
 
 /**
  * @brief Encode a memory card port and slot into a single byte.
@@ -186,39 +158,36 @@ void setCardFlag(s8 val) {
  * @param slot Memory card slot number (reduced mod 4: 0-3).
  * @return Packed value: (port << 4) | slot.
  */
-s32 packCardId(s32 port, s32 slot) {
+s32 PackMemoryCardChannel(s32 port, s32 slot) {
     slot %= 4;
     port %= 2;
     return (port << 4) | slot;
 }
 
-
 /**
  * @brief Extract the memory card port number from a packed card identifier.
- * @param id Packed card identifier (port in bit 4).
+ * @param chan Packed card identifier (port in bit 4).
  * @return Port number (0 or 1).
  */
-s32 getCardPort(s32 id) {
-    return (id >> 4) % 2;
+s32 GetMemoryCardChannelPort(s32 chan) {
+    return (chan >> 4) % 2;
 }
-
 
 /**
  * @brief Extract the memory card slot number from a packed card identifier.
- * @param id Packed card identifier (slot in lower 2 bits).
+ * @param chan Packed card identifier (slot in lower 2 bits).
  * @return Slot number (0-3).
  */
-s32 getCardSlot(s32 id) {
-    return id % 4;
+s32 GetMemoryCardChannelSlot(s32 chan) {
+    return chan % 4;
 }
-
 
 /**
  * @brief Wait for a memory card operation to complete on the specified port.
- * @param id Packed card identifier; port is extracted via getCardPort.
+ * @param chan Packed card identifier; port is extracted via GetMemoryCardChannelPort.
  */
-void waitCardReady(s32 id) {
-    _card_wait(getCardPort(id));
+static void WaitForMemoryCardPort(s32 chan) {
+    _card_wait(GetMemoryCardChannelPort(chan));
 }
 
 
@@ -256,7 +225,7 @@ s32 waitCardEvent(void) {
     for (i = 0; i < 0xB4; i++) {
         result = pollCardEvents();
         if (result != -1) return result;
-        waitVSync(0);
+        WaitVSync(0);
     }
     return 2;
 }
@@ -307,8 +276,8 @@ s32 busyWaitCardEvent(void) {
  */
 s32 getCardStatus(s32 cardId) {
     CardDataBlock *blk = &g_cardData;
-    s32 port = getCardPort(cardId);
-    s32 slot = getCardSlot(cardId);
+    s32 port = GetMemoryCardChannelPort(cardId);
+    s32 slot = GetMemoryCardChannelSlot(cardId);
     return blk->status[port][slot];
 }
 
@@ -320,8 +289,8 @@ s32 getCardStatus(s32 cardId) {
  */
 void setCardStatus(s32 cardId, u8 val) {
     CardDataBlock *blk = &g_cardData;
-    s32 port = getCardPort(cardId);
-    s32 slot = getCardSlot(cardId);
+    s32 port = GetMemoryCardChannelPort(cardId);
+    s32 slot = GetMemoryCardChannelSlot(cardId);
     blk->status[port][slot] = val;
 }
 
@@ -333,8 +302,8 @@ void setCardStatus(s32 cardId, u8 val) {
  */
 void setCardStatusSecondary(s32 cardId, u8 val) {
     CardDataBlock *blk = &g_cardData;
-    s32 port = getCardPort(cardId);
-    s32 slot = getCardSlot(cardId);
+    s32 port = GetMemoryCardChannelPort(cardId);
+    s32 slot = GetMemoryCardChannelSlot(cardId);
     blk->statusAlt[port][slot] = val;
 }
 
@@ -378,12 +347,12 @@ s32 chanId;
     s32 retries;
 
     card = &g_cardData;
-    port = getCardPort(chanId);
-    slot = getCardSlot(chanId);
+    port = GetMemoryCardChannelPort(chanId);
+    slot = GetMemoryCardChannelSlot(chanId);
 
     card->cmdBytes[port][slot] = 2;
     for (retries = 0; retries < 180; retries++) {
-        waitCardReady(cardId);
+        WaitForMemoryCardPort(cardId);
         if (_card_info(cardId) == 0)
             continue;
         switch (waitCardEvent()) {
@@ -409,8 +378,8 @@ s32 chanId;
 /**
  * @brief Initialize all memory card event handlers.
  *
- * Iterates over 2 ports and 4 events per port, calling packCardId
- * to get an event handle and waitCardReady to configure it. Then calls
+ * Iterates over 2 ports and 4 events per port, calling PackMemoryCardChannel
+ * to get an event handle and WaitForMemoryCardPort to configure it. Then calls
  * pollCardEventsDiscard to finalize.
  */
 void initCardEventHandlers(void) {
@@ -418,7 +387,7 @@ void initCardEventHandlers(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            waitCardReady(packCardId(i, j));
+            WaitForMemoryCardPort(PackMemoryCardChannel(i, j));
         }
     }
     pollCardEventsDiscard();
@@ -473,8 +442,8 @@ s32 pollCardStatus(s32 cardId) {
     s32 event;
     u8 *cmdByte;
 
-    port = getCardPort(cardId);
-    cmdByte = &card->cmdBytes[port][getCardSlot(cardId)];
+    port = GetMemoryCardChannelPort(cardId);
+    cmdByte = &card->cmdBytes[port][GetMemoryCardChannelSlot(cardId)];
     state = card->statusByte;
 
     switch (state) {
@@ -544,7 +513,7 @@ s32 loadCardSave(s32 id) {
 
     counter = 0;
     do {
-        waitCardReady(id);
+        WaitForMemoryCardPort(id);
         if (_card_load(id) != 0) {
             s32 result = waitCardEvent();
             switch (result) {
@@ -621,9 +590,9 @@ s32 checkAndClearCard(s32 cardId) {
             result = 1;
         }
     }
-    setCardFlag((s8)result);
+    SetLastMemoryCardResult((s8)result);
     if (result == 1) {
-        setCardFlag(-1);
+        SetLastMemoryCardResult(MEMORY_CARD_STATUS_NOT_READY);
         result = clearCardSync(cardId);
         if (result != 0) {
             markCardBusy(cardId);
@@ -668,7 +637,7 @@ s32 pollCardReady(s32 id) {
         VSync(0);
         loopLimit--;
     } while (loopLimit > 0);
-    setCardFlag((s8)result);
+    SetLastMemoryCardResult((s8)result);
     return result;
 }
 
@@ -690,9 +659,9 @@ s32 formatCard(s32 cardId) {
     if (result != 0 && result != 2) {
         return 0;
     }
-    setCardFlag(-2);
+    SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
     initCardEventHandlers();
-    waitCardReady(cardId);
+    WaitForMemoryCardPort(cardId);
     busyWaitCardEvent();
     VSync(4);
     result = _card_format(cardId);
@@ -728,9 +697,9 @@ s32 formatCardAlt(s32 cardId) {
     if (result != 2) {
         return 0;
     }
-    setCardFlag(-2);
+    SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
     initCardEventHandlers();
-    waitCardReady(cardId);
+    WaitForMemoryCardPort(cardId);
     busyWaitCardEvent();
     VSync(4);
     result = _card_format(cardId);
@@ -763,20 +732,20 @@ void buildCardPath(s32 cardId, char *filename, char *outBuf)
     s32 port;
     s32 slot;
 
-    btlStrcpy(templateBuf, "bu00:");
-    port = getCardPort(cardId);
-    slot = getCardSlot(cardId);
+    CopyString2(templateBuf, "bu00:");
+    port = GetMemoryCardChannelPort(cardId);
+    slot = GetMemoryCardChannelSlot(cardId);
     port += '0';
     templateBuf[2] = port;
     templateBuf[3] = slot + '0';
-    btlStrcpy(outBuf, templateBuf);
-    btlStrcat(outBuf, filename);
+    CopyString2(outBuf, templateBuf);
+    AppendString2(outBuf, filename);
 }
 
 
 /** @brief Returns the memory card operation flag value. */
 s32 getCardFlagValue(void) {
-    return g_cardFlag;
+    return g_lastMemoryCardResult;
 }
 
 
@@ -1051,7 +1020,7 @@ s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
         headOffset = alignedOffset;
         tmpDst = tmpBuf + headMisalign;
         copyLen = (copyLen >= 0) ? ((origSizeCopy < copyLen) ? origSize : copyLen) : 0;
-        btlMemcpy(srcCopy, tmpDst, copyLen);
+        CopyBytes2(srcCopy, tmpDst, copyLen);
         result = seekAndWrite(fd, (s32)tmpBuf, 128, headOffset);
         if (result != 128) {
             return -1;
@@ -1089,7 +1058,7 @@ s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
         return -1;
     }
     bufAlias = tmpBuf;
-    btlMemcpy(src, tmpBuf, size);
+    CopyBytes2(src, tmpBuf, size);
     result = seekAndWrite(fd, (s32)bufAlias, 128, offset);
     if (result == -1) {
         return -1;
@@ -1143,7 +1112,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
         dstCopy = dst;
         origSizeCopy = origSize;
         copyLen = (copyLen >= 0) ? ((origSizeCopy < copyLen) ? origSize : copyLen) : 0;
-        btlMemcpy(tmpSrc, dstCopy, copyLen);
+        CopyBytes2(tmpSrc, dstCopy, copyLen);
         size -= copyLen;
         offset += copyLen;
         dst += copyLen;
@@ -1174,7 +1143,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
         return -1;
     }
     if (result == 128) {
-        btlMemcpy(tmpBuf, dst, size);
+        CopyBytes2(tmpBuf, dst, size);
         return origSize;
     }
     return -1;
@@ -1395,7 +1364,7 @@ s32 writeCardBlock(s32 cardId, s32 buf, s32 sector) {
     s32 retries = 0xB4;
 
 top:
-    waitCardReady(cardId);
+    WaitForMemoryCardPort(cardId);
     if (_card_write(cardId, sector, buf) == 0) {
         retries++;
         if (retries > 0) goto top;

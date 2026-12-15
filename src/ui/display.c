@@ -113,7 +113,7 @@ void *transformValueIfActive(void *ot, void *pkt) {
  * @brief Copy a null-terminated string from src to dst (strcpy implementation, duplicate).
  * @param dst Destination buffer.
  * @param src Source null-terminated string.
- * @note This is a second copy of the strcpy function (see also btlStrcpy).
+ * @note This is a second copy of the strcpy function (see also CopyString2).
  */
 void copyString(u8 *dst, u8 *src) {
     s32 c;
@@ -128,7 +128,7 @@ void copyString(u8 *dst, u8 *src) {
  * @brief Append a null-terminated string to dst (strcat implementation, duplicate).
  * @param dst Destination buffer containing an existing null-terminated string.
  * @param src Source null-terminated string to append.
- * @note This is a second copy of the strcat function (see also btlStrcat).
+ * @note This is a second copy of the strcat function (see also AppendString2).
  */
 void btlStrcat2(u8 *dst, u8 *src) {
     do { } while (*dst++);
