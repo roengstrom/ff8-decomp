@@ -1,5 +1,5 @@
-#ifndef KERNEL_H
-#define KERNEL_H
+#ifndef _KERNEL_H
+#define _KERNEL_H
 
 #include "common.h"
 
@@ -24,4 +24,4 @@ struct DIRENTRY {
 #define RCntCNT2 (DescRC | 0x02)
 #define KERNEL_TOT  ((ToT *)0x100)
 
-#endif /* KERNEL_H */
+#endif /* _KERNEL_H */
