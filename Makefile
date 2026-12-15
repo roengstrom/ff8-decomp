@@ -236,9 +236,32 @@ verify: $(BUILT_EXE) $(foreach ovl,$(OVERLAYS),build-$(ovl))
 
 MKPSXISO_DIR := tools/mkpsxiso
 
+### download mkpsxiso bin (opt-in) ###
+# DOWNLOAD_MKPSXISO_BIN=1 to download mkpsxiso bin instead of build from source
+DOWNLOAD_MKPSXISO_BIN ?= 0
+MKPSXISO_BIN_VERSION ?= 2.30
+MKPSXISO_BIN_ZIP ?= mkpsxiso-$(MKPSXISO_BIN_VERSION)-Linux.zip
+MKPSXISO_BIN_URL ?= https://github.com/Lameguy64/mkpsxiso/releases/download/v$(MKPSXISO_BIN_VERSION)/$(MKPSXISO_BIN_ZIP)
+
+ifeq ($(DOWNLOAD_MKPSXISO_BIN),1)
+mkpsxiso:
+	cd $(MKPSXISO_DIR) && \
+	( \
+		[ -f build/Release/mkpsxiso ] || \
+		( { \
+			mkdir -p build/Release \
+			cd build/Release && \
+			echo Downloading mkpsxiso && \
+			wget -q $(MKPSXISO_BIN_URL) -P build/Release && \
+			unzip -jq build/Release/$(MKPSXISO_BIN_ZIP) -d build/Release && \
+			rm -Rf build/Release/$(MKPSXISO_BIN_ZIP); \
+		} ) \
+	)
+else
 # Build mkpsxiso/dumpsxiso (configures on first run)
 mkpsxiso:
 	cd $(MKPSXISO_DIR) && ( [ -f build/Release/mkpsxiso ] || ( { [ -f build/CMakeCache.txt ] || cmake --preset release; } && cmake --build --preset release ) )
+endif
 
 extract:
 	$(PYTHON) tools/extract/extractdisc.py
