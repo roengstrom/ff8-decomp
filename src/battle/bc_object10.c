@@ -673,7 +673,7 @@ void func_800B9114(s32 arg0) {
  * @param a0 Pointer (the word at a0-4 is the frame count).
  */
 void func_800B9174(s32 *a0) {
-    s32 val = *(a0 - 1);
+    s32 val = a0[-1];
     
     if (D_800F0854 < val) {
         D_800F0854 = val;
