@@ -2,10 +2,8 @@
 #define PERIPHERALS_MEMCARD_H
 
 #include "common.h"
+#include "psxsdk/kernel.h"
 
-struct DIRENTRY;
-
-/* Public prototypes */
 extern void initBattleDisplay(void);
 extern void initCardDataBlock(void);
 extern void initCardEventHandlers(void);
