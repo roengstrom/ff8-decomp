@@ -6,6 +6,14 @@
 #include "tim.h"
 
 typedef enum {
+    MEMORY_CARD_EVENT_NONE = -1,
+    MEMORY_CARD_EVENT_FINISHED = 0,
+    MEMORY_CARD_EVENT_ERROR = 1,
+    MEMORY_CARD_EVENT_TIMEOUT = 2,
+    MEMORY_CARD_EVENT_NEW_CARD = 3
+} MemoryCardEvent;
+
+typedef enum {
     MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS = -2,
     MEMORY_CARD_STATUS_NOT_READY = -1,
     MEMORY_CARD_STATUS_UNCHANGED = 0,
@@ -15,15 +23,36 @@ typedef enum {
     MEMORY_CARD_STATUS_ERROR = 4
 } MemoryCardStatus;
 
+/** @brief Memory card subsystem data block (g_cardData). */
+typedef struct {
+    s32 softwareEventFinished;
+    s32 softwareEventError;
+    s32 softwareEventTimeout;
+    s32 softwareEventNewCard;
+    s32 hardwareEventFinished;
+    s32 hardwareEventError;
+    s32 hardwareEventTimeout;
+    s32 hardwareEventNewCard;
+    u8 pad20;
+    u8 memoryCardPollState;
+    u8 memoryCardPollFramesLeft;
+    u8 pad23;
+    u8 memoryCardRetryCounter[2][4];
+    u8 memoryCardChanged[2][4]; // [port][slot], 1 when the card must be loaded again
+    u8 memoryCardUnformatted[2][4];
+} CardDataBlock;
+
+extern CardDataBlock g_cardData;
+
 extern void InitGamePadsAndMemoryCards(void);
 extern void UploadIconsToVram(Tim *iconTim);
 extern void SetLastMemoryCardResult(s8 val);
 extern s32 PackMemoryCardChannel(s32 port, s32 slot);
-extern void initCardDataBlock(void);
-extern void initCardEventHandlers(void);
+extern void ResetMemoryCardStatusPoll(void);
+extern void WaitForMemoryCardsIdle(void);
 extern s32 pollCardReady(s32 id);
-extern s32 pollCardStatus(s32 cardId);
-extern s32 pollCardEventsDiscard(void);
+extern MemoryCardStatus PollMemoryCardStatus(s32 chan);
+extern MemoryCardEvent PollMemoryCardSoftwareEventsWrapper(void);
 extern void closeFileDescriptorWrapper(s32 fd);
 extern s32 createCardFile(s32 cardId, char *filename, s32 size);
 extern s32 openFirstFileRetry(s32 cardId, char *filename, struct DIRENTRY *dirEntry);
@@ -31,7 +60,8 @@ extern s32 cardNextFile(struct DIRENTRY *dirEntry);
 extern s32 readCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offset);
 extern s32 writeCardSector(s32 cardId, char *filename, void *data, s32 size, s32 offset);
 extern s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset);
-extern void markCardBusy(s32 cardId);
-extern s32 readCardStatusDiscard(s32 cardId);
+extern void SetMemoryCardUnformatted(s32 chan, u8 val);
+extern void MarkMemoryCardChanged(s32 chan);
+extern s32 IsMemoryCardChangedWrapper(s32 chan);
 
 #endif /* PERIPHERALS_MEMCARD_H */

@@ -874,22 +874,22 @@ static s32 SaveMenuUpdate(SaveMenuCtx *ctx) {
     s32 one;
     s32 slotAvailable;
     // One result variable per case: sharing a single variable changes the register allocation.
-    s32 poll1;
-    s32 poll2;
-    s32 poll3;
-    s32 poll4;
-    s32 poll5;
-    s32 poll6;
-    s32 poll7;
-    s32 poll8;
-    s32 poll9;
-    s32 poll10;
+    MemoryCardStatus poll1;
+    MemoryCardStatus poll2;
+    MemoryCardEvent poll3;
+    MemoryCardStatus poll4;
+    MemoryCardStatus poll5;
+    MemoryCardStatus poll6;
+    MemoryCardStatus poll7;
+    MemoryCardStatus poll8;
+    MemoryCardStatus poll9;
+    MemoryCardStatus poll10;
     s32 poll11;
-    s32 poll12;
-    s32 poll13;
+    MemoryCardEvent poll12;
+    MemoryCardEvent poll13;
     s32 poll14;
     s32 poll15;
-    s32 poll16;
+    MemoryCardEvent poll16;
     s32 slotStatus;
     s32 blockSize;
     s32 writeSize;
@@ -937,7 +937,7 @@ dispatch:
         ctx->hasPocketStation[0] = 0;
         ctx->hasPocketStation[1] = 0;
         ctx->selectedCard = 0;
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ResetPocketStationCheck();
         break;
     case SAVE_MENU_MEMORY_CARD_SELECT_FADE_IN:
@@ -954,14 +954,14 @@ dispatch:
         break;
     case SAVE_MENU_TITLE_INIT:
         one = 1;
-        initCardEventHandlers();
+        WaitForMemoryCardsIdle();
         if (ctx->isLoading == one) {
             func_801F1DB0(0);
         }
         ctx->pollPort = memoryCardPort(0);
         ctx->layout = SAVE_MENU_LAYOUT_TITLE;
         ctx->titleCursor = one;
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ResetPocketStationCheck();
         DrawTitleHandPointer(0, ctx->titleMenuX, ctx->titleCursor);
         *stepPtr = SAVE_MENU_TITLE_WAIT_CD;
@@ -1003,7 +1003,7 @@ dispatch:
                 if (slotAvailable != 0) {
                     sendSpuCommand(2);
                     ClearPocketStationExecFlag();
-                    initCardEventHandlers();
+                    WaitForMemoryCardsIdle();
                     *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_ENTER;
                 } else {
                     sendSpuCommand(5);
@@ -1037,7 +1037,7 @@ dispatch:
         ctx->layout = SAVE_MENU_LAYOUT_MEMORY_CARD_SELECT;
         ctx->showProgress = 0;
         ctx->savedPopupTimer = 0;
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_INPUT;
         DrawHandPointer(ctx, ctx->selectedCard, ctx->columnCursor);
@@ -1048,7 +1048,7 @@ dispatch:
         ctx->showProgress = 0;
         ctx->timer = 60;
         ctx->helpMsg = NULL;
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT;
     case SAVE_MENU_MEMORY_CARD_CHECK_FAILED_WAIT:
@@ -1099,7 +1099,7 @@ dispatch:
                     if (ctx->hasPocketStation[ctx->selectedCard] == 1) {
                         sendSpuCommand(2);
                         ClearPocketStationExecFlag();
-                        initCardEventHandlers();
+                        WaitForMemoryCardsIdle();
                         dispatchVsyncCallback();
                         loadSubOverlay(7, MENU_IMAGE_ADDR);
                         loadSubOverlay(MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_TEXT, CHOCOBO_WORLD_HOW_TO_PLAY_TEXT_ADDR);
@@ -1110,7 +1110,7 @@ dispatch:
                     }
                 } else {
                     ClearPocketStationExecFlag();
-                    initCardEventHandlers();
+                    WaitForMemoryCardsIdle();
                     sendSpuCommand(2);
                     *stepPtr = SAVE_MENU_LIST_OPEN;
                 }
@@ -1138,7 +1138,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_CHOCOBO_RETURN:
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_CHOCOBO_RETURN_FADE_IN;
         break;
@@ -1269,7 +1269,7 @@ dispatch:
                 }
             }
         }
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         *stepPtr = SAVE_MENU_LIST_NEXT_BLOCK;
         break;
     case SAVE_MENU_LIST_NEXT_BLOCK:
@@ -1312,11 +1312,11 @@ dispatch:
             *stepPtr = SAVE_MENU_LIST_WAIT_READ;
             break;
         }
-        initCardDataBlock();
-        poll1 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll1 != -1) {
-            if (poll1 != 0) {
-                if (poll1 != 1 || ctx->cardReadyResult != 2) {
+        ResetMemoryCardStatusPoll();
+        poll1 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll1 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll1 != MEMORY_CARD_STATUS_UNCHANGED) {
+                if (poll1 != MEMORY_CARD_STATUS_CHANGED || ctx->cardReadyResult != MEMORY_CARD_STATUS_UNFORMATTED) {
                     state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
                     goto dispatch;
                 }
@@ -1325,10 +1325,10 @@ dispatch:
         *stepPtr = SAVE_MENU_LIST_WAIT_MEMORY_CARD;
         break;
     case SAVE_MENU_LIST_WAIT_MEMORY_CARD:
-        poll2 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll2 != -1) {
-            if (poll2 != 0) {
-                if (poll2 != 1 || ctx->cardReadyResult != 2) {
+        poll2 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll2 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll2 != MEMORY_CARD_STATUS_UNCHANGED) {
+                if (poll2 != MEMORY_CARD_STATUS_CHANGED || ctx->cardReadyResult != MEMORY_CARD_STATUS_UNFORMATTED) {
                     state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
                     goto dispatch;
                 }
@@ -1342,13 +1342,13 @@ dispatch:
         }
         break;
     case SAVE_MENU_LIST_WAIT_READ:
-        poll3 = pollCardEventsDiscard();
+        poll3 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x40;
         if (ctx->progress > ctx->progressLimit) {
             ctx->progress = ctx->progressLimit;
         }
         switch (poll3) {
-        case 0:
+        case MEMORY_CARD_EVENT_FINISHED:
             closeFileDescriptorWrapper(ctx->fileHandle);
             if (g_memoryCardBlockStatus[ctx->scanBlock] == BLOCK_CHOCOBO_WORLD && ctx->unk59 != 0) {
                 MemoryCardTitleFrame *title;
@@ -1377,9 +1377,9 @@ dispatch:
             ctx->scanBlock++;
             *stepPtr = SAVE_MENU_LIST_NEXT_BLOCK;
             break;
-        case 1:
-        case 2:
-        case 3:
+        case MEMORY_CARD_EVENT_ERROR:
+        case MEMORY_CARD_EVENT_TIMEOUT:
+        case MEMORY_CARD_EVENT_NEW_CARD:
             closeFileDescriptorWrapper(ctx->fileHandle);
             if (ctx->readRetries < 2) {
                 ctx->readRetries++;
@@ -1401,9 +1401,9 @@ dispatch:
         }
         break;
     case SAVE_MENU_LIST_RECHECK_MEMORY_CARD:
-        initCardEventHandlers();
-        initCardDataBlock();
-        initCardEventHandlers();
+        WaitForMemoryCardsIdle();
+        ResetMemoryCardStatusPoll();
+        WaitForMemoryCardsIdle();
         result = pollCardReady(memoryCardPort(ctx->selectedCard));
         switch (result) {
         case 0:
@@ -1459,8 +1459,8 @@ dispatch:
         *stepPtr = SAVE_MENU_LIST_ENTER;
         break;
     case SAVE_MENU_LIST_ENTER:
-        initCardEventHandlers();
-        initCardDataBlock();
+        WaitForMemoryCardsIdle();
+        ResetMemoryCardStatusPoll();
         if (ctx->selectedBlock == 0xFF) {
             ctx->selectedBlock = g_mostRecentSaveBlock[ctx->selectedCard];
         }
@@ -1478,8 +1478,8 @@ dispatch:
         } else {
             ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHOOSE_BLOCK_TO_LOAD);
         }
-        initCardEventHandlers();
-        initCardDataBlock();
+        WaitForMemoryCardsIdle();
+        ResetMemoryCardStatusPoll();
         ctx->noCardPolls = 0;
         DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
         *stepPtr = SAVE_MENU_LIST_INPUT;
@@ -1491,26 +1491,26 @@ dispatch:
             g_memoryCardBlockStatus[fillSlot] = BLOCK_NO_CARD;
         }
         g_mostRecentSaveBlock[ctx->selectedCard] = 0;
-        markCardBusy(memoryCardPort(ctx->selectedCard));
+        MarkMemoryCardChanged(memoryCardPort(ctx->selectedCard));
         *stepPtr = SAVE_MENU_NO_MEMORY_CARD_WAIT;
     case SAVE_MENU_NO_MEMORY_CARD_WAIT:
-        if ((u32)pollCardStatus(memoryCardPort(ctx->selectedCard)) < 2) {
+        if ((u32)PollMemoryCardStatus(memoryCardPort(ctx->selectedCard)) < 2) {
             *stepPtr = SAVE_MENU_LIST_OPEN;
         }
         if (inputNew & PADRup) {
             sendSpuCommand(3);
             ctx->savedPopupTimer = 0;
             ctx->selectedBlock = 0xFF;
-            initCardDataBlock();
+            ResetMemoryCardStatusPoll();
             ResetPocketStationCheck();
             state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
             goto dispatch;
         }
         break;
     case SAVE_MENU_LIST_INPUT:
-        poll4 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll4 != -1) {
-            if (poll4 == 3) {
+        poll4 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll4 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll4 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     state = SAVE_MENU_NO_MEMORY_CARD;
@@ -1541,7 +1541,7 @@ dispatch:
             if (ctx->isLoading == 1) {
                 if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_FF8_SAVE) {
                     sendSpuCommand(2);
-                    initCardEventHandlers();
+                    WaitForMemoryCardsIdle();
                     *stepPtr = SAVE_MENU_LOAD_OPEN;
                 } else {
                     sendSpuCommand(5);
@@ -1551,12 +1551,12 @@ dispatch:
                 case BLOCK_FF8_SAVE:
                 case BLOCK_DAMAGED:
                     sendSpuCommand(2);
-                    initCardEventHandlers();
+                    WaitForMemoryCardsIdle();
                     *stepPtr = SAVE_MENU_OVERWRITE_OPEN;
                     break;
                 case BLOCK_UNUSED:
                     sendSpuCommand(2);
-                    initCardEventHandlers();
+                    WaitForMemoryCardsIdle();
                     *stepPtr = SAVE_MENU_SAVE_CHECK_FORMAT;
                     break;
                 default:
@@ -1585,9 +1585,9 @@ dispatch:
         sendSpuCommand(1);
         ctx->pageSlide = -0xF80;
         DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
-        poll5 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll5 != -1) {
-            if (poll5 == 3) {
+        poll5 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll5 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll5 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
@@ -1601,9 +1601,9 @@ dispatch:
         *stepPtr = SAVE_MENU_PAGE_LEFT_SLIDE;
         break;
     case SAVE_MENU_PAGE_LEFT_SLIDE:
-        poll6 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll6 != -1) {
-            if (poll6 == 3) {
+        poll6 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll6 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll6 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
@@ -1639,9 +1639,9 @@ dispatch:
         sendSpuCommand(1);
         ctx->pageSlide = 0xF80;
         DrawHandPointerAtMemoryCardBlock(ctx->selectedBlock);
-        poll7 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll7 != -1) {
-            if (poll7 == 3) {
+        poll7 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll7 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll7 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
@@ -1655,9 +1655,9 @@ dispatch:
         *stepPtr = SAVE_MENU_PAGE_RIGHT_SLIDE;
         break;
     case SAVE_MENU_PAGE_RIGHT_SLIDE:
-        poll8 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll8 != -1) {
-            if (poll8 == 3) {
+        poll8 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll8 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll8 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     ctx->pageSlide = 0;
@@ -1683,14 +1683,14 @@ dispatch:
         break;
     case SAVE_MENU_NO_EMPTY_BLOCKS:
         sendSpuCommand(5);
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ctx->layout = SAVE_MENU_LAYOUT_NO_EMPTY_BLOCKS;
         ctx->timer = 300;
         *stepPtr = SAVE_MENU_MESSAGE_WAIT;
         break;
     case SAVE_MENU_NO_SAVE_DATA:
         sendSpuCommand(5);
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ctx->layout = SAVE_MENU_LAYOUT_NO_SAVE_DATA;
         ctx->timer = 300;
         *stepPtr = SAVE_MENU_MESSAGE_WAIT;
@@ -1698,9 +1698,9 @@ dispatch:
     case SAVE_MENU_MESSAGE_WAIT:
         ctx->noCardPolls = 0;
         ctx->timer--;
-        poll9 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll9 != -1) {
-            if (poll9 == 3) {
+        poll9 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll9 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll9 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 3) {
                     state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
@@ -1722,13 +1722,13 @@ dispatch:
         ctx->layout = SAVE_MENU_LAYOUT_OVERWRITE_PROMPT;
         ctx->yesNoCursor = 1;
         func_801F728C(GetSaveMenuLabel(SAVE_TEXT_OVERWRITE), 0x54);
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ctx->noCardPolls = 0;
         *stepPtr = SAVE_MENU_OVERWRITE_INPUT;
     case SAVE_MENU_OVERWRITE_INPUT:
-        poll10 = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (poll10 != -1) {
-            if (poll10 == 3) {
+        poll10 = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (poll10 != MEMORY_CARD_STATUS_NOT_READY) {
+            if (poll10 == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 4) {
                     ctx->layout = SAVE_MENU_LAYOUT_LIST;
@@ -1760,7 +1760,7 @@ dispatch:
             break;
         }
     case SAVE_MENU_UNK_36:
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
             blockSize = BuildSaveFile(ctx->selectedBlock, (u8 *)MENU_SUBOVERLAY_ADDR);
             if (ctx->freeBlocks < (blockSize + MEMORY_CARD_BLOCK_SIZE - 1) / MEMORY_CARD_BLOCK_SIZE) {
@@ -1773,7 +1773,7 @@ dispatch:
         *stepPtr = SAVE_MENU_UNK_37;
         break;
     case SAVE_MENU_UNK_37:
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         *stepPtr = SAVE_MENU_SAVE_WRITE;
         break;
     case SAVE_MENU_SAVE_WRITE:
@@ -1811,21 +1811,21 @@ dispatch:
         ctx->progress += 0x2A;
         *stepPtr = SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM;
     case SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM:
-        poll12 = pollCardEventsDiscard();
+        poll12 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x2A;
         if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         switch (poll12) {
-        case 0:
+        case MEMORY_CARD_EVENT_FINISHED:
             closeFileDescriptorWrapper(ctx->fileHandle);
             // The original reads these words of the save buffer through hard-coded addresses.
             D_801EC290 = *(u16 *)MENU_SUBOVERLAY_ADDR;
             *stepPtr = SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY;
             break;
-        case 1:
-        case 2:
-        case 3:
+        case MEMORY_CARD_EVENT_ERROR:
+        case MEMORY_CARD_EVENT_TIMEOUT:
+        case MEMORY_CARD_EVENT_NEW_CARD:
             sendSpuCommand(5);
             closeFileDescriptorWrapper(ctx->fileHandle);
             state = SAVE_MENU_SAVE_FAILED;
@@ -1856,13 +1856,13 @@ dispatch:
         ctx->progress += 0x2A;
         *stepPtr = SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY;
     case SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY:
-        poll13 = pollCardEventsDiscard();
+        poll13 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x2A;
         if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
         switch (poll13) {
-        case 0:
+        case MEMORY_CARD_EVENT_FINISHED:
             closeFileDescriptorWrapper(ctx->fileHandle);
             if (D_801EC290 != (D_801EC292 = ((SaveData *)MENU_SUBOVERLAY_ADDR)->checksum)) {
                 state = SAVE_MENU_SAVE_FAILED;
@@ -1870,9 +1870,9 @@ dispatch:
             }
             *stepPtr = SAVE_MENU_UNK_3E;
             break;
-        case 1:
-        case 2:
-        case 3:
+        case MEMORY_CARD_EVENT_ERROR:
+        case MEMORY_CARD_EVENT_TIMEOUT:
+        case MEMORY_CARD_EVENT_NEW_CARD:
             sendSpuCommand(5);
             closeFileDescriptorWrapper(ctx->fileHandle);
             state = SAVE_MENU_SAVE_FAILED;
@@ -1961,19 +1961,19 @@ dispatch:
         *stepPtr = SAVE_MENU_LOAD_WAIT;
         break;
     case SAVE_MENU_LOAD_WAIT:
-        poll16 = pollCardEventsDiscard();
+        poll16 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x33;
         if (ctx->progress >= ONE) {
             ctx->progress = 0xFCD;
         }
         switch (poll16) {
-        case 0:
+        case MEMORY_CARD_EVENT_FINISHED:
             closeFileDescriptorWrapper(ctx->fileHandle);
             *stepPtr = SAVE_MENU_LOAD_VERIFY;
             break;
-        case 1:
-        case 2:
-        case 3:
+        case MEMORY_CARD_EVENT_ERROR:
+        case MEMORY_CARD_EVENT_TIMEOUT:
+        case MEMORY_CARD_EVENT_NEW_CARD:
             closeFileDescriptorWrapper(ctx->fileHandle);
             *stepPtr = SAVE_MENU_LOAD_READ_FAILED;
         default:
@@ -2025,7 +2025,7 @@ dispatch:
         func_801F728C(GetSaveMenuLabel(SAVE_TEXT_FORMAT_SLOT_1 + ctx->selectedCard), 0x42);
         ctx->layout = SAVE_MENU_LAYOUT_FORMAT_PROMPT;
         ctx->yesNoCursor = 1;
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         *stepPtr = SAVE_MENU_UNK_26;
         break;
     case SAVE_MENU_UNK_26:
@@ -2034,9 +2034,9 @@ dispatch:
         ctx->helpMsg = NULL;
         *stepPtr = SAVE_MENU_UNK_28;
     case SAVE_MENU_UNK_28:
-        result = pollCardStatus(memoryCardPort(ctx->selectedCard));
-        if (result == 3) {
-            initCardEventHandlers();
+        result = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
+        if (result == MEMORY_CARD_STATUS_NO_CARD) {
+            WaitForMemoryCardsIdle();
             state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
             goto dispatch;
         }
@@ -2045,7 +2045,7 @@ dispatch:
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
             if (ctx->yesNoCursor == 0) {
-                initCardEventHandlers();
+                WaitForMemoryCardsIdle();
                 *stepPtr = SAVE_MENU_UNK_29;
             } else {
                 *stepPtr = SAVE_MENU_LIST_ENTER;
@@ -2077,14 +2077,14 @@ dispatch:
         ctx->layout = SAVE_MENU_LAYOUT_FORMATTING_COMPLETE;
         ctx->timer = 60;
         playSoundEffect(0x10);
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         *stepPtr = SAVE_MENU_UNK_2D;
         break;
     case SAVE_MENU_UNK_2D:
-        result = pollCardStatus(memoryCardPort(ctx->selectedCard));
+        result = PollMemoryCardStatus(memoryCardPort(ctx->selectedCard));
         ctx->timer--;
-        if (result != -1) {
-            if (result == 3) {
+        if (result != MEMORY_CARD_STATUS_NOT_READY) {
+            if (result == MEMORY_CARD_STATUS_NO_CARD) {
                 ctx->noCardPolls++;
                 if (ctx->noCardPolls >= 4) {
                     state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED_RESET;
@@ -2122,7 +2122,7 @@ dispatch:
         sendSpuCommand(5);
         ctx->showProgress = 0;
         ctx->layout = SAVE_MENU_LAYOUT_CHOCOBO_WORLD_CHANGED;
-        initCardDataBlock();
+        ResetMemoryCardStatusPoll();
         ResetPocketStationCheck();
         *stepPtr = SAVE_MENU_CHOCOBO_CHANGED_WAIT;
         break;
@@ -2137,7 +2137,7 @@ dispatch:
         break;
     case SAVE_MENU_EXIT_START:
         ClearPocketStationExecFlag();
-        initCardEventHandlers();
+        WaitForMemoryCardsIdle();
         loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
         loadOverlayWithTimCallback(0xA, MENU_UNK_801D5000_ADDR);
         *stepPtr = SAVE_MENU_EXIT;
@@ -3267,7 +3267,7 @@ dispatch:
             *stepPtr = CHOCOBO_WORLD_STEP_SHOW_MESSAGE;
         } else {
             ctx->unk3E = 0;
-            initCardEventHandlers();
+            WaitForMemoryCardsIdle();
             status = pollCardReady(memoryCardPort(ctx->selectedCard));
             switch (status) {
             case 2:
@@ -3658,7 +3658,7 @@ dispatch:
         unsigned long status;
         s32 value;
 
-        initCardEventHandlers();
+        WaitForMemoryCardsIdle();
         ClearPocketStationExecFlag();
         if (McxAllInfo(memoryCardPort(ctx->selectedCard), D_801EC2E0.bytes) == 0) {
             ctx->messageText = GetChocoboWorldLabel(CHOCOBO_TEXT_READ_FAILED);
@@ -4871,18 +4871,18 @@ static s32 PollPocketStationCheck(s32 port) {
             switch (status) {
             case McxErrSuccess:
                 flags = MEMORY_CARD_STATUS_POCKETSTATION;
-                result = readCardStatusDiscard(g_pocketStationCheckPort) != 0;
+                result = IsMemoryCardChangedWrapper(g_pocketStationCheckPort) ? MEMORY_CARD_STATUS_CHANGED : MEMORY_CARD_STATUS_UNCHANGED;
                 break;
             case McxErrNoCard:
-                markCardBusy(g_pocketStationCheckPort);
+                MarkMemoryCardChanged(g_pocketStationCheckPort);
                 result = MEMORY_CARD_STATUS_NO_CARD;
                 break;
             case McxErrInvalid:
-                result = readCardStatusDiscard(g_pocketStationCheckPort) != 0;
+                result = IsMemoryCardChangedWrapper(g_pocketStationCheckPort) ? MEMORY_CARD_STATUS_CHANGED : MEMORY_CARD_STATUS_UNCHANGED;
                 break;
             case McxErrNewCard:
                 result = MEMORY_CARD_STATUS_CHANGED;
-                markCardBusy(g_pocketStationCheckPort);
+                MarkMemoryCardChanged(g_pocketStationCheckPort);
                 flags = MEMORY_CARD_STATUS_POCKETSTATION;
                 break;
             default:
