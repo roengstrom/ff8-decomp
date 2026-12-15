@@ -659,7 +659,7 @@ void func_800B9114(s32 arg0) {
         D_800EF738[i].b = 0;
     }
     
-    result = (u16*) func_800B2C58(func_800B9078);
+    result = func_800B2C58(func_800B9078);
     result[6] = 0;
     result[7] = arg0;
 }
