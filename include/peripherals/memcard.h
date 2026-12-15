@@ -3,8 +3,12 @@
 
 #include "common.h"
 #include "psxsdk/kernel.h"
+#include "tim.h"
 
-extern void initBattleDisplay(void);
+extern void InitGamePadsAndMemoryCards(void);
+extern void UploadIconsToVram(Tim *iconTim);
+extern void SetLastMemoryCardResult(s8 val);
+extern s32 PackMemoryCardChannel(s32 port, s32 slot);
 extern void initCardDataBlock(void);
 extern void initCardEventHandlers(void);
 extern s32 pollCardReady(s32 id);

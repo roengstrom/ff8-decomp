@@ -112,8 +112,8 @@ void SmInitEventAll(s32 fullReset)
     disc = vfv->expectedDiscId;
     do { g_gameState.disc = disc - 1; } while (0);
     setSalaryEnabled((((u32)vfv->stateFlags >> 3) ^ 1) & 1);
-    setVsyncCallback((s32)stopAllSounds);
-    setDrawCallback((s32)func_80037D40);
+    setVsyncCallback(stopAllSounds);
+    setDrawCallback(func_80037D40);
 }
 
 /** @brief Sets @ref PARTY_LOCK_FLAG_20 in the partyLockFlag. */

@@ -42,6 +42,8 @@ typedef struct {
 
 #define GAUGE_COUNT 2
 
+typedef void (*SoundCallback)(void);
+
 /** @brief Engine state every module shares: display lists, message windows, the HUD and more. */
 typedef struct {
     /* 0x000 */ GamePad gamePads[2];
@@ -61,18 +63,18 @@ typedef struct {
     /* 0x6F0 */ DisplayListBuf *active;      /**< Pointer to active display list buffer. */
     /* 0x6F4 */ s32 halfSize;                /**< Half of total VRAM size. */
     /* 0x6F8 */ s32 nextPageMarkerColor; /**< Tint of a message window's next-page marker. */
-    /* 0x6FC */ s32 field6FC;                /**< Cleared during GPU init. */
+    /* 0x6FC */ s32 nameDictionary;
     /* 0x700 */ CountdownDisplay countdown; /**< The countdown timer; its brightness is the HUD's grey level. */
     /* 0x708 */ u8 pad708[0x26C]; /**< Unknown. */
     /* 0x974 */ s32 palette[3];              /**< RGB888 palette (0x40BBGGRR). */
     /* 0x980 */ s32 vibrationClock; /**< Paces the vibration steps. */
     /* 0x984 */ SeedRankNotification seedRankNotification; /**< The SeeD rank notification. */
     /* 0x9A2 */ Gauge gauges[GAUGE_COUNT]; /**< The two HUD gauges. */
-    /* 0x9C2 */ s16 field9C2;               /**< Set to 0x4611 during GPU init. */
+    /* 0x9C2 */ s16 menuRandomSeed; // only used for chocobo world
     /* 0x9C4 */ u16 playTimePaused; /**< Nonzero while a pause screen is up. The play-time and countdown clocks do not advance while it is set. */
     /* 0x9C6 */ u8 pad9C6[2];                /**< Unknown. */
-    /* 0x9C8 */ s32 field9C8;                /**< Cleared during GPU init. */
-    /* 0x9CC */ s32 field9CC;                /**< Cleared during GPU init. */
+    /* 0x9C8 */ SoundCallback silenceSoundCallback;
+    /* 0x9CC */ SoundCallback restoreSoundCallback;
 } EngineState;
 
 extern EngineState g_engine;
