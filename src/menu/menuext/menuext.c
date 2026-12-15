@@ -434,7 +434,6 @@ void func_801E60E4(s32 a0, s32 a1) {
 static void func_801E6114(ItemSlot *arg0, s32 arg1, s32 arg2) {
     s32 i;
 
-    // Indexing arg0 removes the separate count pointer used in the original.
     for (i = 0; i < ITEM_SLOT_COUNT; i++, arg0++) {
         s32 count = arg0->count;
 
