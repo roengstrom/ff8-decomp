@@ -1,6 +1,6 @@
 #include "common.h"
 #include "gamestate.h"
-#include "input/button_remap.h"
+#include "peripherals/button_remap.h"
 
 /* --- Private functions --- */
 

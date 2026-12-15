@@ -1,6 +1,5 @@
 #include "ability_list.h"
-#include "btl_anim.h"
-#include "btl_anim_packet.h"
+#include "ui/display.h"
 #include "card.h"
 #include "common.h"
 #include "game.h"

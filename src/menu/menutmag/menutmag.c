@@ -1,6 +1,5 @@
 #include "common.h"
-#include "btl_anim.h"
-#include "btl_anim_packet.h"
+#include "ui/display.h"
 #include "memlayout.h"
 #include "menu.h"
 #include "menu_tint.h"

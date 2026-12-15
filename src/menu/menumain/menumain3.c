@@ -1,7 +1,7 @@
 #include "common.h"
 #include "gamestate.h"
 #include "kernel.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "menu.h"
 #include "menumain2.h"
 #include "menumain3.h"

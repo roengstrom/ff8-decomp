@@ -8,7 +8,7 @@
 #include "world/we_object10.h"
 #include "world/we_object3.h"
 #include "ui/dialog.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "world/we_object1.h"
 #include "world/we_object9.h"
 

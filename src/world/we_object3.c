@@ -13,7 +13,7 @@
 #include "world/we_object10.h"
 #include "world/we_object11.h"
 #include "world/we_object9.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 
 /* ---- private to renderWorldMapFrame -------------------------------------
 

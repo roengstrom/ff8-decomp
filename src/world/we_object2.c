@@ -12,7 +12,7 @@
 #include "world/we_object3.h"
 #include "world/we_object5.h"
 #include "world/we_object13.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 
 extern s16 D_800C5340;
 extern s32 D_800C536C;

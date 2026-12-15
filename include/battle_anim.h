@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "psxsdk/libgpu.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "ui/dialog.h"
 #include "ui/countdown.h"
 #include "ui/seed_rank.h"

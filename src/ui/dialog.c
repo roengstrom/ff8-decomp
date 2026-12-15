@@ -5,12 +5,11 @@
 #include "ui/text.h"
 #include "ui/window.h"
 #include "ui/font.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "ui/icon.h"
 #include "numstr.h"
 #include "menu_tint.h"
 #include "psxsdk/libetc.h"
-#include "btl_anim_packet.h"
 #include "snd_sfx.h"
 
 /** @brief r, g and b of a colour word shifted right once, without the bits
@@ -351,7 +350,7 @@ s32 getOpenDialogScale(s32 idx) {
  * built one operation per statement because the original computes the
  * whole chain in the result's own register, which a single expression
  * does not. @c head is handed to @c p and taken back after the loop,
- * the way btl_anim.c threads its packet cursor.
+ * the way display.c threads its packet cursor.
  *
  * @param ot Ordering-table slot the sprites are linked into.
  * @param entry Dialog the marker belongs to.

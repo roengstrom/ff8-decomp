@@ -196,7 +196,7 @@ extern void *func_800A3528(void *otBase, void *pkt, void *(*drawCell)(void *, vo
 extern s32 func_800A238C();
 extern s32 func_800A29D4(EngineState *base, GamePad *port, u16 arg1, s32 side, s32 entryIndex);
 extern s32 func_800A390C(s32 flags0, s32 flags1); /**< Cursor/timer state machine. */
-extern s32 func_800A443C(s32 a0);                 /**< VSync-locked display-list apply. */
+extern void func_800A443C(s32 a0); /**< VSync-locked display-list apply. */
 extern void func_800A4504(s32 a0, s32 a1); /**< SFX (60, 32) init. */
 
 #endif /* TRIPLETRIAD_BE_OBJECT4_H */

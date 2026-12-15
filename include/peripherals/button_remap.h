@@ -1,5 +1,5 @@
-#ifndef INPUT_BUTTON_REMAP_H
-#define INPUT_BUTTON_REMAP_H
+#ifndef PERIPHERALS_BUTTON_REMAP_H
+#define PERIPHERALS_BUTTON_REMAP_H
 
 #include "common.h"
 

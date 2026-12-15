@@ -20,7 +20,7 @@
 #include "ui/dialog.h"
 #include "ui/icon.h"
 #include "ui/text.h"
-#include "btl_anim.h"
+#include "ui/display.h"
 #include "world/we_object9.h"
 //#include "world/we_object6.h" // Deliberately not included for matching reasons, original code likely forgot to include this
 

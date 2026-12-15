@@ -7,7 +7,7 @@
 #include "cd.h"
 #include "movie.h"
 #include "battle.h"
-#include "input/vibration.h"
+#include "peripherals/vibration.h"
 #include "ui/seed_rank.h"
 #include "overlay.h"
 #include "field/fe_object1.h"

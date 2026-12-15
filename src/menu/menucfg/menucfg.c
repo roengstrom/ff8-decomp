@@ -4,7 +4,7 @@
 #include "menumain2.h"
 #include "menumain3.h"
 #include "menucfg.h"
-#include "input/gamepad.h"
+#include "peripherals/gamepad.h"
 #include "psxsdk/libgte.h"
 
 /** One row of the config table @c D_801E7094: an option id and its state. */

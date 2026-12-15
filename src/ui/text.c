@@ -4,8 +4,7 @@
 #include "ui/text.h"
 #include "numstr.h"
 #include "ui/font.h"
-#include "btl_anim.h"
-#include "btl_anim_packet.h"
+#include "ui/display.h"
 #include "ui/icon.h"
 #include "menu_tint.h"
 
