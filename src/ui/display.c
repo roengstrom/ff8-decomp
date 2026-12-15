@@ -1,4 +1,5 @@
 #include "common.h"
+#include "memlayout.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libc.h"
 #include "battle_anim.h"
@@ -15,6 +16,8 @@
 #include "peripherals/gamepad.h"
 #include "psxsdk/libapi.h"
 #include "gamestate.h"
+
+#define SCRATCH_PTR ((void *)SCRATCH_ADDR)
 
 s32 GetAutoRepeatedButtons(s32, s32);
 static u8 *getDisplayListPacketPtr(void);
@@ -435,7 +438,7 @@ static u8 *getDisplayListPacketPtr(void) {
  *
  * Writes @p pkt to the active display list buffer's current position,
  * then checks if the pointer exceeds the buffer's limit. If it overflows
- * (and is within the valid address range <= 0x801AFFFF), prints an error
+ * (and is below the scratch area), prints an error
  * with the overflow amount.
  *
  * @param pkt GPU packet pointer to store.
@@ -449,7 +452,7 @@ void storeGpuPacket(void *pkt) {
     limit = g_engine.active->pktLimit;
 
     if (limit < pkt) {
-        if (pkt <= (void *)0x801AFFFF) {
+        if (pkt < SCRATCH_PTR) {
             printf("WARNING:MesCon required more memory.:%d\n", pkt - limit);
         }
     }
