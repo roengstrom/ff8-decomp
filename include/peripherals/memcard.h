@@ -5,6 +5,16 @@
 #include "psxsdk/kernel.h"
 #include "tim.h"
 
+typedef enum {
+    MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS = -2,
+    MEMORY_CARD_STATUS_NOT_READY = -1,
+    MEMORY_CARD_STATUS_UNCHANGED = 0,
+    MEMORY_CARD_STATUS_CHANGED = 1,
+    MEMORY_CARD_STATUS_UNFORMATTED = 2,
+    MEMORY_CARD_STATUS_NO_CARD = 3,
+    MEMORY_CARD_STATUS_ERROR = 4
+} MemoryCardStatus;
+
 extern void InitGamePadsAndMemoryCards(void);
 extern void UploadIconsToVram(Tim *iconTim);
 extern void SetLastMemoryCardResult(s8 val);

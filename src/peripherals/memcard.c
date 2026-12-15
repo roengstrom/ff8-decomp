@@ -592,7 +592,7 @@ s32 checkAndClearCard(s32 cardId) {
     }
     SetLastMemoryCardResult((s8)result);
     if (result == 1) {
-        SetLastMemoryCardResult(-1);
+        SetLastMemoryCardResult(MEMORY_CARD_STATUS_NOT_READY);
         result = clearCardSync(cardId);
         if (result != 0) {
             markCardBusy(cardId);
@@ -659,7 +659,7 @@ s32 formatCard(s32 cardId) {
     if (result != 0 && result != 2) {
         return 0;
     }
-    SetLastMemoryCardResult(-2);
+    SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
     initCardEventHandlers();
     WaitForMemoryCardPort(cardId);
     busyWaitCardEvent();
@@ -697,7 +697,7 @@ s32 formatCardAlt(s32 cardId) {
     if (result != 2) {
         return 0;
     }
-    SetLastMemoryCardResult(-2);
+    SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
     initCardEventHandlers();
     WaitForMemoryCardPort(cardId);
     busyWaitCardEvent();

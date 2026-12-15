@@ -90,7 +90,7 @@ void func_800980B0(void) {
 void func_800980D0(void) {
     s32 i, j;
 
-    SetLastMemoryCardResult(-1);
+    SetLastMemoryCardResult(MEMORY_CARD_STATUS_NOT_READY);
     func_8004D8C4(0);
     func_8004D930();
     _bu_init();

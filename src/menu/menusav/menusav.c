@@ -365,14 +365,6 @@ typedef struct {
 
 #define memoryCardPort(slot) ((slot) << 4)
 
-typedef enum {
-    MEMORY_CARD_STATUS_NOT_READY = -1,
-    MEMORY_CARD_STATUS_UNCHANGED = 0,
-    MEMORY_CARD_STATUS_CHANGED = 1,
-    MEMORY_CARD_STATUS_NO_CARD = 3,
-    MEMORY_CARD_STATUS_NOT_POCKETSTATION = 4
-} MemoryCardStatus;
-
 #define MEMORY_CARD_STATUS_POCKETSTATION 0x10
 #define CHOCOBO_WORLD_MENU_WORLD (1 << 0)
 #define CHOCOBO_WORLD_MENU_HOME (1 << 1)
@@ -3000,7 +2992,7 @@ static s32 GetPocketStationCardStatus(s32 cardStatus) {
         return MEMORY_CARD_STATUS_NOT_READY;
     }
     if ((cardStatus & MEMORY_CARD_STATUS_POCKETSTATION) == 0) {
-        return MEMORY_CARD_STATUS_NOT_POCKETSTATION;
+        return MEMORY_CARD_STATUS_ERROR;
     }
     return cardStatus & ~MEMORY_CARD_STATUS_POCKETSTATION;
 }
