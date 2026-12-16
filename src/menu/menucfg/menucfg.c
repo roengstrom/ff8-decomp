@@ -9,8 +9,7 @@
 #include "menucfg.h"
 #include "peripherals/gamepad.h"
 #include "psxsdk/libgte.h"
-#include "btl_anim.h"
-#include "btl_anim_packet.h"
+#include "ui/display.h"
 
 /** One row of the config table @c D_801E7094: an option id and its state. */
 typedef struct {
