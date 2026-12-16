@@ -75,7 +75,6 @@ static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2);
 
-// The C compiler cannot see the definitions supplied by INCLUDE_ASM.
 void func_801E59F8(CfgContext *arg0);
 void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 void *func_801E698C(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
@@ -354,7 +353,6 @@ void func_801E6E58(s32 arg0) {
         kind = entry->unk06;
         if (kind < 6) {
             if (kind >= 3) {
-                // For these entries, unk08 is a byte offset into GameConfig.
                 const u8 *bytes = config;
 
                 entry->unk0A = (4 - bytes[entry->unk08]) * 1024;
