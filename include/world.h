@@ -560,7 +560,7 @@ typedef struct {
                                        saves the whole record here on a cold
                                        start and restores @c cmd from it on a
                                        warm one. */
-    /* 0x6C */ u8 unk6C[4]; /**< Flags word; see SLOT_FLAG_CMD_MIRROR. */
+    /* 0x6C */ s32 unk6C; /**< Flags word; see SLOT_FLAG_CMD_MIRROR. */
     /* 0x70 */ u8 pad70[0x4];
     /* 0x74 */ u32 flags[2];      /**< 64-bit flag set (low/high). */
     /* 0x7C */ u8 bytes[2];       /**< Action bytes selectable by 0xFF2E. */

@@ -770,8 +770,8 @@ void renderWorldMapFrame(void) {
                         D_800C4D74 = D_800C4D64;
                         if (D_800C4D64 != NULL) {
                             /* Branchless mirror of WorldBlockPolygon textureFlags 0x08 into the slot's 0x100 bit. */
-                            *(u32 *)&D_800D226C->unk6C[0] =
-                                (*(u32 *)&D_800D226C->unk6C[0] & (~SLOT_FLAG_CMD_MIRROR)) |
+                            D_800D226C->unk6C =
+                                (D_800D226C->unk6C & (~SLOT_FLAG_CMD_MIRROR)) |
                                 ((D_800C4D64->textureFlags << 5) & SLOT_FLAG_CMD_MIRROR);
                         }
                         cmdp = rec->sprite[0].cmd;

@@ -1362,7 +1362,7 @@ void func_8009C294(s32 cmd) {
     }
     func_8009D630();
     if (D_800C4D64 != 0) {
-        *(u32 *)&D_800D226C->unk6C[0] = (*(u32 *)&D_800D226C->unk6C[0] & ~0x100) | ((D_800C4D64->textureFlags << 5) & 0x100);
+        D_800D226C->unk6C = (D_800D226C->unk6C & ~0x100) | ((D_800C4D64->textureFlags << 5) & 0x100);
     }
     g_worldTransfer.mode = WORLD_EXIT_TO_FIELD;
     g_worldTransfer.param.entrance.entranceIndex = cmd;

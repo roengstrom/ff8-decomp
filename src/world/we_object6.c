@@ -1477,7 +1477,7 @@ static s32 func_800AF28C(ScriptOp *p) {
         break;
     case SCRIPT_OP_CODE_CHECK_BATTLE_STATE:
         if (D_800C4DB0 == 0) {
-            if (p->param != ((*(u32 *)&D_800D226C->unk6C[0] >> 8) & 1)) {
+            if (p->param != (((u32)D_800D226C->unk6C >> 8) & 1)) {
                 result = -1;
             }
         }
