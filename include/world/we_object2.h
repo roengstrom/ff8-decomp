@@ -53,6 +53,7 @@ extern u8 collectActiveKeyEntries(DVECTOR *out);
 extern void func_8009D630(void);
 extern void func_8009D688(s16 x, s16 y, DVECTOR *coords);
 extern void func_8009D760(DVECTOR *s);
+extern s32 func_8009D864(s32 idx);
 extern Entry12 *func_8009DA54(u8 key);
 extern s32  func_800BD380(s16 *outLow, s16 *outHigh);
 extern s32  func_800BD2A0(s16 *outLow, s16 *outHigh);

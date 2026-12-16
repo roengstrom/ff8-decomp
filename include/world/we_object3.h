@@ -39,7 +39,6 @@ typedef struct {
 extern s32 D_800C53AC;
 extern s32 D_800C53B0;
 extern WorldBlock *D_800C9740; /**< Block used when worldObjectById finds no object. */
-extern s16 D_800C9772; /**< Receives the low half of the camera-follow reference D_800C9870. */
 
 /* func_800A6188 loads a TIM with two fixed-size, back-to-back image blocks
  * (the canonical Tim struct from tim.h, reached via world.h -> battle.h). */
@@ -83,10 +82,6 @@ extern void setWorldMapTransVector(s16 coord0, s16 coord1);
 
 /* Register master-list objects not yet present in any tracking list onto the active list. */
 extern void registerNewWorldObjects(void);
-
-/* Generate up to 5 spread-positioned SVECTOR offsets for the scene @p ctx. */
-extern void func_800B5ADC(s32 ctx, SVECTOR *out, s32 c, s32 d);
-
 
 /* Compute a linear tile index from 2D world coordinates (32x24 grid). */
 extern s32 func_800A5E40(s32 x, s32 y);
@@ -226,5 +221,7 @@ typedef struct {
 typedef struct {
     WorldSprite sprite[WORLD_FAN_SPRITES];
 } WorldSpriteRec;        /* 0xDC */
+
+extern void func_800A4420(WorldSpriteRec *rec, SVECTOR *ref, SVECTOR *ang, s32 size);
 
 #endif /* WORLD_WE_OBJECT3_H */

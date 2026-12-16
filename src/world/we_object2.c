@@ -511,7 +511,7 @@ s32 func_8009D7D8(s32 a0) {
 void func_8009D814(void) {
     u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
     D_800780D8[0x108] &= ~0x40;
-    D_800D23D8[0x66] &= ~0x40;
+    D_800D23D8.unk66 &= ~0x40;
 }
 
 /**
@@ -520,7 +520,7 @@ void func_8009D814(void) {
  */
 void func_8009D840(s32 a0) {
     u8 *base1 = (u8*)&g_gameState.fieldVars;
-    u8 *base2 = D_800D23D8;
+    u8 *base2 = &D_800D23D8;
 
     *(u8 *)(a0 + (s32)base1 + 0x10D) = 0;
     *(u8 *)(a0 + (s32)base2 + 0x6B) = 0;
@@ -535,10 +535,11 @@ void func_8009D840(s32 a0) {
  *
  * @param idx Index into the dialog slot table.
  */
-void func_8009D864(s32 idx) {
+s32 func_8009D864(s32 idx) {
     if (D_800C526C[idx].field00 != -1) {
-        getDialogChoice(D_800C526C[idx].field02);
+        return getDialogChoice(D_800C526C[idx].field02);
     }
+    return -1;
 }
 
 
@@ -819,10 +820,10 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
             arg0->unk8[2] = 1;
         }
     }
-    if (D_800D23D8[0] != 0) {
+    if (D_800D23D8.header[0] != 0) {
         func_8009FEDC(arg0, 1);
     }
-    if (D_800D23D8[0] == 13) {
+    if (D_800D23D8.header[0] == 13) {
         s32 tileId = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
         s32 angleDelta;
         btnFlagsCurr2 = D_800D2278[D_800C4D04];
@@ -880,7 +881,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
             }
         }
         D_800D2468 = ratan2(vec.vx, vec.vz);
-        angleDelta = getAngleDelta(D_800D2468, D_800C977A);
+        angleDelta = getAngleDelta(D_800D2468, D_800C9770[1].vy);
         if (abs(angleDelta) >= 256 && D_800C4DC4 == 0) {
             arg0->unk8[3] = 0;
         }
@@ -892,7 +893,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
             val3 = CLAMP(val3, -127, 127);
             arg0->unk8[5] = val3;
         }
-        angleDelta = getAngleDelta(D_800C977A, D_800D239A);
+        angleDelta = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
         if (angleDelta > 256) {
             arg0->unk8[6] = -127;
         } else if (angleDelta < -256) {
@@ -903,7 +904,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
     btnFlagsNext1 = D_800D2278[(D_800C4D04 + 1) % 2];
     btnFlags1 = btnFlagsCurr1 & (btnFlagsCurr1 ^ btnFlagsNext1);
     if (btnFlags1 & PADselect && D_800C4D88 == -1) {
-        u32 val4 = D_800D23D8[0];
+        u32 val4 = D_800D23D8.header[0];
         u32 val5 = (u8)val4;
         if (val5 == 0 || val5 == 13 || val4 - 1 < 4 || val5 == 12) {
             s32 val6 = D_800C4D28 + 1;
@@ -913,16 +914,16 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
             }
             D_800C4D28 = val6 - (val7 >> 2) * 4;
             if (D_800C4D28 == 3) {
-                if (D_800D23D8[0] == 0 && func_8009DA10() < 0) {
-                    D_800D23D8[0] = 12;
+                if (D_800D23D8.header[0] == 0 && func_8009DA10() < 0) {
+                    D_800D23D8.header[0] = 12;
                     D_800C4DB8 = 0;
                     func_8009B954(0, 0, 1);
                 } else {
                     D_800C4D28 = 0;
                 }
             }
-            if (D_800C4D28 == 0 && D_800D23D8[0] == 12) {
-                D_800D23D8[0] = 0;
+            if (D_800C4D28 == 0 && D_800D23D8.header[0] == 12) {
+                D_800D23D8.header[0] = 0;
                 func_8009D8A8(8);
                 func_8009D8A8(3);
             }
@@ -1062,11 +1063,11 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
                 val /= 8;
             }
             D_800C4D40 += val;
-            if (D_800C4D38 == 50 && D_800C4D3C == 0 && D_800D23D8[0] == 0) {
-                s32 angle = getAngleDelta(D_800C977A, D_800D239A);
+            if (D_800C4D38 == 50 && D_800C4D3C == 0 && D_800D23D8.header[0] == 0) {
+                s32 angle = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
                 val2 -= abs((s16)angle >> 3);
-            } else if (D_800D23D8[0] == 13) {
-                s32 angle = getAngleDelta(D_800D2468, D_800C977A);
+            } else if (D_800D23D8.header[0] == 13) {
+                s32 angle = getAngleDelta(D_800D2468, D_800C9770[1].vy);
                 if (D_800C4DC0 != 0) {
                     angle = 0;
                 }
@@ -1226,14 +1227,14 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
         }
     }
     if (
-        (D_800D23D8[0] == 0 || D_800D23D8[0] == 13)
+        (D_800D23D8.header[0] == 0 || D_800D23D8.header[0] == 13)
         && (
             D_800C4D38 == 50 || (D_800C4D38 - 32) < 9
             || D_800C4D38 == 132 || D_800C4D38 == 48
         )
     ) {
         if (D_800C4D3C == 0) {
-            s16 angle = getAngleDelta(D_800C977A, D_800D239A);
+            s16 angle = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
             s16 val1 = abs(angle >> 1);
             val1 = CLAMP(val1, 0, 128);
             if (abs(angle) < 64) {
@@ -1262,8 +1263,8 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
             D_800C5372 = CLAMP(D_800C5372, -128, 128);
             D_800D2390.tail.vy += D_800C5372 >> 3;
         }
-        if (D_800C4D38 == 50 && D_800D23D8[0] == 0) {
-            s32 val1 = func_800A0000(50, D_800C4D3C, D_800C9772);
+        if (D_800C4D38 == 50 && D_800D23D8.header[0] == 0) {
+            s32 val1 = func_800A0000(50, D_800C4D3C, D_800C9770[0].vy);
             s16 val2 = val1 - D_800D2390.tail.vx;
             if (val2 > 32) {
                 D_800D2390.tail.vx += 32;
@@ -1274,7 +1275,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
             }
         }
     } else if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
-        s16 angle = getAngleDelta(D_800C977A, D_800D239A);
+        s16 angle = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
         s16 val1 = abs(angle >> 2);
 
         val1 = CLAMP(val1, 0, 128);
@@ -1494,7 +1495,7 @@ void func_8009F6EC(void) {
         if (D_800C4D3C == 1) {
             target = D_800C5346;
         } else {
-            target = D_800D239A;
+            target = D_800D2390.tail.vy;
         }
         cur = D_800D2390.tail.vy;
         raw = target - cur;

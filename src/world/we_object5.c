@@ -22,8 +22,8 @@ static void func_800AB8C0(u32 arg0, u32 arg1);
  * used; otherwise @c D_800D8810. The function then iterates 1-2 times
  * (mode == 0 → one iteration of kind 1; mode != 0 → kind 0 then kind 1):
  *
- *  -# Build an SVECTOR rotation with @c vz = D_800C977A+0x400 (kind 0)
- *     or @c D_800D239A-0x600 (kind 1), call @c RotMatrix, push to GTE.
+ *  -# Build an SVECTOR rotation with @c vz = D_800C9770[1].vy+0x400 (kind 0)
+ *     or @c D_800D2390.tail.vy-0x600 (kind 1), call @c RotMatrix, push to GTE.
  *  -# Project 4 corner offsets through the matrix via @c gte_mvmva and
  *     add @p screenX / @p screenY to get screen-space XYs.
  *  -# Seed the slot's @c P_TAG (len=9, code=0x2C/0x2E), RGB=(0x80x3),
@@ -61,9 +61,9 @@ void func_800AB540(s32 screenX, s32 screenY, s32 mode) {
         rot.vx = 0;
         rot.vy = 0;
         if (i == 0) {
-            rot.vz = D_800C977A;
+            rot.vz = D_800C9770[1].vy;
         } else {
-            rot.vz = D_800D239A;
+            rot.vz = D_800D2390.tail.vy;
         }
         {
             s32 v = rot.vz;
@@ -697,7 +697,7 @@ void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 
     if (mode == 0 && D_800C9878 != 0) {
         func_800B5C60(D_800C9878, D_800C987C, &mh->matrix, &oa->angles,
                       D_800C97F8, (u8 *)&D_800D2390,
-                      ((WorldFlags *)D_800D23D8)->opParam == 4 ? &D_800DD6A8[1]
+                      D_800D23D8.header[0] == 4 ? &D_800DD6A8[1]
                                                               : &D_800DD6A8[0]);
         D_800C987C++;
         func_800BC51C(&D_800DD658, &D_800C9858);

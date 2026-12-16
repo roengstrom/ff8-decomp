@@ -3,12 +3,61 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
 #include "world.h"
+#include "world/script_op.h"
 #include "world/we_object0.h"
+#include "world/we_object1.h"
+#include "world/we_object2.h"
 #include "world/we_object4.h"
+#include "world/we_object5.h"
 #include "world/we_object6.h"
+#include "world/we_object7.h"
 #include "world/we_object9.h"
 #include "world/we_object10.h"
+#include "world/we_object11.h"
 #include "psxsdk/libc.h"
+
+/**
+ * Triangle from a world-map object model (part of wmsetXX.obj file).
+ */
+typedef struct {
+    /* 0x00 */ u8 vertices[3];
+    /* 0x03 */ u8 semitransp;
+    /* 0x04 */ u16 uv0;
+    /* 0x06 */ u16 uv1;
+    /* 0x08 */ u16 uv2;
+    /* 0x0A */ u16 clut;
+} WorldObjModelTriangle; /* 0xC bytes */
+
+/**
+ * Quad from a world-map object model (part of wmsetXX.obj file).
+ */
+typedef struct {
+    /* 0x00 */ u8 vertices[4];
+    /* 0x04 */ u16 uv0;
+    /* 0x06 */ u16 uv1;
+    /* 0x08 */ u16 uv2;
+    /* 0x0A */ u16 uv3;
+    /* 0x0C */ u16 clut;
+    /* 0x0E */ u8 semitransp;
+    /* 0x0F */ u8 unkF;
+} WorldObjModelQuad; /* 0x10 bytes */
+
+/**
+ * 3D polygon data for world-map object models (part of wmsetXX.obj file).
+ *
+ * Each model contains the following structure:
+ * - Header (length = 8) - contains triangle, quad and vertex count
+ * - Triangles (length = triangleCount * @c WorldObjModelTriangle size)
+ * - Quads (length = quadCount * @c WorldObjModelQuad size)
+ * - Vertices (length = vertexCount * @c SVECTOR size)
+ */
+typedef struct {
+    /* 0x00 */ s16 triangleCount;
+    /* 0x02 */ s16 quadCount;
+    /* 0x04 */ u16 texturePage;
+    /* 0x06 */ u16 vertexCount;
+    /* 0x08 */ WorldObjModelTriangle triangles[1];
+} WorldObjModel;
 
 extern CVECTOR D_8009815C;
 extern s16 D_800C5928[][4];
@@ -18,8 +67,19 @@ extern VECTOR D_800C5C08;
 extern s32 D_800C986C;
 extern s32 D_800C9FD4;
 extern u8 D_800D243F[];
+extern u16 D_800DB0EC;
 extern u8 D_800DD668;
+extern s32 D_800DD6A0;
 extern TrackEntry D_800DD6F0[];
+
+static s32 func_800AF28C(ScriptOp *p);
+static void func_800B0EAC(s8 sectionId, MATRIX *m, SVECTOR *pos, SVECTOR *rot, WorldPrimBank *primBank);
+static POLY_FT3 *func_800B1174(WorldObjModel *model, SVECTOR *verts, POLY_FT3 *poly, POLY_FT3 *polyEnd);
+static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *poly, POLY_FT4 *polyEnd);
+static void func_800B1FD0(WorldObjList *objList, s32 idx);
+static void func_800B20E4(WorldObjList *objList, s32 actorIdx, s8 arg2, s32 arg3);
+static s32 func_800B28C8(s32 arg0, SVECTOR *arg1, s16 arg2, s16 arg3, SlotEntry *arg4, s32 arg5, s32 arg6, s32 arg7);
+static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
 
 /**
  * Store 3 screen coordinates to continuous addresses.
@@ -31,6 +91,38 @@ extern TrackEntry D_800DD6F0[];
     :                                                    \
     : "r"(r0)                                            \
     : "memory")
+
+/**
+ * Store 3 screen coordinates to separate addresses.
+ */
+#define gte_stsz3( r0, r1, r2 ) __asm__ volatile (       \
+    "swc2   $17, 0( %0 );"                               \
+    "swc2   $18, 0( %1 );"                               \
+    "swc2   $19, 0( %2 )"                                \
+    :                                                    \
+    : "r"( r0 ), "r"( r1 ), "r"( r2 )                    \
+    : "memory" )
+
+/*
+ * Load 3 screen coordinates from separate addresses.
+ */
+#define gte_ldsz3( r0, r1, r2 ) __asm__ volatile (       \
+    "mtc2   %0, $17;"                                    \
+    "mtc2   %1, $18;"                                    \
+    "mtc2   %2, $19"                                     \
+    :                                                    \
+    : "r"( r0 ), "r"( r1 ), "r"( r2 ) )
+
+/*
+ * Load 4 screen coordinates from separate addresses.
+ */
+#define gte_ldsz4( r0, r1, r2, r3 ) __asm__ volatile (   \
+    "mtc2   %0, $16;"                                    \
+    "mtc2   %1, $17;"                                    \
+    "mtc2   %2, $18;"                                    \
+    "mtc2   %3, $19"                                     \
+    :                                                    \
+    : "r"( r0 ), "r"( r1 ), "r"( r2 ), "r"( r3 ) )
 
 /* 
  * Calculates lighting colors for three vertices (NCCT
@@ -68,8 +160,6 @@ extern TrackEntry D_800DD6F0[];
     :                                                    \
     : "r"( r0 )                                          \
     : "memory")
-    
-static s32 func_800AF28C(ScriptOp *p);
 
 void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf, SVECTOR *offset) {
     MATRIX m;
@@ -96,7 +186,7 @@ void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf, SVECTOR *of
  *        halfword, then forward to @c func_800ACC68.
  *
  * Steps:
- *  1. Compute @c delta = @c getAngleDelta(@c D_800C977A,
+ *  1. Compute @c delta = @c getAngleDelta(@c D_800C9770[1].vy,
  *     @c D_800D2390.tail.vy) @c >> @c 1 — half the signed result.
  *  2. Snapshot @c D_800D2390.tail into a local SVECTOR via
  *     @c memcpy. The source is cast to @c (u8 @c *) so the compiler
@@ -116,7 +206,7 @@ void func_800ACD38(MATRIX *outMat) {
     SVECTOR buf;
     s32 delta;
 
-    delta = getAngleDelta(D_800C977A, D_800D2390.tail.vy) >> 1;
+    delta = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy) >> 1;
 
     memcpy(&buf, (u8 *)&D_800D2390.tail, sizeof(buf));
 
@@ -366,7 +456,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
     func_800AE0C8(worldObjList, &D_800DBFB8[D_800C5B50], D_800D226C, st);
     func_800B83B4(worldObjList);
     for (i = 0; i < 3; i++) {
-        if (D_800D23D8[102] >> i & 1) {
+        if (D_800D23D8.unk66 >> i & 1) {
             s32 rot_z;
             vec = *(VECTOR *)&D_800D2128[i + 31];
             svec.vy = D_800D2128[i + 31].rot_y;
@@ -413,7 +503,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
             }
             worldObjList->unk2[0] = (u8)st->param.entrance.entranceIndex - 64 >= 2U;
             worldObjList->unk4[1] = st->param.entrance.entranceIndex & 1 ? -1 : 1;
-            worldObjList->unk2[1] = D_800D243F[0] & 1 ? -1 : worldObjList->unk2[0] == 0;
+            worldObjList->unk2[1] = D_800D23D8.unk67 & 1 ? -1 : worldObjList->unk2[0] == 0;
             worldObjList->unk4[0] = st->param.entrance.facingDirection;
         } else if (
             st->mode == 0 && (
@@ -443,7 +533,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
         } else {
             worldObjList->header[0] = 0;
             worldObjList->header[1] = st->vehicle;
-            if (!(D_800D243F[0] & 1)) {
+            if (!(D_800D23D8.unk67 & 1)) {
                 worldObjList->unk2[0] = 0;
                 worldObjList->unk2[1] = 1;
             }
@@ -451,7 +541,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
     } else {
         worldObjList->header[0] = 0;
         worldObjList->header[1] = st->vehicle;
-        if (!(D_800D243F[0] & 1)) {
+        if (!(D_800D23D8.unk67 & 1)) {
             worldObjList->unk2[0] = 0;
             worldObjList->unk2[1] = 1;
         }
@@ -465,10 +555,10 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
         D_800C5C18 = func_800BD6EC(st->vehicle);
     } else {
         for (i = 0; worldObjList->unk2[i] != 255 && i < 2; i++) {
-            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]].unk0, 0, NULL, NULL);
-            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]].unk1, 0, NULL, NULL);
-            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]].unk1, 0, NULL, NULL);
-            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]].unk0, 0, NULL, NULL);
+            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]][0], 0, NULL, NULL);
+            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]][1], 0, NULL, NULL);
+            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]][1], 0, NULL, NULL);
+            func_800BD82C(worldObjList, NULL, D_800C5984[worldObjList->unk2[0]][0], 0, NULL, NULL);
         }
     }
     for (i = 0; i < D_800C5B58; i++) {
@@ -505,14 +595,14 @@ s32 func_800ADE24(u8 *actor, SlotEntry *slot, Slot *ctx) {
 
     while (1) {
         u16 op = p->op;
-        if (op == 0xFF05) break;
+        if (op == SCRIPT_OP_CODE_END) break;
 
-        if (op == 0xFF0E) {
+        if (op == SCRIPT_OP_CODE_GOTO) {
             p = (ScriptOp *)(D_800D2288 + p->param);
             continue;
         }
 
-        if (op == 0xFF13 || op == 0xFF14) {
+        if (op == SCRIPT_OP_CODE_ADD_ENTITY || op == SCRIPT_OP_CODE_ADD_ENTITY_ALT) {
             u16 paramVal = p->param;
             s32 lowByte = *(u8 *)&p->param;
             s32 highByte = paramVal >> 8;
@@ -616,7 +706,7 @@ void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot *slot,
     }
 }
 
-void func_800AE31C(u8 *flags) {
+void func_800AE31C(WorldObjList *worldObjList) {
     TrackEntry *entry;
     ActorRecord *rec;
     s32 i;
@@ -627,7 +717,7 @@ void func_800AE31C(u8 *flags) {
     i = 0;
     rec = D_800DD6A8;
     for (; i < 2; i++, rec++) {
-        if ((flags + i)[2] == 0xFF) {
+        if (worldObjList->unk2[i] == 0xFF) {
             continue;
         }
         ptr = (void *)&D_800C9E74[i * 0x800]; // rail.obj entry?
@@ -637,7 +727,7 @@ void func_800AE31C(u8 *flags) {
         *(u32 *)&rec->unk08 = *ptr++;
         rec->unk0C = ptr;
         rec->entries = entry;
-        if (flags[0] == 1) {
+        if (worldObjList->header[0] == 1) {
             rec->field10 = 0x50;
         } else {
             rec->field10 = 0x64;  
@@ -646,18 +736,18 @@ void func_800AE31C(u8 *flags) {
         rec->unk1C = 0x1E;
         rec->unk1F = 0;
         rec->field20 = -1;
-        if (flags[0] - 1 < 4U) {
-            rec->flag1E = flags[5];
+        if (worldObjList->header[0] - 1 < 4U) {
+            rec->flag1E = worldObjList->unk4[1];
         } else {
             rec->flag1E = 1;  
         }
-        if (flags[0] == 1) {
+        if (worldObjList->header[0] == 1) {
             rec->count = 3;
         } else {
             rec->count = 5;  
         }
         for (j = 0; j < rec->count; j++, entry++) {
-            if (flags[0] == 1) {
+            if (worldObjList->header[0] == 1) {
                 if (j == 1) {
                     entry->targetIdx = (rec->flag1E == j) ? 1 : -1;
                 } else {
@@ -677,7 +767,7 @@ void func_800AE31C(u8 *flags) {
     }
 }
 
-s32 func_800AE518(u8 *flags) {
+s32 func_800AE518(WorldObjList *worldObjList) {
     s32 i;
     s32 j;
     s32 k;
@@ -688,7 +778,7 @@ s32 func_800AE518(u8 *flags) {
     res = 0;
     i = 0;
     rec = D_800DD6A8;
-    for (; (flags + i)[2] != 0xFF && i < 2; i++, rec++) {
+    for (; worldObjList->unk2[i] != 0xFF && i < 2; i++, rec++) {
         if (rec->unk1C > 0) {
             rec->unk1C--;
         }
@@ -697,7 +787,7 @@ s32 func_800AE518(u8 *flags) {
                 rec->field14 = 16;
             }
             rec->field14 += 4;
-            if (rec->field14 >= 9 && (D_800D23D8[0] - 1) >= 4U && rec->field20 <= 0x7FFFFF) {
+            if (rec->field14 >= 9 && (D_800D23D8.header[0] - 1) >= 4U && rec->field20 <= 0x7FFFFF) {
                 s16 out;
                 u32 val1;
                 u32 val2;
@@ -797,7 +887,7 @@ s32 func_800AE518(u8 *flags) {
         }
     }
     rec = D_800DD6A8;
-    for (i = 0; (flags + i)[2] != 0xFF && i < 2; i++, rec++) {
+    for (i = 0; worldObjList->unk2[i] != 0xFF && i < 2; i++, rec++) {
         s32 flag = 0;
         if (rec->unk1C == 0) {
             rec->unk03 = 0;
@@ -819,7 +909,7 @@ s32 func_800AE518(u8 *flags) {
             func_800BE69C(rec);
             rec->unk1C = 15;
             rec->field14 = 0;
-            if ((D_800D243F[0] & 0x40) == 0) {
+            if ((D_800D23D8.unk67 & 0x40) == 0) {
                 if (func_800BE720(rec) == 0) {
                     func_800B73A4(rec);
                 }
@@ -827,7 +917,7 @@ s32 func_800AE518(u8 *flags) {
         }
         if (rec->unk03 == 1 && flag != 0 && rec->unk1C > 0) {
             s32 idx = rec - D_800DD6A8;
-            if ((flags + idx)[2] == 1) {
+            if (worldObjList->unk2[idx] == 1) {
                 func_800B7530(rec);
             }
         }
@@ -835,7 +925,7 @@ s32 func_800AE518(u8 *flags) {
         if (rec->unk1C == 0 && rec->unk03 == 2) {
             rec->flag1E = -rec->flag1E;
             res |= 1 << i;
-            if (D_800D243F[0] & 64) {
+            if (D_800D23D8.unk67 & 64) {
                 rec->unk1C = -1;
             } else {
                 rec->unk1C = 30;
@@ -845,7 +935,7 @@ s32 func_800AE518(u8 *flags) {
             rec->unk1F = 0;
             for (j = 0; j < rec->count; j++, entry++) {
                 entry->prevHalf = 0;
-                if (flags[0] == 1) {
+                if (worldObjList->header[0] == 1) {
                     entry->prevWord = func_800B7080(i, j);
                     if (entry->targetIdx != 0) {
                         entry->targetIdx = -entry->targetIdx;
@@ -1001,9 +1091,9 @@ ScriptOp *func_800AF004(s32 *base, s32 flag) {
         ptr = (void *)base + offset;
         outerState = 0;
         while (result == NULL) {
-            if (ptr->op == 0xFF01) {
+            if (ptr->op == SCRIPT_OP_CODE_IF) {
                 outerState = 1;
-            } else if (ptr->op == 0xFF04) {
+            } else if (ptr->op == SCRIPT_OP_CODE_DO) {
                 outerState = 2;
                 innerState = 3;
             } else if (outerState == 0) {
@@ -1013,31 +1103,31 @@ ScriptOp *func_800AF004(s32 *base, s32 flag) {
                 if (val < 0) {
                     break;
                 }
-                if (val == 0 && ptr->op == 0xFF0E) {
+                if (val == 0 && ptr->op == SCRIPT_OP_CODE_GOTO) {
                     ptr = (void *)base + ptr->param;
                     continue;
                 }
             } else if (outerState == 2) {
-                if (ptr->op == 0xFF16) {
+                if (ptr->op == SCRIPT_OP_CODE_RETURN) {
                     if (flag != 0) {
                         break;
                     }
                     return result;
-                } else if (ptr->op == 0xFF05) {
+                } else if (ptr->op == SCRIPT_OP_CODE_END) {
                     if (innerState != outerState && innerState != 5) {
                         break;
                     }
-                } else if (ptr->op == 0xFF0A) {
+                } else if (ptr->op == SCRIPT_OP_CODE_IF_BLOCK) {
                     innerState = 1;
-                } else if (ptr->op == 0xFF0B) {
+                } else if (ptr->op == SCRIPT_OP_CODE_THEN) {
                     if (innerState == 1 || innerState == 4) {
                         innerState = 3;
                     }
-                } else if (ptr->op == 0xFF0C) {
+                } else if (ptr->op == SCRIPT_OP_CODE_ELSE_IF) {
                     if (innerState == outerState || innerState == 5) {
                         innerState = 4;
                     }
-                } else if (ptr->op == 0xFF0D) {
+                } else if (ptr->op == SCRIPT_OP_CODE_ELSE) {
                     if (innerState == outerState || innerState == 5) {
                         innerState = 6;
                     }
@@ -1049,12 +1139,12 @@ ScriptOp *func_800AF004(s32 *base, s32 flag) {
                         } else if (innerState == 4) {
                             innerState = 5;
                         }
-                    } else if (val == 0 && ptr->op == 0xFF0E) {
+                    } else if (val == 0 && ptr->op == SCRIPT_OP_CODE_GOTO) {
                         ptr = (void *)base + ptr->param;
                         continue;
                     }
                 } else if (innerState == 3 || innerState == 6) {
-                    if (ptr->op == 0xFF0E) {
+                    if (ptr->op == SCRIPT_OP_CODE_GOTO) {
                         ptr = (void *)base + ptr->param;
                         continue;
                     }
@@ -1073,20 +1163,20 @@ static s32 func_800AF28C(ScriptOp *p) {
     VECTOR vec1;
     s32 result = 1;
     switch (p->op) {
-    case 0xFF02:
-        if ((D_800D23D8[110] | (D_800D23D8[111] << 8)) < p->param) {
+    case SCRIPT_OP_CODE_STORY_AT_LEAST:
+        if ((D_800D23D8.unk6E | (D_800D23D8.unk6F << 8)) < p->param) {
             result = -1;
         }
         break;
-    case 0xFF1E:
+    case SCRIPT_OP_CODE_FAIL:
         result = -1;
         break;
-    case 0xFF03:
-        if ((D_800D23D8[110] | (D_800D23D8[111] << 8)) >= p->param) {
+    case SCRIPT_OP_CODE_STORY_BELOW:
+        if ((D_800D23D8.unk6E | (D_800D23D8.unk6F << 8)) >= p->param) {
             result = -1;
         }
         break;
-    case 0xFF06:
+    case SCRIPT_OP_CODE_CHECK_REGION_NUMBER:
         if (D_800C4DAC != 0) {
             s32 param;
             s32 val1;
@@ -1103,7 +1193,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF07: {
+    case SCRIPT_OP_CODE_CHECK_TILE_POSITION: {
         s32 param;
         s32 x1;
         s32 y1;
@@ -1123,7 +1213,7 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         break;
     }
-    case 0xFF09:
+    case SCRIPT_OP_CODE_CHECK_VEHICLE_TYPE:
         if (D_800C4DA8 == 0) {
             switch (p->param) {
             case 128:
@@ -1161,17 +1251,17 @@ static s32 func_800AF28C(ScriptOp *p) {
                     result = -1;
                 }
                 break;
-            case 48:
+            case VEHICLE_BALAMB_GARDEN:
                 if (D_800C4D38 != 48) {
                     result = -1;
                 }
                 break;
-            case 49:
+            case VEHICLE_CHOCOBO:
                 if (D_800C4D38 != 49) {
                     result = -1;
                 }
                 break;
-            case 0x32:
+            case VEHICLE_RAGNAROK:
                 if (D_800C4D38 != 50) {
                     result = -1;
                 }
@@ -1179,7 +1269,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             }
         }
         break;
-    case 0xFF0F:
+    case SCRIPT_OP_CODE_X_GREATER_THAN:
         if (D_800C4DAC != 0) {
             s32 param = p->param;
             s32 val1 = D_800C4DA0 + (D_800C4DA0 < 0 ? 3 : 0);
@@ -1191,7 +1281,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF10:
+    case SCRIPT_OP_CODE_Y_GREATER_THAN:
         if (D_800C4DAC != 0) {
             s32 param = p->param;
             s32 val1 = D_800C4DA4 + (D_800C4DA4 < 0 ? 3 : 0);
@@ -1203,7 +1293,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF11:
+    case SCRIPT_OP_CODE_X_LESS_THAN:
         if (D_800C4DAC != 0) {
             s32 param = p->param;
             s32 val1 = D_800C4DA0 + (D_800C4DA0 < 0 ? 3 : 0);
@@ -1215,7 +1305,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF12:
+    case SCRIPT_OP_CODE_Y_LESS_THAN:
         if (D_800C4DAC != 0) {
             s32 param = p->param;
             s32 val1 = D_800C4DA4 + (D_800C4DA4 < 0 ? 3 : 0);
@@ -1227,7 +1317,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF17: {
+    case SCRIPT_OP_CODE_CHECK_ENTITY_PROXIMITY: {
         s32 idx = 0;
         while (1) {
             idx = func_800BC688(p->param, idx + 1);
@@ -1254,7 +1344,7 @@ static s32 func_800AF28C(ScriptOp *p) {
         result = -1;
         break;
     }
-    case 0xFF1A:
+    case SCRIPT_OP_CODE_CHECK_TOUCHED_ENTITY:
         if (D_800C4D78 >= 0) {
             if (p->param != D_800DBFB8[D_800C4D78].marker) {
                 result = -1;
@@ -1263,7 +1353,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF1B:
+    case SCRIPT_OP_CODE_CHECK_TOUCHED_ENTITY_NO_VEHICLE:
         if (D_800C4D78 >= 0
             && p->param == D_800DBFB8[D_800C4D78].marker
             && D_800C5C18 != D_800C4D78
@@ -1279,7 +1369,7 @@ static s32 func_800AF28C(ScriptOp *p) {
             result = -1;
         }
         break;
-    case 0xFF1C: {
+    case SCRIPT_OP_CODE_CHECK_FACED_ENTITY:
         if (D_800C4D7C >= 0) {
             if (p->param == D_800DBFB8[D_800C4D7C].marker) {
                 u8 pad[8];
@@ -1291,7 +1381,7 @@ static s32 func_800AF28C(ScriptOp *p) {
                 vec1.vy = D_800DBFB8[D_800C4D7C].position.vy - vec2.vy;
                 vec1.vz = D_800DBFB8[D_800C4D7C].position.vz - vec2.vz;
                 ratan = ratan2(-vec1.vz, vec1.vx);
-                angle = getAngleDelta(ratan, D_800C977A);
+                angle = getAngleDelta(ratan, D_800C9770[1].vy);
                 if (angle > 512) {
                     result = -1;
                 }
@@ -1300,8 +1390,7 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         result = -1;
         break;
-    }
-    case 0xFF1D:
+    case SCRIPT_OP_CODE_CHECK_FACED_ENTITY_NO_VEHICLE:
         if (D_800C4D7C >= 0) {
             if (p->param == D_800DBFB8[D_800C4D7C].marker
                 && D_800C5C18 != D_800C4D7C
@@ -1319,7 +1408,7 @@ static s32 func_800AF28C(ScriptOp *p) {
                 vec1.vy = D_800DBFB8[D_800C4D7C].position.vy - vec2.vy;
                 vec1.vz = D_800DBFB8[D_800C4D7C].position.vz - vec2.vz;
                 ratan = ratan2(-vec1.vz, vec1.vx);
-                angle = getAngleDelta(ratan, D_800C977A);
+                angle = getAngleDelta(ratan, D_800C9770[1].vy);
                 if (angle > 512) {
                     result = -1;
                 }
@@ -1328,7 +1417,7 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         result = -1;
         break;
-    case 0xFF20:
+    case SCRIPT_OP_CODE_CHECK_BUTTON_INPUT:
         if (D_800C4DB4 == 0) {
             if (p->param == 0xFFFF) {
                 s8 val1 = D_800C96D8[0] != -1 ? ((u8)D_800C96D8[0] - 128) : 0;
@@ -1360,40 +1449,40 @@ static s32 func_800AF28C(ScriptOp *p) {
             }
         }
         break;
-    case 0xFF18:
-        if (p->param == 50) {
-            if (D_800D23D8[0] != 6) {
+    case SCRIPT_OP_CODE_CHECK_VEHICLE_APPROACHING:
+        if (p->param == VEHICLE_RAGNAROK) {
+            if (D_800D23D8.header[0] != 6) {
                 result = -1;
             }
-        } else if (p->param == 48) {
-            if (D_800D23D8[0] != 9) {
-                result = -1;
-            }
-        } else {
-            result = -1;
-        }
-        break;
-    case 0xFF19:
-        if (p->param == 50) {
-            if (D_800D23D8[0] != 5) {
-                result = -1;
-            }
-        } else if (p->param == 48) {
-            if (D_800D23D8[0] != 8) {
+        } else if (p->param == VEHICLE_BALAMB_GARDEN) {
+            if (D_800D23D8.header[0] != 9) {
                 result = -1;
             }
         } else {
             result = -1;
         }
         break;
-    case 0xFF21:
+    case SCRIPT_OP_CODE_CHECK_VEHICLE_ACTIVE:
+        if (p->param == VEHICLE_RAGNAROK) {
+            if (D_800D23D8.header[0] != 5) {
+                result = -1;
+            }
+        } else if (p->param == VEHICLE_BALAMB_GARDEN) {
+            if (D_800D23D8.header[0] != 8) {
+                result = -1;
+            }
+        } else {
+            result = -1;
+        }
+        break;
+    case SCRIPT_OP_CODE_CHECK_BATTLE_STATE:
         if (D_800C4DB0 == 0) {
             if (p->param != (((u32)D_800D226C->unk6C >> 8) & 1)) {
                 result = -1;
             }
         }
         break;
-    case 0xFF22: {
+    case SCRIPT_OP_CODE_CHECK_LOCATION_ENTRY_INDEX: {
         s32 val1 = (s32)D_800C4D64 - 4;
         val1 -= (s32)D_800C97A0;
         val1 >>= 4;
@@ -1402,12 +1491,12 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         break;
     }
-    case 0xFF25:
-        if (D_800D23D8[0] != p->param) {
+    case SCRIPT_OP_CODE_CHECK_WORLD_MAP_STATE:
+        if (D_800D23D8.header[0] != p->param) {
             result = -1;
         }
         break;
-    case 0xFF27: {
+    case SCRIPT_OP_CODE_CHECK_BIT_FLAG: {
         s32 val1 = (s8)(p->param >> 8);
         s32 val2 = (D_800D226C->flags[(s8)p->param >= 32] >> ((u8)p->param & 0x1F)) & 1;
         if (val1 != val2) {
@@ -1416,29 +1505,29 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         break;
     }
-    case 0xFF29:
+    case SCRIPT_OP_CODE_CHECK_DIALOG_ANSWERED:
         D_800C97A4 = func_8009D864(p->param);
         if (D_800C97A4 < 0) {
             result = -1;
         }
         break;
-    case 0xFF2A:
+    case SCRIPT_OP_CODE_COMPARE_DIALOG_RESPONSE:
         if (p->param != D_800C97A4) {
             result = -1;
         }
         break;
-    case 0xFF2C: {
+    case SCRIPT_OP_CODE_CHECK_DIALOG_OPEN: {
         if (((s8)(p->param >> 8)) != func_8009D9C8((s8)p->param)) {
             result = -1;
         }
         break;
     }
-    case 0xFF2D:
+    case SCRIPT_OP_CODE_COMPARE_SCRIPT_VAR:
         if (D_800D226C->bytes[(s8)p->param] != (p->param >> 8)) {
             result = -1;
         }
         break;
-    case 0xFF2F: {
+    case SCRIPT_OP_CODE_CHECK_RANDOM_NUMBER: {
         u16 pack = func_8009CC3C() | (func_8009CC3C() << 8);
         if (pack >= p->param) {
             result = -1;
@@ -1446,44 +1535,44 @@ static s32 func_800AF28C(ScriptOp *p) {
         }
         break;
     }
-    case 0xFF30:
+    case SCRIPT_OP_CODE_COMPARE_SCRIPT_VAR_GT:
         if ((u8)D_800D226C->bytes[(s8)p->param] >= (p->param >> 8)) {
             result = -1;
             break;
         }
         break;
-    case 0xFF31:
+    case SCRIPT_OP_CODE_COMPARE_SCRIPT_VAR_LT:
         if ((p->param >> 8) >= D_800D226C->bytes[(s8)p->param]) {
             result = -1;
         }
         break;
-    case 0xFF32:
+    case SCRIPT_OP_CODE_CHECK_LOCATION_FLAG:
         if (p->param == (((D_800C4D64->textureFlags >> 3) ^ 1) & 1)) {
             result = -1;
             break;
         }
         break;
-    case 0xFF33:
+    case SCRIPT_OP_CODE_COMPARE_LOCATION_BYTE:
         if ((u8)p->param != D_800C4D64->groundType) {
             result = -1;
         }
         break;
-    case 0xFF34:
+    case SCRIPT_OP_CODE_CHECK_COMBAT_SCENE_ID:
         if (p->param != g_battleConfig.battleSceneId) {
             result = -1;
         }
         break;
-    case 0xFF35:
+    case SCRIPT_OP_CODE_CHECK_BATTLE_ESCAPED:
         if (p->param != (g_battleConfig.result == 4)) {
             result = -1;
         }
         break;
-    case 0xFF38:
+    case SCRIPT_OP_CODE_CHECK_MOVEMENT:
         if (p->param != (D_800C4D50 != 0)) {
             result = -1;
         }
         break;
-    case 0xFF39:
+    case SCRIPT_OP_CODE_CHECK_BATTLEVAR:
         if (p->param != g_gameState.mainData.unk1FC) {
             result = -1;
         }

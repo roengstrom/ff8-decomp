@@ -1033,7 +1033,7 @@ void func_800A8270(SVECTOR *out) {
  * @brief Lay out and draw the world-map HUD trio at slide coordinate
  *        @c D_800D2452.
  *
- * Derives a wrap phase `0x100 - (u8)D_800D239A` from the low byte of the
+ * Derives a wrap phase `0x100 - (u8)D_800D2390.tail.vy` from the low byte of the
  * camera heading and passes it to @c func_800A8868 (drawn at
  * `D_800D2452 - 0x30`). When @c D_800C5454 is set, also draws the centred
  * element via @c func_800A8524 at `D_800D2452 - 0xA0`, with x offset
@@ -1056,7 +1056,7 @@ void func_800A8400(void) {
     s32 pos;
     s32 x;
 
-    phase = 0x100 - (u8)D_800D239A;
+    phase = 0x100 - (u8)D_800D2390.tail.vy;
     func_800A8868(phase, D_800D2452 - 0x30);
     if (D_800C5454 != 0) {
         pos = (0x300 - (D_800DB0D0[0].r + D_800DB0D0[0].g + D_800DB0D0[0].b * 2) * 2) >> 1;
@@ -1351,7 +1351,7 @@ static void func_800A8A28(s16 y) {
     setaddr(&D_800D244C->primList[BSC_HUD_IDX], prim);
 }
 
-/** Bits of @c D_800D2440 that select which zone list to walk. */
+/** Bits of @c D_800D23D8.unk68 that select which zone list to walk. */
 #define WORLD_SCATTER_KEY_MASK 0x1F
 /** Walking this far into the list means the zone is a named area, which is
  *  what @c D_800C5454 gates the location banner on. */
@@ -1425,7 +1425,7 @@ void func_800A8C1C(void) {
 
     D_800C5454 = 0;
     idx = 1;
-    if ((D_800D2440 & WORLD_SCATTER_KEY_MASK) != 4) {
+    if ((D_800D23D8.unk68 & WORLD_SCATTER_KEY_MASK) != 4) {
         idx = 2;
     }
 

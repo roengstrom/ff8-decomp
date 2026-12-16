@@ -56,17 +56,6 @@ typedef struct {
     s32      entry_base_off;  /* 0x28: offset from blob base to first pool entry */
 } LookupBlob;
 
-/**
- * @brief 32-byte record with two signed sentinel bytes near its tail.
- */
-typedef struct {
-    u8  pad00[3];
-    u8  byte3;          /**< 0x03: zone byte, must be 1 or 2 for a match. */
-    u8  pad04[0x1A];
-    s8  sb1E;           /**< 0x1E: signed sentinel byte (-1 = open slot). */
-    s8  sb1F;           /**< 0x1F: signed marker byte (0, 1, ...). */
-} SlotTarget;
-
 /* File-private byte-array view of the game-state block (unsized to force
  * self-expanded global addressing for matching codegen). */
 
@@ -80,9 +69,12 @@ extern s32             D_800DD698;
 extern s32             D_800DD69C;
 extern s32             D_800C971C;
 
+extern s32 func_800BC218(s32, VECTOR *, SVECTOR *);
+
 /* Per-scene angle bias applied to a placed sprite fan. */
 extern s32 func_800BC5E0(s32 ctx);
 extern u8 *func_800BC744(u8 *dst, s32 idx);
+extern s32 func_800BD040(s32 unused);
 extern void func_800BFFEC(void);
 extern void func_800C2C00(s32 a, s32 b, s32 c, s32 d, s32 e, U64 *f, s32 g, U64 *h);
 extern u8 *func_800BC8D8(u8 *buf, s32 magicId);
@@ -95,5 +87,6 @@ extern void func_800BB4E8(void);
 extern void func_800BC51C(VECTOR *src, VECTOR *dst);
 
 extern void func_800BC544(VECTOR *src, VECTOR *dst);
+extern s32 func_800BD640(u8 kind, ActorRecord *t);
 
 #endif /* WORLD_WE_OBJECT9_H */

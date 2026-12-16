@@ -77,7 +77,6 @@ extern u16 (*D_800C9EE4)[8];
 extern u16 (*D_800D2124)[8];
 extern void *D_800D2234;
 extern u8 D_800D2260;
-extern s16 D_800D2394;
 
 static void func_8009BFA0(DVECTOR *coords, s16 count);
 static u8 func_8009C870(void);
@@ -127,7 +126,7 @@ s32 func_800997E8(u16 *arg0) {
         }
         D_800C4FD0 = 0;
         D_800C4FD2 += D_800C4D50 >> 3;
-        if ((D_800D23D8[104] & 0x1F) == 4 && entries[i].unk2 >= 81) {
+        if ((D_800D23D8.unk68 & 0x1F) == 4 && entries[i].unk2 >= 81) {
             D_800C4D0C = D_800D2260 = (&D_800C97CC[entries[i].unk2])[-81];
         } else {
             D_800C4D0C = D_800D2260 = D_800C9734[entries[i].unk2];
@@ -142,7 +141,7 @@ s32 func_800997E8(u16 *arg0) {
             for (k = 0; D_800C4FC8[k] < limit; k++) {
                 limit -= D_800C4FC8[k];
             }
-            if ((D_800D23D8[104] & 0x1F) == 4 && entries[i].unk2 >= 80) {
+            if ((D_800D23D8.unk68 & 0x1F) == 4 && entries[i].unk2 >= 80) {
                 *arg0 = D_800D2124[entries[i].unk2 - 80][k];
             } else {
                 *arg0 = D_800C9EE4[entries[i].unk2][k];
@@ -168,7 +167,7 @@ s32 func_800997E8(u16 *arg0) {
  * (via @c LoadImage), and — when bit 3 of @c desc.flag is set —
  * @c rect2 / @c data2 are blitted too.
  *
- * Afterwards, unconditionally: if the low 5 bits of @c D_800D2440 are neither 3
+ * Afterwards, unconditionally: if the low 5 bits of @c D_800D23D8.unk68 are neither 3
  * nor 4, the fixed VRAM rectangle @c {0x360,0x100,0x10,0x40} is refreshed via
  * @c ClearImage.
  *
@@ -201,7 +200,7 @@ void func_80099B48(Entity *entity, s32 *script) {
             off = script[i];
         }
     }
-    mode = D_800D2440 & 0x1F;
+    mode = D_800D23D8.unk68 & 0x1F;
     if (mode != 3 && mode != 4) {
         RECT rect;
         rect.x = 0x360;
@@ -216,9 +215,9 @@ void func_80099B48(Entity *entity, s32 *script) {
  * @brief (Re)initialise the world-map sound sequence and reload the sample banks.
  *
  * Decides whether to reload the current sequence: it skips the reload (just issuing
- * @c sndCmdC1(0,0x1E,0x7F)) only when the scatter key @c D_800D2442 already matches
+ * @c sndCmdC1(0,0x1E,0x7F)) only when the scatter key @c D_800D23D8.unk6A already matches
  * @c g_fieldVars->audioChannel0State AND the scene is not mode 2. Otherwise it parses
- * the sequence for @c (s8)D_800D2442 via @c getScrollState (which fills bank selector,
+ * the sequence for @c (s8)D_800D23D8.unk6A via @c getScrollState (which fills bank selector,
  * a "ready" flag, and three handles), wires it up with @c FastMemCpy, records the
  * bank selector, and then either — for an active mode-2 scene — drains the audio
  * engine and pushes the new sequence (@c sndProcessAudio + @c func_8009CDC4), or stops
@@ -244,7 +243,7 @@ void func_80099C84(void) {
     D_800C4FBC = 0;
     D_800C4FC0 = 0;
     mode2 = (g_worldTransfer.mode == WORLD_ENTER_FROM_BATTLE);
-    key = D_800D2442;
+    key = D_800D23D8.unk6A;
     if (key != g_fieldVars->audioChannel0State || mode2) {
         result = getScrollState((s8)key, &b18, &w1C, &w20, &w24, &w28);
         if (result != 0) {
@@ -428,7 +427,7 @@ void func_80099F78(void) {
         s32 r;
         s32 v;
         func_8009D16C(4);
-        v = abs(D_800D2394) >> 6;
+        v = abs(D_800D2390.head.vz) >> 6;
         r = CLAMP(v, 0, 127);
         pan = 127 - (r >> 1);
         pan = CLAMP(pan, 90, 126);
@@ -445,7 +444,7 @@ void func_80099F78(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        if (D_800D23D8[i + 2] != 0xFF && D_800DD6A8[i].entries->unk30 == 1
+        if (D_800D23D8.unk2[i] != 0xFF && D_800DD6A8[i].entries->unk30 == 1
                 && D_800DD6A8[i].field20 < best) {
             best = D_800DD6A8[i].field20;
             bestIdx = i;
@@ -767,14 +766,14 @@ s32 func_8009AEE4(s32 mode) {
         if ((D_800C4D8C * 11) << 13 > D_800C4F4C[mode].fieldC) {
             if (D_800C4D38 == 50 && D_800C5268 < 0) {
                 func_8009FF70(50, D_800C4D3C, buf2);
-                if (D_800D2394 == buf2[2]) {
+                if (D_800D2390.head.vz == buf2[2]) {
                     D_800C5268 = 0;
                 }
             }
             if (D_800C5268 >= 0) {
                 D_800C5268++;
             }
-            if (D_800D23D8[0] >= 5) {
+            if (D_800D23D8.header[0] >= 5) {
                 return;
             }
             if (D_800C4D38 == 50 && D_800C5268 < 3) {
@@ -942,7 +941,7 @@ void func_8009B550(s32 slotIdx, s32 strIdx, u8 *text, s32 arg3, s32 arg4, s32 ar
 /**
  * @brief One-shot: close the high dialog slots when a trigger fires.
  *
- * Gated by two early-outs — the global disable byte @c D_800D23D8[0] and the
+ * Gated by two early-outs — the global disable byte @c D_800D23D8.header[0] and the
  * one-shot latch @c D_800C4DBC (so the body runs at most once until the latch
  * is cleared elsewhere).
  *
@@ -962,7 +961,7 @@ void func_8009B748(void) {
     u32 prev;
     s32 i;
 
-    if (D_800D23D8[0] != 0) {
+    if (D_800D23D8.header[0] != 0) {
         return;
     }
     if (D_800C4DBC != 0) {
@@ -1167,7 +1166,7 @@ void func_8009B954(s32 x, s32 y, s32 isInitializing) {
                 s32 amb00;
                 s32 amb02;
                 Entry12 *e = func_8009DA54(key);
-                D_800D23D8[0] = 13;
+                D_800D23D8.header[0] = 13;
                 D_800C4D28 = 1;
                 voice00 = D_800C526C[3].field00;
                 voice02 = D_800C526C[3].field02;
@@ -1255,8 +1254,8 @@ static void func_8009BFA0(DVECTOR *coords, s16 count) {
  * Transforms the constant view offset @c D_800980DC by a rotation matrix into a
  * local vector. The matrix is normally the global @c D_800C9838, but a per-frame
  * matrix from @c func_800ACD38 is used instead when a special mode is active:
- * @c D_800C4D38 == 0x32, @c D_800C4D3C == 0, @c D_800D23D8[0] == 0, and the angle
- * from @c getAngleDelta(D_800C977A, D_800D239A) is within @c ±0x241.
+ * @c D_800C4D38 == 0x32, @c D_800C4D3C == 0, @c D_800D23D8.header[0] == 0, and the angle
+ * from @c getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy) is within @c ±0x241.
  *
  * The transformed offset's X and Z are added to the base position @c D_800C9868
  * to form @c D_800D23C0 (Z cleared), then the rotation and translation matrices
@@ -1270,12 +1269,12 @@ void func_8009C070(void) {
     s32 v;
 
     localA = D_800980DC;
-    angle = getAngleDelta(D_800C977A, D_800D239A);
+    angle = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
     /* Special mode when the three flags hold and the angle's absolute value (in
        @c v) is within ±0x241 of zero — build a per-frame matrix; else use the
        global one. @c v is assigned in the condition so the lazy @c abs() compares
        a plain variable (a narrow operand would split the compare in two). */
-    if (D_800C4D38 == 0x32 && D_800C4D3C == 0 && D_800D23D8[0] == 0 &&
+    if (D_800C4D38 == 0x32 && D_800C4D3C == 0 && D_800D23D8.header[0] == 0 &&
         (v = angle, ABS(v) < 0x241)) {
         func_800ACD38(&localMtx);
         ApplyMatrixLV(&localMtx, &localA, &localB);
@@ -1350,15 +1349,15 @@ void func_8009C294(s32 cmd) {
 
     if ((D_800C4D38 == 0x32 || D_800C4D38 == 0x30) &&
         ((cmd & 0xFFFF) == 0x2C || (cmd & 0xFFFF) == 0x41 || (cmd & 0xFFFF) == 0x11)) {
-        if (func_800A2D50(0, (s16)func_800BEC1C(D_800C4D38), D_800C9778, 0, 0, 0) &&
-            func_800A2D50(D_800C4D38, 0, D_800C9778, 0, 0, 0)) {
+        if (func_800A2D50(0, (s16)func_800BEC1C(D_800C4D38), &D_800C9770[1], 0, 0, 0) &&
+            func_800A2D50(D_800C4D38, 0, &D_800C9770[1], 0, 0, 0)) {
             u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
             D_800780D8[0x108] &= ~0x20;
-            D_800D23D8[0x66] &= ~0x20;
+            D_800D23D8.unk66 &= ~0x20;
         } else {
             u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
             D_800780D8[0x108] |= 0x20;
-            D_800D23D8[0x66] |= 0x20;
+            D_800D23D8.unk66 |= 0x20;
         }
     }
     func_8009D630();
@@ -1585,14 +1584,14 @@ void func_8009C780(s32 idx, s32 arg, s32 pan) {
 void func_8009C7DC(void) {
     u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
     D_800780D8[0x108] |= 0x20;
-    D_800D23D8[0x66] |= 0x20;
+    D_800D23D8.unk66 |= 0x20;
 }
 
 /** Clears bit 0x20 on two related flag bytes. */
 void func_8009C808(void) {
     u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
     D_800780D8[0x108] &= ~0x20;
-    D_800D23D8[0x66] &= ~0x20;
+    D_800D23D8.unk66 &= ~0x20;
 }
 
 /**

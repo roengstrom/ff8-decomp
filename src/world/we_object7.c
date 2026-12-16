@@ -2,14 +2,17 @@
 #include "game.h"
 #include "psxsdk/libgte.h"
 #include "world.h"
+#include "world/script_op.h"
+#include "world/we_object0.h"
+#include "world/we_object1.h"
+#include "world/we_object3.h"
+#include "world/we_object5.h"
 #include "world/we_object6.h"
 #include "world/we_object7.h"
-#include "world/we_object3.h"
-#include "world/we_object1.h"
+#include "world/we_object9.h"
+#include "world/we_object10.h"
 
-/* ActorRecord now lives in world.h (shared across world TUs). */
-
-
+extern s32 D_800DCAD8;
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B310C);
 
@@ -64,10 +67,10 @@ void func_800B3868(ActorRecord *obj) {
             diff.vx = target->screen.vx - current->screen.vx;
             diff.vy = target->screen.vy - current->screen.vy;
             diff.vz = target->screen.vz - current->screen.vz;
-            current->unk18 = 0;
+            current->unk18.vx = 0;
             horizDist = SquareRoot0(diff.vz * diff.vz + diff.vx * diff.vx);
-            current->pitch = ratan2(-diff.vy, horizDist);
-            current->yaw = ratan2(-diff.vz, diff.vx) + 0x800;
+            current->unk18.vz = ratan2(-diff.vy, horizDist);
+            current->unk18.vy = ratan2(-diff.vz, diff.vx) + 0x800;
         }
     }
 }
@@ -158,7 +161,7 @@ s32 func_800B7080(s32 idx, s32 count) {
 
     cmds  = D_800C5C44;
     pairs = D_800C5984;
-    modes = D_800D23D8;
+    modes = &D_800D23D8;
 
     pair = &pairs[modes[i + 2] * 2];
     a = (s32)cmds[(pair[0] - 0x40) * four] - 0x80;
@@ -244,26 +247,26 @@ s32 func_800B85DC(s16 *out) {
 
     if (op != 0) {
         while (1) {
-            if (op->op == 0xFF05) break;
+            if (op->op == SCRIPT_OP_CODE_END) break;
 
-            if (op->op == 0xFF0E) {
+            if (op->op == SCRIPT_OP_CODE_GOTO) {
                 op = (ScriptOp *)&D_800C96C8[op->param];
                 continue;
-            } else if (op->op == 0xFF08) {
+            } else if (op->op == SCRIPT_OP_CODE_WARP_TO_FIELD) {
                 *out = op->param;
                 result = 1;
                 break;
-            } else if (op->op == 0xFF2B) {
+            } else if (op->op == SCRIPT_OP_CODE_START_BATTLE) {
                 *out = op->param;
                 result = 3;
                 break;
-            } else if (op->op == 0xFF1F) {
+            } else if (op->op == SCRIPT_OP_CODE_SHOW_TEXT_BOX) {
                 s8 lo = op->param;
                 u8 hi = op->param >> 8;
                 func_8009B358(lo, hi, 0);
-            } else if (op->op == 0xFF26) {
-                D_800D23D8[0] = (u8)op->param;
-            } else if (op->op == 0xFF28) {
+            } else if (op->op == SCRIPT_OP_CODE_SET_WORLD_MAP_STATE) {
+                D_800D23D8.header[0] = (u8)op->param;
+            } else if (op->op == SCRIPT_OP_CODE_SET_BIT_FLAG) {
                 u8 enable = op->param >> 8;
                 s8 bitPos = op->param;
                 if (enable) {
@@ -271,21 +274,21 @@ s32 func_800B85DC(s16 *out) {
                 } else {
                     CLEAR_FLAG(D_800D226C->flags, bitPos);
                 }
-            } else if (op->op == 0xFF23) {
+            } else if (op->op == SCRIPT_OP_CODE_SHOW_CHOICE_BOX) {
                 s8 lo = op->param;
                 s8 hi = op->param >> 8;
                 func_8009B550(lo, hi, 0, 1, 2, 1, 2);
-            } else if (op->op == 0xFF2E) {
+            } else if (op->op == SCRIPT_OP_CODE_SET_SCRIPT_VAR) {
                 u8 byteIdx = op->param;
                 u8 byteVal = op->param >> 8;
                 if (byteIdx < 2) {
                     D_800D226C->bytes[(s8)byteIdx] = byteVal;
                 }
-            } else if (op->op == 0xFF24) {
+            } else if (op->op == SCRIPT_OP_CODE_CLOSE_TEXT_BOX) {
                 func_8009D8A8(op->param);
-            } else if (op->op == 0xFF36) {
+            } else if (op->op == SCRIPT_OP_CODE_CONSUME_INPUT) {
                 D_800C4DBC = 1;
-            } else if (op->op == 0xFF37) {
+            } else if (op->op == SCRIPT_OP_CODE_ADD_ITEM) {
                 s8 lo = op->param;
                 u8 hi = op->param >> 8;
                 addItemToInventory(lo, hi);
