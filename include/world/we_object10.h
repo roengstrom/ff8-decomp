@@ -20,7 +20,6 @@ extern u8             D_800DCE78[];
 extern s32            D_800C5DAC;
 extern LookupTarget  *D_800DDB00[];
 extern u8            *D_800C9E34;
-extern SVECTOR D_800C5D9C[2];
 
 extern void func_800BAC84(u8 *p);
 extern s32  func_800BA870(u8 *p);

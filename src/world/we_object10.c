@@ -13,7 +13,7 @@
 #include "world/we_object1.h"
 #include "world/we_object9.h"
 
-
+extern SVECTOR D_800C5D9C[2];
 
 
 
@@ -482,10 +482,10 @@ s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2) {
         pos = arg0->position;
         pos.vy = D_800C97F4;
         vec = arg0->vec;
-        vec.vy += (func_8009CC3C() - 0x80) * 16;
+        vec.vy += (func_8009CC3C() - 128) * 16;
         func_800AC0A0(marker, &pos, &vec, 3);
         vec = arg0->vec;
-        vec.vy -= (func_8009CC3C() - 0x80) * 16;
+        vec.vy -= (func_8009CC3C() - 128) * 16;
     }
 }
 
