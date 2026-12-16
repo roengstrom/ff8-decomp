@@ -1665,7 +1665,72 @@ s32 func_800B00D8(u32 kind) {
     return out;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B01A0);
+s32 func_800B01A0(s16 viewY, s16 viewX, VECTOR *pos, SVECTOR *screenOut, s8 *byteOut, s16 *halfOut) {
+    SVECTOR vec1;
+    SVECTOR vec2;
+    SVECTOR vec3;
+    SVECTOR vec4;
+    VECTOR vec5;
+    s32 result;
+    s16 cellPos;
+    s32 val1;
+    s32 val2;
+    u16 val3;
+
+    result = -1;
+    gte_sttr(&vec5);
+    gte_ldtr(0, 0, 0);
+    cellPos = worldPosToCell(pos, &vec3);
+
+    if (ABS_DIFF(func_800A4700(cellPos, viewX), 0) >= 6
+            || ABS_DIFF(func_800A475C(cellPos, viewX), 0) >= 6) {
+        result = 0;
+        if (byteOut != NULL) {
+            *byteOut = 0;
+        }
+    } else {
+        if (byteOut != NULL) {
+            *byteOut = 1;
+        }
+    }
+
+    func_800AC9F4(&vec4, viewY, cellPos);
+    vec1.vx = vec3.vx + (D_800DB0E8.vx + vec4.vx);
+    vec1.vy = vec3.vy + (D_800DB0E8.vy + vec4.vy);
+    vec1.vz = vec3.vz + (D_800DB0E8.vz + vec4.vz);
+    gte_ldv0(&vec1);
+    gte_rtps();
+
+    gte_stsz(&val1);
+    val1 = (val1 >> 2) - D_800C4D30;
+    if (val1 >= 0) {
+        val2 = vec3.vy * (ONE - val1) / ONE;
+        val1 /= 64;
+        vec3.vy = val2 + val1 * val1;
+    }
+    
+    if (result == -1) {
+        vec1.vy = D_800DB0EC + vec4.vy + vec3.vy;
+        gte_ldv0(&vec1);
+        gte_rtps();
+        gte_stsxy(&vec2);
+        val3 = vec2.vx + 199;
+        result = 0;
+        if (val3 < 719) {
+            result = vec2.vy >= -29;
+        }
+    }
+
+    if (halfOut != NULL) {
+        *halfOut = cellPos;
+    }
+
+    screenOut->vx = vec4.vx + vec3.vx;
+    screenOut->vy = vec4.vy + vec3.vy;
+    screenOut->vz = vec4.vz + vec3.vz;
+    gte_SetTransVector(&vec5);
+    return result;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B04CC);
 
