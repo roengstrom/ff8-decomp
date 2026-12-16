@@ -12,6 +12,11 @@
 #include "psxsdk/libapi.h"
 #include "psxsdk/kernel.h"
 
+typedef enum {
+    MEMORY_CARD_POLL_NO_PENDING_REQUEST = 0,
+    MEMORY_CARD_POLL_REQUEST_PENDING = 1
+} MemoryCardPollState;
+
 static void ShutdownPeripherals(void);
 static void StoreIconGrays(u16 *clut);
 static void SetPocketStationExecFlag(int port, int block, int exec);
@@ -21,11 +26,19 @@ static void AppendString2(u8 *dst, u8 *src);
 static void CopyBytes2(u8 *src, u8 *dst, s32 numBytes);
 static void WaitVSync(s32 mode);
 static void WaitForMemoryCardPort(s32 chan);
+static s32 TestMemoryCardEvent(s32 event);
+static MemoryCardEvent PollMemoryCardSoftwareEvents(void);
+static MemoryCardEvent WaitMemoryCardSoftwareEvent(void);
+static MemoryCardEvent PollMemoryCardHardwareEvents(void);
+static MemoryCardEvent WaitMemoryCardHardwareEvent(void);
+static s32 IsMemoryCardChanged(s32 chan);
+static void SetMemoryCardChanged(s32 chan, u8 val);
+static MemoryCardStatus GetMemoryCardStatus(s32 chan);
+static MemoryCardStatus TestMemoryCardFormat(s32 chan);
 static void ShutdownPocketStation(void);
 void shutdownCardSubsystem(void);
 void initBattleSubsystems(void);
 
-extern CardDataBlock g_cardData;
 extern s8 g_lastMemoryCardResult;
 extern u8 g_paletteIndices[];
 
@@ -190,156 +203,114 @@ static void WaitForMemoryCardPort(s32 chan) {
     _card_wait(GetMemoryCardChannelPort(chan));
 }
 
-
 /**
  * @brief Test a BIOS event (wrapper for PsyQ TestEvent).
  * @param event Event descriptor to test.
  * @return Nonzero if the event has been delivered.
  */
-s32 testCardEvent(s32 event) { return TestEvent(event); }
-
-
-/**
- * @brief Poll the first 4 memory card events and return which one fired.
- * @return Event index 0-3 if an event was delivered, or -1 if none fired.
- * @note Tests events from g_cardData array entries [0..3] in order.
- */
-s32 pollCardEvents(void) {
-
-    CardDataBlock *blk = &g_cardData;
-    if (testCardEvent(blk->events[0])) return 0;
-    if (testCardEvent(blk->events[1])) return 1;
-    if (testCardEvent(blk->events[2])) return 2;
-    if (testCardEvent(blk->events[3])) return 3;
-    return -1;
+static s32 TestMemoryCardEvent(s32 event) {
+    return TestEvent(event);
 }
 
+static MemoryCardEvent PollMemoryCardSoftwareEvents(void) {
+    if (TestMemoryCardEvent(g_cardData.softwareEventFinished)) {
+        return MEMORY_CARD_EVENT_FINISHED;
+    }
+    if (TestMemoryCardEvent(g_cardData.softwareEventError)) {
+        return MEMORY_CARD_EVENT_ERROR;
+    }
+    if (TestMemoryCardEvent(g_cardData.softwareEventTimeout)) {
+        return MEMORY_CARD_EVENT_TIMEOUT;
+    }
+    if (TestMemoryCardEvent(g_cardData.softwareEventNewCard)) {
+        return MEMORY_CARD_EVENT_NEW_CARD;
+    }
+
+    return MEMORY_CARD_EVENT_NONE;
+}
 
 /**
- * @brief Wait up to 180 frames (0xB4) for a memory card event, polling each VSync.
- * @return Event index 0-3 if an event fires, or 2 (timeout) if none fires within the limit.
+ * @brief Polls the memory card synchronously, times out after 180 tries.
+ *
+ * @return 0 if the operation finished, 1 on an error, 2 on a timeout or when no event fires
+ *         in time, 3 if a new card was inserted.
  */
-s32 waitCardEvent(void) {
+static MemoryCardEvent WaitMemoryCardSoftwareEvent(void) {
     s32 i;
-    s32 result;
-    for (i = 0; i < 0xB4; i++) {
-        result = pollCardEvents();
-        if (result != -1) return result;
+    MemoryCardEvent result;
+    for (i = 0; i < 180; i++) {
+        result = PollMemoryCardSoftwareEvents();
+        if (result != MEMORY_CARD_EVENT_NONE) {
+            return result;
+        }
         WaitVSync(0);
     }
-    return 2;
+    return MEMORY_CARD_EVENT_TIMEOUT;
 }
 
-
-/** @brief Poll memory card events once, returning the result.
- * @return Event index 0-3 if fired, or -1 if none.
- */
-s32 pollCardEventsDiscard(void) { return pollCardEvents(); }
-
-
-/**
- * @brief Poll the second set of 4 memory card events and return which one fired.
- * @return Event index 0-3 if an event was delivered, or -1 if none fired.
- * @note Tests events from g_cardData array entries [4..7] in order.
- */
-s32 pollCardEventsSecondary(void) {
-
-    CardDataBlock *blk = &g_cardData;
-    if (TestEvent(blk->events[4])) return 0;
-    if (TestEvent(blk->events[5])) return 1;
-    if (TestEvent(blk->events[6])) return 2;
-    if (TestEvent(blk->events[7])) return 3;
-    return -1;
+MemoryCardEvent PollMemoryCardSoftwareEventsWrapper(void) {
+    return PollMemoryCardSoftwareEvents();
 }
 
-
-/**
- * @brief Busy-wait up to 16384 iterations for a secondary memory card event.
- * @return Event index 0-3 if an event fires, or 2 (timeout) if none fires within the limit.
- * @note Unlike waitCardEvent, this does not VSync between polls (tight busy-wait).
- */
-s32 busyWaitCardEvent(void) {
-    s32 i;
-    s32 result;
-    for (i = 0; i < 0x4000; i++) {
-        result = pollCardEventsSecondary();
-        if (result != -1) return result;
+static MemoryCardEvent PollMemoryCardHardwareEvents(void) {
+    if (TestEvent(g_cardData.hardwareEventFinished)) {
+        return MEMORY_CARD_EVENT_FINISHED;
     }
-    return 2;
+    if (TestEvent(g_cardData.hardwareEventError)) {
+        return MEMORY_CARD_EVENT_ERROR;
+    }
+    if (TestEvent(g_cardData.hardwareEventTimeout)) {
+        return MEMORY_CARD_EVENT_TIMEOUT;
+    }
+    if (TestEvent(g_cardData.hardwareEventNewCard)) {
+        return MEMORY_CARD_EVENT_NEW_CARD;
+    }
+
+    return MEMORY_CARD_EVENT_NONE;
 }
 
+static MemoryCardEvent WaitMemoryCardHardwareEvent(void) {
+    s32 i;
+    MemoryCardEvent result;
+    for (i = 0; i < 0x4000; i++) {
+        result = PollMemoryCardHardwareEvents();
+        if (result != MEMORY_CARD_EVENT_NONE) {
+            return result;
+        }
+    }
+    return MEMORY_CARD_EVENT_TIMEOUT;
+}
 
-/**
- * @brief Read a memory card status byte for a given port and slot.
- * @param cardId Packed card identifier (port in bit 4, slot in lower bits).
- * @return Status byte from CardDataBlock.status[port][slot].
- */
-s32 getCardStatus(s32 cardId) {
+static s32 IsMemoryCardChanged(s32 chan) {
     CardDataBlock *blk = &g_cardData;
-    s32 port = GetMemoryCardChannelPort(cardId);
-    s32 slot = GetMemoryCardChannelSlot(cardId);
-    return blk->status[port][slot];
+    s32 port = GetMemoryCardChannelPort(chan);
+    s32 slot = GetMemoryCardChannelSlot(chan);
+    return blk->memoryCardChanged[port][slot];
 }
 
-
-/**
- * @brief Write a memory card status byte for a given port and slot.
- * @param cardId Packed card identifier (port in bit 4, slot in lower bits).
- * @param val Status value to write.
- */
-void setCardStatus(s32 cardId, u8 val) {
+static void SetMemoryCardChanged(s32 chan, u8 val) {
     CardDataBlock *blk = &g_cardData;
-    s32 port = GetMemoryCardChannelPort(cardId);
-    s32 slot = GetMemoryCardChannelSlot(cardId);
-    blk->status[port][slot] = val;
+    s32 port = GetMemoryCardChannelPort(chan);
+    s32 slot = GetMemoryCardChannelSlot(chan);
+    blk->memoryCardChanged[port][slot] = val;
 }
 
-
-/**
- * @brief Write a secondary memory card status byte for a given port and slot.
- * @param cardId Packed card identifier (port in bit 4, slot in lower bits).
- * @param val Status value to write.
- */
-void setCardStatusSecondary(s32 cardId, u8 val) {
+void SetMemoryCardUnformatted(s32 chan, u8 val) {
     CardDataBlock *blk = &g_cardData;
-    s32 port = GetMemoryCardChannelPort(cardId);
-    s32 slot = GetMemoryCardChannelSlot(cardId);
-    blk->statusAlt[port][slot] = val;
+    s32 port = GetMemoryCardChannelPort(chan);
+    s32 slot = GetMemoryCardChannelSlot(chan);
+    blk->memoryCardUnformatted[port][slot] = val;
 }
 
-
-/** @brief Mark a memory card slot as busy/active (set status byte to 1). */
-void markCardBusy(s32 cardId) {
-    setCardStatus(cardId, 1);
+void MarkMemoryCardChanged(s32 chan) {
+    SetMemoryCardChanged(chan, 1);
 }
 
-
-/** @brief Read memory card status for a given card slot.
- * @param cardId Packed card identifier.
- * @return Status byte.
- */
-s32 readCardStatusDiscard(s32 cardId) {
-    return getCardStatus(cardId); // Return value appears unused
+s32 IsMemoryCardChangedWrapper(s32 chan) {
+    return IsMemoryCardChanged(chan);
 }
 
-
-/**
- * @brief Query memory card info and return status code.
- *
- * Marks the card's command byte as pending (cmdBytes[port][slot] = 2),
- * then issues _card_info and waits for the event result. Retries up to
- * 180 times if the card doesn't respond.
- *
- * @param cardId Packed card identifier (used for _card_info calls).
- * @param chanId Packed card identifier (used for port/slot lookup).
- * @return 0 if card has no status, 1 if card present or new,
- *         3 on unknown event, 4 on timeout.
- * @note K&R declaration + shadowed chanId required for matching codegen.
- */
-s32 getCardInfo(cardId, chanId)
-s32 cardId;
-s32 chanId;
-{
+static MemoryCardStatus GetMemoryCardStatus(s32 chan) {
     s32 port;
     CardDataBlock *card;
     s32 chanId;
@@ -350,39 +321,32 @@ s32 chanId;
     port = GetMemoryCardChannelPort(chanId);
     slot = GetMemoryCardChannelSlot(chanId);
 
-    card->cmdBytes[port][slot] = 2;
+    card->memoryCardRetryCounter[port][slot] = 2;
     for (retries = 0; retries < 180; retries++) {
-        WaitForMemoryCardPort(cardId);
-        if (_card_info(cardId) == 0)
+        WaitForMemoryCardPort(chan);
+        if (!_card_info(chan)) {
             continue;
-        switch (waitCardEvent()) {
-        case 0:
-            return getCardStatus(cardId) != 0;
-        case 1:
-            markCardBusy(cardId);
-            return 4;
-        case 3:
-            markCardBusy(cardId);
-            setCardStatusSecondary(cardId, 0);
-            return 1;
+        }
+        switch (WaitMemoryCardSoftwareEvent()) {
+        case MEMORY_CARD_EVENT_FINISHED:
+            return IsMemoryCardChanged(chan) ? MEMORY_CARD_STATUS_CHANGED : MEMORY_CARD_STATUS_UNCHANGED;
+        case MEMORY_CARD_EVENT_ERROR:
+            MarkMemoryCardChanged(chan);
+            return MEMORY_CARD_STATUS_ERROR;
+        case MEMORY_CARD_EVENT_NEW_CARD:
+            MarkMemoryCardChanged(chan);
+            SetMemoryCardUnformatted(chan, 0);
+            return MEMORY_CARD_STATUS_CHANGED;
         default:
-            markCardBusy(cardId);
-            return 3;
+            MarkMemoryCardChanged(chan);
+            return MEMORY_CARD_STATUS_NO_CARD;
         }
     }
-    markCardBusy(cardId);
-    return 4;
+    MarkMemoryCardChanged(chan);
+    return MEMORY_CARD_STATUS_ERROR;
 }
 
-
-/**
- * @brief Initialize all memory card event handlers.
- *
- * Iterates over 2 ports and 4 events per port, calling PackMemoryCardChannel
- * to get an event handle and WaitForMemoryCardPort to configure it. Then calls
- * pollCardEventsDiscard to finalize.
- */
-void initCardEventHandlers(void) {
+void WaitForMemoryCardsIdle(void) {
     s32 j;
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -390,152 +354,110 @@ void initCardEventHandlers(void) {
             WaitForMemoryCardPort(PackMemoryCardChannel(i, j));
         }
     }
-    pollCardEventsDiscard();
+    PollMemoryCardSoftwareEventsWrapper();
 }
 
-
-/**
- * @brief Initialize the memory card data block.
- *
- * Clears the status byte, fills all command byte slots with 2
- * (2 ports x 4 slots), then calls initCardEventHandlers.
- */
-void initCardDataBlock(void)
-{
-    CardDataBlock *card = &g_cardData;
+void ResetMemoryCardStatusPoll(void) {
     s32 i, j;
 
-    card->statusByte = 0;
+    g_cardData.memoryCardPollState = MEMORY_CARD_POLL_NO_PENDING_REQUEST;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            card->cmdBytes[i][j] = 2;
+            g_cardData.memoryCardRetryCounter[i][j] = 2;
         }
     }
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
 }
 
-
-/**
- * @brief Poll memory card events and advance the card state machine.
- *
- * State 0 (idle): Issues _card_info to start a card operation, transitions
- * to state 1, sets the poll timer to 180 frames.
- *
- * State 1 (polling): Calls pollCardEventsDiscard and dispatches on the result:
- *   event 0: Card ready — clears state, resets cmd byte, returns getCardStatus != 0.
- *   event 1: Match — clears state, marks busy, returns 4.
- *   event 3: New card — clears state, resets cmd byte, marks busy, returns 1.
- *   event -1: Timeout tick — decrements timer and cmd byte. If timer expires,
- *             resets and returns 3.
- *   other: Decrements cmd byte. If it reaches 0, resets to 1 and returns 3.
- *          Otherwise marks busy and returns 4.
- *
- * Any other state: marks busy and returns -1.
- *
- * @param cardId Packed card identifier.
- * @return Status code, or -1 if idle/error.
- */
-s32 pollCardStatus(s32 cardId) {
+MemoryCardStatus PollMemoryCardStatus(s32 chan) {
     CardDataBlock *card = &g_cardData;
     s32 port;
-    s32 state;
-    s32 event;
-    u8 *cmdByte;
+    MemoryCardPollState state;
+    MemoryCardEvent event;
+    u8 *retryCounter;
 
-    port = GetMemoryCardChannelPort(cardId);
-    cmdByte = &card->cmdBytes[port][GetMemoryCardChannelSlot(cardId)];
-    state = card->statusByte;
+    port = GetMemoryCardChannelPort(chan);
+    retryCounter = &card->memoryCardRetryCounter[port][GetMemoryCardChannelSlot(chan)];
+    state = card->memoryCardPollState;
 
     switch (state) {
-    case 0:
-        if (_card_info(cardId) != 0) {
-            card->statusByte = 1;
-            card->pad22[0] = 180;
+    case MEMORY_CARD_POLL_NO_PENDING_REQUEST:
+        if (_card_info(chan)) {
+            card->memoryCardPollState = MEMORY_CARD_POLL_REQUEST_PENDING;
+            card->memoryCardPollFramesLeft = 180;
         }
         break;
-    case 1:
-        event = pollCardEventsDiscard();
+    case MEMORY_CARD_POLL_REQUEST_PENDING:
+        event = PollMemoryCardSoftwareEventsWrapper();
         switch (event) {
-        case 0:
-            card->statusByte = 0;
-            *cmdByte = 2;
-            return getCardStatus(cardId) != 0;
-        case 3:
-            card->statusByte = 0;
-            *cmdByte = 2;
-            markCardBusy(cardId);
-            setCardStatusSecondary(cardId, 0);
-            return 1;
-        case 1:
-            card->statusByte = 0;
-            markCardBusy(cardId);
-            return 4;
-        case -1:
-            card->pad22[0]--;
-            (*cmdByte)--;
-            if (card->pad22[0] != 0) {
-                return -1;
+        case MEMORY_CARD_EVENT_FINISHED:
+            card->memoryCardPollState = MEMORY_CARD_POLL_NO_PENDING_REQUEST;
+            *retryCounter = 2;
+            return IsMemoryCardChanged(chan) ? MEMORY_CARD_STATUS_CHANGED : MEMORY_CARD_STATUS_UNCHANGED;
+        case MEMORY_CARD_EVENT_NEW_CARD:
+            card->memoryCardPollState = MEMORY_CARD_POLL_NO_PENDING_REQUEST;
+            *retryCounter = 2;
+            MarkMemoryCardChanged(chan);
+            SetMemoryCardUnformatted(chan, 0);
+            return MEMORY_CARD_STATUS_CHANGED;
+        case MEMORY_CARD_EVENT_ERROR:
+            card->memoryCardPollState = MEMORY_CARD_POLL_NO_PENDING_REQUEST;
+            MarkMemoryCardChanged(chan);
+            return MEMORY_CARD_STATUS_ERROR;
+        case MEMORY_CARD_EVENT_NONE:
+            card->memoryCardPollFramesLeft--;
+            (*retryCounter)--;
+            if (card->memoryCardPollFramesLeft != 0) {
+                return MEMORY_CARD_STATUS_NOT_READY;
             }
-            card->pad22[0] = state;
-            card->statusByte = 0;
-            markCardBusy(cardId);
-            return 3;
+            card->memoryCardPollFramesLeft = 1;
+            card->memoryCardPollState = MEMORY_CARD_POLL_NO_PENDING_REQUEST;
+            MarkMemoryCardChanged(chan);
+            return MEMORY_CARD_STATUS_NO_CARD;
         default:
-            card->statusByte = 0;
-            (*cmdByte)--;
-            if ((s8)*cmdByte <= 0) {
-                *cmdByte = 1;
-                markCardBusy(cardId);
-                return 3;
+            card->memoryCardPollState = MEMORY_CARD_POLL_NO_PENDING_REQUEST;
+            (*retryCounter)--;
+            if ((s8)*retryCounter <= 0) {
+                *retryCounter = 1;
+                MarkMemoryCardChanged(chan);
+                return MEMORY_CARD_STATUS_NO_CARD;
             }
-            markCardBusy(cardId);
-            return 4;
+            MarkMemoryCardChanged(chan);
+            return MEMORY_CARD_STATUS_ERROR;
         }
     default:
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(chan);
         break;
     }
-    return -1;
+    return MEMORY_CARD_STATUS_NOT_READY;
 }
 
-
-/**
- * @brief Attempt to load a memory card save, retrying up to 180 times.
- *
- * Waits for the card, issues _card_load, then polls for completion.
- * Updates card status bytes based on the result.
- *
- * @param id Packed card identifier.
- * @return 0 on success, 2 if new card detected, 3 on timeout, 4 on other failure.
- */
-s32 loadCardSave(s32 id) {
+static MemoryCardStatus TestMemoryCardFormat(s32 chan) {
     s32 counter;
 
-    counter = 0;
-    do {
-        WaitForMemoryCardPort(id);
-        if (_card_load(id) != 0) {
-            s32 result = waitCardEvent();
+    for (counter = 0; counter < 180; counter++) {
+        WaitForMemoryCardPort(chan);
+        if (_card_load(chan)) {
+            MemoryCardEvent result = WaitMemoryCardSoftwareEvent();
             switch (result) {
-            case 0:
-                setCardStatusSecondary(id, 0);
-                setCardStatus(id, 0);
-                return 0;
-            case 3:
-                setCardStatusSecondary(id, 1);
-                markCardBusy(id);
-                return 2;
-            case 2:
-                markCardBusy(id);
-                return 3;
+            case MEMORY_CARD_EVENT_FINISHED:
+                SetMemoryCardUnformatted(chan, 0);
+                SetMemoryCardChanged(chan, 0);
+                return MEMORY_CARD_STATUS_UNCHANGED;
+            case MEMORY_CARD_EVENT_NEW_CARD:
+                SetMemoryCardUnformatted(chan, 1);
+                MarkMemoryCardChanged(chan);
+                return MEMORY_CARD_STATUS_UNFORMATTED;
+            case MEMORY_CARD_EVENT_TIMEOUT:
+                MarkMemoryCardChanged(chan);
+                return MEMORY_CARD_STATUS_NO_CARD;
             default:
-                markCardBusy(id);
-                return 4;
+                MarkMemoryCardChanged(chan);
+                return MEMORY_CARD_STATUS_ERROR;
             }
         }
-        counter++;
-    } while (counter < 0xB4);
-    return 4;
+    }
+    return MEMORY_CARD_STATUS_ERROR;
 }
 
 
@@ -543,7 +465,7 @@ s32 loadCardSave(s32 id) {
  * @brief Clear a memory card, retrying up to 180 times.
  *
  * Calls _card_clear in a retry loop. On success, waits for a card event
- * and attempts loadCardSave. Marks card busy on timeout.
+ * and attempts TestMemoryCardFormat. Marks card busy on timeout.
  *
  * @param id Packed card identifier.
  * @return 0 on success, 3 on event failure, 4 on timeout/busy.
@@ -556,9 +478,9 @@ s32 clearCardSync(s32 id) {
     one = 1;
     do {
         if (_card_clear(id) != 0) {
-            switch (busyWaitCardEvent()) {
+            switch (WaitMemoryCardHardwareEvent()) {
             case 0:
-                return loadCardSave(id);
+                return TestMemoryCardFormat(id);
             case 1:
                 return 4;
             default:
@@ -567,7 +489,7 @@ s32 clearCardSync(s32 id) {
         }
         counter++;
     } while (counter < 0xB4);
-    markCardBusy(id);
+    MarkMemoryCardChanged(id);
     return 4;
 }
 
@@ -575,7 +497,7 @@ s32 clearCardSync(s32 id) {
 /**
  * @brief Check a memory card and clear it if needed.
  *
- * Calls getCardInfo to query the card. If the card is new (result 0),
+ * Calls GetMemoryCardStatus to query the card. If the card is new (result 0),
  * checks card status and clears if present. Returns the final card status.
  *
  * @param cardId Packed card identifier.
@@ -584,9 +506,9 @@ s32 clearCardSync(s32 id) {
 s32 checkAndClearCard(s32 cardId) {
     s32 result;
 
-    result = getCardInfo(cardId);
+    result = GetMemoryCardStatus(cardId);
     if (result == 0) {
-        if (getCardStatus(cardId) != 0) {
+        if (IsMemoryCardChanged(cardId) != 0) {
             result = 1;
         }
     }
@@ -595,7 +517,7 @@ s32 checkAndClearCard(s32 cardId) {
         SetLastMemoryCardResult(MEMORY_CARD_STATUS_NOT_READY);
         result = clearCardSync(cardId);
         if (result != 0) {
-            markCardBusy(cardId);
+            MarkMemoryCardChanged(cardId);
         }
     }
     return result;
@@ -618,7 +540,7 @@ s32 pollCardReady(s32 id) {
     s32 twoConst;
     s32 result;
 
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     retryCount = 0;
     loopLimit = 4;
     twoConst = 2;
@@ -660,15 +582,15 @@ s32 formatCard(s32 cardId) {
         return 0;
     }
     SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     WaitForMemoryCardPort(cardId);
-    busyWaitCardEvent();
+    WaitMemoryCardHardwareEvent();
     VSync(4);
     result = _card_format(cardId);
     if (result == 0) {
-        setCardStatusSecondary(cardId, 1);
+        SetMemoryCardUnformatted(cardId, 1);
     }
-    markCardBusy(cardId);
+    MarkMemoryCardChanged(cardId);
     if (result != 0) {
         if (pollCardReady(cardId) == 0) {
             return 1;
@@ -698,15 +620,15 @@ s32 formatCardAlt(s32 cardId) {
         return 0;
     }
     SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     WaitForMemoryCardPort(cardId);
-    busyWaitCardEvent();
+    WaitMemoryCardHardwareEvent();
     VSync(4);
     result = _card_format(cardId);
     if (result == 0) {
-        setCardStatusSecondary(cardId, 1);
+        SetMemoryCardUnformatted(cardId, 1);
     }
-    markCardBusy(cardId);
+    MarkMemoryCardChanged(cardId);
     if (result != 0) {
         if (pollCardReady(cardId) == 0) {
             return 1;
@@ -765,10 +687,10 @@ s32 openCardFile(s32 cardId, char *filename, s32 openMode)
 {
     char pathBuf[32];
 
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     buildCardPath(cardId, filename, pathBuf);
 
-    if (readCardStatusDiscard(cardId) != 0) {
+    if (IsMemoryCardChangedWrapper(cardId) != 0) {
         if (pollCardReady(cardId) != 0) {
             return -1;
         }
@@ -818,7 +740,7 @@ s32 openCardFirstFile(s32 cardId, char *filename, struct DIRENTRY *dirEntry)
 {
     char pathBuf[32];
 
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     if (pollCardReady(cardId) != 0) {
         return 0;
     }
@@ -913,7 +835,7 @@ s32 createCardFile(s32 cardId, char *filename, s32 size) {
     s32 fd;
     s32 free;
 
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     if (checkCardFileExists(cardId, filename) != 0) {
         return 2;
     }
@@ -927,13 +849,13 @@ s32 createCardFile(s32 cardId, char *filename, s32 size) {
     fd = openCardFile(cardId, filename, (size << 16) | MEMORY_CARD_OPEN_CREATE);
     neg1 = -1;
     if (fd == neg1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
         return -1;
     }
     closeFileDescriptor(fd);
     fd = openCardFile(cardId, filename, MEMORY_CARD_OPEN_READWRITE);
     if (fd == neg1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
         return -1;
     }
     closeFileDescriptor(fd);
@@ -1172,13 +1094,13 @@ s32 writeCardSector(s32 cardId, char *filename, void *data, s32 size, s32 offset
     fd = openCardFile(cardId, filename, 3);
     neg1 = -1;
     if (fd == neg1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
         return neg1;
     }
     result = func_80029850(fd, data, size, offset);
     closeFileDescriptor(fd);
     if (result == neg1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
     }
     return result;
 }
@@ -1225,14 +1147,14 @@ s32 writeCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offs
 
     fd = openCardFile(cardId, filename, 0x8003);
     if (fd == -1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
         return -1;
     }
     result = seekWriteReturnFd(fd, data, size, offset);
     if (result >= 0) {
         return fd;
     }
-    markCardBusy(cardId);
+    MarkMemoryCardChanged(cardId);
     return -1;
 }
 
@@ -1277,14 +1199,14 @@ s32 readCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offse
 
     fd = openCardFile(cardId, filename, 0x8001);
     if (fd < 0) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
         return -1;
     }
     result = seekReadReturnFd(fd, data, size, offset);
     if (result >= 0) {
         return fd;
     }
-    markCardBusy(cardId);
+    MarkMemoryCardChanged(cardId);
     closeFileDescriptor(fd);
     return fd;
 }
@@ -1311,13 +1233,13 @@ s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset)
     fd = openCardFile(cardId, filename, 1);
     neg1 = -1;
     if (fd == neg1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
         return neg1;
     }
     result = func_80029A20(fd, data, size, offset);
     closeFileDescriptor(fd);
     if (result == neg1) {
-        markCardBusy(cardId);
+        MarkMemoryCardChanged(cardId);
     }
     return result;
 }
@@ -1336,7 +1258,7 @@ s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset)
  */
 s32 eraseCardFile(s32 cardId, char *filename) {
     char path[32];
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     if (checkCardFileExists(cardId, filename) == 0) {
         return -1;
     }
@@ -1344,7 +1266,7 @@ s32 eraseCardFile(s32 cardId, char *filename) {
     if (erase(path) != 0) {
         return 1;
     }
-    markCardBusy(cardId);
+    MarkMemoryCardChanged(cardId);
     return -1;
 }
 
@@ -1370,7 +1292,7 @@ top:
         if (retries > 0) goto top;
         return 0;
     }
-    return busyWaitCardEvent() == 0;
+    return WaitMemoryCardHardwareEvent() == 0;
 }
 
 
@@ -1392,7 +1314,7 @@ s32 writeCardBlocks(s32 cardId, s32 buf, s32 startSector, s32 endSector) {
     s32 clampedLimit;
     s32 count;
 
-    initCardEventHandlers();
+    WaitForMemoryCardsIdle();
     limit = endSector + startSector;
     if (limit >= 0) {
         clampedLimit = 0x400;
@@ -1423,14 +1345,14 @@ s32 writeCardBlocks(s32 cardId, s32 buf, s32 startSector, s32 endSector) {
  */
 void shutdownCardSubsystem(void) {
     EnterCriticalSection();
-    CloseEvent(g_cardData.events[0]);
-    CloseEvent(g_cardData.events[1]);
-    CloseEvent(g_cardData.events[2]);
-    CloseEvent(g_cardData.events[3]);
-    CloseEvent(g_cardData.events[4]);
-    CloseEvent(g_cardData.events[5]);
-    CloseEvent(g_cardData.events[6]);
-    CloseEvent(g_cardData.events[7]);
+    CloseEvent(g_cardData.softwareEventFinished);
+    CloseEvent(g_cardData.softwareEventError);
+    CloseEvent(g_cardData.softwareEventTimeout);
+    CloseEvent(g_cardData.softwareEventNewCard);
+    CloseEvent(g_cardData.hardwareEventFinished);
+    CloseEvent(g_cardData.hardwareEventError);
+    CloseEvent(g_cardData.hardwareEventTimeout);
+    CloseEvent(g_cardData.hardwareEventNewCard);
     ExitCriticalSection();
     func_8004D968();
 }

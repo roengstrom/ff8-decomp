@@ -1,5 +1,6 @@
 #include "common.h"
 #include "memcard_utils.h"
+#include "peripherals/memcard.h"
 
 extern u8 g_gameVersion;
 
@@ -147,7 +148,7 @@ s32 func_800379AC(s32 arg0)
 {
     u8 buffer[0x80];
     s32 i;
-    if (pollCardReady() != 2)
+    if (pollCardReady(arg0) != MEMORY_CARD_STATUS_UNFORMATTED)
         return 0;
     mcFillFF(buffer);
     if (!writeCardBlock(arg0, buffer, 0))
@@ -167,7 +168,7 @@ s32 func_800379AC(s32 arg0)
     mcInitHeader(buffer);
     if (!writeCardBlock(arg0, buffer, 0))
         return 0;
-    markCardBusy(arg0);
+    MarkMemoryCardChanged(arg0);
     return 1;
 }
 

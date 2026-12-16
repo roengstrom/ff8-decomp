@@ -469,17 +469,6 @@ typedef struct {
     /* 0x0A3 */ BattleAnimSubEntry subEntries[3];  /**< 3 × 0x47 = 0xD5 bytes. */
 } BattleAnimTable;
 
-/** @brief Memory card subsystem data block (g_cardData). */
-typedef struct {
-    s32 events[8];
-    u8 pad20;
-    u8 statusByte;
-    u8 pad22[2];
-    u8 cmdBytes[2][4];
-    u8 status[2][4];
-    u8 statusAlt[2][4];
-} CardDataBlock;
-
 /** @brief Battle OT buffer state. */
 typedef struct {
     s32 pktAlloc;
