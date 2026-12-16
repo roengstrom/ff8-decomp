@@ -66,7 +66,6 @@ extern SlotEntry D_800C5B5C[];
 extern VECTOR D_800C5C08;
 extern s32 D_800C986C;
 extern s32 D_800C9FD4;
-extern u8 D_800D243F[];
 extern u16 D_800DB0EC;
 extern u8 D_800DD668;
 extern s32 D_800DD6A0;
@@ -2220,7 +2219,108 @@ void func_800B18B8(WorldObjList *objList, VECTOR *pos, SVECTOR *ang) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1BCC);
+s32 func_800B1BCC(WorldObjList *objList) {
+    s32 ret;
+    s32 idx;
+    s32 val1;
+    s32 val2;
+    s32 val3;
+    s32 val4;
+    s32 val5;
+    ret = -1;
+    if (D_800C4D38 >= 16 && D_800C4D38 <= 22) {
+        if (objList->header[0] == 3) {
+            idx = 0;
+        } else if (objList->header[0] == 4) {
+            idx = 1;
+        } else {
+            return -1;
+        }
+        val1 = func_800BD640(objList->unk2[idx], &D_800DD6A8[idx]);
+        if (val1 >= 0) {
+            if ((D_800D23D8.unk67 & 0x40) && val1 == 1) {
+                func_800B1FD0(objList, val1);
+            } else {
+                if (D_800DD6A8[idx].unk1C > 0 && (D_800DD6A8[idx].unk03 == 1 || D_800DD6A8[idx].unk03 == 2)) {
+                    s32 tmp = val1 == 0 ? 4 : val1 == 1 ? 5 : 6;
+                    func_8009B550(0, tmp, 0, 1, 2, 1, 2);
+                    D_800DD6A8[idx].unk1C = -1;
+                }
+                ret = val1;
+                val1 = func_8009D864(0);
+                if (val1 >= 0) {
+                    func_8009D8A8(0);
+                    if (val1 == 0) {
+                        func_800B1FD0(objList, ret);
+                    }
+                    D_800DD6A8[idx].unk1C = 0;
+                }
+            }
+        }
+    }
+    if (
+        ((D_800C4D38 >= 0 && D_800C4D38 < 10) || D_800C4D38 == 128)
+        && (objList->header[0] == 0 || objList->header[0] == 14)
+    ) {
+        val4 = func_800BE958();
+        if (val4 >= 0) {
+            ret = val4;
+            if (ret == func_800BD640(objList->unk2[0], &D_800DD6A8[0])) {
+                idx = 0;
+                val2 = 3;
+            } else if (ret == func_800BD640(objList->unk2[1], &D_800DD6A8[1])) {
+                idx = 1;
+                val2 = 4;
+            } else {
+                return ret;
+            }
+            if (D_800DD6A8[idx].unk1C > 0) {
+                if (val4 == 1) {
+                    val3 = 7;
+                } else if (val4 == 0) {
+                    val3 = 8;
+                    if (D_800DD6A8[idx].flag1E == -1) {
+                        val3 = 7;
+                    }
+                } else if (val4 == 2) {
+                    val3 = 9;
+                    if (D_800DD6A8[idx].flag1E == -1) {
+                        val3 = 7;
+                    }
+                }
+                func_8009B550(0, val3, 0, 1, 2, 1, 2);
+                D_800DD6A8[idx].unk1C = -1;
+                D_800D23D8.header[0] = 14;
+            } else {
+                val1 = func_8009D864(0);
+                if (val1 < 0) {
+                    return ret;
+                }
+                func_8009D8A8(0);
+                if (val1 == 0) {
+                    if (func_800BD040(3000)) {
+                        func_800BD058(3000);
+                        func_800B20E4(objList, idx, val2, val4);
+                    } else {
+                        func_8009B358(9, 10, 0);
+                        D_800D23D8.header[0] = 0;
+                    }
+                } else if (val1 == 1) {
+                    D_800D23D8.header[0] = 0;
+                }
+                D_800DD6A8[idx].unk1C = 0;
+            }
+        }
+    } else if (D_800C4D38 == 50 && (objList->header[0] == 0 || objList->header[0] == 14)) {
+        val5 = func_800BE958();
+        if (val5 >= 0) {
+            if (val5 == 3) {
+                ret = 3;
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1FD0);
 
