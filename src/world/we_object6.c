@@ -1665,11 +1665,366 @@ s32 func_800B00D8(u32 kind) {
     return out;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B01A0);
+s32 func_800B01A0(s16 viewY, s16 viewX, VECTOR *pos, SVECTOR *screenOut, s8 *byteOut, s16 *halfOut) {
+    SVECTOR vec1;
+    SVECTOR vec2;
+    SVECTOR vec3;
+    SVECTOR vec4;
+    VECTOR vec5;
+    s32 result;
+    s16 cellPos;
+    s32 val1;
+    s32 val2;
+    u16 val3;
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B04CC);
+    result = -1;
+    gte_sttr(&vec5);
+    gte_ldtr(0, 0, 0);
+    cellPos = worldPosToCell(pos, &vec3);
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B0EAC);
+    if (ABS_DIFF(func_800A4700(cellPos, viewX), 0) >= 6
+            || ABS_DIFF(func_800A475C(cellPos, viewX), 0) >= 6) {
+        result = 0;
+        if (byteOut != NULL) {
+            *byteOut = 0;
+        }
+    } else {
+        if (byteOut != NULL) {
+            *byteOut = 1;
+        }
+    }
+
+    func_800AC9F4(&vec4, viewY, cellPos);
+    vec1.vx = vec3.vx + (D_800DB0E8.vx + vec4.vx);
+    vec1.vy = vec3.vy + (D_800DB0E8.vy + vec4.vy);
+    vec1.vz = vec3.vz + (D_800DB0E8.vz + vec4.vz);
+    gte_ldv0(&vec1);
+    gte_rtps();
+
+    gte_stsz(&val1);
+    val1 = (val1 >> 2) - D_800C4D30;
+    if (val1 >= 0) {
+        val2 = vec3.vy * (ONE - val1) / ONE;
+        val1 /= 64;
+        vec3.vy = val2 + val1 * val1;
+    }
+    
+    if (result == -1) {
+        vec1.vy = D_800DB0EC + vec4.vy + vec3.vy;
+        gte_ldv0(&vec1);
+        gte_rtps();
+        gte_stsxy(&vec2);
+        val3 = vec2.vx + 199;
+        result = 0;
+        if (val3 < 719) {
+            result = vec2.vy >= -29;
+        }
+    }
+
+    if (halfOut != NULL) {
+        *halfOut = cellPos;
+    }
+
+    screenOut->vx = vec4.vx + vec3.vx;
+    screenOut->vy = vec4.vy + vec3.vy;
+    screenOut->vz = vec4.vz + vec3.vz;
+    gte_SetTransVector(&vec5);
+    return result;
+}
+
+void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 unused2) {
+    SVECTOR vec1;
+    SVECTOR vec2;
+    VECTOR vec3;
+    s16 val1;
+    s16 val2;
+    SlotEntry *se1;
+    SlotEntry *se2;
+    ActorRecord *rec;
+    TrackEntry *te;
+    s32 i;
+    s32 j;
+    s32 lookup;
+    u32 marker1;
+    u32 marker2;
+    s32 constant;
+
+    constant = 6;
+    val2 = func_800A5DC8(D_800D23C0.x, D_800D23C0.y);
+    SetRotMatrix(m);
+    SetTransMatrix(m);
+    val1 = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    for (i = 0; i < D_800C5B50; i++) {
+        se1 = &D_800DBFB8[i];
+        lookup = se1->lookupIdx;
+        marker1 = func_800B00D8(se1->marker);
+        marker2 = se1->marker;
+        se1->unk13 = -1;
+        se1->unk24 = -1;
+        if (marker1 < 10 || marker1 == 128) {
+            if ((D_800C4D38 < 10 || D_800C4D38 == 128) && D_800C4DC8 != 0) {
+                D_800DDB00[lookup]->unk60 = 1;
+                continue;
+            }
+            if (D_800C4D38 >= 10 && D_800C4D38 != 128 && D_800C4D38 != 49) {
+                D_800DDB00[lookup]->unk60 = 1;
+                continue;
+            }
+        }
+        if (marker1 == 49) {
+            if (D_800C4D38 != marker1 && D_800C5BFC == 0) {
+                D_800DDB00[lookup]->unk60 = 1;
+                continue;
+            }
+        }
+        if (marker2 == 2) {
+            if (D_800C4D68->groundType < constant
+                || (D_800D23D8.header[0] == 7 && (D_800C5BFC == 0 || D_800C5BFC == 5))) {
+                D_800DDB00[lookup]->unk60 = 1;
+                continue;
+            }
+        }
+        if (marker2 == 3) {
+            if ((D_800C5BFC == 4 && D_800DCABA == -1)
+                || D_800C5BFC == 5
+                || D_800DC9B8[D_800DCAB9][14] != 0) {
+                D_800DDB00[lookup]->unk60 = 1;
+                continue;
+            }
+        }
+        if (worldObjList->header[0] != 1 || i != D_800C5C18) {
+            if (se1->unk11 == 1) {
+                se1->vec.vz = (u16)D_800D23D0 * 16;
+            } else {
+                if (marker2 == 93) {
+                    se1->vec.vy = (u16)D_800D23D0 * 8;
+                }
+                else if (marker2 == 96) {
+                    se1->vec.vy = -(u16)D_800D23D0 * 2;
+                } else {
+                    if (se1->unk11 == 2) {
+                        se1->vec.vy = (u16)D_800D23D0 * 8;
+                    } else if (se1->unk11 == 3) {
+                        se1->vec.vy += (u16)D_800D23D0 * 8;
+                    } else if (se1->unk11 == 4) {
+                        se1->vec.vx = 0x312;
+                        se1->vec.vz = (u16)D_800D23D0 * 8;
+                    }
+                }
+            }
+            vec1 = se1->vec;
+            vec1.vy += func_800BC5E0(marker2);
+            if (D_800C5C28 == i) {
+                vec1.vz = func_800BC218(marker2, &se1->position, &vec1);
+                if ((D_800C4D38 - 32) < 9 || D_800C4D38 == 132) {
+                    vec1.vz += func_800BDA08();
+                }
+            }
+            if (lookup >= 0) {
+                se1->unk24 = func_800B01A0(val1, val2, &se1->position, &se1->unk1C, &se1->unk13, NULL);
+                if ((se1->unk24 << 0x18) == 0) {
+                    D_800DDB00[lookup]->unk60 = 1;
+                } else {
+                    D_800DDB00[lookup]->unk60 = 0;
+                    if ((marker1 < 10 || marker1 == 128)
+                            && D_800C4D64->groundType < constant) {
+                        D_800DDB00[lookup]->unk60 = 1;
+                    } else {
+                        if (marker1 < 10 || marker1 == 128) {
+                            D_800C4D54 = func_800B454C(marker2, lookup);
+                        } else {
+                            if (marker2 == 2) {
+                                D_800C5C38 = func_800B454C(2, lookup);
+                            } else if (marker2 == 3) {
+                                D_800C5C3C = func_800B454C(3, lookup);
+                            } else if (marker2 == 1) {
+                                D_800C5C40 = func_800B454C(1, lookup);
+                            }
+                        }
+                        if (marker1 == 50) {
+                            vec2 = se1->unk1C;
+                            vec2.vy -= 146;
+                            func_800C0084(lookup, &vec2, 0);
+                        } else {
+                            func_800C0084(lookup, &se1->unk1C, 0);
+                        }
+                        func_800C0154(lookup, &vec1, 0);
+                        func_800C239C(lookup, 16, &D_800DB0DC, 0);
+                        if (marker1 >= 10
+                            && marker1 != 128
+                            && (marker1 - 32) >= 9
+                            && marker1 != 132
+                            && marker2 != 1
+                            && (marker1 != 49 || D_800C5BFC != 4)) {
+                            if (marker2 == 3 || marker2 == 64) {
+                                func_800B6968(marker1, &se1->position);
+                            }
+                        } else {
+                            func_800B6968(marker1, &se1->position);
+                        }
+                    }
+                }
+            } else {
+                se1->unk24 = func_800B01A0(val1, val2, &se1->position, &se1->unk1C, &se1->unk13, NULL);
+                if (se1->unk24 != 0
+                    && (marker2 != 65 || se1->position.vy < 65)
+                    && (
+                        marker2 != 94
+                        || (
+                            D_800C4D98 != 0
+                            && D_800C4D98 != 4
+                            && D_800C4D98 != 1
+                        )
+                    )
+                ) {
+                    func_800B0EAC(marker2 - 64, m, &se1->unk1C, &vec1, D_800C9720);
+                    if (marker1 >= 10
+                        && marker1 != 128
+                        && (marker1 - 32) >= 9
+                        && marker1 != 132
+                        && marker2 != 1) {
+                        if (marker2 == 3 || marker2 == 64) {
+                            func_800B6968(marker1, &se1->position);
+                        }
+                    } else {
+                        func_800B6968(marker1, &se1->position);
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < D_800C5B58; i++) {
+        se2 = &D_800C5B5C[i];
+        se2->unk13 = -1;
+        se2->unk24 = -1;
+        se2->unk24 = func_800B01A0(val1, val2, &se2->position, &se2->unk1C, &se2->unk13, NULL);
+        if (se2->unk24 != 0) {
+            if (se2->unk11 == 1) {
+                se2->vec.vz = (u16)D_800D23D0 * 16;
+            } else if (se2->unk11 == 2) {
+                se2->vec.vy = (u16)D_800D23D0 * 8;
+            }
+            func_800B0EAC(se2->marker - 64, m, &se2->unk1C, &se2->vec, D_800C9720);
+        }
+    }
+
+    rec = D_800DD6A8;    
+    for (j = 0; worldObjList->unk2[j] != 0xFF && j < 2; j++, rec++) {
+        te = rec->entries;
+        for (i = 0; i < rec->count; i++, te++) {
+            lookup = te->targetIdx != 0;
+            if (lookup && te->status == 1) {
+                if (worldObjList->header[0] == te->status) {
+                    s32 tmp = func_800B0010(D_800C4D38) - 64;
+                    func_800B0EAC(tmp, m, &te->screen, &te->unk18, D_800C9720);
+                } else {
+                    s32 idx = i != 0 && i != 4;
+                    s32 tmp = D_800C5984[worldObjList->unk2[j]][idx] - 64;
+                    func_800B0EAC(tmp, m, &te->screen, &te->unk18, D_800C9720);
+                }
+            }
+        }
+    }
+
+    func_800BFCC0(D_800D244C->primList, m);
+    vec3.vx = D_800C9868.vx;
+    vec3.vy = D_800C97F4;
+    vec3.vz = -D_800C9868.vy;
+    func_800B01A0(val1, val2, &vec3, &vec2, NULL, NULL);
+    SetRotMatrix(m);
+    SetTransMatrix(m);
+    gte_ldv0(&vec2);
+    gte_rtps();
+    gte_stsxy(&D_800DD6A0);
+    gte_stsz(&D_800C9FD4);
+
+    // match hack
+    if (worldObjList->header[0] >> 8) {
+        s16 unused0, unused1, unused2, unused3;
+
+        D_800C9FD4 = unused0 + unused1 + unused2 + unused3;
+    }
+
+    D_800C9FD4 = (D_800C9FD4 >> 2) - 128;
+}
+
+static void func_800B0EAC(s8 sectionId, MATRIX *m, SVECTOR *pos, SVECTOR *rot, WorldPrimBank *primBank) {
+    MATRIX mat;
+    SVECTOR ofs;
+    SVECTOR buf[256];
+    WorldObjModel *objModel;
+    void *quads;
+    SVECTOR *vertices;
+    SVECTOR *vecBase;
+    SVECTOR *vecPtr;
+    s32 i;
+    s32 val;
+    objModel = (void *)D_800C973C + D_800C973C[sectionId];
+    quads = (void *)&objModel->triangles[objModel->triangleCount];
+    vertices = quads + objModel->quadCount * sizeof(WorldObjModelQuad);
+    ApplyMatrixSV(m, pos, &ofs);
+    if (sectionId == 0x10) {
+        RotMatrixYXZ(rot, &mat);
+    } else {
+        RotMatrix(rot, &mat);
+    }
+    MulMatrix2(m, &mat);
+    mat.t[0] = m->t[0] + ofs.vx;
+    mat.t[1] = m->t[1] + ofs.vy;
+    mat.t[2] = m->t[2] + ofs.vz;
+    SetRotMatrix(&mat);
+    SetTransMatrix(&mat);
+    if (objModel->vertexCount > 128) {
+        vecBase = buf;
+        vecPtr = vecBase;
+    } else {
+        vecBase = (SVECTOR *)getScratchAddr(0);
+        vecPtr = vecBase;
+    }
+    for (i = 0; i < objModel->vertexCount; i += 3, vertices += 3, vecPtr += 3) {
+        gte_ldv3c(vertices);
+        gte_rtpt();
+        if (i != 0) {
+            val = vecPtr[-3].vx < 320U;
+            if (vecPtr[-3].vy < 240U) {
+                val |= 0x100;
+            }
+            vecPtr[-3].pad = val;
+            val = vecPtr[-2].vx < 320U;
+            if (vecPtr[-2].vy < 240U) {
+                val |= 0x100;
+            }
+            vecPtr[-2].pad = val;
+            val = vecPtr[-1].vx < 320U;
+            if (vecPtr[-1].vy < 240U) {
+                val |= 0x100;
+            }
+            vecPtr[-1].pad = val;
+        }
+        gte_stsxy3(&vecPtr[0].vx, &vecPtr[1].vx, &vecPtr[2].vx);
+        gte_stsz3(&vecPtr[0].vz, &vecPtr[1].vz, &vecPtr[2].vz);
+    }
+    val = vecPtr[-3].vx < 320U;
+    if (vecPtr[-3].vy < 240U) {
+        val |= 0x100;
+    }
+    vecPtr[-3].pad = val;
+    val = vecPtr[-2].vx < 320U;
+    if (vecPtr[-2].vy < 240U) {
+        val |= 0x100;
+    }
+    vecPtr[-2].pad = val;
+    val = vecPtr[-1].vx < 320U;
+    if (vecPtr[-1].vy < 240U) {
+        val |= 0x100;
+    }
+    vecPtr[-1].pad = val;
+    primBank->ft3.base = func_800B1174(objModel, vecBase, primBank->ft3.base, primBank->ft3.end);
+    primBank->ft4.base = func_800B13B8(objModel, vecBase, primBank->ft4.base, primBank->ft4.end);
+    SetRotMatrix(m);
+    SetTransMatrix(m);
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1174);
 
