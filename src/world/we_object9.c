@@ -2,6 +2,7 @@
 #include "psxsdk/libc.h"
 #include "gamestate.h"
 #include "world.h"
+#include "world/script_op.h"
 #include "world/we_object5.h"
 #include "world/we_object9.h"
 #include "world/we_object3.h"
@@ -363,8 +364,8 @@ s32 func_800BC46C(u16 *out) {
     stream = func_800AF004(D_800C96D0, 0);
     if (stream != 0) {
         while (1) {
-            if (stream->op == 0xFF05) break;
-            if (stream->op == 0xFF0E) {
+            if (stream->op == SCRIPT_OP_CODE_END) break;
+            if (stream->op == SCRIPT_OP_CODE_GOTO) {
                 stream = (ScriptOp *)(D_800C96D0 + stream->param);
             } else {
                 found = 1;
@@ -936,7 +937,7 @@ void func_800BCF30(s32 angle, Vec3 *out) {
 /**
  * @brief Look up an (id, param) pair in a scattered multi-subtable index.
  *
- * Uses the 5-bit scatter key at @c D_800D2440 to select up to 4 sub-ranges
+ * Uses the 5-bit scatter key at @c D_800D23D8.unk68 to select up to 4 sub-ranges
  * from @c D_800C5D70. For each non-negative sub-range index, searches the
  * corresponding entry pool for a matching (id, param) pair.
  *
@@ -946,7 +947,7 @@ void func_800BCF30(s32 angle, Vec3 *out) {
  *         or -1 if no matching entry was found in any scanned sub-range.
  */
 s32 func_800BCF84(s32 id, s32 param) {
-    s8 *scatter = D_800C5D70[D_800D2440 & 0x1F].ranges;
+    s8 *scatter = D_800C5D70[D_800D23D8.unk68 & 0x1F].ranges;
     LookupBlob *blob = D_800C96F8;
     u8 *pool_base;
     u8 *entry_base = (u8 *)blob + blob->entry_base_off;
@@ -973,7 +974,7 @@ s32 func_800BCF84(s32 id, s32 param) {
 
 
 /** Checks if a counter has reached threshold 0xBB8. */
-s32 func_800BD040(void) {
+s32 func_800BD040(s32 unused) {
     return g_gameState.mainData.party.gil >= 0xBB8;
 }
 
@@ -1250,32 +1251,33 @@ void func_800BD540(Entity *e) {
 
 
 /**
- * @brief Classify a @c SlotTarget against an expected @p kind.
+ * @brief Classify a @c ActorRecord against an expected @p kind.
  *
  * Returns a small result code:
  *   - -1: @p kind is 0xFF, mismatch, or out-of-zone.
- *   - For @p kind == 0: 0 when @c sb1F == 1; 1 when @c sb1E == -1 && @c sb1F == 0.
- *   - For @p kind == 1: 2 when @c sb1F == 1.
+ *   - For @p kind == 0: 0 when @c unk1F == 1; 1 when @c flag1E == -1 && @c unk1F == 0.
+ *   - For @p kind == 1: 2 when @c unk1F == 1.
  *   - Any other @p kind: -1.
  *
  * The @c byte3 "zone" byte must be 1 or 2 for any non-default return.
  */
-s32 func_800BD640(u8 kind, SlotTarget *t) {
+s32 func_800BD640(u8 kind, ActorRecord *t) {
     s32 result = -1;
 
     if (kind == 0xFF) {
         return -1;
     }
     if (kind == 0) {
-        if ((u32)(t->byte3 - 1) < 2) {
-            if (t->sb1F == 1) {
+        if ((t->unk03 - 1) < 2U) {
+            s32 tmp = t->unk1F;
+            if (tmp == 1) {
                 result = 0;
-            } else if (t->sb1E == -1 && t->sb1F == 0) {
+            } else if (t->flag1E == -1 && tmp == 0) {
                 result = 1;
             }
         }
     } else if (kind == 1) {
-        if ((u32)(t->byte3 - 1) < 2 && t->sb1F == 1) {
+        if ((t->unk03 - 1) < 2U && t->unk1F == 1) {
             result = 2;
         }
     }

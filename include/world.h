@@ -135,11 +135,11 @@ typedef enum {
 typedef struct {
     /* 0x00 */ VECTOR position;     /**< Slot world position (vx/vy/vz; vy compared to world camera angle). */
     /* 0x10 */ s8 marker;           /**< Scan terminator / type byte. */
-    /* 0x11 */ u8 unk11;
+    /* 0x11 */ s8 unk11;
     /* 0x12 */ s8 lookupIdx;        /**< Index into D_800DDB00 when >= 0. */
     /* 0x13 */ s8 unk13;
     /* 0x14 */ SVECTOR vec;         /**< First 8 bytes of the tail — vy/vz used by func_800BDxxx perturb-and-emit helpers. */
-    /* 0x1C */ u8 pad1C[8];
+    /* 0x1C */ SVECTOR unk1C;
     /* 0x24 */ s8 unk24;
     /* 0x25 */ u8 pad25[3];
 } SlotEntry; /* 0x28 = 40 bytes */
@@ -150,8 +150,12 @@ typedef struct {
  * Only the @c field52 u16 is known so far.
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0x52];
+    /* 0x00 */ u8 pad00[0xC];
+    /* 0x0C */ u16 unk0C;
+    /* 0x0F */ u8 pad0F[0x44];
     /* 0x52 */ u16 field52;
+    /* 0x54 */ u8 pad54[0xC];
+    /* 0x60 */ s8 unk60;
 } LookupTarget;
 
 /**
@@ -181,10 +185,23 @@ typedef struct {
     Entry12 entries[1];
 } KeyBuffer;
 
+/** Object-id list: a 6-byte header followed by a 0xFF-terminated id array. */
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-} ST_D_800C5984;
+    /* 0x00 */ u8 header[2]; /**<0x0: header (purpose not yet identified) */
+    /* 0x02 */ u8 unk2[2];
+    /* 0x04 */ u8 unk4[2];
+    /* 0x06 */ u8 ids[0x40]; /**< 0x06: object ids present in this list */
+    /* 0x46 */ s16 regionMask;
+    /* 0x48 */ u8 pad48[0x66 - 0x48];
+    /* 0x66 */ u8 unk66;
+    /* 0x67 */ u8 unk67;
+    /* 0x68 */ u8 unk68;
+    /* 0x69 */ u8 pad69[1];
+    /* 0x6A */ u8 unk6A;
+    /* 0x6B */ u8 pad6B[3];
+    /* 0x6E */ u8 unk6E;
+    /* 0x6F */ u8 unk6F;
+} WorldObjList; /* 0x70 bytes */
 
 /* world globals (we_object7) */
 extern s32 D_800C4D2C;
@@ -224,12 +241,12 @@ extern s32 D_800C5D54;
  * u32 byte-offsets to the actual entry payloads.
  */
 extern u8 *D_800C976C;
-extern ST_D_800C5984 D_800C5984[];
+extern u8 D_800C5984[][2];
 extern u16 D_800C5C44[];
 extern s32 D_800C97A4;
 extern s32 D_800C9878;
 extern s16 D_800C987C;
-extern u8  D_800D23D8[];
+extern WorldObjList D_800D23D8;
 extern s32 D_800DCB48;
 
 /**
@@ -281,7 +298,6 @@ extern s16            D_800C53E4[];
 extern s16            D_800C53EC[];
 extern u8            *D_800C96D0;
 extern s32            D_800C9710;
-extern s16            D_800C977A;
 extern s32            D_800C97F4;        /**< World camera angle. Stored as a word; the
                                               angular-delta helpers in we_object9 read only its
                                               low half — hence the (u16) cast at those sites. */
@@ -293,7 +309,6 @@ extern s32           *D_800C9744;        /**< Texture-strip animation block: a N
                                               table; each offset, relative to this pointer, locates one
                                               strip record (see func_800A7B38). */
 extern SVECTOR        D_800C9E38;     /**< Per-frame camera movement deltas ([0]=x, [2]=z); cleared on world init (we_object1), fed to the particle camera-follow drift (we_object4). */
-extern s16            D_800D239A;
 extern CVECTOR        D_800DB0D0[3];    /**< Map-view HUD palette (copied from D_800C5448 by
                                                func_800ABC98): three RGB stops, dark to light.
                                                func_800A8A28 spans them as the backdrop gradient
@@ -313,33 +328,8 @@ extern s16            D_800C97EA;        /**< Worldmap screen width reference. *
 extern SVECTOR        D_800C97F8[2];     /**< Composed rotation pair fed to func_800ACC68. */
 extern WorldXform     D_800D2390;        /**< World-transform record (16 bytes). */
 extern WorldPos       D_800D23C0;        /**< Composed camera/world position output. */
-extern u8             D_800D2440;        /**< Scatter key (5 bits). */
 extern SlotEntry      D_800DBFB8[];       /**< Battle/world slot table (stride 0x28). */
 
-/**
- * @brief Struct view over @c D_800D23D8 (world-state flag buffer).
- *
- * Documents the per-byte layout observed in callers: an opcode-param
- * byte at offset 0, a per-actor mode byte array starting at offset 2,
- * a region-enable halfword at 0x46 and a bit-flag byte at offset 0x66.
- * Use via @c ((WorldFlags *)D_800D23D8)->field — the global itself stays
- * declared as @c u8[] so older callers that still index it as a byte
- * array keep working.
- *
- * @note @c actorMode was previously written as running all the way to
- *       0x65; @ref func_800A568C reads a signed halfword at 0x46, so the
- *       array is capped there. Where it really ends is still unknown —
- *       nothing indexes it yet.
- */
-typedef struct {
-    /* 0x00 */ u8  opParam;           /**< Set from script opcode @c param. */
-    /* 0x01 */ u8  pad01;
-    /* 0x02 */ u8  actorMode[0x46 - 0x02]; /**< Per-actor mode byte. */
-    /* 0x46 */ s16 regionMask;        /**< Bit @c i enables world region @c i. */
-    /* 0x48 */ u8  pad48[0x66 - 0x48];
-    /* 0x66 */ u8  flags;             /**< Bit flags (bits 0x20, 0x40 used). */
-    /* 0x67 */ u8  pad67;
-} WorldFlags;
 
 /**
  * @brief @c CVECTOR::cd flag on the world depth-cue path: set means
@@ -385,19 +375,6 @@ extern RECT D_800C8640;            /**< Scratch RECT used by the LoadImage blits
 /* MoveImage-style VRAM copy: source rect @p r to destination (@p dstX, @p dstY). */
 
 /**
- * @brief Two-halfword script opcode entry (4 bytes).
- *
- * The world-engine script consists of a u32 array of segment offsets
- * (terminated by a zero offset), followed by ScriptOp entries pointed-to
- * by those offsets. Markers in the 0xFFxx range gate sub-states; non-FF
- * codes are dispatched to handlers.
- */
-typedef struct {
-    u16 op;
-    u16 param;
-} ScriptOp;
-
-/**
  * @brief Large struct (~0x6A bytes) holding per-entity flags and state.
  *
  * Only the fields touched so far are known; remaining bytes are padding.
@@ -418,10 +395,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ VECTOR pos; // world position; func_800B01A0 projects it.
     /* 0x10 */ SVECTOR screen; // projected screen-space position (x, y, z).
-    /* 0x18 */ s16 unk18; // roll/twist angle — zeroed when target valid.
-    /* 0x1A */ s16 yaw; // yaw angle to target (atan2 + 0x800 bias).
-    /* 0x1C */ s16 pitch; // pitch angle to target.
-    /* 0x1E */ u8 pad1E[2];
+    /* 0x18 */ SVECTOR unk18;
     /* 0x20 */ s32 prevWord; // Snapshot of @c currWord, refreshed each tick.
     /* 0x24 */ s32 currWord;
     /* 0x28 */ s16 prevHalf; // Snapshot of @c currHalf.
@@ -469,7 +443,7 @@ typedef struct {
     /* 0x02 */ u8 pad02[0x1E];
 } KeyframeNode;                      /* 0x20 bytes */
 
-extern ActorRecord D_800DD6A8[];
+extern ActorRecord D_800DD6A8[2];
 
 /**
  * @brief Slot in the 64-entry world-particle pool at @c D_800D9CB0.
@@ -577,7 +551,8 @@ typedef struct {
  */
 typedef struct {
     /* 0x00 */ Track tracks[6];
-    /* 0x48 */ u8 pad48[0x1A];
+    /* 0x48 */ u8 pad48[0x18];
+    /* 0x60 */ s16 unk60;
     /* 0x62 */ s8 unk62;
     /* 0x63 */ s8 unk63;
     /* 0x64 */ u8 pad64[4];
@@ -585,7 +560,7 @@ typedef struct {
                                        saves the whole record here on a cold
                                        start and restores @c cmd from it on a
                                        warm one. */
-    /* 0x6C */ s32 unk6C;         /**< Flags word; see SLOT_FLAG_CMD_MIRROR. */
+    /* 0x6C */ u8 unk6C[4]; /**< Flags word; see SLOT_FLAG_CMD_MIRROR. */
     /* 0x70 */ u8 pad70[0x4];
     /* 0x74 */ u32 flags[2];      /**< 64-bit flag set (low/high). */
     /* 0x7C */ u8 bytes[2];       /**< Action bytes selectable by 0xFF2E. */
@@ -623,21 +598,6 @@ typedef struct {
 extern BattleSceneCtx D_800CA040;       /**< Worldmap "no-battle" sentinel — also functions as an empty BattleSceneCtx. */
 extern s16         D_800C53B8[];        /**< Bone-id table (used by we_object4). */
 extern s32 func_800BEFC4(void);
-
-/**
- * @brief Pair of rotation source vectors at known offsets. Pointed to by
- *        @c D_800DD6C0 / @c D_800DD6E4. The leading @c 0x34 bytes and the
- *        gap between the two vectors are not yet modeled.
- */
-typedef struct {
-    /* 0x00 */ u8     unk00[0x34];
-    /* 0x34 */ VECTOR vecA;
-    /* 0x44 */ u8     unk44[0x24];
-    /* 0x68 */ VECTOR vecB;
-} RotationSources;
-
-extern RotationSources *D_800DD6C0;
-extern RotationSources *D_800DD6E4;
 
 /**
  * @brief Two back-to-back offset arrays at the start of the string-table blob

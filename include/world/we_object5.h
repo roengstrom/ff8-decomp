@@ -62,4 +62,6 @@ extern s32  func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *vec, u16 flags);
 
 extern void func_800AC2B8(void);
 
+extern void func_800AC9F4(SVECTOR *out, s16 x, s16 z);
+
 #endif /* WORLD_WE_OBJECT5_H */

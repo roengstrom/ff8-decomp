@@ -2,6 +2,7 @@
 #define WORLD_WE_OBJECT6_H
 
 #include "world.h"
+#include "world/script_op.h"
 #include "world/we_object3.h"
 #include "world/we_object2.h"
 #include "world/we_object10.h"
@@ -12,19 +13,22 @@ typedef struct {
 } ST_FUNC_800AEEB0;
 
 extern s32 D_800C5C34;
+extern u8 D_800DC9B8[][16];
+extern u8 D_800DCAB9;
+extern s8 D_800DCABA;
 
 extern void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf,
                           SVECTOR *offset);
 
 extern void func_800AD698(SceneState *st, WorldObjList *worldObjList);
-extern void func_800AE31C(u8 *flags);
-extern s32  func_800AE518(u8 *flags);
+extern void func_800AE31C(WorldObjList *worldObjList);
+extern s32 func_800AE518(WorldObjList *worldObjList);
 extern s32 func_800AEB58(TrackEntry *entry, ActorRecord *group);
 extern void func_800AEEB0(WorldObjList *arg0, ST_FUNC_800AEEB0 *arg1, ST_FUNC_800AEEB0 *arg2, s8 *arg3);
-extern void func_800B04CC(SVECTOR *ang, MATRIX *m, u8 *flags, s32 v);
-extern void func_800B164C(SceneState *st, Slot *slot, u8 *flags, VECTOR *pos);
-extern void func_800B18B8(u8 *flags, VECTOR *pos, SVECTOR *ang);
-extern s32  func_800B1BCC(u8 *p);
+extern void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 unused2);
+extern void func_800B164C(SceneState *st, Slot *slot, WorldObjList *objList, VECTOR *pos);
+extern void func_800B18B8(WorldObjList *objList, VECTOR *pos, SVECTOR *ang);
+extern s32 func_800B1BCC(WorldObjList *objList);
 
 extern s32 func_800B0010(u32 kind);
 extern s32 func_800B00D8(u32 kind);
@@ -41,6 +45,8 @@ extern void func_800ACDC4(WorldBlock *block, BattleSceneCtx *ctx, WorldPrimBank 
 
 extern ScriptOp *func_800AF004(s32 *base, s32 flag);
 
-extern s32 func_800B21EC(WorldSpriteRec *rec, s32 mode, s32 c, s32 d);
+extern s32 func_800B21EC(WorldSpriteRec *rec, u32 mode, s32 c, s32 d);
+extern s32 func_800B2B6C(SlotEntry *slot, SlotEntry *target, s32 mode);
+extern s32 func_800B2F5C(SVECTOR *vecs1, TrackEntry *te, SVECTOR *vecs2);
 
 #endif /* WORLD_WE_OBJECT6_H */

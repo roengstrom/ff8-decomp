@@ -3,6 +3,7 @@
 #include "psxsdk/libc.h"
 #include "gamestate.h"
 #include "world.h"
+#include "world/script_op.h"
 #include "world/we_object5.h"
 #include "world/we_object6.h"
 #include "world/we_object10.h"
@@ -711,9 +712,9 @@ next:
  *        and @c worldPosToCell.
  *
  * Reads a byte from @p byteIn and uses it to choose a rotation source:
- *  - @c 1: @c &D_800DD6C0->vecA
- *  - @c 2 or @c 3: @c &D_800DD6C0->vecB
- *  - @c 4: @c &D_800DD6E4->vecB
+ *  - @c 1: @c &D_800DD6A8[0].entries[1]
+ *  - @c 2 or @c 3: @c &D_800DD6A8[0].entries[2]
+ *  - @c 4: @c &D_800DD6A8[1].entries[2]
  *  - anything else: skip the rotation copy
  *
  * The selected source is fed through @c func_800BC51C(src, transform)
@@ -725,11 +726,11 @@ void func_800BE8B0(u8 *byteIn, VECTOR *transform, u8 *output) {
     u8 byte = *byteIn;
     VECTOR buf;
     if (byte == 1) {
-        func_800BC51C(&D_800DD6C0->vecA, transform);
+        func_800BC51C(&D_800DD6A8[0].entries[1], transform);
     } else if (byte == 2 || byte == 3) {
-        func_800BC51C(&D_800DD6C0->vecB, transform);
+        func_800BC51C(&D_800DD6A8[0].entries[2], transform);
     } else if (byte == 4) {
-        func_800BC51C(&D_800DD6E4->vecB, transform);
+        func_800BC51C(&D_800DD6A8[1].entries[2], transform);
     }
     func_800BC544(transform, &buf);
     worldPosToCell(&buf, output);
@@ -762,12 +763,12 @@ s32 func_800BE958(void) {
         if (p != 0) {
             while (1) {
                 u16 op = p->op;
-                if (op == 0xFF05) break;
-                if (op == 0xFF0E) {
+                if (op == SCRIPT_OP_CODE_END) break;
+                if (op == SCRIPT_OP_CODE_GOTO) {
                     p = (ScriptOp *)(D_800C9E34 + p->param);
                     continue;
                 }
-                if (op == 0xFF15) {
+                if (op == SCRIPT_OP_CODE_SET_RETURN_VALUE) {
                     result = p->param;
                 }
                 p++;
@@ -895,7 +896,7 @@ s32 func_800BEAF4(s32 val) {
  */
 s32 func_800BEB84(s32 idx) {
     s32 result = -1;
-    u8 marker = D_800D23D8[idx + 2];
+    u8 marker = D_800D23D8.unk2[idx];
 
     if (marker == 0) {
         if (D_800DD6A8[idx].flag1E == 1) {
@@ -998,8 +999,8 @@ s32 func_800BEDF0(u8 *output) {
     if (p != 0) {
         while (1) {
             u16 op = p->op;
-            if (op == 0xFF05) break;
-            if (op == 0xFF0E) {
+            if (op == SCRIPT_OP_CODE_END) break;
+            if (op == SCRIPT_OP_CODE_GOTO) {
                 p = (ScriptOp *)(D_800C96D0 + p->param);
                 continue;
             }
@@ -1025,11 +1026,11 @@ void func_800BEECC(void) {
  *        result in the @c D_800C4DC4 ready flag.
  *
  * Always sets @c D_800C4DC4 to 1 on entry (optimistic ready). Then early-outs
- * unless @c D_800D23D8[0] is mode 0xD and @c D_800C4DC0 is non-zero (scene
+ * unless @c D_800D23D8.header[0] is mode 0xD and @c D_800C4DC0 is non-zero (scene
  * has a valid context). Looks up the current slot via @c D_800C5C24 into
  * @c D_800DBFB8 and calls @c func_800A358C(0x32, &slot, slot.data14, 0). On
  * success (@c ret @>= @c 0) @c D_800C4DC4 stays 1; on failure it's reset to
- * 0 and the mode byte at @c D_800D23D8[0] is cleared.
+ * 0 and the mode byte at @c D_800D23D8.header[0] is cleared.
  *
  * @note The declared @c s32 return type is a matching artifact, not a
  *       meaningful API: the original C declared a return type but used
@@ -1050,13 +1051,13 @@ s32 func_800BEED4(void) {
     s32 ret;
 
     D_800C4DC4 = 1;
-    if (D_800D23D8[0] != 0xD) return;
+    if (D_800D23D8.header[0] != 0xD) return;
     if (D_800C4DC0 == 0) return;
 
     ret = func_800A358C(0x32, &D_800DBFB8[D_800C5C24], &D_800DBFB8[D_800C5C24].vec, 0);
     D_800C4DC4 = (ret >= 0);
     if (!D_800C4DC4) {
-        D_800D23D8[0] = 0;
+        D_800D23D8.header[0] = 0;
     }
 }
 
