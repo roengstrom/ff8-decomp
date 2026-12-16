@@ -285,7 +285,6 @@ static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
     s32 y;
 
-    // Computing y first preserves the original register allocation.
     y = arg4 + 27;
     arg2 = func_801E6438(arg0, arg1, arg2, arg3, y);
     y = arg4 + 47;
@@ -313,7 +312,6 @@ static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2) {
         x = offset + 75;
         arg2 = func_801E68E4(arg0, arg1, arg2, x, 0);
     }
-    // Computing y first preserves the original register allocation.
     y = 31;
     arg2 = func_801E698C(arg0, arg1, arg2, 24, y);
     y = 6;
