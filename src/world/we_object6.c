@@ -2142,7 +2142,38 @@ static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *p
     return poly;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B164C);
+void func_800B164C(SceneState *st, Slot *slot, WorldObjList *objList, VECTOR *pos) {
+    D_800C4D38 = st->vehicle;
+    if (g_worldTransfer.mode == 2
+        || g_worldTransfer.mode == 4
+        || g_worldTransfer.mode == 6
+        || (g_worldTransfer.mode == 0 && g_worldTransfer.param.entrance.entranceIndex == 62)
+    ) {
+        func_800B438C(D_800D226C, (u8)st->mode);
+    } else if (objList->header[0] == 1) {
+        func_800BC51C(&D_800DD6A8[0].entries[1].pos, pos);
+    } else if (objList->header[0] == 2 || objList->header[0] == 3) {
+        func_800BC51C(&D_800DD6A8[0].entries[2].pos, pos);
+    } else if (D_800D23D8.header[0] == 4) {
+        func_800BC51C(&D_800DD6A8[1].entries[2].pos, pos);
+    } else if (st->mode == 0) {
+        pos->vx = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unk0;
+        pos->vy = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unk4;
+        pos->vz = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unk8;
+        D_800D2390.tail.vy = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unkA * 16;
+        D_800C9770[1].vz = 0;
+        D_800C9770[1].vx = 0;
+        D_800C9770[1].vy = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unkB * 16;
+    } else if (D_800C5C18 >= 0) {
+        SlotEntry *se = &D_800DBFB8[D_800C5C18];
+        pos->vx = se->position.vx;
+        pos->vy = -se->position.vz;
+        pos->vz = se->position.vy;
+    }
+    func_800B18B8(objList, pos, D_800C9770);
+    D_800C4D44 = func_800BD998(D_800C4D38);
+    D_800C4D28 = ((u8 *)&slot->unk6C)[2];
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B18B8);
 
