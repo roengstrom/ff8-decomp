@@ -1957,7 +1957,82 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
     D_800C9FD4 = (D_800C9FD4 >> 2) - 128;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B0EAC);
+static void func_800B0EAC(s8 sectionId, MATRIX *m, SVECTOR *pos, SVECTOR *rot, WorldPrimBank *primBank) {
+    MATRIX mat;
+    SVECTOR ofs;
+    SVECTOR buf[256];
+    WorldObjModel *objModel;
+    void *quads;
+    SVECTOR *vertices;
+    SVECTOR *vecBase;
+    SVECTOR *vecPtr;
+    s32 i;
+    s32 val;
+    objModel = (void *)D_800C973C + D_800C973C[sectionId];
+    quads = (void *)&objModel->triangles[objModel->triangleCount];
+    vertices = quads + objModel->quadCount * sizeof(WorldObjModelQuad);
+    ApplyMatrixSV(m, pos, &ofs);
+    if (sectionId == 0x10) {
+        RotMatrixYXZ(rot, &mat);
+    } else {
+        RotMatrix(rot, &mat);
+    }
+    MulMatrix2(m, &mat);
+    mat.t[0] = m->t[0] + ofs.vx;
+    mat.t[1] = m->t[1] + ofs.vy;
+    mat.t[2] = m->t[2] + ofs.vz;
+    SetRotMatrix(&mat);
+    SetTransMatrix(&mat);
+    if (objModel->vertexCount > 128) {
+        vecBase = buf;
+        vecPtr = vecBase;
+    } else {
+        vecBase = (SVECTOR *)getScratchAddr(0);
+        vecPtr = vecBase;
+    }
+    for (i = 0; i < objModel->vertexCount; i += 3, vertices += 3, vecPtr += 3) {
+        gte_ldv3c(vertices);
+        gte_rtpt();
+        if (i != 0) {
+            val = vecPtr[-3].vx < 320U;
+            if (vecPtr[-3].vy < 240U) {
+                val |= 0x100;
+            }
+            vecPtr[-3].pad = val;
+            val = vecPtr[-2].vx < 320U;
+            if (vecPtr[-2].vy < 240U) {
+                val |= 0x100;
+            }
+            vecPtr[-2].pad = val;
+            val = vecPtr[-1].vx < 320U;
+            if (vecPtr[-1].vy < 240U) {
+                val |= 0x100;
+            }
+            vecPtr[-1].pad = val;
+        }
+        gte_stsxy3(&vecPtr[0].vx, &vecPtr[1].vx, &vecPtr[2].vx);
+        gte_stsz3(&vecPtr[0].vz, &vecPtr[1].vz, &vecPtr[2].vz);
+    }
+    val = vecPtr[-3].vx < 320U;
+    if (vecPtr[-3].vy < 240U) {
+        val |= 0x100;
+    }
+    vecPtr[-3].pad = val;
+    val = vecPtr[-2].vx < 320U;
+    if (vecPtr[-2].vy < 240U) {
+        val |= 0x100;
+    }
+    vecPtr[-2].pad = val;
+    val = vecPtr[-1].vx < 320U;
+    if (vecPtr[-1].vy < 240U) {
+        val |= 0x100;
+    }
+    vecPtr[-1].pad = val;
+    primBank->ft3.base = func_800B1174(objModel, vecBase, primBank->ft3.base, primBank->ft3.end);
+    primBank->ft4.base = func_800B13B8(objModel, vecBase, primBank->ft4.base, primBank->ft4.end);
+    SetRotMatrix(m);
+    SetTransMatrix(m);
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1174);
 
