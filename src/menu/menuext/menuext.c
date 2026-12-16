@@ -24,6 +24,28 @@ typedef struct {
     /** 0x07 */ u8 unk07;
 } func_801E59A0_arg1;
 
+typedef struct {
+    /** 0x00 */ u8 pad00[36];
+    /** 0x24 */ func_801E59A0_arg1 *unk24;
+    /** 0x28 */ u8 pad28[8];
+    /** 0x30 */ u8 *unk30;
+    /** 0x34 */ u8 *unk34;
+    /** 0x38 */ u8 pad38[13];
+    /** 0x45 */ u8 unk45;
+    /** 0x46 */ u8 pad46[2];
+    /** 0x48 */ u8 charIdx; // Character index into g_gameState.chars.
+    /** 0x49 */ u8 unk49;
+    /** 0x4A */ u8 pad4A;
+    /** 0x4B */ u8 magicId; // Magic id (input to getMagicNamePtr).
+    /** 0x4C */ u8 pad4C;
+    /** 0x4D */ u8 unk4D;
+    /** 0x4E */ u8 unk4E;
+    /** 0x4F */ u8 pad4F;
+    /** 0x50 */ u8 unk50;
+    /** 0x51 */ u8 pad51[2];
+    /** 0x53 */ u8 state; // Render state (0xFF = inactive).
+} ExtMenuCtx;
+
 extern u8 D_801E8C10[];
 extern u8 D_801E8C20[];
 extern u8 D_801E8D00[];
@@ -39,6 +61,14 @@ static u8 *func_801E5A88(void);
 static void func_801E5A94(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2);
 static u8 *func_801E5AF8(s32 arg0, func_801E59A0_arg1 *arg1);
 static s32 func_801E5B88(s32 arg0, func_801E59A0_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+static void func_801E5CF8(s32 arg0, s32 arg1);
+static void func_801E5E20(ExtMenuCtx *arg0);
+static s32 func_801E60C4(s32 card);
+static void func_801E6114(ItemSlot *arg0, s32 arg1, s32 arg2);
+static s32 func_801E61B4(ExtMenuCtx *arg0);
+static s32 func_801E6338(s32 arg0, s32 arg1);
+static s32 func_801E63F4(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2);
+static s32 func_801E6458(ExtMenuCtx *arg0, s32 arg1, s32 arg2);
 
 /**
  * @brief Clear 8 bytes of extension state at D_801E8C10.
@@ -209,12 +239,12 @@ static s32 func_801E5B88(s32 arg0, func_801E59A0_arg1 *arg1, s32 arg2, s32 arg3,
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5C08);
 
-/**
- * @brief Render extension entry at Y position computed from row modulo 11.
- * @param a0 Render context pointer.
- * @param a1 Row index (modulo 11, multiplied by 13, offset by 0x41 for Y).
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5CF8);
+static void func_801E5CF8(s32 arg0, s32 arg1) {
+    s32 row = arg1 % 11;
+
+    row *= 13;
+    func_801F0A34(arg0, 0, 39, row + 65);
+}
 
 /**
  * @brief Render GF/summon entry at computed Y position with width 0x26.
@@ -243,7 +273,19 @@ void func_801E5DD0(s32 a0, s32 a1) {
     func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5E20);
+static void func_801E5E20(ExtMenuCtx *arg0) {
+    switch (arg0->unk45) {
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+        func_801E5CF8(0, arg0->unk49);
+        break;
+    case 2:
+        func_801E5D60(0, arg0->unk49);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E5E88);
 
@@ -379,11 +421,8 @@ void func_801E6060(u8 *a0) {
     }
 }
 
-/**
- * @brief Wrapper that calls GetCardCount.
- */
-void func_801E60C4(s32 card) {
-    GetCardCount(card);
+static s32 func_801E60C4(s32 card) {
+    return GetCardCount(card);
 }
 
 /** @brief Call addItemToInventory then func_800370AC with same argument. */
@@ -392,18 +431,25 @@ void func_801E60E4(s32 a0, s32 a1) {
     func_800370AC(a0);
 }
 
-/**
- * @brief Decrease compatibility value for a matching entry in table.
- *
- * Searches a byte-pair table (id, value) for an entry matching a1.
- * Subtracts a2 from the value, clamping to 0. If value reaches 0,
- * clears the id byte as well. Stops after the first match.
- *
- * @param a0 Pointer to byte-pair table (id byte followed by value byte)
- * @param a1 Target id to match
- * @param a2 Amount to subtract from value
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6114);
+static void func_801E6114(ItemSlot *arg0, s32 arg1, s32 arg2) {
+    s32 i;
+
+    for (i = 0; i < ITEM_SLOT_COUNT; i++, arg0++) {
+        s32 count = arg0->count;
+
+        if (arg1 == arg0->id) {
+            count -= arg2;
+            if (count < 0) {
+                count = 0;
+            }
+            if (count == 0) {
+                arg0->id = 0;
+            }
+            arg0->count = count;
+            break;
+        }
+    }
+}
 
 /**
  * @brief Advance through extension entries up to a1 times.
@@ -423,37 +469,111 @@ void func_801E6168(s32 a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E61B4);
+static s32 func_801E61B4(ExtMenuCtx *arg0) {
+    func_801E59A0_arg1 *entry = &arg0->unk24[arg0->unk4D];
+    s32 outputCount = entry->unk02;
+    s32 inputId = entry->unk05;
+    s32 outputId = entry->unk07;
+    s32 inputCount = entry->unk06;
+    s32 character = arg0->charIdx;
+    s32 input;
+    s32 output;
+    s32 count;
 
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6338);
+    switch (arg0->unk45) {
+    case 0:
+        input = func_801E5FA8(inputId, arg0->unk30);
+        output = func_801E5F48(character, outputId);
+        break;
+    // Keep cases 1 and 3 separate to match the original jump table.
+    case 1:
+        input = func_801E5FA8(inputId, arg0->unk30);
+        output = func_801E5FA8(outputId, arg0->unk30);
+        break;
+    case 2:
+        input = func_801E5F48(character, inputId);
+        output = func_801E5F48(character, outputId);
+        break;
+    case 3:
+        input = func_801E5FA8(inputId, arg0->unk30);
+        output = func_801E5FA8(outputId, arg0->unk30);
+        break;
+    case 4:
+        input = func_801E60C4(inputId);
+        output = func_801E5FA8(outputId, arg0->unk34);
+        break;
+    }
+    arg0->unk4E = input;
+    arg0->unk50 = output;
+    if (output == 100) {
+        return 0;
+    }
+    output = 100 - output;
+    if (outputCount == 0) {
+        outputCount = 1;
+    }
+    input /= inputCount;
+    output = (output + outputCount - 1) / outputCount;
+    count = input;
+    if (count >= output) {
+        count = output;
+    }
+    return count;
+}
 
-/**
- * @brief Evaluate an extension entry's compatibility level.
- *
- * If the entry index is 0, returns 2 immediately. Otherwise, takes the absolute
- * value of the index, looks up a byte from the table at a1, calls func_801E5FA8,
- * and returns: 1 if result >= 100, 2 if entry index was negative, 0 otherwise.
- *
- * @param a0 Entry index (0 = no entry, negative = reverse lookup)
- * @param a1 Table base pointer
- * @param a2 Parameter passed to func_801E5FA8
- * @return 2 if no entry or negative index with low compat, 1 if high compat, 0 otherwise
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E63F4);
+static s32 func_801E6338(s32 arg0, s32 arg1) {
+    CharacterData *characters = g_gameState.chars;
+    s32 full = 0;
+    s32 i;
+    s32 j;
 
-/**
- * @brief Look up entry by absolute index, store type byte, and dispatch.
- *
- * Takes an index (negated if negative), decrements by 1, looks up an 8-byte
- * entry from the table at a0+0x24, stores the type byte (offset 7) to a0+0x4B,
- * then calls func_801E6338 with that type and the a2 parameter.
- *
- * @param a0 Menu context pointer
- * @param a1 Entry index (absolute value used, decremented by 1)
- * @param a2 Parameter passed through to func_801E6338
- * @return 3 if func_801E6338 returns 0, otherwise 0
- */
-INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E6458);
+    for (i = 0; i < CHARACTER_COUNT; i++) {
+        u32 bit = 1;
+
+        if (arg1 & (bit << i)) {
+            u32 slots = 0;
+
+            D_801E8C10[i] = 0;
+            for (j = 0; j < MAGIC_SLOT_COUNT; j++) {
+                s32 id = characters[i].magic[j].magicId;
+                s32 count = characters[i].magic[j].quantity;
+
+                if (id != MAGIC_NONE && count != 0) {
+                    slots |= bit << j;
+                }
+                if (arg0 == id && count != 0) {
+                    slots = 0;
+                    D_801E8C10[i] = characters[i].magic[j].quantity;
+                }
+            }
+            if (slots == 0xFFFFFFFF) {
+                D_801E8C10[i] = 0xFF;
+                full |= bit << i;
+            }
+        }
+    }
+    return full != arg1;
+}
+
+static s32 func_801E63F4(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2) {
+    if (arg0 == 0) {
+        return 2;
+    }
+    if (func_801E5FA8(arg1[ABS(arg0) - 1].unk07, arg2) < 100) {
+        return arg0 > 0 ? 0 : 2;
+    }
+    return 1;
+}
+
+static s32 func_801E6458(ExtMenuCtx *arg0, s32 arg1, s32 arg2) {
+    s32 index = ABS(arg1) - 1;
+
+    arg0->magicId = arg0->unk24[index].unk07;
+    if (func_801E6338(arg0->magicId, arg2) == 0) {
+        return 3;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/menuext/nonmatchings/menuext", func_801E64B4);
 
@@ -535,17 +655,6 @@ void func_801E7E38(u8 *a0, void *a1, void *a2, s32 a3, s32 arg5) {
         func_801EFBB4(a1, a2, func_801E7D88);
     }
 }
-
-/** @brief Extension menu context — character/magic IDs plus state byte. */
-typedef struct {
-    /* 0x00 */ u8 pad00[0x48];
-    /* 0x48 */ u8 charIdx;        /**< Character index into g_gameState.chars. */
-    /* 0x49 */ u8 pad49[2];
-    /* 0x4B */ u8 magicId;        /**< Magic id (input to getMagicNamePtr). */
-    /* 0x4C */ u8 pad4C[7];
-    /* 0x53 */ u8 state;          /**< Render state (0xFF = inactive). */
-} ExtMenuCtx;
-
 
 /**
  * @brief Render a character/magic equipment row + selection highlight.
