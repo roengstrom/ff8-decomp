@@ -161,19 +161,6 @@ static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
     : "r"( r0 )                                          \
     : "memory")
 
-#define RESERVE_STACK_32() \
-    do { \
-        s32 b0, b1, b2, b3, b4, b5, b6, b7; \
-        asm("" : "+mr"(b0)); \
-        asm("" : "+mr"(b1)); \
-        asm("" : "+mr"(b2)); \
-        asm("" : "+mr"(b3)); \
-        asm("" : "+mr"(b4)); \
-        asm("" : "+mr"(b5)); \
-        asm("" : "+mr"(b6)); \
-        asm("" : "+mr"(b7)); \
-    } while (0)
-
 void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf, SVECTOR *offset) {
     MATRIX m;
     VECTOR t;
@@ -1952,7 +1939,12 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
     gte_stsxy(&D_800DD6A0);
     gte_stsz(&D_800C9FD4);
 
-    RESERVE_STACK_32(); // match hack
+    // match hack
+    if (worldObjList->header[0] >> 8) {
+        s16 unused0, unused1, unused2, unused3;
+
+        D_800C9FD4 = unused0 + unused1 + unused2 + unused3;
+    }
 
     D_800C9FD4 = (D_800C9FD4 >> 2) - 128;
 }
