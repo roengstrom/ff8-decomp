@@ -2175,7 +2175,50 @@ void func_800B164C(SceneState *st, Slot *slot, WorldObjList *objList, VECTOR *po
     D_800C4D28 = ((u8 *)&slot->unk6C)[2];
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B18B8);
+void func_800B18B8(WorldObjList *objList, VECTOR *pos, SVECTOR *ang) {
+    SlotEntry *slot;
+    if (D_800C5C18 >= 0) {
+        slot = &D_800DBFB8[D_800C5C18];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C1C >= 0 && D_800C4D38 == 49 && D_800C5BFC == 0) {
+        slot = &D_800DBFB8[D_800C5C1C];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C20 >= 0 && D_800C5BFC == 0) {
+        slot = &D_800DBFB8[D_800C5C20];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (
+        D_800C5C28 >= 0
+        && (
+            (D_800C4D38 >= 32 && D_800C4D38 <= 40)
+            || D_800C4D38 == 132
+        )
+    ) {
+        slot = &D_800DBFB8[D_800C5C28];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C24 >= 0 && D_800C4D38 == 50) {
+        slot = &D_800DBFB8[D_800C5C24];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C2C >= 0 && D_800C4D38 == 48) {
+        slot = &D_800DBFB8[D_800C5C2C];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C30 >= 0 && D_800C4D38 == 48) {
+        slot = &D_800DBFB8[D_800C5C30];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1BCC);
 
