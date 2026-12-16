@@ -2082,7 +2082,65 @@ static POLY_FT3 *func_800B1174(WorldObjModel *model, SVECTOR *verts, POLY_FT3 *p
     return poly;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B13B8);
+static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *poly, POLY_FT4 *polyEnd) {
+    WorldObjModelQuad *quad;
+    SVECTOR *vert0;
+    SVECTOR *vert1;
+    SVECTOR *vert2;
+    SVECTOR *vert3;
+    BattleSceneCtx *ctx;
+    s32 gteRes1;
+    s32 gteRes2;
+    s32 mask1;
+    s32 mask2;
+    s32 idx;
+    s32 i;
+    quad = (WorldObjModelQuad *)&model->triangles[model->triangleCount];
+    for (i = 0; i < model->quadCount && poly < polyEnd - 1; i++, quad++) {
+        vert0 = &verts[quad->vertices[0]];
+        vert1 = &verts[quad->vertices[1]];
+        vert2 = &verts[quad->vertices[2]];
+        vert3 = &verts[quad->vertices[3]];
+        gte_ldsxy3(*(s32 *)&vert0->vx, *(s32 *)&vert1->vx, *(s32 *)&vert2->vx);
+        gte_nclip();
+        if ((vert0->pad | vert1->pad | vert2->pad | vert3->pad) != 0x101) {
+            continue;
+        }
+        poly->r0 = D_800DB0DC.r;
+        poly->g0 = D_800DB0DC.g;
+        poly->b0 = D_800DB0DC.b;
+        if (quad->semitransp & 1) {
+            poly->code |= 2;
+        } else {
+            poly->code &= 0xFD;
+        }
+        gte_stopz(&gteRes1);
+        if (gteRes1 <= 0) {
+            continue;
+        }
+        gte_ldsz4(vert0->vz, vert1->vz, vert2->vz, vert3->vz);
+        gte_avsz4();
+        gte_stsxy3_ft3(poly);
+        gte_stotz(&gteRes2);
+        if (gteRes2 >= 0x2000U) {
+            continue;
+        }
+        *(u32 *)&poly->x3 = *(u32 *)&vert3->vx;
+        *(u32 *)&poly->u0 = (quad->clut << 0x10) | quad->uv0;
+        *(u32 *)&poly->u1 = (model->texturePage << 0x10) | quad->uv1;
+        *(u32 *)&poly->u2 = quad->uv2;
+        *(u32 *)&poly->u3 = quad->uv3;
+        idx = gteRes2 >> 1;
+        ctx = (BattleSceneCtx *)(idx * 4 + (u32)D_800D244C);
+        mask1 = 0xFFFFFF;
+        mask2 = 0xFF000000;
+        poly->tag = (poly->tag & mask2) | (ctx->primList[0] & mask1);
+        ctx->primList[0] = (ctx->primList[0] & mask2) | ((u32)poly & mask1);
+        poly++;
+        if ((u32)ctx & mask1) { ctx++; ctx--; } // match hack
+    }
+    return poly;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B164C);
 
