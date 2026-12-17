@@ -230,15 +230,16 @@ static void *func_801E61A0(u8 *text, void *data, u8 *value, s32 x, s32 y)
 static void *func_801E625C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u32 color;
     u32 half;
-    s32 clutY;
+    s32 clutRow;
     s32 width;
-    DR_TWIN *tw;
-    ModeSprt *p;
+    DR_TWIN *texWindow;
+    ModeSprt *fill;
+    ModeSprt *track;
 
     color = g_menuTint[MENU_TINT_NORMAL];
-    clutY = 8;
+    clutRow = 8;
     if (arg5 == 0) {
-        clutY = 2;
+        clutRow = 2;
         half = color >> 1;
         half &= 0x7F7F7F;
         color = half | (color & COLOUR_WORD_CODE);
@@ -247,29 +248,32 @@ static void *func_801E625C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     if (width == 0) {
         width = 1;
     }
+
     arg1 = drawIcon(arg0, arg1, ICON_BAR_FRAME, arg2, arg3, color);
-    tw = arg1;
-    setTexWindowOff(tw);
-    addPrimFast(arg0, tw);
-    arg1 = tw + 1;
-    p = arg1;
-    setSprtRGBC(p, color);
-    setSprtMode(p, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(0, 16, 8, 8));
-    setSprtCode(p);
-    setXY0(p, arg2 + 8, arg3 + 3);
-    setWH(p, width, 8);
-    setSprtUVClut(p, 0, 0, getClut(ICON_CLUT_X, ICON_CLUT_Y) + clutY * 64);
-    addPrimFast(arg0, p);
-    arg1 = p + 1;
-    p = arg1;
-    setSprtRGBC(p, color);
-    setSprtMode(p, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(184, 240, 8, 16));
-    setSprtCode(p);
-    setXY0(p, arg2 + 8, arg3);
-    setWH(p, 96, 16);
-    setSprtUVClut(p, 0, 0, getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y));
-    addPrimFast(arg0, p);
-    return p + 1;
+    texWindow = arg1;
+    setTexWindowOff(texWindow);
+    addPrimFast(arg0, texWindow);
+
+    arg1 = texWindow + 1;
+    fill = arg1;
+    setSprtRGBC(fill, color);
+    setSprtMode(fill, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(0, 16, 8, 8));
+    setSprtCode(fill);
+    setXY0(fill, arg2 + 8, arg3 + 3);
+    setWH(fill, width, 8);
+    setSprtUVClut(fill, 0, 0, getClut(ICON_CLUT_X, ICON_CLUT_Y) + clutRow * 64);
+    addPrimFast(arg0, fill);
+
+    arg1 = fill + 1;
+    track = arg1;
+    setSprtRGBC(track, color);
+    setSprtMode(track, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(184, 240, 8, 16));
+    setSprtCode(track);
+    setXY0(track, arg2 + 8, arg3);
+    setWH(track, 96, 16);
+    setSprtUVClut(track, 0, 0, getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y));
+    addPrimFast(arg0, track);
+    return track + 1;
 }
 
 static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
@@ -298,12 +302,12 @@ static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 static void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
     u32 tint;
     s32 i;
-    s32 color;
+    u32 color;
     s32 x;
     s32 y;
     s32 textId;
     MenuDisplayConfig *config;
-    CfgEntry *entry;
+    const CfgEntry *entry;
 
     config = &g_menuDisplayCfg;
     tint = g_menuTint[MENU_TINT_NORMAL];
@@ -340,6 +344,7 @@ static void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
             }
             arg2 = func_801F0FEC(arg1, arg2, x, y, func_801E59A0(textId), color);
         }
+
         x = arg3 + 95;
         if (GetGameVersion() == VERSION_GERMANY) {
             x = arg3 + 111;
@@ -450,13 +455,11 @@ static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2) {
 }
 
 void func_801E6E58(s32 arg0) {
-    CfgContext *ctx;
-    s32 kind;
-    const u8 *config;
+    CfgContext *ctx = func_801F179C(func_801E59F8, func_801E6D34);
+    const void *config = &g_gameState.config;
+    const u8 *bytes = config;
     func_801E6E58_entry *entry;
 
-    ctx = func_801F179C(func_801E59F8, func_801E6D34);
-    config = (const u8 *)&g_gameState.config;
     D_801E70EC = 0;
     func_801F0948(0);
     while (1) {
@@ -464,11 +467,12 @@ void func_801E6E58(s32 arg0) {
         if (entry->unk00 == 0xFFFF) {
             break;
         }
-        kind = entry->unk06;
-        if (kind < 6) {
-            if (kind >= 3) {
-                entry->unk0A = (4 - config[entry->unk08]) * 1024;
-            }
+        switch (entry->unk06) {
+        case 3:
+        case 4:
+        case 5:
+            entry->unk0A = (4 - bytes[entry->unk08]) * (ONE / 4);
+            break;
         }
         D_801E70EC++;
     }
