@@ -7,7 +7,7 @@
  * decided per entry — the memory-card option is hidden when no card responds,
  * and the battle-animation option when no animation is active.
  *
- * The overlay is a single translation unit. Other menu overlays contain
+ * Note that other menu overlays contain
  * their own functions at these same addresses, and therefore the same
  * auto-generated names: a @c func_801Exxxx seen in menugf or menupty is a
  * different function, not a call into this unit.
