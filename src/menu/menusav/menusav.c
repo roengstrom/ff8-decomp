@@ -894,7 +894,7 @@ static s32 SaveMenuUpdate(SaveMenuCtx *ctx) {
     s32 blockSize;
     s32 writeSize;
     s32 writeSize2;
-    s32 fileFound;
+    struct DIRENTRY *fileFound;
     s32 usedBytes;
     s32 checksum;
     s32 fileCount;
@@ -1175,18 +1175,18 @@ dispatch:
         *stepPtr = SAVE_MENU_LIST_CHECK_MEMORY_CARD;
         break;
     case SAVE_MENU_LIST_CHECK_MEMORY_CARD:
-        result = pollCardReady(memoryCardPort(ctx->selectedCard));
+        result = CheckMemoryCardWithRetries(memoryCardPort(ctx->selectedCard));
         switch (result) {
-        case 0:
+        case MEMORY_CARD_STATUS_UNCHANGED:
             ctx->showProgress = 1;
             ctx->progress = 0;
-            ctx->cardReadyResult = 0;
+            ctx->cardReadyResult = MEMORY_CARD_STATUS_UNCHANGED;
             break;
-        case 2:
+        case MEMORY_CARD_STATUS_UNFORMATTED:
             ctx->selectedBlock = 0xFF;
             ctx->cardReadyResult = result;
             break;
-        case 3:
+        case MEMORY_CARD_STATUS_NO_CARD:
         default:
             ctx->selectedBlock = 0xFF;
             state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
@@ -1199,7 +1199,7 @@ dispatch:
         ctx->progress = 0;
         ctx->helpMsg = GetSaveMenuLabel(SAVE_TEXT_CHECKING_MEMORY_CARD);
         ctx->progress = 0x100;
-        if (ctx->cardReadyResult == 2) {
+        if (ctx->cardReadyResult == MEMORY_CARD_STATUS_UNFORMATTED) {
             for (i = 0; i < MEMORY_CARD_NUM_BLOCKS; i++) {
                 g_memoryCardBlockStatus[i] = BLOCK_UNUSED;
             }
@@ -1209,20 +1209,20 @@ dispatch:
             fileCount = 0;
             dirEntry.name[0] = 0;
             fileNames[0][0] = 0;
-            fileFound = openFirstFileRetry(memoryCardPort(ctx->selectedCard), searchPattern, &dirEntry);
+            fileFound = FindFirstMemoryCardFileWithRetries(memoryCardPort(ctx->selectedCard), searchPattern, &dirEntry);
             nameTable = fileNames;
-            if (fileFound != 0) {
+            if (fileFound != NULL) {
                 copyString(*nameTable, dirEntry.name);
             }
             usedBytes = 0;
-            if (fileFound != 0) {
+            if (fileFound != NULL) {
                 while (1) {
                     fileCount++;
                     usedBytes += dirEntry.size;
                     dirEntry.name[0] = 0;
-                    fileFound = cardNextFile(&dirEntry);
+                    fileFound = FindNextMemoryCardFile(&dirEntry);
                     nameTable[fileCount][0] = 0;
-                    if (fileFound == 0) {
+                    if (fileFound == NULL) {
                         break;
                     }
                     copyString(nameTable[fileCount], dirEntry.name);
@@ -1349,7 +1349,7 @@ dispatch:
         }
         switch (poll3) {
         case MEMORY_CARD_EVENT_FINISHED:
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             if (g_memoryCardBlockStatus[ctx->scanBlock] == BLOCK_CHOCOBO_WORLD && ctx->unk59 != 0) {
                 MemoryCardTitleFrame *title;
 
@@ -1380,7 +1380,7 @@ dispatch:
         case MEMORY_CARD_EVENT_ERROR:
         case MEMORY_CARD_EVENT_TIMEOUT:
         case MEMORY_CARD_EVENT_NEW_CARD:
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             if (ctx->readRetries < 2) {
                 ctx->readRetries++;
                 state = SAVE_MENU_LIST_NEXT_BLOCK;
@@ -1394,7 +1394,7 @@ dispatch:
             if (ctx->timer != 0) {
                 break;
             }
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             ctx->showProgress = 0;
             state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
             goto dispatch;
@@ -1404,13 +1404,13 @@ dispatch:
         WaitForMemoryCardsIdle();
         ResetMemoryCardStatusPoll();
         WaitForMemoryCardsIdle();
-        result = pollCardReady(memoryCardPort(ctx->selectedCard));
+        result = CheckMemoryCardWithRetries(memoryCardPort(ctx->selectedCard));
         switch (result) {
-        case 0:
+        case MEMORY_CARD_STATUS_UNCHANGED:
             ctx->progress = ONE;
             *stepPtr = SAVE_MENU_LIST_LOADED;
             break;
-        case 2:
+        case MEMORY_CARD_STATUS_UNFORMATTED:
             ctx->progress = ONE;
             ctx->cardReadyResult = result;
             for (clearSlot = 0; clearSlot < MEMORY_CARD_NUM_BLOCKS; clearSlot++) {
@@ -1419,7 +1419,7 @@ dispatch:
             ctx->freeBlocks = MEMORY_CARD_NUM_BLOCKS;
             *stepPtr = SAVE_MENU_LIST_LOADED;
             break;
-        case 3:
+        case MEMORY_CARD_STATUS_NO_CARD:
             sendSpuCommand(5);
             ctx->selectedBlock = 0xFF;
             state = SAVE_MENU_MEMORY_CARD_CHECK_FAILED;
@@ -1755,7 +1755,7 @@ dispatch:
         }
         break;
     case SAVE_MENU_SAVE_CHECK_FORMAT:
-        if (ctx->cardReadyResult == 2) {
+        if (ctx->cardReadyResult == MEMORY_CARD_STATUS_UNFORMATTED) {
             *stepPtr = SAVE_MENU_FORMAT_PROMPT_OPEN;
             break;
         }
@@ -1783,7 +1783,7 @@ dispatch:
         writeSize = BuildSaveFile(ctx->selectedBlock, (u8 *)MENU_SUBOVERLAY_ADDR);
         ctx->writeSize = writeSize;
         if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
-            if (createCardFile(memoryCardPort(ctx->selectedCard), slotName, writeSize) == -1) {
+            if (CreateMemoryCardFile(memoryCardPort(ctx->selectedCard), slotName, writeSize) == MEMORY_CARD_FILE_CREATION_FAILED) {
                 state = SAVE_MENU_SAVE_FAILED;
                 goto dispatch;
             }
@@ -1818,7 +1818,7 @@ dispatch:
         }
         switch (poll12) {
         case MEMORY_CARD_EVENT_FINISHED:
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             // The original reads these words of the save buffer through hard-coded addresses.
             D_801EC290 = *(u16 *)MENU_SUBOVERLAY_ADDR;
             *stepPtr = SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY;
@@ -1827,7 +1827,7 @@ dispatch:
         case MEMORY_CARD_EVENT_TIMEOUT:
         case MEMORY_CARD_EVENT_NEW_CARD:
             sendSpuCommand(5);
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             state = SAVE_MENU_SAVE_FAILED;
             goto dispatch;
         default:
@@ -1836,7 +1836,7 @@ dispatch:
                 break;
             }
             sendSpuCommand(5);
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             state = SAVE_MENU_SAVE_FAILED;
             goto dispatch;
         }
@@ -1863,7 +1863,7 @@ dispatch:
         }
         switch (poll13) {
         case MEMORY_CARD_EVENT_FINISHED:
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             if (D_801EC290 != (D_801EC292 = ((SaveData *)MENU_SUBOVERLAY_ADDR)->checksum)) {
                 state = SAVE_MENU_SAVE_FAILED;
                 goto dispatch;
@@ -1874,7 +1874,7 @@ dispatch:
         case MEMORY_CARD_EVENT_TIMEOUT:
         case MEMORY_CARD_EVENT_NEW_CARD:
             sendSpuCommand(5);
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             state = SAVE_MENU_SAVE_FAILED;
             goto dispatch;
         default:
@@ -1883,7 +1883,7 @@ dispatch:
                 break;
             }
             sendSpuCommand(5);
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             state = SAVE_MENU_SAVE_FAILED;
             goto dispatch;
         }
@@ -1968,20 +1968,20 @@ dispatch:
         }
         switch (poll16) {
         case MEMORY_CARD_EVENT_FINISHED:
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             *stepPtr = SAVE_MENU_LOAD_VERIFY;
             break;
         case MEMORY_CARD_EVENT_ERROR:
         case MEMORY_CARD_EVENT_TIMEOUT:
         case MEMORY_CARD_EVENT_NEW_CARD:
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             *stepPtr = SAVE_MENU_LOAD_READ_FAILED;
         default:
             ctx->timer--;
             if (ctx->timer != 0) {
                 break;
             }
-            closeFileDescriptorWrapper(ctx->fileHandle);
+            CloseMemoryCardFileWrapper(ctx->fileHandle);
             *stepPtr = SAVE_MENU_LOAD_READ_FAILED;
             break;
         }
@@ -2067,7 +2067,7 @@ dispatch:
     case SAVE_MENU_UNK_2B:
         result = func_800379AC(memoryCardPort(ctx->selectedCard));
         if (result == 1) {
-            ctx->cardReadyResult = 0;
+            ctx->cardReadyResult = MEMORY_CARD_STATUS_UNCHANGED;
             *stepPtr = SAVE_MENU_FORMAT_OK;
             break;
         }
@@ -2304,7 +2304,7 @@ static void *DrawSaveMenuNoSaveDataMessage(SaveMenuCtx *ctx, void *ot, void *pri
 
     if (ctx->timer > 0) {
         id = SAVE_TEXT_NO_SAVE_DATA;
-        if (ctx->cardReadyResult == 2) {
+        if (ctx->cardReadyResult == MEMORY_CARD_STATUS_UNFORMATTED) {
             id = SAVE_TEXT_NOT_FORMATTED;
         }
         prim = func_801F4274(ot, prim, GetSaveMenuLabel(id), 192, 107, ONE);
@@ -3268,11 +3268,11 @@ dispatch:
         } else {
             ctx->unk3E = 0;
             WaitForMemoryCardsIdle();
-            status = pollCardReady(memoryCardPort(ctx->selectedCard));
+            status = CheckMemoryCardWithRetries(memoryCardPort(ctx->selectedCard));
             switch (status) {
-            case 2:
+            case MEMORY_CARD_STATUS_UNFORMATTED:
                 ctx->unk3E = 1;
-            case 0:
+            case MEMORY_CARD_STATUS_UNCHANGED:
                 *stepPtr = CHOCOBO_WORLD_STEP_FIND_PROGRAM_FILE;
                 break;
             default:
@@ -3286,15 +3286,15 @@ dispatch:
         break;
     }
     case CHOCOBO_WORLD_STEP_FIND_PROGRAM_FILE: {
-        s32 found;
+        struct DIRENTRY *found;
 
         if (ctx->unk3E == 0) {
             D_801EC2B0.name[0] = 0;
-            found = openFirstFileRetry(memoryCardPort(ctx->selectedCard), D_8005624C, &D_801EC2B0);
+            found = FindFirstMemoryCardFileWithRetries(memoryCardPort(ctx->selectedCard), D_8005624C, &D_801EC2B0);
         } else {
-            found = 0;
+            found = NULL;
         }
-        if (found == 0) {
+        if (found == NULL) {
             D_801EC2D0 = 0xFFFF;
             *stepPtr = CHOCOBO_WORLD_STEP_COUNT_FREE_BLOCKS;
         } else {
@@ -3305,12 +3305,12 @@ dispatch:
     case CHOCOBO_WORLD_STEP_COUNT_FREE_BLOCKS: {
         struct DIRENTRY entry;
         s32 usedBytes;
-        s32 found;
+        struct DIRENTRY *found;
 
         if (ctx->unk3E == 0) {
             entry.name[0] = 0;
-            found = openFirstFileRetry(memoryCardPort(ctx->selectedCard), "*", &entry);
-            for (usedBytes = 0; found != 0; found = cardNextFile(&entry)) {
+            found = FindFirstMemoryCardFileWithRetries(memoryCardPort(ctx->selectedCard), "*", &entry);
+            for (usedBytes = 0; found != NULL; found = FindNextMemoryCardFile(&entry)) {
                 usedBytes += entry.size;
             }
         } else {
@@ -3510,12 +3510,12 @@ dispatch:
         }
         if (ctx->shownPage == 0) {
             headerSize = GetHeaderSize();
-            result = createCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, 0xE000);
-            if (result == -1) {
+            result = CreateMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, 0xE000);
+            if (result == MEMORY_CARD_FILE_CREATION_FAILED) {
                 state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
                 goto dispatch;
             }
-            if (result == 2 && readCardCreate(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0) == MEMORY_CARD_FRAME_SIZE && compareBytes(header.fileType, "MCX0", 4) != 0) {
+            if (result == MEMORY_CARD_FILE_ALREADY_EXISTS && readCardCreate(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0) == MEMORY_CARD_FRAME_SIZE && compareBytes(header.fileType, "MCX0", 4) != 0) {
                 ctx->isPageVisible = 0;
                 ctx->helpText = NULL;
                 ctx->unk4A = 1;

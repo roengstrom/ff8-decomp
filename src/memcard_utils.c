@@ -148,7 +148,7 @@ s32 func_800379AC(s32 arg0)
 {
     u8 buffer[0x80];
     s32 i;
-    if (pollCardReady(arg0) != MEMORY_CARD_STATUS_UNFORMATTED)
+    if (CheckMemoryCardWithRetries(arg0) != MEMORY_CARD_STATUS_UNFORMATTED)
         return 0;
     mcFillFF(buffer);
     if (!writeCardBlock(arg0, buffer, 0))
