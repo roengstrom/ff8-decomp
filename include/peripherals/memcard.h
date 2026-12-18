@@ -23,6 +23,12 @@ typedef enum {
     MEMORY_CARD_STATUS_ERROR = 4
 } MemoryCardStatus;
 
+typedef enum {
+    MEMORY_CARD_FILE_CREATION_FAILED = -1,
+    MEMORY_CARD_FILE_CREATED = 1,
+    MEMORY_CARD_FILE_ALREADY_EXISTS = 2
+} MemoryCardFileCreationResult;
+
 /** @brief Memory card subsystem data block (g_cardData). */
 typedef struct {
     s32 softwareEventFinished;
@@ -50,13 +56,13 @@ extern void SetLastMemoryCardResult(s8 val);
 extern s32 PackMemoryCardChannel(s32 port, s32 slot);
 extern void ResetMemoryCardStatusPoll(void);
 extern void WaitForMemoryCardsIdle(void);
-extern s32 pollCardReady(s32 id);
+extern MemoryCardStatus CheckMemoryCardWithRetries(s32 chan);
 extern MemoryCardStatus PollMemoryCardStatus(s32 chan);
 extern MemoryCardEvent PollMemoryCardSoftwareEventsWrapper(void);
-extern void closeFileDescriptorWrapper(s32 fd);
-extern s32 createCardFile(s32 cardId, char *filename, s32 size);
-extern s32 openFirstFileRetry(s32 cardId, char *filename, struct DIRENTRY *dirEntry);
-extern s32 cardNextFile(struct DIRENTRY *dirEntry);
+extern void CloseMemoryCardFileWrapper(s32 fd);
+extern MemoryCardFileCreationResult CreateMemoryCardFile(s32 chan, char *filename, s32 size);
+extern struct DIRENTRY *FindFirstMemoryCardFileWithRetries(s32 chan, char *filename, struct DIRENTRY *dirEntry);
+extern struct DIRENTRY *FindNextMemoryCardFile(struct DIRENTRY *dirEntry);
 extern s32 readCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offset);
 extern s32 writeCardSector(s32 cardId, char *filename, void *data, s32 size, s32 offset);
 extern s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset);

@@ -6,8 +6,6 @@
 #define MEMORY_CARD_FRAME_SIZE 0x80 // The minimum amount of bytes that can be managed on a memory card
 #define MEMORY_CARD_BLOCK_SIZE 0x2000 // 8kb per block
 #define MEMORY_CARD_TOTAL_CAPACITY 0x1E000 // 120KB (15 blocks)
-#define MEMORY_CARD_OPEN_CREATE 0x200
-#define MEMORY_CARD_OPEN_READWRITE 1
 #define MEMORY_CARD_NUM_BLOCKS 15
 
 extern s32 func_800377B4(s32 len, u8 *buf);

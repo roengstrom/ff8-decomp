@@ -11,6 +11,7 @@
 #include "peripherals/gamepad.h"
 #include "psxsdk/libapi.h"
 #include "psxsdk/kernel.h"
+#include "psxsdk/sys/file.h"
 
 typedef enum {
     MEMORY_CARD_POLL_NO_PENDING_REQUEST = 0,
@@ -35,6 +36,21 @@ static s32 IsMemoryCardChanged(s32 chan);
 static void SetMemoryCardChanged(s32 chan, u8 val);
 static MemoryCardStatus GetMemoryCardStatus(s32 chan);
 static MemoryCardStatus TestMemoryCardFormat(s32 chan);
+static MemoryCardStatus PrepareNewMemoryCard(s32 chan);
+static MemoryCardStatus CheckAndPrepareMemoryCard(s32 chan);
+static s32 FormatMemoryCard(s32 chan);
+static s32 FormatMemoryCardIfUnformatted(s32 chan);
+static void BuildMemoryCardPath(s32 chan, char *filename, char *outBuf);
+static s32 GetLastMemoryCardResult(void);
+static s32 OpenMemoryCardFile(s32 chan, char *filename, s32 openMode);
+static s32 OpenMemoryCardFileWrapper(s32 chan, char *filename, s32 openMode);
+static void CloseMemoryCardFile(s32 fd);
+static struct DIRENTRY *FindFirstMemoryCardFile(s32 chan, char *filename, struct DIRENTRY *dirEntry);
+static s32 GetMemoryCardUsedBytes(s32 chan);
+static s32 MemoryCardFileExists(s32 chan, char *filename);
+static s32 WriteMemoryCardFileAtOffset(s32 fd, void *buf, s32 size, s32 offset);
+static s32 ReadMemoryCardFileAtOffset(s32 fd, void *buf, s32 len, s32 offset);
+static s32 WriteMemoryCardFileBytes(s32 fd, u8 *src, s32 size, s32 offset);
 static void ShutdownPocketStation(void);
 void shutdownCardSubsystem(void);
 void initBattleSubsystems(void);
@@ -460,92 +476,59 @@ static MemoryCardStatus TestMemoryCardFormat(s32 chan) {
     return MEMORY_CARD_STATUS_ERROR;
 }
 
-
-/**
- * @brief Clear a memory card, retrying up to 180 times.
- *
- * Calls _card_clear in a retry loop. On success, waits for a card event
- * and attempts TestMemoryCardFormat. Marks card busy on timeout.
- *
- * @param id Packed card identifier.
- * @return 0 on success, 3 on event failure, 4 on timeout/busy.
- */
-s32 clearCardSync(s32 id) {
+static MemoryCardStatus PrepareNewMemoryCard(s32 chan) {
     s32 counter;
     s32 one;
 
-    counter = 0;
     one = 1;
-    do {
-        if (_card_clear(id) != 0) {
+    for (counter = 0; counter < 180; counter++) {
+        if (_card_clear(chan)) {
             switch (WaitMemoryCardHardwareEvent()) {
-            case 0:
-                return TestMemoryCardFormat(id);
-            case 1:
-                return 4;
+            case MEMORY_CARD_EVENT_FINISHED:
+                return TestMemoryCardFormat(chan);
+            case MEMORY_CARD_EVENT_ERROR:
+                return MEMORY_CARD_STATUS_ERROR;
             default:
-                return 3;
+                return MEMORY_CARD_STATUS_NO_CARD;
             }
         }
-        counter++;
-    } while (counter < 0xB4);
-    MarkMemoryCardChanged(id);
-    return 4;
+    }
+    MarkMemoryCardChanged(chan);
+    return MEMORY_CARD_STATUS_ERROR;
 }
 
+static MemoryCardStatus CheckAndPrepareMemoryCard(s32 chan) {
+    MemoryCardStatus result;
 
-/**
- * @brief Check a memory card and clear it if needed.
- *
- * Calls GetMemoryCardStatus to query the card. If the card is new (result 0),
- * checks card status and clears if present. Returns the final card status.
- *
- * @param cardId Packed card identifier.
- * @return 0 = cleared, 1 = card present but clear failed, other = error.
- */
-s32 checkAndClearCard(s32 cardId) {
-    s32 result;
-
-    result = GetMemoryCardStatus(cardId);
-    if (result == 0) {
-        if (IsMemoryCardChanged(cardId) != 0) {
-            result = 1;
+    result = GetMemoryCardStatus(chan);
+    if (result == MEMORY_CARD_STATUS_UNCHANGED) {
+        if (IsMemoryCardChanged(chan)) {
+            result = MEMORY_CARD_STATUS_CHANGED;
         }
     }
     SetLastMemoryCardResult((s8)result);
-    if (result == 1) {
+    if (result == MEMORY_CARD_STATUS_CHANGED) {
         SetLastMemoryCardResult(MEMORY_CARD_STATUS_NOT_READY);
-        result = clearCardSync(cardId);
-        if (result != 0) {
-            MarkMemoryCardChanged(cardId);
+        result = PrepareNewMemoryCard(chan);
+        if (result != MEMORY_CARD_STATUS_UNCHANGED) {
+            MarkMemoryCardChanged(chan);
         }
     }
     return result;
 }
 
-
-/**
- * @brief Poll a memory card for readiness, with retries.
- *
- * Initializes event handlers, then calls checkAndClearCard in a retry loop.
- * If the result is 2 (timeout), retries up to 3 times. Results in
- * the [2,4] range continue looping; others exit immediately.
- *
- * @param id Packed card identifier.
- * @return Card status result.
- */
-s32 pollCardReady(s32 id) {
+MemoryCardStatus CheckMemoryCardWithRetries(s32 chan) {
     s32 retryCount;
     s32 loopLimit;
     s32 twoConst;
-    s32 result;
+    MemoryCardStatus result;
 
     WaitForMemoryCardsIdle();
     retryCount = 0;
     loopLimit = 4;
     twoConst = 2;
-    do {
-        result = checkAndClearCard(id);
+    while (loopLimit > 0) {
+        result = CheckAndPrepareMemoryCard(chan);
         if ((u32)(result - 2) >= 3) {
             break;
         }
@@ -558,105 +541,78 @@ s32 pollCardReady(s32 id) {
         }
         VSync(0);
         loopLimit--;
-    } while (loopLimit > 0);
+    }
     SetLastMemoryCardResult((s8)result);
     return result;
 }
 
-
-/**
- * @brief Format a memory card.
- *
- * Polls card readiness first. If the card is ready (status 0 or 2),
- * performs a format operation. On format success, sets secondary status.
- * Always marks the card busy after the format attempt.
- *
- * @param cardId Packed card identifier.
- * @return 0 on success or if card not ready, 1 on poll failure after format.
- */
-s32 formatCard(s32 cardId) {
+static s32 FormatMemoryCard(s32 chan) {
     s32 result;
 
-    result = pollCardReady(cardId);
-    if (result != 0 && result != 2) {
+    result = CheckMemoryCardWithRetries(chan);
+    if (result != MEMORY_CARD_STATUS_UNCHANGED && result != MEMORY_CARD_STATUS_UNFORMATTED) {
         return 0;
     }
     SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
     WaitForMemoryCardsIdle();
-    WaitForMemoryCardPort(cardId);
+    WaitForMemoryCardPort(chan);
     WaitMemoryCardHardwareEvent();
     VSync(4);
-    result = _card_format(cardId);
-    if (result == 0) {
-        SetMemoryCardUnformatted(cardId, 1);
+    result = _card_format(chan);
+    if (!result) {
+        SetMemoryCardUnformatted(chan, 1);
     }
-    MarkMemoryCardChanged(cardId);
-    if (result != 0) {
-        if (pollCardReady(cardId) == 0) {
+    MarkMemoryCardChanged(chan);
+    if (result) {
+        if (CheckMemoryCardWithRetries(chan) == MEMORY_CARD_STATUS_UNCHANGED) {
             return 1;
         }
     }
     return 0;
 }
 
-
-/**
- * @brief Format a memory card (alternate version).
- *
- * Like formatCard, but returns 1 immediately if the card poll returns 0 (ready).
- * Only proceeds with formatting if poll returns 2 (card needs formatting).
- *
- * @param cardId Packed card identifier.
- * @return 1 if card is already ready, 0 on format success or poll failure.
- */
-s32 formatCardAlt(s32 cardId) {
+static s32 FormatMemoryCardIfUnformatted(s32 chan) {
     s32 result;
 
-    result = pollCardReady(cardId);
-    if (result == 0) {
+    result = CheckMemoryCardWithRetries(chan);
+    if (result == MEMORY_CARD_STATUS_UNCHANGED) {
         return 1;
     }
-    if (result != 2) {
+    if (result != MEMORY_CARD_STATUS_UNFORMATTED) {
         return 0;
     }
     SetLastMemoryCardResult(MEMORY_CARD_STATUS_FORMATTING_IN_PROGRESS);
     WaitForMemoryCardsIdle();
-    WaitForMemoryCardPort(cardId);
+    WaitForMemoryCardPort(chan);
     WaitMemoryCardHardwareEvent();
     VSync(4);
-    result = _card_format(cardId);
-    if (result == 0) {
-        SetMemoryCardUnformatted(cardId, 1);
+    result = _card_format(chan);
+    if (!result) {
+        SetMemoryCardUnformatted(chan, 1);
     }
-    MarkMemoryCardChanged(cardId);
-    if (result != 0) {
-        if (pollCardReady(cardId) == 0) {
+    MarkMemoryCardChanged(chan);
+    if (result) {
+        if (CheckMemoryCardWithRetries(chan) == MEMORY_CARD_STATUS_UNCHANGED) {
             return 1;
         }
     }
     return 0;
 }
 
-
 /**
- * @brief Build a memory card file path string.
- *
- * Constructs a path like "buXY:filename" where X is the port digit
- * and Y is the slot digit, both as ASCII characters ('0'-based).
- *
- * @param cardId Packed card identifier (port in bit 4, slot in lower bits).
- * @param filename Null-terminated filename to append.
- * @param outBuf Destination buffer for the constructed path string.
+ * @brief Build the BIOS path of a file on a memory card: "bu<port><slot>:<filename>".
+ * @param chan Packed card identifier; its port and slot become the two digits.
+ * @param filename Name of the file on the card.
+ * @param outBuf Receives the path.
  */
-void buildCardPath(s32 cardId, char *filename, char *outBuf)
-{
+static void BuildMemoryCardPath(s32 chan, char *filename, char *outBuf) {
     u8 templateBuf[8];
     s32 port;
     s32 slot;
 
     CopyString2(templateBuf, "bu00:");
-    port = GetMemoryCardChannelPort(cardId);
-    slot = GetMemoryCardChannelSlot(cardId);
+    port = GetMemoryCardChannelPort(chan);
+    slot = GetMemoryCardChannelSlot(chan);
     port += '0';
     templateBuf[2] = port;
     templateBuf[3] = slot + '0';
@@ -664,34 +620,26 @@ void buildCardPath(s32 cardId, char *filename, char *outBuf)
     AppendString2(outBuf, filename);
 }
 
-
-/** @brief Returns the memory card operation flag value. */
-s32 getCardFlagValue(void) {
+static s32 GetLastMemoryCardResult(void) {
     return g_lastMemoryCardResult;
 }
 
-
 /**
- * @brief Open a memory card file by building the path and opening it.
- *
- * Initializes card event handlers, builds the card file path, checks
- * the card status, and opens the file. If the status check fails,
- * polls for card readiness before opening.
- *
- * @param cardId Packed card identifier.
- * @param filename Null-terminated filename.
- * @param flags File open flags.
- * @return File descriptor on success, -1 on failure.
+ * @brief Open a file on a memory card.
+ * @param chan Packed card identifier.
+ * @param filename Name of the file on the card.
+ * @param openMode Flags for open(), such as O_RDONLY.
+ * @return The file descriptor from open(), or -1 if the file was not opened:
+ *         either the card had changed and did not pass the check, or open() failed.
  */
-s32 openCardFile(s32 cardId, char *filename, s32 openMode)
-{
+static s32 OpenMemoryCardFile(s32 chan, char *filename, s32 openMode) {
     char pathBuf[32];
 
     WaitForMemoryCardsIdle();
-    buildCardPath(cardId, filename, pathBuf);
+    BuildMemoryCardPath(chan, filename, pathBuf);
 
-    if (IsMemoryCardChangedWrapper(cardId) != 0) {
-        if (pollCardReady(cardId) != 0) {
+    if (IsMemoryCardChangedWrapper(chan)) {
+        if (CheckMemoryCardWithRetries(chan) != MEMORY_CARD_STATUS_UNCHANGED) {
             return -1;
         }
     }
@@ -699,221 +647,147 @@ s32 openCardFile(s32 cardId, char *filename, s32 openMode)
     return open(pathBuf, openMode);
 }
 
-
-/** @brief Wrapper that calls openCardFile. */
-s32 callCardInit(s32 cardId, char *filename, s32 openMode)
-{
-    return openCardFile(cardId, filename, openMode);
+static s32 OpenMemoryCardFileWrapper(s32 chan, char *filename, s32 openMode) {
+    return OpenMemoryCardFile(chan, filename, openMode);
 }
 
-
-/**
- * @brief Close a file descriptor if it is valid (not -1).
- * @param fd File descriptor to close.
- */
-void closeFileDescriptor(s32 fd) {
+static void CloseMemoryCardFile(s32 fd) {
     if (fd != -1) {
         close(fd);
     }
 }
 
-
-/** @brief Wrapper for closeFileDescriptor. */
-void closeFileDescriptorWrapper(s32 fd) {
-    closeFileDescriptor(fd);
+void CloseMemoryCardFileWrapper(s32 fd) {
+    CloseMemoryCardFile(fd);
 }
 
-
 /**
- * @brief Open the first file on a memory card matching a filename pattern.
- *
- * Initializes card event handlers, polls until the card is ready, builds
- * the full card path ("buXY:filename"), and calls PsyQ firstfile to begin
- * directory enumeration.
- *
- * @param cardId Packed card identifier.
- * @param filename File name pattern to search for.
- * @param dirEntry Directory entry buffer for firstfile result.
- * @return 0 if card not ready, otherwise the result of firstfile.
+ * @brief Find the first file on a memory card whose name matches a pattern.
+ * @param chan Packed card identifier.
+ * @param filename File name to look for. It may hold the wildcards "?" and "*".
+ * @param dirEntry Receives the name and size of the file that was found.
+ * @return @p dirEntry if a file was found, or NULL if none matched or the card did not pass the check.
  */
-s32 openCardFirstFile(s32 cardId, char *filename, struct DIRENTRY *dirEntry)
-{
+static struct DIRENTRY *FindFirstMemoryCardFile(s32 chan, char *filename, struct DIRENTRY *dirEntry) {
     char pathBuf[32];
 
     WaitForMemoryCardsIdle();
-    if (pollCardReady(cardId) != 0) {
-        return 0;
+    if (CheckMemoryCardWithRetries(chan) != MEMORY_CARD_STATUS_UNCHANGED) {
+        return NULL;
     }
-    buildCardPath(cardId, filename, pathBuf);
+    BuildMemoryCardPath(chan, filename, pathBuf);
     return firstfile(pathBuf, dirEntry);
 }
 
-
 /**
- * @brief Open the first memory card file, retrying up to 5 times.
- *
- * Calls openCardFirstFile in a loop. If the open fails (returns 0),
- * waits one VSync and retries. Returns 0 if all retries are exhausted.
- *
- * @param cardId Packed card identifier.
- * @param filename Filename parameter.
- * @param dirEntry Directory entry buffer.
- * @return Result of openCardFirstFile (nonzero on success, 0 on failure).
+ * @brief Find the first matching file on a memory card, trying up to five times, one frame apart.
+ * @param chan Packed card identifier.
+ * @param filename File name to look for. It may hold the wildcards "?" and "*".
+ * @param dirEntry Receives the name and size of the file that was found.
+ * @return @p dirEntry if a file was found, or NULL if every try failed.
  */
-s32 openFirstFileRetry(s32 cardId, char *filename, struct DIRENTRY *dirEntry)
-{
+struct DIRENTRY *FindFirstMemoryCardFileWithRetries(s32 chan, char *filename, struct DIRENTRY *dirEntry) {
     s32 retries = 4;
-    s32 result;
+    struct DIRENTRY *result;
 
-    do {
-        result = openCardFirstFile(cardId, filename, dirEntry);
-        if (result != 0) break;
+    // Counting retries down is needed for the match.
+    while (retries >= 0) {
+        result = FindFirstMemoryCardFile(chan, filename, dirEntry);
+        if (result != NULL) {
+            break;
+        }
         VSync(0);
         retries--;
-    } while (retries >= 0);
+    }
     return result;
 }
 
-
-/** @brief Advance to the next file in the memory card directory listing (PsyQ nextfile wrapper). */
-s32 cardNextFile(struct DIRENTRY *dirEntry)
-{
+/**
+ * @brief Find the next file that matches the pattern of the last first-file search.
+ * @param dirEntry Receives the name and size of the file that was found.
+ * @return @p dirEntry if another file was found, or NULL if there are no more.
+ */
+struct DIRENTRY *FindNextMemoryCardFile(struct DIRENTRY *dirEntry) {
     return nextfile(dirEntry);
 }
 
-
-/**
- * @brief Sum all file sizes on a memory card, rounded to 8KB sectors.
- *
- * Opens the card directory with a wildcard, then iterates all files,
- * summing each file's size rounded up to the next 8KB boundary.
- *
- * @param cardId Packed card identifier.
- * @return Total size in bytes (8KB-aligned), or 0 if directory open failed.
- */
-s32 sumCardFileSizes(s32 cardId)
-{
+static s32 GetMemoryCardUsedBytes(s32 chan) {
     struct DIRENTRY dirEntry;
     s32 total = 0;
+    struct DIRENTRY *found;
 
-    if (openFirstFileRetry(cardId, "*", &dirEntry) != 0) {
-        do {
-            total += ((dirEntry.size + MEMORY_CARD_BLOCK_SIZE - 1) / MEMORY_CARD_BLOCK_SIZE) * MEMORY_CARD_BLOCK_SIZE;
-        } while (cardNextFile(&dirEntry) != 0);
+    found = FindFirstMemoryCardFileWithRetries(chan, "*", &dirEntry);
+    while (found != NULL) {
+        total += ((dirEntry.size + MEMORY_CARD_BLOCK_SIZE - 1) / MEMORY_CARD_BLOCK_SIZE) * MEMORY_CARD_BLOCK_SIZE;
+        found = FindNextMemoryCardFile(&dirEntry);
     }
     return total;
 }
 
-
-/**
- * @brief Check whether a file exists on the memory card.
- *
- * @param cardId Packed card identifier.
- * @param filename File name to search for.
- * @return 1 if the file exists, 0 otherwise.
- */
-s32 checkCardFileExists(s32 cardId, char *filename) {
+static s32 MemoryCardFileExists(s32 chan, char *filename) {
     struct DIRENTRY dirEntry;
-    return openFirstFileRetry(cardId, filename, &dirEntry) != 0;
+    return FindFirstMemoryCardFileWithRetries(chan, filename, &dirEntry) != NULL;
 }
 
-
-/**
- * @brief Create a new file on the memory card.
- *
- * Checks if the file already exists (returns 2 if so), verifies there is
- * enough free space on the card, creates the file with the appropriate
- * sector count, then re-opens it. Returns -1 on failure, 1 on success.
- *
- * @param cardId Packed card identifier.
- * @param filename Filename to create.
- * @param size File size in bytes.
- * @return 1 on success, 2 if file exists, -1 on failure.
- */
-s32 createCardFile(s32 cardId, char *filename, s32 size) {
-    s32 neg1;
+MemoryCardFileCreationResult CreateMemoryCardFile(s32 chan, char *filename, s32 size) {
     s32 fd;
     s32 free;
 
     WaitForMemoryCardsIdle();
-    if (checkCardFileExists(cardId, filename) != 0) {
-        return 2;
+    if (MemoryCardFileExists(chan, filename)) {
+        return MEMORY_CARD_FILE_ALREADY_EXISTS;
     }
     size = ((size + MEMORY_CARD_BLOCK_SIZE - 1) / MEMORY_CARD_BLOCK_SIZE) * MEMORY_CARD_BLOCK_SIZE;
-    free = sumCardFileSizes(cardId);
+    free = GetMemoryCardUsedBytes(chan);
     free = MEMORY_CARD_TOTAL_CAPACITY - free;
     if (free < size) {
-        return -1;
+        return MEMORY_CARD_FILE_CREATION_FAILED;
     }
     size /= MEMORY_CARD_BLOCK_SIZE;
-    fd = openCardFile(cardId, filename, (size << 16) | MEMORY_CARD_OPEN_CREATE);
-    neg1 = -1;
-    if (fd == neg1) {
-        MarkMemoryCardChanged(cardId);
-        return -1;
+    fd = OpenMemoryCardFile(chan, filename, (size << 16) | O_CREAT);
+    if (fd == -1) {
+        MarkMemoryCardChanged(chan);
+        return MEMORY_CARD_FILE_CREATION_FAILED;
     }
-    closeFileDescriptor(fd);
-    fd = openCardFile(cardId, filename, MEMORY_CARD_OPEN_READWRITE);
-    if (fd == neg1) {
-        MarkMemoryCardChanged(cardId);
-        return -1;
+    CloseMemoryCardFile(fd);
+    fd = OpenMemoryCardFile(chan, filename, O_RDONLY);
+    if (fd == -1) {
+        MarkMemoryCardChanged(chan);
+        return MEMORY_CARD_FILE_CREATION_FAILED;
     }
-    closeFileDescriptor(fd);
-    return 1;
+    CloseMemoryCardFile(fd);
+    return MEMORY_CARD_FILE_CREATED;
 }
 
-
-/**
- * @brief Seek to an offset in a file and write data.
- * @param fd File descriptor.
- * @param buf Pointer to data buffer to write.
- * @param len Number of bytes to write.
- * @param offset File offset to seek to before writing.
- * @return Number of bytes written on success, -1 if the seek failed.
- */
-s32 seekAndWrite(s32 fd, s32 buf, s32 size, s32 offset)
-{
-    if (lseek(fd, offset, 0) == -1) {
+static s32 WriteMemoryCardFileAtOffset(s32 fd, void *buf, s32 size, s32 offset) {
+    if (lseek(fd, offset, SEEK_SET) == -1) {
         return -1;
     }
     return write(fd, buf, size);
 }
 
-
-/**
- * @brief Seek to an offset in a file and read data.
- * @param fd File descriptor.
- * @param buf Pointer to destination buffer.
- * @param len Number of bytes to read.
- * @param offset File offset to seek to before reading.
- * @return Number of bytes read on success, -1 if the seek failed.
- */
-s32 seekAndRead(s32 fd, s32 buf, s32 len, s32 offset)
-{
-    if (lseek(fd, offset, 0) == -1) {
+static s32 ReadMemoryCardFileAtOffset(s32 fd, void *buf, s32 len, s32 offset) {
+    if (lseek(fd, offset, SEEK_SET) == -1) {
         return -1;
     }
     return read(fd, buf, len);
 }
 
-
 /**
- * @brief Write a buffer to a file in 128-byte sector-aligned chunks.
+ * @brief Write bytes to an open memory card file at any byte offset.
  *
- * Handles three regions: (1) an unaligned head block, read-modify-written
- * into the tmpBuf sector; (2) a run of fully-aligned 128-byte sectors
- * written directly; (3) an unaligned tail block, again read-modify-written.
- *
- * @param fd File descriptor.
- * @param src Source buffer.
+ * The card is written in whole 128-byte frames, so a partial frame at the start or the end
+ * is read, patched and written back.
+ * @param fd File descriptor from OpenMemoryCardFile.
+ * @param src Bytes to write.
  * @param size Number of bytes to write.
- * @param offset Target file offset (arbitrary alignment).
- * @return `size` on success, -1 on any failure.
+ * @param offset Byte offset in the file to write at.
+ * @return @p size on success, or -1 if a read or write failed.
  */
-s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
+static s32 WriteMemoryCardFileBytes(s32 fd, u8 *src, s32 size, s32 offset) {
     s32 origSizeCopy;
     u8 *srcCopy;
-    u8 tmpBuf[128];
+    u8 tmpBuf[MEMORY_CARD_FRAME_SIZE];
     s32 headMisalign;
     s16 neg1Short;
     u8 *bufAlias;
@@ -929,22 +803,22 @@ s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
         return 0;
     }
     origSize = size;
-    headMisalign = offset & 0x7F;
+    headMisalign = offset & (MEMORY_CARD_FRAME_SIZE - 1);
     if (headMisalign != 0) {
-        alignedOffset = (offset / 128) * 128;
-        result = seekAndRead(fd, (s32)tmpBuf, 128, alignedOffset);
-        if (result != 128) {
+        alignedOffset = (offset / MEMORY_CARD_FRAME_SIZE) * MEMORY_CARD_FRAME_SIZE;
+        result = ReadMemoryCardFileAtOffset(fd, tmpBuf, MEMORY_CARD_FRAME_SIZE, alignedOffset);
+        if (result != MEMORY_CARD_FRAME_SIZE) {
             return -1;
         }
-        copyLen = 128 - headMisalign;
+        copyLen = MEMORY_CARD_FRAME_SIZE - headMisalign;
         srcCopy = src;
         origSizeCopy = origSize;
         headOffset = alignedOffset;
         tmpDst = tmpBuf + headMisalign;
         copyLen = (copyLen >= 0) ? ((origSizeCopy < copyLen) ? origSize : copyLen) : 0;
         CopyBytes2(srcCopy, tmpDst, copyLen);
-        result = seekAndWrite(fd, (s32)tmpBuf, 128, headOffset);
-        if (result != 128) {
+        result = WriteMemoryCardFileAtOffset(fd, tmpBuf, MEMORY_CARD_FRAME_SIZE, headOffset);
+        if (result != MEMORY_CARD_FRAME_SIZE) {
             return -1;
         }
         size -= copyLen;
@@ -955,9 +829,9 @@ s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
         }
     }
 
-    headMisalign = size & 0x7F;
+    headMisalign = size & (MEMORY_CARD_FRAME_SIZE - 1);
     fullBlockSize = size - headMisalign;
-    result = seekAndWrite(fd, (s32)src, fullBlockSize, offset);
+    result = WriteMemoryCardFileAtOffset(fd, src, fullBlockSize, offset);
     if (result == -1) {
         return -1;
     }
@@ -972,19 +846,19 @@ s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
     if (headMisalign == 0) {
         return origSize;
     }
-    result = seekAndRead(fd, (s32)tmpBuf, 128, offset);
+    result = ReadMemoryCardFileAtOffset(fd, tmpBuf, MEMORY_CARD_FRAME_SIZE, offset);
     if (result == -1) {
         return -1;
     }
-    if (result != 128) {
+    if (result != MEMORY_CARD_FRAME_SIZE) {
         return -1;
     }
     bufAlias = tmpBuf;
     CopyBytes2(src, tmpBuf, size);
-    result = seekAndWrite(fd, (s32)bufAlias, 128, offset);
+    result = WriteMemoryCardFileAtOffset(fd, bufAlias, MEMORY_CARD_FRAME_SIZE, offset);
     if (result == -1) {
         return -1;
-    } else if (result != 128) {
+    } else if (result != MEMORY_CARD_FRAME_SIZE) {
         return neg1Short;
     }
     return origSize;
@@ -994,7 +868,7 @@ s32 func_80029850(s32 fd, u8 *src, s32 size, s32 offset) {
 /**
  * @brief Read a file into a buffer in 128-byte sector-aligned chunks.
  *
- * Counterpart to func_80029850. Handles three regions: (1) an unaligned
+ * Counterpart to WriteMemoryCardFileBytes. Handles three regions: (1) an unaligned
  * head portion (read whole sector, copy relevant bytes); (2) a run of
  * fully-aligned 128-byte sectors read directly into dst; (3) an unaligned
  * tail portion (read whole sector, copy leading bytes).
@@ -1025,7 +899,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
     headMisalign = offset & 0x7F;
     if (headMisalign != 0) {
         alignedOffset = (offset / 128) * 128;
-        result = seekAndRead(fd, (s32)tmpBuf, 128, alignedOffset);
+        result = ReadMemoryCardFileAtOffset(fd, tmpBuf, 128, alignedOffset);
         if (result != 128) {
             return -1;
         }
@@ -1045,7 +919,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
 
     headMisalign = size & 0x7F;
     fullBlockSize = size - headMisalign;
-    result = seekAndRead(fd, (s32)dst, fullBlockSize, offset);
+    result = ReadMemoryCardFileAtOffset(fd, dst, fullBlockSize, offset);
     neg1Short = -1;
     if (result == neg1Short) {
         return -1;
@@ -1060,7 +934,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
     if (headMisalign == 0) {
         return origSize;
     }
-    result = seekAndRead(fd, (s32)tmpBuf, 128, offset);
+    result = ReadMemoryCardFileAtOffset(fd, tmpBuf, 128, offset);
     if (result == neg1Short) {
         return -1;
     }
@@ -1076,7 +950,7 @@ s32 func_80029A20(s32 fd, u8 *dst, s32 size, s32 offset) {
  * @brief Open a card file, write data, and close it.
  *
  * Opens the card file with write access (flag 3), performs a sector-aligned
- * write via func_80029850, then closes the file. Returns -1 if open or
+ * write via WriteMemoryCardFileBytes, then closes the file. Returns -1 if open or
  * write fails, marking the card busy.
  *
  * @param cardId Packed card identifier.
@@ -1091,14 +965,14 @@ s32 writeCardSector(s32 cardId, char *filename, void *data, s32 size, s32 offset
     s32 neg1;
     s32 result;
 
-    fd = openCardFile(cardId, filename, 3);
+    fd = OpenMemoryCardFile(cardId, filename, 3);
     neg1 = -1;
     if (fd == neg1) {
         MarkMemoryCardChanged(cardId);
         return neg1;
     }
-    result = func_80029850(fd, data, size, offset);
-    closeFileDescriptor(fd);
+    result = WriteMemoryCardFileBytes(fd, data, size, offset);
+    CloseMemoryCardFile(fd);
     if (result == neg1) {
         MarkMemoryCardChanged(cardId);
     }
@@ -1145,7 +1019,7 @@ s32 writeCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offs
     s32 fd;
     s32 result;
 
-    fd = openCardFile(cardId, filename, 0x8003);
+    fd = OpenMemoryCardFile(cardId, filename, 0x8003);
     if (fd == -1) {
         MarkMemoryCardChanged(cardId);
         return -1;
@@ -1197,7 +1071,7 @@ s32 readCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offse
     s32 fd;
     s32 result;
 
-    fd = openCardFile(cardId, filename, 0x8001);
+    fd = OpenMemoryCardFile(cardId, filename, 0x8001);
     if (fd < 0) {
         MarkMemoryCardChanged(cardId);
         return -1;
@@ -1207,7 +1081,7 @@ s32 readCardFileSync(s32 cardId, char *filename, void *data, s32 size, s32 offse
         return fd;
     }
     MarkMemoryCardChanged(cardId);
-    closeFileDescriptor(fd);
+    CloseMemoryCardFile(fd);
     return fd;
 }
 
@@ -1230,14 +1104,14 @@ s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset)
     s32 neg1;
     s32 result;
 
-    fd = openCardFile(cardId, filename, 1);
+    fd = OpenMemoryCardFile(cardId, filename, 1);
     neg1 = -1;
     if (fd == neg1) {
         MarkMemoryCardChanged(cardId);
         return neg1;
     }
     result = func_80029A20(fd, data, size, offset);
-    closeFileDescriptor(fd);
+    CloseMemoryCardFile(fd);
     if (result == neg1) {
         MarkMemoryCardChanged(cardId);
     }
@@ -1248,8 +1122,8 @@ s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset)
 /**
  * @brief Erase a memory card file.
  *
- * Sets up the card subsystem, checks if the file exists via checkCardFileExists,
- * builds the filename via buildCardPath, and calls erase. If erase succeeds
+ * Sets up the card subsystem, checks if the file exists via MemoryCardFileExists,
+ * builds the filename via BuildMemoryCardPath, and calls erase. If erase succeeds
  * (returns non-zero), returns 1. Otherwise calls cleanup and returns -1.
  *
  * @param cardId Packed card identifier.
@@ -1259,10 +1133,10 @@ s32 readCardCreate(s32 cardId, char *filename, void *data, s32 size, s32 offset)
 s32 eraseCardFile(s32 cardId, char *filename) {
     char path[32];
     WaitForMemoryCardsIdle();
-    if (checkCardFileExists(cardId, filename) == 0) {
+    if (MemoryCardFileExists(cardId, filename) == 0) {
         return -1;
     }
-    buildCardPath(cardId, filename, path);
+    BuildMemoryCardPath(cardId, filename, path);
     if (erase(path) != 0) {
         return 1;
     }
