@@ -30,8 +30,8 @@ extern void func_800B164C(SceneState *st, Slot *slot, WorldObjList *objList, VEC
 extern void func_800B18B8(WorldObjList *objList, VECTOR *pos, SVECTOR *ang);
 extern s32 func_800B1BCC(WorldObjList *objList);
 
-extern s32 func_800B0010(u32 kind);
-extern s32 func_800B00D8(u32 kind);
+extern s32 ConvertVehicleIdToModelId(u32 vehicleId);
+extern s32 ConvertModelIdToVehicleId(u32 modelId);
 
 extern void func_800ACD38(MATRIX *outMat);
 

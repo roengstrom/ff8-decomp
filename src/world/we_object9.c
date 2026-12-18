@@ -413,9 +413,9 @@ void func_800BC570(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /**
- * @brief Map an @p arg0 slot kind (via @c func_800B00D8) into a hover/offset value.
+ * @brief Map an @p arg0 slot kind (via @c ConvertModelIdToVehicleId) into a hover/offset value.
  *
- * Runs the arg through @c func_800B00D8 to get an inner code, then returns
+ * Runs the arg through @c ConvertModelIdToVehicleId to get an inner code, then returns
  * one of: @c -0x800, @c -0x400, @c 0x400, @c 0x800, or @c 0 based on
  * combined @p arg0 / inner-code membership:
  *   - inner code < 10 → @c -0x800 (too low)
@@ -430,7 +430,7 @@ void func_800BC570(s32 arg1, s32 arg2, s32 arg3) {
  *       lookup that shifts display based on slot type.
  */
 s32 func_800BC5E0(s32 arg0) {
-    s32 v = func_800B00D8(arg0);
+    s32 v = ConvertModelIdToVehicleId(arg0);
 
     if ((u32)v < 0xA) return -0x800;
     if (v == 0x80 || arg0 == 2 || arg0 == 3) return -0x800;
@@ -1005,7 +1005,7 @@ s32 func_800BD058(s32 amount) {
  * Rejects the slot early when its @c angle is more than 0xC8 away from the
  * world camera @p worldAngle. Then requires both cmd-tag checks (against
  * @p arg1 and @c D_800C4D38) to pass via @c func_800A4670. On all checks
- * passing, dispatches @c func_800B00D8 on the slot's marker and forwards
+ * passing, dispatches @c ConvertModelIdToVehicleId on the slot's marker and forwards
  * the result to @c func_800A358C for insertion. Returns 1 when insertion
  * reports "not already present" (negative), 0 otherwise.
  *
@@ -1037,7 +1037,7 @@ s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldA
     if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), D_800C4D38) == 0) {
         if (trigger) return 0;
     }
-    insertResult = func_800A358C(func_800B00D8(slot->marker), slot, &slot->vec, trigger);
+    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->marker), slot, &slot->vec, trigger);
     if (insertResult < 0) return trigger;
     return 0;
 }

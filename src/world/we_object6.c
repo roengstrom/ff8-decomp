@@ -482,8 +482,8 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
     } else {
         for (i = 0; i < D_800C5B50; i++) {
             if (
-                (func_800B00D8(D_800DBFB8[i].marker) >= 0 && func_800B00D8(D_800DBFB8[i].marker) < 10)
-                || func_800B00D8(D_800DBFB8[i].marker) == 128
+                (ConvertModelIdToVehicleId(D_800DBFB8[i].marker) >= 0 && ConvertModelIdToVehicleId(D_800DBFB8[i].marker) < 10)
+                || ConvertModelIdToVehicleId(D_800DBFB8[i].marker) == 128
             ) {
                 D_800C5C18 = i;
                 break;
@@ -500,10 +500,10 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
             worldObjList->header[0] = 3;
             for (i = 0; i < D_800C5B50; i++) {
                 if (
-                    (func_800B00D8(D_800DBFB8[i].marker) >= 0 && func_800B00D8(D_800DBFB8[i].marker) < 10) 
-                    || func_800B00D8(D_800DBFB8[i].marker) == 128
+                    (ConvertModelIdToVehicleId(D_800DBFB8[i].marker) >= 0 && ConvertModelIdToVehicleId(D_800DBFB8[i].marker) < 10) 
+                    || ConvertModelIdToVehicleId(D_800DBFB8[i].marker) == 128
                 ) {
-                    worldObjList->header[1] = func_800B00D8(D_800DBFB8[i].marker);
+                    worldObjList->header[1] = ConvertModelIdToVehicleId(D_800DBFB8[i].marker);
                     D_800C5C18 = i;
                     break;
                 }
@@ -556,7 +556,7 @@ void func_800AD698(SceneState *st, WorldObjList *worldObjList) {
     if (worldObjList->header[0] == 1) {
         if (worldObjList->header[1] - 64 < 3U) {
             worldObjList++; worldObjList--;
-            func_800BD82C(worldObjList, &D_800DBFB8[D_800C5B50], func_800B0010(worldObjList->header[1]), 0, NULL, NULL);
+            func_800BD82C(worldObjList, &D_800DBFB8[D_800C5B50], ConvertVehicleIdToModelId(worldObjList->header[1]), 0, NULL, NULL);
             D_800C5B50++;
         }
         D_800C5C18 = func_800BD6EC(st->vehicle);
@@ -683,9 +683,9 @@ void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot *slot,
         u8 code = sceneState->vehicle;
         if ((code >= 32 && code <= 40) || code == 132) {
             if (D_800C971C != 0) {
-                slot->unk63 = func_800B0010((s8)code);
+                slot->unk63 = ConvertVehicleIdToModelId((s8)code);
             } else {
-                slot->unk62 = func_800B0010((s8)code);
+                slot->unk62 = ConvertVehicleIdToModelId((s8)code);
             }
         }
     }
@@ -694,7 +694,7 @@ void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot *slot,
     } else {
         kind = slot->unk62;
     }
-    if ((func_800B00D8(kind) >= 32 && func_800B00D8(kind) < 41) || func_800B00D8(kind) == 132) {
+    if ((ConvertModelIdToVehicleId(kind) >= 32 && ConvertModelIdToVehicleId(kind) < 41) || ConvertModelIdToVehicleId(kind) == 132) {
         u8 trackId = D_800C971C ? 5 : 4;
         rot.vz = 0;
         rot.vx = 0;
@@ -799,7 +799,7 @@ s32 func_800AE518(WorldObjList *worldObjList) {
                 u32 val1;
                 u32 val2;
                 u32 val3;
-                func_800B5974(func_800B0010(D_800C4D38), &out, 0, 0);
+                func_800B5974(ConvertVehicleIdToModelId(D_800C4D38), &out, 0, 0);
                 val1 = out * out;
                 val2 = 0x800000 - val1;
                 val3 = 0;
@@ -1592,16 +1592,10 @@ static s32 func_800AF28C(ScriptOp *p) {
     return result;
 }
 
-/**
- * @brief Inverse of @c func_800B00D8 — map a marker code back to raw kind.
- *
- * Accepts @p kind in @c [0, 0x84); returns the compact marker byte used
- * by surrounding slot code. Out-of-range or unmapped kinds return @c -1.
- */
-s32 func_800B0010(u32 kind) {
+s32 ConvertVehicleIdToModelId(u32 vehicleId) {
     s32 out = -1;
-    if (kind < 0x84) {
-        switch (kind) {
+    if (vehicleId < 0x84) {
+        switch (vehicleId) {
             case 0x01: out = 4;    break;
             case 0x02: out = 5;    break;
             case 0x06: out = 6;    break;
@@ -1620,10 +1614,10 @@ s32 func_800B0010(u32 kind) {
             case 0x26: out = 0x55; break;
             case 0x27: out = 0x56; break;
             case 0x28: out = 0x57; break;
-            case 0x20: out = 0x4A; break;
-            case 0x30: out = 0x40; break;
-            case 0x31: out = 2;    break;
-            case 0x32: out = 1;    break;
+            case VEHICLE_CAR: out = 0x4A; break;
+            case VEHICLE_BALAMB_GARDEN: out = 0x40; break;
+            case VEHICLE_CHOCOBO: out = 2;    break;
+            case VEHICLE_RAGNAROK: out = 1;    break;
             case 0x41: out = 0x4D; break;
             case 0x42: out = 0x4E; break;
             case 0x21: out = 0x49; break;
@@ -1632,19 +1626,10 @@ s32 func_800B0010(u32 kind) {
     return out;
 }
 
-/**
- * @brief Remap a raw slot-kind byte into a compact marker code.
- *
- * Lookup helper used by world-engine slot classifiers. Accepts an 8-bit
- * @p kind; returns @c -1 for values >= @c 0x58 or for cases left blank in
- * the table. Covered cases (partial): menu items @c 0x00-0x06, level
- * markers @c 0x40/0x41, string groups @c 0x49-0x4E, and the @c 0x51-0x57
- * command row.
- */
-s32 func_800B00D8(u32 kind) {
+s32 ConvertModelIdToVehicleId(u32 modelId) {
     s32 out = -1;
-    if (kind < 0x58) {
-        switch (kind) {
+    if (modelId < 0x58) {
+        switch (modelId) {
             case 0x00: out = 0;    break;
             case 0x04: out = 1;    break;
             case 0x05: out = 2;    break;
@@ -1658,12 +1643,12 @@ s32 func_800B00D8(u32 kind) {
             case 0x56: out = 0x27; break;
             case 0x57: out = 0x28; break;
             case 0x4A:
-            case 0x4B: out = 0x20; break;
+            case 0x4B: out = VEHICLE_CAR; break;
             case 0x40:
-            case 0x41: out = 0x30; break;
+            case 0x41: out = VEHICLE_BALAMB_GARDEN; break;
             case 0x02:
-            case 0x03: out = 0x31; break;
-            case 0x01: out = 0x32; break;
+            case 0x03: out = VEHICLE_CHOCOBO; break;
+            case 0x01: out = VEHICLE_RAGNAROK; break;
             case 0x4D: out = 0x41; break;
             case 0x4E: out = 0x42; break;
             case 0x49: out = 0x21; break;
@@ -1764,7 +1749,7 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
     for (i = 0; i < D_800C5B50; i++) {
         se1 = &D_800DBFB8[i];
         lookup = se1->lookupIdx;
-        marker1 = func_800B00D8(se1->marker);
+        marker1 = ConvertModelIdToVehicleId(se1->marker);
         marker2 = se1->marker;
         se1->unk13 = -1;
         se1->unk24 = -1;
@@ -1923,7 +1908,7 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
             lookup = te->targetIdx != 0;
             if (lookup && te->status == 1) {
                 if (worldObjList->header[0] == te->status) {
-                    s32 tmp = func_800B0010(D_800C4D38) - 64;
+                    s32 tmp = ConvertVehicleIdToModelId(D_800C4D38) - 64;
                     func_800B0EAC(tmp, m, &te->screen, &te->unk18, D_800C9720);
                 } else {
                     s32 idx = i != 0 && i != 4;
@@ -2308,7 +2293,7 @@ static void func_800B1FD0(WorldObjList *objList, s32 idx) {
     s32 i;
     SVECTOR *vec;
     for (i = 0; i < D_800C5B50; i++) {
-        val = func_800B00D8(D_800DBFB8[i].marker);
+        val = ConvertModelIdToVehicleId(D_800DBFB8[i].marker);
         if (val < 10 || val == 128) {
             D_800C5C18 = i;
             break;

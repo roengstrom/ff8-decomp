@@ -22,20 +22,20 @@ static void func_800BEFEC(u8 *base);
 
 /**
  * @brief Search @c D_800DBFB8 for the slot whose @c marker matches the
- *        value returned by @c func_800B0010.
+ *        value returned by @c ConvertVehicleIdToModelId.
  *
- * Classifies @p kind via @c func_800B0010 to get a marker byte, then scans
+ * Classifies @p kind via @c ConvertVehicleIdToModelId to get a marker byte, then scans
  * first @c D_800C5B50 entries of @c D_800DBFB8 for the first slot whose
  * @c marker matches. Returns the slot index or @c -1 if not found.
  *
  * Twin of @c func_800BD754 — same scan loop, but the search key comes
- * from classifying @p kind through @c func_800B0010.
+ * from classifying @p kind through @c ConvertVehicleIdToModelId.
  *
  * @param kind Scene/map kind to classify.
  * @return Matching slot index, or @c -1 on no match.
  */
 s32 func_800BD6EC(u32 kind) {
-    s32 target = func_800B0010(kind);
+    s32 target = ConvertVehicleIdToModelId(kind);
     s32 i = 0;
     s32 count = D_800C5B50;
     if (count > 0) {
