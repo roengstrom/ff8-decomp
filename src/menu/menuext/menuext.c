@@ -130,7 +130,7 @@ static s32 func_801E5880(s32 arg0) {
 
 static u8 *func_801E595C(u8 *arg0) {
     if (arg0 != NULL) {
-        copyString(D_801E8D80, arg0);
+        CopyString(D_801E8D80, arg0);
         return D_801E8D80;
     }
     return NULL;
@@ -186,7 +186,7 @@ static void func_801E5A94(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2) {
         }
         *arg2++ = ch;
     }
-    copyString(arg2, text);
+    CopyString(arg2, text);
 }
 
 static u8 *func_801E5AF8(s32 arg0, func_801E59A0_arg1 *arg1) {

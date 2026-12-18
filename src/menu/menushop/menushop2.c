@@ -593,16 +593,16 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
             y2 = y + 13;
             y += 23;
 
-            copyString(buffer, numStr + 2);
-            btlStrcat2(buffer, text);
+            CopyString(buffer, numStr + 2);
+            AppendString(buffer, text);
 
             intToDecStringShort(D_801EB088[itemId], numStr, getMenuString(11)[1]);
             replaceLeadingZeros(numStr, 4, getMenuString(11)[1], getMenuString(11)[0]);
 
-            btlStrcat2(buffer, numStr + 2);
+            AppendString(buffer, numStr + 2);
 
             text = func_801F6AFC(51);
-            btlStrcat2(buffer, text);
+            AppendString(buffer, text);
     
             a2 = func_8002C56C(a1, a2, x + 52, y2, buffer, DIALOG_COLOR_WHITE);
         }

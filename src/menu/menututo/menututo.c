@@ -175,7 +175,7 @@ void func_801E2ABC(TutoState *output) {
         g_gameState.gfs[i] = *gfSrc;
         gfSrc++;
         g_gameState.gfs[i].hp = 9999;
-        copyString(g_gameState.gfs[i].name, save->gfs[i].name);
+        CopyString(g_gameState.gfs[i].name, save->gfs[i].name);
     }
 
     g_gameState.mainData.party.partyMembers[0] = 0;

@@ -1718,10 +1718,10 @@ void func_801E7D30(u8 *src, u8 *dst) {
 
             switch (srcVal) {
             case 0x26:
-                copyString(bufferPtr, getWeaponName(D_801EB2E4));
+                CopyString(bufferPtr, getWeaponName(D_801EB2E4));
                 break;
             case 0x27:
-                copyString(bufferPtr, getCharName(D_801EB2E8));
+                CopyString(bufferPtr, getCharName(D_801EB2E8));
                 break;
             }
 

@@ -41,7 +41,7 @@ extern u8 D_801E7E88;
 void func_801E58C8(u8 *a0, s32 a1);
 
 /** @brief Render a GF name/label pair. */
-void func_801E5988(u8 *a0, u8 *a1);
+void func_801E5988(s32 a0, u8 *a1);
 
 /** @brief Render a GF detail row (menugf's own; see the file note). */
 void func_801E6B3C(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4);

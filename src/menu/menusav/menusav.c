@@ -535,6 +535,7 @@ static void LoadHowToPlayPicture(s32 pictureNumber);
 static s32 WriteChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data);
 static MagazinePageEntry *GetChocoboWorldHowToPlayPage(s32 pageNumber);
 static void UpdateChocoboWorldMenu(ChocoboWorldMenuCtx *ctx);
+static MemoryCardStatus GetPocketStationCardStatus(s32 cardStatus);
 static s32 UpdateChocoboWorldMenuEntries(ChocoboWorldMenuCtx *ctx);
 static s32 BringBokoHomeFromPocketStation(ChocoboWorldMenuCtx *ctx, ChocoboWorldData *pocketStationData);
 static void PrepareBokoForChocoboWorld(ChocoboWorldSaveData *pocketStationData);
@@ -542,7 +543,7 @@ static void MarkBokoSentToChocoboWorld(void);
 static void DrawChocoboWorldMenuCursor(ChocoboWorldMenuCtx *ctx, s32 isActive, s32 cursorRow);
 static s32 ReadChocoboWorldSaveData(ChocoboWorldMenuCtx *ctx, ChocoboWorldSaveData *data);
 static void UpdateChocoboWorldProgramLoad(ChocoboWorldMenuCtx *ctx);
-static s32 PollPocketStationCheck(s32 port);
+static MemoryCardStatus PollPocketStationCheck(s32 port);
 static s32 ShowPocketStationTransferDisplay(s32 enabled, s32 port, s32 dir, s32 timeout);
 static s32 HidePocketStationTransferDisplay(s32 enabled, s32 port);
 
@@ -579,7 +580,7 @@ static void LoadInitOut(void) {
     LoadDiscFile(id, MENU_SUBOVERLAY_ADDR);
     while (pollCdReadStatus() != 0);
     size = D_80097424[id * 2];
-    btlMemcpyForward((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)g_gameState.gfs, size);
+    CopyBytes((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)g_gameState.gfs, size);
 }
 
 static u8 *WriteTwoDigitNumber(u8 *dst, s32 value) {
@@ -623,8 +624,8 @@ static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst) {
     cursor = (u8 *)g_saveHeaderTemplates[slot];
     saveHeader = GetSaveBlockHeader(slot - 1);
     saveHeader->writeMarker = SAVE_MARKER_COMPLETE;
-    btlMemcpyForward(cursor, (u8 *)&dst->card, sizeof(dst->card));
-    btlMemcpyForward((u8 *)saveHeader, (u8 *)&dst->save, sizeof(dst->save));
+    CopyBytes(cursor, (u8 *)&dst->card, sizeof(dst->card));
+    CopyBytes((u8 *)saveHeader, (u8 *)&dst->save, sizeof(dst->save));
 
     // Play time in minutes. The counter ticks every 59.8 frames, so a minute is 60 ticks on NTSC and 50 on PAL.
     playTime = saveHeader->playTimeSeconds;
@@ -641,7 +642,7 @@ static s32 BuildSaveHeaders(s32 slot, SaveHeaders *dst) {
     minutes = playTime % 60;
     hours = playTime / 60;
     cursor = WriteTwoDigitNumber(cursor, hours);
-    btlStrcat2(cursor, D_801EBD34);
+    AppendString(cursor, D_801EBD34);
     WriteTwoDigitNumber(cursor + btlStrlen(cursor), minutes);
 
     g_memoryCardBlockStatus[slot - 1] = BLOCK_FF8_SAVE;
@@ -671,12 +672,12 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
     ClearSaveMenuBuffer();
 
     // Start with the error header, which the second write replaces with the slot's own header.
-    btlMemcpyForward((u8 *)src, dst, sizeof(MemoryCardFileHeader));
+    CopyBytes((u8 *)src, dst, sizeof(MemoryCardFileHeader));
     dst += sizeof(MemoryCardFileHeader);
 
     // Copy the game state after the card header.
     g_gameState.saveCount++;
-    btlMemcpyForward((u8 *)&g_gameState, dst, sizeof(SaveData));
+    CopyBytes((u8 *)&g_gameState, dst, sizeof(SaveData));
     save = (SaveData *)dst;
 
     // Checksum the state from the GF records to the end, and mark the save as not fully written yet.
@@ -713,7 +714,7 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
     save->state.saveSequence = ++g_highestSaveSequence;
 
     // Update the save list's copy of this slot's header.
-    btlMemcpyForward((u8 *)save, GetSaveBlockHeader(slot), sizeof(SaveBlockHeader));
+    CopyBytes((u8 *)save, GetSaveBlockHeader(slot), sizeof(SaveBlockHeader));
 
     // The card writes whole frames.
     return (sizeof(SaveFile) + MEMORY_CARD_FRAME_SIZE - 1) / MEMORY_CARD_FRAME_SIZE * MEMORY_CARD_FRAME_SIZE;
@@ -829,11 +830,11 @@ static void InitNewGameNamesAndParty(void) {
     s32 i;
     s32 id;
 
-    copyString(g_gameState.squallName, GetSaveMenuLabel(SAVE_TEXT_SQUALL));
-    copyString(g_gameState.rinoaName, GetSaveMenuLabel(SAVE_TEXT_RINOA));
-    copyString(g_gameState.angeloName, GetSaveMenuLabel(SAVE_TEXT_ANGELO));
-    copyString(g_gameState.bokoName, GetSaveMenuLabel(SAVE_TEXT_BOKO));
-    copyString(g_gameState.mainData.party.grieverName, GetSaveMenuLabel(SAVE_TEXT_GRIEVER));
+    CopyString(g_gameState.squallName, GetSaveMenuLabel(SAVE_TEXT_SQUALL));
+    CopyString(g_gameState.rinoaName, GetSaveMenuLabel(SAVE_TEXT_RINOA));
+    CopyString(g_gameState.angeloName, GetSaveMenuLabel(SAVE_TEXT_ANGELO));
+    CopyString(g_gameState.bokoName, GetSaveMenuLabel(SAVE_TEXT_BOKO));
+    CopyString(g_gameState.mainData.party.grieverName, GetSaveMenuLabel(SAVE_TEXT_GRIEVER));
     for (i = 0; i < 3; i++) {
         id = g_gameState.mainData.party.partyMembers[i];
         if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
@@ -851,11 +852,7 @@ static s32 SaveMenuUpdate(SaveMenuCtx *ctx) {
     struct DIRENTRY dirEntry;
     char fileNames[16][32];
     char searchPattern[32];
-    char slotName[32];
-    char slotName2[32];
-    char slotName3[32];
-    char slotName4[32];
-    char slotName5[32];
+    char saveFilename[32];
     MenuDisplayConfig *cfg;
     SaveData *save;
     s32 result;
@@ -1205,14 +1202,14 @@ dispatch:
             }
             ctx->freeBlocks = i;
         } else {
-            copyString(searchPattern, D_801EB9E0);
+            CopyString(searchPattern, D_801EB9E0);
             fileCount = 0;
             dirEntry.name[0] = 0;
             fileNames[0][0] = 0;
             fileFound = FindFirstMemoryCardFileWithRetries(memoryCardPort(ctx->selectedCard), searchPattern, &dirEntry);
             nameTable = fileNames;
             if (fileFound != NULL) {
-                copyString(*nameTable, dirEntry.name);
+                CopyString(*nameTable, dirEntry.name);
             }
             usedBytes = 0;
             if (fileFound != NULL) {
@@ -1225,7 +1222,7 @@ dispatch:
                     if (fileFound == NULL) {
                         break;
                     }
-                    copyString(nameTable[fileCount], dirEntry.name);
+                    CopyString(nameTable[fileCount], dirEntry.name);
                 }
             }
             ctx->freeBlocks = MEMORY_CARD_TOTAL_CAPACITY / MEMORY_CARD_BLOCK_SIZE - usedBytes / MEMORY_CARD_BLOCK_SIZE;
@@ -1284,8 +1281,8 @@ dispatch:
         }
         slotStates = g_memoryCardBlockStatus;
         if (slotStates[ctx->scanBlock] == BLOCK_FF8_SAVE) {
-            func_801F7C98(ctx->scanBlock, slotName);
-            result = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName, GetSaveBlockHeader(ctx->scanBlock), MEMORY_CARD_FRAME_SIZE, 0x180);
+            func_801F7C98(ctx->scanBlock, saveFilename);
+            result = StartMemoryCardFileRead(memoryCardPort(ctx->selectedCard), saveFilename, GetSaveBlockHeader(ctx->scanBlock), MEMORY_CARD_FRAME_SIZE, 0x180);
             ctx->fileHandle = result;
             if (result == -1) {
                 slotStates[ctx->scanBlock] = BLOCK_UNUSED;
@@ -1299,7 +1296,7 @@ dispatch:
             break;
         }
         if (slotStates[ctx->scanBlock] == BLOCK_CHOCOBO_WORLD && ctx->unk59 != 0) {
-            result = readCardFileSync(memoryCardPort(ctx->selectedCard), D_8005624C, GetSaveBlockHeader(ctx->scanBlock), MEMORY_CARD_FRAME_SIZE, 0);
+            result = StartMemoryCardFileRead(memoryCardPort(ctx->selectedCard), D_8005624C, GetSaveBlockHeader(ctx->scanBlock), MEMORY_CARD_FRAME_SIZE, 0);
             ctx->fileHandle = result;
             if (result == -1) {
                 slotStates[ctx->scanBlock] = BLOCK_UNUSED;
@@ -1778,17 +1775,17 @@ dispatch:
         break;
     case SAVE_MENU_SAVE_WRITE:
         ctx->progress = 0;
-        func_801F7C98(ctx->selectedBlock, slotName);
+        func_801F7C98(ctx->selectedBlock, saveFilename);
         func_801F7A08();
         writeSize = BuildSaveFile(ctx->selectedBlock, (u8 *)MENU_SUBOVERLAY_ADDR);
         ctx->writeSize = writeSize;
         if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
-            if (CreateMemoryCardFile(memoryCardPort(ctx->selectedCard), slotName, writeSize) == MEMORY_CARD_FILE_CREATION_FAILED) {
+            if (CreateMemoryCardFile(memoryCardPort(ctx->selectedCard), saveFilename, writeSize) == MEMORY_CARD_FILE_CREATION_FAILED) {
                 state = SAVE_MENU_SAVE_FAILED;
                 goto dispatch;
             }
         }
-        poll11 = writeCardSector(memoryCardPort(ctx->selectedCard), slotName, (u8 *)MENU_SUBOVERLAY_ADDR, writeSize, 0);
+        poll11 = WriteMemoryCardFile(memoryCardPort(ctx->selectedCard), saveFilename, (u8 *)MENU_SUBOVERLAY_ADDR, writeSize, 0);
         ctx->timer = 300;
         ctx->fileHandle = poll11;
         if (poll11 != writeSize) {
@@ -1800,9 +1797,11 @@ dispatch:
     case SAVE_MENU_SAVE_WRITE_DONE:
         *stepPtr = SAVE_MENU_UNK_3E;
         break;
-    case SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM:
-        func_801F7C98(ctx->scanBlock, slotName2);
-        result = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName2, (u8 *)MENU_SUBOVERLAY_ADDR, MEMORY_CARD_FRAME_SIZE, 0x180);
+    case SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM: {
+        char saveFilename[32];
+
+        func_801F7C98(ctx->scanBlock, saveFilename);
+        result = StartMemoryCardFileRead(memoryCardPort(ctx->selectedCard), saveFilename, (u8 *)MENU_SUBOVERLAY_ADDR, MEMORY_CARD_FRAME_SIZE, 0x180);
         ctx->fileHandle = result;
         if (result == -1) {
             state = SAVE_MENU_SAVE_FAILED;
@@ -1810,6 +1809,7 @@ dispatch:
         }
         ctx->progress += 0x2A;
         *stepPtr = SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM;
+    }
     case SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM:
         poll12 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x2A;
@@ -1841,13 +1841,15 @@ dispatch:
             goto dispatch;
         }
         break;
-    case SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY:
+    case SAVE_MENU_SAVE_VERIFY_READ_CHECKSUM_COPY: {
+        char saveFilename[32];
+
         ctx->progress += 0x2A;
         if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
-        func_801F7C98(ctx->scanBlock, slotName3);
-        result = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName3, (u8 *)MENU_SUBOVERLAY_ADDR + 0x1380, MEMORY_CARD_FRAME_SIZE, 0x1A7);
+        func_801F7C98(ctx->scanBlock, saveFilename);
+        result = StartMemoryCardFileRead(memoryCardPort(ctx->selectedCard), saveFilename, (u8 *)MENU_SUBOVERLAY_ADDR + 0x1380, MEMORY_CARD_FRAME_SIZE, 0x1A7);
         ctx->fileHandle = result;
         if (result == -1) {
             state = SAVE_MENU_SAVE_FAILED;
@@ -1855,6 +1857,7 @@ dispatch:
         }
         ctx->progress += 0x2A;
         *stepPtr = SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY;
+    }
     case SAVE_MENU_SAVE_VERIFY_WAIT_CHECKSUM_COPY:
         poll13 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x2A;
@@ -1894,14 +1897,16 @@ dispatch:
             ctx->progress = 0xFD6;
         }
         *stepPtr = SAVE_MENU_SAVE_WRITE_2;
-    case SAVE_MENU_SAVE_WRITE_2:
+    case SAVE_MENU_SAVE_WRITE_2: {
+        char saveFilename[32];
+
         ctx->progress += 0x2A;
         if (ctx->progress >= ONE) {
             ctx->progress = 0xFD6;
         }
-        func_801F7C98(ctx->selectedBlock, slotName4);
+        func_801F7C98(ctx->selectedBlock, saveFilename);
         writeSize2 = BuildSaveHeaders(ctx->selectedBlock, (SaveHeaders *)MENU_SUBOVERLAY_ADDR);
-        poll14 = writeCardSector(memoryCardPort(ctx->selectedCard), slotName4, (u8 *)MENU_SUBOVERLAY_ADDR, writeSize2, 0);
+        poll14 = WriteMemoryCardFile(memoryCardPort(ctx->selectedCard), saveFilename, (u8 *)MENU_SUBOVERLAY_ADDR, writeSize2, 0);
         ctx->writeSize = writeSize2;
         ctx->timer = 300;
         ctx->fileHandle = poll14;
@@ -1913,6 +1918,7 @@ dispatch:
         g_chocoboWorldChanged = 0;
         *stepPtr = SAVE_MENU_UNK_40;
         break;
+    }
     case SAVE_MENU_UNK_40:
         ctx->progress += 0x2A;
         if (ctx->progress >= ONE) {
@@ -1945,14 +1951,16 @@ dispatch:
         *stepPtr = SAVE_MENU_UNK_46;
     case SAVE_MENU_UNK_46:
         *stepPtr = SAVE_MENU_UNK_47;
-    case SAVE_MENU_UNK_47:
-        func_801F7C98(ctx->selectedBlock, slotName5);
+    case SAVE_MENU_UNK_47: {
+        char saveFilename[32];
+
+        func_801F7C98(ctx->selectedBlock, saveFilename);
         if (g_memoryCardBlockStatus[ctx->selectedBlock] == BLOCK_UNUSED) {
             *stepPtr = SAVE_MENU_LOAD_READ_FAILED;
         }
         ClearSaveMenuBuffer();
         ClearSaveMenuBuffer();
-        poll15 = readCardFileSync(memoryCardPort(ctx->selectedCard), slotName5, (u8 *)MENU_SUBOVERLAY_ADDR, 0x1400, 0x180);
+        poll15 = StartMemoryCardFileRead(memoryCardPort(ctx->selectedCard), saveFilename, (u8 *)MENU_SUBOVERLAY_ADDR, 0x1400, 0x180);
         ctx->timer = 300;
         ctx->fileHandle = poll15;
         if (poll15 == -1) {
@@ -1960,6 +1968,7 @@ dispatch:
         }
         *stepPtr = SAVE_MENU_LOAD_WAIT;
         break;
+    }
     case SAVE_MENU_LOAD_WAIT:
         poll16 = PollMemoryCardSoftwareEventsWrapper();
         ctx->progress += 0x33;
@@ -1996,7 +2005,7 @@ dispatch:
             partial = save->state.saveCount + sum1;
             D_80083792[0] = partial + save->state.mainData.battlesLost + save->state.mainData.battlesEscaped;
             ctx->progress = ONE;
-            btlMemcpyForward((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)&g_gameState, 0x13A4);
+            CopyBytes((u8 *)MENU_SUBOVERLAY_ADDR, (u8 *)&g_gameState, 0x13A4);
             recalcPartyStats();
             func_801F7954();
             func_801F798C();
@@ -2419,15 +2428,15 @@ static void *SaveFileDrawLocationName(void *ot, void *prim, s32 x, s32 y, s32 sl
             c = *src++;
             switch (c) {
             case 0x30:
-                copyString(dst, squall);
+                CopyString(dst, squall);
                 dst += btlStrlen(squall);
                 continue;
             case 0x34:
-                copyString(dst, rinoa);
+                CopyString(dst, rinoa);
                 dst += btlStrlen(rinoa);
                 continue;
             case 0x40:
-                copyString(dst, angelo);
+                CopyString(dst, angelo);
                 dst += btlStrlen(angelo);
                 continue;
             default:
@@ -2987,7 +2996,7 @@ static u8 *GetChocoboWorldHelpText(ChocoboWorldText id) {
     return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_HELP);
 }
 
-static s32 GetPocketStationCardStatus(s32 cardStatus) {
+static MemoryCardStatus GetPocketStationCardStatus(s32 cardStatus) {
     if (cardStatus == MEMORY_CARD_STATUS_NOT_READY) {
         return MEMORY_CARD_STATUS_NOT_READY;
     }
@@ -3515,7 +3524,7 @@ dispatch:
                 state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
                 goto dispatch;
             }
-            if (result == MEMORY_CARD_FILE_ALREADY_EXISTS && readCardCreate(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0) == MEMORY_CARD_FRAME_SIZE && compareBytes(header.fileType, "MCX0", 4) != 0) {
+            if (result == MEMORY_CARD_FILE_ALREADY_EXISTS && ReadMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0) == MEMORY_CARD_FRAME_SIZE && compareBytes(header.fileType, "MCX0", 4) != 0) {
                 ctx->isPageVisible = 0;
                 ctx->helpText = NULL;
                 ctx->unk4A = 1;
@@ -3524,11 +3533,11 @@ dispatch:
                 *stepPtr = CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED;
                 break;
             }
-            btlMemcpyForward((u8 *)GetSaveErrorHeader(), (u8 *)MENU_SUBOVERLAY_ADDR, headerSize);
+            CopyBytes((u8 *)GetSaveErrorHeader(), (u8 *)MENU_SUBOVERLAY_ADDR, headerSize);
             ((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.blockCount = 7;
-            copyString(((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.documentName, D_80056260);
+            CopyString(((MemoryCardFileHeader *)MENU_SUBOVERLAY_ADDR)->title.documentName, D_80056260);
             ShowPocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard), 1, 0x36);
-            result = writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR,
+            result = WriteMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)MENU_SUBOVERLAY_ADDR,
                 headerSize, 0);
             size -= result;
             if (result != headerSize) {
@@ -3538,7 +3547,7 @@ dispatch:
             }
             offset += result;
         }
-        if (writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + offset,
+        if (WriteMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + offset,
                 size, offset) != size) {
             HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
             state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
@@ -3547,13 +3556,13 @@ dispatch:
         if (ctx->shownPage == 2) {
             titleSize = MEMORY_CARD_FRAME_SIZE;
             iconsSize = GetHeaderSize() - MEMORY_CARD_FRAME_SIZE;
-            if (writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C,
+            if (WriteMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C,
                     (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR + MEMORY_CARD_FRAME_SIZE, iconsSize, titleSize) != iconsSize) {
                 HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
                 state = CHOCOBO_WORLD_STEP_DOWNLOAD_FAILED;
                 goto dispatch;
             }
-            written = writeCardSector(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR,
+            written = WriteMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, (u8 *)CHOCOBO_WORLD_PROGRAM_ADDR,
                 MEMORY_CARD_FRAME_SIZE, 0);
             HidePocketStationTransferDisplay(1, memoryCardPort(ctx->selectedCard));
             if (written != titleSize) {
@@ -3761,7 +3770,7 @@ dispatch:
         unsigned long status;
         s32 bytesRead;
 
-        bytesRead = readCardCreate(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0);
+        bytesRead = ReadMemoryCardFile(memoryCardPort(ctx->selectedCard), D_8005624C, &header, MEMORY_CARD_FRAME_SIZE, 0);
         status = 2;
         if (bytesRead == MEMORY_CARD_FRAME_SIZE) {
             if (compareBytes(header.fileType, "MCX0", 4) != 0) {
@@ -4589,8 +4598,8 @@ static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 colo
     } else {
         p = &hex[7];
     }
-    copyString(text, p);
-    btlStrcat2(text, func_801F6AFC(0x10));
+    CopyString(text, p);
+    AppendString(text, func_801F6AFC(0x10));
     WriteEightHexDigits(b, hex, g_numberFormat.digits[0]);
     hex[8] = 0;
     if (b >= 0x10) {
@@ -4598,7 +4607,7 @@ static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 colo
     } else {
         p = &hex[7];
     }
-    btlStrcat2(text, p);
+    AppendString(text, p);
     prim = func_801F0FEC(ot, prim, x, y, text, color);
     return prim;
 }
@@ -4844,7 +4853,7 @@ static void ResetPocketStationCheck(void) {
     g_pocketStationCheckState = POCKETSTATION_CHECK_NO_REQUEST;
 }
 
-static s32 PollPocketStationCheck(s32 port) {
+static MemoryCardStatus PollPocketStationCheck(s32 port) {
     s32 state;
     s32 result;
     s32 flags;

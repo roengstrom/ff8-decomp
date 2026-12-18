@@ -1943,7 +1943,7 @@ static void func_801E4C74(u8* src, u8* dst, s32 abilityId) {
             *buffer = 0;
             
             if (ch == 0x25) {
-                copyString(bufferPtr, getAbilityName(abilityId));
+                CopyString(bufferPtr, getAbilityName(abilityId));
             }
             
             while (*bufferPtr != 0) {
@@ -3213,10 +3213,10 @@ restart:
         abilityId = D_801ECB60[s->abilityListIndex].slotIndex;
         func_801E4D40(msg, buffer1, s->gfId, abilityId, D_801ECC10, D_801ECB60);
         msg = func_801F08D4(1, 9, 14, 0);
-        copyString(D_801ECC20, msg);
-        btlStrcat2(D_801ECC20, buffer1);
+        CopyString(D_801ECC20, msg);
+        AppendString(D_801ECC20, buffer1);
         msg = func_801F08D4(1, 9, 17, 0);
-        btlStrcat2(D_801ECC20, msg);
+        AppendString(D_801ECC20, msg);
         width = measureMessage(D_801ECC20);
         func_801F728C(D_801ECC20, 100 - ((width >> 0x10) - 26) / 2);
         s->confirmationOption = 1;

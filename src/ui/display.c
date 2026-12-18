@@ -19,12 +19,13 @@
 
 #define SCRATCH_PTR ((void *)SCRATCH_ADDR)
 
+static void MoveBytes(u8 *src, u8 *dst, s32 n);
 s32 GetAutoRepeatedButtons(s32, s32);
 static u8 *getDisplayListPacketPtr(void);
 
-extern u8 g_cardFilename[]; /* encoded save filename (max 8 chars + null) */
-extern s16 g_cardFileSlot; /* save slot index */
-extern u8 g_cardFileType; /* card/save type */
+extern u8 g_cardFilename[];
+extern s16 g_cardFileSlot;
+extern u8 g_cardFileType;
 extern u8 g_cardFileActive;
 
 /**
@@ -109,13 +110,7 @@ void *transformValueIfActive(void *ot, void *pkt) {
 }
 
 
-/**
- * @brief Copy a null-terminated string from src to dst (strcpy implementation, duplicate).
- * @param dst Destination buffer.
- * @param src Source null-terminated string.
- * @note This is a second copy of the strcpy function (see also CopyString2).
- */
-void copyString(u8 *dst, u8 *src) {
+void CopyString(u8 *dst, u8 *src) {
     s32 c;
     do {
         c = *src++;
@@ -124,15 +119,9 @@ void copyString(u8 *dst, u8 *src) {
 }
 
 
-/**
- * @brief Append a null-terminated string to dst (strcat implementation, duplicate).
- * @param dst Destination buffer containing an existing null-terminated string.
- * @param src Source null-terminated string to append.
- * @note This is a second copy of the strcat function (see also AppendString2).
- */
-void btlStrcat2(u8 *dst, u8 *src) {
+void AppendString(u8 *dst, u8 *src) {
     do { } while (*dst++);
-    copyString(dst - 1, src);
+    CopyString(dst - 1, src);
 }
 
 
@@ -152,13 +141,7 @@ test:
 }
 
 
-/**
- * @brief Copy n bytes from source to destination (forward copy).
- * @param src Source address.
- * @param dst Destination address.
- * @param n Number of bytes to copy.
- */
-void btlMemcpyForward(u8 *src, u8 *dst, s32 n) {
+void CopyBytes(u8 *src, u8 *dst, s32 n) {
     while (n > 0) {
         *dst++ = *src++;
         n--;
@@ -166,13 +149,7 @@ void btlMemcpyForward(u8 *src, u8 *dst, s32 n) {
 }
 
 
-/**
- * @brief Copy n bytes from source to destination (backward/reverse copy).
- * @param src Source address.
- * @param dst Destination address.
- * @param n Number of bytes to copy.
- */
-void btlMemcpyBackward(u8 *src, u8 *dst, s32 n) {
+static void MoveBytes(u8 *src, u8 *dst, s32 n) {
     src += n;
     dst += n;
     while (n > 0) {

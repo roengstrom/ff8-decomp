@@ -954,7 +954,7 @@ void snapshotJunctionPreview(s32 charIdx) {
     g_gameState.chars[charIdx].junctedGfs = g_junctionChars[charIdx].junctedGfs;
     buildAvailableAbilities(charIdx);
     syncCharacterHp(charIdx);
-    btlMemcpyForward((u8 *)&g_battleChars, (u8 *)&g_junctionPreview, sizeof(BattleCharData));
+    CopyBytes((u8 *)&g_battleChars, (u8 *)&g_junctionPreview, sizeof(BattleCharData));
     g_gameState.chars[charIdx].junctedGfs = saved;
     func_801F1B4C(charIdx);
 }
@@ -3224,7 +3224,7 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
         fmtParam = getMenuString(0xB)[1];
         replaceLeadingZeros(&buf[2], 2, fmtParam, getMenuString(0xB)[0]);
-        btlStrcat2(buf, fmtResult);
+        AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, &buf[2], color);
     }
 
@@ -3307,7 +3307,7 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
         fmtParam = getMenuString(0xB)[1];
         replaceLeadingZeros(&buf[2], 2, fmtParam, getMenuString(0xB)[0]);
-        btlStrcat2(buf, fmtResult);
+        AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, &buf[2], color);
     }
 
@@ -3412,7 +3412,7 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
         fmtParam = getMenuString(0xB)[1];
         replaceLeadingZeros(bufPtr, 2, fmtParam, getMenuString(0xB)[0]);
-        btlStrcat2(buf, fmtResult);
+        AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, bufPtr, color);
     }
 
@@ -3509,7 +3509,7 @@ void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
         intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
         fmtParam = getMenuString(0xB)[1];
         replaceLeadingZeros(bufPtr, 2, fmtParam, getMenuString(0xB)[0]);
-        btlStrcat2(buf, fmtResult);
+        AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, bufPtr, color);
     }
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ui/display.h"
 #include "game.h"
 #include "gamestate.h"
 #include "menu.h"
@@ -432,7 +433,7 @@ static void func_801E9F94(EntityNamingMenuState *s) {
                 break;
             case ENTITY_NAMING_OPTION_DEFAULT:
                 sendSpuCommand(2);
-                copyString(s->namePtr, func_801E9E7C(s->namingCfg->defaultNameIdx));
+                CopyString(s->namePtr, func_801E9E7C(s->namingCfg->defaultNameIdx));
                 break;
             }
         }
@@ -825,7 +826,7 @@ static void func_801EAD64(void) {
         s->namePtr = (u8 *)gs + s->namingCfg->assignedNameOffset;
         defaultName = func_801E9E7C(s->namingCfg->defaultNameIdx);
         if (!(func_801F000C() & 0x80)) {
-            copyString(s->namePtr, defaultName);
+            CopyString(s->namePtr, defaultName);
         }
         s->charGridIndex = 0;
         s->cursorPanelIndex = 0;

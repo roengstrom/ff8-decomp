@@ -25,6 +25,7 @@ s32 _card_info(s32 chan);
 s32 _card_clear(s32 chan);
 s32 _card_load(s32 chan);
 s32 _card_wait(s32 drv);
+s32 _card_write(s32 chan, s32 block, u8 *buf);
 s32 _card_format(s32 chan);
 
 void SystemError(u8 type, s32 errorCode);

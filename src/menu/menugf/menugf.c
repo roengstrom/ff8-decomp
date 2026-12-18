@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game.h"
 #include "gamestate.h"
 #include "menu.h"
 #include "menumain.h"
@@ -7,6 +8,7 @@
 #include "card.h"
 #include "menugf.h"
 #include "psxsdk/libgte.h"
+#include "ui/display.h"
 
 void *func_801E6A8C(void *, void *, s32, s32, s32);
 
@@ -43,18 +45,17 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E592C);
  * @brief Configure GF ability display by looking up base and alternate addresses.
  *
  * Calls getMenuString(0x79) for a base lookup, passes the result with @p a1
- * to copyString. Then calls getMagicNamePtr on @p a0+0x40 for an alternate
- * lookup, passing that result with @p a1 to btlStrcat2.
+ * to CopyString. Then calls getMagicNamePtr on @p a0+0x40 for an alternate
+ * lookup, passing that result with @p a1 to AppendString.
  *
- * @param a0 Pointer to GF ability data (offset +0x40 used for alternate lookup).
  * @param a1 Destination or context pointer for ability storage.
  */
-void func_801E5988(u8 *a0, u8 *a1) {
-    s32 val;
+void func_801E5988(s32 a0, u8 *a1) {
+    u8 *val;
     val = getMenuString(0x79);
-    copyString(a1, val);
+    CopyString(a1, val);
     val = getMagicNamePtr(a0 + 0x40);
-    btlStrcat2(a1, val);
+    AppendString(a1, val);
 }
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E59E0);
@@ -153,7 +154,7 @@ void func_801E6D20(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, volatile unsigned i
     unsigned char new_var3;
     s32 base;
     s32 new_var2;
-    s32 ret;
+    u8 *ret;
     s32 result;
 
     new_var = arg5;

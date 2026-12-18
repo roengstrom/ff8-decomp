@@ -338,33 +338,33 @@ void showSeedRankNotification(s32 oldRank, s32 newRank, s32 oldSalary, s32 newSa
     salaryDigits = &buf[5];
 
     intToDecString(oldSalary, buf, ICON_THIN_DIGIT_0);
-    copyString(d->oldSalaryText, salaryDigits);
+    CopyString(d->oldSalaryText, salaryDigits);
     replaceLeadingZeros(d->oldSalaryText, 4, ICON_THIN_DIGIT_0, ICON_BLANK);
 
     intToDecString(newSalary, buf, ICON_THIN_DIGIT_0);
-    copyString(d->newSalaryText, salaryDigits);
+    CopyString(d->newSalaryText, salaryDigits);
     replaceLeadingZeros(d->newSalaryText, 4, ICON_THIN_DIGIT_0, ICON_BLANK);
 
     if (oldRank < 0x1F)
     {
         intToDecStringShort(oldRank, buf, ICON_THIN_DIGIT_0);
-        copyString(d->oldRankText, &buf[3]);
+        CopyString(d->oldRankText, &buf[3]);
         replaceLeadingZeros(d->oldRankText, 1, ICON_THIN_DIGIT_0, ICON_BLANK);
     }
     else
     {
-        copyString(d->oldRankText, rankAText);
+        CopyString(d->oldRankText, rankAText);
     }
 
     if (newRank < 0x1F)
     {
         intToDecStringShort(newRank, buf, ICON_THIN_DIGIT_0);
-        copyString(d->newRankText, &buf[3]);
+        CopyString(d->newRankText, &buf[3]);
         replaceLeadingZeros(d->newRankText, 1, ICON_THIN_DIGIT_0, ICON_BLANK);
     }
     else
     {
-        copyString(d->newRankText, rankAText);
+        CopyString(d->newRankText, rankAText);
     }
 
     i = 0;

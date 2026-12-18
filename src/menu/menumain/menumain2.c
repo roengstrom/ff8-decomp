@@ -304,7 +304,7 @@ void func_801F04E8(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     }
     BuildMenuEasingTable();
     func_801F1D84();
-    WaitForGamePadDetection();
+    StopGamePadVibration();
     func_801F0464(216);
     func_801F1924();
     func_801F0274(arg0, arg1, arg2, arg3);
@@ -341,7 +341,7 @@ void func_801F04E8(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     func_801F0038();
     VSync(0);
     func_801F0464(224);
-    WaitForGamePadDetection();
+    StopGamePadVibration();
     GP_RESTORE_RET(savedGp, tempGp);
 }
 

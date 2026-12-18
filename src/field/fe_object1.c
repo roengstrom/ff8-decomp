@@ -485,12 +485,12 @@ void FieldMain(void) {
             }
             g_prefetchState = PREFETCH_NONE;
             stopVibration(-1);
-            WaitForGamePadDetection();
+            StopGamePadVibration();
         }
     }
 
     stopVibration(-1);
-    WaitForGamePadDetection();
+    StopGamePadVibration();
     VSync(0);
 }
 
