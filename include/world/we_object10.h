@@ -28,6 +28,10 @@ extern s32 func_800BEF6C(void);
 extern void func_8009C5FC(s32 *data);
 extern s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 flag, SVECTOR *rot, VECTOR *trans);
 
+extern s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2);
+extern void func_800BE284(SlotEntry *arg0);
+extern void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1);
+extern s32 func_800BE720(ActorRecord *arg0);
 extern void func_800BEC60(u8 *flags);
 
 extern void func_800BF20C(WorldBlockPolygon *p, s32 kind, s32 arg);

@@ -13,7 +13,7 @@
 #include "world/we_object1.h"
 #include "world/we_object9.h"
 
-
+extern SVECTOR D_800C5D9C[2];
 
 
 
@@ -459,7 +459,35 @@ void func_800BDDC4(SlotEntry *input) {
     func_800AC0A0(3, &input->position, &buf, 3);
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BDEF4);
+s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2) {
+    VECTOR pos;
+    SVECTOR vec;
+    s32 marker;
+    s32 dy;
+    s32 threshold;
+
+    marker = 11;
+    if (arg1 == 0) {
+        marker = 10;
+    }
+    dy = arg0->position.vy - D_800C97F4;
+    dy = (dy > 0) ? 0 : dy;
+    if (arg2 != 0) {
+        dy += 224;
+    } else {
+        dy += 128;
+    }
+    threshold = dy + D_800C4D4C * 2;
+    if (func_8009CC3C() < threshold) {
+        pos = arg0->position;
+        pos.vy = D_800C97F4;
+        vec = arg0->vec;
+        vec.vy += (func_8009CC3C() - 128) * 16;
+        func_800AC0A0(marker, &pos, &vec, 3);
+        vec = arg0->vec;
+        vec.vy -= (func_8009CC3C() - 128) * 16;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE040);
 
@@ -512,9 +540,49 @@ void func_800BE1A8(SlotEntry *input, s32 marker, s32 threshold) {
     func_800AC0A0(marker + 4, &pos, &vec, 3);
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE284);
+void func_800BE284(SlotEntry *arg0) {
+    MATRIX mat;
+    SVECTOR rot;
+    VECTOR pos;
+    s32 i;
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE3D0);
+    rot.vx = arg0->vec.vx;
+    rot.vy = arg0->vec.vy;
+    rot.vz = -arg0->vec.vz;
+    RotMatrix(&rot, &mat);
+    for (i = 0; i < 2; i++) {
+        gte_SetRotMatrix(&mat);
+        pos = arg0->position;
+        pos.vy -= 146;
+        gte_SetTransVector(&pos);
+        gte_ldv0(&D_800C5D9C[i]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&pos);
+        if (D_800C4D4C != 0) {
+            func_800AC0A0(12, &pos, &rot, SLOT_FLAG_JITTER_SCALE);
+        }
+        func_800AC0A0(13, &pos, &rot, SLOT_FLAG_JITTER_SCALE);
+    }
+}
+
+void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1) {
+    VECTOR pos;
+    SVECTOR rot;
+    SVECTOR delta;
+    SVECTOR temp;
+
+    pos = arg0->position;
+    temp = arg1->unk1C;
+    temp.vy = arg0->unk1C.vy;
+    delta.vx = temp.vx - arg0->unk1C.vx;
+    delta.vy = temp.vy - arg0->unk1C.vy;
+    delta.vz = temp.vz - arg0->unk1C.vz;
+    rot.vx = ratan2(-delta.vy, SquareRoot0(delta.vz * delta.vz + delta.vx * delta.vx));
+    rot.vy = ratan2(delta.vx, delta.vz);
+    rot.vz = 0;
+    pos.vy -= 200;
+    func_800AC0A0(21, &pos, &rot, 0);
+}
 
 /**
  * @brief Linearly interpolate between two 3D vectors.
@@ -662,7 +730,33 @@ void func_800BE69C(ActorRecord *group) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE720);
+s32 func_800BE720(ActorRecord *arg0) {
+    TrackEntry *entry = arg0->entries;
+    s32 i;
+    s32 j;
+    u8 *ids;
+    s32 key;
+    s32 next;
+
+    for (i = 0; i < arg0->count; i++, entry++) {
+        if (entry->prevWord == 0 && entry->prevHalf == 0) {
+            return 1;
+        }
+        ids = (arg0->flag1E == 1) ? arg0->unk08 : arg0->unk04;
+        if (arg0->flag1E == 1) {
+            key = entry->prevHalf;
+        } else {
+            next = entry->prevHalf + 1;
+            key = arg0->unk01 - next;
+        }
+        for (j = 0; j < arg0->unk00; j++) {
+            if (ids[j] == key && entry->prevWord == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 
 
