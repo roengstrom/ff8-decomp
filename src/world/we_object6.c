@@ -2348,7 +2348,154 @@ static void func_800B20E4(WorldObjList *objList, s32 actorIdx, s8 arg2, s32 arg3
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B21EC);
+s32 func_800B21EC(WorldSpriteRec *rec, u32 vehicleId, s32 arg2, s32 arg3) {
+    SVECTOR vecs1[4];
+    SVECTOR vecs2[5];
+    SVECTOR vec1;
+    SVECTOR vec2;
+    VECTOR vec3;
+    SVECTOR vec4;
+    ActorRecord *ar;
+    TrackEntry *te;
+    SlotEntry *se;
+    SVECTOR *sprCell;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 ret;
+    s32 idx;
+    s32 val1;
+    s32 val2;
+    s32 val3;
+    s32 val4;
+    s16 val5;
+    ret = -1;
+    if (D_800C4D20 == 0) {
+        return ret;
+    }
+    val1 = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    for (k = 0; k < 5; k++) {
+        func_800AC9F4(&vec2, val1, rec->sprite[k].cellId);
+        sprCell = &rec->sprite[k].cell;
+        (&vecs2[k])->vx = sprCell->vx + vec2.vx;
+        (&vecs2[k])->vy = sprCell->vy + vec2.vy;
+        (&vecs2[k])->vz = sprCell->vz + vec2.vz;
+    }
+    func_800B5974(ConvertVehicleIdToModelId(vehicleId), &vec4.vx, &vec4.vy, arg2);
+    val2 = 1;
+    if (arg3 != 0) {
+        val2 = 4;
+    }
+    for (i = 0; i < D_800C5B50; i++) {
+        se = &D_800DBFB8[i];
+        val3 = 0;
+        if (vehicleId < 10 || vehicleId == 128 || vehicleId == VEHICLE_CHOCOBO) {
+            if (D_800C5C18 == i || D_800C5C1C == i
+                || D_800C5C20 == i) {
+                continue;
+            }
+        } else if (vehicleId == VEHICLE_RAGNAROK) {
+            if (D_800C5C18 == i || D_800C5C24 == i
+                || D_800C5C1C == i || D_800C5C20 == i) {
+                continue;
+            }
+        } else if ((vehicleId - 32) < 9 || vehicleId == 132) {
+            if (D_800C5C18 == i || D_800C5C28 == i
+                || D_800C5C1C == i || D_800C5C20 == i) {
+                continue;
+            }
+        } else if (vehicleId == VEHICLE_BALAMB_GARDEN) {
+            if (D_800C5C18 == i || D_800C5C1C == i
+                || D_800C5C20 == i || D_800C5C2C == i
+                || D_800C5C30 == i) {
+                continue;
+            }
+        }
+        if (se->marker != 94) {
+            if (
+                ((D_800C4D38 - 32) >= 9 && D_800C4D38 != 132)
+                || D_800C5C28 != i
+            ) {
+                if ((D_800C4D38 != 50 || D_800C5C24 != i)
+                        && (D_800C4D38 != 48
+                                || (D_800C5C2C != i && D_800C5C30 != i))) {
+                    if (arg3 == 0) {
+                        if (D_800C4D38 == 48
+                                && (D_800C5C28 == i || D_800C5C24 == i)) {
+                            continue;
+                        }
+                        if (((D_800C4D38 - 32) < 9 || D_800C4D38 == 132)
+                                && (vehicleId == VEHICLE_BALAMB_GARDEN || vehicleId == VEHICLE_RAGNAROK)) {
+                            val3 = 1;
+                        }
+                        if (D_800C4D38 == 49
+                                && (se->marker == 93 || se->marker == 96)) {
+                            val3 = 1;
+                        }
+                    }
+                    if (se->unk13 == 1) {
+                        if (func_800B28C8(val2, vecs2, vec4.vx, vec4.vy, se, arg2, arg3, val3)) {
+                            ret = i;
+                            goto end;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (vehicleId - 16 < 7) {
+        return ret;
+    }
+    if (D_800C4D38 == 48) {
+        return ret;
+    }
+    if (arg3 == 0) {
+        val2 = 1;
+    }
+    ar = D_800DD6A8;
+    for (j = 0; D_800D23D8.unk2[j] != 0xFF && j < 2; j++, ar++) {
+        te = ar->entries;
+        for (i = 0; i < ar->count; i++, te++) {
+            if (te->targetIdx == 0 || te->unk30 == 0) {
+                continue;
+            }
+            idx = i != 0 && i != 4;
+            val4 = D_800C5984[D_800D23D8.unk2[j]][idx];
+            if (!func_800B5ADC(val4, vecs1, &vec4.vz, 0)) {
+                continue;
+            }
+            val5 = te[te->targetIdx].screen.vy;
+            if (val5 > te->screen.vy) {
+                val5 = te->screen.vy;
+            }
+            if (rec->sprite[0].pos.vy < val5 - vec4.vz - arg2) {
+                continue;
+            }
+            vec1.vx = vecs2[0].vx - te->screen.vx;
+            vec1.vy = vecs2[0].vy - te->screen.vy;
+            vec1.vz = vecs2[0].vz - te->screen.vz;
+            gte_ldsv(&vec1);
+            gte_SQR(0);
+            gte_stlvnl(&vec3);
+            if (vec3.vx + vec3.vz > 0x3FFFFF) {
+                continue;
+            }
+            if (arg3 != 0 && val2 == 4) {
+                if (func_800B33D8(vecs2, vec4.vx, te, vecs1)) {
+                    ret = D_800C5B50;
+                    goto end;
+                }
+            } else if (func_800B2F5C(vecs2, te, vecs1)) {
+                do {
+                    ret = D_800C5B50;
+                } while (0);
+                goto end;
+            }
+        }
+    }
+    end:
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B28C8);
 
