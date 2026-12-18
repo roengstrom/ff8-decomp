@@ -2313,7 +2313,40 @@ static void func_800B1FD0(WorldObjList *objList, s32 idx) {
     D_800C9878 = 0;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B20E4);
+static void func_800B20E4(WorldObjList *objList, s32 actorIdx, s8 arg2, s32 arg3) {
+    ActorRecord *recs;
+    ActorRecord *rec;
+    s32 val1;
+    s32 val2;
+    objList->header[0] = arg2;
+    val1 = 16;
+    if (arg3 == 2) {
+        val1 = 21;
+    }
+    D_800C4D38 = val1;
+    D_800C4D2C = 1;
+    recs = D_800DD6A8;
+    rec = &recs[actorIdx];
+    func_800BC51C(&rec->entries[2].pos, &D_800C9868);
+    if (arg3 == 1) {
+        func_800B7240(65);
+        D_800C987C = 0;
+    } else if (arg3 == 0) {
+        val2 = 65;
+        if (rec->flag1E != -1) {
+            val2 = 64;
+        }
+        func_800B7240(val2);
+        D_800C987C = func_800BE5F8(D_800C9878);
+    } else if (arg3 == 2) {
+        val2 = 66;
+        if (rec->flag1E == -1) {
+            val2 = 67;
+        }
+        func_800B7240(val2);
+        D_800C987C = func_800BE5F8(D_800C9878);
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B21EC);
 
