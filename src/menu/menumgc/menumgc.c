@@ -39,10 +39,10 @@ u8 *func_801E6F54(s32 charIdx, s32 slot, s32 page);
  *
  * Copies bytes from @p src to @p dst, expanding two escape sequences:
  * - `0x0A 0x26`: substitutes a numeric value derived from @p spellId via
- *   getMagicNamePtr, converted to a string by copyString.
+ *   getMagicNamePtr, converted to a string by CopyString.
  * - `0x0A 0x27`: substitutes the name of the character identified by
  *   g_gameState.chars[@p charIdx].characterId, looked up via getCharName
- *   and converted to a string by copyString.
+ *   and converted to a string by CopyString.
  * Unrecognized escape sequences are silently skipped.
  * The output string is null-terminated.
  *
@@ -74,13 +74,13 @@ escape:
 esc26:
             {
                 u8 *val = getMagicNamePtr(spellId);
-                copyString(local_buf, val);
+                CopyString(local_buf, val);
                 goto copy_check;
             }
 esc27:
             {
                 u8 *val = getCharName(g_gameState.chars[charIdx].characterId);
-                copyString(local_buf, val);
+                CopyString(local_buf, val);
             }
 copy_check:
             while (*p)

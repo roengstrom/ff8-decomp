@@ -16,7 +16,7 @@ INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", _new_card);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", func_8004D930);
 
-INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", func_8004D968);
+INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", StopCARD);
 
 INCLUDE_ASM("asm/nonmatchings/psxsdk/libcard", InitCARD2);
 

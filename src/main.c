@@ -561,7 +561,7 @@ void ff8main(void) {
         } while (g_fieldContext.mode != FIELD_MODE_TITLE);
         sndStopAll();
         SetPlayTimePaused(0);
-        WaitForGamePadDetection();
+        StopGamePadVibration();
         ResetGraph(3);
     }
 }

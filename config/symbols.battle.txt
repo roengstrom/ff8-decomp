@@ -297,6 +297,7 @@ func_800B0054 = 0x800B0054; // type:func
 func_800B00A8 = 0x800B00A8; // type:func
 func_800B00C8 = 0x800B00C8; // type:func
 func_800B00E8 = 0x800B00E8; // type:func
+CopyString3 = 0x800B01E8; // type:func
 func_800B0248 = 0x800B0248; // type:func
 func_800B02AC = 0x800B02AC; // type:func
 func_800B0328 = 0x800B0328; // type:func

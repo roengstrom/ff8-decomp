@@ -434,7 +434,7 @@ s32 WorldMain(void)
     flushCdAndWait();
     func_800A6358();
     stopVibration(-1);
-    WaitForGamePadDetection();
+    StopGamePadVibration();
     DrawSync(0);
     ResetGraph(3);
     func_8009AD3C();

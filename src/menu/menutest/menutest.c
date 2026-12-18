@@ -3,9 +3,11 @@
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
+#include "menumain2b.h"
 #include "menutest.h"
 #include "gamestate.h"
 #include "psxsdk/libgte.h"
+#include "ui/display.h"
 
 /**
  * @brief Test menu task state, allocated by func_801F179C.
@@ -111,7 +113,7 @@ void func_801E582C(s32 a0, TestMenuState *state) {
 
 /**
  * Decodes a string using func_801F7A54 key and intToDecStringShort/replaceLeadingZeros,
- * then copies it to D_801E7ADC via copyString.
+ * then copies it to D_801E7ADC via CopyString.
  */
 void func_801E58B8(void) {
     u8 buf[0x20];
@@ -120,7 +122,7 @@ void func_801E58B8(void) {
 
     v0 = func_801F7A54();
     if (v0 == 0x1F) {
-        copyString((s32)&D_801E7ADC, func_801F6AFC(0x39));
+        CopyString(&D_801E7ADC, func_801F6AFC(0x39));
         return;
     }
     v0 = func_801F7A54();
@@ -143,7 +145,7 @@ void func_801E58B8(void) {
             } while (*q != 0);
         }
     }
-    copyString((s32)&D_801E7ADC, (s32)p);
+    CopyString(&D_801E7ADC, p);
 }
 
 /**

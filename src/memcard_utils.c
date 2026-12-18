@@ -151,22 +151,22 @@ s32 func_800379AC(s32 arg0)
     if (CheckMemoryCardWithRetries(arg0) != MEMORY_CARD_STATUS_UNFORMATTED)
         return 0;
     mcFillFF(buffer);
-    if (!writeCardBlock(arg0, buffer, 0))
+    if (!WriteMemoryCardFrame(arg0, buffer, 0))
         return 0;
     mcInitDirUsed(buffer);
     for (i = 0; i < 0xF; i++)
-        if (!writeCardBlock(arg0, buffer, i + 1))
+        if (!WriteMemoryCardFrame(arg0, buffer, i + 1))
             return 0;
     mcInitDirFree(buffer);
     for (i = 0; i < 0x14; i++)
-        if (!writeCardBlock(arg0, buffer, i + 0x10))
+        if (!WriteMemoryCardFrame(arg0, buffer, i + 0x10))
             return 0;
     mcFillFF(buffer);
     for (i = 0; i < 0x1C; i++)
-        if (!writeCardBlock(arg0, buffer, i + 0x24))
+        if (!WriteMemoryCardFrame(arg0, buffer, i + 0x24))
             return 0;
     mcInitHeader(buffer);
-    if (!writeCardBlock(arg0, buffer, 0))
+    if (!WriteMemoryCardFrame(arg0, buffer, 0))
         return 0;
     MarkMemoryCardChanged(arg0);
     return 1;

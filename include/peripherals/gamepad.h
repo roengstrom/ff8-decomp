@@ -46,7 +46,7 @@ typedef enum {
 
 s32 GetAnalogStickAxis(s32 idx, s32 axis, s32 offset);
 s32 StickToDPadButton(s32 idx, s32 x, s32 y);
-void WaitForGamePadDetection(void);
+void StopGamePadVibration(void);
 s32 IsVibrationEnabled(s32 idx);
 void SetStickDeadZone(s32 idx, s32 deadZoneLevel);
 void SetSwapAnalogSticks(s32 idx, s32 enabled);

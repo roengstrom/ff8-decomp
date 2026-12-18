@@ -39,13 +39,7 @@ u8 func_800B00E8(s32 arg0) {
 }
 
 
-/**
- * @brief Copy a null-terminated string from src to dst.
- *
- * @param dst Destination buffer.
- * @param src Source string.
- */
-void func_800B01E8(u8 *dst, u8 *src) {
+void CopyString3(u8 *dst, u8 *src) {
     u8 ch;
     do {
         ch = *src++;

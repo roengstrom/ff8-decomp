@@ -3,6 +3,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
 #include "battle.h"
+#include "ui/display.h"
 #include "battle_results/result.h"
 #include "game.h"
 #include "gf_curve.h"
@@ -64,7 +65,7 @@ void formatRewardName(s32 id, u8 *buf)
             if (c == 0) break;
         }
     } else {
-        copyString(dst, getItemName(id));
+        CopyString(dst, getItemName(id));
     }
 }
 
@@ -105,10 +106,10 @@ void formatMessage(u8 *msg, u8 *dst, s32 reward, s32 arg3, s32 ability, s32 numb
         buf[0] = 0;
         switch (c) {
         case 0x25:
-            copyString(p, getAbilityName(ability));
+            CopyString(p, getAbilityName(ability));
             break;
         case 0x26:
-            copyString(p, getMagicNamePtr(magic));
+            CopyString(p, getMagicNamePtr(magic));
             break;
         case 0x23:
             formatRewardName(reward, p);

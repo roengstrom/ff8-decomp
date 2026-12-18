@@ -4,7 +4,7 @@
 
 u8 func_800B00E8(s32);
 
-void func_800B01E8(u8*, u8*);
+void CopyString3(u8*, u8*);
 
 s32 func_800B0204(u8*, u8*, s32, u8);
 

@@ -12,9 +12,9 @@ extern u8 *emitDrawEnvPackets(P_TAG *ot, u8 *pkt); /**< Emit SetDrawArea/SetDraw
 extern void *getDisplayListHead(void); /**< Next free packet in the active display-list buffer. */
 extern void storeGpuPacket(void *pkt); /**< Commit the packet cursor back to the active display-list buffer. */
 extern void copyDisplayRect(RECT *dst); /**< Copy the active draw environment's clip rect to @p dst. */
-extern void copyString(u8 *dst, u8 *src);
-extern void btlStrcat2(u8 *dst, u8 *src);
-extern void btlMemcpyForward(u8 *src, u8 *dst, s32 n);
+extern void CopyString(u8 *dst, u8 *src);
+extern void AppendString(u8 *dst, u8 *src);
+extern void CopyBytes(u8 *src, u8 *dst, s32 n);
 extern s32 btlStrlen(u8 *str);
 extern s32 compareBytes(u8 *a, u8 *b, s32 count);
 extern void copyDisplayCoords(u16 *ofs); /**< Copy the active draw environment's draw offset to @p ofs. */
