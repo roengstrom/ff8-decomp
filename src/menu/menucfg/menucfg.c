@@ -1,12 +1,16 @@
 #include "common.h"
+#include "gamestate.h"
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
 #include "menumain2b.h"
+#include "ui/gauge.h"
 #include "ui/icon.h"
 #include "ui/text.h"
 #include "menumain3.h"
 #include "menucfg.h"
+#include "memcard_utils.h"
+#include "peripherals/button_remap.h"
 #include "peripherals/gamepad.h"
 #include "psxsdk/libgte.h"
 #include "ui/display.h"
@@ -40,14 +44,25 @@ typedef struct {
     /** 0x2E */ u8 flag_2E;
 } CfgContext;
 
+typedef struct {
+    /** 0x00 */ u16 unk00;
+    /** 0x02 */ u16 unk02;
+    /** 0x04 */ u16 unk04;
+    /** 0x06 */ u16 unk06;
+    /** 0x08 */ u16 unk08;
+    /** 0x0A */ u16 unk0A;
+    /** 0x0C */ void (*unk0C)(void);
+} func_801E6E58_entry;
+
+extern func_801E6E58_entry D_801E6FD4[];
+extern u16 D_801E70EC;
+
 /** Terminator id closing the config option table. */
 #define CFG_ENTRY_END 0xFF
 
 /** The config option table, CFG_ENTRY_END-terminated. */
 extern CfgEntry D_801E7094[];
 
-/* All file-local; the overlay is a single translation unit and only
-   func_801E5800 is reached from outside it. */
 static s32  func_801E5820(CfgContext *arg0);
 static void func_801E587C(CfgContext *cfg);
 static void func_801E58EC(s32 a0, s32 a1);
@@ -55,13 +70,15 @@ static void func_801E5918(s32 a0, s32 a1, s32 a2);
 static u8  *func_801E59A0(s32 a0);
 static u8  *func_801E59CC(s32 a0);
 static void *func_801E61A0(u8 *text, void *data, u8 *value, s32 x, s32 y);
+static void *func_801E625C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+static void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 static void *func_801E67A8(CfgContext *a0, void *a1, u8 *a2, s32 a3, s32 arg4);
 static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2);
 
-void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+void func_801E59F8(CfgContext *arg0);
 void *func_801E698C(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 
 /** @brief Config menu entry point — delegates to func_801F798C. */
@@ -210,7 +227,54 @@ static void *func_801E61A0(u8 *text, void *data, u8 *value, s32 x, s32 y)
     return DrawMenuWindow(data, value, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E625C);
+static void *func_801E625C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    u32 color;
+    u32 half;
+    s32 clutRow;
+    s32 width;
+    DR_TWIN *texWindow;
+    ModeSprt *fill;
+    ModeSprt *track;
+
+    color = g_menuTint[MENU_TINT_NORMAL];
+    clutRow = 8;
+    if (arg5 == 0) {
+        clutRow = 2;
+        half = color >> 1;
+        half &= 0x7F7F7F;
+        color = half | (color & COLOUR_WORD_CODE);
+    }
+    width = arg4 * 96 / ONE;
+    if (width == 0) {
+        width = 1;
+    }
+
+    arg1 = drawIcon(arg0, arg1, ICON_BAR_FRAME, arg2, arg3, color);
+    texWindow = arg1;
+    setTexWindowOff(texWindow);
+    addPrimFast(arg0, texWindow);
+
+    arg1 = texWindow + 1;
+    fill = arg1;
+    setSprtRGBC(fill, color);
+    setSprtMode(fill, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(0, 16, 8, 8));
+    setSprtCode(fill);
+    setXY0(fill, arg2 + 8, arg3 + 3);
+    setWH(fill, width, 8);
+    setSprtUVClut(fill, 0, 0, getClut(ICON_CLUT_X, ICON_CLUT_Y) + clutRow * 64);
+    addPrimFast(arg0, fill);
+
+    arg1 = fill + 1;
+    track = arg1;
+    setSprtRGBC(track, color);
+    setSprtMode(track, 1, 0, getTPage(0, 0, ICON_TPAGE_X, ICON_TPAGE_Y), getTexWindow(184, 240, 8, 16));
+    setSprtCode(track);
+    setXY0(track, arg2 + 8, arg3);
+    setWH(track, 96, 16);
+    setSprtUVClut(track, 0, 0, getClut(ICON_CLUT_X, GAUGE_TRACK_CLUT_Y));
+    addPrimFast(arg0, track);
+    return track + 1;
+}
 
 static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
     u8 *text;
@@ -235,7 +299,77 @@ static void *func_801E6438(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
     return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6538);
+static void *func_801E6538(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    u32 tint;
+    s32 i;
+    u32 color;
+    s32 x;
+    s32 y;
+    s32 textId;
+    MenuDisplayConfig *config;
+    const CfgEntry *entry;
+
+    config = &g_menuDisplayCfg;
+    tint = g_menuTint[MENU_TINT_NORMAL];
+    i = 0;
+    entry = D_801E7094;
+    while (1) {
+        if (entry->id == CFG_ENTRY_END) {
+            break;
+        }
+        color = DIALOG_COLOR_WHITE;
+        x = arg3 + 15;
+        y = arg4 + entry->unk03;
+        if (entry->state == 0) {
+            arg2 = drawIcon(arg1, arg2, reverseButtonRemap(entry->id) + ICON_BUTTON_L2, x, y, tint);
+            x = arg3 + 33;
+            arg2 = func_801F0FEC(arg1, arg2, x, y, func_801E59A0(71), color);
+        } else {
+            textId = entry->id;
+            if (g_gameState.config.flags & CONFIG_ANALOG) {
+                if (textId == 9) {
+                    textId = 70;
+                } else {
+                    textId = 69;
+                }
+            } else {
+                if (textId == 9) {
+                    textId = 69;
+                } else {
+                    textId = 70;
+                }
+            }
+            if (GetAnalogStickAxis(0, PAD_AXIS_X2, 0) < 0) {
+                color = 0;
+            }
+            arg2 = func_801F0FEC(arg1, arg2, x, y, func_801E59A0(textId), color);
+        }
+
+        x = arg3 + 95;
+        if (GetGameVersion() == VERSION_GERMANY) {
+            x = arg3 + 111;
+        }
+        if (GetGameVersion() == VERSION_FRANCE) {
+            x = arg3 + 121;
+        }
+        if (GetGameVersion() == VERSION_ITALY) {
+            x = arg3 + 123;
+        }
+        if (GetGameVersion() == VERSION_SPAIN) {
+            x = arg3 + 121;
+        }
+        arg2 = func_801F0FEC(arg1, arg2, x, y, func_801E59A0(i + 20 + arg0->unk29 * 10), color);
+        i++;
+        entry++;
+    }
+    config->iconType = ICON_NONE;
+    config->iconSubType = 0;
+    config->windowBackgroundRect.x = arg3;
+    config->windowBackgroundRect.y = arg4;
+    config->windowBackgroundRect.w = 284;
+    config->windowBackgroundRect.h = 111;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Configure display panel and invoke rendering callback.
@@ -320,4 +454,34 @@ static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2) {
     return arg2;
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E6E58);
+void func_801E6E58(s32 arg0) {
+    CfgContext *ctx = func_801F179C(func_801E59F8, func_801E6D34);
+    const void *config = &g_gameState.config;
+    const u8 *bytes = config;
+    func_801E6E58_entry *entry;
+
+    D_801E70EC = 0;
+    func_801F0948(0);
+    while (1) {
+        entry = &D_801E6FD4[D_801E70EC];
+        if (entry->unk00 == 0xFFFF) {
+            break;
+        }
+        switch (entry->unk06) {
+        case 3:
+        case 4:
+        case 5:
+            entry->unk0A = (4 - bytes[entry->unk08]) * (ONE / 4);
+            break;
+        }
+        D_801E70EC++;
+    }
+    if (ctx != NULL) {
+        func_801E587C(ctx);
+        ctx->unk24 = 0;
+        ctx->unk26 = ONE;
+        ctx->unk29 = 0;
+        ctx->unk2B = func_801E5820(ctx);
+        func_801E59F8(ctx);
+    }
+}

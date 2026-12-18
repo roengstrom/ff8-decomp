@@ -7,8 +7,7 @@
  * decided per entry — the memory-card option is hidden when no card responds,
  * and the battle-animation option when no animation is active.
  *
- * The overlay is a single translation unit, so nothing it defines is public and
- * this header declares no prototypes. Note that other menu overlays contain
+ * Note that other menu overlays contain
  * their own functions at these same addresses, and therefore the same
  * auto-generated names: a @c func_801Exxxx seen in menugf or menupty is a
  * different function, not a call into this unit.
@@ -17,5 +16,7 @@
 #define MENUCFG_H
 
 #include "common.h"
+
+void func_801E6E58(s32 arg0);
 
 #endif /* MENUCFG_H */
