@@ -1606,7 +1606,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
  * hit on sprite 0 records the full angle word for the caller.
  *
  * The second phase re-places the fan from the camera-relative position
- * (@c func_800BC544) spun by the scene angle bias (@c func_800B0010 /
+ * (@c func_800BC544) spun by the scene angle bias (@c ConvertVehicleIdToModelId /
  * @c func_800BC5E0 / @c func_800B5ADC spread points), then asks
  * @c func_800B21EC to accept the record: negative means placed — the probe
  * writes sprite 0's position (Y = the recorded angle word) to @p hitPos and
@@ -1806,7 +1806,7 @@ s32 func_800A2D50(s32 code, s32 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4,
 
         func_800BC544((VECTOR *)&D_800C9868, &camPos);
         camPos.vy = saved;
-        ctx = func_800B0010(code);
+        ctx = ConvertVehicleIdToModelId(code);
         angBase = angles->vy;
         RotMatrix(&yang, &m2);
         gte_SetRotMatrix(&m2);
@@ -1920,7 +1920,7 @@ s32 func_800A358C(s32 kind, SlotEntry *slot, SVECTOR *angles, s32 flag) {
 
     memset(&ang, 0, sizeof(ang));
     memset(&yang, 0, sizeof(yang));
-    ctx = func_800B0010(kind);
+    ctx = ConvertVehicleIdToModelId(kind);
     angBase = angles->vy;
     base = rec.sprite;
     pang = &ang;
@@ -2064,7 +2064,7 @@ static void func_800A39BC(WorldSprite *out, s16 h) {
     ang.vy = out->unk28;
     rot = ang;
     pos = out->pos;
-    ctx = func_800B0010(D_800C4D38);
+    ctx = ConvertVehicleIdToModelId(D_800C4D38);
     angBase = D_800C9770[1].vy;
     ctx = (s16)ctx;
     pv = &v;
