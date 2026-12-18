@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gamestate.h"
 #include "psxsdk/inline_c.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
@@ -159,6 +160,13 @@ static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
     :                                                    \
     : "r"( r0 )                                          \
     : "memory")
+
+#define getVectorXY(p) (*(s32 *)&(p)->vx)
+#define setPolyXY3(p, word) *(u32 *)&(p)->x3 = (word)
+#define setPolyUVClut0(p, word) *(u32 *)&(p)->u0 = (word)
+#define setPolyUVClut1(p, word) *(u32 *)&(p)->u1 = (word)
+#define setPolyUVClut2(p, word) *(u32 *)&(p)->u2 = (word)
+#define setPolyUVClut3(p, word) *(u32 *)&(p)->u3 = (word)
 
 void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf, SVECTOR *offset) {
     MATRIX m;
@@ -2030,31 +2038,21 @@ static POLY_FT3 *func_800B1174(WorldObjModel *model, SVECTOR *verts, POLY_FT3 *p
     SVECTOR *vert0;
     SVECTOR *vert1;
     SVECTOR *vert2;
-    BattleSceneCtx *ctx;
     s32 gteRes1;
     s32 gteRes2;
-    s32 mask1;
-    s32 mask2;
-    s32 idx;
     s32 i;
     tri = model->triangles;
     for (i = 0; i < model->triangleCount && poly < polyEnd - 1; i++, tri++) {
         vert0 = &verts[tri->vertices[0]];
         vert1 = &verts[tri->vertices[1]];
         vert2 = &verts[tri->vertices[2]];
-        gte_ldsxy3(*(s32 *)&vert0->vx, *(s32 *)&vert1->vx, *(s32 *)&vert2->vx);
+        gte_ldsxy3(getVectorXY(vert0), getVectorXY(vert1), getVectorXY(vert2));
         gte_nclip();
         if ((vert0->pad | vert1->pad | vert2->pad) != 0x101) {
             continue;
         }
-        poly->r0 = D_800DB0DC.r;
-        poly->g0 = D_800DB0DC.g;
-        poly->b0 = D_800DB0DC.b;
-        if (tri->semitransp & 1) {
-            poly->code |= 2;
-        } else {
-            poly->code &= 0xFD;
-        }
+        setRGB0(poly, D_800DB0DC.r, D_800DB0DC.g, D_800DB0DC.b);
+        setSemiTrans(poly, tri->semitransp & 1);
         gte_stopz(&gteRes1);
         if (gteRes1 <= 0) {
             continue;
@@ -2066,17 +2064,11 @@ static POLY_FT3 *func_800B1174(WorldObjModel *model, SVECTOR *verts, POLY_FT3 *p
             continue;
         }
         gte_stsxy3_ft3(poly);
-        *(u32 *)&poly->u0 = (tri->clut << 0x10) | tri->uv0;
-        *(u32 *)&poly->u1 = (model->texturePage << 0x10) | tri->uv1;
-        *(u32 *)&poly->u2 = tri->uv2;
-        idx = gteRes2 >> 1;
-        ctx = (BattleSceneCtx *)(idx * 4 + (u32)D_800D244C);
-        mask1 = 0xFFFFFF;
-        mask2 = 0xFF000000;
-        poly->tag = (poly->tag & mask2) | (ctx->primList[0] & mask1);
-        ctx->primList[0] = (ctx->primList[0] & mask2) | ((u32)poly & mask1);
+        setPolyUVClut0(poly, tri->clut << 16 | tri->uv0);
+        setPolyUVClut1(poly, model->texturePage << 16 | tri->uv1);
+        setPolyUVClut2(poly, tri->uv2);
+        addPrim(&D_800D244C->primList[gteRes2 >> 1], poly);
         poly++;
-        if ((u32)ctx & mask1) { ctx++; ctx--; } // match hack
     }
     return poly;
 }
@@ -2087,12 +2079,8 @@ static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *p
     SVECTOR *vert1;
     SVECTOR *vert2;
     SVECTOR *vert3;
-    BattleSceneCtx *ctx;
     s32 gteRes1;
     s32 gteRes2;
-    s32 mask1;
-    s32 mask2;
-    s32 idx;
     s32 i;
     quad = (WorldObjModelQuad *)&model->triangles[model->triangleCount];
     for (i = 0; i < model->quadCount && poly < polyEnd - 1; i++, quad++) {
@@ -2100,19 +2088,13 @@ static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *p
         vert1 = &verts[quad->vertices[1]];
         vert2 = &verts[quad->vertices[2]];
         vert3 = &verts[quad->vertices[3]];
-        gte_ldsxy3(*(s32 *)&vert0->vx, *(s32 *)&vert1->vx, *(s32 *)&vert2->vx);
+        gte_ldsxy3(getVectorXY(vert0), getVectorXY(vert1), getVectorXY(vert2));
         gte_nclip();
         if ((vert0->pad | vert1->pad | vert2->pad | vert3->pad) != 0x101) {
             continue;
         }
-        poly->r0 = D_800DB0DC.r;
-        poly->g0 = D_800DB0DC.g;
-        poly->b0 = D_800DB0DC.b;
-        if (quad->semitransp & 1) {
-            poly->code |= 2;
-        } else {
-            poly->code &= 0xFD;
-        }
+        setRGB0(poly, D_800DB0DC.r, D_800DB0DC.g, D_800DB0DC.b);
+        setSemiTrans(poly, quad->semitransp & 1);
         gte_stopz(&gteRes1);
         if (gteRes1 <= 0) {
             continue;
@@ -2124,29 +2106,27 @@ static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *p
         if (gteRes2 >= 0x2000U) {
             continue;
         }
-        *(u32 *)&poly->x3 = *(u32 *)&vert3->vx;
-        *(u32 *)&poly->u0 = (quad->clut << 0x10) | quad->uv0;
-        *(u32 *)&poly->u1 = (model->texturePage << 0x10) | quad->uv1;
-        *(u32 *)&poly->u2 = quad->uv2;
-        *(u32 *)&poly->u3 = quad->uv3;
-        idx = gteRes2 >> 1;
-        ctx = (BattleSceneCtx *)(idx * 4 + (u32)D_800D244C);
-        mask1 = 0xFFFFFF;
-        mask2 = 0xFF000000;
-        poly->tag = (poly->tag & mask2) | (ctx->primList[0] & mask1);
-        ctx->primList[0] = (ctx->primList[0] & mask2) | ((u32)poly & mask1);
+        setPolyXY3(poly, getVectorXY(vert3));
+        setPolyUVClut0(poly, quad->clut << 16 | quad->uv0);
+        setPolyUVClut1(poly, model->texturePage << 16 | quad->uv1);
+        setPolyUVClut2(poly, quad->uv2);
+        setPolyUVClut3(poly, quad->uv3);
+        addPrim(&D_800D244C->primList[gteRes2 >> 1], poly);
         poly++;
-        if ((u32)ctx & mask1) { ctx++; ctx--; } // match hack
     }
     return poly;
 }
 
 void func_800B164C(SceneState *st, Slot *slot, WorldObjList *objList, VECTOR *pos) {
     D_800C4D38 = st->vehicle;
-    if (g_worldTransfer.mode == 2
-        || g_worldTransfer.mode == 4
-        || g_worldTransfer.mode == 6
-        || (g_worldTransfer.mode == 0 && g_worldTransfer.param.entrance.entranceIndex == 62)
+    if (
+        g_worldTransfer.mode == WORLD_ENTER_FROM_BATTLE
+        || g_worldTransfer.mode == WORLD_ENTER_FROM_MENU
+        || g_worldTransfer.mode == WORLD_ENTER_FROM_LOAD
+        || (
+            g_worldTransfer.mode == WORLD_ENTER_FROM_FIELD
+            && g_worldTransfer.param.entrance.entranceIndex == 62
+        )
     ) {
         func_800B438C(D_800D226C, (u8)st->mode);
     } else if (objList->header[0] == 1) {
