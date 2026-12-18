@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gamestate.h"
 #include "psxsdk/inline_c.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
@@ -66,7 +67,6 @@ extern SlotEntry D_800C5B5C[];
 extern VECTOR D_800C5C08;
 extern s32 D_800C986C;
 extern s32 D_800C9FD4;
-extern u8 D_800D243F[];
 extern u16 D_800DB0EC;
 extern u8 D_800DD668;
 extern s32 D_800DD6A0;
@@ -160,6 +160,13 @@ static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
     :                                                    \
     : "r"( r0 )                                          \
     : "memory")
+
+#define getVectorXY(p) (*(s32 *)&(p)->vx)
+#define setPolyXY3(p, word) *(u32 *)&(p)->x3 = (word)
+#define setPolyUVClut0(p, word) *(u32 *)&(p)->u0 = (word)
+#define setPolyUVClut1(p, word) *(u32 *)&(p)->u1 = (word)
+#define setPolyUVClut2(p, word) *(u32 *)&(p)->u2 = (word)
+#define setPolyUVClut3(p, word) *(u32 *)&(p)->u3 = (word)
 
 void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf, SVECTOR *offset) {
     MATRIX m;
@@ -2026,17 +2033,300 @@ static void func_800B0EAC(s8 sectionId, MATRIX *m, SVECTOR *pos, SVECTOR *rot, W
     SetTransMatrix(m);
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1174);
+static POLY_FT3 *func_800B1174(WorldObjModel *model, SVECTOR *verts, POLY_FT3 *poly, POLY_FT3 *polyEnd) {
+    WorldObjModelTriangle *tri;
+    SVECTOR *vert0;
+    SVECTOR *vert1;
+    SVECTOR *vert2;
+    s32 gteRes1;
+    s32 gteRes2;
+    s32 i;
+    tri = model->triangles;
+    for (i = 0; i < model->triangleCount && poly < polyEnd - 1; i++, tri++) {
+        vert0 = &verts[tri->vertices[0]];
+        vert1 = &verts[tri->vertices[1]];
+        vert2 = &verts[tri->vertices[2]];
+        gte_ldsxy3(getVectorXY(vert0), getVectorXY(vert1), getVectorXY(vert2));
+        gte_nclip();
+        if ((vert0->pad | vert1->pad | vert2->pad) != 0x101) {
+            continue;
+        }
+        setRGB0(poly, D_800DB0DC.r, D_800DB0DC.g, D_800DB0DC.b);
+        setSemiTrans(poly, tri->semitransp & 1);
+        gte_stopz(&gteRes1);
+        if (gteRes1 <= 0) {
+            continue;
+        }
+        gte_ldsz3(vert0->vz, vert1->vz, vert2->vz);
+        gte_avsz3();
+        gte_stotz(&gteRes2);
+        if (gteRes2 >= 0x2000U) {
+            continue;
+        }
+        gte_stsxy3_ft3(poly);
+        setPolyUVClut0(poly, tri->clut << 16 | tri->uv0);
+        setPolyUVClut1(poly, model->texturePage << 16 | tri->uv1);
+        setPolyUVClut2(poly, tri->uv2);
+        addPrim(&D_800D244C->primList[gteRes2 >> 1], poly);
+        poly++;
+    }
+    return poly;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B13B8);
+static POLY_FT4 *func_800B13B8(WorldObjModel *model, SVECTOR *verts, POLY_FT4 *poly, POLY_FT4 *polyEnd) {
+    WorldObjModelQuad *quad;
+    SVECTOR *vert0;
+    SVECTOR *vert1;
+    SVECTOR *vert2;
+    SVECTOR *vert3;
+    s32 gteRes1;
+    s32 gteRes2;
+    s32 i;
+    quad = (WorldObjModelQuad *)&model->triangles[model->triangleCount];
+    for (i = 0; i < model->quadCount && poly < polyEnd - 1; i++, quad++) {
+        vert0 = &verts[quad->vertices[0]];
+        vert1 = &verts[quad->vertices[1]];
+        vert2 = &verts[quad->vertices[2]];
+        vert3 = &verts[quad->vertices[3]];
+        gte_ldsxy3(getVectorXY(vert0), getVectorXY(vert1), getVectorXY(vert2));
+        gte_nclip();
+        if ((vert0->pad | vert1->pad | vert2->pad | vert3->pad) != 0x101) {
+            continue;
+        }
+        setRGB0(poly, D_800DB0DC.r, D_800DB0DC.g, D_800DB0DC.b);
+        setSemiTrans(poly, quad->semitransp & 1);
+        gte_stopz(&gteRes1);
+        if (gteRes1 <= 0) {
+            continue;
+        }
+        gte_ldsz4(vert0->vz, vert1->vz, vert2->vz, vert3->vz);
+        gte_avsz4();
+        gte_stsxy3_ft3(poly);
+        gte_stotz(&gteRes2);
+        if (gteRes2 >= 0x2000U) {
+            continue;
+        }
+        setPolyXY3(poly, getVectorXY(vert3));
+        setPolyUVClut0(poly, quad->clut << 16 | quad->uv0);
+        setPolyUVClut1(poly, model->texturePage << 16 | quad->uv1);
+        setPolyUVClut2(poly, quad->uv2);
+        setPolyUVClut3(poly, quad->uv3);
+        addPrim(&D_800D244C->primList[gteRes2 >> 1], poly);
+        poly++;
+    }
+    return poly;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B164C);
+void func_800B164C(SceneState *st, Slot *slot, WorldObjList *objList, VECTOR *pos) {
+    D_800C4D38 = st->vehicle;
+    if (
+        g_worldTransfer.mode == WORLD_ENTER_FROM_BATTLE
+        || g_worldTransfer.mode == WORLD_ENTER_FROM_MENU
+        || g_worldTransfer.mode == WORLD_ENTER_FROM_LOAD
+        || (
+            g_worldTransfer.mode == WORLD_ENTER_FROM_FIELD
+            && g_worldTransfer.param.entrance.entranceIndex == 62
+        )
+    ) {
+        func_800B438C(D_800D226C, (u8)st->mode);
+    } else if (objList->header[0] == 1) {
+        func_800BC51C(&D_800DD6A8[0].entries[1].pos, pos);
+    } else if (objList->header[0] == 2 || objList->header[0] == 3) {
+        func_800BC51C(&D_800DD6A8[0].entries[2].pos, pos);
+    } else if (D_800D23D8.header[0] == 4) {
+        func_800BC51C(&D_800DD6A8[1].entries[2].pos, pos);
+    } else if (st->mode == 0) {
+        pos->vx = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unk0;
+        pos->vy = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unk4;
+        pos->vz = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unk8;
+        D_800D2390.tail.vy = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unkA * 16;
+        D_800C9770[1].vz = 0;
+        D_800C9770[1].vx = 0;
+        D_800C9770[1].vy = D_800D2120[g_worldTransfer.param.entrance.entranceIndex].unkB * 16;
+    } else if (D_800C5C18 >= 0) {
+        SlotEntry *se = &D_800DBFB8[D_800C5C18];
+        pos->vx = se->position.vx;
+        pos->vy = -se->position.vz;
+        pos->vz = se->position.vy;
+    }
+    func_800B18B8(objList, pos, D_800C9770);
+    D_800C4D44 = func_800BD998(D_800C4D38);
+    D_800C4D28 = ((u8 *)&slot->unk6C)[2];
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B18B8);
+void func_800B18B8(WorldObjList *objList, VECTOR *pos, SVECTOR *ang) {
+    SlotEntry *slot;
+    if (D_800C5C18 >= 0) {
+        slot = &D_800DBFB8[D_800C5C18];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C1C >= 0 && D_800C4D38 == 49 && D_800C5BFC == 0) {
+        slot = &D_800DBFB8[D_800C5C1C];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C20 >= 0 && D_800C5BFC == 0) {
+        slot = &D_800DBFB8[D_800C5C20];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (
+        D_800C5C28 >= 0
+        && (
+            (D_800C4D38 >= 32 && D_800C4D38 <= 40)
+            || D_800C4D38 == 132
+        )
+    ) {
+        slot = &D_800DBFB8[D_800C5C28];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C24 >= 0 && D_800C4D38 == 50) {
+        slot = &D_800DBFB8[D_800C5C24];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C2C >= 0 && D_800C4D38 == 48) {
+        slot = &D_800DBFB8[D_800C5C2C];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+    if (D_800C5C30 >= 0 && D_800C4D38 == 48) {
+        slot = &D_800DBFB8[D_800C5C30];
+        func_800BC544(pos, &slot->position);
+        slot->vec = ang[1];
+    }
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1BCC);
+s32 func_800B1BCC(WorldObjList *objList) {
+    s32 ret;
+    s32 idx;
+    s32 val1;
+    s32 val2;
+    s32 val3;
+    s32 val4;
+    s32 val5;
+    ret = -1;
+    if (D_800C4D38 >= 16 && D_800C4D38 <= 22) {
+        if (objList->header[0] == 3) {
+            idx = 0;
+        } else if (objList->header[0] == 4) {
+            idx = 1;
+        } else {
+            return -1;
+        }
+        val1 = func_800BD640(objList->unk2[idx], &D_800DD6A8[idx]);
+        if (val1 >= 0) {
+            if ((D_800D23D8.unk67 & 0x40) && val1 == 1) {
+                func_800B1FD0(objList, val1);
+            } else {
+                if (D_800DD6A8[idx].unk1C > 0 && (D_800DD6A8[idx].unk03 == 1 || D_800DD6A8[idx].unk03 == 2)) {
+                    s32 tmp = val1 == 0 ? 4 : val1 == 1 ? 5 : 6;
+                    func_8009B550(0, tmp, 0, 1, 2, 1, 2);
+                    D_800DD6A8[idx].unk1C = -1;
+                }
+                ret = val1;
+                val1 = func_8009D864(0);
+                if (val1 >= 0) {
+                    func_8009D8A8(0);
+                    if (val1 == 0) {
+                        func_800B1FD0(objList, ret);
+                    }
+                    D_800DD6A8[idx].unk1C = 0;
+                }
+            }
+        }
+    }
+    if (
+        ((D_800C4D38 >= 0 && D_800C4D38 < 10) || D_800C4D38 == 128)
+        && (objList->header[0] == 0 || objList->header[0] == 14)
+    ) {
+        val4 = func_800BE958();
+        if (val4 >= 0) {
+            ret = val4;
+            if (ret == func_800BD640(objList->unk2[0], &D_800DD6A8[0])) {
+                idx = 0;
+                val2 = 3;
+            } else if (ret == func_800BD640(objList->unk2[1], &D_800DD6A8[1])) {
+                idx = 1;
+                val2 = 4;
+            } else {
+                return ret;
+            }
+            if (D_800DD6A8[idx].unk1C > 0) {
+                if (val4 == 1) {
+                    val3 = 7;
+                } else if (val4 == 0) {
+                    val3 = 8;
+                    if (D_800DD6A8[idx].flag1E == -1) {
+                        val3 = 7;
+                    }
+                } else if (val4 == 2) {
+                    val3 = 9;
+                    if (D_800DD6A8[idx].flag1E == -1) {
+                        val3 = 7;
+                    }
+                }
+                func_8009B550(0, val3, 0, 1, 2, 1, 2);
+                D_800DD6A8[idx].unk1C = -1;
+                D_800D23D8.header[0] = 14;
+            } else {
+                val1 = func_8009D864(0);
+                if (val1 < 0) {
+                    return ret;
+                }
+                func_8009D8A8(0);
+                if (val1 == 0) {
+                    if (func_800BD040(3000)) {
+                        func_800BD058(3000);
+                        func_800B20E4(objList, idx, val2, val4);
+                    } else {
+                        func_8009B358(9, 10, 0);
+                        D_800D23D8.header[0] = 0;
+                    }
+                } else if (val1 == 1) {
+                    D_800D23D8.header[0] = 0;
+                }
+                D_800DD6A8[idx].unk1C = 0;
+            }
+        }
+    } else if (D_800C4D38 == 50 && (objList->header[0] == 0 || objList->header[0] == 14)) {
+        val5 = func_800BE958();
+        if (val5 >= 0) {
+            if (val5 == 3) {
+                ret = 3;
+            }
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B1FD0);
+static void func_800B1FD0(WorldObjList *objList, s32 idx) {
+    u8 pad[16];
+    u32 val;
+    s32 i;
+    SVECTOR *vec;
+    for (i = 0; i < D_800C5B50; i++) {
+        val = func_800B00D8(D_800DBFB8[i].marker);
+        if (val < 10 || val == 128) {
+            D_800C5C18 = i;
+            break;
+        }
+    }
+    objList->header[0] = 0;
+    D_800C4D38 = val;
+    D_800C4D2C = 0x80000000;
+    D_800C9868.vx = D_800CA034[idx].x;
+    D_800C9868.vy = D_800CA034[idx].y;
+    D_800C9868.vz = D_800CA034[idx].z;
+    vec = &D_800C9770[1];
+    vec->vx = 0;
+    vec->vy = 0;
+    vec->vz = 0;
+    func_800B18B8(objList, &D_800C9868, D_800C9770);
+    D_800C9878 = 0;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B20E4);
 
