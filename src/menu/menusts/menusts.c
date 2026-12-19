@@ -10,9 +10,52 @@
 #include "ui/icon.h"
 #include "ui/font.h"
 #include "game.h"
+#include "menumain2b.h"
+#include "menumain3.h"
+#include "battle_results/number.h"
+#include "ui/text.h"
+
+#define FIELD_D20_FLAG_8000 0x8000
+#define D_801E954C_FLAG_01 0x01
+#define D_801E954C_FLAG_10 0x10
+#define D_801E954C_FLAG_20 0x20
+
+typedef struct {
+    /** 0x00 */ u8 pad00[46];
+    /** 0x2E */ u16 unk2E[4];
+    /** 0x36 */ u8 pad36[3];
+    /** 0x39 */ u8 unk39;
+    /** 0x3A */ u8 pad3A;
+    /** 0x3B */ s8 unk3B;
+} func_801E62A8_arg0;
+
+typedef struct {
+    /** 0x00 */ u16 unk0;
+    /** 0x02 */ u16 unk2;
+    /** 0x04 */ u16 unk4;
+    /** 0x06 */ u16 unk6;
+    /** 0x08 */ u16 unk8;
+} func_801E8A08_entry;
+
+extern const func_801E8A08_entry D_801E954C[];
+extern const StatusEntry D_801E95A8[];
+
+void func_801E5D28(func_801E62A8_arg0 *, s32, s32, s32);
+void *func_801E69E4(void *, void *, void *, s32, s32, s32);
+void *func_801E8CE4(func_801E62A8_arg0 *, void *, void *);
+
+static s32 func_801E5800(s32 a0);
+static u8 *func_801E5848(s32 index);
+static void func_801E61B0(func_801E62A8_arg0 *arg0, s32 arg1, s32 arg2);
+static void func_801E6254(func_801E62A8_arg0 *arg0);
+static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3);
+static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, const u8 arg4[sizeof(BattleCharData)]);
+static void *func_801E9118(func_801E62A8_arg0 *a0, void *a1, void *a2);
 
 /** @brief Look up value from g_menuEasingTable table by dividing input by 64. */
-u16 func_801E5800(s32 a0) {
+static s32 func_801E5800(s32 a0) {
     return g_menuEasingTable[a0 / 64];
 }
 
@@ -34,11 +77,11 @@ u8 func_801E582C(s32 index) {
  * @param index Status entry index.
  * @return Computed address.
  */
-s32 func_801E5848(s32 index) {
-    MenustsStatusEntry *entry = D_801E9964;
+static u8 *func_801E5848(s32 index) {
+    const MenustsStatusEntry *entry = D_801E9964;
     u8 *coordBase = D_801E99AC;
     entry += index;
-    return (s32)coordBase + entry->xOff;
+    return coordBase + entry->xOff;
 }
 
 /**
@@ -82,9 +125,30 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E5928);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E5D28);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E61B0);
+static void func_801E61B0(func_801E62A8_arg0 *arg0, s32 arg1, s32 arg2) {
+    s32 offset = func_801E5800(ONE - arg0->unk2E[3]) * 384 / ONE;
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E6254);
+    g_gameState.mainData.fieldD20 ^= FIELD_D20_FLAG_8000;
+    func_801E5D28(arg0, arg1, arg2, -offset);
+    g_gameState.mainData.fieldD20 ^= FIELD_D20_FLAG_8000;
+}
+
+static void func_801E6254(func_801E62A8_arg0 *arg0) {
+    s32 i;
+    s32 value;
+    s32 clamped;
+
+    for (i = 0; i < 4; i++) {
+        value = arg0->unk2E[i];
+        if (arg0->unk39 == i) {
+            value += 170;
+        } else {
+            value = 0;
+        }
+        clamped = CLAMP(value, 0, ONE);
+        arg0->unk2E[i] = clamped;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E62A8);
 
@@ -116,13 +180,68 @@ void func_801E6994(s32 a0, s32 a1, s16 a2, s16 a3) {
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E69E4);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E6B84);
+static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 rowX = arg3 + 26;
+    s32 rowY = arg4 + 9;
+    s32 i;
+
+    for (i = 0; i < GF_COUNT; i++) {
+        arg2 = func_801E69E4(arg0, arg1, arg2, rowX, rowY, i);
+    }
+    cfg->iconType = ICON_GF;
+    cfg->windowBackgroundRect.w = 336;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.h = 119;
+    return DrawMenuWindow(arg1, arg2, arg5, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E6C68);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E6EA0);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E709C);
+static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u8 text[16];
+    const StatusEntry *entry = D_801E95A8;
+    s32 i = 0;
+    s32 digitBase = g_numberFormat.digits[0];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    u8 *suffix = func_801F6AFC(20);
+    s32 drawn = 0;
+
+    while (1) {
+        if (entry->statusId == INVALID_ID) {
+            break;
+        }
+        if (D_801E9EE4.atkElements & (1 << i)) {
+            arg1 = drawIcon(arg0, arg1, entry->statusId, arg2 + 10, arg3 + 14, g_menuTint[MENU_TINT_NORMAL]);
+            intToDecStringShort(D_801E9EE4.atkElementPercent, text, digitBase);
+            replaceLeadingZeros(&text[2], 2, digitBase, *getMenuString(11));
+            arg1 = func_8002C56C(arg0, arg1, arg2 + 90, arg3 + 18, &text[2], DIALOG_COLOR_WHITE);
+            arg1 = func_8002C56C(arg0, arg1, arg2 + 114, arg3 + 19, suffix, DIALOG_COLOR_WHITE);
+            drawn = 1;
+            break;
+        }
+        i++;
+        entry++;
+    }
+    if (drawn) {
+        if (GetGameVersion() == VERSION_SPAIN) {
+            cfg->iconType = ICON_TITLE_ELEMENTAL_ATTACK_ES;
+        } else {
+            cfg->iconType = ICON_TITLE_ELEMENTAL_ATTACK;
+        }
+        cfg->iconSubType = 0;
+        cfg->windowBackgroundRect.x = arg2;
+        cfg->windowBackgroundRect.y = arg3;
+        cfg->windowBackgroundRect.w = 130;
+        cfg->windowBackgroundRect.h = 40;
+        arg1 = DrawMenuWindow(arg0, arg1, arg4, g_menuTint[MENU_TINT_NORMAL]);
+    }
+    return arg1;
+}
 
 /** @brief Build status bitfield from character data flags. */
 s32 func_801E7278(BattleCharData *cd) {
@@ -231,7 +350,23 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7B20);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7D04);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E811C);
+static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 textX;
+    s32 textY;
+
+    arg2 += 24;
+    arg3 += 187;
+    textX = arg2 + 26;
+    textY = arg3 + 9;
+    arg1 = func_801F0FEC(arg0, arg1, textX, textY, func_801E5848(8), DIALOG_COLOR_WHITE);
+    g_menuDisplayCfg.iconType = ICON_SPECIAL;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = arg2;
+    g_menuDisplayCfg.windowBackgroundRect.w = 158;
+    g_menuDisplayCfg.windowBackgroundRect.y = arg3;
+    g_menuDisplayCfg.windowBackgroundRect.h = 28;
+    return arg1;
+}
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E81B8);
 
@@ -324,7 +459,37 @@ void func_801E8990(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6, s32 arg7)
     DrawMenuWindow(a2, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E8A08);
+static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, const u8 arg4[sizeof(BattleCharData)]) {
+    const func_801E8A08_entry *entry = D_801E954C;
+    s32 clut = DIALOG_COLOR_WHITE;
+    s32 x;
+    u32 y;
+    s32 xy;
+    s32 value;
+
+    while (1) {
+        if (entry->unk4 == 0xFFFF) {
+            return arg1;
+        }
+        x = arg2 + entry->unk6;
+        y = arg3 + entry->unk8;
+        arg1 = drawIconClut(arg0, arg1, entry->unk0, x, y, g_menuTint[MENU_TINT_NORMAL], clut == 0 ? 448 : 128);
+        x += 56;
+        xy = (y << 16) | (x & 0xFFFF);
+        value = arg4[entry->unk4];
+        if (entry->unk2 & D_801E954C_FLAG_10) {
+            value = func_801F7BAC(value);
+        }
+        if (entry->unk2 & D_801E954C_FLAG_20) {
+            value = func_801F7BE4(value);
+        }
+        arg1 = drawNumber(arg0, arg1, xy, value, g_menuTint[MENU_TINT_NORMAL], clut);
+        if (entry->unk2 & D_801E954C_FLAG_01) {
+            arg1 = func_8002C56C(arg0, arg1, x, y + 2, func_801F6AFC(20), clut);
+        }
+        entry++;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E8BAC);
 
@@ -341,12 +506,11 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E8CE4);
  * @param a1 First render parameter.
  * @param a2 Second render parameter (may be replaced by func_801F6FE4 result).
  */
-void func_801E9118(u8 *a0, s32 a1, s32 a2) {
-    s8 val = *(s8 *)(a0 + 0x3B);
-    if (val >= 0) {
-        a2 = func_801F6FE4(a1, a2, 1, 0x1000);
+static void *func_801E9118(func_801E62A8_arg0 *a0, void *a1, void *a2) {
+    if (a0->unk3B >= 0) {
+        a2 = func_801F6FE4(a1, a2, 1, ONE);
     }
-    func_801E8CE4(a0, a1, a2);
+    return func_801E8CE4(a0, a1, a2);
 }
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E9178);
