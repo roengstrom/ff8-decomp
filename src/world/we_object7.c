@@ -343,7 +343,96 @@ s32 func_800B3ED0(SVECTOR *vecs1, SVECTOR *vecs2) {
     return 1;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3FD4);
+void func_800B3FD4(Slot *slot, u8 mode) {
+    VECTOR pos;
+    VECTOR *p;
+    SlotEntry *e;
+    s32 i;
+    u32 vehicleId;
+    s32 idx;
+    u32 cmd;
+    s32 range;
+    u8 c;
+    for (i = 0; i < D_800C5B50; i++) {
+        e = &D_800DBFB8[i];
+        vehicleId = ConvertModelIdToVehicleId(e->marker);
+        idx = -1;
+        if (vehicleId < 10 || vehicleId == 128) {
+            idx = D_800C971C != 0;
+        } else if (vehicleId == VEHICLE_RAGNAROK) {
+            idx = 2;
+        } else if (vehicleId == VEHICLE_CHOCOBO) {
+            idx = D_800C971C != 0;
+        } else if (vehicleId == VEHICLE_BALAMB_GARDEN) {
+            idx = 3;
+        } else if (i == D_800C5C28) {
+            idx = D_800C971C ? 5 : 4;
+        }
+        if (idx >= 0) {
+            p = &pos;
+            p->vx = e->position.vx;
+            p->vy = -e->position.vz;
+            p->vz = e->position.vy;
+            slot->tracks[idx].trans_x = pos.vx;
+            slot->tracks[idx].trans_z = pos.vy;
+            slot->tracks[idx].trans_y = pos.vz;
+            slot->tracks[idx].rot_y = e->vec.vy;
+        }
+    }
+    cmd = D_800C4D38;
+    idx = -1;
+    if (cmd < 10 || cmd == 128) {
+        idx = D_800C971C != 0;
+    } else if (cmd == 50) {
+        idx = 2;
+    } else if (cmd == 49) {
+        idx = D_800C971C != 0;
+    } else if (cmd == 48) {
+        idx = 3;
+    } else if ((cmd >= 32 && cmd <= 40) || cmd == 132) {
+        idx = D_800C971C ? 5 : 4;
+    }
+    if (idx >= 0) {
+        slot->tracks[idx].trans_x = D_800C9868.vx;
+        slot->tracks[idx].trans_z = D_800C9868.vy;
+        slot->tracks[idx].trans_y = D_800C9868.vz;
+        slot->tracks[idx].rot_y = D_800C9770[1].vy;
+    }
+    slot->unk60 = D_800D2390.tail.vy;
+    if (
+        (D_800C4D38 >= 0 && D_800C4D38 < 10)
+        || D_800C4D38 == 128
+        || (D_800C4D38 >= 16 && D_800C4D38 <= 22)
+        || (D_800C4D38 >= 64 && D_800C4D38 <= 66)
+        || D_800C4D38 == 49
+        || (D_800C4D38 >= 32 && D_800C4D38 <= 40)
+        || D_800C4D38 == 132
+        || D_800C4D38 == 50
+        || D_800C4D38 == 48
+    ) {
+        ((u8 *)&slot->unk6C)[0] = D_800C4D3C;
+    }
+    ((u8 *)&slot->unk6C)[2] = D_800C4D28 == MAP_DISPLAY_FULL ? MAP_DISPLAY_OFF : D_800C4D28;
+    c = D_800C4D38;
+    slot->scene.param.battle.sceneLow = 0xFF;
+    slot->scene.param.battle.sceneHigh = 0xFF;
+    slot->scene.vehicle = c;
+    if (mode == 1) {
+        range = D_800C4D38 >= 32 && D_800C4D38 <= 40;
+        if (range || D_800C4D38 == 132) {
+            if (D_800C971C != 0) {
+                if (range || D_800C4D38 == 132) {
+                    slot->unk63 = -1;
+                }
+            } else {
+                if (range || D_800C4D38 == 132) {
+                    slot->unk62 = -1;
+                }
+            }
+        }
+    }
+    g_gameState.locationId = D_800D228C[func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B438C);
 
