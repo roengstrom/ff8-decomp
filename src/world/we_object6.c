@@ -2652,4 +2652,42 @@ static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B2F5C);
+s32 func_800B2F5C(SVECTOR *vecs1, TrackEntry *te, SVECTOR *vecs2) {
+    MATRIX m;
+    SVECTOR vecsBuf[5];
+    SVECTOR rot;
+    SVECTOR tmp;
+    s32 i;
+    s32 x;
+    s32 z;
+    memset(&tmp, 0, sizeof(SVECTOR));
+    tmp.vy = te->unk18.vy;
+    rot = tmp;
+    RotMatrix(&rot, &m);
+    gte_SetRotMatrix(&m);
+    x = te->screen.vx;
+    z = te->screen.vz;
+    gte_ldtr(x, 0, z);
+    vecsBuf[0].vx = 0;
+    vecsBuf[0].vy = 0;
+    vecsBuf[0].vz = 0;
+    gte_ldv0(&vecsBuf[0]);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(&vecsBuf[0]);
+    for (i = 0; i < 4; i++) {
+        gte_ldv0(&vecs2[i]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stsv(&vecsBuf[i + 1]);
+    }
+    for (i = 0; i < 5; i++) {
+        if (func_800B3ED0(&vecsBuf[1], &vecs1[i]) != 0) {
+            return 1;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        if (func_800B3ED0(&vecs1[1], &vecsBuf[i]) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
