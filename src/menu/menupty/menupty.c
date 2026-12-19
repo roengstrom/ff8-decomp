@@ -25,15 +25,15 @@ typedef struct {
 } func_801E90D0_arg0;
 
 static u8 *func_801E5954(s32 a0);
-static void *func_801E6948(const func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801E69F4(const func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-static void *func_801E6AA0(const func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, const CharMenuInfo *arg4);
+static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuInfo *arg4);
 static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4);
-static void *func_801E72BC(const func_801E7318_arg0 *a0, void *a1, void *a2);
-static void *func_801E8BF4(const func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-static void *func_801E8C8C(const func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801E9074(const func_801E90D0_arg0 *a0, void *a1, void *a2);
+static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2);
+static void *func_801E8BF4(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E8C8C(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E9074(func_801E90D0_arg0 *a0, void *a1, void *a2);
 static u16 func_801E92B8(void);
 
 static const s16 D_801E9528[4];
@@ -118,7 +118,7 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5F94);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6898);
 
-static void *func_801E6948(const func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
     arg2 = func_801F0FEC(arg1, arg2, arg3 + 40, arg4 + 38, arg0->unk20, DIALOG_COLOR_WHITE);
@@ -131,7 +131,7 @@ static void *func_801E6948(const func_801E7318_arg0 *arg0, void *arg1, void *arg
     return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-static void *func_801E69F4(const func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 chr = arg0->unk44[arg5];
 
     if (chr == PARTY_SLOT_EMPTY) {
@@ -140,7 +140,7 @@ static void *func_801E69F4(const func_801E7318_arg0 *arg0, void *arg1, void *arg
     return func_801F64A4(arg1, arg2, arg3 - 32, arg4 + (arg5 * 50 - 49), &g_gameState.chars[chr], &g_charMenuInfo[chr], 0);
 }
 
-static void *func_801E6AA0(const func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 i;
 
@@ -179,7 +179,7 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6D34);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6DDC);
 
-static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, const CharMenuInfo *arg4) {
+static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuInfo *arg4) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     u32 tint = g_menuTint[MENU_TINT_NORMAL];
     s32 i;
@@ -246,7 +246,7 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E71A0);
  * @param a1 X position
  * @param a2 Y position
  */
-static void *func_801E72BC(const func_801E7318_arg0 *a0, void *a1, void *a2) {
+static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2) {
     u8 *result = func_801E5954(7);
 
     return func_801F4274(a1, a2, result, 192, 107, ONE);
@@ -435,7 +435,7 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8A10);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8AEC);
 
-static void *func_801E8BF4(const func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+static void *func_801E8BF4(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 chr = arg0->unk3B[arg5];
 
     if (chr == PARTY_SLOT_EMPTY) {
@@ -444,7 +444,7 @@ static void *func_801E8BF4(const func_801E90D0_arg0 *arg0, void *arg1, void *arg
     return MenuDrawPortrait(chr, arg1, arg2, arg3 + 10 + (arg5 % 4) * 38, arg4 + 10 + (arg5 / 4) * 55, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-static void *func_801E8C8C(const func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E8C8C(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 i;
 
@@ -476,7 +476,7 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8E00);
  * @param a1 X position
  * @param a2 Y position
  */
-static void *func_801E9074(const func_801E90D0_arg0 *a0, void *a1, void *a2) {
+static void *func_801E9074(func_801E90D0_arg0 *a0, void *a1, void *a2) {
     u8 *result = func_801E5954(8);
     return func_801F4274(a1, a2, result, 192, 107, ONE);
 }
