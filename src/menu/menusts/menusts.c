@@ -51,7 +51,7 @@ static void func_801E6254(func_801E62A8_arg0 *arg0);
 static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3);
-static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, const u8 arg4[sizeof(BattleCharData)]);
+static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, const u8 *arg4);
 static void *func_801E9118(func_801E62A8_arg0 *a0, void *a1, void *a2);
 
 /** @brief Look up value from g_menuEasingTable table by dividing input by 64. */
@@ -459,7 +459,7 @@ void func_801E8990(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6, s32 arg7)
     DrawMenuWindow(a2, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, const u8 arg4[sizeof(BattleCharData)]) {
+static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, const u8 *arg4) {
     const func_801E8A08_entry *entry = D_801E954C;
     s32 clut = DIALOG_COLOR_WHITE;
     s32 x;
