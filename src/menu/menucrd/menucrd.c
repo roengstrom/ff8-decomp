@@ -28,8 +28,7 @@ typedef struct {
     /* 0x2D */ u8 pad2D;
     /* 0x2E */ s16 card;            /**< Card under the cursor. */
     /* 0x30 */ s16 intensity;       /**< Menu color intensity. */
-    /* 0x32 */ u16 groupCounts[4];  /**< Card copies owned per level group: 1-5, 6-7, 8-9, 10. */
-    /* 0x3A */ u16 totalCount;      /**< Card copies owned in all. */
+    /* 0x32 */ u16 groupCounts[5];  /**< Card copies owned per level group (1-5, 6-7, 8-9, 10), then in all. */
     /* 0x3C */ u8 pad3C[6];
     /* 0x42 */ u8 unk42;
 } CardMenuState;
@@ -44,6 +43,7 @@ extern SpriteTable g_currentPageCardTable;
 static u8 *GetCardMenuLabel(s32 id);
 static void UpdateCardPictureLoad(CardMenuState *state);
 static void RequestCardPictures(s32 page);
+static void CountOwnedCardsByType(CardMenuState *state);
 void func_801E5ABC(CardMenuState *state);
 void *func_801E5F7C(void *, void *, s32, s32, s32);
 void *DrawCardPicture(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
@@ -115,70 +115,55 @@ u8 *GetCardHelpText(s32 cardId) {
 }
 
 /**
- * @brief Count the card copies owned, per level group and in all.
- *
- * Adds up GetCardCount over cards 0-54 (levels 1-5), 55-76 (levels 6-7),
- * 77-98 (levels 8-9) and 99-109 (level 10), skipping cards it reports
- * as zero or negative.
+ * @brief Count number of owned cards by type and total and store it in the menu state 
  *
  * @param state Card menu state.
  */
-void func_801E5980(CardMenuState *state) {
-    s32 sum = 0;
-    s32 i = sum;
-    s32 cardIdx = i;
+static void CountOwnedCardsByType(CardMenuState *state) {
+    s32 total;
+    s32 i;
+    s32 card;
     s32 count;
 
     state->groupCounts[0] = 0;
     state->groupCounts[1] = 0;
     state->groupCounts[2] = 0;
     state->groupCounts[3] = 0;
-    state->totalCount = 0;
-
-    do {
-        count = GetCardCount(cardIdx);
+    state->groupCounts[4] = 0;
+    total = 0;
+    // monster cards
+    for (i = 0, card = 0; i < 55; i++, card++) {
+        count = GetCardCount(card);
         if (count > 0) {
-            sum += count;
+            total += count;
             state->groupCounts[0] += count;
         }
-        i++;
-        cardIdx++;
-    } while (i < 55);
-
-    i = 0;
-    do {
-        count = GetCardCount(cardIdx);
+    }
+    // boss cards
+    for (i = 0; i < 22; i++, card++) {
+        count = GetCardCount(card);
         if (count > 0) {
-            sum += count;
+            total += count;
             state->groupCounts[1] += count;
         }
-        i++;
-        cardIdx++;
-    } while (i < 22);
-
-    i = 0;
-    do {
-        count = GetCardCount(cardIdx);
+    }
+    // gf cards
+    for (i = 0; i < 22; i++, card++) {
+        count = GetCardCount(card);
         if (count > 0) {
-            sum += count;
+            total += count;
             state->groupCounts[2] += count;
         }
-        i++;
-        cardIdx++;
-    } while (i < 22);
-
-    i = 0;
-    do {
-        count = GetCardCount(cardIdx);
+    }
+    // player cards
+    for (i = 0; i < 11; i++, card++) {
+        count = GetCardCount(card);
         if (count > 0) {
-            sum += count;
+            total += count;
             state->groupCounts[3] += count;
         }
-        i++;
-        cardIdx++;
-    } while (i < 11);
-
-    state->totalCount = sum;
+    }
+    state->groupCounts[4] = total;
 }
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5ABC);
@@ -392,7 +377,7 @@ void func_801E6AA8(void) {
         state->unk42 = 1;
         state->intensity = 0;
         g_currentCardPageImageFile = -1;
-        func_801E5980(state);
+        CountOwnedCardsByType(state);
         RequestCardPictures(0);
         func_801E5F4C(state);
     }
