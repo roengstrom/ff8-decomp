@@ -93,29 +93,25 @@ void SetHandPointerToCardIdx(s32 isActive, s32 pointAtCardIdx) {
 }
 
 /**
- * @brief Look up the menu text for card @p a0's level group.
+ * @brief Returns the helptext for a card id
  *
- * Picks entry 9 of menu text category 0xD for cards 0-54 (levels 1-5),
- * 10 for 55-76 (levels 6-7), 11 for 77-98 (levels 8-9) and 12 for the rest
- * (level 10).
- *
- * @param a0 Card ID.
- * @return The text, or NULL when GetCardCount returns a negative value for the card.
+ * @param cardId Card ID.
+ * @return The help text for a card, NULL if the player doesn't own any cards of the card type
  */
-u8 *func_801E591C(s32 a0) {
-    if (GetCardCount(a0) < 0) {
+u8 *GetCardHelpText(s32 cardId) {
+    if (GetCardCount(cardId) < 0) {
         return NULL;
     }
-    if (a0 < 0x37) {
-        return GetCardMenuLabel(9);
+    if (cardId < 55) {
+        return GetCardMenuLabel(CARD_TEXT_LEVEL_MONSTER_CARD);
     }
-    if (a0 < 0x4D) {
-        return GetCardMenuLabel(0xA);
+    if (cardId < 77) {
+        return GetCardMenuLabel(CARD_TEXT_LEVEL_BOSS_CARD);
     }
-    if (a0 < 0x63) {
-        return GetCardMenuLabel(0xB);
+    if (cardId < 99) {
+        return GetCardMenuLabel(CARD_TEXT_LEVEL_GF_CARD);
     }
-    return GetCardMenuLabel(0xC);
+    return GetCardMenuLabel(CARD_TEXT_LEVEL_PLAYER_CARD);
 }
 
 /**
