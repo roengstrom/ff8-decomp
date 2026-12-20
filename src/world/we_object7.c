@@ -14,11 +14,154 @@
 
 extern s32 D_800DCAD8;
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B310C);
+s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
+    SVECTOR vecBuf1;
+    VECTOR vecBuf2;
+    MATRIX matBuf;
+    SVECTOR vecsBuf[4];
+    SVECTOR vecBuf3;
+    SVECTOR vecBuf4;
+    s32 i;
+    s32 x;
+    s32 z;
+    s32 mult;
+    mult = arg1 * arg1;
+    memset(&vecBuf4, 0, sizeof(SVECTOR));
+    vecBuf4.vy = slot->vec.vy;
+    vecBuf3 = vecBuf4;
+    vecBuf3.vy += func_800BC5E0(slot->marker);
+    RotMatrix(&vecBuf3, &matBuf);
+    gte_SetRotMatrix(&matBuf);
+    x = slot->unk1C.vx;
+    z = slot->unk1C.vz;
+    gte_ldtr(x, 0, z);
+    for (i = 0; i < 4; i++) {
+        gte_ldv0(&vecs[i]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stsv(&vecsBuf[i]);
+        vecBuf1.vx = (&vecsBuf[i])->vx - vec->vx;
+        vecBuf1.vy = (&vecsBuf[i])->vy - vec->vy;
+        vecBuf1.vz = (&vecsBuf[i])->vz - vec->vz;
+        vecBuf1.vy = 0;
+        gte_ldsv(&vecBuf1);
+        gte_SQR(0);
+        gte_stlvnl(&vecBuf2);
+        if (mult >= vecBuf2.vx + vecBuf2.vz) {
+            return 1;
+        }
+    }
+    vecBuf4.vx = slot->unk1C.vx - vec->vx;
+    vecBuf4.vy = slot->unk1C.vy - vec->vy;
+    vecBuf4.vz = slot->unk1C.vz - vec->vz;
+    func_800BE578(&vecBuf4, &vecBuf3);
+    RotMatrix(&vecBuf3, &matBuf);
+    gte_SetRotMatrix(&matBuf);
+    x = vec->vx;
+    z = vec->vz;
+    gte_ldtr(x, 0, z);
+    vecBuf4.vx = 0;
+    vecBuf4.vy = 0;
+    vecBuf4.vz = arg1;
+    gte_ldv0(&vecBuf4);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(&vecBuf4);
+    return func_800B3ED0(&vecsBuf[0], &vecBuf4) != 0;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B33D8);
+s32 func_800B33D8(SVECTOR *vec, s16 arg1, TrackEntry *te, SVECTOR *vecs) {
+    SVECTOR vecBuf1;
+    VECTOR vecBuf2;
+    MATRIX matBuf;
+    SVECTOR vecsBuf[4];
+    SVECTOR vecBuf3;
+    SVECTOR vecBuf4;
+    s32 i;
+    s32 x;
+    s32 z;
+    s32 mult;
+    mult = arg1 * arg1;
+    memset(&vecBuf4, 0, sizeof(SVECTOR));
+    vecBuf4.vy = te->unk18.vy;
+    vecBuf3 = vecBuf4;
+    RotMatrix(&vecBuf3, &matBuf);
+    gte_SetRotMatrix(&matBuf);
+    x = te->screen.vx;
+    z = te->screen.vz;
+    gte_ldtr(x, 0, z);
+    for (i = 0; i < 4; i++) {
+        gte_ldv0(&vecs[i]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stsv(&vecsBuf[i]);
+        vecBuf1.vx = (&vecsBuf[i])->vx - vec->vx;
+        vecBuf1.vy = (&vecsBuf[i])->vy - vec->vy;
+        vecBuf1.vz = (&vecsBuf[i])->vz - vec->vz;
+        vecBuf1.vy = 0;
+        gte_ldsv(&vecBuf1);
+        gte_SQR(0);
+        gte_stlvnl(&vecBuf2);
+        if (mult >= vecBuf2.vx + vecBuf2.vz) {
+            return 1;
+        }
+    }
+    vecBuf4.vx = te->screen.vx - vec->vx;
+    vecBuf4.vy = te->screen.vy - vec->vy;
+    vecBuf4.vz = te->screen.vz - vec->vz;
+    func_800BE578(&vecBuf4, &vecBuf3);
+    RotMatrix(&vecBuf3, &matBuf);
+    gte_SetRotMatrix(&matBuf);
+    x = vec->vx;
+    z = vec->vz;
+    gte_ldtr(x, 0, z);
+    vecBuf4.vx = 0;
+    vecBuf4.vy = 0;
+    vecBuf4.vz = arg1;
+    gte_ldv0(&vecBuf4);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(&vecBuf4);
+    return func_800B3ED0(vecsBuf, &vecBuf4) != 0;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B368C);
+s32 func_800B368C(SVECTOR *vecs, SlotEntry *slot, s16 arg2) {
+    SVECTOR vecBuf1;
+    VECTOR vecBuf2;
+    SVECTOR vecBuf3;
+    SVECTOR vecBuf4;
+    MATRIX matBuf;
+    s32 i;
+    s32 x;
+    s32 z;
+    s32 mult;
+    mult = arg2 * arg2;
+    for (i = 0; i < 5; i++) {
+        vecBuf1.vx = vecs[i].vx - slot->unk1C.vx;
+        vecBuf1.vy = vecs[i].vy - slot->unk1C.vy;
+        vecBuf1.vz = vecs[i].vz - slot->unk1C.vz;
+        vecBuf1.vy = 0;
+        gte_ldsv(&vecBuf1);
+        gte_SQR(0);
+        gte_stlvnl(&vecBuf2);
+        if (mult >= vecBuf2.vx + vecBuf2.vz) {
+            return 1;
+        }
+    }
+    vecBuf4.vx = vecs[0].vx - slot->unk1C.vx;
+    vecBuf4.vy = vecs[0].vy - slot->unk1C.vy;
+    vecBuf4.vz = vecs[0].vz - slot->unk1C.vz;
+    vecBuf4.vy = 0;
+    func_800BE578(&vecBuf4, &vecBuf3);
+    RotMatrix(&vecBuf3, &matBuf);
+    gte_SetRotMatrix(&matBuf);
+    x = slot->unk1C.vx;
+    z = slot->unk1C.vz;
+    gte_ldtr(x, 0, z);
+    vecBuf4.vx = 0;
+    vecBuf4.vy = 0;
+    vecBuf4.vz = arg2;
+    gte_ldv0(&vecBuf4);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(&vecBuf4);
+    return func_800B3ED0(&vecs[1], &vecBuf4) != 0;
+}
 
 /**
  * @brief Update screen-space projection and chained-target pitch/yaw for
@@ -75,11 +218,221 @@ void func_800B3868(ActorRecord *obj) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3AB8);
+s32 func_800B3AB8(ActorRecord *ar, s32 arg1) {
+    SVECTOR vecs1[4];
+    WorldSpriteRec rec;
+    SVECTOR vecs2[5];
+    SVECTOR vec1;
+    SVECTOR vec2;
+    VECTOR vec3;
+    SVECTOR vec4;
+    SVECTOR vec5;
+    SVECTOR vec6;
+    SVECTOR vec7;
+    VECTOR vec8;
+    SVECTOR vec9;
+    TrackEntry *te;
+    SVECTOR *sprCell;
+    WorldSpriteRec *recPtr1;
+    WorldSpriteRec *recPtr2;
+    SVECTOR *vecPtr1;
+    SVECTOR *vecPtr2;
+    SVECTOR *vecPtr3;
+    SVECTOR *vecPtr4;
+    s32 result;
+    s32 tileId;
+    s16 size;
+    s32 idx;
+    s32 i;
+    s32 val1;
+    s16 val2;
+    result = 0;
+    memset(&vec1, 0, sizeof(SVECTOR));
+    memset(&vec2, 0, sizeof(SVECTOR));
+    recPtr1 = &rec;
+    if (
+        D_800D23D8.header[0] - 1 < 2U
+        || D_800D23D8.header[0] == 13
+        || D_800C4D20 == 0
+        || D_800C4D38 - 16 < 7
+    ) {
+        return 0;
+    }
+    vec3.vx = D_800C9868.vx;
+    vec3.vy = D_800C9868.vz;
+    vec3.vz = -D_800C9868.vy;
+    vecPtr1 = &vec4;
+    vecPtr3 = &vec5;
+    memset(vecPtr1, 0, sizeof(SVECTOR));
+    memset(vecPtr3, 0, sizeof(SVECTOR));
+    recPtr2 = recPtr1;
+    vecPtr2 = vecPtr1;
+    vecPtr4 = vecPtr3;
+    if (D_800C4D38 != 50) {
+        size = 64;
+        if (D_800C4D38 != 48 && D_800C4D38 - 32 >= 9 && D_800C4D38 != 132) {
+            size = 32;
+        }
+    } else {
+        size = 256;
+    }
+    func_800A4420(recPtr2, vecPtr2, vecPtr4, size);
+    func_800B5974(ConvertVehicleIdToModelId(D_800C4D38), NULL, &vec9.vx, arg1);
+    tileId = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    for (i = 0; i < 5; i++) {
+        func_800AC9F4(&vec7, tileId, recPtr1->sprite[i].cellId);
+        sprCell = &recPtr1->sprite[i].cell;
+        (&vecs2[i])->vx = sprCell->vx + vec7.vx;
+        (&vecs2[i])->vy = sprCell->vy + vec7.vy;
+        (&vecs2[i])->vz = sprCell->vz + vec7.vz;
+    }
+    te = ar->entries;
+    for (i = 0; i < ar->count; i++, te++) {
+        if (te->targetIdx == 0 || te->unk30 == 0) {
+            continue;
+        }
+        idx = i != 0 && i != 4;
+        val1 = D_800C5984[D_800D23D8.unk2[ar - D_800DD6A8]][idx];
+        if (!func_800B5ADC(val1, vecs1, &vec9.vy, arg1)) {
+            continue;
+        }
+        val2 = te[te->targetIdx].screen.vy;
+        if (te[te->targetIdx].screen.vy > te->screen.vy) {
+            val2 = te->screen.vy;
+        }
+        if (recPtr1->sprite[0].pos.vy < val2 - vec9.vy - arg1) {
+            continue;
+        }
+        vec6.vx = vecs2[0].vx - te->screen.vx;
+        vec6.vy = vecs2[0].vy - te->screen.vy;
+        vec6.vz = vecs2[0].vz - te->screen.vz;
+        gte_ldsv(&vec6);
+        gte_SQR(0);
+        gte_stlvnl(&vec8);
+        if (vec8.vx + vec8.vz > 0x3FFFFF) {
+            continue;
+        }
+        if (func_800B2F5C(vecs2, te, vecs1)) {
+            result = D_800C5B50;
+            break;
+        }
+    }
+    return result;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3ED0);
+s32 func_800B3ED0(SVECTOR *vecs1, SVECTOR *vecs2) {
+    VECTOR vec1;
+    VECTOR vec2;
+    VECTOR vec3;
+    s32 i;
+    vec2.vy = 0;
+    vec1.vy = 0;
+    for (i = 0; i < 4; i++) {
+        vec1.vx = vecs1[(i + 1) % 4].vx - vecs1[i].vx;
+        vec1.vz = vecs1[(i + 1) % 4].vz - vecs1[i].vz;
+        vec2.vx = vecs2->vx - vecs1[i].vx;
+        vec2.vz = vecs2->vz - vecs1[i].vz;
+        gte_ldopv1(&vec2);
+        gte_ldopv2(&vec1);
+        gte_op0();
+        gte_stlvnl(&vec3);
+        if (vec3.vy > 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B3FD4);
+void func_800B3FD4(Slot *slot, u8 mode) {
+    VECTOR pos;
+    VECTOR *p;
+    SlotEntry *e;
+    s32 i;
+    u32 vehicleId;
+    s32 idx;
+    u32 cmd;
+    s32 range;
+    u8 c;
+    for (i = 0; i < D_800C5B50; i++) {
+        e = &D_800DBFB8[i];
+        vehicleId = ConvertModelIdToVehicleId(e->marker);
+        idx = -1;
+        if (vehicleId < 10 || vehicleId == 128) {
+            idx = D_800C971C != 0;
+        } else if (vehicleId == VEHICLE_RAGNAROK) {
+            idx = 2;
+        } else if (vehicleId == VEHICLE_CHOCOBO) {
+            idx = D_800C971C != 0;
+        } else if (vehicleId == VEHICLE_BALAMB_GARDEN) {
+            idx = 3;
+        } else if (i == D_800C5C28) {
+            idx = D_800C971C ? 5 : 4;
+        }
+        if (idx >= 0) {
+            p = &pos;
+            p->vx = e->position.vx;
+            p->vy = -e->position.vz;
+            p->vz = e->position.vy;
+            slot->tracks[idx].trans_x = pos.vx;
+            slot->tracks[idx].trans_z = pos.vy;
+            slot->tracks[idx].trans_y = pos.vz;
+            slot->tracks[idx].rot_y = e->vec.vy;
+        }
+    }
+    cmd = D_800C4D38;
+    idx = -1;
+    if (cmd < 10 || cmd == 128) {
+        idx = D_800C971C != 0;
+    } else if (cmd == 50) {
+        idx = 2;
+    } else if (cmd == 49) {
+        idx = D_800C971C != 0;
+    } else if (cmd == 48) {
+        idx = 3;
+    } else if ((cmd >= 32 && cmd <= 40) || cmd == 132) {
+        idx = D_800C971C ? 5 : 4;
+    }
+    if (idx >= 0) {
+        slot->tracks[idx].trans_x = D_800C9868.vx;
+        slot->tracks[idx].trans_z = D_800C9868.vy;
+        slot->tracks[idx].trans_y = D_800C9868.vz;
+        slot->tracks[idx].rot_y = D_800C9770[1].vy;
+    }
+    slot->unk60 = D_800D2390.tail.vy;
+    if (
+        (D_800C4D38 >= 0 && D_800C4D38 < 10)
+        || D_800C4D38 == 128
+        || (D_800C4D38 >= 16 && D_800C4D38 <= 22)
+        || (D_800C4D38 >= 64 && D_800C4D38 <= 66)
+        || D_800C4D38 == 49
+        || (D_800C4D38 >= 32 && D_800C4D38 <= 40)
+        || D_800C4D38 == 132
+        || D_800C4D38 == 50
+        || D_800C4D38 == 48
+    ) {
+        ((u8 *)&slot->unk6C)[0] = D_800C4D3C;
+    }
+    ((u8 *)&slot->unk6C)[2] = D_800C4D28 == MAP_DISPLAY_FULL ? MAP_DISPLAY_OFF : D_800C4D28;
+    c = D_800C4D38;
+    slot->scene.param.battle.sceneLow = 0xFF;
+    slot->scene.param.battle.sceneHigh = 0xFF;
+    slot->scene.vehicle = c;
+    if (mode == 1) {
+        range = D_800C4D38 >= 32 && D_800C4D38 <= 40;
+        if (range || D_800C4D38 == 132) {
+            if (D_800C971C != 0) {
+                if (range || D_800C4D38 == 132) {
+                    slot->unk63 = -1;
+                }
+            } else {
+                if (range || D_800C4D38 == 132) {
+                    slot->unk62 = -1;
+                }
+            }
+        }
+    }
+    g_gameState.locationId = D_800D228C[func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B438C);
 
