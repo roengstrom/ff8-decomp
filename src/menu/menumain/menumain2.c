@@ -477,12 +477,19 @@ void func_801F0A04(s32 a0, s32 a1, s32 a2) {
     func_801F09C4(a0, D_801FAAE0, a1, a2);
 }
 
-/** @brief Render text, normal if a0 is nonzero, blinking otherwise. */
-void func_801F0A34(s32 a0, s32 a1, s32 a2, s32 a3) {
-    if (a0) {
-        func_801F0994(a1, a2, a3);
+/**
+ * @brief Draw the hand pointer at a given position
+ *
+ * @param isActive Non-zero draws a steady hand. Zero makes it blink, the way a menu shows its hand while a submenu is open.
+ * @param layer Draw layer of the hand. It decides which windows the hand goes in front of and which it goes behind.
+ * @param x The screen X the hand points at.
+ * @param y The screen Y of the hand.
+ */
+void DrawMenuHandPointer(s32 isActive, s32 layer, s32 x, s32 y) {
+    if (isActive) {
+        func_801F0994(layer, x, y);
     } else {
-        func_801F0A04(a1, a2, a3);
+        func_801F0A04(layer, x, y);
     }
 }
 

@@ -24,7 +24,7 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5800);
 void func_801E58EC(u8 *a0, s32 a1) {
     s16 buf[36];
     func_801F5984(D_801E9528, buf, 4);
-    func_801F0A34(a1, 0, buf[a0[0x40]] + 0x32, 0xD);
+    DrawMenuHandPointer(a1, 0, buf[a0[0x40]] + 0x32, 0xD);
 }
 
 /** @brief Draw inner panel with section id 0x4 and clear flag. */
@@ -249,7 +249,7 @@ void func_801E7854(s32 a0, s32 a1) {
     s32 slot = a1;
     s32 v0 = func_801F0028();
     v0 = getBitRank(v0, slot);
-    func_801F0A34(ctx, 0, 0x36, v0 * 50 + 0x4C);
+    DrawMenuHandPointer(ctx, 0, 0x36, v0 * 50 + 0x4C);
 }
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E78BC);
@@ -265,7 +265,7 @@ void func_801E7990(s32 a0, u8 *a1) {
     u8 *party = a1;
     s16 buf[36];
     func_801F5984(D_801E9530, buf, 4);
-    func_801F0A34(ctx, 0, buf[party[0x2E]] + 0x32, 0xD);
+    DrawMenuHandPointer(ctx, 0, buf[party[0x2E]] + 0x32, 0xD);
 }
 
 /**

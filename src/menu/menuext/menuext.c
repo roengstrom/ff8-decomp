@@ -243,7 +243,7 @@ static void func_801E5CF8(s32 arg0, s32 arg1) {
     s32 row = arg1 % 11;
 
     row *= 13;
-    func_801F0A34(arg0, 0, 39, row + 65);
+    DrawMenuHandPointer(arg0, 0, 39, row + 65);
 }
 
 /**
@@ -252,7 +252,7 @@ static void func_801E5CF8(s32 arg0, s32 arg1) {
  * @param a1 Row index (multiplied by 13 and offset by 0x42 for Y position)
  */
 void func_801E5D60(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0x26, a1 * 13 + 0x42);
+    DrawMenuHandPointer(a0, 0, 0x26, a1 * 13 + 0x42);
 }
 
 /**
@@ -261,7 +261,7 @@ void func_801E5D60(s32 a0, s32 a1) {
  * @param a1 Row index (multiplied by 13 and offset by 0x42 for Y position)
  */
 void func_801E5D98(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xC8, a1 * 13 + 0x42);
+    DrawMenuHandPointer(a0, 0, 0xC8, a1 * 13 + 0x42);
 }
 
 /**
@@ -270,7 +270,7 @@ void func_801E5D98(s32 a0, s32 a1) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x43 for Y)
  */
 void func_801E5DD0(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
 static void func_801E5E20(ExtMenuCtx *arg0) {

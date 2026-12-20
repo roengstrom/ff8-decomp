@@ -152,13 +152,13 @@ static void func_801E587C(CfgContext *cfg) {
  * @brief Render a config option label at a grid position.
  *
  * Computes y-coordinate from @p a1 (row * 16 + 0x24) and renders
- * a string of width 0x30 at that position via func_801F0A34.
+ * a string of width 0x30 at that position via DrawMenuHandPointer.
  *
  * @param a0 Render context pointer.
  * @param a1 Row index (0-based).
  */
 static void func_801E58EC(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0x30, a1 * 16 + 0x24);
+    DrawMenuHandPointer(a0, 0, 0x30, a1 * 16 + 0x24);
 }
 
 /**
@@ -168,7 +168,7 @@ static void func_801E58EC(s32 a0, s32 a1) {
  * from g_menuEasingTable (indexed by a2 / 64), scaling it by 150/4096, and
  * adding 0x5A. Reads the y-offset from the D_801E7094 config entry table
  * at index a1 (byte at offset 3) and adds 0x2F. Then renders via
- * func_801F0A34.
+ * DrawMenuHandPointer.
  *
  * @param a0 Render context pointer.
  * @param a1 Config entry index.
@@ -177,7 +177,7 @@ static void func_801E58EC(s32 a0, s32 a1) {
 static void func_801E5918(s32 a0, s32 a1, s32 a2) {
     a2 = g_menuEasingTable[a2 / 64];
     a2 = a2 * 150 / 4096;
-    func_801F0A34(a0, 0, a2 + 0x5A, D_801E7094[a1].unk03 + 0x2F);
+    DrawMenuHandPointer(a0, 0, a2 + 0x5A, D_801E7094[a1].unk03 + 0x2F);
 }
 
 /** @brief Look up string @p a0 in menu text category 2. */

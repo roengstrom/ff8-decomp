@@ -380,7 +380,7 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
  * @brief Render magic entry with adjusted width based on character attribute.
  *
  * Computes width as 0xCA minus half of the byte at a0+0x5B, and Y position
- * as a2 * 13 + 0x78. Calls func_801F0A34 to render.
+ * as a2 * 13 + 0x78. Calls DrawMenuHandPointer to render.
  *
  * @param a0 Pointer to character data (byte at 0x5B used for width adjustment).
  * @param a1 X position parameter.
@@ -390,7 +390,7 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
  * @brief Render magic entry with adjusted width based on character attribute.
  *
  * Computes width as 0xCA minus half of the byte at a0+0x5B, and Y position
- * as a2 * 13 + 0x78. Calls func_801F0A34 to render.
+ * as a2 * 13 + 0x78. Calls DrawMenuHandPointer to render.
  *
  * @param a0 Pointer to character data (byte at 0x5B used for width adjustment).
  * @param a1 X position parameter.
@@ -402,7 +402,7 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6810);
  * @brief Render magic entry with adjusted width based on character attribute.
  *
  * Computes width as 0xCA minus half of the byte at a0+0x5B, and Y position
- * as a2 * 13 + 0x71. Calls func_801F0A34 to render.
+ * as a2 * 13 + 0x71. Calls DrawMenuHandPointer to render.
  *
  * @param a0 Pointer to character data (byte at 0x5B used for width adjustment).
  * @param a1 X position parameter.
@@ -416,7 +416,7 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6858);
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x43 for Y)
  */
 void func_801E68A0(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
 /**
@@ -425,7 +425,7 @@ void func_801E68A0(s32 a0, s32 a1) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x8D for Y)
  */
 void func_801E68F0(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
 }
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6940);
@@ -456,17 +456,17 @@ void func_801E69EC(MagicMenuCtx *ctx, s32 a1, s32 a2) {
  * @param a1 Row index (multiplied by 13 and offset by 0x42 for Y position)
  */
 void func_801E6A64(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0x26, a1 * 13 + 0x42);
+    DrawMenuHandPointer(a0, 0, 0x26, a1 * 13 + 0x42);
 }
 
-/** @brief Call func_801F0A34 with a0, zero, 0x28, 0x39. */
+/** @brief Call DrawMenuHandPointer with a0, zero, 0x28, 0x39. */
 void func_801E6A9C(s32 a0) {
-    func_801F0A34(a0, 0, 0x28, 0x39);
+    DrawMenuHandPointer(a0, 0, 0x28, 0x39);
 }
 
-/** @brief Call func_801F0A34 with a0, zero, 0x28, 0x94. */
+/** @brief Call DrawMenuHandPointer with a0, zero, 0x28, 0x94. */
 void func_801E6AC4(s32 a0) {
-    func_801F0A34(a0, 0, 0x28, 0x94);
+    DrawMenuHandPointer(a0, 0, 0x28, 0x94);
 }
 
 /**
@@ -475,7 +475,7 @@ void func_801E6AC4(s32 a0) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x9A for Y)
  */
 void func_801E6AEC(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x9A);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x9A);
 }
 
 /**
@@ -484,7 +484,7 @@ void func_801E6AEC(s32 a0, s32 a1) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x43 for Y)
  */
 void func_801E6B3C(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6B8C);

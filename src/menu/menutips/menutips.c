@@ -114,7 +114,7 @@ s32 func_801E58C0(void) {
  *
  * Checks D_801EC410; if positive, looks up coordinates from
  * D_801EC310[a1] (8-byte stride), applies offsets (+0x22, +0x23),
- * and calls func_801F0A34 to render.
+ * and calls DrawMenuHandPointer to render.
  *
  * @param a0 Render context pointer.
  * @param a1 Index into the coordinate table.
@@ -124,7 +124,7 @@ s32 func_801E58C0(void) {
  *
  * Checks D_801EC410; if positive, looks up coordinates from
  * D_801EC310[a1] (8-byte stride), applies offsets (+0x22, +0x23),
- * and calls func_801F0A34 to render.
+ * and calls DrawMenuHandPointer to render.
  *
  * @param a0 Render context pointer.
  * @param a1 Index into the coordinate table.
@@ -144,7 +144,7 @@ void func_801E590C(s32 a0, s32 a1) {
         new_var = (s16 *)(entry + 0);
         new_var3 = entry + 2;
         new_var2 = *new_var;
-        func_801F0A34(a0, base, new_var2 + 0x22, (*((s16 *)new_var3)) + 0x23);
+        DrawMenuHandPointer(a0, base, new_var2 + 0x22, (*((s16 *)new_var3)) + 0x23);
     }
 }
 

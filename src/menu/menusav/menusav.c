@@ -3139,7 +3139,7 @@ static void DrawChocoboWorldMenuCursor(ChocoboWorldMenuCtx *ctx, s32 isActive, s
     slide = g_menuEasingTable[ctx->statusWindowSlide / 64];
     slide = slide * 384 / ONE;
     x -= slide;
-    func_801F0A34(isActive, 0, x, y);
+    DrawMenuHandPointer(isActive, 0, x, y);
 }
 
 /**

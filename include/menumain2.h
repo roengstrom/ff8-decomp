@@ -77,7 +77,7 @@ void func_801F0948(s32);
 void func_801F0954(s32, s32, s32, s32);
 s32 func_801F0994(s32, s32, s32);
 void func_801F09C4(s32, s32, s32, s32);
-void func_801F0A34(s32, s32, s32, s32);
+void DrawMenuHandPointer(s32, s32, s32, s32);
 void func_801F0A78(s32, s32, s32, s32, s32);
 s32 func_801F0BB0(void);
 void func_801F0BF8(s32);

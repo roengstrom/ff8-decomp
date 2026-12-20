@@ -111,11 +111,7 @@ s32 getOverlayLoadStatus(void) {
 }
 
 
-/**
- * @brief Get a signed 16-bit game state value.
- * @return D_80085208 sign-extended to s32.
- */
-s32 getGameStateS16(void) {
+s32 GetLastLoadedMngrpFile(void) {
     return (s16)D_80085208;
 }
 

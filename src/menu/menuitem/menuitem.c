@@ -1637,7 +1637,7 @@ static void func_801E4608(s32 cursorRenderMode, ItemMenuState *s) {
     x = xBase - xOffset;
     y = 68 + yOffset;
 
-    func_801F0A34(cursorRenderMode, 0, x, y);
+    DrawMenuHandPointer(cursorRenderMode, 0, x, y);
 }
 
 /**
@@ -1649,7 +1649,7 @@ static void func_801E4608(s32 cursorRenderMode, ItemMenuState *s) {
  * @param index Index in the secondary list.
  */
 static void func_801E46B8(s32 cursorRenderMode, s32 index) {
-    func_801F0A34(cursorRenderMode, 0, 193, (index % 4) * 13 + 141);
+    DrawMenuHandPointer(cursorRenderMode, 0, 193, (index % 4) * 13 + 141);
 }
 
 /**
@@ -1663,7 +1663,7 @@ static void func_801E46B8(s32 cursorRenderMode, s32 index) {
 static void func_801E4708(s32 cursorRenderMode, s32 actionId) {
     s16 xOffsets[36];
     func_801F5984(D_801EB1D8, xOffsets, 9);
-    func_801F0A34(cursorRenderMode, 0, xOffsets[actionId] + 50, 13);
+    DrawMenuHandPointer(cursorRenderMode, 0, xOffsets[actionId] + 50, 13);
 }
 
 /**
@@ -1687,7 +1687,7 @@ static void func_801E476C(s32 cursorRenderMode, ItemMenuState *s) {
 
     x = 205;
     
-    func_801F0A34(cursorRenderMode, 0, x, y);
+    DrawMenuHandPointer(cursorRenderMode, 0, x, y);
 }
 
 /**
@@ -1706,7 +1706,7 @@ static void func_801E47E0(s32 cursorRenderMode, s32 index) {
 
     x = 39;
 
-    func_801F0A34(cursorRenderMode, 0, x, y);
+    DrawMenuHandPointer(cursorRenderMode, 0, x, y);
 }
 
 /**
@@ -1739,7 +1739,7 @@ static void func_801E4848(s32 cursorRenderMode, ItemMenuState *s) {
 
     y = 65 + yOffset;
 
-    func_801F0A34(cursorRenderMode, 0, x, y);
+    DrawMenuHandPointer(cursorRenderMode, 0, x, y);
 }
 
 /**
@@ -1751,7 +1751,7 @@ static void func_801E4848(s32 cursorRenderMode, ItemMenuState *s) {
  * @param index Index of the list of characters.
  */
 static void func_801E4908(s32 cursorRenderMode, s32 index) {
-    func_801F0A34(cursorRenderMode, 0, 200, index * 13 + 66);
+    DrawMenuHandPointer(cursorRenderMode, 0, 200, index * 13 + 66);
 }
 
 /**
@@ -1795,7 +1795,7 @@ static void func_801E4940(s32 availableEntities) {
  * @param index GF index in the list.
  */
 static void func_801E49FC(s32 cursorRenderMode, s32 index) {
-    func_801F0A34(cursorRenderMode, 0, (index & 1) * 82 + 196, (index / 2) * 13 + 64);
+    DrawMenuHandPointer(cursorRenderMode, 0, (index & 1) * 82 + 196, (index / 2) * 13 + 64);
 }
 
 /**
