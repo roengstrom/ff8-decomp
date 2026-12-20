@@ -81,7 +81,7 @@ void func_801E5D74(TestMenuState *state);
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 u8 *func_801E5800(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 0);
+    return GetMenuText(1, 0xD, a0, 0);
 }
 
 /**

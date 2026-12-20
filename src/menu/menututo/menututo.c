@@ -109,12 +109,12 @@ s32 func_801E28D4(void) {
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 static u8 *func_801E28E4(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 0);
+    return GetMenuText(1, 0xD, a0, 0);
 }
 
 /** @brief Look up string @p a0 in menu text category 0xD, with the last flag set. */
 static u8 *func_801E2910(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 1);
+    return GetMenuText(1, 0xD, a0, 1);
 }
 
 static void func_801E293C(s32 a0, s32 a1) {

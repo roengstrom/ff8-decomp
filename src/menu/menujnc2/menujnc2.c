@@ -793,12 +793,12 @@ s32 getAbilityScrollOffset(s32 index) {
 
 /** @brief Look up string @p pos in menu text category 0xB. */
 u8 *renderInnerPanel(s32 pos) {
-    return func_801F08D4(1, 0xB, pos, 0);
+    return GetMenuText(1, 0xB, pos, 0);
 }
 
 /** @brief Look up string @p pos in menu text category 0xB, with the last flag set. */
 u8 *renderInnerPanelAlt(s32 pos) {
-    return func_801F08D4(1, 0xB, pos, 1);
+    return GetMenuText(1, 0xB, pos, 1);
 }
 
 /**

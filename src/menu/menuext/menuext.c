@@ -105,7 +105,7 @@ void func_801E5828(s32 a0) {
 
 /** @brief Look up string @p a0 in menu text category 2. */
 u8 *func_801E5854(s32 a0) {
-    return func_801F08D4(1, 2, a0, 0);
+    return GetMenuText(1, 2, a0, 0);
 }
 
 static s32 func_801E5880(s32 arg0) {

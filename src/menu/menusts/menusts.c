@@ -70,12 +70,12 @@ void func_801E58B0(s32 a0) {
 
 /** @brief Look up string @p a0 in menu text category 7. */
 u8 *func_801E58D0(s32 a0) {
-    return func_801F08D4(1, 7, a0, 0);
+    return GetMenuText(1, 7, a0, 0);
 }
 
 /** @brief Look up string @p a0 in menu text category 7, with the last flag set. */
 u8 *func_801E58FC(s32 a0) {
-    return func_801F08D4(1, 7, a0, 1);
+    return GetMenuText(1, 7, a0, 1);
 }
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E5928);

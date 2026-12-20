@@ -273,7 +273,7 @@ static s32 func_801E59D8(s16 *stringCodes, s16 *xOffsets, s32 arg2) {
             break;
         }
 
-        str = func_801F08D4(1, arg2, stringCode, 0);
+        str = GetMenuText(1, arg2, stringCode, 0);
         width = getFirstLineWidth(str);
         width += 10;
         xOffset += width;
@@ -320,7 +320,7 @@ static void *func_801E5A8C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
         if (stringMask & mask) {
             color = DIALOG_COLOR_WHITE;
         }
-        str = func_801F08D4(1, arg4, stringCodes[i], 0);
+        str = GetMenuText(1, arg4, stringCodes[i], 0);
         arg1 = func_801F0FEC(arg0, arg1, x, y, str, color);
     }
     return arg1;

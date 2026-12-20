@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "menu.h"
+#include "menugrp.h"
 #include "psxsdk/libgpu.h"
 
 /** @brief Item flags. */
@@ -71,7 +72,7 @@ extern u8 D_801FAB88[];
 DR_AREA *func_801F03E8(P_TAG *, DR_AREA *);
 void func_801F04E8(s32, u32, s32, s32);
 void *func_801F0884(void *ot, void *prim, s32 packedCoords, u8 *iconIds, s32 color);
-u8 *func_801F08D4(s32, s32, s32, s32);
+u8 *GetMenuText(MenuTextTable table, s32 section, s32 id, MenuTextVariant variant);
 void func_801F0948(s32);
 void func_801F0954(s32, s32, s32, s32);
 s32 func_801F0994(s32, s32, s32);

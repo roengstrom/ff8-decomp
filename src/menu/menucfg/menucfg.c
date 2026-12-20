@@ -182,12 +182,12 @@ static void func_801E5918(s32 a0, s32 a1, s32 a2) {
 
 /** @brief Look up string @p a0 in menu text category 2. */
 static u8 *func_801E59A0(s32 a0) {
-    return func_801F08D4(1, 2, a0, 0);
+    return GetMenuText(1, 2, a0, 0);
 }
 
 /** @brief Look up string @p a0 in menu text category 2, with the last flag set. */
 static u8 *func_801E59CC(s32 a0) {
-    return func_801F08D4(1, 2, a0, 1);
+    return GetMenuText(1, 2, a0, 1);
 }
 
 INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E59F8);

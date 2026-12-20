@@ -285,7 +285,7 @@ static u8 *func_801E280C(void) {
 
 /** @brief Get the stat name for the given stat string ID. */
 static u8 *func_801E281C(s32 strId) {
-    return func_801F08D4(1, 11, strId, 0);
+    return GetMenuText(1, 11, strId, 0);
 }
 
 /**
@@ -928,11 +928,11 @@ static s32 func_801E347C(s32 charId, s32 itemId) {
     }
 
     if (gfMask == 0) {
-        msg = func_801F08D4(1, 9, 32, 0);
+        msg = GetMenuText(1, 9, 32, 0);
         func_801E2BC8(msg, D_801ECC20, 0, 0, 0, charId);
         func_801E2800(D_801ECC20);
     } else {
-        msg = func_801F08D4(1, 9, 33, 0);
+        msg = GetMenuText(1, 9, 33, 0);
         func_801E2BC8(msg, D_801ECC20, 0, 0, increaseAmount / 5, charId);
         func_801E2800(D_801ECC20);
     }
@@ -992,7 +992,7 @@ static s32 func_801E35B8(s32 charId, s32 itemId) {
     }
      
     if (g_gameState.chars[charId].gfCompatibility[gfId] == 1000) {
-        msg = func_801F08D4(1, 9, 28, 0);
+        msg = GetMenuText(1, 9, 28, 0);
         func_801E2BC8(msg, D_801ECC20, gfId, 0, 0, charId);
         func_801E2800(D_801ECC20);
         return 0;
@@ -1020,7 +1020,7 @@ static s32 func_801E35B8(s32 charId, s32 itemId) {
         g_gameState.chars[charId].gfCompatibility[i] = newGfCompatibility;
     }
     
-    msg = func_801F08D4(1, 9, 27, 0);
+    msg = GetMenuText(1, 9, 27, 0);
     func_801E2BC8(msg, D_801ECC20, gfId, 0, increaseAmount / 5, charId);
     func_801E2800(D_801ECC20);
     return 1;
@@ -1243,13 +1243,13 @@ static s32 func_801E3C1C(s32 gfId, s32 abilityId) {
             case ABILITY_TYPE_COMMAND:
                 completeAbilities[abilityId / 32] |= 1 << (abilityId & 0x1F);
                 func_801E38DC(gfId, abilityId);
-                msg = func_801F08D4(1, 9, 24, 0);
+                msg = GetMenuText(1, 9, 24, 0);
                 func_801E2BC8(msg, D_801ECC20, gfId, abilityId, 0, 0);
                 func_801E2800(D_801ECC20);
                 recalcPartyStats();
                 return 1;
             case ABILITY_TYPE_CHARACTER:
-                msg = func_801F08D4(1, 9, 25, 0);
+                msg = GetMenuText(1, 9, 25, 0);
                 func_801E2BC8(msg, D_801ECC20, gfId, abilities[i].slotIndex, 0, 0);
                 func_801E2800(D_801ECC20);
                 return 0;
@@ -1263,14 +1263,14 @@ static s32 func_801E3C1C(s32 gfId, s32 abilityId) {
     if (D_801ECC10 < 22) {
         completeAbilities[abilityId / 32] |= 1 << (abilityId & 0x1F);
         func_801E38DC(gfId, abilityId);
-        msg = func_801F08D4(1, 9, 24, 0);
+        msg = GetMenuText(1, 9, 24, 0);
         func_801E2BC8(msg, D_801ECC20, gfId, abilityId, 0, 0);
         func_801E2800(D_801ECC20);
         recalcPartyStats();
         return 1;
     }
 
-    msg = func_801F08D4(1, 9, 26, 0);
+    msg = GetMenuText(1, 9, 26, 0);
     func_801E2BC8(msg, D_801ECC20, gfId, 0, 0, 0);
     func_801E2800(D_801ECC20);
     return 0;
@@ -1376,13 +1376,13 @@ static s32 func_801E3EBC(s32 charId, s32 increaseAmount, s32 statId) {
             ret = 1;
 
             if (increaseAmount != 0) {
-                msg = func_801F08D4(1, 9, 29, 0);
+                msg = GetMenuText(1, 9, 29, 0);
                 func_801E2C0C(msg, D_801ECC20, charId, statUpItemData->statId, oldBonusStat);
                 func_801E2800(D_801ECC20);
             }
         } else {
             if (increaseAmount != 0) {
-                msg = func_801F08D4(1, 9, 30, 0);
+                msg = GetMenuText(1, 9, 30, 0);
                 func_801E2C0C(msg, D_801ECC20, charId, statUpItemData->statId, 0);
                 func_801E2800(D_801ECC20);
             }
@@ -1412,13 +1412,13 @@ static s32 func_801E3EBC(s32 charId, s32 increaseAmount, s32 statId) {
             ret = 1;
 
             if (increaseAmount != 0) {
-                msg = func_801F08D4(1, 9, 29, 0);
+                msg = GetMenuText(1, 9, 29, 0);
                 func_801E2C0C(msg, D_801ECC20, charId, statUpItemData->statId, oldBonusStat);
                 func_801E2800(D_801ECC20);
             }
         } else {
             if (increaseAmount != 0) {
-                msg = func_801F08D4(1, 9, 30, 0);
+                msg = GetMenuText(1, 9, 30, 0);
                 func_801E2C0C(msg, D_801ECC20, charId, statUpItemData->statId, 0);
                 func_801E2800(D_801ECC20);
             }
@@ -2055,7 +2055,7 @@ restart:
         break;
         
     case 3:
-        s->helpMsg = func_801F08D4(1, 9, D_801EB1D8[s->menuActionId], 1);
+        s->helpMsg = GetMenuText(1, 9, D_801EB1D8[s->menuActionId], 1);
         s->menuActionId = func_801F76E0(btnFlags, 15, s->menuActionId);
         func_801E4708(1, s->menuActionId);
         if (cfgFlags & PADRup) {
@@ -2121,7 +2121,7 @@ restart:
             if ((itemFlags & ITEM_FLAG_TARGET_GF) && !(itemFlags & ITEM_FLAG_TARGET_CHARA)) {
                 if ((getGfAvailabilityMask() << 16) == 0) {
                     sendSpuCommand(5);
-                    s->noticeMsg = func_801F08D4(1, 9, 3, 0);
+                    s->noticeMsg = GetMenuText(1, 9, 3, 0);
                     *statePtr = 22;
                     break;
                 }
@@ -2160,7 +2160,7 @@ restart:
                 case ITEM_TYPE_PET_NAMETAG:
                     if (func_801E2F88(s->itemId) != 0) {
                         sendSpuCommand(2);
-                        func_801F728C(func_801F08D4(1, 9, 8, 0), 100);
+                        func_801F728C(GetMenuText(1, 9, 8, 0), 100);
                         func_801F0000(130);
                         state = 24;
                         goto restart;
@@ -2177,7 +2177,7 @@ restart:
                 case ITEM_TYPE_CHOCOBO_TAG:
                     if (GetChocoboWorldData()->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
                         sendSpuCommand(2);
-                        func_801F728C(func_801F08D4(1, 9, 7, 0), 100);
+                        func_801F728C(GetMenuText(1, 9, 7, 0), 100);
                         func_801F0000(147);
                         state = 24;
                         goto restart;
@@ -2324,7 +2324,7 @@ restart:
             availableEntities |= getGfAvailabilityMask() << 0x10;
             if (availableEntities == 0) {
                 sendSpuCommand(5);
-                s->noticeMsg = func_801F08D4(1, 9, 3, 0);
+                s->noticeMsg = GetMenuText(1, 9, 3, 0);
                 *statePtr = 22;
                 break;
             }
@@ -2972,7 +2972,7 @@ restart:
     }
 
     case 52: {
-        u8 *msg = func_801F08D4(1, 9, 10, 0);
+        u8 *msg = GetMenuText(1, 9, 10, 0);
         setDialogMessage(0, msg);
         func_801F23D0(0, 104, msg);
         setDialogCornerIcon(0, 80);
@@ -2997,7 +2997,7 @@ restart:
         break;
 
     case 55: {
-        u8 *msg = func_801F08D4(1, 9, 11, 0);
+        u8 *msg = GetMenuText(1, 9, 11, 0);
         setDialogMessage(0, msg);
         func_801F23D0(0, 104, msg);
         setDialogCornerIcon(0, 80);
@@ -3057,7 +3057,7 @@ restart:
         break;
 
     case 61: {
-        u8 *msg = func_801F08D4(1, 9, 12, 0);
+        u8 *msg = GetMenuText(1, 9, 12, 0);
         setDialogMessage(0, msg);
         func_801F23D0(0, 104, msg);
         setDialogCornerIcon(0, 80);
@@ -3084,13 +3084,13 @@ restart:
 
     case 64:
         sendSpuCommand(5);
-        s->noticeMsg = func_801F08D4(1, 9, 9, 0);
+        s->noticeMsg = GetMenuText(1, 9, 9, 0);
         *statePtr = 22;
         break;
 
     case 65:
         sendSpuCommand(5);
-        s->noticeMsg = func_801F08D4(1, 9, 23, 0);
+        s->noticeMsg = GetMenuText(1, 9, 23, 0);
         *statePtr = 22;
         break;
 
@@ -3209,13 +3209,13 @@ restart:
         u8 *msg;
         s32 abilityId;
         s32 width;
-        msg = func_801F08D4(1, 9, 34, 0);
+        msg = GetMenuText(1, 9, 34, 0);
         abilityId = D_801ECB60[s->abilityListIndex].slotIndex;
         func_801E4D40(msg, buffer1, s->gfId, abilityId, D_801ECC10, D_801ECB60);
-        msg = func_801F08D4(1, 9, 14, 0);
+        msg = GetMenuText(1, 9, 14, 0);
         CopyString(D_801ECC20, msg);
         AppendString(D_801ECC20, buffer1);
-        msg = func_801F08D4(1, 9, 17, 0);
+        msg = GetMenuText(1, 9, 17, 0);
         AppendString(D_801ECC20, msg);
         width = measureMessage(D_801ECC20);
         func_801F728C(D_801ECC20, 100 - ((width >> 0x10) - 26) / 2);
@@ -3706,7 +3706,7 @@ restart:
         s32 mask;
         sendSpuCommand(8);
         func_801E457C(s->itemId, s->itemSlots, s->primaryListIndex);
-        msg = func_801F08D4(1, 9, 15, 0);
+        msg = GetMenuText(1, 9, 15, 0);
         func_801E2BA4(msg, D_801ECC20, func_801E2E70(s->itemId));
         s->noticeMsg = D_801ECC20;
         mask = 1 << func_801E2E70(s->itemId);
@@ -3718,7 +3718,7 @@ restart:
     case 109: {
         u8 *msg;
         sendSpuCommand(5);
-        msg = func_801F08D4(1, 9, 16, 0);
+        msg = GetMenuText(1, 9, 16, 0);
         func_801E2BA4(msg, D_801ECC20, func_801E2E70(s->itemId));
         state = 110;
         s->noticeMsg = D_801ECC20;
@@ -4557,7 +4557,7 @@ static void *func_801E9248(void *ot, void *prim, MagazinePageEntry *magPage) {
     x = 0; if (x) { x++; x--; }
 
     menuTint = g_menuTint[MENU_TINT_NORMAL];
-    navigationHint = func_801F08D4(1, 9, STRING_TO_SCROLL_TO_GO_TO_ITEM_SCREEN, 0);
+    navigationHint = GetMenuText(1, 9, STRING_TO_SCROLL_TO_GO_TO_ITEM_SCREEN, 0);
     width = measureMessage(navigationHint);
     x = (336 - width) / 2;
     x += 24;
@@ -4616,7 +4616,7 @@ static void *func_801E934C(void *ot, void *prim, s32 x, s32 y, s32 entityId, s32
         if (charStatId >= 0) {
             xCoord = x + 8;
             yCoord = y + 23;
-            msg = func_801F08D4(1, 9, 31, 0);
+            msg = GetMenuText(1, 9, 31, 0);
             func_801E2C0C(msg, buffer, 0, charStatId, 0);
             func_801E3EBC(entityId, 0, charStatId);
             charStatVal = D_801ECED8;

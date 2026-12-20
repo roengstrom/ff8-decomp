@@ -29,12 +29,12 @@ void func_801E58EC(u8 *a0, s32 a1) {
 
 /** @brief Draw inner panel with section id 0x4 and clear flag. */
 s32 func_801E5954(s32 a0) {
-    return func_801F08D4(1, 4, a0, 0);
+    return GetMenuText(1, 4, a0, 0);
 }
 
 /** @brief Draw inner panel with section id 0x4 and set flag. */
 s32 func_801E5980(s32 a0) {
-    return func_801F08D4(1, 4, a0, 1);
+    return GetMenuText(1, 4, a0, 1);
 }
 
 /**

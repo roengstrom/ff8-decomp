@@ -1,3 +1,4 @@
+GetCardMenuLabel = 0x801E5800; // type:func
 func_801E582C = 0x801E582C; // type:func
 func_801E591C = 0x801E591C; // type:func
 func_801E5980 = 0x801E5980; // type:func

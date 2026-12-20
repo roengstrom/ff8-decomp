@@ -321,7 +321,7 @@ static void *func_801E606C(void *ot, void *prim, MagazinePageEntry *magPage) {
     u32 menuTint;
 
     menuTint = g_menuTint[MENU_TINT_NORMAL];
-    navigationHint = func_801F08D4(1, 0xD, 0x1C, 0);
+    navigationHint = GetMenuText(1, 0xD, 0x1C, 0);
     width = measureMessage(navigationHint);
     x = (336 - width) / 2;
     x += 24;

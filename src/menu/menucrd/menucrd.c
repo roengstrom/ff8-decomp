@@ -43,6 +43,7 @@ extern SpriteTable g_currentPageCardTable;
 
 extern s16 getGameStateS16(void);
 
+static u8 *GetCardMenuLabel(s32 id);
 void func_801E582C(CardMenuState *state);
 void func_801E5ABC(CardMenuState *state);
 void *func_801E5F7C(void *, void *, s32, s32, s32);
@@ -55,9 +56,8 @@ s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuState *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuState *, void *, void *, s32, s32);
 
-/** @brief Look up string @p a0 in menu text category 0xD. */
-u8 *func_801E5800(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 0);
+static u8 *GetCardMenuLabel(s32 id) {
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CARD, id, MENU_TEXT_LABEL);
 }
 
 /**
@@ -119,15 +119,15 @@ u8 *func_801E591C(s32 a0) {
         return NULL;
     }
     if (a0 < 0x37) {
-        return func_801E5800(9);
+        return GetCardMenuLabel(9);
     }
     if (a0 < 0x4D) {
-        return func_801E5800(0xA);
+        return GetCardMenuLabel(0xA);
     }
     if (a0 < 0x63) {
-        return func_801E5800(0xB);
+        return GetCardMenuLabel(0xB);
     }
-    return func_801E5800(0xC);
+    return GetCardMenuLabel(0xC);
 }
 
 /**
@@ -286,7 +286,7 @@ static void *DrawCardInfoPanel(CardMenuState *state, void *ot, void *head, s32 x
         head = DrawCardPicture(state, ot, head, posX, posY);
         posX = x + 8;
         posY = y + 0x2C;
-        head = func_801F0FEC(ot, head, posX, posY, func_801E5800(1), color);
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(1), color);
         value = GetCardAttribute(state->card, 6);
         posX = x + 0x11;
         posY = y + 0x3A;
@@ -298,7 +298,7 @@ static void *DrawCardInfoPanel(CardMenuState *state, void *ot, void *head, s32 x
                 }
             }
         } else {
-            head = func_801F0FEC(ot, head, posX, posY, func_801E5800(0xD), color);
+            head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(0xD), color);
         }
         for (i = 0; i < 4; i++) {
             value = GetCardAttribute(state->card, i + 2);
