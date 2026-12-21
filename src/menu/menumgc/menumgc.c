@@ -540,9 +540,10 @@ void func_801E6B3C(s32 a0, s32 a1) {
 
 static s32 func_801E6B8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 hp = func_801F57DC(arg0);
-    int maxHp = func_801F58EC(arg0);
+    s32 maxHp = func_801F58EC(arg0);
     s32 status = func_801F57A4(arg0);
     s32 heal = (arg1 + arg2) / 2 * arg2;
+    s8 exceedsMaxHp;
     s32 changed = 0;
 
     if ((status & STATUS_ZOMBIE) && !(arg3 & STATUS_ZOMBIE)) {
@@ -552,7 +553,8 @@ static s32 func_801E6B8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         heal = 0;
     }
     heal += hp;
-    heal = heal < 0 ? 0 : (heal > maxHp ? maxHp : heal);
+    exceedsMaxHp = heal > maxHp;
+    heal = heal < 0 ? 0 : (exceedsMaxHp ? maxHp : heal);
     status = func_801F5150(heal, maxHp, status);
     if (status & arg3) {
         status &= ~arg3;
