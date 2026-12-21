@@ -48,6 +48,7 @@ s32 func_801EFFD4(void);
 void func_801F0000(s32);
 s32 func_801F000C(void);
 void func_801F001C(s32);
+s32 func_801F0028(void);
 void func_801F0038(void);
 void func_801F00A0(void);
 void func_801F010C(s32 width);
