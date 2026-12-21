@@ -1,4 +1,5 @@
 #include "common.h"
+#include "battle_results/update.h"
 #include "gamestate.h"
 #include "item.h"
 #include "menu.h"
@@ -73,7 +74,7 @@ static void CountOwnedCardsByType(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
 static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
-void *func_801E5F7C(void *, void *, s32, s32, s32);
+static void *func_801E5F7C(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
 void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E67E4(void *, void *, s32, s32, s32);
 static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
@@ -355,7 +356,24 @@ static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx) {
     UpdateCardPictureLoad(ctx);
 }
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5F7C);
+static void *func_801E5F7C(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
+    u8 text[1024];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    u8 *format;
+    s32 offsetX;
+    s32 textX;
+    s32 textY;
+
+    format = ((u8 **)cfg->dataPtr)[page];
+    if (format != NULL) {
+        offsetX = x + 10;
+        textX = cfg->windowBackgroundRect.x + offsetX;
+        textY = cfg->windowBackgroundRect.y + 7;
+        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[page], 1), 0);
+        prim = func_801F0FEC(ot, prim, textX, textY, text, DIALOG_COLOR_WHITE);
+    }
+    return prim;
+}
 
 /**
  * Initializes a card dialog box with scroll parameters and
