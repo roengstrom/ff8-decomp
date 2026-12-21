@@ -10,10 +10,45 @@
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
 
+#include "snd_sfx.h"
+#include "ui/dialog.h"
+#include "ui/font.h"
+#include "ui/text.h"
+#include "game.h"
+#include "numstr.h"
+#include "battle.h"
+
+typedef union {
+    /** 0x00 */ s32 unk00;
+    /** 0x00 */ struct {
+        /** 0x00 */ u16 unk00;
+        /** 0x02 */ s16 unk02;
+    } unk00B;
+} Unk801E5A10_3C;
+
+typedef struct {
+    /** 0x00 */ s32 unk00[4];
+    /** 0x10 */ u16 unk10;
+    /** 0x12 */ u8 unk12[18];
+    /** 0x24 */ s16 unk24;
+    /** 0x26 */ s16 unk26;
+    /** 0x28 */ u16 unk28;
+    /** 0x2A */ s16 unk2A;
+    /** 0x2C */ u8 unk2C[16];
+    /** 0x3C */ Unk801E5A10_3C unk3C;
+} WorkStruct;
+
+typedef struct {
+    /** 0x00 */ s16 x_width;
+    /** 0x02 */ u16 y_line;
+    /** 0x04 */ s16 char_ofs;
+    /** 0x06 */ s16 pad;
+} TextMarker;
+
 extern u8 D_801ED430[];
 extern s16 D_801ED630;
 extern s16 D_801EC410;
-extern u8 D_801EC310[];
+extern TextMarker D_801EC310[];
 extern u8 D_801EC420[];
 extern u16 D_801EC412;
 extern u16 D_801EC414;
@@ -23,9 +58,12 @@ extern u8 D_801E8310[];
 extern s16 D_801ED420;
 extern s16 D_801ED422;
 
-void func_801E5A10(void *);
+static void func_801E5A10(WorkStruct *);
+static s32 func_801E6018(u8 *, u8 *, TextMarker *);
+s32 func_801E6474(s32);
+void func_801E64B0(s32);
 extern s8 D_801E6B0C;
-extern s8 D_801E6B10[];
+extern u8 D_801E6B10[];
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 u8 *func_801E5800(s32 a0) {
@@ -192,103 +230,328 @@ void func_801E597C(s32 a0) {
     buf += 8;
     CopyString(D_801E7B10, buf);
     buf += btlStrlen(buf);
-    D_801EC410 = func_801E6018(buf + 1, (s32)D_801E8310, (s32)D_801EC310);
+    D_801EC410 = func_801E6018(buf + 1, D_801E8310, D_801EC310);
 }
 
-INCLUDE_ASM("asm/ovl/menutips/nonmatchings/menutips", func_801E5A10);
+static void func_801E5A10(WorkStruct *arg0) {
+    u16 inputRepeat = g_menuDisplayCfg.inputRepeat;
+    u16 inputNew = g_menuDisplayCfg.inputNew;
+    s32 page;
+    u16 *phase = &arg0->unk10;
 
-/**
- * Number display format parameters, returned by getMenuString.
- * Controls how numeric values are formatted into strings.
- */
-typedef struct {
-    u8 pad_char; /**< Pad/fill character (leading fill and skip sentinel). */
-    u8 fmt_char; /**< Format specifier passed to the number-to-string converter. */
-} NumFmtParams;
+    switch (*phase) {
+    case 0:
+        arg0->unk24 = 0;
+        arg0->unk26 = 0;
+        *phase = 1;
+        break;
+    case 1:
+        if (pollCdReadStatus() == 0) {
+            *phase = 2;
+        }
+        break;
+    case 2:
+        func_801E64B0(0);
+        *phase = 3;
+        break;
+    case 3:
+        if (pollCdReadStatus() == 0) {
+            *phase = 4;
+        }
+        break;
+    case 4:
+        func_801E597C(0);
+        arg0->unk2A = 1;
+        *phase = 5;
+        break;
+    case 5:
+        arg0->unk24 += 256;
+        arg0->unk26 += 256;
+        if (arg0->unk24 >= 4096) {
+            arg0->unk24 = 4096;
+            arg0->unk26 = 4096;
+            *phase = 6;
+        }
+        func_801E590C(1, 0);
+        break;
+    case 6:
+        *phase = 7;
+    case 7:
+        if (D_801EC410 != 0) {
+            D_801E6B10[arg0->unk28] = func_801F6768(inputRepeat, D_801EC410, D_801E6B10[arg0->unk28]);
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        if ((inputNew & PADRdown) && D_801EC410 != 0) {
+            sendSpuCommand(2);
+            *phase = 8;
+        }
+        if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            *phase = 12;
+        }
+        if ((inputNew & PADLright) && D_801EC416 != 65535) {
+            sendSpuCommand(2);
+            *phase = 16;
+        }
+        if ((inputNew & PADLleft) && D_801EC414 != 65535) {
+            sendSpuCommand(2);
+            *phase = 14;
+        }
+        if (inputNew & PADRleft) {
+            arg0->unk3C.unk00 = func_801E58C0();
+            if (arg0->unk3C.unk00 >= 0) {
+                sendSpuCommand(2);
+                *phase = 10;
+            } else {
+                sendSpuCommand(5);
+            }
+        }
+        break;
+    case 8:
+        func_801E64B0(D_801EC310[D_801E6B10[arg0->unk28]].char_ofs);
+        func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        *phase = 9;
+        break;
+    case 9:
+        if (func_801E6474(D_801EC310[D_801E6B10[arg0->unk28]].char_ofs)) {
+            page = D_801EC310[D_801E6B10[arg0->unk28]].char_ofs;
+            func_801E597C(page);
+            arg0->unk28 = page;
+            *phase = 6;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 10:
+        func_801E64B0(arg0->unk3C.unk00B.unk00);
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        *phase = 11;
+        break;
+    case 11:
+        if (func_801E6474(arg0->unk3C.unk00B.unk00)) {
+            page = arg0->unk3C.unk00B.unk00;
+            func_801E597C(page);
+            arg0->unk28 = page;
+            D_801E6B10[arg0->unk28] = arg0->unk3C.unk00 >> 16;
+            *phase = 6;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 12:
+        if (D_801EC412 == 65535) {
+            *phase = 18;
+        } else {
+            func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+            func_801E64B0(D_801EC412);
+            *phase = 13;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 13:
+        if (func_801E6474(D_801EC412)) {
+            arg0->unk28 = D_801EC412;
+            func_801E597C(D_801EC412);
+            *phase = 6;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 14:
+        func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+        func_801E64B0(D_801EC414);
+        *phase = 15;
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 15:
+        if (func_801E6474(D_801EC414)) {
+            arg0->unk28 = D_801EC414;
+            func_801E597C(D_801EC414);
+            *phase = 6;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 16:
+        func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+        func_801E64B0(D_801EC416);
+        *phase = 17;
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 17:
+        if (func_801E6474(D_801EC416)) {
+            arg0->unk28 = D_801EC416;
+            func_801E597C(D_801EC416);
+            *phase = 6;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 18:
+        *phase = 19;
+    case 19:
+        arg0->unk24 -= 256;
+        arg0->unk26 -= 256;
+        if (arg0->unk24 <= 0) {
+            arg0->unk24 = 0;
+            *phase = 20;
+        }
+        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        break;
+    case 20:
+        if (pollCdReadStatus() == 0) {
+            *phase = 21;
+        }
+        break;
+    case 21:
+        func_801F18FC(arg0->unk00);
+        func_801F0BB0();
+        break;
+    }
+    setTextBrightness(arg0->unk24);
+    func_801F1DB0(arg0->unk24);
+    func_801F0948(arg0->unk24);
+}
 
-/**
- * View of CharacterData kills/kos fields (stride 0x98 = sizeof CharacterData).
- * Array base is at g_gameState + 0x520 = g_characters[0] + 0x90.
- * Accesses CharacterData.kills and CharacterData.kos for each character.
- */
-typedef struct {
-    u16 kills;           /**< Character kill count (CharacterData + 0x90). */
-    u16 kos;             /**< Character KO count (CharacterData + 0x92). */
-    u8 pad4[0x94];
-} CharKillView; /* stride 0x98 = sizeof CharacterData */
+static s32 func_801E6018(u8 *arg0, u8 *arg1, TextMarker *arg2) {
+    s32 ch;
+    u8 *pos;
+    u8 *p;
+    s32 value;
+    s32 x = 0;
+    s32 show;
+    u8 buf[16];
+    u8 *tmp;
+    u8 *line;
+    u8 *saved;
+    s32 y;
+    s32 count;
+    s32 ret;
 
-/**
- * View of GfSaveData kills/kos fields (stride 0x44 = sizeof GfSaveData).
- * Array base is at g_gameState + 0x8C = g_gameState[GF_COUNT] + 0x3C.
- * Accesses GfSaveData.kills and GfSaveData.kos for each GF.
- */
-typedef struct {
-    u16 kills;           /**< GF kill count (GfSaveData + 0x3C). */
-    u16 kos;             /**< GF KO count (GfSaveData + 0x3E). */
-    u8 pad4[0x40];
-} GfKillView; /* stride 0x44 = sizeof GfSaveData */
-
-/**
- * Text position marker written for each 0xB opcode in the encoded stream.
- * Used by callers to place annotations (ruby text, etc.) at the right position.
- */
-typedef struct {
-    s16 x_width;   /**< Accumulated character pixel width at this marker. */
-    u16 y_line;    /**< Line y-offset (incremented by 0x10 per line break). */
-    s16 char_ofs;  /**< Character-relative pixel offset: (byte0 << 7) - 0x1020 + byte1. */
-    s16 pad;
-} TextMarker;
-
-/**
- * View over g_gameState (g_gameState) exposing the fields used by tips text
- * variable substitution: GF kill/KO tables, character kill/KO tables, and
- * misc battle counters.
- */
-typedef struct {
-    char pad00[0x8C];
-    GfKillView   gfKills[16];      /**< GF kill/KO counts (GfSaveData.kills/kos x 16). */
-    char pad4CC[0x520 - (0x8C + 0x44 * 16)];
-    CharKillView charKills[8];     /**< Character kill/KO counts (CharacterData.kills/kos x 8). */
-    char pad9E0[0xCDC - (0x520 + 0x98 * 8)];
-    s32 battlesWon;
-    u16 battlesLost;
-    u16 battlesEscaped;
-    char padCE4[0xD23 - 0xCE4];
-    u8 varFlags[1];                /**< Variable visibility bitfield (g_gameState + 0xD23). */
-} GameStatsView;
-
-/**
- * @brief Decode an encoded tips text segment into a flat byte string.
- *
- * Walks the encoded text stream for @p text_id, expanding variable-substitution
- * opcodes (0xA) into formatted numeric strings from game stats, copying literal
- * character bytes to @p out, and recording a TextMarker for each position-marker
- * opcode (0xB) encountered.
- *
- * @note NON-MATCHING (hand-assembled): The original binary contains two
- *       `addi $gp, $gp, ±0x80` instructions (opcode 0x08) that adjust the
- *       scratchpad pointer held in $gp. PsyQ CC1PSX always emits `addiu`
- *       (opcode 0x09, no overflow trap) for arithmetic — `addi` is never
- *       generated by the compiler. These instructions were inserted by hand
- *       after compilation. See improvement.c for the fully documented C
- *       reference implementation.
- *
- * Opcode summary:
- *   0x00, 0x01, 0x07 - end of stream, stop.
- *   0x02             - line break: reset x_width, advance y_line by 0x10, restart segment.
- *   0x0A param       - variable: set show flag (0x3F=always show) or substitute a game stat.
- *   0x0B b0 b1       - marker: record TextMarker at current position.
- *   0x05 byte        - glyph with advance: copy byte, accumulate width.
- *   0x10-0x1F byte   - two-byte glyph: copy both bytes, accumulate width.
- *   0x19-0x1F byte   - extended two-byte glyph with 0x400 flag.
- *   0x20+            - single-byte glyph: accumulate width.
- *
- * @param text_id      Handle identifying the encoded text to decode.
- * @param out          Output buffer receiving decoded bytes (null-terminated).
- * @param markers      Array of TextMarker structs populated with one entry per 0xB opcode.
- * @return             Number of TextMarker entries written into @p markers.
- */
-INCLUDE_ASM("asm/ovl/menutips/nonmatchings/menutips", func_801E6018);
+    count = 0;
+    y = 0;
+    GP_SAVE_SCRATCH(tmp);
+    saved = tmp;
+    GP_ALLOC(line, 128);
+    if (arg0 != NULL) {
+        show = 1;
+        while (1) {
+            if (arg0 == NULL) {
+                break;
+            }
+            decodeMessage(arg0, line, -1);
+            arg0 = nextMessageLine(arg0);
+            pos = line;
+            while (1) {
+                ch = *pos++;
+                if (ch == 1 || ch == 7 || ch == 0) {
+                    goto end;
+                }
+                if (ch == 10) {
+                    ch = *pos++;
+                    if (ch == 63) {
+                        show = 1;
+                    } else if (ch >= 192) {
+                        ch -= 64;
+                        if (show && ch >= 128) {
+                            ch -= 128;
+                            if (ch == 0) {
+                                value = g_battleConfig.unkC;
+                            }
+                            if (ch == 1) {
+                                value = g_gameState.mainData.battlesWon + g_gameState.mainData.battlesLost +
+                                        g_gameState.mainData.battlesEscaped;
+                            }
+                            if (ch == 2) {
+                                value = g_gameState.mainData.battlesWon;
+                            }
+                            if (ch == 3) {
+                                value = g_gameState.mainData.battlesEscaped;
+                            }
+                            if (ch >= 16 && ch < 24) {
+                                ch -= 16;
+                                value = g_gameState.chars[ch].kills;
+                            }
+                            if (ch >= 24 && ch < 32) {
+                                ch -= 24;
+                                value = g_gameState.chars[ch].kos;
+                            }
+                            if (ch >= 32 && ch < 48) {
+                                ch -= 32;
+                                value = g_gameState.gfs[ch].kills;
+                            }
+                            if (ch >= 48 && ch < 64) {
+                                ch -= 48;
+                                value = g_gameState.gfs[ch].kos;
+                            }
+                            intToDecString(value, buf, getMenuString(11)[1]);
+                            replaceLeadingZeros(buf, 9, getMenuString(11)[1], getMenuString(11)[0]);
+                            p = buf;
+                            while (*p == getMenuString(11)[0]) {
+                                p++;
+                            }
+                            while (*p != 0) {
+                                *arg1++ = *p++;
+                            }
+                        }
+                    } else {
+                        ch -= 64;
+                        show = (g_gameState.mainData.unk2F[ch >> 3] >> (ch % 8)) & 1;
+                    }
+                    continue;
+                }
+                if (!show) {
+                    if (ch == 2) {
+                        break;
+                    }
+                    continue;
+                }
+                if (ch == 11) {
+                    s32 a = (*pos++ << 7) - 4128;
+                    s32 b = *pos++;
+                    count++;
+                    arg2->x_width = x;
+                    arg2->char_ofs = a + b;
+                    arg2->y_line = y;
+                    arg2++;
+                    continue;
+                }
+                *arg1++ = ch;
+                if (ch >= 25) {
+                    if (ch >= 32) {
+                        ch -= 32;
+                    } else if (ch < 28) {
+                        ch *= 224;
+                        *arg1++ = *pos;
+                        ch += *pos++;
+                        ch -= 5408;
+                    } else {
+                        ch *= 224;
+                        *arg1++ = *pos;
+                        ch += *pos++;
+                        ch -= 6304;
+                        ch |= 1024;
+                    }
+                    x += getNibbleValue(ch);
+                } else if (ch == 2) {
+                    x = 0;
+                    y += 16;
+                    break;
+                } else if (ch < 16) {
+                    *arg1++ = *pos;
+                    if (ch == 5) {
+                        ch = *pos++;
+                        x += getIconWidth(func_8002C734(ch));
+                        x++;
+                    } else {
+                        pos++;
+                    }
+                }
+            }
+        }
+    }
+end:
+    *arg1 = 0;
+    GP_FREE(128);
+    GP_RESTORE_RET(saved, ret);
+    return count;
+}
 
 /**
  * @brief Check tutorial availability and save current selection.
@@ -299,7 +562,7 @@ INCLUDE_ASM("asm/ovl/menutips/nonmatchings/menutips", func_801E6018);
  *
  * @return 1 if tips system was not ready (selection saved), 0 otherwise.
  */
-s32 func_801E6474(void) {
+s32 func_801E6474(s32 arg0) {
     if (pollCdReadStatus() == 0) {
         D_801ED420 = D_801ED422;
         return 1;
@@ -520,14 +783,6 @@ u8 func_801E688C(void) {
         return temp_v0_2->bokoAttack;
     }
 }
-
-typedef struct {
-    u8 pad00[0x24];
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-} WorkStruct;
 
 /**
  * @brief Initialize the tips overlay state and kick off the work loop.
