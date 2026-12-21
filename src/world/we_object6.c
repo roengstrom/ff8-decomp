@@ -2563,8 +2563,131 @@ s32 func_800B28C8(s32 arg0, SVECTOR *arg1, s16 arg2, s16 arg3, SlotEntry *arg4, 
     return 0;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B2B6C);
+s32 func_800B2B6C(SlotEntry *slot, SlotEntry *target, s32 mode) {
+    SVECTOR vecs[WORLD_FAN_SPRITES];
+    WorldSpriteRec rec;
+    SVECTOR vec;
+    WorldSprite *spr;
+    s32 i;
+    s16 out1;
+    s16 out2;
+    s16 size;
+    s32 tileId;
+    s32 val1;
+    if (D_800C4D38 != 50) {
+        if (D_800C4D38 == 48 || (D_800C4D38 >= 32 && D_800C4D38 <= 40) || D_800C4D38 == 132) {
+            size = 64;
+        } else {
+            size = 32;
+        }
+    } else {
+        size = 256;
+    }
+    for (i = 0, spr = rec.sprite; i < WORLD_FAN_SPRITES; i++, spr++) {
+        spr->pos = slot->position;
+        if (i == 0) {
+        } else if (i == 1) {
+            spr->pos.vx -= size;
+        } else if (i == 2) {
+            spr->pos.vz += size;
+        } else if (i == 3) {
+            spr->pos.vx += size;
+        } else {
+            spr->pos.vz -= size;
+        }
+        spr->cellId = worldPosToCell(&spr->pos, &spr->cell);
+    }
+    tileId = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    for (i = 0, spr = rec.sprite; i < WORLD_FAN_SPRITES; i++, spr++) {
+        func_800AC9F4(&vec, tileId, spr->cellId);
+        (&vecs[i])->vx = spr->cell.vx + vec.vx;
+        (&vecs[i])->vy = spr->cell.vy + vec.vy;
+        (&vecs[i])->vz = spr->cell.vz + vec.vz;
+    }
+    val1 = func_800B5974(slot->marker, &out1, &out2, mode);
+    if (target->unk13 == 1 && func_800B28C8(val1, vecs, out1, out2, target, mode, 0, 0) != 0) {
+        return 0;
+    }
+    return -1;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B2D94);
+static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2) {
+    MATRIX m;
+    SVECTOR vecsBuf[5];
+    SVECTOR rot;
+    SVECTOR tmp;
+    s32 i;
+    s32 x;
+    s32 z;
+    memset(&tmp, 0, sizeof(SVECTOR));
+    tmp.vy = slot->vec.vy;
+    rot = tmp;
+    rot.vy += func_800BC5E0(slot->marker);
+    RotMatrix(&rot, &m);
+    gte_SetRotMatrix(&m);
+    x = slot->unk1C.vx;
+    z = slot->unk1C.vz;
+    gte_ldtr(x, 0, z);
+    vecsBuf[0].vx = 0;
+    vecsBuf[0].vy = 0;
+    vecsBuf[0].vz = 0;
+    gte_ldv0(&vecsBuf[0]);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(&vecsBuf[0]);
+    for (i = 0; i < 4; i++) {
+        gte_ldv0(&vecs2[i]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stsv(&vecsBuf[i + 1]);
+    }
+    for (i = 0; i < 5; i++) {
+        if (func_800B3ED0(&vecsBuf[1], &vecs1[i]) != 0) {
+            return 1;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        if (func_800B3ED0(&vecs1[1], &vecsBuf[i]) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object6", func_800B2F5C);
+s32 func_800B2F5C(SVECTOR *vecs1, TrackEntry *te, SVECTOR *vecs2) {
+    MATRIX m;
+    SVECTOR vecsBuf[5];
+    SVECTOR rot;
+    SVECTOR tmp;
+    s32 i;
+    s32 x;
+    s32 z;
+    memset(&tmp, 0, sizeof(SVECTOR));
+    tmp.vy = te->unk18.vy;
+    rot = tmp;
+    RotMatrix(&rot, &m);
+    gte_SetRotMatrix(&m);
+    x = te->screen.vx;
+    z = te->screen.vz;
+    gte_ldtr(x, 0, z);
+    vecsBuf[0].vx = 0;
+    vecsBuf[0].vy = 0;
+    vecsBuf[0].vz = 0;
+    gte_ldv0(&vecsBuf[0]);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stsv(&vecsBuf[0]);
+    for (i = 0; i < 4; i++) {
+        gte_ldv0(&vecs2[i]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stsv(&vecsBuf[i + 1]);
+    }
+    for (i = 0; i < 5; i++) {
+        if (func_800B3ED0(&vecsBuf[1], &vecs1[i]) != 0) {
+            return 1;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        if (func_800B3ED0(&vecs1[1], &vecsBuf[i]) != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}

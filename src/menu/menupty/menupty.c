@@ -4,6 +4,37 @@
 #include "menumain2.h"
 #include "menupty.h"
 #include "gamestate.h"
+#include "menumain2b.h"
+#include "ui/icon.h"
+#include "ui/text.h"
+#include "game.h"
+#include "ability.h"
+
+#define FUNC_801F2240_FLAG_01 0x01
+
+typedef struct {
+    /** 0x00 */ u8 pad00[32];
+    /** 0x20 */ u8 *unk20;
+    /** 0x24 */ u8 pad24[32];
+    /** 0x44 */ u8 unk44[PARTY_SLOT_COUNT];
+} func_801E7318_arg0;
+
+typedef struct {
+    /** 0x00 */ u8 pad00[59];
+    /** 0x3B */ u8 unk3B[CHARACTER_COUNT];
+} func_801E90D0_arg0;
+
+static u8 *func_801E5954(s32 a0);
+static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuInfo *arg4);
+static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4);
+static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2);
+static void *func_801E8BF4(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E8C8C(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E9074(func_801E90D0_arg0 *a0, void *a1, void *a2);
+static u16 func_801E92B8(void);
 
 static const s16 D_801E9528[4];
 static const s16 D_801E9530[4];
@@ -28,7 +59,7 @@ void func_801E58EC(u8 *a0, s32 a1) {
 }
 
 /** @brief Draw inner panel with section id 0x4 and clear flag. */
-s32 func_801E5954(s32 a0) {
+static u8 *func_801E5954(s32 a0) {
     return GetMenuText(1, 4, a0, 0);
 }
 
@@ -87,11 +118,45 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5F94);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6898);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6948);
+static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E69F4);
+    arg2 = func_801F0FEC(arg1, arg2, arg3 + 40, arg4 + 38, arg0->unk20, DIALOG_COLOR_WHITE);
+    cfg->iconType = ICON_HELP;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3 + 30;
+    cfg->windowBackgroundRect.y = arg4 + 29;
+    cfg->windowBackgroundRect.w = 324;
+    cfg->windowBackgroundRect.h = 26;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6AA0);
+static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 chr = arg0->unk44[arg5];
+
+    if (chr == PARTY_SLOT_EMPTY) {
+        return arg2;
+    }
+    return func_801F64A4(arg1, arg2, arg3 - 32, arg4 + (arg5 * 50 - 49), &g_gameState.chars[chr], &g_charMenuInfo[chr], 0);
+}
+
+static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 i;
+
+    arg3 += 24;
+    arg4 += 56;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        arg2 = func_801E69F4(arg0, arg1, arg2, arg3, arg4, i);
+    }
+    cfg->iconType = 0;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.w = 168;
+    cfg->windowBackgroundRect.h = 160;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6B6C);
 
@@ -114,9 +179,60 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6D34);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6DDC);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6F54);
+static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuInfo *arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    u32 tint = g_menuTint[MENU_TINT_NORMAL];
+    s32 i;
+    s32 id;
+    s32 y;
+    s32 rowOffset;
+    s32 color;
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E708C);
+    arg2 += 200;
+    arg3 += 152;
+    for (i = 0; i < 4; i++) {
+        id = arg4->abilities[i].id;
+        if (id != ABILITY_NONE) {
+            rowOffset = i * 13 + 7;
+            y = arg3 + rowOffset;
+            arg1 = drawIcon(arg0, arg1, arg4->abilities[i].category, arg2 + 10, y - 2, tint);
+            color = DIALOG_COLOR_WHITE;
+            arg1 = func_801F0FEC(arg0, arg1, arg2 + 24, y, getAbilityName(id), color);
+        }
+    }
+    cfg->iconType = ICON_ABILITY;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg2;
+    cfg->windowBackgroundRect.y = arg3;
+    cfg->windowBackgroundRect.w = 154;
+    cfg->windowBackgroundRect.h = 64;
+    return DrawMenuWindow(arg0, arg1, ONE, tint);
+}
+
+static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4) {
+    s32 i;
+    s32 color;
+    s32 x;
+    s32 y;
+    s32 rowOffset;
+
+    arg2 += 30;
+    arg3 += 120;
+    for (i = 0; i < GF_COUNT; i++) {
+        if (arg4 & (1 << i)) {
+            x = arg2 + (i % 2) * 85;
+            rowOffset = (i / 2) * 11 + 6;
+            y = arg3 + rowOffset;
+            if (func_801F2240(i) & FUNC_801F2240_FLAG_01) {
+                color = DIALOG_COLOR_GRAY;
+            } else {
+                color = DIALOG_COLOR_WHITE;
+            }
+            arg1 = drawDecodedText(arg0, arg1, x, y, getMagicNamePtr(i + 64), color);
+        }
+    }
+    return arg1;
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E71A0);
 
@@ -130,10 +246,10 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E71A0);
  * @param a1 X position
  * @param a2 Y position
  */
-void func_801E72BC(s32 a0, s32 a1, s32 a2) {
-    s32 result = func_801E5954(7);
+static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2) {
+    u8 *result = func_801E5954(7);
 
-    func_801F4274(a1, a2, result, 0xC0, 0x6B, 0x1000);
+    return func_801F4274(a1, a2, result, 192, 107, ONE);
 }
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7318);
@@ -319,9 +435,32 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8A10);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8AEC);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8BF4);
+static void *func_801E8BF4(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 chr = arg0->unk3B[arg5];
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8C8C);
+    if (chr == PARTY_SLOT_EMPTY) {
+        return arg2;
+    }
+    return MenuDrawPortrait(chr, arg1, arg2, arg3 + 10 + (arg5 % 4) * 38, arg4 + 10 + (arg5 / 4) * 55, g_menuTint[MENU_TINT_NORMAL]);
+}
+
+static void *func_801E8C8C(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 i;
+
+    arg3 += 192;
+    arg4 += 56;
+    for (i = 0; i < CHARACTER_COUNT; i++) {
+        arg2 = func_801E8BF4(arg0, arg1, arg2, arg3, arg4, i);
+    }
+    cfg->iconType = 0;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.w = 170;
+    cfg->windowBackgroundRect.h = 120;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8D58);
 
@@ -337,9 +476,9 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8E00);
  * @param a1 X position
  * @param a2 Y position
  */
-void func_801E9074(s32 a0, s32 a1, s32 a2) {
-    s32 result = func_801E5954(8);
-    func_801F4274(a1, a2, result, 0xC0, 0x6B, 0x1000);
+static void *func_801E9074(func_801E90D0_arg0 *a0, void *a1, void *a2) {
+    u8 *result = func_801E5954(8);
+    return func_801F4274(a1, a2, result, 192, 107, ONE);
 }
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E90D0);
@@ -353,6 +492,16 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E90D0);
  *
  * @return Bitmask where bit N is set if character N is party-eligible.
  */
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E92B8);
+static u16 func_801E92B8(void) {
+    s32 i;
+    u16 result = 0;
+
+    for (i = 0; i < CHARACTER_COUNT; i++) {
+        if (g_gameState.chars[i].exists & CHAR_FLAG_UNK08) {
+            result |= 1 << i;
+        }
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E92FC);
