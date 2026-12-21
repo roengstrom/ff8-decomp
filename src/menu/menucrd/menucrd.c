@@ -22,7 +22,7 @@
  * tick/draw callbacks).
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0x10];
+    /* 0x00 */ s32 task[4];
     /* 0x10 */ u16 cardMenuState;
     /* 0x12 */ u8 pad12[0xE];
     /* 0x20 */ u8 *rowText[2];      /**< Row text the list panels draw (MenuDisplayConfig.dataPtr). */
@@ -226,8 +226,8 @@ static void UpdateCardMenu(CardMenuState *state) {
         s32 row;
         s32 prevRow;
 
-        page = (s16)(state->selectedCardId / 11);
-        row = (s16)(state->selectedCardId % 11);
+        page = state->selectedCardId / 11;
+        row = state->selectedCardId % 11;
         prevRow = row;
         row = func_801F6768(inputRepeat, 11, row);
         if (prevRow != row) {
@@ -257,8 +257,8 @@ static void UpdateCardMenu(CardMenuState *state) {
         state->unk2B = state->unk2A;
         state->unk2C = state->selectedCardId;
         state->rowText[1] = state->rowText[0];
-        page = (s16)(state->selectedCardId / 11);
-        row = (s16)(state->selectedCardId % 11);
+        page = state->selectedCardId / 11;
+        row = state->selectedCardId % 11;
         SetHandPointerToCardId(1, state->selectedCardId);
         page--;
         if (page < 0) {
@@ -295,9 +295,9 @@ static void UpdateCardMenu(CardMenuState *state) {
         state->unk2B = state->unk2A;
         state->unk2C = state->selectedCardId;
         state->rowText[1] = state->rowText[0];
-        page = (s16)(state->selectedCardId / 11);
+        page = state->selectedCardId / 11;
         page++;
-        row = (s16)(state->selectedCardId % 11);
+        row = state->selectedCardId % 11;
         if (page >= 10) {
             page = 0;
         }
@@ -337,7 +337,7 @@ static void UpdateCardMenu(CardMenuState *state) {
         }
         break;
     case CARD_MENU_STATE_CLOSE:
-        func_801F18FC((s32 *)state);
+        func_801F18FC(state->task);
         func_801F0BB0();
         break;
     }
