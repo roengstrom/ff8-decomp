@@ -1,7 +1,7 @@
 GetCardMenuLabel = 0x801E5800; // type:func
 UpdateCardPictureLoad = 0x801E582C; // type:func
 RequestCardPictures = 0x801E58A4; // type:func
-SetHandPointerToCardIdx = 0x801E58B4; // type:func
+SetHandPointerToCardId = 0x801E58B4; // type:func
 GetCardHelpText = 0x801E591C; // type:func
 CountOwnedCardsByType = 0x801E5980; // type:func
 UpdateCardMenu = 0x801E5ABC; // type:func
