@@ -38,7 +38,7 @@ typedef struct {
 /* Data owned by this unit                                                  */
 /* ======================================================================== */
 
-extern s32 D_801E961C[];
+extern void *(*D_801E961C[])(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 extern StatusEntry D_801E95CC[];
 extern BattleCharData D_801E9EE4;
 extern MenustsStatusEntry D_801E9964[]; /**< Status table (8-byte entries). */

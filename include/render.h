@@ -16,6 +16,7 @@ extern void setDrawCallback(SoundCallback callback);
 
 void setRenderFlag(u8 val);
 void dispatchDrawCallback(void);
+s32 findNthSetBit(s32, s32);
 void SetModeBit0(void);
 void setModeBit(s32 a0);
 void dispatchVsyncCallback(void);
