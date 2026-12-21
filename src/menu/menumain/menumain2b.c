@@ -1679,7 +1679,7 @@ s32 func_801F5984(u16 *src, u16 *dst, s32 a2) {
     while (1) {
         val = (s16)*src++;
         if (val == -1) break;
-        ret = func_801F08D4(1, a2, val, 0);
+        ret = GetMenuText(1, a2, val, 0);
         ret = getTextSize((u8 *)ret) + 12;
         accum += ret;
         *dst++ = accum;
@@ -1702,7 +1702,7 @@ void *func_801F5A38(void *ot, void *prim, s32 x, s32 y, u32 stringType, s16 *str
         s32 x2 = x + xOffsets[i];
         u32 mask = 1 << i;
         u32 color = (availableStrings & mask) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
-        u8 *text = func_801F08D4(1, stringType, stringIds[i], 0);
+        u8 *text = GetMenuText(1, stringType, stringIds[i], 0);
         prim = drawDecodedText(ot, prim, x2, y2, text, color);
     }
     return prim;
@@ -1712,7 +1712,7 @@ void *func_801F5A38(void *ot, void *prim, s32 x, s32 y, u32 stringType, s16 *str
  * @brief Size and draw a text-list panel from a -1-terminated id list.
  *
  * Measures every entry of @p ids (looked up in text category @p textCat via
- * func_801F08D4) to find the widest string, then sizes g_menuDisplayCfg to
+ * GetMenuText) to find the widest string, then sizes g_menuDisplayCfg to
  * fit — width = 8 pixels per character + 16 padding, height = 12 per row
  * plus 10 — and draws the panel frame with DrawMenuWindow.
  *
@@ -1723,7 +1723,7 @@ void *func_801F5A38(void *ot, void *prim, s32 x, s32 y, u32 stringType, s16 *str
  * @param dl      Display-list cursor.
  * @param x       Panel X.
  * @param y       Panel Y.
- * @param textCat Text category for func_801F08D4 lookups.
+ * @param textCat Text category for GetMenuText lookups.
  * @param ids     Entry ids, terminated by a negative value.
  * @param param   Intensity/param passed to DrawMenuWindow.
  * @return Display-list cursor after the panel.
@@ -1743,7 +1743,7 @@ static s32 func_801F5B54(s32 ctx, s32 dl, s32 x, s32 y, s32 textCat, u16 *ids, s
         if (id < 0) {
             break;
         }
-        str = func_801F08D4(1, textCat, id, 0);
+        str = GetMenuText(1, textCat, id, 0);
         len = 0;
         while (*str++ != 0) {
             len++;
@@ -1780,7 +1780,7 @@ static s32 func_801F5B54(s32 ctx, s32 dl, s32 x, s32 y, s32 textCat, u16 *ids, s
  * @param dl         Display-list cursor.
  * @param x          Row X.
  * @param y          Y of the first row.
- * @param textCat    Text category for func_801F08D4 lookups.
+ * @param textCat    Text category for GetMenuText lookups.
  * @param ids        Entry ids, terminated by a negative value.
  * @param enableMask Per-row enabled bits, LSB = first row.
  * @return Display-list cursor after the rows.
@@ -1799,7 +1799,7 @@ static s32 func_801F5C84(s32 ctx, s32 dl, s32 x, s32 y, s32 textCat, u16 *ids, u
         if (id < 0) {
             break;
         }
-        str = func_801F08D4(1, textCat, id, 0);
+        str = GetMenuText(1, textCat, id, 0);
         color = 1;
         if (enableMask & 1) {
             color = 7;
@@ -2260,17 +2260,17 @@ s32 func_801F6A5C(void) {
 
 /** @brief Look up string @p a0 in menu text category 3. */
 u8 *func_801F6AA4(s32 a0) {
-    return func_801F08D4(1, 3, a0, 0);
+    return GetMenuText(1, 3, a0, 0);
 }
 
 /** @brief Look up string @p a0 in menu text category 0, with the last flag set. */
 u8 *func_801F6AD0(s32 a0) {
-    return func_801F08D4(0, 0, a0, 1);
+    return GetMenuText(0, 0, a0, 1);
 }
 
 /** @brief Look up character description string. */
 u8 *func_801F6AFC(s32 a0) {
-    return func_801F08D4(0, 0, a0, 0);
+    return GetMenuText(0, 0, a0, 0);
 }
 
 /** @brief Map ability index to display category via double indirection. */

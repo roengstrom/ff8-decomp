@@ -598,7 +598,7 @@ void buildAbilityTables(s32 charIdx) {
  * @param row Row index (wrapped to JNC_ROWS_PER_PAGE).
  */
 void renderMagicListEntry(s32 renderCtx, s32 row) {
-    func_801F0A34(renderCtx, 0, JNC_W_MAGIC_LIST, (row % JNC_ROWS_PER_PAGE) * JNC_ROW_HEIGHT + JNC_Y_MAGIC_LIST);
+    DrawMenuHandPointer(renderCtx, 0, JNC_W_MAGIC_LIST, (row % JNC_ROWS_PER_PAGE) * JNC_ROW_HEIGHT + JNC_Y_MAGIC_LIST);
 }
 
 /**
@@ -621,7 +621,7 @@ void renderStatColumnEntry(s32 renderCtx, s32 row, s32 widthOffset) {
         width = JNC_W_RIGHT_COL;
         y = row * JNC_ROW_HEIGHT + JNC_Y_RIGHT_COL;
     }
-    func_801F0A34(renderCtx, 0, width + widthOffset, y);
+    DrawMenuHandPointer(renderCtx, 0, width + widthOffset, y);
 }
 
 /**
@@ -632,7 +632,7 @@ void renderStatColumnEntry(s32 renderCtx, s32 row, s32 widthOffset) {
  */
 void renderStatListEntry(s32 renderCtx, s32 slotIdx) {
     slotIdx %= JNC_STAT_ROWS;
-    func_801F0A34(renderCtx, 0, JNC_W_STAT_LIST, slotIdx * JNC_ROW_HEIGHT + JNC_Y_STAT_LIST);
+    DrawMenuHandPointer(renderCtx, 0, JNC_W_STAT_LIST, slotIdx * JNC_ROW_HEIGHT + JNC_Y_STAT_LIST);
 }
 
 /**
@@ -701,7 +701,7 @@ void renderAbilityEntry(s32 renderCtx, s32 index) {
     } else if (page == JNC_LEFT_COL_ROWS) {
         width = JNC_W_ABILITY_WIDE;
     }
-    func_801F0A34(renderCtx, 0, width, y);
+    DrawMenuHandPointer(renderCtx, 0, width, y);
 }
 
 /**
@@ -793,12 +793,12 @@ s32 getAbilityScrollOffset(s32 index) {
 
 /** @brief Look up string @p pos in menu text category 0xB. */
 u8 *renderInnerPanel(s32 pos) {
-    return func_801F08D4(1, 0xB, pos, 0);
+    return GetMenuText(1, 0xB, pos, 0);
 }
 
 /** @brief Look up string @p pos in menu text category 0xB, with the last flag set. */
 u8 *renderInnerPanelAlt(s32 pos) {
-    return func_801F08D4(1, 0xB, pos, 1);
+    return GetMenuText(1, 0xB, pos, 1);
 }
 
 /**
@@ -1152,7 +1152,7 @@ void initJunctionChars(s32 mask) {
  * @brief Render stat effectiveness indicator bar.
  *
  * Computes x position from a stat scaling lookup table (g_menuEasingTable)
- * and y position from the current stat slot, then calls func_801F0A34
+ * and y position from the current stat slot, then calls DrawMenuHandPointer
  * to draw the indicator at that position.
  *
  * @param renderCtx Render context parameter.
@@ -1182,7 +1182,7 @@ void renderStatEffectBar(s32 renderCtx, JunctionMenuCtx *ctx) {
 
         /* Regalloc: (tableIdx = 0xD4) keeps tableIdx alive, preventing the
            compiler from eliminating the idx→tableIdx copy above. */
-        func_801F0A34(renderCtx, 0, scaled + (tableIdx = 0xD4), row + 0x3F);
+        DrawMenuHandPointer(renderCtx, 0, scaled + (tableIdx = 0xD4), row + 0x3F);
     }
 }
 
@@ -1201,7 +1201,7 @@ void renderStatEffectBar(s32 renderCtx, JunctionMenuCtx *ctx) {
  *
  * Decodes stat names from D_801EEB1C and ability data from ctx->dataPtr
  * into two stack buffers, computes the stat difference between adjacent
- * entries, and renders the bar via func_801F0A34.
+ * entries, and renders the bar via DrawMenuHandPointer.
  *
  * @param ctx Junction menu context.
  * @param renderCtx Render context parameter.
@@ -1225,7 +1225,7 @@ void renderStatDeltaEntry(JunctionMenuCtx *ctx, s32 renderCtx, s32 column) {
         width = buffer1[statIdx + 1] - buffer1[statIdx];
         width += 86 + buffer2[column];
 
-        func_801F0A34(renderCtx, 0, width, 13);
+        DrawMenuHandPointer(renderCtx, 0, width, 13);
     }
 }
 

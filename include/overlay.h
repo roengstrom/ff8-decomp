@@ -41,6 +41,7 @@ extern u8  D_8008520C;
 /* --- overlay.c routines --- */
 
 extern s32 getOverlayLoadStatus(void);
+extern s32 GetLastLoadedMngrpFile(void);
 extern void resetOverlayQueue(void);
 extern void loadDefaultOverlay(void);
 extern s32  pollCdReadStatus(void);

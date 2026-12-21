@@ -19,7 +19,7 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
  *
  * Copies 8 halfwords from D_801E7DD0 into a local buffer, indexes
  * by @p a1 to get a base value, adds 0x32, and renders via
- * func_801F0A34 at position (a0, 0) with width 0xD.
+ * DrawMenuHandPointer at position (a0, 0) with width 0xD.
  *
  * @param a0 Render context pointer.
  * @param a1 Index into the stat table (0-7).
@@ -27,7 +27,7 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
 void func_801E58C8(u8 *a0, s32 a1) {
     s16 buf[32];
     func_801F5984(D_801E7DD0, buf, 8);
-    func_801F0A34(a0, 0, buf[a1] + 0x32, 0xD);
+    DrawMenuHandPointer(a0, 0, buf[a1] + 0x32, 0xD);
 }
 
 /**

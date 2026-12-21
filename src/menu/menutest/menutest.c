@@ -81,14 +81,14 @@ void func_801E5D74(TestMenuState *state);
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 u8 *func_801E5800(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 0);
+    return GetMenuText(1, 0xD, a0, 0);
 }
 
 /**
  * Places the cursor on choice @c state->choice: its g_testChoiceMarks position
  * from the text origin (0x22, 0x23), slid left by the g_menuEasingTable falloff of
- * @c state->scroll, passed to func_801F0A34.
- * @param a0 Display mode parameter (passed through to func_801F0A34)
+ * @c state->scroll, passed to DrawMenuHandPointer.
+ * @param a0 Display mode parameter (passed through to DrawMenuHandPointer)
  * @param state Test menu state.
  */
 void func_801E582C(s32 a0, TestMenuState *state) {
@@ -108,7 +108,7 @@ void func_801E582C(s32 a0, TestMenuState *state) {
     v1 = g_menuEasingTable[scroll >> 6];
     v0 = (v1 * 3) << 7;
     if (v0 < 0) v0 += 0xFFF;
-    func_801F0A34(a0, 0, x - (v0 >> 12), y);
+    DrawMenuHandPointer(a0, 0, x - (v0 >> 12), y);
 }
 
 /**

@@ -236,7 +236,7 @@ static void func_801E5930(s32 cursorRenderMode, s32 index, ShopMenuState *s) {
     x = (x * 360) / 4096;
     x += 35;
 
-    func_801F0A34(cursorRenderMode, 0, x, y);
+    DrawMenuHandPointer(cursorRenderMode, 0, x, y);
 }
 
 /**
@@ -273,7 +273,7 @@ static s32 func_801E59D8(s16 *stringCodes, s16 *xOffsets, s32 arg2) {
             break;
         }
 
-        str = func_801F08D4(1, arg2, stringCode, 0);
+        str = GetMenuText(1, arg2, stringCode, 0);
         width = getFirstLineWidth(str);
         width += 10;
         xOffset += width;
@@ -320,7 +320,7 @@ static void *func_801E5A8C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
         if (stringMask & mask) {
             color = DIALOG_COLOR_WHITE;
         }
-        str = func_801F08D4(1, arg4, stringCodes[i], 0);
+        str = GetMenuText(1, arg4, stringCodes[i], 0);
         arg1 = func_801F0FEC(arg0, arg1, x, y, str, color);
     }
     return arg1;
@@ -339,7 +339,7 @@ static void *func_801E5A8C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
 static void func_801E5BA4(s32 cursorRenderMode, s32 selectedMenuOption) {
     s16 buf[36];
     func_801E59D8(D_801E9B64, buf, 3);
-    func_801F0A34(cursorRenderMode, 0, buf[selectedMenuOption] + 36, 34);
+    DrawMenuHandPointer(cursorRenderMode, 0, buf[selectedMenuOption] + 36, 34);
 }
 
 /**
@@ -1928,7 +1928,7 @@ s32 func_801E8058(u32 gil) {
  * @param a1 Row index (multiplied by 13 and offset by 80 for Y position)
  */
 void func_801E8134(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 36, a1 * 13 + 80);
+    DrawMenuHandPointer(a0, 0, 36, a1 * 13 + 80);
 }
 
 /**
@@ -1937,5 +1937,5 @@ void func_801E8134(s32 a0, s32 a1) {
  * @param a1 Row index (multiplied by 13 and offset by 79 for Y position)
  */
 void func_801E816C(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 169, a1 * 13 + 79);
+    DrawMenuHandPointer(a0, 0, 169, a1 * 13 + 79);
 }

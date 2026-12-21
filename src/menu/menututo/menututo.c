@@ -109,16 +109,16 @@ s32 func_801E28D4(void) {
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 static u8 *func_801E28E4(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 0);
+    return GetMenuText(1, 0xD, a0, 0);
 }
 
 /** @brief Look up string @p a0 in menu text category 0xD, with the last flag set. */
 static u8 *func_801E2910(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 1);
+    return GetMenuText(1, 0xD, a0, 1);
 }
 
 static void func_801E293C(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0x22, a1 * 15 + 0x3E);
+    DrawMenuHandPointer(a0, 0, 0x22, a1 * 15 + 0x3E);
 }
 
 /**
@@ -133,7 +133,7 @@ static void func_801E296C(s32 a0, TutoState *data) {
     xOffset = 0x1000 - xOffset;
     xOffset = g_menuEasingTable[xOffset / 64];
     xOffset = xOffset * 190 / 4096;
-    func_801F0A34(a0, 0, xOffset + 0xA8, cursorPos * 15 + 0x3E);
+    DrawMenuHandPointer(a0, 0, xOffset + 0xA8, cursorPos * 15 + 0x3E);
 }
 
 /**
@@ -150,7 +150,7 @@ static void func_801E29F8(s32 a0, TutoState *data) {
 
     tableValue = g_menuEasingTable[tableValue / 64];
     xOffset = tableValue * 190 / 4096;
-    func_801F0A34(a0, 0, xOffset + 0xA8, y);
+    DrawMenuHandPointer(a0, 0, xOffset + 0xA8, y);
 }
 
 /**

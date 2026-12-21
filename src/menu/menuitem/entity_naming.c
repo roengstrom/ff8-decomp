@@ -213,7 +213,7 @@ static s32 func_801E9E10(u8 *str) {
 
 /** @brief Look up string @p strId in menu text category 5. */
 static u8 *func_801E9E7C(s32 strId) {
-    return func_801F08D4(1, 5, strId, 0);
+    return GetMenuText(1, 5, strId, 0);
 }
 
 /**

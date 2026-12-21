@@ -37,13 +37,13 @@ typedef struct {
 #define CARD_BACKSIDE_INDEX 11
 
 extern DVECTOR g_cardRankOffsets[];
-extern s16 D_801E7D64;
-extern s16 D_801E7D66;
+extern s16 g_currentCardPageImageFile;
+extern s16 g_requestedCardPageImageFile;
 extern SpriteTable g_currentPageCardTable;
 
-extern s16 getGameStateS16(void);
-
-void func_801E582C(CardMenuState *state);
+static u8 *GetCardMenuLabel(s32 id);
+static void UpdateCardPictureLoad(CardMenuState *state);
+static void RequestCardPictures(s32 page);
 void func_801E5ABC(CardMenuState *state);
 void *func_801E5F7C(void *, void *, s32, s32, s32);
 void *DrawCardPicture(CardMenuState *state, void *ot, void *head, s32 x, s32 y);
@@ -55,53 +55,41 @@ s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuState *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuState *, void *, void *, s32, s32);
 
-/** @brief Look up string @p a0 in menu text category 0xD. */
-u8 *func_801E5800(s32 a0) {
-    return func_801F08D4(1, 0xD, a0, 0);
+static u8 *GetCardMenuLabel(s32 id) {
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CARD, id, MENU_TEXT_LABEL);
 }
 
 /**
- * @brief Update card display position after a transition completes.
- *
- * Checks if the card transition animation is done via pollCdReadStatus.
- * If not done, gets the new position via getGameStateS16. If the
- * target position (D_801E7D66) is valid and differs from the new
- * position, loads that card image to MENU_IMAGE_ADDR and resets both
- * position trackers to -1.
+ * @brief Loads the requested image page if the cd reader isn't busy
  */
-void func_801E582C(CardMenuState *state) {
-    int new_var;
-    s16 value;
-    if (pollCdReadStatus() == 0) {
-        value = getGameStateS16();
-        new_var = -1;
-        D_801E7D64 = value;
-        if (((D_801E7D66 >= 0) && (D_801E7D66 != value)) && (D_801E7D66 >= 0)) {
-            loadOverlayWithTimCallback(D_801E7D66, MENU_IMAGE_ADDR);
-            D_801E7D66 = new_var;
-            D_801E7D64 = -1;
+static void UpdateCardPictureLoad(CardMenuState *state) {
+    if (!pollCdReadStatus()) {
+        g_currentCardPageImageFile = GetLastLoadedMngrpFile();
+        if (g_requestedCardPageImageFile >= 0 && g_requestedCardPageImageFile != g_currentCardPageImageFile && g_requestedCardPageImageFile >= 0) {
+            loadOverlayWithTimCallback(g_requestedCardPageImageFile, MENU_IMAGE_ADDR);
+            g_requestedCardPageImageFile = -1;
+            g_currentCardPageImageFile = -1;
         }
     }
 }
 
-/**
- * Stores a0 + 0x30 as a card position offset into D_801E7D66.
- * @param a0 Card index or base position
- */
-void func_801E58A4(s32 a0) {
-    a0 += 0x30;
-    D_801E7D66 = a0;
+static void RequestCardPictures(s32 page) {
+    s32 file = page + MNGRP_CARD_PAGE_IMAGES;
+
+    g_requestedCardPageImageFile = file;
 }
 
 /**
- * Computes screen position for a card using divmod by 11.
- * The remainder selects the column (remainder * 13 + 0x26).
- * @param a0 Display mode parameter
- * @param a1 Card index (divided by 11 to get row/column)
+ * @brief Draw the hand pointer at a card in the card list
+ *
+ * @param isActive Non-zero draws a steady hand. Zero makes it blink.
+ * @param pointAtCardIdx Index of the card the hand points at.
  */
-void func_801E58B4(s32 a0, s32 a1) {
-    a1 %= 11;
-    func_801F0A34(a0, 0, 0x25, a1 * 13 + 0x26);
+void SetHandPointerToCardIdx(s32 isActive, s32 pointAtCardIdx) {
+    s32 layer = 0;
+    s32 xPos = 0x25;
+    s32 yPos = 0x26 + (pointAtCardIdx % 11) * 13;
+    DrawMenuHandPointer(isActive, layer, xPos, yPos);
 }
 
 /**
@@ -119,15 +107,15 @@ u8 *func_801E591C(s32 a0) {
         return NULL;
     }
     if (a0 < 0x37) {
-        return func_801E5800(9);
+        return GetCardMenuLabel(9);
     }
     if (a0 < 0x4D) {
-        return func_801E5800(0xA);
+        return GetCardMenuLabel(0xA);
     }
     if (a0 < 0x63) {
-        return func_801E5800(0xB);
+        return GetCardMenuLabel(0xB);
     }
-    return func_801E5800(0xC);
+    return GetCardMenuLabel(0xC);
 }
 
 /**
@@ -205,7 +193,7 @@ INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5ABC);
  */
 void func_801E5F4C(CardMenuState *state) {
     func_801E5ABC(state);
-    func_801E582C(state);
+    UpdateCardPictureLoad(state);
 }
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5F7C);
@@ -256,7 +244,7 @@ static void *DrawCardBacksideSprite(CardMenuState *unused, void *ot, void *head,
  *
  * Computes divmod-by-11 on the card index at offset 0x2E to get
  * page (quotient) and column (remainder). If the page+0x30 matches
- * D_801E7D64 and the card is inactive (byte 0x42 == 0), renders
+ * g_currentCardPageImageFile and the card is inactive (byte 0x42 == 0), renders
  * the text using the card remainder as the palette selector.
  * Otherwise renders with palette index 0xB.
  *
@@ -286,7 +274,7 @@ static void *DrawCardInfoPanel(CardMenuState *state, void *ot, void *head, s32 x
         head = DrawCardPicture(state, ot, head, posX, posY);
         posX = x + 8;
         posY = y + 0x2C;
-        head = func_801F0FEC(ot, head, posX, posY, func_801E5800(1), color);
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(1), color);
         value = GetCardAttribute(state->card, 6);
         posX = x + 0x11;
         posY = y + 0x3A;
@@ -298,7 +286,7 @@ static void *DrawCardInfoPanel(CardMenuState *state, void *ot, void *head, s32 x
                 }
             }
         } else {
-            head = func_801F0FEC(ot, head, posX, posY, func_801E5800(0xD), color);
+            head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(0xD), color);
         }
         for (i = 0; i < 4; i++) {
             value = GetCardAttribute(state->card, i + 2);
@@ -399,17 +387,17 @@ void *func_801E69AC(CardMenuState *state, void *a1, void *a2) {
 void func_801E6AA8(void) {
     CardMenuState *state = func_801F179C(func_801E5F4C, func_801E69AC);
 
-    D_801E7D64 = -1;
-    D_801E7D66 = -1;
+    g_currentCardPageImageFile = -1;
+    g_requestedCardPageImageFile = -1;
     do {
     } while (pollCdReadStatus() != 0);
     func_801F0948(0);
     if (state != NULL) {
         state->unk42 = 1;
         state->intensity = 0;
-        D_801E7D64 = -1;
+        g_currentCardPageImageFile = -1;
         func_801E5980(state);
-        func_801E58A4(0);
+        RequestCardPictures(0);
         func_801E5F4C(state);
     }
 }

@@ -398,22 +398,25 @@ static u8 *func_801F08AC(u8 *base, s32 index) {
 }
 
 /**
- * @brief Look up a text string by category and ID.
+ * @brief Get a string from one of the menu text tables.
  *
- * Navigates a two-level string table. Uses 0x801E0000 for type 1,
- * D_801F7FB0 otherwise. Returns D_801F7F74 (fallback) on failure.
+ * @param table The table built into the menu, or the text file loaded for the open menu screen.
+ * @param section Section of that table.
+ * @param id Number of the string in the section.
+ * @param variant The short label or the help text of that string.
+ * @return The string. It is empty when the table has no such string.
  */
-u8 *func_801F08D4(s32 a0, s32 a1, s32 a2, s32 a3) {
+u8 *GetMenuText(MenuTextTable table, s32 section, s32 id, MenuTextVariant variant) {
     u8 *ptr;
-    if (a0) {
+    if (table) {
         ptr = (u8 *)0x801E0000;
     } else {
         ptr = D_801F7FB0;
     }
     if (!ptr) return D_801F7F74;
-    ptr = func_801F08AC(ptr, a1);
+    ptr = func_801F08AC(ptr, section);
     if (!ptr) return D_801F7F74;
-    ptr = func_801F08AC(ptr, a2 * 2 + a3);
+    ptr = func_801F08AC(ptr, id * 2 + variant);
     if (ptr) return ptr;
     return D_801F7F74;
 }
@@ -474,12 +477,19 @@ void func_801F0A04(s32 a0, s32 a1, s32 a2) {
     func_801F09C4(a0, D_801FAAE0, a1, a2);
 }
 
-/** @brief Render text, normal if a0 is nonzero, blinking otherwise. */
-void func_801F0A34(s32 a0, s32 a1, s32 a2, s32 a3) {
-    if (a0) {
-        func_801F0994(a1, a2, a3);
+/**
+ * @brief Draw the hand pointer at a given position
+ *
+ * @param isActive Non-zero draws a steady hand. Zero makes it blink, the way a menu shows its hand while a submenu is open.
+ * @param layer Draw layer of the hand. It decides which windows the hand goes in front of and which it goes behind.
+ * @param x The screen X the hand points at.
+ * @param y The screen Y of the hand.
+ */
+void DrawMenuHandPointer(s32 isActive, s32 layer, s32 x, s32 y) {
+    if (isActive) {
+        func_801F0994(layer, x, y);
     } else {
-        func_801F0A04(a1, a2, a3);
+        func_801F0A04(layer, x, y);
     }
 }
 

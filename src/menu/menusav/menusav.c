@@ -721,11 +721,11 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
 }
 
 static u8 *GetSaveMenuLabel(SaveMenuText id) {
-    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_LABEL);
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_LABEL);
 }
 
 static u8 *GetSaveMenuHelpText(SaveMenuText id) {
-    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_HELP);
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_SAVE_MENU, id, MENU_TEXT_HELP);
 }
 
 static void DrawHandPointer(SaveMenuCtx *ctx, s32 slot, s32 column) {
@@ -2989,11 +2989,11 @@ static s32 GetPocketStationSerialNumber(void) {
 }
 
 static u8 *GetChocoboWorldLabel(ChocoboWorldText id) {
-    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_LABEL);
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_LABEL);
 }
 
 static u8 *GetChocoboWorldHelpText(ChocoboWorldText id) {
-    return func_801F08D4(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_HELP);
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CHOCOBO_WORLD, id, MENU_TEXT_HELP);
 }
 
 static MemoryCardStatus GetPocketStationCardStatus(s32 cardStatus) {
@@ -3139,7 +3139,7 @@ static void DrawChocoboWorldMenuCursor(ChocoboWorldMenuCtx *ctx, s32 isActive, s
     slide = g_menuEasingTable[ctx->statusWindowSlide / 64];
     slide = slide * 384 / ONE;
     x -= slide;
-    func_801F0A34(isActive, 0, x, y);
+    DrawMenuHandPointer(isActive, 0, x, y);
 }
 
 /**

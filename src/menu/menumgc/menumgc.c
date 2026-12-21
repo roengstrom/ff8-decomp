@@ -380,7 +380,7 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
  * @brief Render magic entry with adjusted width based on character attribute.
  *
  * Computes width as 0xCA minus half of the byte at a0+0x5B, and Y position
- * as a2 * 13 + 0x78. Calls func_801F0A34 to render.
+ * as a2 * 13 + 0x78. Calls DrawMenuHandPointer to render.
  *
  * @param a0 Pointer to character data (byte at 0x5B used for width adjustment).
  * @param a1 X position parameter.
@@ -390,7 +390,7 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
  * @brief Render magic entry with adjusted width based on character attribute.
  *
  * Computes width as 0xCA minus half of the byte at a0+0x5B, and Y position
- * as a2 * 13 + 0x78. Calls func_801F0A34 to render.
+ * as a2 * 13 + 0x78. Calls DrawMenuHandPointer to render.
  *
  * @param a0 Pointer to character data (byte at 0x5B used for width adjustment).
  * @param a1 X position parameter.
@@ -402,7 +402,7 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6810);
  * @brief Render magic entry with adjusted width based on character attribute.
  *
  * Computes width as 0xCA minus half of the byte at a0+0x5B, and Y position
- * as a2 * 13 + 0x71. Calls func_801F0A34 to render.
+ * as a2 * 13 + 0x71. Calls DrawMenuHandPointer to render.
  *
  * @param a0 Pointer to character data (byte at 0x5B used for width adjustment).
  * @param a1 X position parameter.
@@ -416,7 +416,7 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6858);
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x43 for Y)
  */
 void func_801E68A0(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
 /**
@@ -425,7 +425,7 @@ void func_801E68A0(s32 a0, s32 a1) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x8D for Y)
  */
 void func_801E68F0(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
 }
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6940);
@@ -456,17 +456,17 @@ void func_801E69EC(MagicMenuCtx *ctx, s32 a1, s32 a2) {
  * @param a1 Row index (multiplied by 13 and offset by 0x42 for Y position)
  */
 void func_801E6A64(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0x26, a1 * 13 + 0x42);
+    DrawMenuHandPointer(a0, 0, 0x26, a1 * 13 + 0x42);
 }
 
-/** @brief Call func_801F0A34 with a0, zero, 0x28, 0x39. */
+/** @brief Call DrawMenuHandPointer with a0, zero, 0x28, 0x39. */
 void func_801E6A9C(s32 a0) {
-    func_801F0A34(a0, 0, 0x28, 0x39);
+    DrawMenuHandPointer(a0, 0, 0x28, 0x39);
 }
 
-/** @brief Call func_801F0A34 with a0, zero, 0x28, 0x94. */
+/** @brief Call DrawMenuHandPointer with a0, zero, 0x28, 0x94. */
 void func_801E6AC4(s32 a0) {
-    func_801F0A34(a0, 0, 0x28, 0x94);
+    DrawMenuHandPointer(a0, 0, 0x28, 0x94);
 }
 
 /**
@@ -475,7 +475,7 @@ void func_801E6AC4(s32 a0) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x9A for Y)
  */
 void func_801E6AEC(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x9A);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x9A);
 }
 
 /**
@@ -484,7 +484,7 @@ void func_801E6AEC(s32 a0, s32 a1) {
  * @param a1 Row index (modulo 4, multiplied by 13, offset by 0x43 for Y)
  */
 void func_801E6B3C(s32 a0, s32 a1) {
-    func_801F0A34(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
+    DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x43);
 }
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6B8C);
@@ -599,7 +599,7 @@ dispatch:
         *statePtr = 3;
         break;
     case 0x3:
-        ctx->itemPtr = func_801F08D4(1, 8, D_801EC814[ctx->commandIdx], 1);
+        ctx->itemPtr = GetMenuText(1, 8, D_801EC814[ctx->commandIdx], 1);
         ctx->commandIdx = func_801F76E0(inputRepeat, ctx->commandMask, ctx->commandIdx);
         if (popcount(func_80036EC0()) >= 2) {
             ctx->drawFlags &= ~MAGIC_DRAW_SUB_CURSOR;
@@ -659,7 +659,7 @@ dispatch:
         ctx->slideOffset = -0xF80;
         func_801E66C0(ctx);
         if (ctx->refreshHelpText != 0) {
-            ctx->itemPtr = func_801F08D4(1, 8, D_801EC814[ctx->commandIdx], 1);
+            ctx->itemPtr = GetMenuText(1, 8, D_801EC814[ctx->commandIdx], 1);
         }
         ctx->upperPage = ctx->slotCursor[ctx->charIdx] / 4;
         if (ctx->headerCursorActive != 0) {
@@ -708,7 +708,7 @@ dispatch:
         ctx->slideOffset = 0xF80;
         func_801E66C0(ctx);
         if (ctx->refreshHelpText != 0) {
-            ctx->itemPtr = func_801F08D4(1, 8, D_801EC814[ctx->commandIdx], 1);
+            ctx->itemPtr = GetMenuText(1, 8, D_801EC814[ctx->commandIdx], 1);
         }
         if (ctx->headerCursorActive != 0) {
             func_801E6A9C(1);
@@ -1125,7 +1125,7 @@ dispatch:
     /* 0x1B-0x20: exchange - pick the other character, with the partner panel slides */
     case 0x1B:
         ctx->drawFlags |= MAGIC_DRAW_LR_ARROWS;
-        ctx->itemPtr = func_801F08D4(1, 8, 3, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 3, 0);
         ctx->drawMode = 4;
         ctx->lowerPage = ctx->slotCursor[ctx->partnerCharIdx] / 4;
         func_801E69EC(ctx, 0, ctx->commandIdx);
@@ -1134,7 +1134,7 @@ dispatch:
         *statePtr = 0x1C;
         return;
     case 0x1C:
-        ctx->itemPtr = func_801F08D4(1, 8, 3, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 3, 0);
         func_801E69EC(ctx, 0, ctx->commandIdx);
         func_801E6B3C(0, ctx->slotCursor[ctx->charIdx]);
         func_801E6AC4(1);
@@ -1479,7 +1479,7 @@ dispatch:
         ctx->promptCursor = 0;
         /* fallthrough */
     case 0x33:
-        ctx->itemPtr = func_801F08D4(1, 8, 7, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 7, 0);
         func_801E69EC(ctx, 0, ctx->commandIdx);
         func_801E6B3C(0, ctx->slotCursor[ctx->charIdx]);
         func_801E6AEC(0, ctx->slotCursor[ctx->partnerCharIdx]);
@@ -1528,7 +1528,7 @@ dispatch:
         ctx->promptCursor = 0;
         /* fallthrough */
     case 0x36:
-        ctx->itemPtr = func_801F08D4(1, 8, 7, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 7, 0);
         func_801E69EC(ctx, 0, ctx->commandIdx);
         func_801E6B3C(0, ctx->slotCursor[ctx->charIdx]);
         func_801E6AEC(0, ctx->slotCursor[ctx->partnerCharIdx]);
@@ -1712,7 +1712,7 @@ dispatch:
         ctx->partnerQty = func_801E5CAC(ctx->partnerCharIdx, ctx->exchangeSpellId);
         /* fallthrough */
     case 0x3D:
-        ctx->itemPtr = func_801F08D4(1, 8, 7, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 7, 0);
         ctx->drawFlags |= MAGIC_DRAW_QTY_EDITOR;
         func_801E5A28(ctx->charIdx, 0);
         func_801E5A28(ctx->partnerCharIdx, 1);
@@ -1724,7 +1724,7 @@ dispatch:
         *statePtr = 0x3F;
         return;
     case 0x3E:
-        ctx->itemPtr = func_801F08D4(1, 8, 7, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 7, 0);
         func_801E69EC(ctx, 0, ctx->commandIdx);
         func_801E6B3C(0, ctx->slotCursor[ctx->charIdx]);
         if (!(ctx->drawFlags & MAGIC_DRAW_NO_LOWER_CUR)) {
@@ -1893,7 +1893,7 @@ dispatch:
         /* fallthrough */
     case 0x48:
         ctx->sortCursor = func_801F6768(inputRepeat, ctx->sortOptionCount, ctx->sortCursor);
-        ctx->itemPtr = func_801F08D4(1, 8, ctx->sortCursor + 15, 1);
+        ctx->itemPtr = GetMenuText(1, 8, ctx->sortCursor + 15, 1);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
             if (func_801E64FC(ctx->charIdx, ctx->sortCursor) == 0) {
@@ -2280,7 +2280,7 @@ dispatch:
         *statePtr = 0x61;
         /* fallthrough */
     case 0x61:
-        ctx->itemPtr = func_801F08D4(1, 8, 12, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 12, 0);
         ctx->drawFlags |= MAGIC_DRAW_SUB_CURSOR;
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
@@ -2316,7 +2316,7 @@ dispatch:
         break;
     case 0x62:
         ctx->drawFlags |= MAGIC_DRAW_LR_ARROWS;
-        ctx->itemPtr = func_801F08D4(1, 8, 13, 0);
+        ctx->itemPtr = GetMenuText(1, 8, 13, 0);
         ctx->drawMode = 4;
         ctx->lowerPage = ctx->slotCursor[ctx->partnerCharIdx] >> 2;
         func_801E69EC(ctx, 0, ctx->commandIdx);
@@ -2478,7 +2478,7 @@ dispatch:
     /* 0x6C-0x6F: discard the stock under the cursor, with a second confirm when max HP would
      * drop */
     case 0x6C:
-        menumgc_formatSpellCharName(func_801F08D4(1, 8, 14, 0), D_801ED020,
+        menumgc_formatSpellCharName(GetMenuText(1, 8, 14, 0), D_801ED020,
                                     g_gameState.chars[ctx->discardCharIdx].magic[ctx->discardSlot].magicId, ctx->discardCharIdx);
         func_801F728C(D_801ED020, 0x6B);
         ctx->yesNoCursor = 1;
