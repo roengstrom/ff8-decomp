@@ -71,15 +71,18 @@ static void SetHandPointerToCardId(s32 isActive, s32 pointAtCardId);
 static u8 *GetCardHelpText(s32 cardId);
 static void CountOwnedCardsByType(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
+static void func_801E5F4C(CardMenuContext *ctx);
+static void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
 void *func_801E5F7C(void *, void *, s32, s32, s32);
 void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E67E4(void *, void *, s32, s32, s32);
-void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
+static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
 void *func_801E66AC(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E634C(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
+static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
 
 static u8 *GetCardMenuLabel(s32 id) {
     return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CARD, id, MENU_TEXT_LABEL);
@@ -351,7 +354,7 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
  * @brief Card menu tick: run the state machine, then the card image loader.
  * @param ctx Card menu state.
  */
-void func_801E5F4C(CardMenuContext *ctx) {
+static void func_801E5F4C(CardMenuContext *ctx) {
     UpdateCardMenu(ctx);
     UpdateCardPictureLoad(ctx);
 }
@@ -367,7 +370,7 @@ INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E5F7C);
  * @param a3 Dialog type identifier
  * @param stackArg Scroll offset
  */
-void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg) {
+static void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = a3;
@@ -487,7 +490,7 @@ INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E67E4);
  * @param a3 Dialog type identifier
  * @param stackArg Scroll offset
  */
-void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg) {
+static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = a3;
@@ -517,7 +520,7 @@ void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackA
  * @param a2 Y base position
  * @return Final render chain result
  */
-void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
+static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
     void *result;
     s32 saved;
     s32 v1;
