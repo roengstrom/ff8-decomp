@@ -434,7 +434,64 @@ void func_800B3FD4(Slot *slot, u8 mode) {
     g_gameState.locationId = D_800D228C[func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B438C);
+void func_800B438C(Slot *slot, s32 mode) {
+    s32 idx;
+    Track *track;
+    s32 y;
+    idx = -1;
+    if (D_800C971C != 0) {
+        if ((D_800C4D38 >= 0 && D_800C4D38 < 10) || D_800C4D38 == 128) {
+            idx = 1;
+        } else if (D_800C4D38 == 50) {
+            idx = 2;
+        } else if (D_800C4D38 == 48) {
+            idx = 3;
+        } else if ((D_800C4D38 >= 32 && D_800C4D38 <= 40) || D_800C4D38 == 132) {
+            idx = 5;
+        } else if (D_800C4D38 == 49) {
+            idx = 1;
+        }
+    } else {
+        if ((D_800C4D38 >= 0 && D_800C4D38 < 10) || D_800C4D38 == 128) {
+            idx = 0;
+        } else if (D_800C4D38 == 50) {
+            idx = 2;
+        } else if (D_800C4D38 == 48) {
+            idx = 3;
+        } else if ((D_800C4D38 >= 32 && D_800C4D38 <= 40) || D_800C4D38 == 132) {
+            idx = 4;
+        } else if (D_800C4D38 == 49) {
+            idx = 0;
+        }
+    }
+    if (idx >= 0) {
+        track = &slot->tracks[idx];
+        D_800C9868.vx = track->trans_x;
+        D_800C9868.vy = track->trans_z;
+        y = track->trans_y;
+        D_800C9770[1].vz = 0;
+        D_800C9770[1].vx = 0;
+        D_800C9868.vz = y;
+        D_800C9770[1].vy = track->rot_y;
+        D_800D2390.tail.vy = slot->unk60;
+    }
+    if (
+        (D_800C4D38 >= 0 && D_800C4D38 < 10)
+        || D_800C4D38 == 128
+        || (D_800C4D38 >= 16 && D_800C4D38 <= 22)
+        || (D_800C4D38 >= 64 && D_800C4D38 <= 66)
+        || D_800C4D38 == 49
+        || (D_800C4D38 >= 32 && D_800C4D38 <= 40)
+        || D_800C4D38 == 132
+        || D_800C4D38 == 50
+        || D_800C4D38 == 48
+    ) {
+        D_800C4D3C = ((u8 *)&slot->unk6C)[0];
+    } else {
+        D_800C4D3C = 0;
+    }
+    D_800C4D28 = ((u8 *)&slot->unk6C)[2];
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B454C);
 
