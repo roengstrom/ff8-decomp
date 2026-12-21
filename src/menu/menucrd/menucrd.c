@@ -71,7 +71,7 @@ static void SetHandPointerToCardId(s32 isActive, s32 pointAtCardId);
 static u8 *GetCardHelpText(s32 cardId);
 static void CountOwnedCardsByType(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
-static void func_801E5F4C(CardMenuContext *ctx);
+static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
 void *func_801E5F7C(void *, void *, s32, s32, s32);
 void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
@@ -350,11 +350,7 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
     func_801F0948(ctx->intensity);
 }
 
-/**
- * @brief Card menu tick: run the state machine, then the card image loader.
- * @param ctx Card menu state.
- */
-static void func_801E5F4C(CardMenuContext *ctx) {
+static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx) {
     UpdateCardMenu(ctx);
     UpdateCardPictureLoad(ctx);
 }
@@ -548,7 +544,7 @@ static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
  * initializes the first card entry.
  */
 void func_801E6AA8(void) {
-    CardMenuContext *ctx = func_801F179C(func_801E5F4C, func_801E69AC);
+    CardMenuContext *ctx = func_801F179C(UpdateCardMenuAndPictureLoading, func_801E69AC);
 
     g_currentCardPageImageFile = -1;
     g_requestedCardPageImageFile = -1;
@@ -561,7 +557,7 @@ void func_801E6AA8(void) {
         g_currentCardPageImageFile = -1;
         CountOwnedCardsByType(ctx);
         RequestCardPictures(0);
-        func_801E5F4C(ctx);
+        UpdateCardMenuAndPictureLoading(ctx);
     }
 }
 
