@@ -493,7 +493,204 @@ void func_800B438C(Slot *slot, s32 mode) {
     D_800C4D28 = ((u8 *)&slot->unk6C)[2];
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B454C);
+s32 func_800B454C(s32 modelId, s32 arg1) {
+    u32 vehicleId;
+    s32 val1;
+    s32 val2;
+    s32 val3;
+    s32 val4;
+    s32 ret;
+    s32 cond;
+    vehicleId = ConvertModelIdToVehicleId(modelId);
+    val1 = 0;
+    if (D_800CA038.vx != 0 || D_800CA038.vy != 0 || D_800CA038.vz != 0) {
+        val1 = 1;
+    }
+    cond = D_800C4D38 == 49;
+    val2 = D_800DDB00[arg1]->field52;
+    val3 = D_800DDB00[arg1]->unk0C;
+    ret = 0;
+    if (vehicleId < 10 || vehicleId == 128) {
+        if (!cond) {
+            if (val1 != 0) {
+                ret = 1;
+            } else if (D_800C4D54 != 1) {
+                if (D_800C5C04 >= 0) {
+                    ret = D_800C5C04;
+                } else if (D_800C4D54 == 0 && !(func_8009CC3C() & 0xFE)) {
+                    ret = 128;
+                } else {
+                    ret = D_800C4D54;
+                }
+            }
+            if (ret == 128) {
+                if (D_800C4D54 == 0) {
+                    if (vehicleId < 2) {
+                        ret = 2;
+                    } else if (vehicleId == 2) {
+                        ret = 3;
+                    } else if (vehicleId == 6) {
+                        ret = 4;
+                        if (func_8009CC3C() >= 201) {
+                            ret = 2;
+                        }
+                    }
+                }
+            }
+            if (D_800C4D54 != 0 || ret != 0) {
+                val2 += 16;
+                if (ret != D_800C4D54) {
+                    val2 = 0;
+                }
+            }
+            if (val2 >= val3) {
+                if (ret != 1) {
+                    if (vehicleId < 2) {
+                        if (D_800C4D54 == 3) {
+                            ret = 0;
+                            val2 = 0;
+                        } else if (!(func_8009CC3C() & 0xFC)) {
+                                ret = 3;
+                                val2 = 0;
+                        } else {
+                            val2 = val3 - 1;
+                        }
+                    } else if (vehicleId == 2) {
+                        if (ret != vehicleId || func_8009CC3C() < 65) {
+                            if (ret != 3) {
+                                val4 = ret == 2 ? 4 : 0;
+                            } else {
+                                val4 = 2;
+                            }
+                            ret = val4;
+                        }
+                        val2 = 0;
+                    } else if (vehicleId == 6) {
+                        if (ret - 3 < 2U) {
+                            ret = 0;
+                            val2 = 0;
+                        } else {
+                            do {
+                                if (func_8009CC3C() & 0xFC) {
+                                    val2 = val3 - 1;
+                                } else {
+                                    ret = 3;
+                                    val2 = 0;
+                                }
+                            } while (0);
+                        }
+                    }
+                } else {
+                    val2 %= val3;
+                }
+            }
+        } else {
+            ret = D_800C5C04;
+            if (ret < 0) {
+                ret = 6;
+                if (val1 == 0) {
+                    ret = 5;
+                    if (D_800C4D54 == 5 && !(func_8009CC3C() & 0xFC)) {
+                        ret = 7;
+                    } else {
+                        ret = D_800C4D54;
+                    }
+                    if (ret == 6) {
+                        ret = 5;
+                    }
+                }
+            }
+            if (D_800D23D8.header[0] == 7) {
+                val2 = D_800C4D58;
+            } else {
+                val2 += 16;
+                if (ret != D_800C4D54) {
+                    val2 = 0;
+                } else if (val2 >= val3) {
+                    if (ret == 7) {
+                        ret = 5;
+                        val2 = 0;
+                    } else if (ret == 4) {
+                        ret = 0;
+                        val2 = 0;
+                    } else {
+                        val2 %= val3;
+                    }
+                }
+            }
+        }
+        D_800C4D58 = val2;
+    } else if (modelId == 2) {
+        if (D_800D23D8.header[0] == 7) {
+            if (D_800C4D54 == 4) {
+                if (D_800C4D58 < val3) {
+                    ret = 3;
+                    val2 = D_800C4D58;
+                } else {
+                    ret = 1;
+                    val2 += 16;
+                    val2 %= val3;
+                }
+            }
+            if (D_800C5C38 != ret) {
+                val2 = 0;
+            }
+        } else if (D_800C5BFC != 0) {
+            val2 += 16;
+            val2 %= val3;
+            ret = 1;
+            if (D_800C5C38 != ret) {
+                val2 = 0;
+            }
+        } else {
+            if (D_800C4D54 == 4) {
+                ret = 3;
+            } else if (D_800C4D54 == 5) {
+                ret = 0;
+            } else if (D_800C4D54 == 6) {
+                ret = 1;
+            } else if (D_800C4D54 == 7) {
+                ret = 2;
+            }
+            val2 = D_800C4D58;
+        }
+    } else if (modelId == 3) {
+        ret = 1;
+        if (D_800DCAD8 == 0) {
+            if (D_800C5C3C == 0 && !(func_8009CC3C() & 0xFE)) {
+                ret = 2;
+            } else {
+                ret = D_800C5C3C;
+            }
+            if (ret == 1) {
+                ret = 0;
+            }
+        }
+        val2 += 48;
+        if (ret != D_800C5C3C) {
+            val2 = 0;
+        } else if (val2 >= val3) {
+            if (ret == 2) {
+                ret = 0;
+                val2 = 0;
+            } else {
+                val2 %= val3;
+            }
+        }
+    } else if (modelId == 1) {
+        if (D_800D23D8.header[0] - 5 < 2U) {
+            val2 = D_800C4D58;
+        } else {
+            val2 = 0;
+            if (D_800C4D38 != 50) {
+                val2 = val3 - 1;
+            }
+        }
+    }
+    D_800DDB00[arg1]->field52 = val2;
+    func_800C2B04(arg1, 13, ret, 0);
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B4AA0);
 
