@@ -78,11 +78,11 @@ static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
 static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
-void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E67E4(void *, void *, s32, s32, s32);
 static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
 void *func_801E66AC(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-void *func_801E634C(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
@@ -453,25 +453,35 @@ static void *DrawCardBacksideSprite(CardMenuContext *unused, void *ot, void *hea
     return DrawSpriteFromTable(ot, head, &g_currentPageCardTable, CARD_BACKSIDE_INDEX, x, y, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-/**
- * @brief Render a card entry text with highlight detection.
- *
- * Computes divmod-by-11 on the card index at offset 0x2E to get
- * page (quotient) and column (remainder). If the page+0x30 matches
- * g_currentCardPageImageFile and the card is inactive (byte 0x42 == 0), renders
- * the text using the card remainder as the palette selector.
- * Otherwise renders with palette index 0xB.
- *
- * @param a0 Card entry pointer
- * @param a1 X position
- * @param a2 Y position
- * @param a3 Text index
- * @param stackArg Color/attribute
- * @return Result from DrawSpriteFromTable
- */
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", DrawCardPicture);
+static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+    s32 page = ctx->selectedCardId / CARDS_PER_PAGE;
+    s32 index = ctx->selectedCardId % CARDS_PER_PAGE;
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E634C);
+    if (page + MNGRP_CARD_PAGE_IMAGES == g_currentCardPageImageFile && !ctx->drawCardsFaceDown) {
+        head = DrawSpriteFromTable(ot, head, &g_currentPageCardTable, index, x, y, g_menuTint[MENU_TINT_NORMAL]);
+    } else {
+        head = DrawSpriteFromTable(ot, head, &g_currentPageCardTable, CARD_BACKSIDE_INDEX, x, y, g_menuTint[MENU_TINT_NORMAL]);
+    }
+    return head;
+}
+
+static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+    head = drawIcon(ot, head, ICON_NUM, x + 127, y, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.iconType = ICON_CARDS;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = 161;
+    g_menuDisplayCfg.windowBackgroundRect.h = 159;
+    g_menuDisplayCfg.columnCount = CARDS_PER_PAGE;
+    g_menuDisplayCfg.pageStart = ctx->currentPage;
+    g_menuDisplayCfg.pageEnd = ctx->previousPage;
+    g_menuDisplayCfg.scrollOffset = ctx->scroll;
+    g_menuDisplayCfg.dataPtr = ctx;
+    head = func_801F5EFC(ot, head, x + 40, y, g_menuTint[MENU_TINT_NORMAL], ctx->currentPage);
+    head = func_801F5F60(ot, head, g_menuTint[MENU_TINT_NORMAL], 3);
+    return func_801EFBB4(ot, head, DrawCardListRow);
+}
 
 static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     s32 value;
@@ -587,7 +597,7 @@ static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
     result = func_801E6920(ctx, a1, result, 0x18, v1);
     v1 = 0x6;
     result = DrawCardHelpTextBox(ctx, a1, result, 0x18, v1);
-    result = func_801E634C(ctx, a1, result, 0x1E, 0x1E);
+    result = DrawCardListBox(ctx, a1, result, 0x1E, 0x1E);
     func_801F1B10();
     storeGpuPacket(saved);
     return result;
