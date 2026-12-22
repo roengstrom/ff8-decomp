@@ -5,13 +5,16 @@
 #include "memlayout.h"
 #include "world.h"
 #include "gamestate.h"
+#include "snd_init.h"
 #include "world/we_object0.h"
 #include "world/we_object1.h"
 #include "world/we_object2.h"
 #include "world/we_object3.h"
 #include "world/we_object4.h"
+#include "world/we_object6.h"
 #include "world/we_object7.h"
 #include "world/we_object10.h"
+#include "world/we_object13.h"
 #include "psxsdk/libapi.h"
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
@@ -105,13 +108,13 @@ s32 func_800997E8(u16 *arg0) {
     if (val1 == 2) {
         return result;
     }
-    if (D_800C4D38 >= 10U && D_800C4D38 != 128) {
+    if (g_currentVehicle >= 10U && g_currentVehicle != 128) {
         return result;
     }
     if (D_800C4D50 == 0) {
         return result;
     }
-    val2 = ptr[(s16)func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
+    val2 = ptr[(s16)func_800A5E40(g_playerPosition.vx, g_playerPosition.vy)];
     type = D_800C4D64->groundType;
     if (type - 27 < 2U) {
         return result;
@@ -175,10 +178,10 @@ s32 func_800997E8(u16 *arg0) {
  * @param script World-engine script — a 0-terminated table of byte-offsets,
  *               each pointing to an image record within the same buffer.
  */
-void func_80099B48(Entity *entity, s32 *script) {
+void func_80099B48(WorldObjList *objList, s32 *script) {
     s32 mode;
 
-    if (entity->field46 & 1) {
+    if (objList->regionMask & 1) {
         s32 i = 0;
         s32 off = script[0];
         while (off != 0) {
@@ -326,7 +329,7 @@ void func_80099F78(void) {
 
     best = -1;
 
-    if ((D_800C4D38 < 10U || D_800C4D38 == 128) && D_800C4D54 == 1) {
+    if ((g_currentVehicle < 10U || g_currentVehicle == 128) && D_800C4D54 == 1) {
         if (D_800C4D58 >= 272) {
             if (D_800C5258 == 0) {
                 func_80099EDC(0);
@@ -345,7 +348,7 @@ void func_80099F78(void) {
         }
     }
 
-    if (D_800C4D38 == 49 && D_800C4D54 == 6) {
+    if (g_currentVehicle == VEHICLE_CHOCOBO && D_800C4D54 == 6) {
         if (D_800C4D58 >= 272) {
             D_800C5260 = 1;
         } else {
@@ -358,8 +361,8 @@ void func_80099F78(void) {
         }
     }
 
-    if (D_800C4D38 - 32 < 9U || D_800C4D38 == 132) {
-        if (D_800C4D38 - 39 < 2U) {
+    if (g_currentVehicle - 32 < 9U || g_currentVehicle == 132) {
+        if (g_currentVehicle - 39 < 2U) {
             slot = 12;
         } else {
             slot = 5;
@@ -378,7 +381,7 @@ void func_80099F78(void) {
         func_8009D1B8(12);
     }
 
-    if (D_800C4D38 == 50) {
+    if (g_currentVehicle == VEHICLE_RAGNAROK) {
         slot = 6;
         func_8009D16C(slot);
         pan = (D_800C4D4C >> 2) + 80;
@@ -393,7 +396,7 @@ void func_80099F78(void) {
         func_8009D1B8(6);
     }
 
-    if (D_800C4D38 == 48) {
+    if (g_currentVehicle == VEHICLE_BALAMB_GARDEN) {
         slot = 8;
         func_8009D16C(slot);
         pan = (D_800C4D4C >> 1) + 60;
@@ -407,7 +410,7 @@ void func_80099F78(void) {
         if (D_800C4D64->groundType - 33 < 2U) {
             slot = 9;
             func_8009D16C(slot);
-            pan = (D_800C9870.word >> 2) + 64;
+            pan = (g_playerPosition.vz >> 2) + 64;
             if (pan > 127) {
                 pan = 127;
             }
@@ -423,7 +426,7 @@ void func_80099F78(void) {
         func_8009D1B8(9);
     }
 
-    if (D_800C4D38 - 64 < 3U) {
+    if (g_currentVehicle - 64 < 3U) {
         s32 r;
         s32 v;
         func_8009D16C(4);
@@ -527,7 +530,7 @@ void func_8009A638(void) {
 
     D_800C4D34 = 0;
     D_800C4D3C = 0;
-    D_800C4D38 = 0;
+    g_currentVehicle = 0;
     D_800C4D40 = 0;
     D_800C4D44 = 0x10;
     D_800C4D48 = 0;
@@ -589,8 +592,8 @@ void func_8009A7C0(void) {
     D_800C97E4 = *p; p += 2;
     D_800C9E58 = *p; p += 2;
     D_800C4F14 = D_800C9E80 = *p; p += 2;
-    D_800C4F2C[2] = D_800C9FE0 = *p; p += 1;
-    D_800C4F2C[3] = D_800C97DC = *p; p += 1;
+    D_800C4F2C[0].lba = D_800C9FE0 = *p; p += 1;
+    D_800C4F2C[0].size = D_800C97DC = *p; p += 1;
     D_800C9718 = *p; p += 1;
     D_800C9710 = *p; p += 1;
     D_800C4F4C[0].field8 = D_800C9FC8 = *p; p += 1;
@@ -764,8 +767,8 @@ s32 func_8009AEE4(s32 mode) {
         }
         D_800C4D8C++;
         if ((D_800C4D8C * 11) << 13 > D_800C4F4C[mode].fieldC) {
-            if (D_800C4D38 == 50 && D_800C5268 < 0) {
-                func_8009FF70(50, D_800C4D3C, buf2);
+            if (g_currentVehicle == VEHICLE_RAGNAROK && D_800C5268 < 0) {
+                func_8009FF70(VEHICLE_RAGNAROK, D_800C4D3C, buf2);
                 if (D_800D2390.head.vz == buf2[2]) {
                     D_800C5268 = 0;
                 }
@@ -776,7 +779,7 @@ s32 func_8009AEE4(s32 mode) {
             if (D_800D23D8.header[0] >= 5) {
                 return;
             }
-            if (D_800C4D38 == 50 && D_800C5268 < 3) {
+            if (g_currentVehicle == VEHICLE_RAGNAROK && D_800C5268 < 3) {
                 return;
             }
             D_800C4D84 = 0;
@@ -1043,7 +1046,7 @@ void func_8009B954(s32 x, s32 y, s32 isInitializing) {
     }
 
     if (isInitializing) {
-        s32 cell = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+        s32 cell = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
         D_800C8CE8 = collectActiveKeyEntries(D_800C8D58);
         func_8009D760(D_800C8E58);
         D_800C4DA0 = cell % 128;
@@ -1147,7 +1150,7 @@ void func_8009B954(s32 x, s32 y, s32 isInitializing) {
         state = D_800C4DB8;
         if (state == 1
                 && (D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & PADRdown)
-                && D_800C4D38 == 50) {
+                && g_currentVehicle == VEHICLE_RAGNAROK) {
             D_800C4DB8 = 2;
             strcpy(D_800C8D18, rec);
             func_800BC744(D_800C8D18, 46);
@@ -1254,10 +1257,10 @@ static void func_8009BFA0(DVECTOR *coords, s16 count) {
  * Transforms the constant view offset @c D_800980DC by a rotation matrix into a
  * local vector. The matrix is normally the global @c D_800C9838, but a per-frame
  * matrix from @c func_800ACD38 is used instead when a special mode is active:
- * @c D_800C4D38 == 0x32, @c D_800C4D3C == 0, @c D_800D23D8.header[0] == 0, and the angle
+ * @c g_currentVehicle == VEHICLE_RAGNAROK, @c D_800C4D3C == 0, @c D_800D23D8.header[0] == 0, and the angle
  * from @c getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy) is within @c ±0x241.
  *
- * The transformed offset's X and Z are added to the base position @c D_800C9868
+ * The transformed offset's X and Z are added to the base position @c g_playerPosition
  * to form @c D_800D23C0 (Z cleared), then the rotation and translation matrices
  * @c D_800C9838 are loaded into the GTE.
  */
@@ -1274,16 +1277,16 @@ void func_8009C070(void) {
        @c v) is within ±0x241 of zero — build a per-frame matrix; else use the
        global one. @c v is assigned in the condition so the lazy @c abs() compares
        a plain variable (a narrow operand would split the compare in two). */
-    if (D_800C4D38 == 0x32 && D_800C4D3C == 0 && D_800D23D8.header[0] == 0 &&
+    if (g_currentVehicle == VEHICLE_RAGNAROK && D_800C4D3C == 0 && D_800D23D8.header[0] == 0 &&
         (v = angle, ABS(v) < 0x241)) {
         func_800ACD38(&localMtx);
         ApplyMatrixLV(&localMtx, &localA, &localB);
     } else {
         ApplyMatrixLV(&D_800C9838, &localA, &localB);
     }
-    D_800D23C0.z = 0;
-    D_800D23C0.x = D_800C9868.vx + localB.vx;
-    D_800D23C0.y = D_800C9868.vy + localB.vz;
+    D_800D23C0.vz = 0;
+    D_800D23C0.vx = g_playerPosition.vx + localB.vx;
+    D_800D23C0.vy = g_playerPosition.vy + localB.vz;
     SetRotMatrix(&D_800C9838);
     SetTransMatrix(&D_800C9838);
 }
@@ -1295,11 +1298,11 @@ void func_8009C070(void) {
  * @brief Set up the world-to-screen transform and refresh the active command
  *        descriptors.
  *
- * Transforms @c D_800C9868 with @c func_800BC544 into a local vector, mirrors
+ * Transforms @c g_playerPosition with @c func_800BC544 into a local vector, mirrors
  * it into @c D_800C9748, then projects it with @c worldPosToCell (whose return
  * angle is stashed for @c D_800D212C) and resolves a command descriptor with
  * @c glyphAt. That descriptor is published to @c D_800C4D64 / @c D_800C4D74
- * (and to @c D_800C4D6C / @c D_800C4D68 when @c D_800C4D38 holds 0x31). Per-frame
+ * (and to @c D_800C4D6C / @c D_800C4D68 when @c g_currentVehicle holds 0x31). Per-frame
  * scratch (@c D_800C4D48, @c D_800C9E38) is cleared, and the rotation and
  * translation matrices @c D_800C9838 are loaded into the GTE.
  */
@@ -1308,13 +1311,13 @@ void func_8009C1A4(void) {
     ProjBuf buf;
     WorldBlockPolygon *poly;
 
-    func_800BC544((VECTOR *)&D_800C9868, &local);
+    func_800BC544((VECTOR *)&g_playerPosition, &local);
     D_800C9748 = local;
     buf.angle = worldPosToCell(&local, &buf.proj);
     poly = glyphAt((GlyphQuery *)&local, &D_800C97F4);
     D_800C4D64 = poly;
     D_800C4D74 = poly;
-    if (D_800C4D38 == 0x31) {
+    if (g_currentVehicle == VEHICLE_CHOCOBO) {
         D_800C4D6C = poly;
         D_800C4D68 = poly;
     }
@@ -1332,7 +1335,7 @@ void func_8009C1A4(void) {
 /**
  * @brief Tear down the current world-map scene and hand off for the given command.
  *
- * For the relevant dispatch modes (@c D_800C4D38 of 0x30 / 0x32) and commands
+ * For the relevant dispatch modes (@c g_currentVehicle of 0x30 / 0x32) and commands
  * @c cmd of 0x2C / 0x41 / 0x11, runs two @c func_800A2D50 visibility checks and
  * toggles display bit @c 0x20 of @c D_800780D8[0x108] / @c D_800D23D8[0x66]
  * (cleared when both pass, set otherwise). Then @c func_8009D630 tears down prior
@@ -1347,10 +1350,10 @@ void func_8009C1A4(void) {
 void func_8009C294(s32 cmd) {
     s32 i;
 
-    if ((D_800C4D38 == 0x32 || D_800C4D38 == 0x30) &&
+    if ((g_currentVehicle == VEHICLE_RAGNAROK || g_currentVehicle == VEHICLE_BALAMB_GARDEN) &&
         ((cmd & 0xFFFF) == 0x2C || (cmd & 0xFFFF) == 0x41 || (cmd & 0xFFFF) == 0x11)) {
-        if (func_800A2D50(0, func_800BEC1C(D_800C4D38), &D_800C9770[1], 0, 0, 0) &&
-            func_800A2D50(D_800C4D38, 0, &D_800C9770[1], 0, 0, 0)) {
+        if (func_800A2D50(0, func_800BEC1C(g_currentVehicle), &D_800C9770[1], 0, 0, 0) &&
+            func_800A2D50(g_currentVehicle, 0, &D_800C9770[1], 0, 0, 0)) {
             u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
             D_800780D8[0x108] &= ~0x20;
             D_800D23D8.unk66 &= ~0x20;
@@ -1367,7 +1370,7 @@ void func_8009C294(s32 cmd) {
     g_worldTransfer.mode = WORLD_EXIT_TO_FIELD;
     g_worldTransfer.param.entrance.entranceIndex = cmd;
     g_worldTransfer.param.entrance.facingDirection = -1;
-    g_worldTransfer.vehicle = D_800C4D38;
+    g_worldTransfer.vehicle = g_currentVehicle;
     func_800B3FD4(D_800D226C, 1);
     D_800D226C->bytes[1] = 0;
     for (i = 0; i < 13; i++) {
@@ -1640,7 +1643,7 @@ void func_8009C8CC(s32 val) {
  * @param scale Size multiplier (quad is @c scale*128 wide, @c scale*96 tall).
  * @param frame Texture frame index — feeds the CLUT and @c SetSemiTrans.
  */
-void func_8009C8E0(u16 x, s32 y, s32 scale, s32 frame) {
+void func_8009C8E0(s16 x, s32 y, s32 scale, s32 frame) {
     POLY_FT4 *p;
 
     p = &D_800C8648[0];

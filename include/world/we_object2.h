@@ -48,13 +48,31 @@ extern s32             D_800C9730;        /* GTE projection-plane distance (SetG
 extern s32             D_800D2448;        /* world-ready gate flag (func_8009F6EC bit 0x10). */
 
 extern void func_80099EDC(s32 idx);
+extern void loadImageScript(s32 *script);
+extern void func_8009CDFC(s32 a0, s8 val);
+extern void func_8009D0F0(void);
+extern s32 func_8009D16C(s32 idx);
+extern s32 func_8009D1B8(s32 idx);
 extern void func_8009D214(s16 x, s16 y, s16 count, DVECTOR *coords);
+extern void func_8009D3F4(void);
+extern void func_8009D44C(s32 marker);
+extern void setupWorldRender(void);
 extern u8 collectActiveKeyEntries(DVECTOR *out);
+extern s32 pickAudioTransition(s32 vehicleId, s32 cmd);
 extern void func_8009D630(void);
 extern void func_8009D688(s16 x, s16 y, DVECTOR *coords);
 extern void func_8009D760(DVECTOR *s);
 extern s32 func_8009D864(s32 idx);
+extern void func_8009D954(void);
+extern s32 func_8009D9C8(s32 idx);
 extern Entry12 *func_8009DA54(u8 key);
+extern void func_8009FE80(SVECTOR *a0, MATRIX *a1);
+extern void func_8009FEBC(s32 unused, SVECTOR *vec);
+extern s32 func_8009FF0C(s32 vehicleId, s32 mode);
+extern void func_8009FF70(s32 vehicleId, s32 mode, u16 *out);
+extern s32 func_800A0000(s32 vehicleId, s32 mode, s32 scroll);
+extern s32 func_800A009C(s32 vehicleId, s32 mode);
+extern void setupWorldMapView(VECTOR *pos, WorldView *proj, WorldView *view, s32 *unused);
 extern s32  func_800BD380(s16 *outLow, s16 *outHigh);
 extern s32  func_800BD2A0(s16 *outLow, s16 *outHigh);
 extern s32  func_800BD460(s16 *outLow, s16 *outHigh);

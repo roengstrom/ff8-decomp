@@ -69,12 +69,16 @@ extern s32             D_800DD698;
 extern s32             D_800DD69C;
 extern s32             D_800C971C;
 
-extern s32 func_800BC218(s32, VECTOR *, SVECTOR *);
-
-/* Per-scene angle bias applied to a placed sprite fan. */
-extern s32 func_800BC5E0(s32 ctx);
+extern s32 func_800BC218(s32 modelId, VECTOR *, SVECTOR *);
+extern void func_800BC44C(void);
+extern s32 func_800BC46C(u16 *out);
+extern s32 func_800BC5E0(s32 modelId);
+extern s32 func_800BC688(s32 key, s32 start);
 extern u8 *func_800BC744(u8 *dst, s32 idx);
 extern s32 func_800BD040(s32 unused);
+extern s32 func_800BD058(s32 amount);
+extern s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle);
+extern void func_800BD540(WorldObjList *e);
 extern void func_800BFFEC(void);
 extern void func_800C2C00(s32 a, s32 b, s32 c, s32 d, s32 e, U64 *f, s32 g, U64 *h);
 extern u8 *func_800BC8D8(u8 *buf, s32 magicId);

@@ -1,3 +1,4 @@
+#include "cdrom.h"
 #include "common.h"
 #include "gamestate.h"
 #include "ui/countdown.h"
@@ -5,6 +6,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
 #include "psxsdk/libetc.h"
+#include "snd_init.h"
 #include "world.h"
 #include "world/we_object0.h"
 #include "world/we_object1.h"
@@ -176,9 +178,9 @@ s32 WorldMain(void)
         func_800ABC98();
         func_800A9ED4();
         func_800A9254();
-        func_800B164C(&g_worldTransfer, D_800D226C, &D_800D23D8, &D_800C9868);
-        setupWorldMapView(&D_800C9868, D_800C9770, &D_800D2390, &D_800C9828);
-        D_800C9858 = D_800C9868;
+        func_800B164C(&g_worldTransfer, D_800D226C, &D_800D23D8, &g_playerPosition);
+        setupWorldMapView(&g_playerPosition, D_800C9770, &D_800D2390, D_800C9828);
+        D_800C9858 = g_playerPosition;
         D_800C97F8[0] = D_800C9770[0];
         D_800C9858.vz -= 0x100;
         func_800AC468(D_800C9770, &D_800D2390, &D_800C9828, 0);
@@ -193,7 +195,7 @@ s32 WorldMain(void)
 
         func_8009C1A4();
         func_800BEECC();
-        D_800C4D54 = (D_800C4D38 == 0x31) ? 5 : 0;
+        D_800C4D54 = (g_currentVehicle == VEHICLE_CHOCOBO) ? 5 : 0;
         D_800C4D58 = 0;
         func_800B881C();
         if (D_800C4D88 >= 0) {
@@ -235,9 +237,9 @@ s32 WorldMain(void)
         } else {
             func_8009FEDC(D_800C9758, 1);
         }
-        func_800BE8B0(&D_800D23D8, &D_800C9868, D_800C9770);
-        func_8009E5C8(&D_800C9868, D_800C9758, D_800C9770, &D_800D2390);
-        func_8009FEBC(&D_800C9868, D_800C9770);
+        func_800BE8B0(&D_800D23D8, &g_playerPosition, D_800C9770);
+        func_8009E5C8(&g_playerPosition, D_800C9758, D_800C9770, &D_800D2390);
+        func_8009FEBC(&g_playerPosition, D_800C9770);
         func_800AC468(D_800C9770, &D_800D2390, &D_800C9828, 0);
         func_8009C070();
         func_800A8C1C();
@@ -258,7 +260,7 @@ s32 WorldMain(void)
                 g_worldTransfer.mode = WORLD_EXIT_TO_FIELD;
                 g_worldTransfer.param.entrance.entranceIndex = code;
                 g_worldTransfer.param.entrance.facingDirection = -1;
-                g_worldTransfer.vehicle = D_800C4D38;
+                g_worldTransfer.vehicle = g_currentVehicle;
                 func_800B3FD4(D_800D226C, 1);
                 D_800C987C = 0;
                 D_800C4D08 = D_800D23D8.unk4[0];
@@ -281,7 +283,7 @@ s32 WorldMain(void)
             func_800B4AA0();
         }
         func_800BEED4();
-        func_800BC544(&D_800C9868, &D_800C9748);
+        func_800BC544(&g_playerPosition, &D_800C9748);
 
         D_800C97D8 = 0;
         D_800C972C = 0;
@@ -301,7 +303,7 @@ s32 WorldMain(void)
                                  D_800CA038.vy * D_800CA038.vy +
                                  D_800CA038.vz * D_800CA038.vz);
 
-        func_800B18B8(&D_800D23D8, &D_800C9868, D_800C9770);
+        func_800B18B8(&D_800D23D8, &g_playerPosition, D_800C9770);
         func_800B893C();
         func_800BEC60(&D_800D23D8);
         func_800B9D38();
@@ -347,7 +349,7 @@ s32 WorldMain(void)
 
             padBank = D_800C4D04;
             if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & PADRright) != 0) {
-                if (((u32)D_800C4D38 < 0xA || D_800C4D38 == 0x80) &&
+                if (((u32)g_currentVehicle < 0xA || g_currentVehicle == 0x80) &&
                     D_800C4D88 == -1 && D_800D23D8.header[0] == 0) {
                     func_8009D3F4();
                     func_8009D954();
@@ -356,7 +358,7 @@ s32 WorldMain(void)
 
                 padBank = D_800C4D04;
                 if ((D_800D2278[padBank] & (D_800D2278[padBank] ^ D_800D2278[(padBank + 1) % 2]) & PADRright) != 0) {
-                    mode = D_800C4D38;
+                    mode = g_currentVehicle;
                     if ((mode == 0x30 || mode == 0x32) &&
                         D_800C4D88 == -1 && D_800D23D8.header[0] == 0) {
                         func_8009C294(mode == 0x32 ? 0x2C : 0x41);
@@ -385,7 +387,7 @@ s32 WorldMain(void)
             }
         }
 
-        cmd = D_800C4D38;
+        cmd = g_currentVehicle;
         if ((u32)cmd < 0xA || cmd == 0x80 || (u32)(cmd - 0x20) < 9 ||
             cmd == 0x84 || cmd == 0x31) {
             func_800C4AE4(D_800C4D50 / 8);
@@ -399,16 +401,16 @@ s32 WorldMain(void)
         if (D_800C4D28 == MAP_DISPLAY_GLOBE) {
             SP_SAVE_SCRATCH(getScratchAddr(255));
             func_800AB540(MAP_DISPLAY_GLOBE_X, MAP_DISPLAY_GLOBE_Y, (u32)(D_800D23D8.header[0] - 1) >= 4);
-            func_800A9F54(&D_800C9868, MAP_DISPLAY_GLOBE_X, MAP_DISPLAY_GLOBE_Y);
+            func_800A9F54(&g_playerPosition, MAP_DISPLAY_GLOBE_X, MAP_DISPLAY_GLOBE_Y);
             SP_RESTORE();
         } else if (D_800C4D28 == MAP_DISPLAY_TRANSPARENT) {
-            transparentTile = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+            transparentTile = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
             mapX = D_800C97EA - MAP_DISPLAY_TRANSPARENT_DX;
             mapY = D_800C97E8 - MAP_DISPLAY_TRANSPARENT_DY;
             func_800AB540(transparentTile % MAP_DISPLAY_COLS + mapX, transparentTile / MAP_DISPLAY_COLS + mapY, (u32)(D_800D23D8.header[0] - 1) >= 4);
             func_8009C8E0(mapX, mapY, 1, 1);
         } else if (D_800C4D28 == MAP_DISPLAY_FULL) {
-            fullMapTile = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+            fullMapTile = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
             mapX = (D_800C97EA - MAP_DISPLAY_FULL_W) >> 1;
             mapY = (D_800C97E8 - MAP_DISPLAY_FULL_H) >> 1;
             func_800AB540((fullMapTile % MAP_DISPLAY_COLS) * 2 + mapX, (fullMapTile / MAP_DISPLAY_COLS) * 2 + mapY, 1);

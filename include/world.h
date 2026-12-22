@@ -16,19 +16,6 @@ typedef struct { u8 pad[0x40CC]; DISPENV disp; } CtxDispView;
 #define WORLD_TILE_SIZE 2048
 
 /**
- * @brief World-space 3-vector used for translation/position state.
- *
- * Stores a world-space integer position. Some callers use the y/z axes
- * with a sign flip to account for the PS1 y-down screen convention
- * (see @c we_object9 for the source-side mapping).
- */
-typedef struct {
-    s32 x;             /* 0x00 */
-    s32 y;             /* 0x04 */
-    s32 z;             /* 0x08 */
-} WorldPos;
-
-/**
  * @brief One world-map dialog slot (@c D_800C526C, stride 16 bytes).
  */
 typedef struct {
@@ -134,7 +121,7 @@ typedef enum {
  */
 typedef struct {
     /* 0x00 */ VECTOR position;     /**< Slot world position (vx/vy/vz; vy compared to world camera angle). */
-    /* 0x10 */ s8 marker;           /**< Scan terminator / type byte. */
+    /* 0x10 */ s8 modelId; // Model ID from wmsetXX.obj file.
     /* 0x11 */ s8 unk11;
     /* 0x12 */ s8 lookupIdx;        /**< Index into D_800DDB00 when >= 0. */
     /* 0x13 */ s8 unk13;
@@ -196,9 +183,11 @@ typedef struct {
     /* 0x66 */ u8 unk66;
     /* 0x67 */ u8 unk67;
     /* 0x68 */ u8 unk68;
-    /* 0x69 */ u8 pad69[1];
+    /* 0x69 */ u8 unk69;
     /* 0x6A */ u8 unk6A;
-    /* 0x6B */ u8 pad6B[3];
+    /* 0x6B */ u8 unk6B;
+    /* 0x6B */ u8 unk6C;
+    /* 0x6B */ u8 unk6D;
     /* 0x6E */ u8 unk6E;
     /* 0x6F */ u8 unk6F;
 } WorldObjList; /* 0x70 bytes */
@@ -275,7 +264,7 @@ extern s32            D_800C4D20;
 extern s32            D_800C4D30;        /**< World-map zoom/scale constant (set by setupWorldMapView).
                                                Stored as a word, but @ref func_800A8270 uses only its low
                                                half — hence the @c (u16) cast at that one site. */
-extern u32            D_800C4D38;        /**< World dispatch code / map id. */
+extern u32 g_currentVehicle; /**< The vehicle currently being ridden by the player. */
 extern s32            D_800C4D3C;
 extern s32            D_800C4D4C;
 extern WorldSegment  *D_800C4D5C; /**< World data region table base (stride 0x9000). */
@@ -302,8 +291,7 @@ extern s32            D_800C97F4;        /**< World camera angle. Stored as a wo
                                               angular-delta helpers in we_object9 read only its
                                               low half — hence the (u16) cast at those sites. */
 extern MATRIX         D_800C9838;        /**< World-to-screen matrix loaded into the GTE. */
-extern VECTOR         D_800C9868;        /**< Source camera world position. 16 bytes: the world entry loop copies
-                                              it whole into @c D_800C9858 and hands it straight to func_800BC544. */
+extern VECTOR g_playerPosition; /**< Player's current position on the world map. */
 extern SVECTOR        D_800C9770[2];     /**< Camera scratch: [0] is a position offset, [1] a rotation. */
 extern s32           *D_800C9744;        /**< Texture-strip animation block: a NULL-terminated s32 offset
                                               table; each offset, relative to this pointer, locates one
@@ -327,7 +315,7 @@ extern s16            D_800C97E8;        /**< Worldmap screen height reference. 
 extern s16            D_800C97EA;        /**< Worldmap screen width reference. */
 extern SVECTOR        D_800C97F8[2];     /**< Composed rotation pair fed to func_800ACC68. */
 extern WorldXform     D_800D2390;        /**< World-transform record (16 bytes). */
-extern WorldPos       D_800D23C0;        /**< Composed camera/world position output. */
+extern VECTOR         D_800D23C0;        /**< Composed camera/world position output. */
 extern SlotEntry      D_800DBFB8[];       /**< Battle/world slot table (stride 0x28). */
 
 
@@ -373,24 +361,6 @@ extern s32  func_8009CA34(s32 *src, ImageDesc *desc);
 /* Blits @p data through scratch rect @p r (typically &D_800C8640). */
 extern RECT D_800C8640;            /**< Scratch RECT used by the LoadImage blits. */
 /* MoveImage-style VRAM copy: source rect @p r to destination (@p dstX, @p dstY). */
-
-/**
- * @brief Large struct (~0x6A bytes) holding per-entity flags and state.
- *
- * Only the fields touched so far are known; remaining bytes are padding.
- * @c field46 is a packed state word whose low bits select a mode:
- * @c func_800BD540 writes it from selector tables, and @c func_80099B48
- * gates its script-image walk on @c (field46 & 1).
- */
-typedef struct {
-    u8  pad00[0x46];
-    u16 field46;        /**< 0x46: packed-word state flags (low bits = mode). */
-    u8  pad48[0x66 - 0x48];
-    u8  flag66;         /**< 0x66: mode-selector flags consulted after write. */
-    u8  pad67;
-    u8  sel68;          /**< 0x68: 5-bit selector consumed when D_800C971C == 0. */
-    u8  sel69;          /**< 0x69: 2-bit selector consumed when D_800C971C != 0. */
-} Entity;
 
 typedef struct {
     /* 0x00 */ VECTOR pos; // world position; func_800B01A0 projects it.

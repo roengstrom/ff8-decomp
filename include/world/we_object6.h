@@ -20,6 +20,7 @@ extern s8 D_800DCABA;
 extern void func_800ACC68(MATRIX *outMat, SVECTOR *angles, SVECTOR *rotBuf,
                           SVECTOR *offset);
 
+extern void func_800AD690(void);
 extern void func_800AD698(SceneState *st, WorldObjList *worldObjList);
 extern void func_800AE31C(WorldObjList *worldObjList);
 extern s32 func_800AE518(WorldObjList *worldObjList);
@@ -34,6 +35,7 @@ extern s32 ConvertVehicleIdToModelId(u32 vehicleId);
 extern s32 ConvertModelIdToVehicleId(u32 modelId);
 
 extern void func_800ACD38(MATRIX *outMat);
+extern void func_800AD688(void);
 
 /* Projects @p pos to screen space in @p screenOut and returns a status of
    -1, 0 or 1. @p byteOut and @p halfOut are optional outputs; both are
@@ -45,7 +47,7 @@ extern void func_800ACDC4(WorldBlock *block, BattleSceneCtx *ctx, WorldPrimBank 
 
 extern ScriptOp *func_800AF004(s32 *base, s32 flag);
 
-extern s32 func_800B21EC(WorldSpriteRec *rec, u32 mode, s32 c, s32 d);
+extern s32 func_800B21EC(WorldSpriteRec *rec, u32 vehicleId, s32 arg2, s32 arg3);
 extern s32 func_800B2B6C(SlotEntry *slot, SlotEntry *target, s32 mode);
 extern s32 func_800B2F5C(SVECTOR *vecs1, TrackEntry *te, SVECTOR *vecs2);
 

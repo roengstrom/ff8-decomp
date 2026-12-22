@@ -918,8 +918,8 @@ static void func_800A8024(void) {
     s16      w;
     s32      h;
 
-    x = D_800C9868.vx;
-    y = D_800C9868.vy;
+    x = g_playerPosition.vx;
+    y = g_playerPosition.vy;
 
     // Matching hack, but it's fine since it's all dead code, i.e. function is never called
     uninitReg(dx);
@@ -927,8 +927,8 @@ static void func_800A8024(void) {
 
     func_800A5E40(x, y);
     ofs.vz = 0;
-    ofs.vx = MARKER_WORLD_X - D_800C9868.vx;
-    ofs.vy = MARKER_WORLD_Y - D_800C9868.vy;
+    ofs.vx = MARKER_WORLD_X - g_playerPosition.vx;
+    ofs.vy = MARKER_WORLD_Y - g_playerPosition.vy;
     falloff = MARKER_RANGE_SQ - (dx * dx + dy * dy);
     if (falloff == 0) {
         return;
@@ -1413,8 +1413,8 @@ void func_800A8C1C(void) {
     SVECTOR    *np;
     VECTOR     *wp;
 
-    camX = D_800C9868.vx;
-    camY = D_800C9868.vy;
+    camX = g_playerPosition.vx;
+    camY = g_playerPosition.vy;
     /* The block is s32 offsets up front and WorldZone records behind them, so
      * reaching a record means stepping the base by a byte count and retyping. */
     def = (WorldZone *)((u8 *)D_800C9EE8 + D_800C9EE8[0]);
@@ -1604,8 +1604,8 @@ void func_800A9300(void) {
     ft4 = &D_800D88B0[bank][0];
     tile = &D_800DA8D0[bank][0];
 
-    headingA = func_800A5DC8(D_800D23C0.x, D_800D23C0.y);
-    headingB = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    headingA = func_800A5DC8(D_800D23C0.vx, D_800D23C0.vy);
+    headingB = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
 
     gte_sttr(&savedTrans);
     gte_ReadRotMatrix(&savedMat);
@@ -1784,7 +1784,7 @@ void func_800A9300(void) {
  * accelerates @c vel by the kind's own @c vel and bumps @c count.
  * From the second tick on, particles of kind 12 or 13 additionally drift
  * with the camera: 5/6 of the per-frame camera deltas (@c D_800C9E38.vx,
- * @c D_800C9870.word - @c D_800C974C, @c D_800C9E38.vz) is added to the position
+ * @c g_playerPosition.vz - @c D_800C974C, @c D_800C9E38.vz) is added to the position
  * so the effect roughly follows the view (weather-style particles).
  *
  * @param p Particle slot to update.
@@ -1809,7 +1809,7 @@ static void func_800A9CC0(Slot30 *p, KindParams *q) {
             w = &p->pos.vx;
             *w += D_800C9E38.vx * 5 / 6;
             w++;
-            *w += (D_800C9870.word - D_800C974C) * 5 / 6;
+            *w += (g_playerPosition.vz - D_800C974C) * 5 / 6;
             w++;
             *w += D_800C9E38.vz * 5 / 6;
         }

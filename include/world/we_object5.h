@@ -47,10 +47,14 @@ extern VECTOR     D_800DD658;     /* source position for func_800BC51C          
 extern void func_800A84D0(void);
 extern s32  func_800A4700(s32 a, s32 b);
 extern s32  func_800A475C(s32 a, s32 b);
+extern void func_800AB540(s32 screenX, s32 screenY, s32 mode);
+extern void func_800ABC98(void);
 /* Rotates four corner offsets into place and projects them; @c outSXY takes
  * the four packed screen points and @c outOTZ their average depth. */
 extern void func_800ABEF0(SVECTOR *src, SVECTOR *rot, SVECTOR *trans,
-                          DVECTOR *outSXY, u32 *outOTZ);
+                          DVECTOR *outSXY, u32 *outOTZ);                   
+extern void func_800ABD54(void);
+extern void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 mode);
 extern void func_800B5C60(s32 ctx, s16 count, MATRIX *outMat, SVECTOR *outAngles,
                           SVECTOR *rotBuf, u8 *xform, ActorRecord *recs);
 

@@ -24,7 +24,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object9", func_800BAC84);
  * Behavior:
  *  1. Decrement @c D_800C5D84 timer (conditional on @c D_800C4D4C), or call
  *     @c func_8009D8A8(1) when the timer hit zero.
- *  2. Gate on @c D_800C4D38 being in [0x22, 0x28] or == 0x20.
+ *  2. Gate on @c g_currentVehicle being in [0x22, 0x28] or == 0x20.
  *  3. Early-return if @c D_800D23D8 flag is set.
  *  4. If @c entity->field70 > 0x1FFFF: scan inventory for an item with id
  *     @c 0xA2 and non-zero count; decrement that count, then either expand
@@ -50,7 +50,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object9", func_800BAC84);
  *       }
  *
  *       // Only run for valid command types.
- *       cmd = D_800C4D38;
+ *       cmd = g_currentVehicle;
  *       if ((u32)(cmd - 0x22) >= 7 && cmd != 0x20) return;
  *       if (D_800D23D8 != 0) return;
  *
@@ -121,7 +121,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object9", func_800BAC84);
  *           entity->field70 = 0;
  *           D_800C5D84 = 30;
  *       } else if (func_800BED90(0, 0) != 0) {
- *           entity->field70 += func_800BD7A4(D_800C4D38, D_800C4D4C);
+ *           entity->field70 += func_800BD7A4(g_currentVehicle, D_800C4D4C);
  *       }
  *   }
  */
@@ -429,15 +429,15 @@ void func_800BC570(s32 arg1, s32 arg2, s32 arg3) {
  * @note Purpose uncertain — appears to be a UI hover-offset or similar
  *       lookup that shifts display based on slot type.
  */
-s32 func_800BC5E0(s32 arg0) {
-    s32 v = ConvertModelIdToVehicleId(arg0);
+s32 func_800BC5E0(s32 modelId) {
+    u32 vehicleId = ConvertModelIdToVehicleId(modelId);
 
-    if ((u32)v < 0xA) return -0x800;
-    if (v == 0x80 || arg0 == 2 || arg0 == 3) return -0x800;
-    if ((u32)(v - 0x20) < 9 || v == 0x84) return -0x400;
-    if (v == 0x32) return 0x800;
-    if (v != 0x30 && arg0 != 0x4F) {
-        return (arg0 == 0x50) << 11;
+    if (vehicleId < 0xA) return -0x800;
+    if (vehicleId == 0x80 || modelId == 2 || modelId == 3) return -0x800;
+    if (vehicleId - 0x20 < 9 || vehicleId == 0x84) return -0x400;
+    if (vehicleId == VEHICLE_RAGNAROK) return 0x800;
+    if (vehicleId != VEHICLE_BALAMB_GARDEN && modelId != 0x4F) {
+        return (modelId == 0x50) << 11;
     }
     return 0x400;
 }
@@ -457,7 +457,7 @@ s32 func_800BC688(s32 key, s32 start) {
     s32 i;
 
     for (i = start; i < D_800C5B50; i++) {
-        if (key == D_800DBFB8[i].marker) {
+        if (key == D_800DBFB8[i].modelId) {
             return i;
         }
     }
@@ -1004,7 +1004,7 @@ s32 func_800BD058(s32 amount) {
  *
  * Rejects the slot early when its @c angle is more than 0xC8 away from the
  * world camera @p worldAngle. Then requires both cmd-tag checks (against
- * @p arg1 and @c D_800C4D38) to pass via @c func_800A4670. On all checks
+ * @p arg1 and @c g_currentVehicle) to pass via @c func_800A4670. On all checks
  * passing, dispatches @c ConvertModelIdToVehicleId on the slot's marker and forwards
  * the result to @c func_800A358C for insertion. Returns 1 when insertion
  * reports "not already present" (negative), 0 otherwise.
@@ -1014,12 +1014,12 @@ s32 func_800BD058(s32 amount) {
  * negative sentinel for "new".
  *
  * @param slot Candidate slot entry (read-only in this function).
- * @param arg1 First tag selector passed to the cmd check.
+ * @param vehicleId First tag selector passed to the cmd check.
  * @param poly World block polygon.
  * @param worldAngle Current world camera angle for proximity test.
  * @return 1 if the slot was newly inserted, 0 otherwise or on rejection.
  */
-s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldAngle) {
+s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle) {
     s32 delta = slot->position.vy - worldAngle;
     s32 insertResult;
     s32 trigger;
@@ -1031,13 +1031,13 @@ s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldA
     }
 
     trigger = 1;
-    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), arg1) == 0) {
+    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), vehicleId) == 0) {
         return 0;
     }
-    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), D_800C4D38) == 0) {
+    if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), g_currentVehicle) == 0) {
         if (trigger) return 0;
     }
-    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->marker), slot, &slot->vec, trigger);
+    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->modelId), slot, &slot->vec, trigger);
     if (insertResult < 0) return trigger;
     return 0;
 }
@@ -1048,20 +1048,20 @@ s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldA
  * @brief Initialize scene-relative state from the template at @c D_800DD680 et al.
  *
  * No-op when the @c D_800C4DC8 flag is zero. Otherwise copies:
- *   - @c D_800DD698 → @c D_800C4D38 (primary cmd byte)
- *   - @c D_800DD680.vx → @c D_800C9868.vx
- *   - @c D_800DD680.vy → @c D_800C9868.vz  (Y/Z swap for PS1 coord system)
- *   - -@c D_800DD680.vz → @c D_800C9868.vy (Z negated)
+ *   - @c D_800DD698 → @c g_currentVehicle (primary cmd byte)
+ *   - @c D_800DD680.vx → @c g_playerPosition.vx
+ *   - @c D_800DD680.vy → @c g_playerPosition.vz  (Y/Z swap for PS1 coord system)
+ *   - -@c D_800DD680.vz → @c g_playerPosition.vy (Z negated)
  *   - @c D_800DD690[0..8] → @c D_800C9770[1] (the rotation slot)
  *   - @c D_800DD69C → @c D_800C4D3C (secondary cmd byte)
  * and calls @c worldPosToCell with the source vector and @c D_800C9770 buffer.
  */
 void func_800BD180(void) {
     if (D_800C4DC8 != 0) {
-        D_800C4D38 = D_800DD698;
-        D_800C9868.vx = D_800DD680.vx;
-        D_800C9868.vz = D_800DD680.vy;
-        D_800C9868.vy = -D_800DD680.vz;
+        g_currentVehicle = D_800DD698;
+        g_playerPosition.vx = D_800DD680.vx;
+        g_playerPosition.vz = D_800DD680.vy;
+        g_playerPosition.vy = -D_800DD680.vz;
         worldPosToCell(&D_800DD680, D_800C9770);
         D_800C9770[1] = D_800DD690;
         D_800C4D3C = D_800DD69C;
@@ -1225,26 +1225,26 @@ s32 func_800BD460(s16 *outLow, s16 *outHigh) {
  *       (mid-rodata between @c we_dispatch and @c we_dispatch2 subsegments
  *       — see @c world.ovl.yaml).
  */
-void func_800BD540(Entity *e) {
+void func_800BD540(WorldObjList *e) {
     if (D_800C971C != 0) {
-        switch (e->sel69 & 3) {
-            case 0: e->field46 = 0x3F;  break;
-            case 1: e->field46 = 0x23E; break;
-            case 2: e->field46 = 0x3E;  break;
+        switch (e->unk69 & 3) {
+            case 0: e->regionMask = 0x3F;  break;
+            case 1: e->regionMask = 0x23E; break;
+            case 2: e->regionMask = 0x3E;  break;
         }
-        if ((e->flag66 & 0x10) != 0) {
-            e->field46 |= 0x40;
+        if ((e->unk66 & 0x10) != 0) {
+            e->regionMask |= 0x40;
         }
     } else {
-        switch (e->sel68 & 0x1F) {
-            case 0: e->field46 = 0x11D; break;
-            case 1: e->field46 = 0x10D; break;
-            case 2: e->field46 = 0x101; break;
-            case 3: e->field46 = 0x100; break;
-            case 4: e->field46 = 0x180; break;
+        switch (e->unk68 & 0x1F) {
+            case 0: e->regionMask = 0x11D; break;
+            case 1: e->regionMask = 0x10D; break;
+            case 2: e->regionMask = 0x101; break;
+            case 3: e->regionMask = 0x100; break;
+            case 4: e->regionMask = 0x180; break;
         }
-        if ((e->flag66 & 0x8) != 0) {
-            e->field46 |= 0x40;
+        if ((e->unk66 & 0x8) != 0) {
+            e->regionMask |= 0x40;
         }
     }
 }
