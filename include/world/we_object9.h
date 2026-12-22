@@ -64,7 +64,7 @@ extern TemplateTable  *D_800C9FE8;
 extern ScatterEntry    D_800C5D70[];     /* scatter table, 32 entries */
 extern LookupBlob     *D_800C96F8;       /* pointer to lookup blob */
 extern VECTOR          D_800DD680;
-extern u8              D_800DD690[8];
+extern SVECTOR D_800DD690;
 extern s32             D_800DD698;
 extern s32             D_800DD69C;
 extern s32             D_800C971C;
@@ -87,6 +87,8 @@ extern void func_800BB4E8(void);
 extern void func_800BC51C(VECTOR *src, VECTOR *dst);
 
 extern void func_800BC544(VECTOR *src, VECTOR *dst);
+extern s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldAngle);
+extern void func_800BD22C(VECTOR *src, SVECTOR *rot, s32 vehicleId, s32 cmd2);
 extern s32 func_800BD640(u8 kind, ActorRecord *t);
 
 #endif /* WORLD_WE_OBJECT9_H */

@@ -69,15 +69,16 @@ extern s32  func_800BEDF0(u8 *output);
 extern void func_800C3DB0(void (*cb)(void));
 extern void sndEnableReverb(u32 a);
 extern void sndDisableReverb(u32 a);
-
 /* Defined in we_object2.c — shortest signed angular difference (0x1000 == 360°). */
 extern s32  getAngleDelta(s32 a, s32 b);
 
 extern void func_8009CDC4(s32 a, s8 b);
 extern s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit, s32 *outTable, s32 *outSpan);
+extern s32 pickAudioTransition(s32 mapId, s32 cmd);
 extern void func_8009DB88(ST_D_800C9758 *p);
 extern void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch, WorldXform *worldXform);
 
+extern void func_8009D814(void);
 extern void func_8009D8A8(s32 a0);
 
 #endif /* WORLD_WE_OBJECT2_H */

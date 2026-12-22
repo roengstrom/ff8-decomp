@@ -1626,7 +1626,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
  * @param hitCell Out: last non-negative accept code (may be NULL).
  * @return 1 when a placement was accepted, else 0 after 8 passes.
  */
-s32 func_800A2D50(s32 code, s32 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4, s32 *hitCell) {
+s32 func_800A2D50(s32 code, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4, s32 *hitCell) {
     WorldSpriteRec rec;
     s32 camY;
     s32 two;
