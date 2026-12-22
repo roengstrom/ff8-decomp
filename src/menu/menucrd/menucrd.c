@@ -92,7 +92,7 @@ static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, 
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
-static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
+static void *DrawCardSourceBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 
 // labelId, index into CardMenuContext.groupCounts
 static CardCountRow g_cardCountRows[] = {
@@ -619,30 +619,21 @@ static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 ro
     return prim;
 }
 
-/**
- * Initializes a card info dialog box and registers DrawCardSourceText
- * as the update callback.
- * @param ctx Card menu state.
- * @param a1 X position for callback
- * @param a2 Y position for callback
- * @param a3 Dialog type identifier
- * @param stackArg Scroll offset
- */
-static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg) {
+static void *DrawCardSourceBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.windowBackgroundRect.x = a3;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
     g_menuDisplayCfg.windowBackgroundRect.w = 336;
     g_menuDisplayCfg.windowBackgroundRect.h = 22;
     g_menuDisplayCfg.columnCount = 1;
     g_menuDisplayCfg.pageStart = 0;
     g_menuDisplayCfg.pageEnd = 1;
-    g_menuDisplayCfg.windowBackgroundRect.y = stackArg;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.scrollOffset = ctx->scroll;
     g_menuDisplayCfg.dataPtr = ctx->rowText;
     g_menuDisplayCfg.itemId = ctx->selectedCardId;
     g_menuDisplayCfg.itemAttr = ctx->previousSelectedCardId;
-    return func_801EFBB4(a1, a2, DrawCardSourceText);
+    return func_801EFBB4(ot, head, DrawCardSourceText);
 }
 
 /**
@@ -671,7 +662,7 @@ static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
     v1 = 0x6A;
     result = DrawCardCountsBox(ctx, a1, result, 0xC0, v1);
     v1 = 0xC0;
-    result = func_801E6920(ctx, a1, result, 0x18, v1);
+    result = DrawCardSourceBox(ctx, a1, result, 0x18, v1);
     v1 = 0x6;
     result = DrawCardHelpTextBox(ctx, a1, result, 0x18, v1);
     result = DrawCardListBox(ctx, a1, result, 0x1E, 0x1E);
