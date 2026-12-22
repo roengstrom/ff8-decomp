@@ -13,7 +13,7 @@ extern s32 func_800B368C(SVECTOR *vecs, SlotEntry *slot, s16 arg2);
 extern s32 func_800B3ED0(SVECTOR *vecs1, SVECTOR *vecs2);
 extern void func_800B438C(Slot *slot, s32 mode);
 extern s32 func_800B454C(s32, s32);
-extern s32  func_800B4AA0(void);
+extern void func_800B4AA0(void);
 extern void func_800B56A0(void);
 extern void func_800B6968(u32, VECTOR *);
 extern void func_800B7240(s8 v);

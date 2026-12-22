@@ -1349,7 +1349,7 @@ void func_8009C294(s32 cmd) {
 
     if ((D_800C4D38 == 0x32 || D_800C4D38 == 0x30) &&
         ((cmd & 0xFFFF) == 0x2C || (cmd & 0xFFFF) == 0x41 || (cmd & 0xFFFF) == 0x11)) {
-        if (func_800A2D50(0, (s16)func_800BEC1C(D_800C4D38), &D_800C9770[1], 0, 0, 0) &&
+        if (func_800A2D50(0, func_800BEC1C(D_800C4D38), &D_800C9770[1], 0, 0, 0) &&
             func_800A2D50(D_800C4D38, 0, &D_800C9770[1], 0, 0, 0)) {
             u8 *D_800780D8 = (u8*)&g_gameState.fieldVars;
             D_800780D8[0x108] &= ~0x20;

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game.h"
 #include "psxsdk/libgte.h"
+#include "snd_init.h"
 #include "world.h"
 #include "world/script_op.h"
 #include "world/we_object0.h"
@@ -11,8 +12,11 @@
 #include "world/we_object7.h"
 #include "world/we_object9.h"
 #include "world/we_object10.h"
+#include "world/we_object11.h"
 
 extern s32 D_800DCAD8;
+extern VECTOR D_800DCAE8;
+extern u32 D_800DCAF8;
 
 s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
     SVECTOR vecBuf1;
@@ -692,7 +696,210 @@ s32 func_800B454C(s32 modelId, s32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B4AA0);
+void func_800B4AA0(void) {
+    VECTOR vec;
+    s32 slotIdx1;
+    s32 slotIdx2;
+    s32 vehicleId;
+    u8 modelId;
+    s32 unitialized;
+
+    D_800C5C04 = -1;
+    D_800C4DC8 = 0;
+    if (
+        D_800D23D8.header[0] == 0
+        && (D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & 2)
+        && (
+            D_800C4D38 < 10
+            || D_800C4D38 == 128
+            || D_800C4D38 - 16 < 7
+            || D_800C4D38 - 64 < 3
+            || D_800C4D38 == 49
+            || D_800C4D38 - 32 < 9
+            || D_800C4D38 == 132
+            || D_800C4D38 == 50
+            || D_800C4D38 == 48
+        )
+        && D_800C9878 == 0
+    ) {
+        D_800C4D3C = !D_800C4D3C;
+        if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
+            D_800C4D2C = 0x40000000;
+        }
+        func_800B3FD4(D_800D226C, g_worldTransfer.mode);
+        D_800C9762 = 1;
+    }
+
+    if (
+        (
+            !(D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & 0x40)
+            || D_800D23D8.header[0] != 0
+            || D_800C4D2C != 0
+            || D_800C4DBC != 0
+            || D_800C4D88 != -1
+        ) && (
+            (D_800C4D38 != 50 && D_800C4D38 != 48)
+            || !(D_800D23D8.unk66 & 0x40)
+        )
+    ) {
+        return;
+    }
+
+    func_8009D814();
+    if (
+        (D_800C4D38 < 10 || D_800C4D38 == 128)
+        && D_800C4D7C >= 0
+        && D_800C5C24 == D_800C4D7C
+        && func_800BD09C(&D_800DBFB8[D_800C5C24], 50, D_800C4D64, D_800C97F4) != 0
+    ) {
+        func_800BD22C(&D_800DBFB8[D_800C5C24].position, &D_800DBFB8[D_800C5C24].vec, 50, 0);
+        func_800A40C0();
+        D_800D23D8.header[0] = 6;
+        D_800C4D2C = 0x80000000;
+        D_800C4D88 = pickAudioTransition(50, D_800D23D8.unk6A);
+        if (D_800C4D88 >= 0) {
+            sndCmdC1(0, 30, 0);
+        }
+        
+        D_800C4DBC = 1;
+
+        return;
+    }
+
+    if (
+        (D_800C4D38 < 10 || D_800C4D38 == 128)
+        && (
+            (D_800C4D7C >= 0 && D_800C5C28 == D_800C4D7C)
+            || func_800B2B6C(&D_800DBFB8[D_800C5C18], &D_800DBFB8[D_800C5C28], 200) >= 0
+        )
+        && func_800BD09C(&D_800DBFB8[D_800C5C28], ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].marker), D_800C4D64, D_800C97F4) != 0
+   ) {
+        func_800BD22C(&D_800DBFB8[D_800C5C28].position, &D_800DBFB8[D_800C5C28].vec, ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].marker), 0);
+        func_800A40C0();
+        D_800C4D2C = 0x80000000;
+        modelId = D_800DBFB8[D_800C4D7C].marker;
+        if (modelId - 81 < 7U || (s8)modelId == 74) {
+            func_800BED90(NULL, NULL);
+        }
+
+        D_800C4DBC = 1;
+
+        return;
+    }
+
+    if (
+        (D_800C4D38 < 10 || D_800C4D38 == 128)
+        && D_800C4D7C >= 0
+        && (D_800C5C30 == D_800C4D7C || D_800C5C2C == D_800C4D7C)
+        && func_800BD09C(&D_800DBFB8[D_800C5C2C], 48, D_800C4D64, D_800C97F4) != 0
+    ) {
+        func_800BD22C(&D_800DBFB8[D_800C5C2C].position, &D_800DBFB8[D_800C5C2C].vec, 48, 0);
+        func_800A40C0();
+        D_800C4D2C = 0x80000000;
+        D_800C4DBC = 1;
+
+        return;
+    }
+
+    if (
+        (D_800C4D38 - 32 < 9 || D_800C4D38 == 132)
+        && D_800C5C18 >= 0
+        && !(D_800D23D8.unk67 & 0x80)
+    ) {
+        slotIdx1 = -1;
+        vehicleId = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (func_800A2D50(ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].marker), 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
+            if (func_800A2D50(vehicleId, func_800BEC1C(D_800C4D38), &D_800C9770[1], &vec, 0, &slotIdx1) != 0) {
+                func_800BD22C(&vec, &D_800C9770[1], vehicleId, 0);
+                func_800A40C0();
+                D_800C4D2C = 0x80000000;
+                func_8009D8A8(1);
+                
+                D_800C4DBC = 1;
+                return;
+            }
+            if (
+                func_800BEAF4(slotIdx1) != 0
+                && func_800BD09C(&D_800DBFB8[slotIdx1], ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].marker), D_800C4D64, D_800C97F4) != 0
+            ) {
+                func_800BD22C(&D_800DBFB8[slotIdx1].position, &D_800DBFB8[slotIdx1].vec, ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].marker), 0);
+                func_800A40C0();
+                D_800C4D2C = 0x80000000;
+                func_8009D8A8(1);
+                if (D_800C5C24 == slotIdx1) {
+                    D_800C4D88 = pickAudioTransition(50, D_800D23D8.unk6A);
+                    if (D_800C4D88 >= 0) {
+                        sndCmdC1(0, 30, 0);
+                    }
+                }
+                
+                D_800C4DBC = 1;
+            }
+        }
+
+        return;
+    }
+
+    if (D_800C4D38 == 50 && D_800C5C18 >= 0) {
+        D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (
+            func_800A2D50(D_800DCAF8, func_800BEC1C(D_800C4D38), &D_800C9770[1], &D_800DCAE8, 0, NULL) != 0
+            && func_800A2D50(D_800C4D38, 0, &D_800C9770[1], NULL, 0, NULL) != 0
+        ) {
+            D_800C4D2C = 0x80000000;
+            D_800C4D88 = pickAudioTransition(128, D_800D23D8.unk6A);
+            if (D_800C4D88 >= 0) {
+                sndCmdC1(0, 30, 0);
+            }
+            D_800D23D8.header[0] = 5;
+            D_800C4DBC = 1;
+        }
+
+        return;
+    }
+
+    if (D_800C4D38 == 48 && D_800C5C18 >= 0) {
+        slotIdx2 = -1;
+        D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (func_800A2D50(48, 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
+            if (func_800A2D50(unitialized, func_800BEC1C(D_800C4D38), &D_800C9770[1], &D_800DCAE8, 0, &slotIdx2) != 0) {
+                D_800C4D2C = 0x80000000;
+                D_800D23D8.header[0] = 8;
+                D_800C4DBC = 1;
+                return;
+            }
+            if (
+                func_800BEAF4(slotIdx2) != 0
+                && func_800BD09C(&D_800DBFB8[slotIdx2], ConvertModelIdToVehicleId(D_800DBFB8[slotIdx2].marker), D_800C4D64, D_800C97F4) != 0
+            ) {
+                D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[slotIdx2].marker);
+                D_800C4D2C = 0x80000000;
+                D_800C4DBC = 1;
+                D_800DCAE8 = D_800DBFB8[slotIdx2].position;
+                D_800D23D8.header[0] = 8;
+            }
+        }
+
+        return;
+    }
+
+    if (D_800C4D38 == 49 && D_800C5C18 >= 0) {
+        D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (
+            func_800A2D50(D_800DCAF8, func_800BEC1C(D_800C4D38), &D_800C9770[1], &D_800DCAE8, 0, NULL) != 0
+            && func_800A3EE4(&D_800DCAE8, D_800C9770[1].vy, 200) != 0
+        ) {
+            D_800C4D2C = 0x80000000;
+            D_800D23D8.header[0] = 7;
+            D_800C4D88 = pickAudioTransition(128, D_800D23D8.unk6A);
+            if (D_800C4D88 >= 0) {
+                sndCmdC1(0, 30, 0);
+            }
+            D_800C5BFC = 1;
+            D_800C4DBC = 1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B56A0);
 

@@ -11,5 +11,6 @@ extern void func_800BFCC0(s32 *, MATRIX *);
 extern void func_800C0084(s32, SVECTOR *, s32);
 extern void func_800C0154(s32, SVECTOR *, s32);
 extern void func_800C239C(s32, s32, CVECTOR *, s32);
+extern void func_800C2B04(s32, s32, s32, s32);
 
 #endif /* WORLD_WE_OBJECT11_H */

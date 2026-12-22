@@ -32,8 +32,9 @@ extern s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2);
 extern void func_800BE284(SlotEntry *arg0);
 extern void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1);
 extern s32 func_800BE720(ActorRecord *arg0);
+extern s32 func_800BEAF4(s32 val);
 extern void func_800BEC60(u8 *flags);
-
+extern s32 func_800BED90(s32 *outIndex, s32 *outCount);
 extern void func_800BF20C(WorldBlockPolygon *p, s32 kind, s32 arg);
 extern void func_800BF2E8(WorldBlock *p, s32 *ot, WorldPrimBank *pools);
 

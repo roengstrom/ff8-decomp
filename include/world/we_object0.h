@@ -19,6 +19,7 @@ typedef struct {
 
 extern s32 D_800C4D28;   /**< Map display mode; see MAP_DISPLAY_*. */
 extern s32 *D_800C973C;
+extern u8 D_800C9762;
 extern u8 *D_800C9768;
 extern u8 *D_800C9E74;
 extern u8 *D_800C9E78;

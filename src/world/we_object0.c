@@ -71,7 +71,6 @@ extern s32     D_800C4FC4;   /**< Frames left in the settle countdown. */
 extern SVECTOR D_800C5400;
 extern MATRIX  D_800C5408;
 extern s32     D_800C8638;   /**< Frames spent waiting for the streamer. */
-extern u8      D_800C9762;
 extern s32     D_800C97D8;
 extern s32     D_800C9828[];
 extern SVECTOR D_800C9E60;   /**< Scratch copy of the camera's second angle triple. */
