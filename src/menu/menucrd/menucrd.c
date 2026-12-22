@@ -58,8 +58,8 @@ typedef enum {
 } CardMenuState;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
+    s16 labelId;
+    s16 groupCountIdx;
 } CardCountRow;
 
 #define CARD_BACKSIDE_INDEX 11
@@ -95,11 +95,11 @@ static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32
 
 // labelId, index into CardMenuContext.groupCounts
 static CardCountRow g_cardCountRows[] = {
-    {2, 0},
-    {3, 1},
-    {4, 2},
-    {5, 3},
-    {6, 4},
+    {2, 0}, // MONSTER
+    {3, 1}, // BOSS
+    {4, 2}, // GF
+    {5, 3}, // PLAYER
+    {6, 4}, // TOTAL
     {0xFFF, 0},
 };
 
@@ -561,13 +561,13 @@ static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x
     s32 posY = y + 7;
 
     while (1) {
-        if (entry->unk0 == 0xFFF) {
+        if (entry->labelId == 0xFFF) {
             break;
         }
         posX = x + 7;
-        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(entry->unk0), color);
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(entry->labelId), color);
         posX = x + 152;
-        head = drawNumberMenuTint(ot, head, (posY << 16) | (posX & 0xFFFF), ctx->groupCounts[entry->unk2], color);
+        head = drawNumberMenuTint(ot, head, (posY << 16) | (posX & 0xFFFF), ctx->groupCounts[entry->groupCountIdx], color);
         posY += 14;
         entry++;
     }
