@@ -41,7 +41,7 @@ typedef struct {
     /** 0x4C */ u8 pad4C;
     /** 0x4D */ u8 unk4D;
     /** 0x4E */ s8 unk4E;
-    /** 0x4F */ s8 pad4F;
+    /** 0x4F */ s8 refineCount;
     /** 0x50 */ s8 unk50;
     /** 0x51 */ u8 pad51[2];
     /** 0x53 */ u8 state; // Render state (0xFF = inactive).
@@ -74,7 +74,7 @@ static s32 func_801E6338(s32 arg0, s32 arg1);
 static s32 func_801E63F4(s32 arg0, func_801E59A0_arg1 *arg1, u8 *arg2);
 static s32 func_801E6458(ExtMenuCtx *arg0, s32 arg1, s32 arg2);
 static void *func_801E81C8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5);
-static void *func_801E82B4(ExtMenuCtx *arg0, u32 *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E82B4(ExtMenuCtx *arg0, u32 *ot, void *arg2, s32 arg3, s32 arg4);
 
 /**
  * @brief Clear 8 bytes of extension state at D_801E8C10.
@@ -777,7 +777,8 @@ static void *func_801E81C8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     return DrawMenuWindow(arg0, arg1, arg4, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-static void *func_801E82B4(ExtMenuCtx *arg0, u32 *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E82B4(ExtMenuCtx *arg0, u32 *ot, void *arg2, s32 arg3, s32 arg4) {
+    enum { REFINE_WINDOW_OT_INDEX = 4 };
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     u8 text[256];
     s32 color = DIALOG_COLOR_WHITE;
@@ -789,7 +790,7 @@ static void *func_801E82B4(ExtMenuCtx *arg0, u32 *arg1, void *arg2, s32 arg3, s3
     s32 numX;
     s32 output;
 
-    arg1 += 4;
+    ot = &ot[REFINE_WINDOW_OT_INDEX];
     func_801E5A94(arg0->unk45, &arg0->unk24[arg0->unk4D], text);
     size = getTextSize(text) & 0xFFFF;
     if (size >= 190) {
@@ -800,35 +801,35 @@ static void *func_801E82B4(ExtMenuCtx *arg0, u32 *arg1, void *arg2, s32 arg3, s3
         width = 206;
         textX = arg3 + (width - size) / 2;
     }
-    arg2 = func_801F0FEC(arg1, arg2, textX, arg4 + 8, text, color);
+    arg2 = func_801F0FEC(ot, arg2, textX, arg4 + 8, text, color);
     numX = width - 8;
-    output = arg0->unk50 + arg0->pad4F * arg0->unk24[arg0->unk4D].unk02;
-    input = arg0->unk4E - arg0->pad4F * arg0->unk24[arg0->unk4D].unk06;
+    output = arg0->unk50 + arg0->refineCount * arg0->unk24[arg0->unk4D].unk02;
+    input = arg0->unk4E - arg0->refineCount * arg0->unk24[arg0->unk4D].unk06;
     output = CLAMP(output, 0, 100);
 
     textX = arg3 + 11;
     textY = arg4 + 50;
-    arg2 = func_801F0FEC(arg1, arg2, textX, textY, func_801E59A0(arg0->unk45, &arg0->unk24[arg0->unk4D]), color);
+    arg2 = func_801F0FEC(ot, arg2, textX, textY, func_801E59A0(arg0->unk45, &arg0->unk24[arg0->unk4D]), color);
     textX = arg3 + numX;
-    arg2 = drawNumberMenuTint(arg1, arg2, (textY << 16) | (textX & 0xFFFF), input, color);
+    arg2 = drawNumberMenuTint(ot, arg2, (textY << 16) | (textX & 0xFFFF), input, color);
     textX = arg3 + 11;
     textY = arg4 + 64;
-    arg2 = func_801F0FEC(arg1, arg2, textX, textY, func_801E5854(9), color);
+    arg2 = func_801F0FEC(ot, arg2, textX, textY, func_801E5854(9), color);
     textX = arg3 + numX;
-    arg2 = drawNumberMenuTint(arg1, arg2, (textY << 16) | (textX & 0xFFFF), arg0->pad4F, color);
+    arg2 = drawNumberMenuTint(ot, arg2, (textY << 16) | (textX & 0xFFFF), arg0->refineCount, color);
     textX = arg3 + 11;
     textY = arg4 + 78;
-    arg2 = func_801F0FEC(arg1, arg2, textX, textY, func_801E5A1C(arg0->unk45, &arg0->unk24[arg0->unk4D]), color);
+    arg2 = func_801F0FEC(ot, arg2, textX, textY, func_801E5A1C(arg0->unk45, &arg0->unk24[arg0->unk4D]), color);
     textX = arg3 + numX;
-    arg2 = drawNumberMenuTint(arg1, arg2, (textY << 16) | (textX & 0xFFFF), output, color);
+    arg2 = drawNumberMenuTint(ot, arg2, (textY << 16) | (textX & 0xFFFF), output, color);
 
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = arg3;
     cfg->windowBackgroundRect.y = arg4;
     cfg->windowBackgroundRect.w = width;
     cfg->windowBackgroundRect.h = 96;
-    arg2 = DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    arg2 = DrawMenuWindow(ot, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
     return arg2;
 }
 
