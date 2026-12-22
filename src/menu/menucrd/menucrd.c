@@ -35,8 +35,8 @@ typedef struct {
     /* 0x30 */ s16 intensity;       /**< Menu color intensity. */
     /* 0x32 */ u16 groupCounts[5];  /**< Card copies owned per level group (1-5, 6-7, 8-9, 10), then in all. */
     /* 0x3C */ u8 pad3C[2];
-    /* 0x3E */ s16 unk3E;
-    /* 0x40 */ s16 unk40;
+    /* 0x3E */ s16 unk3E; // unused? seems to always be 0
+    /* 0x40 */ s16 previousRowIdx; // seems unused, changes every time the cursor moves in the list
     /* 0x42 */ u8 drawCardsFaceDown;
 } CardMenuContext;
 
@@ -74,7 +74,7 @@ static void CountOwnedCardsByType(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
 static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
-static void *func_801E5F7C(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
+static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
 void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E67E4(void *, void *, s32, s32, s32);
 static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
@@ -237,7 +237,7 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         prevRow = row;
         row = func_801F6768(inputRepeat, CARDS_PER_PAGE, row);
         if (prevRow != row) {
-            ctx->unk40 = prevRow;
+            ctx->previousRowIdx = prevRow;
             ctx->unk3E = 0;
         }
         SetHandPointerToCardId(1, ctx->selectedCardId);
@@ -337,7 +337,7 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         if (ctx->intensity <= 0) {
             ctx->intensity = 0;
             loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
-            loadOverlayWithTimCallback(10, MENU_UNK_801D5000_ADDR);
+            loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
             *step = CARD_MENU_STATE_CLOSE;
         } else {
             SetHandPointerToCardId(1, ctx->selectedCardId);
@@ -356,7 +356,7 @@ static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx) {
     UpdateCardPictureLoad(ctx);
 }
 
-static void *func_801E5F7C(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
+static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
     u8 text[1024];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     u8 *format;
@@ -377,7 +377,7 @@ static void *func_801E5F7C(void *ot, void *prim, s32 page, s32 rowInPage, s32 x)
 
 /**
  * Initializes a card dialog box with scroll parameters and
- * registers func_801E5F7C as the update callback.
+ * registers DrawCardHelpText as the update callback.
  * @param ctx Card menu state.
  * @param a1 X position for callback
  * @param a2 Y position for callback
@@ -398,7 +398,7 @@ static void *func_801E6058(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32
     g_menuDisplayCfg.dataPtr = (s32)ctx->rowText;
     g_menuDisplayCfg.itemId = ctx->selectedCardId;
     g_menuDisplayCfg.itemAttr = ctx->previousSelectedCardId;
-    return func_801EFBB4(a1, a2, func_801E5F7C);
+    return func_801EFBB4(a1, a2, DrawCardHelpText);
 }
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E60E8);

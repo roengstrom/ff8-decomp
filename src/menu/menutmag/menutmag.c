@@ -145,7 +145,7 @@ static void func_801E5800(func_801E5800_arg0 *task) {
         if (task->unk20 <= 0) {
             task->unk20 = 0;
             loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
-            loadOverlayWithTimCallback(10, MENU_UNK_801D5000_ADDR);
+            loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
             *statePtr = 0xF;
         }
         break;
