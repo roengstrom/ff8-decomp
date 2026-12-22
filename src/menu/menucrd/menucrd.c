@@ -394,7 +394,7 @@ static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32
     g_menuDisplayCfg.pageEnd = 1;
     g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.scrollOffset = ctx->scroll;
-    g_menuDisplayCfg.dataPtr = (s32)ctx->rowText;
+    g_menuDisplayCfg.dataPtr = ctx->rowText;
     g_menuDisplayCfg.itemId = ctx->selectedCardId;
     g_menuDisplayCfg.itemAttr = ctx->previousSelectedCardId;
     return func_801EFBB4(ot, head, DrawCardHelpText);
@@ -514,7 +514,7 @@ static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32
     g_menuDisplayCfg.pageEnd = 1;
     g_menuDisplayCfg.windowBackgroundRect.y = stackArg;
     g_menuDisplayCfg.scrollOffset = ctx->scroll;
-    g_menuDisplayCfg.dataPtr = (s32)ctx->rowText;
+    g_menuDisplayCfg.dataPtr = ctx->rowText;
     g_menuDisplayCfg.itemId = ctx->selectedCardId;
     g_menuDisplayCfg.itemAttr = ctx->previousSelectedCardId;
     return func_801EFBB4(a1, a2, func_801E67E4);

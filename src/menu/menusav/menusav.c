@@ -4548,7 +4548,7 @@ static void *DrawChocoboWorldReceivedItemRow(void *ot, void *prim, s32 page, s32
     color = DIALOG_COLOR_WHITE;
     cfg = &g_menuDisplayCfg;
     index = page * 11 + rowInPage;
-    items = (u8 *)cfg->dataPtr;
+    items = cfg->dataPtr;
     if (index >= cfg->itemId) {
         return prim;
     }
@@ -4577,7 +4577,7 @@ static void *DrawChocoboWorldReceivedItemsBox(ChocoboWorldMenuCtx *ctx, void *ot
     cfg->pageStart = ctx->receivedItemsPage;
     cfg->pageEnd = ctx->previousReceivedItemsPage;
     cfg->scrollOffset = ctx->receivedItemsPageSlide;
-    cfg->dataPtr = MENU_LOAD_BUFFER_ADDR + 0x100;
+    cfg->dataPtr = (void *)(MENU_LOAD_BUFFER_ADDR + 0x100);
     cfg->itemId = ctx->receivedItemCount;
     prim = func_801F5EFC(ot, prim, x + 28, y, g_menuTint[MENU_TINT_NORMAL], ctx->receivedItemsPage);
     if (ctx->receivedItemCount >= 12) {
