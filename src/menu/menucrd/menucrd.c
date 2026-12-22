@@ -9,6 +9,7 @@
 #include "menumain2b.h"
 #include "menucrd.h"
 #include "memlayout.h"
+#include "numstr.h"
 #include "overlay.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
@@ -81,10 +82,10 @@ static void CountOwnedCardsByType(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
 static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
+static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
 static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
 static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-void *func_801E67E4(void *, void *, s32, s32, s32);
+static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
 static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
 static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
@@ -95,11 +96,11 @@ static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32
 
 // labelId, index into CardMenuContext.groupCounts
 static CardCountRow g_cardCountRows[] = {
-    {2, 0}, // MONSTER
-    {3, 1}, // BOSS
-    {4, 2}, // GF
-    {5, 3}, // PLAYER
-    {6, 4}, // TOTAL
+    {CARD_TEXT_MONSTER, 0},
+    {CARD_TEXT_BOSS, 1},
+    {CARD_TEXT_GF, 2},
+    {CARD_TEXT_PLAYER, 3},
+    {CARD_TEXT_TOTAL, 4},
     {0xFFF, 0},
 };
 
@@ -374,10 +375,10 @@ static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx) {
     UpdateCardPictureLoad(ctx);
 }
 
-static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
+static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x) {
     u8 text[1024];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    u8 *format = ((u8 **)cfg->dataPtr)[page];
+    u8 *format = ((u8 **)cfg->dataPtr)[isPreviousCard];
     s32 offsetX;
     s32 textX;
     s32 textY;
@@ -386,7 +387,7 @@ static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32
         offsetX = x + 10;
         textX = cfg->windowBackgroundRect.x + offsetX;
         textY = cfg->windowBackgroundRect.y + 7;
-        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[page], 1), 0);
+        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[isPreviousCard], 1), 0);
         prim = func_801F0FEC(ot, prim, textX, textY, text, DIALOG_COLOR_WHITE);
     }
     return prim;
@@ -513,7 +514,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
         head = DrawCardPicture(ctx, ot, head, posX, posY);
         posX = x + 8;
         posY = y + 0x2C;
-        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(1), color);
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(CARD_TEXT_ELEMENTAL), color);
         value = GetCardAttribute(ctx->selectedCardId, 6);
         posX = x + 0x11;
         posY = y + 0x3A;
@@ -525,7 +526,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
                 }
             }
         } else {
-            head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(0xD), color);
+            head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(CARD_TEXT_NA), color);
         }
         for (i = 0; i < 4; i++) {
             value = GetCardAttribute(ctx->selectedCardId, i + 2);
@@ -580,10 +581,46 @@ static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x
     return DrawMenuWindow(ot, head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E67E4);
+/**
+ * @brief Draw the card's source in the bottom bar, a monster for a common card or an area for a rare one
+ *
+ * @param ot Ordering-table entry the packets are linked into.
+ * @param prim Next free position in the packet buffer.
+ * @param isPreviousCard Which card to draw: 0 is the selected card, 1 is the card selected before it.
+ * @param rowInPage Unused. Probably copy paste remains from other text drawing functions in this file.
+ * @param x X offset in the bar.
+ * @return Next free position in the packet buffer.
+ */
+static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x) {
+    u8 name[512];
+    u8 label[512];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color = DIALOG_COLOR_WHITE;
+    s32 card = (&cfg->itemId)[isPreviousCard];
+    u8 *nameText;
+    s32 labelX;
+    s32 nameX;
+    s32 width;
+
+    if (GetCardCount(card) < 0) {
+        nameText = NULL;
+    } else {
+        decodeMessage((u8 *)GetCardAttribute(card, 7), name, -1);
+        nameText = name;
+    }
+    if (nameText != NULL) {
+        decodeMessage(GetCardMenuLabel(card >= TRIPLE_TRIAD_FIRST_RARE_CARD ? CARD_TEXT_AREA : CARD_TEXT_MONSTER_2), label, -1);
+        labelX = x + 11;
+        prim = func_801F0FEC(ot, prim, cfg->windowBackgroundRect.x + labelX, cfg->windowBackgroundRect.y + 6, label, color);
+        width = getFirstLineWidth(nameText);
+        nameX = x + 326;
+        prim = func_801F0FEC(ot, prim, cfg->windowBackgroundRect.x + nameX - width, cfg->windowBackgroundRect.y + 6, nameText, color);
+    }
+    return prim;
+}
 
 /**
- * Initializes a card info dialog box and registers func_801E67E4
+ * Initializes a card info dialog box and registers DrawCardSourceText
  * as the update callback.
  * @param ctx Card menu state.
  * @param a1 X position for callback
@@ -605,7 +642,7 @@ static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32
     g_menuDisplayCfg.dataPtr = ctx->rowText;
     g_menuDisplayCfg.itemId = ctx->selectedCardId;
     g_menuDisplayCfg.itemAttr = ctx->previousSelectedCardId;
-    return func_801EFBB4(a1, a2, func_801E67E4);
+    return func_801EFBB4(a1, a2, DrawCardSourceText);
 }
 
 /**
