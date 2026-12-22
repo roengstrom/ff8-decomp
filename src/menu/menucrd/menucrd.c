@@ -60,7 +60,7 @@ typedef enum {
 typedef struct {
     s16 unk0;
     s16 unk2;
-} D_801E6D08_entry;
+} CardCountRow;
 
 #define CARD_BACKSIDE_INDEX 11
 #define CARDS_PER_PAGE 11
@@ -68,7 +68,6 @@ typedef struct {
 #define CARD_ROW_HEIGHT 13
 
 extern DVECTOR g_cardRankOffsets[];
-extern D_801E6D08_entry D_801E6D08[];
 extern s16 g_currentCardPageImageFile;
 extern s16 g_requestedCardPageImageFile;
 extern SpriteTable g_currentPageCardTable;
@@ -93,6 +92,16 @@ s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
 static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
+
+// labelId, index into CardMenuContext.groupCounts
+static CardCountRow g_cardCountRows[] = {
+    {2, 0},
+    {3, 1},
+    {4, 2},
+    {5, 3},
+    {6, 4},
+    {0xFFF, 0},
+};
 
 static u8 *GetCardMenuLabel(s32 id) {
     return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CARD, id, MENU_TEXT_LABEL);
@@ -547,7 +556,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
 static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 color = DIALOG_COLOR_WHITE;
-    D_801E6D08_entry *entry = D_801E6D08;
+    CardCountRow *entry = g_cardCountRows;
     s32 posX;
     s32 posY = y + 7;
 

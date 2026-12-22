@@ -263,6 +263,8 @@ binaries:
     - [0x0, c, menucrd]
     - [0x14A8, .rodata, menucrd]
     - [0x14F8, rodata]
+    - [0x1508, .data, menucrd]
+    - [0x1520, data]
     - [0x2164, data]
   - [0x2564]
 - name: menuext
