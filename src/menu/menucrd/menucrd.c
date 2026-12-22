@@ -1,4 +1,5 @@
 #include "common.h"
+#include "battle_results/number.h"
 #include "battle_results/update.h"
 #include "gamestate.h"
 #include "item.h"
@@ -59,6 +60,7 @@ typedef enum {
 #define CARD_BACKSIDE_INDEX 11
 #define CARDS_PER_PAGE 11
 #define CARD_PAGE_COUNT 10
+#define CARD_ROW_HEIGHT 13
 
 extern DVECTOR g_cardRankOffsets[];
 extern s16 g_currentCardPageImageFile;
@@ -75,6 +77,7 @@ static void UpdateCardMenu(CardMenuContext *ctx);
 static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
+static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
 void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E67E4(void *, void *, s32, s32, s32);
 static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
@@ -118,7 +121,7 @@ static void RequestCardPictures(s32 page) {
 static void SetHandPointerToCardId(s32 isActive, s32 pointAtCardId) {
     s32 layer = 0;
     s32 xPos = 37;
-    s32 yPos = 38 + (pointAtCardId % 11) * 13;
+    s32 yPos = 38 + (pointAtCardId % 11) * CARD_ROW_HEIGHT;
     DrawMenuHandPointer(isActive, layer, xPos, yPos);
 }
 
@@ -375,8 +378,8 @@ static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32
 }
 
 /**
- * Initializes a card dialog box with scroll parameters and
- * registers DrawCardHelpText as the update callback.
+ * @brief Draw the help text box at the top of the Card menu
+ *
  * @param ctx Card menu state.
  * @param ot Ordering-table entry the packets are linked into.
  * @param head Next free position in the packet buffer.
@@ -400,7 +403,42 @@ static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32
     return func_801EFBB4(ot, head, DrawCardHelpText);
 }
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E60E8);
+/**
+ * @brief Draw one row in the card list, icon, card name and the number owned
+ *
+ * @param ot Ordering-table entry the packets are linked into.
+ * @param prim Next free position in the packet buffer.
+ * @param page Page of the card list the row is on.
+ * @param rowInPage Row on that page, counted from the top.
+ * @param x X offset in the card list box
+ * @return Next free position in the packet buffer.
+ */
+static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
+    s32 cardId = page * CARDS_PER_PAGE + rowInPage;
+    s32 count = GetCardCount(cardId);
+    s32 color;
+    s32 rowX;
+    s32 rowY;
+    s32 posX;
+    s32 posY;
+
+    if (count < 0) {
+        return prim;
+    }
+
+    posY = g_menuDisplayCfg.windowBackgroundRect.y;
+    posY += rowInPage * CARD_ROW_HEIGHT;
+    rowY = posY + 8;
+    rowX = g_menuDisplayCfg.windowBackgroundRect.x + x;
+    posX = rowX + 7;
+    prim = drawIcon(ot, prim, ICON_CARD, posX, rowY, g_menuTint[MENU_TINT_NORMAL]);
+    posX = rowX + 21;
+    color = count ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+    prim = func_801F0FEC(ot, prim, posX, rowY, func_80023A54(cardId), color);
+    posX = rowX + 154;
+
+    return drawNumberMenuTint(ot, prim, (rowY << 16) | (posX & 0xFFFF), count, color);
+}
 
 /**
  * @brief Draw the card backside (sprite 11 of the card table) at a screen position.
