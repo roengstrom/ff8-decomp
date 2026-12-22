@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game.h"
 #include "psxsdk/libgte.h"
+#include "snd_init.h"
 #include "world.h"
 #include "world/script_op.h"
 #include "world/we_object0.h"
@@ -11,8 +12,11 @@
 #include "world/we_object7.h"
 #include "world/we_object9.h"
 #include "world/we_object10.h"
+#include "world/we_object11.h"
 
 extern s32 D_800DCAD8;
+extern VECTOR D_800DCAE8;
+extern u32 D_800DCAF8;
 
 s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
     SVECTOR vecBuf1;
@@ -434,11 +438,468 @@ void func_800B3FD4(Slot *slot, u8 mode) {
     g_gameState.locationId = D_800D228C[func_800A5E40(D_800C9868.vx, D_800C9868.vy)];
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B438C);
+void func_800B438C(Slot *slot, s32 mode) {
+    s32 idx;
+    Track *track;
+    s32 y;
+    idx = -1;
+    if (D_800C971C != 0) {
+        if ((D_800C4D38 >= 0 && D_800C4D38 < 10) || D_800C4D38 == 128) {
+            idx = 1;
+        } else if (D_800C4D38 == 50) {
+            idx = 2;
+        } else if (D_800C4D38 == 48) {
+            idx = 3;
+        } else if ((D_800C4D38 >= 32 && D_800C4D38 <= 40) || D_800C4D38 == 132) {
+            idx = 5;
+        } else if (D_800C4D38 == 49) {
+            idx = 1;
+        }
+    } else {
+        if ((D_800C4D38 >= 0 && D_800C4D38 < 10) || D_800C4D38 == 128) {
+            idx = 0;
+        } else if (D_800C4D38 == 50) {
+            idx = 2;
+        } else if (D_800C4D38 == 48) {
+            idx = 3;
+        } else if ((D_800C4D38 >= 32 && D_800C4D38 <= 40) || D_800C4D38 == 132) {
+            idx = 4;
+        } else if (D_800C4D38 == 49) {
+            idx = 0;
+        }
+    }
+    if (idx >= 0) {
+        track = &slot->tracks[idx];
+        D_800C9868.vx = track->trans_x;
+        D_800C9868.vy = track->trans_z;
+        y = track->trans_y;
+        D_800C9770[1].vz = 0;
+        D_800C9770[1].vx = 0;
+        D_800C9868.vz = y;
+        D_800C9770[1].vy = track->rot_y;
+        D_800D2390.tail.vy = slot->unk60;
+    }
+    if (
+        (D_800C4D38 >= 0 && D_800C4D38 < 10)
+        || D_800C4D38 == 128
+        || (D_800C4D38 >= 16 && D_800C4D38 <= 22)
+        || (D_800C4D38 >= 64 && D_800C4D38 <= 66)
+        || D_800C4D38 == 49
+        || (D_800C4D38 >= 32 && D_800C4D38 <= 40)
+        || D_800C4D38 == 132
+        || D_800C4D38 == 50
+        || D_800C4D38 == 48
+    ) {
+        D_800C4D3C = ((u8 *)&slot->unk6C)[0];
+    } else {
+        D_800C4D3C = 0;
+    }
+    D_800C4D28 = ((u8 *)&slot->unk6C)[2];
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B454C);
+s32 func_800B454C(s32 modelId, s32 arg1) {
+    u32 vehicleId;
+    s32 val1;
+    s32 val2;
+    s32 val3;
+    s32 val4;
+    s32 ret;
+    s32 cond;
+    vehicleId = ConvertModelIdToVehicleId(modelId);
+    val1 = 0;
+    if (D_800CA038.vx != 0 || D_800CA038.vy != 0 || D_800CA038.vz != 0) {
+        val1 = 1;
+    }
+    cond = D_800C4D38 == 49;
+    val2 = D_800DDB00[arg1]->field52;
+    val3 = D_800DDB00[arg1]->unk0C;
+    ret = 0;
+    if (vehicleId < 10 || vehicleId == 128) {
+        if (!cond) {
+            if (val1 != 0) {
+                ret = 1;
+            } else if (D_800C4D54 != 1) {
+                if (D_800C5C04 >= 0) {
+                    ret = D_800C5C04;
+                } else if (D_800C4D54 == 0 && !(func_8009CC3C() & 0xFE)) {
+                    ret = 128;
+                } else {
+                    ret = D_800C4D54;
+                }
+            }
+            if (ret == 128) {
+                if (D_800C4D54 == 0) {
+                    if (vehicleId < 2) {
+                        ret = 2;
+                    } else if (vehicleId == 2) {
+                        ret = 3;
+                    } else if (vehicleId == 6) {
+                        ret = 4;
+                        if (func_8009CC3C() >= 201) {
+                            ret = 2;
+                        }
+                    }
+                }
+            }
+            if (D_800C4D54 != 0 || ret != 0) {
+                val2 += 16;
+                if (ret != D_800C4D54) {
+                    val2 = 0;
+                }
+            }
+            if (val2 >= val3) {
+                if (ret != 1) {
+                    if (vehicleId < 2) {
+                        if (D_800C4D54 == 3) {
+                            ret = 0;
+                            val2 = 0;
+                        } else if (!(func_8009CC3C() & 0xFC)) {
+                                ret = 3;
+                                val2 = 0;
+                        } else {
+                            val2 = val3 - 1;
+                        }
+                    } else if (vehicleId == 2) {
+                        if (ret != vehicleId || func_8009CC3C() < 65) {
+                            if (ret != 3) {
+                                val4 = ret == 2 ? 4 : 0;
+                            } else {
+                                val4 = 2;
+                            }
+                            ret = val4;
+                        }
+                        val2 = 0;
+                    } else if (vehicleId == 6) {
+                        if (ret - 3 < 2U) {
+                            ret = 0;
+                            val2 = 0;
+                        } else {
+                            do {
+                                if (func_8009CC3C() & 0xFC) {
+                                    val2 = val3 - 1;
+                                } else {
+                                    ret = 3;
+                                    val2 = 0;
+                                }
+                            } while (0);
+                        }
+                    }
+                } else {
+                    val2 %= val3;
+                }
+            }
+        } else {
+            ret = D_800C5C04;
+            if (ret < 0) {
+                ret = 6;
+                if (val1 == 0) {
+                    ret = 5;
+                    if (D_800C4D54 == 5 && !(func_8009CC3C() & 0xFC)) {
+                        ret = 7;
+                    } else {
+                        ret = D_800C4D54;
+                    }
+                    if (ret == 6) {
+                        ret = 5;
+                    }
+                }
+            }
+            if (D_800D23D8.header[0] == 7) {
+                val2 = D_800C4D58;
+            } else {
+                val2 += 16;
+                if (ret != D_800C4D54) {
+                    val2 = 0;
+                } else if (val2 >= val3) {
+                    if (ret == 7) {
+                        ret = 5;
+                        val2 = 0;
+                    } else if (ret == 4) {
+                        ret = 0;
+                        val2 = 0;
+                    } else {
+                        val2 %= val3;
+                    }
+                }
+            }
+        }
+        D_800C4D58 = val2;
+    } else if (modelId == 2) {
+        if (D_800D23D8.header[0] == 7) {
+            if (D_800C4D54 == 4) {
+                if (D_800C4D58 < val3) {
+                    ret = 3;
+                    val2 = D_800C4D58;
+                } else {
+                    ret = 1;
+                    val2 += 16;
+                    val2 %= val3;
+                }
+            }
+            if (D_800C5C38 != ret) {
+                val2 = 0;
+            }
+        } else if (D_800C5BFC != 0) {
+            val2 += 16;
+            val2 %= val3;
+            ret = 1;
+            if (D_800C5C38 != ret) {
+                val2 = 0;
+            }
+        } else {
+            if (D_800C4D54 == 4) {
+                ret = 3;
+            } else if (D_800C4D54 == 5) {
+                ret = 0;
+            } else if (D_800C4D54 == 6) {
+                ret = 1;
+            } else if (D_800C4D54 == 7) {
+                ret = 2;
+            }
+            val2 = D_800C4D58;
+        }
+    } else if (modelId == 3) {
+        ret = 1;
+        if (D_800DCAD8 == 0) {
+            if (D_800C5C3C == 0 && !(func_8009CC3C() & 0xFE)) {
+                ret = 2;
+            } else {
+                ret = D_800C5C3C;
+            }
+            if (ret == 1) {
+                ret = 0;
+            }
+        }
+        val2 += 48;
+        if (ret != D_800C5C3C) {
+            val2 = 0;
+        } else if (val2 >= val3) {
+            if (ret == 2) {
+                ret = 0;
+                val2 = 0;
+            } else {
+                val2 %= val3;
+            }
+        }
+    } else if (modelId == 1) {
+        if (D_800D23D8.header[0] - 5 < 2U) {
+            val2 = D_800C4D58;
+        } else {
+            val2 = 0;
+            if (D_800C4D38 != 50) {
+                val2 = val3 - 1;
+            }
+        }
+    }
+    D_800DDB00[arg1]->field52 = val2;
+    func_800C2B04(arg1, 13, ret, 0);
+    return ret;
+}
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B4AA0);
+void func_800B4AA0(void) {
+    VECTOR vec;
+    s32 slotIdx1;
+    s32 slotIdx2;
+    s32 vehicleId;
+    u8 modelId;
+    s32 unitialized;
+
+    D_800C5C04 = -1;
+    D_800C4DC8 = 0;
+    if (
+        D_800D23D8.header[0] == 0
+        && (D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & 2)
+        && (
+            D_800C4D38 < 10
+            || D_800C4D38 == 128
+            || D_800C4D38 - 16 < 7
+            || D_800C4D38 - 64 < 3
+            || D_800C4D38 == 49
+            || D_800C4D38 - 32 < 9
+            || D_800C4D38 == 132
+            || D_800C4D38 == 50
+            || D_800C4D38 == 48
+        )
+        && D_800C9878 == 0
+    ) {
+        D_800C4D3C = !D_800C4D3C;
+        if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
+            D_800C4D2C = 0x40000000;
+        }
+        func_800B3FD4(D_800D226C, g_worldTransfer.mode);
+        D_800C9762 = 1;
+    }
+
+    if (
+        (
+            !(D_800D2278[D_800C4D04] & (D_800D2278[D_800C4D04] ^ D_800D2278[(D_800C4D04 + 1) % 2]) & 0x40)
+            || D_800D23D8.header[0] != 0
+            || D_800C4D2C != 0
+            || D_800C4DBC != 0
+            || D_800C4D88 != -1
+        ) && (
+            (D_800C4D38 != 50 && D_800C4D38 != 48)
+            || !(D_800D23D8.unk66 & 0x40)
+        )
+    ) {
+        return;
+    }
+
+    func_8009D814();
+    if (
+        (D_800C4D38 < 10 || D_800C4D38 == 128)
+        && D_800C4D7C >= 0
+        && D_800C5C24 == D_800C4D7C
+        && func_800BD09C(&D_800DBFB8[D_800C5C24], 50, D_800C4D64, D_800C97F4) != 0
+    ) {
+        func_800BD22C(&D_800DBFB8[D_800C5C24].position, &D_800DBFB8[D_800C5C24].vec, 50, 0);
+        func_800A40C0();
+        D_800D23D8.header[0] = 6;
+        D_800C4D2C = 0x80000000;
+        D_800C4D88 = pickAudioTransition(50, D_800D23D8.unk6A);
+        if (D_800C4D88 >= 0) {
+            sndCmdC1(0, 30, 0);
+        }
+        
+        D_800C4DBC = 1;
+
+        return;
+    }
+
+    if (
+        (D_800C4D38 < 10 || D_800C4D38 == 128)
+        && (
+            (D_800C4D7C >= 0 && D_800C5C28 == D_800C4D7C)
+            || func_800B2B6C(&D_800DBFB8[D_800C5C18], &D_800DBFB8[D_800C5C28], 200) >= 0
+        )
+        && func_800BD09C(&D_800DBFB8[D_800C5C28], ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].marker), D_800C4D64, D_800C97F4) != 0
+   ) {
+        func_800BD22C(&D_800DBFB8[D_800C5C28].position, &D_800DBFB8[D_800C5C28].vec, ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].marker), 0);
+        func_800A40C0();
+        D_800C4D2C = 0x80000000;
+        modelId = D_800DBFB8[D_800C4D7C].marker;
+        if (modelId - 81 < 7U || (s8)modelId == 74) {
+            func_800BED90(NULL, NULL);
+        }
+
+        D_800C4DBC = 1;
+
+        return;
+    }
+
+    if (
+        (D_800C4D38 < 10 || D_800C4D38 == 128)
+        && D_800C4D7C >= 0
+        && (D_800C5C30 == D_800C4D7C || D_800C5C2C == D_800C4D7C)
+        && func_800BD09C(&D_800DBFB8[D_800C5C2C], 48, D_800C4D64, D_800C97F4) != 0
+    ) {
+        func_800BD22C(&D_800DBFB8[D_800C5C2C].position, &D_800DBFB8[D_800C5C2C].vec, 48, 0);
+        func_800A40C0();
+        D_800C4D2C = 0x80000000;
+        D_800C4DBC = 1;
+
+        return;
+    }
+
+    if (
+        (D_800C4D38 - 32 < 9 || D_800C4D38 == 132)
+        && D_800C5C18 >= 0
+        && !(D_800D23D8.unk67 & 0x80)
+    ) {
+        slotIdx1 = -1;
+        vehicleId = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (func_800A2D50(ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].marker), 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
+            if (func_800A2D50(vehicleId, func_800BEC1C(D_800C4D38), &D_800C9770[1], &vec, 0, &slotIdx1) != 0) {
+                func_800BD22C(&vec, &D_800C9770[1], vehicleId, 0);
+                func_800A40C0();
+                D_800C4D2C = 0x80000000;
+                func_8009D8A8(1);
+                
+                D_800C4DBC = 1;
+                return;
+            }
+            if (
+                func_800BEAF4(slotIdx1) != 0
+                && func_800BD09C(&D_800DBFB8[slotIdx1], ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].marker), D_800C4D64, D_800C97F4) != 0
+            ) {
+                func_800BD22C(&D_800DBFB8[slotIdx1].position, &D_800DBFB8[slotIdx1].vec, ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].marker), 0);
+                func_800A40C0();
+                D_800C4D2C = 0x80000000;
+                func_8009D8A8(1);
+                if (D_800C5C24 == slotIdx1) {
+                    D_800C4D88 = pickAudioTransition(50, D_800D23D8.unk6A);
+                    if (D_800C4D88 >= 0) {
+                        sndCmdC1(0, 30, 0);
+                    }
+                }
+                
+                D_800C4DBC = 1;
+            }
+        }
+
+        return;
+    }
+
+    if (D_800C4D38 == 50 && D_800C5C18 >= 0) {
+        D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (
+            func_800A2D50(D_800DCAF8, func_800BEC1C(D_800C4D38), &D_800C9770[1], &D_800DCAE8, 0, NULL) != 0
+            && func_800A2D50(D_800C4D38, 0, &D_800C9770[1], NULL, 0, NULL) != 0
+        ) {
+            D_800C4D2C = 0x80000000;
+            D_800C4D88 = pickAudioTransition(128, D_800D23D8.unk6A);
+            if (D_800C4D88 >= 0) {
+                sndCmdC1(0, 30, 0);
+            }
+            D_800D23D8.header[0] = 5;
+            D_800C4DBC = 1;
+        }
+
+        return;
+    }
+
+    if (D_800C4D38 == 48 && D_800C5C18 >= 0) {
+        slotIdx2 = -1;
+        D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (func_800A2D50(48, 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
+            if (func_800A2D50(unitialized, func_800BEC1C(D_800C4D38), &D_800C9770[1], &D_800DCAE8, 0, &slotIdx2) != 0) {
+                D_800C4D2C = 0x80000000;
+                D_800D23D8.header[0] = 8;
+                D_800C4DBC = 1;
+                return;
+            }
+            if (
+                func_800BEAF4(slotIdx2) != 0
+                && func_800BD09C(&D_800DBFB8[slotIdx2], ConvertModelIdToVehicleId(D_800DBFB8[slotIdx2].marker), D_800C4D64, D_800C97F4) != 0
+            ) {
+                D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[slotIdx2].marker);
+                D_800C4D2C = 0x80000000;
+                D_800C4DBC = 1;
+                D_800DCAE8 = D_800DBFB8[slotIdx2].position;
+                D_800D23D8.header[0] = 8;
+            }
+        }
+
+        return;
+    }
+
+    if (D_800C4D38 == 49 && D_800C5C18 >= 0) {
+        D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].marker);
+        if (
+            func_800A2D50(D_800DCAF8, func_800BEC1C(D_800C4D38), &D_800C9770[1], &D_800DCAE8, 0, NULL) != 0
+            && func_800A3EE4(&D_800DCAE8, D_800C9770[1].vy, 200) != 0
+        ) {
+            D_800C4D2C = 0x80000000;
+            D_800D23D8.header[0] = 7;
+            D_800C4D88 = pickAudioTransition(128, D_800D23D8.unk6A);
+            if (D_800C4D88 >= 0) {
+                sndCmdC1(0, 30, 0);
+            }
+            D_800C5BFC = 1;
+            D_800C4DBC = 1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B56A0);
 

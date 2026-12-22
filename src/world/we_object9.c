@@ -1063,7 +1063,7 @@ void func_800BD180(void) {
         D_800C9868.vz = D_800DD680.vy;
         D_800C9868.vy = -D_800DD680.vz;
         worldPosToCell(&D_800DD680, D_800C9770);
-        memcpy(&D_800C9770[1], D_800DD690, 8);
+        D_800C9770[1] = D_800DD690;
         D_800C4D3C = D_800DD69C;
     }
 }
@@ -1079,14 +1079,14 @@ void func_800BD180(void) {
  *
  * @param src 16-byte vector block (@c x, @c y, @c z, @c pad0C).
  * @param rot 8-byte rotation blob (caller may pass an unaligned address).
- * @param cmd Primary cmd byte, stored at @c D_800DD698.
+ * @param vehicleId Primary cmd byte, stored at @c D_800DD698.
  * @param cmd2 Secondary cmd byte, stored at @c D_800DD69C.
  */
-void func_800BD22C(VECTOR *src, u8 *rot, s32 cmd, s32 cmd2) {
+void func_800BD22C(VECTOR *src, SVECTOR *rot, s32 vehicleId, s32 cmd2) {
     D_800C4DC8 = 1;
-    D_800DD698 = cmd;
+    D_800DD698 = vehicleId;
     D_800DD680 = *src;
-    memcpy(D_800DD690, rot, 8);
+    D_800DD690 = *rot;
     D_800DD69C = cmd2;
 }
 
