@@ -57,12 +57,18 @@ typedef enum {
     CARD_MENU_STATE_CLOSE = 0x0C,
 } CardMenuState;
 
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+} D_801E6D08_entry;
+
 #define CARD_BACKSIDE_INDEX 11
 #define CARDS_PER_PAGE 11
 #define CARD_PAGE_COUNT 10
 #define CARD_ROW_HEIGHT 13
 
 extern DVECTOR g_cardRankOffsets[];
+extern D_801E6D08_entry D_801E6D08[];
 extern s16 g_currentCardPageImageFile;
 extern s16 g_requestedCardPageImageFile;
 extern SpriteTable g_currentPageCardTable;
@@ -81,7 +87,7 @@ static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 
 static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 void *func_801E67E4(void *, void *, s32, s32, s32);
 static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
-void *func_801E66AC(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
@@ -538,7 +544,32 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
     return head;
 }
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E66AC);
+static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color = DIALOG_COLOR_WHITE;
+    D_801E6D08_entry *entry = D_801E6D08;
+    s32 posX;
+    s32 posY = y + 7;
+
+    while (1) {
+        if (entry->unk0 == 0xFFF) {
+            break;
+        }
+        posX = x + 7;
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(entry->unk0), color);
+        posX = x + 152;
+        head = drawNumberMenuTint(ot, head, (posY << 16) | (posX & 0xFFFF), ctx->groupCounts[entry->unk2], color);
+        posY += 14;
+        entry++;
+    }
+    cfg->iconType = 0;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 161;
+    cfg->windowBackgroundRect.h = 83;
+    return DrawMenuWindow(ot, head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E67E4);
 
@@ -592,7 +623,7 @@ static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
     v1 = 0x1E;
     result = DrawCardInfoPanel(ctx, a1, a2, 0xC0, v1);
     v1 = 0x6A;
-    result = func_801E66AC(ctx, a1, result, 0xC0, v1);
+    result = DrawCardCountsBox(ctx, a1, result, 0xC0, v1);
     v1 = 0xC0;
     result = func_801E6920(ctx, a1, result, 0x18, v1);
     v1 = 0x6;
