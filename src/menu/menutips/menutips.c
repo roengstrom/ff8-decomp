@@ -28,7 +28,7 @@ typedef union {
 
 typedef struct {
     /** 0x00 */ s32 unk00[4];
-    /** 0x10 */ u16 unk10;
+    /** 0x10 */ u16 tipsMenuState;
     /** 0x12 */ u8 unk12[18];
     /** 0x24 */ s16 unk24;
     /** 0x26 */ s16 unk26;
@@ -36,7 +36,7 @@ typedef struct {
     /** 0x2A */ s16 unk2A;
     /** 0x2C */ u8 unk2C[16];
     /** 0x3C */ Unk801E5A10_3C unk3C;
-} WorkStruct;
+} MenuTipsContext;
 
 typedef struct {
     /** 0x00 */ s16 x_width;
@@ -58,9 +58,9 @@ extern u8 D_801E8310[];
 extern s16 D_801ED420;
 extern s16 D_801ED422;
 
-static void func_801E5A10(WorkStruct *);
+static void func_801E5A10(MenuTipsContext *ctx);
 static s32 func_801E6018(u8 *, u8 *, TextMarker *);
-s32 func_801E6474(s32);
+s32 func_801E6474(s32 unused);
 void func_801E64B0(s32);
 extern s8 D_801E6B0C;
 extern u8 D_801E6B10[];
@@ -233,180 +233,180 @@ void func_801E597C(s32 a0) {
     D_801EC410 = func_801E6018(buf + 1, D_801E8310, D_801EC310);
 }
 
-static void func_801E5A10(WorkStruct *arg0) {
+static void func_801E5A10(MenuTipsContext *ctx) {
     u16 inputRepeat = g_menuDisplayCfg.inputRepeat;
     u16 inputNew = g_menuDisplayCfg.inputNew;
     s32 page;
-    u16 *phase = &arg0->unk10;
+    u16 *state = &ctx->tipsMenuState;
 
-    switch (*phase) {
+    switch (*state) {
     case 0:
-        arg0->unk24 = 0;
-        arg0->unk26 = 0;
-        *phase = 1;
+        ctx->unk24 = 0;
+        ctx->unk26 = 0;
+        *state = 1;
         break;
     case 1:
         if (pollCdReadStatus() == 0) {
-            *phase = 2;
+            *state = 2;
         }
         break;
     case 2:
         func_801E64B0(0);
-        *phase = 3;
+        *state = 3;
         break;
     case 3:
         if (pollCdReadStatus() == 0) {
-            *phase = 4;
+            *state = 4;
         }
         break;
     case 4:
         func_801E597C(0);
-        arg0->unk2A = 1;
-        *phase = 5;
+        ctx->unk2A = 1;
+        *state = 5;
         break;
     case 5:
-        arg0->unk24 += 256;
-        arg0->unk26 += 256;
-        if (arg0->unk24 >= 4096) {
-            arg0->unk24 = 4096;
-            arg0->unk26 = 4096;
-            *phase = 6;
+        ctx->unk24 += 256;
+        ctx->unk26 += 256;
+        if (ctx->unk24 >= 4096) {
+            ctx->unk24 = 4096;
+            ctx->unk26 = 4096;
+            *state = 6;
         }
         func_801E590C(1, 0);
         break;
     case 6:
-        *phase = 7;
+        *state = 7;
     case 7:
         if (D_801EC410 != 0) {
-            D_801E6B10[arg0->unk28] = func_801F6768(inputRepeat, D_801EC410, D_801E6B10[arg0->unk28]);
+            D_801E6B10[ctx->unk28] = func_801F6768(inputRepeat, D_801EC410, D_801E6B10[ctx->unk28]);
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         if ((inputNew & PADRdown) && D_801EC410 != 0) {
             sendSpuCommand(2);
-            *phase = 8;
+            *state = 8;
         }
         if (inputNew & PADRup) {
             sendSpuCommand(3);
-            *phase = 12;
+            *state = 12;
         }
         if ((inputNew & PADLright) && D_801EC416 != 65535) {
             sendSpuCommand(2);
-            *phase = 16;
+            *state = 16;
         }
         if ((inputNew & PADLleft) && D_801EC414 != 65535) {
             sendSpuCommand(2);
-            *phase = 14;
+            *state = 14;
         }
         if (inputNew & PADRleft) {
-            arg0->unk3C.unk00 = func_801E58C0();
-            if (arg0->unk3C.unk00 >= 0) {
+            ctx->unk3C.unk00 = func_801E58C0();
+            if (ctx->unk3C.unk00 >= 0) {
                 sendSpuCommand(2);
-                *phase = 10;
+                *state = 10;
             } else {
                 sendSpuCommand(5);
             }
         }
         break;
     case 8:
-        func_801E64B0(D_801EC310[D_801E6B10[arg0->unk28]].char_ofs);
-        func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
-        *phase = 9;
+        func_801E64B0(D_801EC310[D_801E6B10[ctx->unk28]].char_ofs);
+        func_801E582C(ctx->unk28, D_801E6B10[ctx->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
+        *state = 9;
         break;
     case 9:
-        if (func_801E6474(D_801EC310[D_801E6B10[arg0->unk28]].char_ofs)) {
-            page = D_801EC310[D_801E6B10[arg0->unk28]].char_ofs;
+        if (func_801E6474(D_801EC310[D_801E6B10[ctx->unk28]].char_ofs)) {
+            page = D_801EC310[D_801E6B10[ctx->unk28]].char_ofs;
             func_801E597C(page);
-            arg0->unk28 = page;
-            *phase = 6;
+            ctx->unk28 = page;
+            *state = 6;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 10:
-        func_801E64B0(arg0->unk3C.unk00B.unk00);
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
-        *phase = 11;
+        func_801E64B0(ctx->unk3C.unk00B.unk00);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
+        *state = 11;
         break;
     case 11:
-        if (func_801E6474(arg0->unk3C.unk00B.unk00)) {
-            page = arg0->unk3C.unk00B.unk00;
+        if (func_801E6474(ctx->unk3C.unk00B.unk00)) {
+            page = ctx->unk3C.unk00B.unk00;
             func_801E597C(page);
-            arg0->unk28 = page;
-            D_801E6B10[arg0->unk28] = arg0->unk3C.unk00 >> 16;
-            *phase = 6;
+            ctx->unk28 = page;
+            D_801E6B10[ctx->unk28] = ctx->unk3C.unk00 >> 16;
+            *state = 6;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 12:
         if (D_801EC412 == 65535) {
-            *phase = 18;
+            *state = 18;
         } else {
-            func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+            func_801E582C(ctx->unk28, D_801E6B10[ctx->unk28]);
             func_801E64B0(D_801EC412);
-            *phase = 13;
+            *state = 13;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 13:
         if (func_801E6474(D_801EC412)) {
-            arg0->unk28 = D_801EC412;
+            ctx->unk28 = D_801EC412;
             func_801E597C(D_801EC412);
-            *phase = 6;
+            *state = 6;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 14:
-        func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+        func_801E582C(ctx->unk28, D_801E6B10[ctx->unk28]);
         func_801E64B0(D_801EC414);
-        *phase = 15;
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        *state = 15;
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 15:
         if (func_801E6474(D_801EC414)) {
-            arg0->unk28 = D_801EC414;
+            ctx->unk28 = D_801EC414;
             func_801E597C(D_801EC414);
-            *phase = 6;
+            *state = 6;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 16:
-        func_801E582C(arg0->unk28, D_801E6B10[arg0->unk28]);
+        func_801E582C(ctx->unk28, D_801E6B10[ctx->unk28]);
         func_801E64B0(D_801EC416);
-        *phase = 17;
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        *state = 17;
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 17:
         if (func_801E6474(D_801EC416)) {
-            arg0->unk28 = D_801EC416;
+            ctx->unk28 = D_801EC416;
             func_801E597C(D_801EC416);
-            *phase = 6;
+            *state = 6;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 18:
-        *phase = 19;
+        *state = 19;
     case 19:
-        arg0->unk24 -= 256;
-        arg0->unk26 -= 256;
-        if (arg0->unk24 <= 0) {
-            arg0->unk24 = 0;
-            *phase = 20;
+        ctx->unk24 -= 256;
+        ctx->unk26 -= 256;
+        if (ctx->unk24 <= 0) {
+            ctx->unk24 = 0;
+            *state = 20;
         }
-        func_801E590C(1, D_801E6B10[arg0->unk28]);
+        func_801E590C(1, D_801E6B10[ctx->unk28]);
         break;
     case 20:
         if (pollCdReadStatus() == 0) {
-            *phase = 21;
+            *state = 21;
         }
         break;
     case 21:
-        func_801F18FC(arg0->unk00);
+        func_801F18FC(ctx->unk00);
         func_801F0BB0();
         break;
     }
-    setTextBrightness(arg0->unk24);
-    func_801F1DB0(arg0->unk24);
-    func_801F0948(arg0->unk24);
+    setTextBrightness(ctx->unk24);
+    func_801F1DB0(ctx->unk24);
+    func_801F0948(ctx->unk24);
 }
 
 static s32 func_801E6018(u8 *arg0, u8 *arg1, TextMarker *arg2) {
@@ -562,7 +562,7 @@ end:
  *
  * @return 1 if tips system was not ready (selection saved), 0 otherwise.
  */
-s32 func_801E6474(s32 arg0) {
+s32 func_801E6474(s32 unused) {
     if (pollCdReadStatus() == 0) {
         D_801ED420 = D_801ED422;
         return 1;
@@ -784,16 +784,8 @@ u8 func_801E688C(void) {
     }
 }
 
-/**
- * @brief Initialize the tips overlay state and kick off the work loop.
- *
- * Resets the selection trackers, waits for pollCdReadStatus to clear, sets up
- * audio/display, allocates a WorkStruct via func_801F179C, zeroes the
- * D_801E6B10 name buffer, runs the entry-scan, then initialises all overlay
- * state variables and starts the main work function.
- */
 void func_801E696C(void) {
-    WorkStruct *work;
+    MenuTipsContext *work;
     s32 i;
 
     D_801ED420 = -1;
