@@ -4,6 +4,7 @@
 #include "battle.h"
 #include "field.h"
 #include "sound.h"
+#include "snd_init.h"
 #include "psxsdk/libcd.h"
 #include "psxsdk/libetc.h"
 #include "world.h"

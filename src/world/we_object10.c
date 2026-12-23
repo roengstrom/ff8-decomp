@@ -31,18 +31,18 @@ static void func_800BEFEC(u8 *base);
  * Twin of @c func_800BD754 — same scan loop, but the search key comes
  * from classifying @p kind through @c ConvertVehicleIdToModelId.
  *
- * @param kind Scene/map kind to classify.
+ * @param vehicleId Scene/map kind to classify.
  * @return Matching slot index, or @c -1 on no match.
  */
-s32 func_800BD6EC(u32 kind) {
-    s32 target = ConvertVehicleIdToModelId(kind);
+s32 func_800BD6EC(u32 vehicleId) {
+    s32 modelId = ConvertVehicleIdToModelId(vehicleId);
     s32 i = 0;
     s32 count = D_800C5B50;
     if (count > 0) {
         s32 bound = count;
         SlotEntry *entry = &D_800DBFB8[0];
         do {
-            if (target == entry->marker) return i;
+            if (modelId == entry->modelId) return i;
             i++;
             entry++;
         } while (i < bound);
@@ -58,17 +58,17 @@ s32 func_800BD6EC(u32 kind) {
  * match or -1 if no match is found (including the empty case when
  * @c D_800C5B50 <= 0).
  *
- * @param target Marker byte value to search for.
+ * @param modelId Marker byte value to search for.
  * @return Matching slot index, or -1 on no match.
  */
-s32 func_800BD754(s32 target) {
+s32 func_800BD754(s32 modelId) {
     s32 count = D_800C5B50;
     if (count > 0) {
         s32 i = 0;
         s32 bound = count;
         SlotEntry *entry = &D_800DBFB8[0];
         do {
-            if (target == entry->marker) return i;
+            if (modelId == entry->modelId) return i;
             i++;
             entry++;
         } while (i < bound);
@@ -123,7 +123,7 @@ s32 func_800BD7E4(s32 charIdx) {
     return 0;
 }
 
-s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 flag, SVECTOR *rot, VECTOR *trans) {
+s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 modelId, s32 flag, SVECTOR *rot, VECTOR *trans) {
     s32 i;
     s32 count;
 
@@ -134,7 +134,7 @@ s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 f
         if (rot != NULL) {
             slot->vec = *rot;
         }
-        slot->marker = marker;
+        slot->modelId = modelId;
         if (flag >= 0) {
             slot->unk11 = flag;
         }
@@ -142,8 +142,8 @@ s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 f
 
     for (i = 0, count = 0; i < OBJ_SLOT_COUNT; i++) {
         if (worldObjList->ids[i] == OBJ_LIST_END) {
-            worldObjList->ids[i] = marker;
-            if (marker < FIRST_OBJ_ID) {
+            worldObjList->ids[i] = modelId;
+            if (modelId < FIRST_OBJ_ID) {
                 if (slot != NULL) {
                     slot->lookupIdx = count;
                 }
@@ -170,19 +170,19 @@ s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 marker, s32 f
  *
  * @param dst Destination buffer pointer.
  */
-void func_800BD918(u8 *dst) {
+void func_800BD918(WorldObjList *dst) {
     u8 *src = (u8*)&g_gameState.fieldVars;
 
-    dst[0x66] = src[0x108];
-    dst[0x67] = src[0x109];
-    dst[0x68] = src[0x10A];
-    dst[0x69] = src[0x10B];
-    dst[0x6A] = src[0x10C];
-    dst[0x6B] = src[0x10D];
-    dst[0x6C] = src[0x10E];
-    dst[0x6D] = src[0x10F];
-    dst[0x6E] = src[0x100];
-    dst[0x6F] = src[0x101];
+    dst->unk66 = src[0x108];
+    dst->unk67 = src[0x109];
+    dst->unk68 = src[0x10A];
+    dst->unk69 = src[0x10B];
+    dst->unk6A = src[0x10C];
+    dst->unk6B = src[0x10D];
+    dst->unk6C = src[0x10E];
+    dst->unk6D = src[0x10F];
+    dst->unk6E = src[0x100];
+    dst->unk6F = src[0x101];
 }
 
 /**
@@ -203,21 +203,21 @@ void func_800BD918(u8 *dst) {
  * @c bne-delay-slot @c addiu. Adding @c return @c 0x31; explicitly
  * generates a separate @c addiu and breaks the match.
  *
- * @param mapId Unsigned to make the @c mapId @c - @c 0x20 @c < @c 9 and
+ * @param vehicleId Unsigned to make the @c mapId @c - @c 0x20 @c < @c 9 and
  *              @c mapId @c - @c 0x40 @c < @c 3 range tests compile as
  *              @c sltiu (one instruction) rather than a signed two-step
  *              subtract+compare.
  * @return Per-map constant — @c 0x10, @c 0x20, @c 0x78, or @c 0x31.
  */
-s32 func_800BD998(u32 mapId) {
-    if (mapId < 0xA) return 0x10;
-    if (mapId == 0x80) return 0x10;
-    if (mapId == 0x32) return 0x78;
-    if (mapId - 0x20 < 9) return 0x20;
-    if (mapId == 0x84) return 0x20;
-    if (mapId - 0x40 < 3) return 0x78;
-    if (mapId == 0x30) return 0x20;
-    if (mapId == 0x31) return 0x78;
+s32 func_800BD998(u32 vehicleId) {
+    if (vehicleId < 0xA) return 0x10;
+    if (vehicleId == 0x80) return 0x10;
+    if (vehicleId == VEHICLE_RAGNAROK) return 0x78;
+    if (vehicleId - 0x20 < 9) return 0x20;
+    if (vehicleId == 0x84) return 0x20;
+    if (vehicleId - 0x40 < 3) return 0x78;
+    if (vehicleId == VEHICLE_BALAMB_GARDEN) return 0x20;
+    if (vehicleId == VEHICLE_CHOCOBO) return 0x78;
 }
 
 
@@ -816,15 +816,15 @@ next:
  * the mirror copy into a scratch vector, and @c worldPosToCell(&buf, output)
  * projects/dispatches the final result.
  */
-void func_800BE8B0(u8 *byteIn, VECTOR *transform, u8 *output) {
-    u8 byte = *byteIn;
+void func_800BE8B0(WorldObjList *objList, VECTOR *transform, SVECTOR *output) {
+    u8 byte = objList->header[0];
     VECTOR buf;
     if (byte == 1) {
-        func_800BC51C(&D_800DD6A8[0].entries[1], transform);
+        func_800BC51C(&D_800DD6A8[0].entries[1].pos, transform);
     } else if (byte == 2 || byte == 3) {
-        func_800BC51C(&D_800DD6A8[0].entries[2], transform);
+        func_800BC51C(&D_800DD6A8[0].entries[2].pos, transform);
     } else if (byte == 4) {
-        func_800BC51C(&D_800DD6A8[1].entries[2], transform);
+        func_800BC51C(&D_800DD6A8[1].entries[2].pos, transform);
     }
     func_800BC544(transform, &buf);
     worldPosToCell(&buf, output);
@@ -913,9 +913,9 @@ void func_800BEA34(void) {
 
 
 /**
- * @brief Pick a per-map screen/mode constant keyed off @c D_800C4D38.
+ * @brief Pick a per-map screen/mode constant keyed off @c g_currentVehicle.
  *
- * Dispatches based on the current map id @c D_800C4D38:
+ * Dispatches based on the current map id @c g_currentVehicle:
  *  - @c mapId @c < @c 0xA or @c == @c 0x80:
  *      - @c D_800C5C1C @c > @c 0: returns @c 0x31.
  *      - otherwise:               returns @c 0x20.
@@ -930,15 +930,15 @@ void func_800BEA34(void) {
  * @return Per-map constant — @c 0x31, @c 0x32, @c 0x20, @c 0, or @c -1.
  */
 s32 func_800BEA7C(void) {
-    s32 mapId = D_800C4D38;
+    u32 vehicleId = g_currentVehicle;
 
-    if ((u32)mapId < 0xA || mapId == 0x80) {
+    if (vehicleId < 0xA || vehicleId == 0x80) {
         if (D_800C5C1C > 0) return 0x31;
         return 0x20;
     }
-    if (mapId == 0x31) return 0x20;
-    if ((u32)(mapId - 0x20) < 9 || mapId == 0x84) return 0x32;
-    if (mapId == 0x32) return 0;
+    if (vehicleId == VEHICLE_CHOCOBO) return 0x20;
+    if (vehicleId - 0x20 < 9 || vehicleId == 0x84) return 0x32;
+    if (vehicleId == VEHICLE_RAGNAROK) return 0;
     return -1;
 }
 
@@ -1017,13 +1017,13 @@ s32 func_800BEB84(s32 idx) {
  *   - kind 48:              700 frames
  *   - anything else:        0
  *
- * @param kind Command type byte.
+ * @param vehicleId Command type byte.
  * @return Frame count for the command, or 0 if unrecognised.
  */
-s32 func_800BEC1C(s32 kind) {
-    if (kind == 50) return 528;
-    if ((kind >= 32 && kind <= 40) || kind == 132) return 256;
-    if (kind == 48) return 700;
+s32 func_800BEC1C(s32 vehicleId) {
+    if (vehicleId == VEHICLE_RAGNAROK) return 528;
+    if ((vehicleId >= 32 && vehicleId <= 40) || vehicleId == 132) return 256;
+    if (vehicleId == VEHICLE_BALAMB_GARDEN) return 700;
     return 0;
 }
 
@@ -1168,7 +1168,7 @@ s32 func_800BEF6C(void) {
     SlotEntry *end = entry + D_800C5B50;
     if (entry < end) {
         do {
-            if (entry->marker == 0x4F) return 1;
+            if (entry->modelId == 0x4F) return 1;
             entry++;
         } while (entry < end);
     }

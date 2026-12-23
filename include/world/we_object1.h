@@ -112,7 +112,7 @@ extern void *D_800C96FC;
 extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */
-extern s32       D_800C4F2C[];   /* destination slot table A */
+extern CdLoadEntry D_800C4F2C[];   /* destination slot table A */
 extern s32 D_800C96D8[WORLD_PAD_AXES]; /**< Analog axes sampled this frame;
                                            element 0 is pad 0's X, compared against 0x7F
                                            +- 0x2D/0x2E to pick a bank. */
@@ -130,7 +130,27 @@ extern RECT      D_800C8698;
 extern u8        D_800980CC[]; /* "x:\USPC\WORLD" — dev-filesystem prefix (13 chars + NUL) */
 extern POLY_FT4  D_800C8648[2]; /* double-buffered worldmap quad primitive */
 
+extern void func_80099B48(WorldObjList *objList, s32 *script);
+extern void func_80099C84(void);
+extern void func_8009A4DC(s32 count);
+extern void func_8009A638(void);
+extern void func_8009A7C0(void);
+extern void func_8009AD3C(void);
+extern void func_8009B748(void);
+extern void func_8009C070(void);
+extern void func_8009C1A4(void);
+extern void func_8009C294(s32 cmd);
+extern void func_800BC570(s32 arg1, s32 arg2, s32 arg3);
 extern void func_8009C528(s32 rc);
+extern void func_8009C6CC(s32 channel, s8 vol);
+extern void func_8009C8CC(s32 val);
+extern void func_8009C8E0(s16 x, s32 y, s32 scale, s32 frame);
+extern void func_8009CAE0(CdLoadEntry *entries, void (*spin_cb)(void));
+extern void func_8009CB70(u8 *desc, CdSection *section, u8 *dest0, u8 *dest1);
+extern void func_8009CC34(void);
+extern s32 func_8009CC98(void);
+extern void func_8009CCC8(s32 val);
+extern void func_8009CCDC(s32 val);
 extern void func_8009FEDC(ST_D_800C9758 *work, u8 type);
 extern void func_800A5D10(void);
 extern s32 getFieldTextSpeed(void); /* defined u16 in 283B0.c; read full-width here */
@@ -140,7 +160,7 @@ extern void func_8009CE40(void);
 extern s32  func_8009D7D8(s32 a);
 extern void func_8009C478(s32 *src, s32 x, s32 y);
 extern WorldBlockPolygon *glyphAt(GlyphQuery *v, AngleSlot *out);
-extern s32 func_800BEC1C(s32 kind);
+extern s32 func_800BEC1C(s32 vehicleId);
 extern void sndSeqSetTempoAlt(s32 tempo);
 extern void sndSetMasterVolume(s32 vol);
 extern void sndCmdF1(void);

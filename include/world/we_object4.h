@@ -16,24 +16,17 @@ extern void func_800A7B38(void);    /**< Step the texture-strip animations and u
 extern void func_800A64DC(void);                 /**< Build the two worldmap strip sub-OTs. */
 extern void func_800A6A74(BattleSceneCtx *ctx);  /**< Splice two of @p ctx's bone prims into the strip sub-OTs. */
 extern void func_800A6BE0(void);                 /**< Prime every worldmap strip pool from VRAM. */
+extern void func_800A735C(BattleSceneCtx *a0);
 extern void func_800A7590(BattleSceneCtx *ctx);  /**< Link the worldmap backdrop prims into the scene's OT. */
 extern void func_800A7CD0(s32 *block);           /**< Load a VRAM row animation block. */
+extern void func_800A8270(SVECTOR *out);
 extern void func_800A8400(void);                 /**< Draw the map-view HUD layer (panel, stars, gradient). */
 extern void func_800A8C1C(void);                 /**< Re-blend the world palette for the camera's position. */
+extern void func_800A9254(void);
 extern void func_800A9300(void);                 /**< Draw the D_800D9CB0 particle pool. */
+extern void func_800A9E24(BattleSceneCtx *a0);
+extern void func_800A9ED4(void);
 extern void func_800A9F54(VECTOR *pos, s32 x, s32 y);  /**< Draw the world-map inset mesh at @p pos. */
-
-/** The camera-follow reference is written as a word but published as its low
- *  half by we_object3, so both views need a name. */
-typedef union {
-    s32 word;
-    u16 half;
-} CameraRef;
-
-/* Camera-follow reference read by we_object1, we_object3 and we_object7.
- * volatile is load-bearing: it keeps the read ordered against the particle
- * position stores, matching the original schedule. */
-extern volatile CameraRef D_800C9870;
 
 /**
  * Spawn a kind-0xE particle in the D_800D9CB0 pool at @p pos (rotation

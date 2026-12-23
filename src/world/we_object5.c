@@ -154,7 +154,7 @@ static void func_800AB8C0(u32 arg0, u32 arg1) {
     MATRIX *pMatrix;
 
     camRot = D_800C9770[1];
-    func_800BC544(&D_800C9868, &pos);
+    func_800BC544(&g_playerPosition, &pos);
 
     if (arg0 < 10 || arg0 == 128) {
         camRot.vy += arg1 ? 128 : -128;
@@ -662,12 +662,12 @@ s32 func_800AC3EC(s32 idx, s32 divisor, s32 use_alt) {
  *    (record @c &D_800DD6A8[opParam==4 ? 1 : 0]), bumps the chain counter
  *    @c D_800C987C, and re-seeds the live camera position from @c D_800DD658.
  *  - @b Free-look (otherwise): critically damps the live camera position
- *    @c D_800C9858 toward @c D_800C9868 — the per-axis delta is clamped to
+ *    @c D_800C9858 toward @c g_playerPosition — the per-axis delta is clamped to
  *    ±0x20000 (X) / ±0x18000 (Y) with ±0x40000 / ±0x30000 wraparound, then a
  *    1:1 XY and biased 3:1 Z blend — projects it via @c func_800BC544 /
  *    @c worldPosToCell to seed @c D_800C97F8[0], folds in a tile-space yaw
  *    offset (@c func_800A4700 / @c func_800A475C scaled by @c WORLD_TILE_SIZE),
- *    floors the pitch (vy) to @c -0x80 when @c D_800C4D38 == @c 0x30, and
+ *    floors the pitch (vy) to @c -0x80 when @c g_currentVehicle == @c 0x30, and
  *    composes the matrix via @c func_800ACC68.
  *
  * Both paths finish by pushing @p mh's matrix to the GTE (@c ApplyTransposeMatrixLV
@@ -703,28 +703,28 @@ void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 
         func_800BC51C(&D_800DD658, &D_800C9858);
     } else {
         /* Critically damp delta-X to [-0x20000, 0x20000] with ±0x40000 wraparound. */
-        delta = D_800C9858.vx - D_800C9868.vx;
+        delta = D_800C9858.vx - g_playerPosition.vx;
         if (delta >  0x20000) D_800C9858.vx -= 0x40000;
         if (delta < -0x20000) D_800C9858.vx += 0x40000;
 
         /* Critically damp delta-Y to [-0x18000, 0x18000] with ±0x30000 wraparound. */
-        delta = D_800C9858.vy - D_800C9868.vy;
+        delta = D_800C9858.vy - g_playerPosition.vy;
         if (delta >  0x18000) D_800C9858.vy -= 0x30000;
         if (delta < -0x18000) D_800C9858.vy += 0x30000;
 
         /* Blend XY 1:1 with the target. */
-        D_800C9858.vx = ((D_800C9858.vx + D_800C9868.vx) << 1) >> 2;
-        D_800C9858.vy = ((D_800C9858.vy + D_800C9868.vy) << 1) >> 2;
+        D_800C9858.vx = ((D_800C9858.vx + g_playerPosition.vx) << 1) >> 2;
+        D_800C9858.vy = ((D_800C9858.vy + g_playerPosition.vy) << 1) >> 2;
 
         /* Blend Z 3:1 with a -0x100 bias (gated by D_800C5924 being 0). */
         if (D_800C5924 == 0) {
             s32 z3 = D_800C9858.vz * 3;
             z3 -= 0x100;
-            z3 += D_800C9868.vz;
+            z3 += g_playerPosition.vz;
             D_800C9858.vz = z3 >> 2;
         }
 
-        viewAngle = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+        viewAngle = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
         {
             VECTOR *vp = &viewPos;
             func_800BC544(&D_800C9858, vp);
@@ -746,7 +746,7 @@ void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 
         D_800C97F8[0].vy = tileVec.vy + D_800C97F8[0].vy;
         D_800C97F8[0].vz = tileVec.vz + D_800C97F8[0].vz;
 
-        if (D_800C4D38 == 0x30) {
+        if (g_currentVehicle == VEHICLE_BALAMB_GARDEN) {
             D_800C97F8[0].vy = D_800C97F8[0].vy >= -0x7F ? -0x80 : D_800C97F8[0].vy;
         }
 
@@ -889,7 +889,7 @@ void func_800ACB70(s16 angle, VECTOR *out);   /* forward — defined below func_
  * Copies @p input, negates the copy's translation and hands it to
  * @c ApplyTransposeMatrixLV together with a stack scratch @c result.
  *
- * Then reads the camera world position from @c D_800C9868, derives a
+ * Then reads the camera world position from @c g_playerPosition, derives a
  * 16-bit angle via @c func_800A5DC8, expands it into a world-axis
  * @c VECTOR via @c func_800ACB70, and — if @p out is non-NULL — writes
  * @c result @c + @c angle_vec into @p out per axis.
@@ -911,7 +911,7 @@ void func_800ACA70(VECTOR *out, MATRIX *input) {
 
     ApplyTransposeMatrixLV(&local, (VECTOR *)local.t, &result);
 
-    angle = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    angle = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
     func_800ACB70(angle, &vec);
 
     if (out != NULL) {
@@ -952,7 +952,7 @@ void func_800ACB70(s16 angle, VECTOR *out) {
  * @brief Bias an @c SVECTOR by the camera-angle-projected world offset
  *        produced by @c func_800ACB70 and write the result to @p out.
  *
- * Reads the current camera world position from @c D_800C9868, derives
+ * Reads the current camera world position from @c g_playerPosition, derives
  * an @c s16 angle via @c func_800A5DC8(@c x, @c y), expands that angle
  * into a per-axis world @c VECTOR via @c func_800ACB70, then — if
  * @p out is non-NULL — adds the components of @p in (an @c SVECTOR
@@ -968,7 +968,7 @@ void func_800ACBD0(VECTOR *out, SVECTOR *in) {
     VECTOR vec;
     s16 angle;
 
-    angle = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+    angle = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
     func_800ACB70(angle, &vec);
 
     if (out != 0) {

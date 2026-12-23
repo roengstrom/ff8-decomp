@@ -3,6 +3,7 @@
 #include "field.h"
 #include "gamestate.h"
 #include "sound.h"
+#include "snd_init.h"
 #include "snd_param.h"
 #include "ui/dialog.h"
 #include "world.h"
@@ -11,6 +12,8 @@
 #include "world/we_object2.h"
 #include "world/we_object3.h"
 #include "world/we_object5.h"
+#include "world/we_object7.h"
+#include "world/we_object10.h"
 #include "world/we_object13.h"
 #include "ui/display.h"
 
@@ -346,7 +349,7 @@ u8 collectActiveKeyEntries(DVECTOR *out) {
 void func_8009D3F4(void) {
     func_8009D630();
     g_worldTransfer.mode = WORLD_EXIT_TO_MENU;
-    g_worldTransfer.vehicle = D_800C4D38;
+    g_worldTransfer.vehicle = g_currentVehicle;
     g_worldTransfer.param.entrance.entranceIndex = -1;
     g_worldTransfer.param.entrance.facingDirection = -1;
     func_800B3FD4(D_800D226C, 5);
@@ -361,7 +364,7 @@ void func_8009D3F4(void) {
  *  1. Snapshot @p marker into @c D_800C8CEA, tear down prior scene
  *     state via @c func_8009D630, and reset @c g_worldTransfer to mode 3
  *     with the marker's two bytes in @c unk02 / @c unk03 and the
- *     current dispatch code (@c D_800C4D38) in @c cmd.
+ *     current dispatch code (@c g_currentVehicle) in @c cmd.
  *  2. @c func_800B3FD4(D_800D226C, 3) re-enters the scene driver.
  *  3. Walk the first 13 @c D_800C526C @c WorldDialogSlot entries: close each
  * active slot's dialog via @c closeDialogInstant and mark it inactive (@c -1).
@@ -375,7 +378,7 @@ void func_8009D44C(s32 marker) {
     g_worldTransfer.mode = WORLD_EXIT_TO_BATTLE;
     g_worldTransfer.param.battle.sceneLow = marker;
     g_worldTransfer.param.battle.sceneHigh = (u32)marker >> 8;
-    g_worldTransfer.vehicle = D_800C4D38;
+    g_worldTransfer.vehicle = g_currentVehicle;
     func_800B3FD4(D_800D226C, 3);
     g_battleConfig.unk2 = 0;
     for (i = 0; i < 13; i++) {
@@ -684,17 +687,17 @@ Entry12 *func_8009DA54(u8 key) {
  *  - @c 5 for map @c 0x32 when the current state is not @c 0x59.
  * Returns @c -1 for a no-op / unhandled case (including @p cmd @c == @c 0).
  *
- * @param mapId World-map area identifier.
+ * @param vehicleId World-map area identifier.
  * @param cmd   Requested audio sequence/command code.
  * @return Transition selector (@c 0, @c 2..5), or @c -1 for no transition.
  * @note Exact transition-code semantics are inferred.
  */
-s32 pickAudioTransition(s32 mapId, s32 cmd) {
+s32 pickAudioTransition(s32 vehicleId, s32 cmd) {
     s32 cur  = g_fieldVars->audioChannel0State;
     s32 same = (cmd == cur);
 
     if (cmd == 0)      return -1;
-    if (mapId == 0x31) return 2;
+    if (vehicleId == VEHICLE_CHOCOBO) return 2;
     if (cmd == 0x23) {
         if (same) return -1;
         return 3;
@@ -703,15 +706,15 @@ s32 pickAudioTransition(s32 mapId, s32 cmd) {
         if (same) return -1;
         return 4;
     }
-    if ((u32)mapId < 0xA || mapId == 0x80 || mapId == 0x30 ||
-        (u32)(mapId - 0x20) < 9 || mapId == 0x84 || (u32)(mapId - 0x10) < 7) {
+    if ((u32)vehicleId < 0xA || vehicleId == 0x80 || vehicleId == VEHICLE_BALAMB_GARDEN ||
+        (u32)(vehicleId - 0x20) < 9 || vehicleId == 0x84 || (u32)(vehicleId - 0x10) < 7) {
         if (same) {
             if (cmd == 0x29) return -1;
         }
         if (cur != 0x29) return 0;
         return -1;
     }
-    if (mapId == 0x32) {
+    if (vehicleId == VEHICLE_RAGNAROK) {
         if (cur != 0x59) return 5;
     }
     return -1;
@@ -730,7 +733,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
     buf = *arg0;
     func_8009FEDC(arg0, 1);
     arg0->unk8[2] = 1;
-    if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
+    if (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == VEHICLE_CHOCOBO) {
         if (D_800D2278[D_800C4D04] & (PADLup | PADLdown | PADLleft | PADLright)) {
             s32 val1 = 127;
             if (D_800D2278[D_800C4D04] & (PADLup | PADLdown) && D_800D2278[D_800C4D04] & (PADLleft | PADLright)) {
@@ -777,8 +780,8 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
                 ) || buf.unk8[6] != 0) {
             arg0->unk8[2] = 1;
         }
-    } else if (D_800C4D38 == 50 || (D_800C4D38 - 32) < 9
-            || D_800C4D38 == 132 || D_800C4D38 == 48) {
+    } else if (g_currentVehicle == VEHICLE_RAGNAROK || (g_currentVehicle - 32) < 9
+            || g_currentVehicle == 132 || g_currentVehicle == VEHICLE_BALAMB_GARDEN) {
         if (D_800D2278[D_800C4D04] & PADRup) {
             arg0->unk8[3] = -127;
         } else if (D_800D2278[D_800C4D04] & PADRleft) {
@@ -824,7 +827,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
         func_8009FEDC(arg0, 1);
     }
     if (D_800D23D8.header[0] == 13) {
-        s32 tileId = func_800A5DC8(D_800C9868.vx, D_800C9868.vy);
+        s32 tileId = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
         s32 angleDelta;
         btnFlagsCurr2 = D_800D2278[D_800C4D04];
         btnFlagsNext2 = D_800D2278[(D_800C4D04 + 1) % 2];
@@ -853,7 +856,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
             s32 max;
             s32 zOffset;
             s32 val2;
-            vec.vx = D_800C9700.vx - D_800C9868.vx;
+            vec.vx = D_800C9700.vx - g_playerPosition.vx;
             if (vec.vx > 0x20000) {
                 vec.vx += 0xFFFC0000;
             }
@@ -861,7 +864,7 @@ void func_8009DB88(ST_D_800C9758 *arg0) {
             if (vec.vx < max) {
                 vec.vx += 0x40000;
             }
-            zOffset = D_800C9868.vy;
+            zOffset = g_playerPosition.vy;
             vec.vz = D_800C9700.vz + zOffset;
             if (vec.vz > 0x18000) {
                 vec.vz += 0xFFFD0000;
@@ -954,8 +957,8 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
         s32 val2;
         s32 val3;
         s32 val4;
-        if (D_800C4D3C == 0 && (D_800C4D38 == 50 || (D_800C4D38 - 32) < 9
-                || D_800C4D38 == 132 || D_800C4D38 == 48)) {
+        if (D_800C4D3C == 0 && (g_currentVehicle == VEHICLE_RAGNAROK || (g_currentVehicle - 32) < 9
+                || g_currentVehicle == 132 || g_currentVehicle == VEHICLE_BALAMB_GARDEN)) {
             if (ABS_DIFF(worldXform->tail.vy, camScratch[1].vy) >= 512) {
                 val1 = -arg1->unk8[5] >> 3;
             } else {
@@ -967,14 +970,14 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
 
         val2 = val1 << 0x10;
         val3 = val2 >> 0x10;
-        if (D_800C4D38 == 48) {
+        if (g_currentVehicle == VEHICLE_BALAMB_GARDEN) {
             val3 = val2 >> 0x11;
         }
         val4 = val3;
         val3 = CLAMP(val3, -128, 128); // match hack
         camScratch[1].vy += val4;
 
-        if (D_800C4D38 == 0x32) {
+        if (g_currentVehicle == VEHICLE_RAGNAROK) {
             s32 val1 = (u8)arg1->unk8[5];
             s32 val2 = camScratch[1].vz;
             s16 val3 = (s8)val1 >> 1;
@@ -988,7 +991,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
             }
             camScratch[1].vz += val3;
         }
-    } else if (D_800C4D38 == 50) {
+    } else if (g_currentVehicle == VEHICLE_RAGNAROK) {
         s32 val1 = camScratch[1].vz;
         s32 val2 = (u16)camScratch[1].vz;
         if (val1 <= 32) {
@@ -1003,7 +1006,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
     }
     if (arg1->unk8[0] != 0) {
         memset(&vec2, 0, 8);
-        if (D_800C4D38 == 49) {
+        if (g_currentVehicle == VEHICLE_CHOCOBO) {
             s32 val1 = arg1->unk0.vx;
             vec2.vx = (s16)val1 >> 1;
             val1 = arg1->unk0.vy;
@@ -1023,7 +1026,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
         vec1.vx = 0;
         RotMatrixYXZ(&vec1, &matrix1);
         ApplyMatrixSV(&matrix1, &vec2, &D_800CA038);
-        if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
+        if (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == VEHICLE_CHOCOBO) {
             s32 val1 = ratan2(-D_800CA038.vz, D_800CA038.vx);
             s32 val2 = (D_800C4D48 >> 1) + 1024;
             if (func_8009F594(val1 + val2, &camScratch[1].vy, 256, 0) != 0) {
@@ -1031,17 +1034,17 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
             }
         }
     } else if (
-        D_800C4D38 == 50 || (D_800C4D38 - 32) < 9 || D_800C4D38 == 132
-        || (D_800C4D38 - 64) < 3 || D_800C4D38 == 48
+        g_currentVehicle == VEHICLE_RAGNAROK || (g_currentVehicle - 32) < 9 || g_currentVehicle == 132
+        || (g_currentVehicle - 64) < 3 || g_currentVehicle == VEHICLE_BALAMB_GARDEN
     ) {
         s32 val1;
         s32 val2;
-        if (D_800C4D38 != 50) {
+        if (g_currentVehicle != VEHICLE_RAGNAROK) {
             val1 = 32;
-            if ((D_800C4D38 - 32) >= 9 && D_800C4D38 != 132) {
+            if ((g_currentVehicle - 32) >= 9 && g_currentVehicle != 132) {
                 val1 = 120;
-                if ((D_800C4D38 - 64) >= 3) {
-                    if (D_800C4D38 == 48) {
+                if ((g_currentVehicle - 64) >= 3) {
+                    if (g_currentVehicle == VEHICLE_BALAMB_GARDEN) {
                         val1 = 32;
                     }
                 }
@@ -1053,8 +1056,8 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
         val2 = val1 * 2;
         if (arg1->unk8[3] != 0) {
             s32 val = arg1->unk8[3];
-            if (D_800C4D38 != 50) {
-                if ((D_800C4D38 - 32) < 9 || D_800C4D38 == 132) {
+            if (g_currentVehicle != VEHICLE_RAGNAROK) {
+                if ((g_currentVehicle - 32) < 9 || g_currentVehicle == 132) {
                     val /= 48;
                 } else {
                     val /= 16;
@@ -1063,7 +1066,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
                 val /= 8;
             }
             D_800C4D40 += val;
-            if (D_800C4D38 == 50 && D_800C4D3C == 0 && D_800D23D8.header[0] == 0) {
+            if (g_currentVehicle == VEHICLE_RAGNAROK && D_800C4D3C == 0 && D_800D23D8.header[0] == 0) {
                 s32 angle = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
                 val2 -= abs((s16)angle >> 3);
             } else if (D_800D23D8.header[0] == 13) {
@@ -1073,7 +1076,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
                 }
                 val2 -= abs((s16)angle >> 3);
             }
-            if ((D_800C4D38 - 34) < 7 || D_800C4D38 == 32) {
+            if ((g_currentVehicle - 34) < 7 || g_currentVehicle == 32) {
                 if (func_800BED90(NULL, NULL) == 0 && D_800C4D50 != 0) {
                     val2 >>= 2;
                 }
@@ -1081,9 +1084,9 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
             D_800C4D40 = CLAMP(D_800C4D40, -val2, val2);
         } else {
             s32 val1 = 4;
-            if ((D_800C4D38 - 32) >= 9) {
+            if ((g_currentVehicle - 32) >= 9) {
                 val1 = 16;
-                if (D_800C4D38 == 132) {
+                if (g_currentVehicle == 132) {
                     val1 = 4;
                 }
             }
@@ -1109,19 +1112,19 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
         vec4.vz = 0;
         RotMatrix(&vec4, &matrix2);
         ApplyMatrixSV(&matrix2, &vec3, &D_800CA038);
-        if ((D_800C4D38 - 32) < 9 || D_800C4D38 == 132) {
+        if ((g_currentVehicle - 32) < 9 || g_currentVehicle == 132) {
             s32 yOffset = D_800C4D48 >> 3;
             if (func_8009F594(camScratch[1].vy + yOffset, &camScratch[1].vy, 256, 0) != 0) {
                 arg1->unk8[2] = 1;
             }
-        } else if (D_800C4D38 == 0x30) {
+        } else if (g_currentVehicle == VEHICLE_BALAMB_GARDEN) {
             s32 yOffset = D_800C4D48 >> 4;
             if (func_8009F594(camScratch[1].vy + yOffset, &camScratch[1].vy, 256, 0) != 0) {
                 arg1->unk8[2] = 1;
             }
         }
     }
-    if (arg1->unk8[4] != 0 && D_800C4D38 == 50) {
+    if (arg1->unk8[4] != 0 && g_currentVehicle == VEHICLE_RAGNAROK) {
         memset(&vec5, 0, 8);
         camScratch->vy += (arg1->unk8[4] * D_800C4D44) >> 8;
         D_800C5340 -= (arg1->unk8[4] * D_800C4D44) >> 9;
@@ -1191,13 +1194,13 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
 
     if (
         (
-            (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49)
+            (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == VEHICLE_CHOCOBO)
             && D_800C4D3C == 0
-        ) || (D_800C4D38 - 32) < 9 || D_800C4D38 == 132 || D_800C4D38 == 48
+        ) || (g_currentVehicle - 32) < 9 || g_currentVehicle == 132 || g_currentVehicle == VEHICLE_BALAMB_GARDEN
     ) {
         if (
             D_800C4D64->groundType < 6
-            && (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49)
+            && (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == VEHICLE_CHOCOBO)
         ) {
             D_800D2390.tail.vx -= 6;
             D_800D2390.tail.vx = CLAMP(D_800D2390.tail.vx, -512, 0);
@@ -1229,8 +1232,8 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
     if (
         (D_800D23D8.header[0] == 0 || D_800D23D8.header[0] == 13)
         && (
-            D_800C4D38 == 50 || (D_800C4D38 - 32) < 9
-            || D_800C4D38 == 132 || D_800C4D38 == 48
+            g_currentVehicle == VEHICLE_RAGNAROK || (g_currentVehicle - 32) < 9
+            || g_currentVehicle == 132 || g_currentVehicle == VEHICLE_BALAMB_GARDEN
         )
     ) {
         if (D_800C4D3C == 0) {
@@ -1263,7 +1266,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
             D_800C5372 = CLAMP(D_800C5372, -128, 128);
             D_800D2390.tail.vy += D_800C5372 >> 3;
         }
-        if (D_800C4D38 == 50 && D_800D23D8.header[0] == 0) {
+        if (g_currentVehicle == VEHICLE_RAGNAROK && D_800D23D8.header[0] == 0) {
             s32 val1 = func_800A0000(50, D_800C4D3C, D_800C9770[0].vy);
             s16 val2 = val1 - D_800D2390.tail.vx;
             if (val2 > 32) {
@@ -1274,7 +1277,7 @@ void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch
                 D_800D2390.tail.vx = val1;
             }
         }
-    } else if (D_800C4D38 < 10 || D_800C4D38 == 128 || D_800C4D38 == 49) {
+    } else if (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == VEHICLE_CHOCOBO) {
         s16 angle = getAngleDelta(D_800C9770[1].vy, D_800D2390.tail.vy);
         s16 val1 = abs(angle >> 2);
 
@@ -1403,7 +1406,7 @@ s32 func_8009F594(s16 target, s16 *current, s16 limit, s16 threshold) {
  *  - @c 0x20: per-map scroll triple element [2] → @c D_800D2390.head.vz (±0x200).
  *  - @c 0x80: per-map scroll triple element [1] → @c D_800D2390.head.vy (±0x200).
  *
- * @c D_800C4D38 is the map id selecting targets; @c D_800C4D3C is a secondary
+ * @c g_currentVehicle is the map id selecting targets; @c D_800C4D3C is a secondary
  * selector. Field roles are partly inferred.
  */
 void func_8009F6EC(void) {
@@ -1422,7 +1425,7 @@ void func_8009F6EC(void) {
 
     /* bit 0x1: step projection distance toward target, then SetGeomScreen. */
     if (D_800C4D2C & 0x1) {
-        s32 mode = D_800C4D38;
+        s32 mode = g_currentVehicle;
         s32 d3c = D_800C4D3C;
         s32 target;
         s32 cur;
@@ -1450,7 +1453,7 @@ void func_8009F6EC(void) {
         s32 target;
         s32 cur;
         s32 delta;
-        target = (D_800C4D38 == 0x32) ? 0x1800 : 0x1460;
+        target = (g_currentVehicle == VEHICLE_RAGNAROK) ? 0x1800 : 0x1460;
         cur = D_800C4D30;
         delta = cur - target;
         if (delta < -0x80) {
@@ -1466,11 +1469,11 @@ void func_8009F6EC(void) {
     /* bit 0x4: set D_800C4D40 / D_800C4D44 from the map id (immediate). */
     if (D_800C4D2C & 0x4) {
         D_800C4D40 = 0;
-        if ((u32)D_800C4D38 < 0xA || D_800C4D38 == 0x80) {
+        if ((u32)g_currentVehicle < 0xA || g_currentVehicle == 0x80) {
             D_800C4D44 = 0x10;
         }
         {
-            s32 mode = D_800C4D38;
+            s32 mode = g_currentVehicle;
             if ((u32)(mode - 0x20) < 9 || mode == 0x84) {
                 D_800C4D44 = 0x20;
             } else if (mode == 0x32) {
@@ -1514,7 +1517,7 @@ void func_8009F6EC(void) {
 
     /* bit 0x10: step pitch toward target. */
     if (D_800C4D2C & 0x10) {
-        s32 mode = D_800C4D38;
+        s32 mode = g_currentVehicle;
         s32 d3c = D_800C4D3C;
         s32 t = D_800C97F4;
         s32 target;
@@ -1539,7 +1542,7 @@ void func_8009F6EC(void) {
             D_800D2390.tail.vx = target;
             D_800C4D2C ^= 0x10;
         }
-        if ((u32)D_800C4D38 < 0xA || D_800C4D38 == 0x80) {
+        if ((u32)g_currentVehicle < 0xA || g_currentVehicle == 0x80) {
             if (D_800C4D3C == 0 && D_800D2448 != 0) {
                 D_800C4D2C ^= 0x10;
             }
@@ -1549,7 +1552,7 @@ void func_8009F6EC(void) {
     /* bit 0x20: copy per-map scroll triple, step element [2] toward target. */
     if (D_800C4D2C & 0x20) {
         u16 *buf = sp10;
-        s32 mode = D_800C4D38;
+        s32 mode = g_currentVehicle;
         u16 cur;
         s32 d;
         u16 target;
@@ -1585,7 +1588,7 @@ void func_8009F6EC(void) {
 
     /* bit 0x80: copy per-map scroll triple, step element [1] toward target. */
     if (D_800C4D2C & 0x80) {
-        s32 mode = D_800C4D38;
+        s32 mode = g_currentVehicle;
         u16 cur;
         s32 d;
         u16 target;
@@ -1624,18 +1627,12 @@ void func_8009F6EC(void) {
 #undef MAP_COMMON_30
 #undef MAP_COMMON_3032
 
-/* Per-map view helpers, defined later in this file. */
-s32  func_8009FF0C(s32 mapId, s32 mode);
-s32  func_800A009C(s32 mapId, s32 mode);
-void func_8009FF70(s32 mapId, s32 mode, u16 *out);
-s32  func_800A0000(s32 mapId, s32 mode, s32 scroll);
-
 /**
  * @brief Set up the world-map camera projection and per-map view parameters.
  *
  * Converts the camera position @p pos into GTE space (swap Y/Z and negate the
  * new Z for the PS1 y-down convention) and projects it into @p proj via
- * @c worldPosToCell. Then, keyed by the current map id @c D_800C4D38 and mode
+ * @c worldPosToCell. Then, keyed by the current map id @c g_currentVehicle and mode
  * @c D_800C4D3C, it latches the projection-plane distance (@c D_800C9730), a
  * zoom constant (@c D_800C4D30), copies a per-map parameter triple into
  * @p view, derives a scroll offset from the projected Y, clears the two view
@@ -1646,7 +1643,7 @@ s32  func_800A0000(s32 mapId, s32 mode, s32 scroll);
  *             scroll computation. Flag/scroll fields are cleared here.
  * @param view Receives the per-map parameter triple plus the scroll offset.
  */
-void setupWorldMapView(VECTOR *pos, WorldView *proj, WorldView *view) {
+void setupWorldMapView(VECTOR *pos, WorldView *proj, WorldView *view, s32 *unused) {
     VECTOR vec;
 
     vec.vx = pos->vx;
@@ -1654,10 +1651,10 @@ void setupWorldMapView(VECTOR *pos, WorldView *proj, WorldView *view) {
     vec.vz = -pos->vy;
     worldPosToCell(&vec, (VECTOR *)proj);
 
-    D_800C9730 = func_8009FF0C(D_800C4D38, D_800C4D3C);
-    D_800C4D30 = func_800A009C(D_800C4D38, D_800C4D3C);
-    func_8009FF70(D_800C4D38, D_800C4D3C, (u16 *)view);
-    view->scroll = func_800A0000(D_800C4D38, D_800C4D3C, proj->unk02);
+    D_800C9730 = func_8009FF0C(g_currentVehicle, D_800C4D3C);
+    D_800C4D30 = func_800A009C(g_currentVehicle, D_800C4D3C);
+    func_8009FF70(g_currentVehicle, D_800C4D3C, (u16 *)view);
+    view->scroll = func_800A0000(g_currentVehicle, D_800C4D3C, proj->unk02);
     view->flag   = 0;
     proj->flag   = 0;
     proj->scroll = 0;
@@ -1726,17 +1723,17 @@ void func_8009FEDC(ST_D_800C9758 *a0, u8 a1) {
  * The exact semantics are uncertain; the constants look like sound /
  * fade-time parameters keyed off the world-map area.
  *
- * @param mapId World-map area identifier.
+ * @param vehicleId World-map area identifier.
  * @param mode  Mode selector consulted only on non-special @p mapId.
  * @return Selected constant — @c 0x400, @c 0x280, or @c 1.
  */
-s32 func_8009FF0C(s32 mapId, s32 mode) {
-    if ((u32)(mapId - 0x20) < 9 ||
-        mapId == 0x84 ||
-        mapId == 0x30 ||
-        (u32)(mapId - 0x10) < 7 ||
-        (u32)(mapId - 0x40) < 3 ||
-        mapId == 0x32 ||
+s32 func_8009FF0C(s32 vehicleId, s32 mode) {
+    if ((u32)(vehicleId - 0x20) < 9 ||
+        vehicleId == 0x84 ||
+        vehicleId == VEHICLE_BALAMB_GARDEN ||
+        (u32)(vehicleId - 0x10) < 7 ||
+        (u32)(vehicleId - 0x40) < 3 ||
+        vehicleId == VEHICLE_RAGNAROK ||
         mode == 0) {
         return 0x400;
     }
@@ -1756,23 +1753,23 @@ s32 func_8009FF0C(s32 mapId, s32 mode) {
  * also use the default. The triple is three halfwords (likely RGB or a small
  * fade/colour vector — exact meaning uncertain).
  *
- * @param mapId  World-map area identifier.
+ * @param vehicleId  World-map area identifier.
  * @param mode   Unused at this call site (kept for ABI; sibling reads it).
  * @param out    Destination halfword triple — receives @c src[0..2].
  */
-void func_8009FF70(s32 mapId, s32 mode, u16 *out) {
+void func_8009FF70(s32 vehicleId, s32 mode, u16 *out) {
     u16 *src;
     int new_var;
 
-    if ((u32)(mapId - 0x20) < 9 || mapId == 0x84
-        || (u32)(mapId - 0x10) < 7 || (u32)(mapId - 0x40) < 3) {
+    if ((u32)(vehicleId - 0x20) < 9 || vehicleId == 0x84
+        || (u32)(vehicleId - 0x10) < 7 || (u32)(vehicleId - 0x40) < 3) {
         src = D_800C5354;
         out[0] = src[0];
-    } else if (mapId == 0x30) {
+    } else if (vehicleId == VEHICLE_BALAMB_GARDEN) {
         src = D_800C5364;
         new_var = src[0];
         out[0] = new_var;
-    } else if (mapId == 0x32) {
+    } else if (vehicleId == VEHICLE_RAGNAROK) {
         src = D_800C535C;
         out[0] = src[0];
     } else {
@@ -1804,20 +1801,20 @@ void func_8009FF70(s32 mapId, s32 mode, u16 *out) {
  *  - @c mode @c == @c 1: @c D_800C5344.
  *  - else:               @c 1.
  *
- * @param mapId  World-map area identifier.
+ * @param vehicleId  World-map area identifier.
  * @param mode   Mode selector consulted only on non-special @p mapId.
  * @param scroll Scroll value, only used for @p mapId @c == @c 0x32.
  * @return Selected scroll offset.
  */
-s32 func_800A0000(s32 mapId, s32 mode, s32 scroll) {
-    if ((u32)(mapId - 0x20) < 9 ||
-        mapId == 0x84 ||
-        mapId == 0x30 ||
-        (u32)(mapId - 0x10) < 7 ||
-        (u32)(mapId - 0x40) < 3) {
+s32 func_800A0000(s32 vehicleId, s32 mode, s32 scroll) {
+    if ((u32)(vehicleId - 0x20) < 9 ||
+        vehicleId == 0x84 ||
+        vehicleId == VEHICLE_BALAMB_GARDEN ||
+        (u32)(vehicleId - 0x10) < 7 ||
+        (u32)(vehicleId - 0x40) < 3) {
         return D_800C534C;
     }
-    if (mapId == 0x32) {
+    if (vehicleId == VEHICLE_RAGNAROK) {
         return -scroll / 24 - 0x100;
     }
     if (mode == 0) return D_800C534C;
@@ -1828,14 +1825,14 @@ s32 func_800A0000(s32 mapId, s32 mode, s32 scroll) {
 /**
  * @brief Per-map zoom/scale constant: @c 0x1800 for map @c 0x32, else @c 0x1460.
  *
- * @param mapId World-map area identifier.
+ * @param vehicleId World-map area identifier.
  * @param mode  Unused — kept for the uniform @c (mapId,mode) map-helper ABI;
  *              @c setupWorldMapView passes it the same argument pair as the sibling
  *              helpers (the value is ignored here).
  * @return Selected zoom constant.
  */
-s32 func_800A009C(s32 mapId, s32 mode) {
-    if (mapId == 0x32) {
+s32 func_800A009C(s32 vehicleId, s32 mode) {
+    if (vehicleId == VEHICLE_RAGNAROK) {
         return 0x1800;
     }
     return 0x1460;

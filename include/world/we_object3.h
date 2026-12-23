@@ -87,7 +87,7 @@ extern void registerNewWorldObjects(void);
 extern s32 func_800A5E40(s32 x, s32 y);
 
 /* Visibility gate keyed on a packed command code; sibling of func_800A45D8. */
-extern s32 func_800A4670(u32 a, s32 b);
+extern s32 func_800A4670(u32 packedFlags, s32 vehicleId);
 
 /* Linear tile index from 2D world coordinates; sibling of func_800A5E40. */
 extern s32 func_800A5DC8(s32 x, s32 y);
@@ -101,7 +101,7 @@ extern s32 func_800A47A4(void);
 
 /* Probe up to 8 rotations for a free 5-sprite fan placement around the camera;
    returns 1 and writes sprite 0's position to hitPos when one is accepted. */
-extern s32 func_800A2D50(s32 code, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4, s32 *hitCell);
+extern s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 arg4, s32 *hitCell);
 
 /* Place a five-sprite fan around a slot and emit it; returns func_800B21EC's
    result (negative when the fan was rejected). */
