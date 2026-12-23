@@ -13,6 +13,6 @@ typedef enum {
     CARD_ATTRIBUTE_SOURCE_TEXT = 7,
 } CardAttribute;
 
-s32 GetCardAttribute(s32 card, CardAttribute field);
+s32 GetCardAttribute(s32 cardId, CardAttribute attribute);
 
 #endif
