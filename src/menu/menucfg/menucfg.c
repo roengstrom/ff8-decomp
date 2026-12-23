@@ -675,7 +675,7 @@ static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s
         if (D_801E6FD4[i].unk00 == 0xFFFF) {
             break;
         }
-        var1 = 7;
+        var1 = DIALOG_COLOR_WHITE;
         switch (D_801E6FD4[i].unk06) {
         case 2:
             if (!arg0->flag_2D) {
@@ -684,13 +684,13 @@ static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s
             } else {
             case 0:
             case 1:
-                var2 = g_gameState.config.flags & D_801E6FD4[i].unk08 ? 1 : 7;
+                var2 = g_gameState.config.flags & D_801E6FD4[i].unk08 ? DIALOG_COLOR_GRAY : DIALOG_COLOR_WHITE;
             }
             x = arg3 + 181;
             arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk02), var2);
             x = arg3 + 259;
             if (var2) {
-                var2 = var2 == 1 ? 7 : 1;
+                var2 = var2 == DIALOG_COLOR_GRAY ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
             }
             arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk04), var2);
             break;
