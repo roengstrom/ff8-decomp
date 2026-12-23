@@ -3,6 +3,11 @@
 
 #include "common.h"
 
+typedef enum {
+    CARD_LOCATION_USED_UP = 0x00,
+    CARD_LOCATION_SQUALL = 0xF0,
+} CardLocation;
+
 /* Declarations exported by item.c. */
 
 /** @brief PRNG used throughout the game; returns a fresh random word. */

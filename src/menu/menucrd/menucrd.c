@@ -8,11 +8,14 @@
 #include "menumain2.h"
 #include "menumain2b.h"
 #include "menucrd.h"
+#include "menucrd2.h"
 #include "memlayout.h"
+#include "numstr.h"
 #include "overlay.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
 #include "snd_sfx.h"
+#include "ui/display.h"
 #include "ui/icon.h"
 #include "ui/sprite.h"
 #include "ui/text.h"
@@ -33,7 +36,7 @@ typedef struct {
     /* 0x2B */ u8 previousPage;
     /* 0x2C */ s16 previousSelectedCardId;
     /* 0x2E */ s16 selectedCardId; /**< Card under the cursor. */
-    /* 0x30 */ s16 intensity;       /**< Menu color intensity. */
+    /* 0x30 */ s16 menuBrightness; /**< Menu color intensity. */
     /* 0x32 */ u16 groupCounts[5];  /**< Card copies owned per level group (1-5, 6-7, 8-9, 10), then in all. */
     /* 0x3C */ u8 pad3C[2];
     /* 0x3E */ s16 unk3E; // unused? seems to always be 0
@@ -57,6 +60,11 @@ typedef enum {
     CARD_MENU_STATE_CLOSE = 0x0C,
 } CardMenuState;
 
+typedef struct {
+    s16 labelId;
+    s16 groupCountIdx;
+} CardCountRow;
+
 #define CARD_BACKSIDE_INDEX 11
 #define CARDS_PER_PAGE 11
 #define CARD_PAGE_COUNT 10
@@ -73,20 +81,29 @@ static void RequestCardPictures(s32 page);
 static void SetHandPointerToCardId(s32 isActive, s32 pointAtCardId);
 static u8 *GetCardHelpText(s32 cardId);
 static void CountOwnedCardsByType(CardMenuContext *ctx);
+static void UpdateCardMenuState(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
-static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
-static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
+static void *DrawCardHelpTextPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
 static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
-void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-void *func_801E67E4(void *, void *, s32, s32, s32);
-static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
-void *func_801E66AC(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-void *func_801E634C(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-s32 GetCardAttribute(s32 card, s32 field);
+static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
+static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head);
+static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardListPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
-static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg);
+static void *DrawCardSourcePanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+
+// labelId, index into CardMenuContext.groupCounts
+static CardCountRow g_cardCountRows[] = {
+    {CARD_TEXT_MONSTER, 0},
+    {CARD_TEXT_BOSS, 1},
+    {CARD_TEXT_GF, 2},
+    {CARD_TEXT_PLAYER, 3},
+    {CARD_TEXT_TOTAL, 4},
+    {0xFFF, 0},
+};
 
 static u8 *GetCardMenuLabel(s32 id) {
     return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP1_SECTION_CARD, id, MENU_TEXT_LABEL);
@@ -199,14 +216,14 @@ static void CountOwnedCardsByType(CardMenuContext *ctx) {
     ctx->groupCounts[4] = total;
 }
 
-static void UpdateCardMenu(CardMenuContext *ctx) {
+static void UpdateCardMenuState(CardMenuContext *ctx) {
     u16 inputRepeat = g_menuDisplayCfg.inputRepeat;
     u16 inputNew = g_menuDisplayCfg.inputNew;
     u16 *step = &ctx->cardMenuState;
 
     switch (ctx->cardMenuState) {
     case CARD_MENU_STATE_START:
-        ctx->intensity = 0;
+        ctx->menuBrightness = 0;
         *step = CARD_MENU_STATE_WAIT_FOR_ASSET_LOAD;
         break;
     case CARD_MENU_STATE_IDLE:
@@ -223,9 +240,9 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         break;
     case CARD_MENU_STATE_FADE_IN:
         ctx->drawCardsFaceDown = 0;
-        ctx->intensity += ONE / 16;
-        if (ctx->intensity >= ONE) {
-            ctx->intensity = ONE;
+        ctx->menuBrightness += ONE / 16;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
             *step = CARD_MENU_STATE_BROWSE;
         }
         SetHandPointerToCardId(1, ctx->selectedCardId);
@@ -336,9 +353,9 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         *step = CARD_MENU_STATE_FADE_OUT;
         // fallthrough
     case CARD_MENU_STATE_FADE_OUT:
-        ctx->intensity -= ONE / 16;
-        if (ctx->intensity <= 0) {
-            ctx->intensity = 0;
+        ctx->menuBrightness -= ONE / 16;
+        if (ctx->menuBrightness <= 0) {
+            ctx->menuBrightness = 0;
             loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
             loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
             *step = CARD_MENU_STATE_CLOSE;
@@ -351,18 +368,18 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         func_801F0BB0();
         break;
     }
-    func_801F0948(ctx->intensity);
+    func_801F0948(ctx->menuBrightness);
 }
 
-static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx) {
-    UpdateCardMenu(ctx);
+static void UpdateCardMenu(CardMenuContext *ctx) {
+    UpdateCardMenuState(ctx);
     UpdateCardPictureLoad(ctx);
 }
 
-static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32 x) {
+static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x) {
     u8 text[1024];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    u8 *format = ((u8 **)cfg->dataPtr)[page];
+    u8 *format = ((u8 **)cfg->dataPtr)[isPreviousCard];
     s32 offsetX;
     s32 textX;
     s32 textY;
@@ -371,7 +388,7 @@ static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32
         offsetX = x + 10;
         textX = cfg->windowBackgroundRect.x + offsetX;
         textY = cfg->windowBackgroundRect.y + 7;
-        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[page], 1), 0);
+        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[isPreviousCard], CARD_ATTRIBUTE_LEVEL), 0);
         prim = func_801F0FEC(ot, prim, textX, textY, text, DIALOG_COLOR_WHITE);
     }
     return prim;
@@ -386,7 +403,7 @@ static void *DrawCardHelpText(void *ot, void *prim, s32 page, s32 rowInPage, s32
  * @param x Screen x of the box.
  * @param y Screen y of the box.
  */
-static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+static void *DrawCardHelpTextPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     g_menuDisplayCfg.iconType = ICON_HELP;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = x;
@@ -453,25 +470,35 @@ static void *DrawCardBacksideSprite(CardMenuContext *unused, void *ot, void *hea
     return DrawSpriteFromTable(ot, head, &g_currentPageCardTable, CARD_BACKSIDE_INDEX, x, y, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-/**
- * @brief Render a card entry text with highlight detection.
- *
- * Computes divmod-by-11 on the card index at offset 0x2E to get
- * page (quotient) and column (remainder). If the page+0x30 matches
- * g_currentCardPageImageFile and the card is inactive (byte 0x42 == 0), renders
- * the text using the card remainder as the palette selector.
- * Otherwise renders with palette index 0xB.
- *
- * @param a0 Card entry pointer
- * @param a1 X position
- * @param a2 Y position
- * @param a3 Text index
- * @param stackArg Color/attribute
- * @return Result from DrawSpriteFromTable
- */
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", DrawCardPicture);
+static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+    s32 page = ctx->selectedCardId / CARDS_PER_PAGE;
+    s32 index = ctx->selectedCardId % CARDS_PER_PAGE;
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E634C);
+    if (page + MNGRP_CARD_PAGE_IMAGES == g_currentCardPageImageFile && !ctx->drawCardsFaceDown) {
+        head = DrawSpriteFromTable(ot, head, &g_currentPageCardTable, index, x, y, g_menuTint[MENU_TINT_NORMAL]);
+    } else {
+        head = DrawSpriteFromTable(ot, head, &g_currentPageCardTable, CARD_BACKSIDE_INDEX, x, y, g_menuTint[MENU_TINT_NORMAL]);
+    }
+    return head;
+}
+
+static void *DrawCardListPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+    head = drawIcon(ot, head, ICON_NUM, x + 127, y, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.iconType = ICON_CARDS;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
+    g_menuDisplayCfg.windowBackgroundRect.w = 161;
+    g_menuDisplayCfg.windowBackgroundRect.h = 159;
+    g_menuDisplayCfg.columnCount = CARDS_PER_PAGE;
+    g_menuDisplayCfg.pageStart = ctx->currentPage;
+    g_menuDisplayCfg.pageEnd = ctx->previousPage;
+    g_menuDisplayCfg.scrollOffset = ctx->scroll;
+    g_menuDisplayCfg.dataPtr = ctx;
+    head = func_801F5EFC(ot, head, x + 40, y, g_menuTint[MENU_TINT_NORMAL], ctx->currentPage);
+    head = func_801F5F60(ot, head, g_menuTint[MENU_TINT_NORMAL], 3);
+    return func_801EFBB4(ot, head, DrawCardListRow);
+}
 
 static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     s32 value;
@@ -488,8 +515,8 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
         head = DrawCardPicture(ctx, ot, head, posX, posY);
         posX = x + 8;
         posY = y + 0x2C;
-        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(1), color);
-        value = GetCardAttribute(ctx->selectedCardId, 6);
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(CARD_TEXT_ELEMENTAL), color);
+        value = GetCardAttribute(ctx->selectedCardId, CARD_ATTRIBUTE_ELEMENT);
         posX = x + 0x11;
         posY = y + 0x3A;
         if (value != 0) {
@@ -500,10 +527,10 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
                 }
             }
         } else {
-            head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(0xD), color);
+            head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(CARD_TEXT_NA), color);
         }
         for (i = 0; i < 4; i++) {
-            value = GetCardAttribute(ctx->selectedCardId, i + 2);
+            value = GetCardAttribute(ctx->selectedCardId, CARD_ATTRIBUTE_RANK_TOP + i);
             if (value < 10) {
                 icon = ICON_BOLD_DIGIT_0 + value;
             } else {
@@ -528,105 +555,131 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
     return head;
 }
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E66AC);
+static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color = DIALOG_COLOR_WHITE;
+    CardCountRow *entry = g_cardCountRows;
+    s32 posX;
+    s32 posY = y + 7;
 
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", func_801E67E4);
+    while (1) {
+        if (entry->labelId == 0xFFF) {
+            break;
+        }
+        posX = x + 7;
+        head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(entry->labelId), color);
+        posX = x + 152;
+        head = drawNumberMenuTint(ot, head, (posY << 16) | (posX & 0xFFFF), ctx->groupCounts[entry->groupCountIdx], color);
+        posY += 14;
+        entry++;
+    }
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 161;
+    cfg->windowBackgroundRect.h = 83;
+    return DrawMenuWindow(ot, head, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
- * Initializes a card info dialog box and registers func_801E67E4
- * as the update callback.
- * @param ctx Card menu state.
- * @param a1 X position for callback
- * @param a2 Y position for callback
- * @param a3 Dialog type identifier
- * @param stackArg Scroll offset
+ * @brief Draw the card's source in the bottom bar, a monster for a common card or an area for a rare one
+ *
+ * @param ot Ordering-table entry the packets are linked into.
+ * @param prim Next free position in the packet buffer.
+ * @param isPreviousCard Which card to draw: 0 is the selected card, 1 is the card selected before it.
+ * @param rowInPage Unused. Probably copy paste remains from other text drawing functions in this file.
+ * @param x X offset in the bar.
+ * @return Next free position in the packet buffer.
  */
-static void *func_801E6920(CardMenuContext *ctx, void *a1, void *a2, s32 a3, s32 stackArg) {
+static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x) {
+    u8 name[512];
+    u8 label[512];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color = DIALOG_COLOR_WHITE;
+    s32 card = (&cfg->itemId)[isPreviousCard];
+    u8 *nameText;
+    s32 labelX;
+    s32 nameX;
+    s32 width;
+
+    if (GetCardCount(card) < 0) {
+        nameText = NULL;
+    } else {
+        decodeMessage((u8 *)GetCardAttribute(card, CARD_ATTRIBUTE_SOURCE_TEXT), name, -1);
+        nameText = name;
+    }
+    if (nameText != NULL) {
+        decodeMessage(GetCardMenuLabel(card >= TRIPLE_TRIAD_FIRST_RARE_CARD ? CARD_TEXT_AREA : CARD_TEXT_MONSTER_2), label, -1);
+        labelX = x + 11;
+        prim = func_801F0FEC(ot, prim, cfg->windowBackgroundRect.x + labelX, cfg->windowBackgroundRect.y + 6, label, color);
+        width = getFirstLineWidth(nameText);
+        nameX = x + 326;
+        prim = func_801F0FEC(ot, prim, cfg->windowBackgroundRect.x + nameX - width, cfg->windowBackgroundRect.y + 6, nameText, color);
+    }
+    return prim;
+}
+
+static void *DrawCardSourcePanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
-    g_menuDisplayCfg.windowBackgroundRect.x = a3;
+    g_menuDisplayCfg.windowBackgroundRect.x = x;
     g_menuDisplayCfg.windowBackgroundRect.w = 336;
     g_menuDisplayCfg.windowBackgroundRect.h = 22;
     g_menuDisplayCfg.columnCount = 1;
     g_menuDisplayCfg.pageStart = 0;
     g_menuDisplayCfg.pageEnd = 1;
-    g_menuDisplayCfg.windowBackgroundRect.y = stackArg;
+    g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.scrollOffset = ctx->scroll;
     g_menuDisplayCfg.dataPtr = ctx->rowText;
     g_menuDisplayCfg.itemId = ctx->selectedCardId;
     g_menuDisplayCfg.itemAttr = ctx->previousSelectedCardId;
-    return func_801EFBB4(a1, a2, func_801E67E4);
+    return func_801EFBB4(ot, head, DrawCardSourceText);
 }
 
-/**
- * @brief Render the full card detail screen layout.
- *
- * Sets up the rendering context, loads card data, then draws each
- * panel in sequence: the card image area, stat bars, card info
- * dialog, card name dialog, and the summary row. Returns the
- * accumulated render result.
- *
- * @param ctx Card menu state.
- * @param a1 X base position
- * @param a2 Y base position
- * @return Final render chain result
- */
-static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
-    void *result;
-    s32 saved;
-    s32 v1;
+static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head) {
+    void *saved;
+    s32 x;
+    s32 y;
 
     saved = getDisplayListHead();
     func_801F1AFC();
-    setMenuBrightness(ctx->intensity);
-    v1 = 0x1E;
-    result = DrawCardInfoPanel(ctx, a1, a2, 0xC0, v1);
-    v1 = 0x6A;
-    result = func_801E66AC(ctx, a1, result, 0xC0, v1);
-    v1 = 0xC0;
-    result = func_801E6920(ctx, a1, result, 0x18, v1);
-    v1 = 0x6;
-    result = DrawCardHelpTextBox(ctx, a1, result, 0x18, v1);
-    result = func_801E634C(ctx, a1, result, 0x1E, 0x1E);
+    setMenuBrightness(ctx->menuBrightness);
+    x = 192;
+    y = 30;
+    head = DrawCardInfoPanel(ctx, ot, head, x, y);
+    x = 192;
+    y = 106;
+    head = DrawCardCountsPanel(ctx, ot, head, x, y);
+    x = 24;
+    y = 192;
+    head = DrawCardSourcePanel(ctx, ot, head, x, y);
+    x = 24;
+    y = 6;
+    head = DrawCardHelpTextPanel(ctx, ot, head, x, y);
+    x = 30;
+    y = 30;
+    head = DrawCardListPanel(ctx, ot, head, x, y);
     func_801F1B10();
     storeGpuPacket(saved);
-    return result;
+    return head;
 }
 
-/**
- * Initializes the card menu: registers update/render callbacks,
- * clears position state, runs the setup loop, then optionally
- * initializes the first card entry.
- */
-void func_801E6AA8(void) {
-    CardMenuContext *ctx = func_801F179C(UpdateCardMenuAndPictureLoading, func_801E69AC);
+void OpenCardMenu(void) {
+    CardMenuContext *ctx = func_801F179C(UpdateCardMenu, DrawCardMenu);
 
     g_currentCardPageImageFile = -1;
     g_requestedCardPageImageFile = -1;
-    do {
-    } while (pollCdReadStatus() != 0);
+
+    while (pollCdReadStatus()); // wait until cd reader is not longer busy
+    
     func_801F0948(0);
     if (ctx != NULL) {
         ctx->drawCardsFaceDown = 1;
-        ctx->intensity = 0;
+        ctx->menuBrightness = 0;
         g_currentCardPageImageFile = -1;
         CountOwnedCardsByType(ctx);
         RequestCardPictures(0);
-        UpdateCardMenuAndPictureLoading(ctx);
+        UpdateCardMenu(ctx);
     }
 }
-
-/**
- * @brief Look up card data by index and field selector.
- *
- * Uses a0 to index into g_cardStats (8-byte stride) and a1 to select
- * which field to return:
- *   1: Page number (a0 / 11 + 1)
- *   2-6: Byte fields 0-4 from the table entry
- *   7: Card name string pointer, with sub-dispatch based on card type
- *
- * @param a0 Card index
- * @param a1 Field selector (1-7)
- * @return Requested field value, or 0 if a1 is out of range
- */
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", GetCardAttribute);

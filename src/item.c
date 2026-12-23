@@ -2,6 +2,7 @@
 #include "psxsdk/libgpu.h"
 #include "battle.h"
 #include "gamestate.h"
+#include "item.h"
 
 #define CARD_FLAG_80 0x80
 
@@ -34,7 +35,7 @@ s32 modifyItemQuantity(s32 a0, s32 a1) {
 
     if (a0 < TRIPLE_TRIAD_FIRST_RARE_CARD) {
         ptr = &base->cards[a0];
-        if (a1 == 0xF0) {
+        if (a1 == CARD_LOCATION_SQUALL) {
             val = *ptr;
             if ((val & 0x7F) < 100) {
                 *ptr = val + 1;
@@ -74,7 +75,7 @@ s32 markItemPresent(s32 a0) {
         s32 byte_idx = idx / 8;
         base->rareCards[byte_idx] |= 1 << (idx % 8);
     }
-    return modifyItemQuantity(a0, 0xF0);
+    return modifyItemQuantity(a0, CARD_LOCATION_SQUALL);
 }
 
 
@@ -153,7 +154,7 @@ s32 GetCardCount(s32 card) {
     idx = card - TRIPLE_TRIAD_FIRST_RARE_CARD;
     byte_idx = idx / 8;
     if ((base->rareCards[byte_idx] >> (idx % 8)) & 1) {
-        return base->cardLocations[card - TRIPLE_TRIAD_FIRST_RARE_CARD] == 0xF0;
+        return base->cardLocations[card - TRIPLE_TRIAD_FIRST_RARE_CARD] == CARD_LOCATION_SQUALL;
     }
     return -1;
 }
