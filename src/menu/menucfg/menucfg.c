@@ -197,75 +197,62 @@ static u8 *func_801E59CC(s32 a0) {
 }
 
 static void func_801E59F8(CfgContext *arg0) {
-    u16 *state;
-    s32 var1, var2;
-    u16 var3, var4;
-    s32 i, j;
-    s32 var8, var9, var10, var11;
-    s32 var6;
-    s32 var5;
+    u16 *statePtr;
+    s32 inputRepeat, inputNew;
+    u16 pressed, state;
+    s32 i, value;
+    s32 button, slot, j, oldSlot;
     void *config;
     u8 *bytes;
 
     func_801E587C(arg0);
-    state = &arg0->unk10;
+    statePtr = &arg0->unk10;
     func_801F7A08();
-    var1 = g_menuDisplayCfg.inputRepeat;
-    var2 = g_menuDisplayCfg.inputNew;
-    var3 = GetNewlyPressedButtons(0, 0);
-    var4 = *state;
-dispatch:
-    switch (var4) {
+    inputRepeat = g_menuDisplayCfg.inputRepeat;
+    inputNew = g_menuDisplayCfg.inputNew;
+    pressed = GetNewlyPressedButtons(0, 0);
+    state = *statePtr;
+restart:
+    switch (state) {
     case 0:
-        *state = 1;
+        *statePtr = 1;
         func_801E58EC(1, arg0->unk28);
         break;
     case 1:
         arg0->unk24 += ONE / 16;
         if (arg0->unk24 >= ONE) {
             arg0->unk24 = ONE;
-            *state = 2;
+            *statePtr = 2;
         }
         func_801E58EC(1, arg0->unk28);
         break;
     case 2:
-        *state = 3;
+        *statePtr = 3;
     case 3:
-        arg0->unk28 = func_801F6768(var1, D_801E70EC, arg0->unk28);
+        arg0->unk28 = func_801F6768(inputRepeat, D_801E70EC, arg0->unk28);
         func_801E58EC(1, arg0->unk28);
         arg0->unk20 = func_801E59CC(D_801E6FD4[arg0->unk28].unk00);
         switch (D_801E6FD4[arg0->unk28].unk06) {
-        case 2:
+        case 2: {
+            s32 enabled;
+
             if (!arg0->flag_2D) {
                 arg0->unk20 = func_801E59A0(68);
-                if (var1 & (PADLleft | PADLright)) {
+                if (inputRepeat & (PADLleft | PADLright)) {
                     sendSpuCommand(5);
                     func_801F0948(arg0->unk24);
                     return;
                 }
             }
-            goto flags;
-        case 1:
-            {
-                var6 = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
-                if ((var2 & (PADstart | PADRdown)) && var6) {
-                    sendSpuCommand(2);
-                    *state = 4;
-                    func_801F0948(arg0->unk24);
-                    return;
-                }
-            }
-        case 0:
-flags:
-            var5 = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
-            if ((var1 & PADLleft) && var5) {
+            enabled = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
+            if ((inputRepeat & PADLleft) && enabled) {
                 sendSpuCommand(2);
                 g_gameState.config.flags &= ~D_801E6FD4[arg0->unk28].unk08;
                 if (D_801E6FD4[arg0->unk28].unk0C) {
                     D_801E6FD4[arg0->unk28].unk0C();
                 }
             }
-            if ((var1 & PADLright) && !var5) {
+            if ((inputRepeat & PADLright) && !enabled) {
                 sendSpuCommand(2);
                 g_gameState.config.flags |= D_801E6FD4[arg0->unk28].unk08;
                 if (D_801E6FD4[arg0->unk28].unk0C) {
@@ -273,10 +260,38 @@ flags:
                 }
             }
             break;
+        }
+        case 1: {
+            s32 enabled = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
+            if ((inputNew & (PADstart | PADRdown)) && enabled) {
+                sendSpuCommand(2);
+                *statePtr = 4;
+                func_801F0948(arg0->unk24);
+                return;
+            }
+        }
+        case 0: {
+            s32 enabled = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
+            if ((inputRepeat & PADLleft) && enabled) {
+                sendSpuCommand(2);
+                g_gameState.config.flags &= ~D_801E6FD4[arg0->unk28].unk08;
+                if (D_801E6FD4[arg0->unk28].unk0C) {
+                    D_801E6FD4[arg0->unk28].unk0C();
+                }
+            }
+            if ((inputRepeat & PADLright) && !enabled) {
+                sendSpuCommand(2);
+                g_gameState.config.flags |= D_801E6FD4[arg0->unk28].unk08;
+                if (D_801E6FD4[arg0->unk28].unk0C) {
+                    D_801E6FD4[arg0->unk28].unk0C();
+                }
+            }
+            break;
+        }
         case 4:
             if (!arg0->flag_2E) {
                 arg0->unk20 = func_801E59A0(67);
-                if (var1 & (PADLleft | PADLright)) {
+                if (inputRepeat & (PADLleft | PADLright)) {
                     sendSpuCommand(5);
                 }
                 break;
@@ -285,31 +300,31 @@ flags:
         case 5:
             config = &g_gameState.config;
             bytes = config;
-            j = bytes[D_801E6FD4[arg0->unk28].unk08];
-            if ((var1 & PADLright) && j) {
+            value = bytes[D_801E6FD4[arg0->unk28].unk08];
+            if ((inputRepeat & PADLright) && value) {
                 sendSpuCommand(1);
-                j--;
+                value--;
             }
-            if ((var1 & PADLleft) && j < 4) {
+            if ((inputRepeat & PADLleft) && value < 4) {
                 sendSpuCommand(1);
-                j++;
+                value++;
             }
-            bytes[D_801E6FD4[arg0->unk28].unk08] = j;
+            bytes[D_801E6FD4[arg0->unk28].unk08] = value;
             break;
         }
-        if (var2 & PADRup) {
+        if (inputNew & PADRup) {
             sendSpuCommand(3);
-            *state = 12;
+            *statePtr = 12;
         }
         break;
     case 4:
         arg0->unk2A = 0;
-        *state = 5;
+        *statePtr = 5;
     case 5:
         arg0->unk26 -= ONE / 20;
         if (arg0->unk26 <= 0) {
             arg0->unk26 = 0;
-            *state = 6;
+            *statePtr = 6;
         }
         func_801E58EC(0, arg0->unk28);
         func_801E5918(1, arg0->unk2A, arg0->unk26);
@@ -317,33 +332,33 @@ flags:
     case 6:
         func_801E58EC(0, arg0->unk28);
         func_801E5918(1, arg0->unk2A, arg0->unk26);
-        *state = 7;
+        *statePtr = 7;
         break;
     case 7:
         arg0->unk2B = func_801E5820(arg0);
         if (arg0->unk2A >= arg0->unk2B) {
             arg0->unk2A = arg0->unk2B - 1;
         }
-        arg0->unk2A = func_801F6768(var1, arg0->unk2B, arg0->unk2A);
+        arg0->unk2A = func_801F6768(inputRepeat, arg0->unk2B, arg0->unk2A);
         arg0->unk20 = func_801E59A0(D_801E7094[arg0->unk2A].unk04);
         func_801E58EC(0, arg0->unk28);
         func_801E5918(1, arg0->unk2A, arg0->unk26);
         switch (D_801E7094[arg0->unk2A].state) {
         case 0:
-            if (var3 & 0xFF) {
-                arg0->unk2C = findNthSetBit(var3 & 0xFF, 0);
-                var4 = 8;
-                goto dispatch;
+            if (pressed & 0xFF) {
+                arg0->unk2C = findNthSetBit(pressed & 0xFF, 0);
+                state = 8;
+                goto restart;
             }
             break;
         case 1:
-            if (var2 & PADRdown) {
-                var4 = 9;
-                goto dispatch;
+            if (inputNew & PADRdown) {
+                state = 9;
+                goto restart;
             }
             break;
         }
-        if (var2 & PADselect) {
+        if (inputNew & PADselect) {
             sendSpuCommand(2);
             for (i = 0; i < 12; i++) {
                 g_gameState.config.buttons[i] = i + 1;
@@ -351,18 +366,18 @@ flags:
             g_gameState.config.flags &= ~CONFIG_ANALOG;
             func_801F798C();
         }
-        if (var2 & PADstart) {
+        if (inputNew & PADstart) {
             sendSpuCommand(2);
-            var4 = 10;
-            goto dispatch;
+            state = 10;
+            goto restart;
         }
-        if (var2 & PADLleft) {
+        if (inputNew & PADLleft) {
             sendSpuCommand(1);
             if (--arg0->unk29 < 0) {
                 arg0->unk29 = 2;
             }
         }
-        if (var2 & PADLright) {
+        if (inputNew & PADLright) {
             sendSpuCommand(1);
             if (++arg0->unk29 >= 3) {
                 arg0->unk29 = 0;
@@ -370,21 +385,21 @@ flags:
         }
         break;
     case 8:
-        var11 = -1;
-        var8 = D_801E7094[arg0->unk2A].id + 1;
-        var9 = arg0->unk2C;
-        for (var10 = 0; var10 < 12; var10++) {
-            if (g_gameState.config.buttons[var10] == var8) {
-                var11 = var10;
+        oldSlot = -1;
+        button = D_801E7094[arg0->unk2A].id + 1;
+        slot = arg0->unk2C;
+        for (j = 0; j < 12; j++) {
+            if (g_gameState.config.buttons[j] == button) {
+                oldSlot = j;
                 break;
             }
         }
-        if (var11 < 0) {
+        if (oldSlot < 0) {
             sendSpuCommand(5);
             return;
         }
-        g_gameState.config.buttons[var11] = g_gameState.config.buttons[var9];
-        g_gameState.config.buttons[var9] = var8;
+        g_gameState.config.buttons[oldSlot] = g_gameState.config.buttons[slot];
+        g_gameState.config.buttons[slot] = button;
         sendSpuCommand(2);
         break;
     case 9:
@@ -399,18 +414,18 @@ flags:
         sendSpuCommand(2);
         break;
     case 10:
-        *state = 11;
+        *statePtr = 11;
     case 11:
         arg0->unk26 += ONE / 20;
         if (arg0->unk26 >= ONE) {
             arg0->unk26 = ONE;
-            *state = 3;
+            *statePtr = 3;
         }
         func_801E58EC(0, arg0->unk28);
         func_801E5918(1, arg0->unk2A, arg0->unk26);
         break;
     case 12:
-        *state = 13;
+        *statePtr = 13;
     case 13:
         arg0->unk24 -= ONE / 16;
         if (arg0->unk24 <= 0) {
@@ -664,7 +679,7 @@ static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 
 static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 i, x;
-    s32 var1, var2, var3, var4, var5;
+    s32 color, var1, var3, var4, var5;
     void *config;
     u8 *bytes;
     MenuDisplayConfig *display = &g_menuDisplayCfg;
@@ -679,20 +694,21 @@ static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s
         switch (D_801E6FD4[i].unk06) {
         case 2:
             if (!arg0->flag_2D) {
-                var2 = 0;
-                var1 = var2;
-            } else {
-            case 0:
-            case 1:
-                var2 = g_gameState.config.flags & D_801E6FD4[i].unk08 ? DIALOG_COLOR_GRAY : DIALOG_COLOR_WHITE;
+                color = 0;
+                var1 = 0;
+                goto skip;
             }
+        case 0:
+        case 1:
+            color = g_gameState.config.flags & D_801E6FD4[i].unk08 ? DIALOG_COLOR_GRAY : DIALOG_COLOR_WHITE;
+skip:
             x = arg3 + 181;
-            arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk02), var2);
+            arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk02), color);
             x = arg3 + 259;
-            if (var2) {
-                var2 = var2 == DIALOG_COLOR_GRAY ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+            if (color) {
+                color = color == DIALOG_COLOR_GRAY ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
             }
-            arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk04), var2);
+            arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk04), color);
             break;
         case 4:
             if (!arg0->flag_2E) {
