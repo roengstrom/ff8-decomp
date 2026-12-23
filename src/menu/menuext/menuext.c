@@ -16,6 +16,8 @@
 #include "ui/icon.h"
 #include "ui/text.h"
 
+#define REFINE_WINDOW_OT_INDEX 4
+
 typedef struct {
     /** 0x00 */ u16 unk00;
     /** 0x02 */ u16 unk02;
@@ -778,7 +780,6 @@ static void *func_801E81C8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
 }
 
 static void *func_801E82B4(ExtMenuCtx *arg0, u32 *ot, void *arg2, s32 arg3, s32 arg4) {
-    enum { REFINE_WINDOW_OT_INDEX = 4 };
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     u8 text[256];
     s32 color = DIALOG_COLOR_WHITE;
