@@ -238,7 +238,7 @@ static void *func_801E6C68(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32
     for (i = 0; i < CHARACTER_COUNT; i++) {
         arg2 = func_801E6B6C(arg0, arg1, arg2, arg3, arg4, i);
     }
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = arg3;
     cfg->windowBackgroundRect.y = arg4;
@@ -599,7 +599,7 @@ static void *func_801E8AEC(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32
             y += 50;
         }
     }
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = arg3;
     cfg->windowBackgroundRect.y = arg4;
