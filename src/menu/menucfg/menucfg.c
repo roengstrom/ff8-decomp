@@ -1,4 +1,6 @@
 #include "common.h"
+#include "snd_sfx.h"
+#include "render.h"
 #include "gamestate.h"
 #include "menu.h"
 #include "menumain.h"
@@ -6,6 +8,7 @@
 #include "menumain2b.h"
 #include "ui/gauge.h"
 #include "ui/icon.h"
+#include "ui/font.h"
 #include "ui/text.h"
 #include "menumain3.h"
 #include "menucfg.h"
@@ -13,6 +16,7 @@
 #include "peripherals/button_remap.h"
 #include "peripherals/gamepad.h"
 #include "psxsdk/libgte.h"
+#include "psxsdk/libetc.h"
 #include "ui/display.h"
 
 /** One row of the config table @c D_801E7094: an option id and its state. */
@@ -31,7 +35,9 @@ typedef struct {
     option is offered: @c flag_2D is cleared when no battle animation is running,
     @c flag_2E when the analog-axis probe reports no pad. */
 typedef struct {
-    /** 0x00 */ u8 unk00[0x20];
+    /** 0x00 */ s32 unk00[4];
+    /** 0x10 */ u16 unk10;
+    /** 0x12 */ u8 unk12[14];
     /** 0x20 */ u8 *unk20;
     /** 0x24 */ s16 unk24;
     /** 0x26 */ s16 unk26;
@@ -78,8 +84,8 @@ static void *func_801E6804(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
 static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2);
 
-void func_801E59F8(CfgContext *arg0);
-void *func_801E698C(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32 arg4);
+static void func_801E59F8(CfgContext *arg0);
+static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 
 /** @brief Config menu entry point — delegates to func_801F798C. */
 void func_801E5800(s32 a0) {
@@ -190,7 +196,250 @@ static u8 *func_801E59CC(s32 a0) {
     return GetMenuText(1, 2, a0, 1);
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E59F8);
+static void func_801E59F8(CfgContext *arg0) {
+    u16 *statePtr;
+    s32 inputRepeat, inputNew;
+    u16 pressed, state;
+    s32 i, value;
+    s32 button, slot, j, oldSlot;
+    void *config;
+    u8 *bytes;
+
+    func_801E587C(arg0);
+    statePtr = &arg0->unk10;
+    func_801F7A08();
+    inputRepeat = g_menuDisplayCfg.inputRepeat;
+    inputNew = g_menuDisplayCfg.inputNew;
+    pressed = GetNewlyPressedButtons(0, 0);
+    state = *statePtr;
+restart:
+    switch (state) {
+    case 0:
+        *statePtr = 1;
+        func_801E58EC(1, arg0->unk28);
+        break;
+    case 1:
+        arg0->unk24 += ONE / 16;
+        if (arg0->unk24 >= ONE) {
+            arg0->unk24 = ONE;
+            *statePtr = 2;
+        }
+        func_801E58EC(1, arg0->unk28);
+        break;
+    case 2:
+        *statePtr = 3;
+    case 3:
+        arg0->unk28 = func_801F6768(inputRepeat, D_801E70EC, arg0->unk28);
+        func_801E58EC(1, arg0->unk28);
+        arg0->unk20 = func_801E59CC(D_801E6FD4[arg0->unk28].unk00);
+        switch (D_801E6FD4[arg0->unk28].unk06) {
+        case 2: {
+            s32 enabled;
+
+            if (!arg0->flag_2D) {
+                arg0->unk20 = func_801E59A0(68);
+                if (inputRepeat & (PADLleft | PADLright)) {
+                    sendSpuCommand(5);
+                    func_801F0948(arg0->unk24);
+                    return;
+                }
+            }
+            enabled = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
+            if ((inputRepeat & PADLleft) && enabled) {
+                sendSpuCommand(2);
+                g_gameState.config.flags &= ~D_801E6FD4[arg0->unk28].unk08;
+                if (D_801E6FD4[arg0->unk28].unk0C) {
+                    D_801E6FD4[arg0->unk28].unk0C();
+                }
+            }
+            if ((inputRepeat & PADLright) && !enabled) {
+                sendSpuCommand(2);
+                g_gameState.config.flags |= D_801E6FD4[arg0->unk28].unk08;
+                if (D_801E6FD4[arg0->unk28].unk0C) {
+                    D_801E6FD4[arg0->unk28].unk0C();
+                }
+            }
+            break;
+        }
+        case 1: {
+            s32 enabled = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
+            if ((inputNew & (PADstart | PADRdown)) && enabled) {
+                sendSpuCommand(2);
+                *statePtr = 4;
+                func_801F0948(arg0->unk24);
+                return;
+            }
+        }
+        case 0: {
+            s32 enabled = g_gameState.config.flags & D_801E6FD4[arg0->unk28].unk08;
+            if ((inputRepeat & PADLleft) && enabled) {
+                sendSpuCommand(2);
+                g_gameState.config.flags &= ~D_801E6FD4[arg0->unk28].unk08;
+                if (D_801E6FD4[arg0->unk28].unk0C) {
+                    D_801E6FD4[arg0->unk28].unk0C();
+                }
+            }
+            if ((inputRepeat & PADLright) && !enabled) {
+                sendSpuCommand(2);
+                g_gameState.config.flags |= D_801E6FD4[arg0->unk28].unk08;
+                if (D_801E6FD4[arg0->unk28].unk0C) {
+                    D_801E6FD4[arg0->unk28].unk0C();
+                }
+            }
+            break;
+        }
+        case 4:
+            if (!arg0->flag_2E) {
+                arg0->unk20 = func_801E59A0(67);
+                if (inputRepeat & (PADLleft | PADLright)) {
+                    sendSpuCommand(5);
+                }
+                break;
+            }
+        case 3:
+        case 5:
+            config = &g_gameState.config;
+            bytes = config;
+            value = bytes[D_801E6FD4[arg0->unk28].unk08];
+            if ((inputRepeat & PADLright) && value) {
+                sendSpuCommand(1);
+                value--;
+            }
+            if ((inputRepeat & PADLleft) && value < 4) {
+                sendSpuCommand(1);
+                value++;
+            }
+            bytes[D_801E6FD4[arg0->unk28].unk08] = value;
+            break;
+        }
+        if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            *statePtr = 12;
+        }
+        break;
+    case 4:
+        arg0->unk2A = 0;
+        *statePtr = 5;
+    case 5:
+        arg0->unk26 -= ONE / 20;
+        if (arg0->unk26 <= 0) {
+            arg0->unk26 = 0;
+            *statePtr = 6;
+        }
+        func_801E58EC(0, arg0->unk28);
+        func_801E5918(1, arg0->unk2A, arg0->unk26);
+        break;
+    case 6:
+        func_801E58EC(0, arg0->unk28);
+        func_801E5918(1, arg0->unk2A, arg0->unk26);
+        *statePtr = 7;
+        break;
+    case 7:
+        arg0->unk2B = func_801E5820(arg0);
+        if (arg0->unk2A >= arg0->unk2B) {
+            arg0->unk2A = arg0->unk2B - 1;
+        }
+        arg0->unk2A = func_801F6768(inputRepeat, arg0->unk2B, arg0->unk2A);
+        arg0->unk20 = func_801E59A0(D_801E7094[arg0->unk2A].unk04);
+        func_801E58EC(0, arg0->unk28);
+        func_801E5918(1, arg0->unk2A, arg0->unk26);
+        switch (D_801E7094[arg0->unk2A].state) {
+        case 0:
+            if (pressed & 0xFF) {
+                arg0->unk2C = findNthSetBit(pressed & 0xFF, 0);
+                state = 8;
+                goto restart;
+            }
+            break;
+        case 1:
+            if (inputNew & PADRdown) {
+                state = 9;
+                goto restart;
+            }
+            break;
+        }
+        if (inputNew & PADselect) {
+            sendSpuCommand(2);
+            for (i = 0; i < 12; i++) {
+                g_gameState.config.buttons[i] = i + 1;
+            }
+            g_gameState.config.flags &= ~CONFIG_ANALOG;
+            func_801F798C();
+        }
+        if (inputNew & PADstart) {
+            sendSpuCommand(2);
+            state = 10;
+            goto restart;
+        }
+        if (inputNew & PADLleft) {
+            sendSpuCommand(1);
+            if (--arg0->unk29 < 0) {
+                arg0->unk29 = 2;
+            }
+        }
+        if (inputNew & PADLright) {
+            sendSpuCommand(1);
+            if (++arg0->unk29 >= 3) {
+                arg0->unk29 = 0;
+            }
+        }
+        break;
+    case 8:
+        oldSlot = -1;
+        button = D_801E7094[arg0->unk2A].id + 1;
+        slot = arg0->unk2C;
+        for (j = 0; j < 12; j++) {
+            if (g_gameState.config.buttons[j] == button) {
+                oldSlot = j;
+                break;
+            }
+        }
+        if (oldSlot < 0) {
+            sendSpuCommand(5);
+            return;
+        }
+        g_gameState.config.buttons[oldSlot] = g_gameState.config.buttons[slot];
+        g_gameState.config.buttons[slot] = button;
+        sendSpuCommand(2);
+        break;
+    case 9:
+        if (arg0->unk2A) {
+            if (g_gameState.config.flags & CONFIG_ANALOG) {
+                g_gameState.config.flags &= ~CONFIG_ANALOG;
+            } else {
+                g_gameState.config.flags |= CONFIG_ANALOG;
+            }
+        }
+        func_801F798C();
+        sendSpuCommand(2);
+        break;
+    case 10:
+        *statePtr = 11;
+    case 11:
+        arg0->unk26 += ONE / 20;
+        if (arg0->unk26 >= ONE) {
+            arg0->unk26 = ONE;
+            *statePtr = 3;
+        }
+        func_801E58EC(0, arg0->unk28);
+        func_801E5918(1, arg0->unk2A, arg0->unk26);
+        break;
+    case 12:
+        *statePtr = 13;
+    case 13:
+        arg0->unk24 -= ONE / 16;
+        if (arg0->unk24 <= 0) {
+            arg0->unk24 = 0;
+            func_801F18FC(arg0->unk00);
+            func_801F0BB0();
+        }
+        func_801E58EC(1, arg0->unk28);
+        break;
+    }
+
+    func_801F0948(arg0->unk24);
+}
+
 
 /**
  * @brief Render a bordered panel at the given position.
@@ -428,7 +677,93 @@ static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
     return func_801E6804(arg0, arg1, arg2, arg3, y);
 }
 
-INCLUDE_ASM("asm/ovl/menucfg/nonmatchings/menucfg", func_801E698C);
+static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    s32 i, x;
+    s32 color, var1, var3, var4, var5;
+    void *config;
+    u8 *bytes;
+    MenuDisplayConfig *display = &g_menuDisplayCfg;
+    s32 y = arg4;
+
+    i = 0;
+    while (1) {
+        if (D_801E6FD4[i].unk00 == 0xFFFF) {
+            break;
+        }
+        var1 = DIALOG_COLOR_WHITE;
+        switch (D_801E6FD4[i].unk06) {
+        case 2:
+            if (!arg0->flag_2D) {
+                color = 0;
+                var1 = 0;
+                goto skip;
+            }
+        case 0:
+        case 1:
+            color = g_gameState.config.flags & D_801E6FD4[i].unk08 ? DIALOG_COLOR_GRAY : DIALOG_COLOR_WHITE;
+skip:
+            x = arg3 + 181;
+            arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk02), color);
+            x = arg3 + 259;
+            if (color) {
+                color = color == DIALOG_COLOR_GRAY ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+            }
+            arg2 = func_801F0FEC(arg1, arg2, x, y + 5, func_801E59A0(D_801E6FD4[i].unk04), color);
+            break;
+        case 4:
+            if (!arg0->flag_2E) {
+                var1 = 0;
+            }
+        case 3:
+        case 5:
+            x = arg3 + 185;
+            var3 = D_801E6FD4[i].unk0A;
+            config = &g_gameState.config;
+            bytes = config;
+            var4 = (4 - bytes[D_801E6FD4[i].unk08]) * (ONE / 4);
+            if (var3 < var4) {
+                var3 += ONE / 24;
+                if (var3 >= 0) {
+                    var5 = var3 > var4 ? var4 : var3;
+                } else {
+                    var5 = 0;
+                }
+                var3 = var5;
+            }
+            if (var3 > var4) {
+                var3 -= ONE / 24;
+                var3 = CLAMP(var3, var4, ONE);
+            }
+            D_801E6FD4[i].unk0A = var3;
+            arg2 = func_801E625C(arg1, arg2, x, y + 5, var3, var1);
+            x = arg3 + 161;
+            if (D_801E6FD4[i].unk06 != 5) {
+                arg2 = drawIconClut(arg1, arg2, ICON_SLOW, x, y + 8, g_menuTint[MENU_TINT_NORMAL], var1 * 64 + 2);
+            } else {
+                arg2 = func_8002C56C(arg1, arg2, x, y + 8, func_801E59A0(72), var1);
+            }
+            x = arg3 + 299;
+            if (D_801E6FD4[i].unk06 != 5) {
+                arg2 = drawIconClut(arg1, arg2, ICON_FAST, x, y + 8, g_menuTint[MENU_TINT_NORMAL], var1 * 64 + 2);
+            } else {
+                arg2 = func_8002C56C(arg1, arg2, x, y + 8, func_801E59A0(73), var1);
+            }
+            break;
+        }
+        x = arg3 + 24;
+        bytes = func_801E59A0(D_801E6FD4[i].unk00);
+        arg2 = func_801F0FEC(arg1, arg2, x, y + 5, bytes, var1);
+        y += 16;
+        i++;
+    }
+    display->iconType = ICON_NONE;
+    display->iconSubType = 0;
+    display->windowBackgroundRect.x = arg3;
+    display->windowBackgroundRect.y = arg4;
+    display->windowBackgroundRect.w = 336;
+    display->windowBackgroundRect.h = 183;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 static void *func_801E6D34(CfgContext *arg0, void *arg1, u8 *arg2) {
     void *packet;
