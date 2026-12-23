@@ -76,7 +76,7 @@ entries:
   sector: 31343
   size: 1016912
   sha1: 31516e8e2452ff65ef6009bb86ab0d7cc58d0e22
-- path: data/eng/world/dat/world_005.obj
+- path: data/eng/world/dat/chara.one.lzs
   sector: 31840
   size: 82926
   sha1: 74391027ffcf3822a22cdd1ed1251d2ff5815dd3
