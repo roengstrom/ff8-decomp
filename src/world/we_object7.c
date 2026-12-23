@@ -27,7 +27,7 @@ extern VECTOR D_800DCB28;
 extern VECTOR D_800DCB38;
 extern VECTOR D_800DD670;
 
-static s32 func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
+static void func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
 static s32 func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
 static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *recs);
 static void func_800B76F8(void);
@@ -878,7 +878,7 @@ void func_800B4AA0(void) {
     if (g_currentVehicle == VEHICLE_BALAMB_GARDEN && D_800C5C18 >= 0) {
         slotIdx2 = -1;
         D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].modelId);
-        if (func_800A2D50(48, 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
+        if (func_800A2D50(VEHICLE_BALAMB_GARDEN, 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
             if (func_800A2D50(unitialized, func_800BEC1C(g_currentVehicle), &D_800C9770[1], &D_800DCAE8, 0, &slotIdx2) != 0) {
                 D_800C4D2C = 0x80000000;
                 D_800D23D8.header[0] = 8;
@@ -978,6 +978,8 @@ void func_800B56A0(void) {
 
 s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
     SVECTOR *vec;
+    s16 x;
+    s16 y;
     s16 val1;
     s32 ret;
     if (modelId >= 64) {
@@ -988,8 +990,8 @@ s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
         vec = &D_800C5D4C;
     }
     if (vec->pad == 1) {
-        s16 x = vec->vx >> 1;
-        s16 y = vec->vy >> 1;
+        x = vec->vx >> 1;
+        y = vec->vy >> 1;
         val1 = x;
         if (x < y) {
             val1 = y;
@@ -997,8 +999,8 @@ s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
         val1 += arg3;
         ret = 1;
     } else if (vec->pad == 2) {
-        s16 x = vec->vx;
-        s16 y = vec->vy >> 1;
+        x = vec->vx;
+        y = vec->vy >> 1;
         val1 = x;
         if (x < y) {
             val1 = y;
@@ -1006,8 +1008,8 @@ s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
         val1 += arg3;
         ret = 2;
     } else if (vec->pad == 3) {
-        s16 x = vec->vx >> 1;
-        s16 y = vec->vy >> 1;
+        x = vec->vx >> 1;
+        y = vec->vy >> 1;
         val1 = x;
         if (x < y) {
             val1 = y;
@@ -1015,8 +1017,8 @@ s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
         val1 += arg3;
         ret = 3;
     } else if (vec->pad == 4) {
-        s16 x = vec->vx >> 1;
-        s16 y = vec->vy >> 1;
+        x = vec->vx >> 1;
+        y = vec->vy >> 1;
         val1 = x;
         if (x < y) {
             val1 = y;
@@ -1122,7 +1124,6 @@ void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAn
     s16 val1;
     KeyframeNode *node2;
     s32 tileId;
-
     node2 = func_800B674C(node, count, &val1, recs);
     if (count == 0 || D_800C5D58 != node2) {
         func_800ACA70(&D_800DCB28, outMat);
@@ -1133,7 +1134,6 @@ void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAn
         }
     }
     tileId = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
-
     func_800B6034(&vecBuf1, node2, recs);
     if (node2->unk04 == 1) {
         func_800B6034(&vecBuf5, node2 + 1, recs);
@@ -1143,7 +1143,6 @@ void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAn
     } else if (node2->unk04 == 3) {
         func_800BE4D8(&vecBuf1, &D_800DCB28, val1, &D_800DD670);
     }
-
     func_800B63C0(&vecBuf1, node2, recs);
     if (node2->unk04 == 1) {
         func_800B63C0(&vecBuf5, node2 + 1, recs);
@@ -1153,7 +1152,6 @@ void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAn
     } else if (node2->unk04 == 3) {
         func_800BE4D8(&vecBuf1, &D_800DCB38, val1, &D_800DD658);
     }
-
     func_800AC778(&D_800DD670, &D_800DD658, tileId, &matBuf, &vecBuf2, &vecBuf3, &vecBuf4);
     if (outMat != NULL) {
         *outMat = matBuf;
@@ -1172,7 +1170,95 @@ void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAn
     D_800DCB18 = D_800DD658;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B6034);
+static void func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs) {
+    SVECTOR svecBuf1;
+    SVECTOR svecBuf2;
+    SVECTOR svecBuf3;
+    VECTOR vecBuf1;
+    VECTOR vecBuf2;
+    MATRIX matBuf;
+    TrackEntry *te1;
+    TrackEntry *te2;
+    TrackEntry *te3;
+    s32 offset;
+    u8 ofsMinus12;
+    offset = node->unk02;
+    if (offset == 5) {
+        arg0->vx = node->unk08;
+        arg0->vy = node->unk0C;
+        arg0->vz = node->unk10;
+        return;
+    }
+    if (offset == 6) {
+        svecBuf2.vx = D_800DCB08.vx - D_800DCB18.vx;
+        svecBuf2.vy = D_800DCB08.vy - D_800DCB18.vy;
+        svecBuf2.vz = D_800DCB08.vz - D_800DCB18.vz;
+        svecBuf1.vx = node->unk08;
+        svecBuf1.vy = node->unk0C;
+        svecBuf1.vz = node->unk10;
+        RotMatrix(&svecBuf1, &matBuf);
+        SetRotMatrix(&matBuf);
+        matBuf.t[2] = 0;
+        matBuf.t[1] = 0;
+        matBuf.t[0] = 0;
+        SetTransMatrix(&matBuf);
+        gte_ldv0(&svecBuf2);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&vecBuf1);
+        func_800B63C0(&vecBuf2, node, recs);
+        arg0->vx = vecBuf2.vx + vecBuf1.vx;
+        arg0->vy = vecBuf2.vy + vecBuf1.vy;
+        arg0->vz = vecBuf2.vz + vecBuf1.vz;
+        return;
+    }
+    if ((u8)node->unk02 >= 5) {
+        ofsMinus12 = node->unk02 - 12;
+        if (ofsMinus12 < 5) {
+            offset -= 12;
+        } else {
+            offset -= 7;
+        }
+    }
+    svecBuf2.vx = node->unk08;
+    svecBuf2.vy = node->unk0C;
+    svecBuf2.vz = node->unk10;
+    if (recs->flag1E == 1) {
+        te2 = recs->entries;
+        te1 = recs->entries + recs->count - 1;
+        te3 = recs->entries + offset;
+    } else {
+        te2 = recs->entries + recs->count - 1;
+        te1 = recs->entries;
+        te3 = recs->entries + recs->count - offset - 1;
+    }
+    if ((u8)node->unk02 < 5) {
+        svecBuf3.vx = te1->pos.vx - te2->pos.vx;
+        svecBuf3.vy = te1->pos.vy - te2->pos.vy;
+        svecBuf3.vz = te1->pos.vz - te2->pos.vz;
+        svecBuf3.vy = 0;
+        func_800BE578(&svecBuf3, &svecBuf1);
+        RotMatrix(&svecBuf1, &matBuf);
+        SetRotMatrix(&matBuf);
+        matBuf.t[2] = 0;
+        matBuf.t[1] = 0;
+        matBuf.t[0] = 0;
+        SetTransMatrix(&matBuf);
+        gte_ldv0(&svecBuf2);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&vecBuf1);
+    } else {
+        vecBuf1.vx = svecBuf2.vx;
+        vecBuf1.vy = svecBuf2.vy;
+        vecBuf1.vz = svecBuf2.vz;
+    }
+    arg0->vx = te3->pos.vx + vecBuf1.vx;
+    arg0->vy = te3->pos.vy + vecBuf1.vy;
+    arg0->vz = te3->pos.vz + vecBuf1.vz;
+    ofsMinus12 = node->unk02 - 12;
+    if (ofsMinus12 < 5) {
+        arg0->vy = svecBuf2.vy;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B63C0);
 
