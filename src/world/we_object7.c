@@ -354,7 +354,7 @@ void func_800B3FD4(Slot *slot, u8 mode) {
     s32 i;
     u32 vehicleId;
     s32 idx;
-    u32 cmd;
+    u32 currentVehicle;
     s32 range;
     u8 c;
     for (i = 0; i < D_800C5B50; i++) {
@@ -383,17 +383,17 @@ void func_800B3FD4(Slot *slot, u8 mode) {
             slot->tracks[idx].rot_y = e->vec.vy;
         }
     }
-    cmd = g_currentVehicle;
+    currentVehicle = g_currentVehicle;
     idx = -1;
-    if (cmd < 10 || cmd == 128) {
+    if (currentVehicle < 10 || currentVehicle == 128) {
         idx = D_800C971C != 0;
-    } else if (cmd == 50) {
+    } else if (currentVehicle == VEHICLE_RAGNAROK) {
         idx = 2;
-    } else if (cmd == 49) {
+    } else if (currentVehicle == VEHICLE_CHOCOBO) {
         idx = D_800C971C != 0;
-    } else if (cmd == 48) {
+    } else if (currentVehicle == VEHICLE_BALAMB_GARDEN) {
         idx = 3;
-    } else if ((cmd >= 32 && cmd <= 40) || cmd == 132) {
+    } else if ((currentVehicle >= 32 && currentVehicle <= 40) || currentVehicle == 132) {
         idx = D_800C971C ? 5 : 4;
     }
     if (idx >= 0) {
@@ -714,16 +714,16 @@ void func_800B4AA0(void) {
             || g_currentVehicle == 128
             || g_currentVehicle - 16 < 7
             || g_currentVehicle - 64 < 3
-            || g_currentVehicle == 49
+            || g_currentVehicle == VEHICLE_CHOCOBO
             || g_currentVehicle - 32 < 9
             || g_currentVehicle == 132
-            || g_currentVehicle == 50
-            || g_currentVehicle == 48
+            || g_currentVehicle == VEHICLE_RAGNAROK
+            || g_currentVehicle == VEHICLE_BALAMB_GARDEN
         )
         && D_800C9878 == 0
     ) {
         D_800C4D3C = !D_800C4D3C;
-        if (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == 49) {
+        if (g_currentVehicle < 10 || g_currentVehicle == 128 || g_currentVehicle == VEHICLE_CHOCOBO) {
             D_800C4D2C = 0x40000000;
         }
         func_800B3FD4(D_800D226C, g_worldTransfer.mode);
@@ -738,7 +738,7 @@ void func_800B4AA0(void) {
             || D_800C4DBC != 0
             || D_800C4D88 != -1
         ) && (
-            (g_currentVehicle != 50 && g_currentVehicle != 48)
+            (g_currentVehicle != VEHICLE_RAGNAROK && g_currentVehicle != VEHICLE_BALAMB_GARDEN)
             || !(D_800D23D8.unk66 & 0x40)
         )
     ) {
@@ -750,7 +750,7 @@ void func_800B4AA0(void) {
         (g_currentVehicle < 10 || g_currentVehicle == 128)
         && D_800C4D7C >= 0
         && D_800C5C24 == D_800C4D7C
-        && func_800BD09C(&D_800DBFB8[D_800C5C24], 50, D_800C4D64, D_800C97F4) != 0
+        && func_800BD09C(&D_800DBFB8[D_800C5C24], VEHICLE_RAGNAROK, D_800C4D64, D_800C97F4) != 0
     ) {
         func_800BD22C(&D_800DBFB8[D_800C5C24].position, &D_800DBFB8[D_800C5C24].vec, 50, 0);
         func_800A40C0();
@@ -791,7 +791,7 @@ void func_800B4AA0(void) {
         (g_currentVehicle < 10 || g_currentVehicle == 128)
         && D_800C4D7C >= 0
         && (D_800C5C30 == D_800C4D7C || D_800C5C2C == D_800C4D7C)
-        && func_800BD09C(&D_800DBFB8[D_800C5C2C], 48, D_800C4D64, D_800C97F4) != 0
+        && func_800BD09C(&D_800DBFB8[D_800C5C2C], VEHICLE_BALAMB_GARDEN, D_800C4D64, D_800C97F4) != 0
     ) {
         func_800BD22C(&D_800DBFB8[D_800C5C2C].position, &D_800DBFB8[D_800C5C2C].vec, 48, 0);
         func_800A40C0();
@@ -840,7 +840,7 @@ void func_800B4AA0(void) {
         return;
     }
 
-    if (g_currentVehicle == 50 && D_800C5C18 >= 0) {
+    if (g_currentVehicle == VEHICLE_RAGNAROK && D_800C5C18 >= 0) {
         D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].modelId);
         if (
             func_800A2D50(D_800DCAF8, func_800BEC1C(g_currentVehicle), &D_800C9770[1], &D_800DCAE8, 0, NULL) != 0
@@ -858,7 +858,7 @@ void func_800B4AA0(void) {
         return;
     }
 
-    if (g_currentVehicle == 48 && D_800C5C18 >= 0) {
+    if (g_currentVehicle == VEHICLE_BALAMB_GARDEN && D_800C5C18 >= 0) {
         slotIdx2 = -1;
         D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].modelId);
         if (func_800A2D50(48, 0, &D_800C9770[1], NULL, 0, NULL) != 0) {
@@ -883,7 +883,7 @@ void func_800B4AA0(void) {
         return;
     }
 
-    if (g_currentVehicle == 49 && D_800C5C18 >= 0) {
+    if (g_currentVehicle == VEHICLE_CHOCOBO && D_800C5C18 >= 0) {
         D_800DCAF8 = ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C18].modelId);
         if (
             func_800A2D50(D_800DCAF8, func_800BEC1C(g_currentVehicle), &D_800C9770[1], &D_800DCAE8, 0, NULL) != 0
