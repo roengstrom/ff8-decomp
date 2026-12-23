@@ -14,6 +14,9 @@
 #include "world/we_object10.h"
 #include "world/we_object11.h"
 
+extern SVECTOR D_800C5A44[];
+extern SVECTOR D_800C5D44;
+extern SVECTOR D_800C5D4C;
 extern s32 D_800DCAD8;
 extern VECTOR D_800DCAE8;
 extern u32 D_800DCAF8;
@@ -964,7 +967,64 @@ void func_800B56A0(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B5974);
+s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
+    SVECTOR *vec;
+    s16 val1;
+    s32 ret;
+    if (modelId >= 64) {
+        vec = &D_800C5A44[modelId];
+    } else if (modelId == 1) {
+        vec = &D_800C5D44;
+    } else {
+        vec = &D_800C5D4C;
+    }
+    if (vec->pad == 1) {
+        s16 x = vec->vx >> 1;
+        s16 y = vec->vy >> 1;
+        val1 = x;
+        if (x < y) {
+            val1 = y;
+        }
+        val1 += arg3;
+        ret = 1;
+    } else if (vec->pad == 2) {
+        s16 x = vec->vx;
+        s16 y = vec->vy >> 1;
+        val1 = x;
+        if (x < y) {
+            val1 = y;
+        }
+        val1 += arg3;
+        ret = 2;
+    } else if (vec->pad == 3) {
+        s16 x = vec->vx >> 1;
+        s16 y = vec->vy >> 1;
+        val1 = x;
+        if (x < y) {
+            val1 = y;
+        }
+        val1 += arg3;
+        ret = 3;
+    } else if (vec->pad == 4) {
+        s16 x = vec->vx >> 1;
+        s16 y = vec->vy >> 1;
+        val1 = x;
+        if (x < y) {
+            val1 = y;
+        }
+        val1 += arg3;
+        ret = 4;
+    } else {
+        return 0;
+    }
+    if (out2 != NULL) {
+        *out2 = vec->vz;
+    }
+    if (out1 != NULL) {
+        *out1 = val1;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B5ADC);
 
