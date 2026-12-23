@@ -19,6 +19,9 @@ typedef enum {
     MENU_TEXT_HELP = 1,
 } MenuTextVariant;
 
+// Slot of a text pair, where each id has a label and a help text.
+#define textSlot(id, variant) ((id) * 2 + (variant))
+
 typedef enum {
     SAVE_TEXT_SAVE_MENU = 0x00,
     SAVE_TEXT_MEMORY_CARD = 0x01,

@@ -416,7 +416,7 @@ u8 *GetMenuText(MenuTextTable table, s32 section, s32 id, MenuTextVariant varian
     if (!ptr) return D_801F7F74;
     ptr = func_801F08AC(ptr, section);
     if (!ptr) return D_801F7F74;
-    ptr = func_801F08AC(ptr, id * 2 + variant);
+    ptr = func_801F08AC(ptr, textSlot(id, variant));
     if (ptr) return ptr;
     return D_801F7F74;
 }

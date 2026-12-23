@@ -8,6 +8,7 @@
 #include "menumain2.h"
 #include "menumain2b.h"
 #include "menucrd.h"
+#include "menucrd2.h"
 #include "memlayout.h"
 #include "numstr.h"
 #include "overlay.h"
@@ -90,7 +91,6 @@ static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 ro
 static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head);
 static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardListPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardSourcePanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
@@ -388,7 +388,7 @@ static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowI
         offsetX = x + 10;
         textX = cfg->windowBackgroundRect.x + offsetX;
         textY = cfg->windowBackgroundRect.y + 7;
-        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[isPreviousCard], 1), 0);
+        formatMessage(format, text, 0, 0, 0, GetCardAttribute((&cfg->itemId)[isPreviousCard], CARD_ATTRIBUTE_LEVEL), 0);
         prim = func_801F0FEC(ot, prim, textX, textY, text, DIALOG_COLOR_WHITE);
     }
     return prim;
@@ -516,7 +516,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
         posX = x + 8;
         posY = y + 0x2C;
         head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(CARD_TEXT_ELEMENTAL), color);
-        value = GetCardAttribute(ctx->selectedCardId, 6);
+        value = GetCardAttribute(ctx->selectedCardId, CARD_ATTRIBUTE_ELEMENT);
         posX = x + 0x11;
         posY = y + 0x3A;
         if (value != 0) {
@@ -530,7 +530,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
             head = func_801F0FEC(ot, head, posX, posY, GetCardMenuLabel(CARD_TEXT_NA), color);
         }
         for (i = 0; i < 4; i++) {
-            value = GetCardAttribute(ctx->selectedCardId, i + 2);
+            value = GetCardAttribute(ctx->selectedCardId, CARD_ATTRIBUTE_RANK_TOP + i);
             if (value < 10) {
                 icon = ICON_BOLD_DIGIT_0 + value;
             } else {
@@ -606,7 +606,7 @@ static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 ro
     if (GetCardCount(card) < 0) {
         nameText = NULL;
     } else {
-        decodeMessage((u8 *)GetCardAttribute(card, 7), name, -1);
+        decodeMessage((u8 *)GetCardAttribute(card, CARD_ATTRIBUTE_SOURCE_TEXT), name, -1);
         nameText = name;
     }
     if (nameText != NULL) {
@@ -683,18 +683,3 @@ void OpenCardMenu(void) {
         UpdateCardMenu(ctx);
     }
 }
-
-/**
- * @brief Look up card data by index and field selector.
- *
- * Uses a0 to index into g_cardStats (8-byte stride) and a1 to select
- * which field to return:
- *   1: Page number (a0 / 11 + 1)
- *   2-6: Byte fields 0-4 from the table entry
- *   7: Card name string pointer, with sub-dispatch based on card type
- *
- * @param a0 Card index
- * @param a1 Field selector (1-7)
- * @return Requested field value, or 0 if a1 is out of range
- */
-INCLUDE_ASM("asm/ovl/menucrd/nonmatchings/menucrd", GetCardAttribute);

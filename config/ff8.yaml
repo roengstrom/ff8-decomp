@@ -254,6 +254,7 @@ binaries:
     target_path: original/bin/menu/menucrd.ovl
     src_path: src/menu/menucrd
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menucrd.txt]
+    section_order: [.text, .rodata, .data, .bss]
   segments:
   - name: menucrd
     type: code
@@ -261,7 +262,9 @@ binaries:
     vram: 0x801E5800
     subsegments:
     - [0x0, c, menucrd]
+    - [0x1340, c, menucrd2]
     - [0x14A8, .rodata, menucrd]
+    - [0x14DC, .rodata, menucrd2]
     - [0x14F8, rodata]
     - [0x1508, .data, menucrd]
     - [0x1520, data]
