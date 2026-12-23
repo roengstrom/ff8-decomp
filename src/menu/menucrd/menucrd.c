@@ -14,6 +14,7 @@
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
 #include "snd_sfx.h"
+#include "ui/display.h"
 #include "ui/icon.h"
 #include "ui/sprite.h"
 #include "ui/text.h"
@@ -81,18 +82,18 @@ static u8 *GetCardHelpText(s32 cardId);
 static void CountOwnedCardsByType(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
 static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
-static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardHelpTextPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
 static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
 static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
-static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2);
-static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
-static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head);
+static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardListPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 s32 GetCardAttribute(s32 card, s32 field);
 static void *DrawCardBacksideSprite(CardMenuContext *, void *, void *, s32, s32);
 static void *DrawCardInfoPanel(CardMenuContext *, void *, void *, s32, s32);
-static void *DrawCardSourceBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
+static void *DrawCardSourcePanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 
 // labelId, index into CardMenuContext.groupCounts
 static CardCountRow g_cardCountRows[] = {
@@ -402,7 +403,7 @@ static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowI
  * @param x Screen x of the box.
  * @param y Screen y of the box.
  */
-static void *DrawCardHelpTextBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+static void *DrawCardHelpTextPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     g_menuDisplayCfg.iconType = ICON_HELP;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = x;
@@ -481,7 +482,7 @@ static void *DrawCardPicture(CardMenuContext *ctx, void *ot, void *head, s32 x, 
     return head;
 }
 
-static void *DrawCardListBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+static void *DrawCardListPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     head = drawIcon(ot, head, ICON_NUM, x + 127, y, g_menuTint[MENU_TINT_NORMAL]);
     g_menuDisplayCfg.iconType = ICON_CARDS;
     g_menuDisplayCfg.iconSubType = 0;
@@ -554,7 +555,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
     return head;
 }
 
-static void *DrawCardCountsBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 color = DIALOG_COLOR_WHITE;
     CardCountRow *entry = g_cardCountRows;
@@ -619,7 +620,7 @@ static void *DrawCardSourceText(void *ot, void *prim, s32 isPreviousCard, s32 ro
     return prim;
 }
 
-static void *DrawCardSourceBox(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
+static void *DrawCardSourcePanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y) {
     g_menuDisplayCfg.iconType = 0;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = x;
@@ -636,39 +637,32 @@ static void *DrawCardSourceBox(CardMenuContext *ctx, void *ot, void *head, s32 x
     return func_801EFBB4(ot, head, DrawCardSourceText);
 }
 
-/**
- * @brief Render the full card detail screen layout.
- *
- * Sets up the rendering context, loads card data, then draws each
- * panel in sequence: the card image area, stat bars, card info
- * dialog, card name dialog, and the summary row. Returns the
- * accumulated render result.
- *
- * @param ctx Card menu state.
- * @param a1 X base position
- * @param a2 Y base position
- * @return Final render chain result
- */
-static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
-    void *result;
-    s32 saved;
-    s32 v1;
+static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head) {
+    void *saved;
+    s32 x;
+    s32 y;
 
     saved = getDisplayListHead();
     func_801F1AFC();
     setMenuBrightness(ctx->intensity);
-    v1 = 0x1E;
-    result = DrawCardInfoPanel(ctx, a1, a2, 0xC0, v1);
-    v1 = 0x6A;
-    result = DrawCardCountsBox(ctx, a1, result, 0xC0, v1);
-    v1 = 0xC0;
-    result = DrawCardSourceBox(ctx, a1, result, 0x18, v1);
-    v1 = 0x6;
-    result = DrawCardHelpTextBox(ctx, a1, result, 0x18, v1);
-    result = DrawCardListBox(ctx, a1, result, 0x1E, 0x1E);
+    x = 192;
+    y = 30;
+    head = DrawCardInfoPanel(ctx, ot, head, x, y);
+    x = 192;
+    y = 106;
+    head = DrawCardCountsPanel(ctx, ot, head, x, y);
+    x = 24;
+    y = 192;
+    head = DrawCardSourcePanel(ctx, ot, head, x, y);
+    x = 24;
+    y = 6;
+    head = DrawCardHelpTextPanel(ctx, ot, head, x, y);
+    x = 30;
+    y = 30;
+    head = DrawCardListPanel(ctx, ot, head, x, y);
     func_801F1B10();
     storeGpuPacket(saved);
-    return result;
+    return head;
 }
 
 /**
@@ -677,7 +671,7 @@ static void *func_801E69AC(CardMenuContext *ctx, void *a1, void *a2) {
  * initializes the first card entry.
  */
 void func_801E6AA8(void) {
-    CardMenuContext *ctx = func_801F179C(UpdateCardMenuAndPictureLoading, func_801E69AC);
+    CardMenuContext *ctx = func_801F179C(UpdateCardMenuAndPictureLoading, DrawCardMenu);
 
     g_currentCardPageImageFile = -1;
     g_requestedCardPageImageFile = -1;
