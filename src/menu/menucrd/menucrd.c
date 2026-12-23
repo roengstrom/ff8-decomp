@@ -35,7 +35,7 @@ typedef struct {
     /* 0x2B */ u8 previousPage;
     /* 0x2C */ s16 previousSelectedCardId;
     /* 0x2E */ s16 selectedCardId; /**< Card under the cursor. */
-    /* 0x30 */ s16 intensity;       /**< Menu color intensity. */
+    /* 0x30 */ s16 menuBrightness; /**< Menu color intensity. */
     /* 0x32 */ u16 groupCounts[5];  /**< Card copies owned per level group (1-5, 6-7, 8-9, 10), then in all. */
     /* 0x3C */ u8 pad3C[2];
     /* 0x3E */ s16 unk3E; // unused? seems to always be 0
@@ -80,8 +80,8 @@ static void RequestCardPictures(s32 page);
 static void SetHandPointerToCardId(s32 isActive, s32 pointAtCardId);
 static u8 *GetCardHelpText(s32 cardId);
 static void CountOwnedCardsByType(CardMenuContext *ctx);
+static void UpdateCardMenuState(CardMenuContext *ctx);
 static void UpdateCardMenu(CardMenuContext *ctx);
-static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx);
 static void *DrawCardHelpTextPanel(CardMenuContext *ctx, void *ot, void *head, s32 x, s32 y);
 static void *DrawCardHelpText(void *ot, void *prim, s32 isPreviousCard, s32 rowInPage, s32 x);
 static void *DrawCardListRow(void *ot, void *prim, s32 page, s32 rowInPage, s32 x);
@@ -216,14 +216,14 @@ static void CountOwnedCardsByType(CardMenuContext *ctx) {
     ctx->groupCounts[4] = total;
 }
 
-static void UpdateCardMenu(CardMenuContext *ctx) {
+static void UpdateCardMenuState(CardMenuContext *ctx) {
     u16 inputRepeat = g_menuDisplayCfg.inputRepeat;
     u16 inputNew = g_menuDisplayCfg.inputNew;
     u16 *step = &ctx->cardMenuState;
 
     switch (ctx->cardMenuState) {
     case CARD_MENU_STATE_START:
-        ctx->intensity = 0;
+        ctx->menuBrightness = 0;
         *step = CARD_MENU_STATE_WAIT_FOR_ASSET_LOAD;
         break;
     case CARD_MENU_STATE_IDLE:
@@ -240,9 +240,9 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         break;
     case CARD_MENU_STATE_FADE_IN:
         ctx->drawCardsFaceDown = 0;
-        ctx->intensity += ONE / 16;
-        if (ctx->intensity >= ONE) {
-            ctx->intensity = ONE;
+        ctx->menuBrightness += ONE / 16;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
             *step = CARD_MENU_STATE_BROWSE;
         }
         SetHandPointerToCardId(1, ctx->selectedCardId);
@@ -353,9 +353,9 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         *step = CARD_MENU_STATE_FADE_OUT;
         // fallthrough
     case CARD_MENU_STATE_FADE_OUT:
-        ctx->intensity -= ONE / 16;
-        if (ctx->intensity <= 0) {
-            ctx->intensity = 0;
+        ctx->menuBrightness -= ONE / 16;
+        if (ctx->menuBrightness <= 0) {
+            ctx->menuBrightness = 0;
             loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
             loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
             *step = CARD_MENU_STATE_CLOSE;
@@ -368,11 +368,11 @@ static void UpdateCardMenu(CardMenuContext *ctx) {
         func_801F0BB0();
         break;
     }
-    func_801F0948(ctx->intensity);
+    func_801F0948(ctx->menuBrightness);
 }
 
-static void UpdateCardMenuAndPictureLoading(CardMenuContext *ctx) {
-    UpdateCardMenu(ctx);
+static void UpdateCardMenu(CardMenuContext *ctx) {
+    UpdateCardMenuState(ctx);
     UpdateCardPictureLoad(ctx);
 }
 
@@ -644,7 +644,7 @@ static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head) {
 
     saved = getDisplayListHead();
     func_801F1AFC();
-    setMenuBrightness(ctx->intensity);
+    setMenuBrightness(ctx->menuBrightness);
     x = 192;
     y = 30;
     head = DrawCardInfoPanel(ctx, ot, head, x, y);
@@ -665,26 +665,22 @@ static void *DrawCardMenu(CardMenuContext *ctx, void *ot, void *head) {
     return head;
 }
 
-/**
- * Initializes the card menu: registers update/render callbacks,
- * clears position state, runs the setup loop, then optionally
- * initializes the first card entry.
- */
-void func_801E6AA8(void) {
-    CardMenuContext *ctx = func_801F179C(UpdateCardMenuAndPictureLoading, DrawCardMenu);
+void OpenCardMenu(void) {
+    CardMenuContext *ctx = func_801F179C(UpdateCardMenu, DrawCardMenu);
 
     g_currentCardPageImageFile = -1;
     g_requestedCardPageImageFile = -1;
-    do {
-    } while (pollCdReadStatus() != 0);
+
+    while (pollCdReadStatus()); // wait until cd reader is not longer busy
+    
     func_801F0948(0);
     if (ctx != NULL) {
         ctx->drawCardsFaceDown = 1;
-        ctx->intensity = 0;
+        ctx->menuBrightness = 0;
         g_currentCardPageImageFile = -1;
         CountOwnedCardsByType(ctx);
         RequestCardPictures(0);
-        UpdateCardMenuAndPictureLoading(ctx);
+        UpdateCardMenu(ctx);
     }
 }
 
