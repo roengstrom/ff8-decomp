@@ -573,7 +573,7 @@ static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32
         posY += 14;
         entry++;
     }
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
