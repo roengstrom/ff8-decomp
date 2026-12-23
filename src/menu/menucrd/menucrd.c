@@ -579,7 +579,7 @@ static void *DrawCardCountsPanel(CardMenuContext *ctx, void *ot, void *head, s32
     cfg->windowBackgroundRect.y = y;
     cfg->windowBackgroundRect.w = 161;
     cfg->windowBackgroundRect.h = 83;
-    return DrawMenuWindow(ot, head, 0x1000, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, head, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
