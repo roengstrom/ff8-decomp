@@ -2148,7 +2148,7 @@ dispatch:
         ClearPocketStationExecFlag();
         WaitForMemoryCardsIdle();
         loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
-        loadOverlayWithTimCallback(0xA, MENU_UNK_801D5000_ADDR);
+        loadOverlayWithTimCallback(0xA, MENU_IMAGE_ADDR2);
         *stepPtr = SAVE_MENU_EXIT;
     case SAVE_MENU_EXIT:
         ctx->brightness -= 0x199;
@@ -3528,7 +3528,7 @@ dispatch:
                 ctx->isPageVisible = 0;
                 ctx->helpText = NULL;
                 ctx->unk4A = 1;
-                loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
+                loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR2);
                 ResetPocketStationCheck();
                 *stepPtr = CHOCOBO_WORLD_STEP_ALREADY_DOWNLOADED;
                 break;
@@ -3649,7 +3649,7 @@ dispatch:
         ctx->unk4A = 1;
         ctx->helpText = text;
         if (D_801EC2F4 != 0) {
-            loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
+            loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR2);
             D_801EC2F4 = 0;
         }
         *stepPtr = CHOCOBO_WORLD_STEP_CHECK_POCKETSTATION;
@@ -4209,7 +4209,7 @@ dispatch:
         }
         break;
     case CHOCOBO_WORLD_STEP_CLOSE_HOW_TO_PLAY:
-        loadSubOverlay(9, MENU_UNK_801D5000_ADDR);
+        loadSubOverlay(9, MENU_IMAGE_ADDR2);
         *stepPtr = CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT_TO_MENU;
     case CHOCOBO_WORLD_STEP_FADE_HOW_TO_PLAY_PAGE_OUT_TO_MENU:
         UpdateChocoboWorldMenuEntries(ctx);
@@ -4227,7 +4227,7 @@ dispatch:
     case CHOCOBO_WORLD_STEP_WAIT_FOR_MENU_PICTURE:
         UpdateChocoboWorldMenuEntries(ctx);
         if (pollCdReadStatus() == 0) {
-            loadTimImage((u8 *)MENU_UNK_801D5000_ADDR);
+            loadTimImage((u8 *)MENU_IMAGE_ADDR2);
             D_801EC2F4 = 0;
             ctx->helpText = GetChocoboWorldHelpText(g_chocoboWorldHowToPlayPageList[ctx->pageCursor]);
             if (ctx->enabledMenuEntries == 8) {
@@ -4254,7 +4254,7 @@ dispatch:
         sndSeqPlayPan7bit(D_801EC2F8, 0, 0x10, 0);
         ClearPocketStationExecFlag();
         if (D_801EC2F4 != 0) {
-            loadOverlayWithTimCallback(9, MENU_UNK_801D5000_ADDR);
+            loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR2);
             D_801EC2F4 = 0;
         }
         *stepPtr = CHOCOBO_WORLD_STEP_FADE_OUT_AND_CLOSE;
@@ -4548,7 +4548,7 @@ static void *DrawChocoboWorldReceivedItemRow(void *ot, void *prim, s32 page, s32
     color = DIALOG_COLOR_WHITE;
     cfg = &g_menuDisplayCfg;
     index = page * 11 + rowInPage;
-    items = (u8 *)cfg->dataPtr;
+    items = cfg->dataPtr;
     if (index >= cfg->itemId) {
         return prim;
     }
@@ -4577,7 +4577,7 @@ static void *DrawChocoboWorldReceivedItemsBox(ChocoboWorldMenuCtx *ctx, void *ot
     cfg->pageStart = ctx->receivedItemsPage;
     cfg->pageEnd = ctx->previousReceivedItemsPage;
     cfg->scrollOffset = ctx->receivedItemsPageSlide;
-    cfg->dataPtr = MENU_LOAD_BUFFER_ADDR + 0x100;
+    cfg->dataPtr = (void *)(MENU_LOAD_BUFFER_ADDR + 0x100);
     cfg->itemId = ctx->receivedItemCount;
     prim = func_801F5EFC(ot, prim, x + 28, y, g_menuTint[MENU_TINT_NORMAL], ctx->receivedItemsPage);
     if (ctx->receivedItemCount >= 12) {

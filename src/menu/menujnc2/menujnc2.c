@@ -3775,7 +3775,7 @@ void *setupMagicListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *callbackP
     g_menuDisplayCfg.pageEnd = 1;
     g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.scrollOffset = ctx->unk34;
-    g_menuDisplayCfg.dataPtr = (s32)&ctx->itemPtr;
+    g_menuDisplayCfg.dataPtr = &ctx->itemPtr;
 
     if (ctx->unk42 == 4) {
         g_menuDisplayCfg.scrollOffset = 0;
@@ -4602,7 +4602,7 @@ void *renderMagicJunctionEntry(void *renderCtx, void *cursorY, s32 col, s32 row,
     slot = col * 4 + row;
     magicId = g_gameState.chars[charIdx].magic[slot].magicId;
     qty = g_gameState.chars[charIdx].magic[slot].quantity;
-    mask = g_menuDisplayCfg.dataPtr;
+    mask = (s32)g_menuDisplayCfg.dataPtr;
     color = 7;
 
     if (magicId != 0 && qty != 0) {
@@ -4655,7 +4655,7 @@ void *renderMagicListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY,
     g_menuDisplayCfg.pageEnd = ctx->unk45;
     g_menuDisplayCfg.scrollOffset = ctx->unk34;
     g_menuDisplayCfg.itemId = ctx->charIdx;
-    g_menuDisplayCfg.dataPtr = ctx->dataPtr2;
+    g_menuDisplayCfg.dataPtr = (void *)ctx->dataPtr2;
 
     if (ctx->discCount >= 5) {
         cursorY = func_801F5F60(renderCtx, cursorY, g_menuTint[MENU_TINT_NORMAL], 3);
@@ -4695,7 +4695,7 @@ void *renderAbilityListEntry(void *ctx, void *cursorY, s32 row, s32 col, s32 pan
     s32 highlight;
     s32 stringX;
 
-    data = (u8 *)g_menuDisplayCfg.dataPtr;
+    data = g_menuDisplayCfg.dataPtr;
     if (data != 0) {
         idx = (row * 11) + col;
         cfgX = g_menuDisplayCfg.windowBackgroundRect.x;
@@ -4803,15 +4803,15 @@ void *renderAbilityListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursor
     type = ctx->unk56;
     switch (type) {
     case 0:
-        cfg->dataPtr = 0;
+        cfg->dataPtr = NULL;
         break;
     case 1:
-        cfg->dataPtr = (s32)D_801EEF10;
+        cfg->dataPtr = D_801EEF10;
         cfg->itemAttr = type;
         cfg->itemId = D_801EEF38;
         break;
     case 2:
-        cfg->dataPtr = (s32)D_801EEF40;
+        cfg->dataPtr = D_801EEF40;
         cfg->itemAttr = type;
         cfg->itemId = D_801EEF9A;
         break;

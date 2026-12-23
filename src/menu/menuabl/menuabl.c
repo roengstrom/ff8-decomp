@@ -618,7 +618,7 @@ void *func_801E3530(void *a0, void *a1, s16 a2, s16 a3) {
  */
 void *func_801E3580(void *ctx, void *state, s32 idx, s32 unk3, s32 yOff) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    u8 **table = (u8 **)cfg->dataPtr;
+    u8 **table = cfg->dataPtr;
     u8  buf[0x80];
     u8 *entry = table[idx];
     void *result = state;
@@ -660,7 +660,7 @@ void *func_801E3630(s32 a0, void *a1, void *a2, s32 a3, s32 stackArg) {
     cfg->pageEnd = 1;
     cfg->windowBackgroundRect.y = stackArg;
     cfg->scrollOffset = ctx->scrollOff;
-    cfg->dataPtr = (s32)ctx->items;
+    cfg->dataPtr = ctx->items;
     return func_801EFBB4(a1, a2, func_801E3580);
 }
 
@@ -746,7 +746,7 @@ void *func_801E381C(s32 a0, void *a1, void *a2, s32 a3, s32 stackArg) {
     cfg->pageStart = ctx->pageStart;
     cfg->pageEnd = ctx->pageEnd;
     cfg->scrollOffset = ctx->scrollOff;
-    cfg->dataPtr = (s32)ctx;
+    cfg->dataPtr = ctx;
 
     if (D_801E3D9C >= 0xC) {
         void *scrollbar = func_801F5F30(a1, a2, a3 + 0x28, stackArg, g_menuTint[MENU_TINT_NORMAL], ctx->pageStart);
@@ -822,7 +822,7 @@ void *func_801E39E0(SoundMenuState *s, void *ot, void *a2, s32 a3, s32 stackArg)
     cfg->pageStart = s->field_38;
     cfg->pageEnd = s->field_39;
     cfg->scrollOffset = s->field_34;
-    cfg->dataPtr = (s32)s;
+    cfg->dataPtr = s;
 
     if (D_801E3DB8 >= 0xC) {
         void *scrollbar = func_801F5F30(ot, a2, a3 + 0x20, stackArg, g_menuTint[MENU_TINT_NORMAL], s->field_38);

@@ -1168,7 +1168,7 @@ static void *func_801E6F60(ShopMenuState *s, void *a1, void *a2, s32 a3, s32 a4)
     g_menuDisplayCfg.pageEnd = 1;
     g_menuDisplayCfg.windowBackgroundRect.y = a4;
     g_menuDisplayCfg.scrollOffset = s->scrollOffset;
-    g_menuDisplayCfg.dataPtr = (s32)&s->itemDesc;
+    g_menuDisplayCfg.dataPtr = &s->itemDesc;
     return func_801EFBB4(a1, a2, func_801E6EB0);
 }
 
@@ -1201,7 +1201,7 @@ static void *func_801E6FD8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
     xBase = cfg->windowBackgroundRect.x + arg4;
     yBase = cfg->windowBackgroundRect.y + arg3 * 13;
 
-    s = (ShopMenuState *)cfg->dataPtr;
+    s = cfg->dataPtr;
     itemId = func_801E5800(s, s->shopAction, shopItemIdx);
 
     if (s->shopAction == SHOP_SELL) {
@@ -1330,7 +1330,7 @@ static void *func_801E7374(ShopMenuState *s, void *arg1, void *arg2, s32 arg3, s
     g_menuDisplayCfg.pageStart = s->pageStart;
     g_menuDisplayCfg.pageEnd = s->pageEnd;
     g_menuDisplayCfg.scrollOffset = s->scrollOffset;
-    g_menuDisplayCfg.dataPtr = (s32)s;
+    g_menuDisplayCfg.dataPtr = s;
 
     if (s->shopAction == SHOP_BUY) {
         arg2 = drawIcon(arg1, arg2, ICON_PRICE, arg3 + 168, arg4, g_menuTint[MENU_TINT_NORMAL]);

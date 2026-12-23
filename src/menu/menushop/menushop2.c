@@ -472,7 +472,7 @@ static void *func_801E8B60(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
     g_menuDisplayCfg.pageEnd = 1;
     g_menuDisplayCfg.windowBackgroundRect.y = a4;
     g_menuDisplayCfg.scrollOffset = s->scrollOffset;
-    g_menuDisplayCfg.dataPtr = (s32)&s->weaponName;
+    g_menuDisplayCfg.dataPtr = &s->weaponName;
     return func_801EFBB4(a1, a2, func_801E8AB0);
 }
 

@@ -2882,7 +2882,7 @@ restart:
     case 45:
         func_801E457C(s->itemId, s->itemSlots, s->primaryListIndex);
         loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
-        loadOverlayWithTimCallback(10, MENU_UNK_801D5000_ADDR);
+        loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
         *statePtr = 46;
         break;
 
@@ -2912,7 +2912,7 @@ restart:
         s->statId = -1;
         s->confirmationOption = -1;
         func_801E4BB4(s);
-        loadOverlayWithTimCallback(12, MENU_UNK_801D5000_ADDR);
+        loadOverlayWithTimCallback(12, MENU_IMAGE_ADDR2);
         *statePtr = 49;
         break;
 
@@ -3748,7 +3748,7 @@ restart:
 
     case 112:
         loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
-        loadOverlayWithTimCallback(10, MENU_UNK_801D5000_ADDR);
+        loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
         *statePtr = 113;
         break;
 
@@ -4846,7 +4846,7 @@ static void func_801E9B98(void) {
     func_801E3E94();
     if (s != NULL) {
         func_801E9AAC(s);
-        loadOverlayWithTimCallback(12, MENU_UNK_801D5000_ADDR);
+        loadOverlayWithTimCallback(12, MENU_IMAGE_ADDR2);
         s->brightness = 0;
         func_801E4EA4(s);
         s->menuColorIntensity = 0;
