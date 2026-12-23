@@ -25,7 +25,6 @@
 
 #define getTableCount(table) (((u16 *)(table))[0])
 
-// Offset of an entry from the start of the table. 0 means the entry is empty.
 #define getTableOffset(table, id) (((u16 *)(table))[(id) + 1])
 
 #define getTableEntry(table, id) ((u8 *)(table) + getTableOffset(table, id))
