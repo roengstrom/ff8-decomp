@@ -1026,7 +1026,81 @@ s32 func_800B5974(s32 modelId, s16 *out1, s16 *out2, s32 arg3) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B5ADC);
+s32 func_800B5ADC(s32 modelId, SVECTOR *out1, s16 *out2, s32 arg3) {
+    SVECTOR *vec;
+    s16 x;
+    s16 y;
+    s16 x2;
+    s32 ret;
+    if (modelId >= 64) {
+        vec = &D_800C5A44[modelId];
+    } else if (modelId == 1) {
+        vec = &D_800C5D44;
+    } else {
+        vec = &D_800C5D4C;
+    }
+    if (vec->pad == 1) {
+        ret = 1;
+        x = (vec->vx >> 1) + arg3;
+        y = (vec->vy >> 1) + arg3;
+        out1[3].vx = -x;
+        out1[0].vx = -x;
+        out1[2].vx = x;
+        out1[1].vx = x;
+        out1[1].vz = y;
+        out1[0].vz = y;
+        out1[3].vz = -y;
+        out1[2].vz = -y;
+    } else if (vec->pad == 2) {
+        ret = 2;
+        x = vec->vx + arg3;
+        y = (vec->vy >> 1) + arg3;
+        out1[3].vx = -x;
+        out1[0].vx = -x;
+        out1[2].vx = -arg3;
+        out1[1].vx = -arg3;
+        out1[1].vz = y;
+        out1[0].vz = y;
+        out1[3].vz = -y;
+        out1[2].vz = -y;
+    } else if (vec->pad == 3) {
+        ret = 3;
+        x = vec->vx >> 1;
+        x2 = arg3 + (x >> 1);
+        x += arg3;
+        y = (vec->vy >> 1) + arg3;
+        out1[0].vx = -x2;
+        out1[3].vx = x2;
+        out1[1].vx = -x;
+        out1[2].vx = x;
+        out1[3].vz = -y;
+        out1[0].vz = -y;
+        out1[2].vz = y;
+        out1[1].vz = y;
+    } else if (vec->pad == 4) {
+        ret = 4;
+        x = (vec->vx >> 1) + arg3;
+        y = (vec->vy >> 1) + arg3;
+        out1[3].vx = -x;
+        out1[0].vx = -x;
+        out1[2].vx = x;
+        out1[1].vx = x;
+        out1[1].vz = y;
+        out1[0].vz = y;
+        out1[3].vz = -y;
+        out1[2].vz = -y;
+    } else {
+        return 0;
+    }
+    out1[3].vy = 0;
+    out1[2].vy = 0;
+    out1[1].vy = 0;
+    out1[0].vy = 0;
+    if (out2 != NULL) {
+        *out2 = vec->vz;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B5C60);
 
