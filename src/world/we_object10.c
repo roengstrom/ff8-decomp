@@ -595,34 +595,34 @@ void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1) {
  * @param t Interpolation factor (s16, fixed-point 12-bit).
  * @param out Output vector (3 x s32). If NULL, no operation.
  */
-void func_800BE4D8(s32 *a, s32 *b, s32 t, s32 *out) {
+void func_800BE4D8(VECTOR *a, VECTOR *b, s16 t, VECTOR *out) {
     s32 diff;
     s32 val;
     s16 frac;
 
-    if (out == 0) {
+    if (out == NULL) {
         return;
     }
 
-    diff = a[0] - b[0];
+    diff = a->vx - b->vx;
     frac = t;
     val = diff * frac;
     if (val < 0) {
         val += 0xFFF;
     }
-    out[0] = b[0] + (val >> 12);
+    out->vx = b->vx + (val >> 12);
 
-    val = (a[1] - b[1]) * frac;
+    val = (a->vy - b->vy) * frac;
     if (val < 0) {
         val += 0xFFF;
     }
-    out[1] = b[1] + (val >> 12);
+    out->vy = b->vy + (val >> 12);
 
-    val = (a[2] - b[2]) * frac;
+    val = (a->vz - b->vz) * frac;
     if (val < 0) {
         val += 0xFFF;
     }
-    out[2] = b[2] + (val >> 12);
+    out->vz = b->vz + (val >> 12);
 }
 
 

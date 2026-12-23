@@ -2,6 +2,7 @@
 #include "world.h"
 #include "world/we_object5.h"
 #include "world/we_object6.h"
+#include "world/we_object7.h"
 #include "world/we_object3.h"
 #include "battle.h"
 #include "psxsdk/libgpu.h"
@@ -696,7 +697,7 @@ void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 
 
     if (mode == 0 && D_800C9878 != 0) {
         func_800B5C60(D_800C9878, D_800C987C, &mh->matrix, &oa->angles,
-                      D_800C97F8, (u8 *)&D_800D2390,
+                      D_800C97F8, &D_800D2390,
                       D_800D23D8.header[0] == 4 ? &D_800DD6A8[1]
                                                               : &D_800DD6A8[0]);
         D_800C987C++;
@@ -779,7 +780,7 @@ void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 
  *  -# Calls @c func_800ACC68 to compose the final rotation matrix.
  *  -# Each non-null output pointer receives a copy of the corresponding
  *     piece: @p outMat ← matrix, @p outAngles ← (pitch,yaw,0),
- *     @p outOffset ← (0,0,-distFull), @p outRotBuf ← @c rotBuf[0].
+ *     @p outOffset ← (0,0,-distFull), @p outRot ← @c rotBuf[0].
  *
  * @param posA       World position A (delta source).
  * @param posB       World position B (delta target; also fed to @c worldPosToCell).
@@ -787,11 +788,11 @@ void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 
  * @param outMat     Optional 32-byte rotation matrix output.
  * @param outAngles  Optional 8-byte SVECTOR output ← (pitch, yaw, 0).
  * @param outOffset  Optional 8-byte SVECTOR output ← (0, 0, -distFull).
- * @param outRotBuf  Optional 8-byte SVECTOR output ← biased @c rotBuf[0].
+ * @param outRot     Optional 8-byte SVECTOR output ← biased @c rotBuf[0].
  */
 void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg,
                    MATRIX *outMat, SVECTOR *outAngles, SVECTOR *outOffset,
-                   SVECTOR *outRotBuf) {
+                   SVECTOR *outRot) {
     SVECTOR delta;
     SVECTOR offset;
     SVECTOR angles;
@@ -844,7 +845,7 @@ void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg,
     if (outMat   ) *outMat    = m;
     if (outAngles) *outAngles = angles;
     if (outOffset) *outOffset = offset;
-    if (outRotBuf) *outRotBuf = rotBuf[0];
+    if (outRot) *outRot = rotBuf[0];
 }
 
 /**

@@ -65,6 +65,7 @@ extern s32 func_8009D864(s32 idx);
 extern void func_8009D954(void);
 extern s32 func_8009D9C8(s32 idx);
 extern Entry12 *func_8009DA54(u8 key);
+extern void func_8009F6EC(void);
 extern void func_8009FE80(SVECTOR *a0, MATRIX *a1);
 extern void func_8009FEBC(s32 unused, SVECTOR *vec);
 extern s32 func_8009FF0C(s32 vehicleId, s32 mode);
