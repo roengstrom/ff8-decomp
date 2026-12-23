@@ -28,7 +28,7 @@ extern VECTOR D_800DCB38;
 extern VECTOR D_800DD670;
 
 static void func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
-static s32 func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
+static void func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
 static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *recs);
 static void func_800B76F8(void);
 static s32 func_800B7C70(void);
@@ -1260,7 +1260,95 @@ static void func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B63C0);
+static void func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs) {
+    SVECTOR svecBuf1;
+    SVECTOR svecBuf2;
+    SVECTOR svecBuf3;
+    MATRIX matBuf;
+    VECTOR vecBuf1;
+    VECTOR vecBuf2;
+    TrackEntry* te1;
+    TrackEntry* te2;
+    TrackEntry* te3;
+    s32 offset;
+    u8 ofsMinus12;
+    offset = node->unk03;
+    if (offset == 5) {
+        arg0->vx = node->unk14;
+        arg0->vy = node->unk18;
+        arg0->vz = node->unk1C;
+        return;
+    }
+    if (offset == 6) {
+        svecBuf2.vx = D_800DCB18.vx - D_800DCB08.vx;
+        svecBuf2.vy = D_800DCB18.vy - D_800DCB08.vy;
+        svecBuf2.vz = D_800DCB18.vz - D_800DCB08.vz;
+        svecBuf1.vx = node->unk14;
+        svecBuf1.vy = node->unk18;
+        svecBuf1.vz = node->unk1C;
+        RotMatrix(&svecBuf1, &matBuf);
+        SetRotMatrix(&matBuf);
+        matBuf.t[2] = 0;
+        matBuf.t[1] = 0;
+        matBuf.t[0] = 0;
+        SetTransMatrix(&matBuf);
+        gte_ldv0(&svecBuf2);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&vecBuf1);
+        func_800B6034(&vecBuf2, node, recs);
+        arg0->vx = vecBuf2.vx + vecBuf1.vx;
+        arg0->vy = vecBuf2.vy + vecBuf1.vy;
+        arg0->vz = vecBuf2.vz + vecBuf1.vz;
+        return;
+    }
+    if ((u8)node->unk03 >= 5) {
+        ofsMinus12 = node->unk03 - 12;
+        if (ofsMinus12 < 5) {
+            offset -= 12;
+        } else {
+            offset -= 7;
+        }
+    }
+    svecBuf2.vx = node->unk14;
+    svecBuf2.vy = node->unk18;
+    svecBuf2.vz = node->unk1C;
+    if (recs->flag1E == 1) {
+        te2 = recs->entries;
+        te1 = recs->entries + recs->count - 1;
+        te3 = recs->entries + offset;
+    } else {
+        te2 = recs->entries + recs->count - 1;
+        te1 = recs->entries;
+        te3 = recs->entries + recs->count - offset - 1;
+    }
+    if ((u8)node->unk03 < 5) {
+        svecBuf3.vx = te1->pos.vx - te2->pos.vx;
+        svecBuf3.vy = te1->pos.vy - te2->pos.vy;
+        svecBuf3.vz = te1->pos.vz - te2->pos.vz;
+        svecBuf3.vy = 0;
+        func_800BE578(&svecBuf3, &svecBuf1);
+        RotMatrix(&svecBuf1, &matBuf);
+        SetRotMatrix(&matBuf);
+        matBuf.t[2] = 0;
+        matBuf.t[1] = 0;
+        matBuf.t[0] = 0;
+        SetTransMatrix(&matBuf);
+        gte_ldv0(&svecBuf2);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&vecBuf1);
+    } else {
+        vecBuf1.vx = svecBuf2.vx;
+        vecBuf1.vy = svecBuf2.vy;
+        vecBuf1.vz = svecBuf2.vz;
+    }
+    arg0->vx = te3->pos.vx + vecBuf1.vx;
+    arg0->vy = te3->pos.vy + vecBuf1.vy;
+    arg0->vz = te3->pos.vz + vecBuf1.vz;
+    ofsMinus12 = node->unk03 - 12;
+    if (ofsMinus12 < 5) {
+        arg0->vy = svecBuf2.vy;
+    }
+}
 
 /**
  * @brief Walk a sorted @c KeyframeNode list to find the entry matching
