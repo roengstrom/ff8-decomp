@@ -63,7 +63,6 @@ extern ImageCoord    D_800C5388[];
 extern ImageCoord    D_800C5378[];
 extern RECT          D_800D32F0;
 
-extern void func_800A40C0(void);
 extern s32 func_800A629C(WorldObject *target);
 
 /* Resolve the world block for a cell key (NULL if none). */

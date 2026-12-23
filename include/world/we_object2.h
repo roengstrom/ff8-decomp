@@ -58,7 +58,6 @@ extern void func_8009D3F4(void);
 extern void func_8009D44C(s32 marker);
 extern void setupWorldRender(void);
 extern u8 collectActiveKeyEntries(DVECTOR *out);
-extern s32 pickAudioTransition(s32 vehicleId, s32 cmd);
 extern void func_8009D630(void);
 extern void func_8009D688(s16 x, s16 y, DVECTOR *coords);
 extern void func_8009D760(DVECTOR *s);
@@ -92,7 +91,7 @@ extern s32  getAngleDelta(s32 a, s32 b);
 
 extern void func_8009CDC4(s32 a, s8 b);
 extern s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit, s32 *outTable, s32 *outSpan);
-extern s32 pickAudioTransition(s32 mapId, s32 cmd);
+extern s32 pickAudioTransition(s32 vehicleId, s32 cmd);
 extern void func_8009DB88(ST_D_800C9758 *p);
 extern void func_8009E5C8(VECTOR *camPosition, ST_D_800C9758 *arg1, SVECTOR *camScratch, WorldXform *worldXform);
 
