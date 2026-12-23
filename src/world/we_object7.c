@@ -17,10 +17,19 @@
 extern SVECTOR D_800C5A44[];
 extern SVECTOR D_800C5D44;
 extern SVECTOR D_800C5D4C;
+extern KeyframeNode *D_800C5D58;
 extern s32 D_800DCAD8;
 extern VECTOR D_800DCAE8;
 extern u32 D_800DCAF8;
+extern VECTOR D_800DCB08;
+extern VECTOR D_800DCB18;
+extern VECTOR D_800DCB28;
+extern VECTOR D_800DCB38;
+extern VECTOR D_800DD670;
 
+static s32 func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
+static s32 func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
+static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *recs);
 static void func_800B76F8(void);
 static s32 func_800B7C70(void);
 static s32 func_800B816C(void);
@@ -1102,7 +1111,66 @@ s32 func_800B5ADC(s32 modelId, SVECTOR *out1, s16 *out2, s32 arg3) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B5C60);
+void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAngles,
+                   SVECTOR *outVec, WorldXform *xform, ActorRecord *recs) {
+    VECTOR vecBuf1;
+    MATRIX matBuf;
+    SVECTOR vecBuf2;
+    SVECTOR vecBuf3;
+    SVECTOR vecBuf4;
+    VECTOR vecBuf5;
+    s16 val1;
+    KeyframeNode *node2;
+    s32 tileId;
+
+    node2 = func_800B674C(node, count, &val1, recs);
+    if (count == 0 || D_800C5D58 != node2) {
+        func_800ACA70(&D_800DCB28, outMat);
+        func_800ACBD0(&D_800DCB38, outVec);
+        if (count == 0) {
+            D_800DCB08 = D_800DCB28;
+            D_800DCB18 = D_800DCB38;
+        }
+    }
+    tileId = func_800A5DC8(g_playerPosition.vx, g_playerPosition.vy);
+
+    func_800B6034(&vecBuf1, node2, recs);
+    if (node2->unk04 == 1) {
+        func_800B6034(&vecBuf5, node2 + 1, recs);
+        func_800BE4D8(&vecBuf5, &vecBuf1, val1, &D_800DD670);
+    } else if (node2->unk04 == 2) {
+        D_800DD670 = vecBuf1;
+    } else if (node2->unk04 == 3) {
+        func_800BE4D8(&vecBuf1, &D_800DCB28, val1, &D_800DD670);
+    }
+
+    func_800B63C0(&vecBuf1, node2, recs);
+    if (node2->unk04 == 1) {
+        func_800B63C0(&vecBuf5, node2 + 1, recs);
+        func_800BE4D8(&vecBuf5, &vecBuf1, val1, &D_800DD658);
+    } else if (node2->unk04 == 2) {
+        D_800DD658 = vecBuf1;
+    } else if (node2->unk04 == 3) {
+        func_800BE4D8(&vecBuf1, &D_800DCB38, val1, &D_800DD658);
+    }
+
+    func_800AC778(&D_800DD670, &D_800DD658, tileId, &matBuf, &vecBuf2, &vecBuf3, &vecBuf4);
+    if (outMat != NULL) {
+        *outMat = matBuf;
+    }
+    if (outAngles != NULL) {
+        *outAngles = vecBuf2;
+    }
+    if (xform != NULL) {
+        xform->head = vecBuf3;
+    }
+    if (outVec != NULL) {
+        *outVec = vecBuf4;
+    }
+    D_800C5D58 = node2;
+    D_800DCB08 = D_800DD670;
+    D_800DCB18 = D_800DD658;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B6034);
 

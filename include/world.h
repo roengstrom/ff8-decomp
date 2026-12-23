@@ -410,7 +410,9 @@ typedef struct {
  */
 typedef struct {
     /* 0x00 */ s16 time;
-    /* 0x02 */ u8 pad02[0x1E];
+    /* 0x02 */ u8 pad02[2];
+    /* 0x04 */ s8 unk04;
+    /* 0x05 */ u8 pad05[0x1B];
 } KeyframeNode;                      /* 0x20 bytes */
 
 extern ActorRecord D_800DD6A8[2];

@@ -52,11 +52,13 @@ extern void func_800ABC98(void);
 /* Rotates four corner offsets into place and projects them; @c outSXY takes
  * the four packed screen points and @c outOTZ their average depth. */
 extern void func_800ABEF0(SVECTOR *src, SVECTOR *rot, SVECTOR *trans,
-                          DVECTOR *outSXY, u32 *outOTZ);                   
+                          DVECTOR *outSXY, u32 *outOTZ);
 extern void func_800ABD54(void);
 extern void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 mode);
-extern void func_800B5C60(s32 ctx, s16 count, MATRIX *outMat, SVECTOR *outAngles,
-                          SVECTOR *rotBuf, u8 *xform, ActorRecord *recs);
+extern void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg, MATRIX *outMat,
+                          SVECTOR *outAngles, SVECTOR *outOffset, SVECTOR *outRot);
+extern void func_800ACA70(VECTOR *out, MATRIX *input);
+extern void func_800ACBD0(VECTOR *out, SVECTOR *in);
 
 /* Depth-cue a CVECTOR run into BGR555 halfwords (see the definition for the
    per-pixel blend and the STP-bit packing). */

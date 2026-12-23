@@ -35,6 +35,7 @@ extern s32 func_800BDA08(void);
 extern s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2);
 extern void func_800BE284(SlotEntry *arg0);
 extern void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1);
+extern void func_800BE4D8(VECTOR *a, VECTOR *b, s16 t, VECTOR *out);
 extern s32 func_800BE5F8(Record *rec);
 extern void func_800BE69C(ActorRecord *group);
 extern s32 func_800BE720(ActorRecord *arg0);

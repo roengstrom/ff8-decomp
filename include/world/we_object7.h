@@ -17,6 +17,8 @@ extern void func_800B438C(Slot *slot, s32 mode);
 extern s32 func_800B454C(s32 modelId, s32 arg1);
 extern void func_800B4AA0(void);
 extern void func_800B56A0(void);
+extern void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAngles,
+                          SVECTOR *outVec, WorldXform *xform, ActorRecord *recs);
 extern void func_800B6968(u32 vehicleId, VECTOR *);
 extern void func_800B7240(s8 v);
 extern void func_800B7530(ActorRecord *rec);
