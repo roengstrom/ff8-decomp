@@ -18,6 +18,11 @@ extern s32 D_800DCAD8;
 extern VECTOR D_800DCAE8;
 extern u32 D_800DCAF8;
 
+static void func_800B76F8(void);
+static s32 func_800B7C70(void);
+static s32 func_800B816C(void);
+static s32 func_800B8230(void);
+
 s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
     SVECTOR vecBuf1;
     VECTOR vecBuf2;
@@ -901,7 +906,63 @@ void func_800B4AA0(void) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B56A0);
+void func_800B56A0(void) {
+    func_800BD180();
+    if (D_800D23D8.header[0] == 5) {
+        if (func_800B7C70() == 0) {
+            return;
+        }
+        g_currentVehicle = D_800DCAF8;
+        func_800A40C0();
+        D_800C4D3C = ((u8 *)&D_800D226C->unk6C)[0];
+        g_playerPosition.vx = D_800DCAE8.vx;
+        g_playerPosition.vy = -D_800DCAE8.vz;
+        g_playerPosition.vz = D_800DCAE8.vy;
+        worldPosToCell(&D_800DCAE8, D_800C9770);
+        func_800B18B8(&D_800D23D8, &g_playerPosition, D_800C9770);
+    } else if (D_800D23D8.header[0] == 6) {
+        func_800B76F8();
+        return;
+    } else if (D_800D23D8.header[0] == 7) {
+        if (func_800B816C() == 0) {
+            return;
+        }
+        g_currentVehicle = D_800DCAF8;
+        func_800A40C0();
+        g_playerPosition.vx = D_800DCAE8.vx;
+        g_playerPosition.vy = -D_800DCAE8.vz;
+        g_playerPosition.vz = D_800DCAE8.vy;
+        worldPosToCell(&D_800DCAE8, D_800C9770);
+        func_800B18B8(&D_800D23D8, &g_playerPosition, D_800C9770);
+    } else if (D_800D23D8.header[0] == 8) {
+        if (func_800B8230() == 0) {
+            return;
+        }
+        g_currentVehicle = D_800DCAF8;
+        if (g_currentVehicle == VEHICLE_RAGNAROK) {
+            D_800C4D2C = 0x80000000;
+            D_800C9770[1] = D_800DBFB8[D_800C5C24].vec;
+            D_800D23D8.header[0] = 6;
+            D_800C4D88 = pickAudioTransition(VEHICLE_RAGNAROK, D_800D23D8.unk6A);
+            if (D_800C4D88 >= 0) {
+                sndCmdC1(0, 30, 0);
+            }
+        } else if ((g_currentVehicle >= 32 && g_currentVehicle <= 40) || g_currentVehicle == 132) {
+            D_800C4D44 = 32;
+            D_800C9770[1] = D_800DBFB8[D_800C5C28].vec;
+        }
+        D_800C4D3C = 0;
+        func_800A40C0();
+        g_playerPosition.vx = D_800DCAE8.vx;
+        g_playerPosition.vy = -D_800DCAE8.vz;
+        g_playerPosition.vz = D_800DCAE8.vy;
+        worldPosToCell(&D_800DCAE8, D_800C9770);
+        func_800B18B8(&D_800D23D8, &g_playerPosition, D_800C9770);
+    } else {
+        func_8009F6EC();
+        return;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B5974);
 
