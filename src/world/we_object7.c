@@ -1366,7 +1366,7 @@ static void func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs) {
     }
 }
 
-KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *actor) {
+static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *actor) {
     u8 val1;
     s32 val2;
     s32 val3;
@@ -1862,7 +1862,7 @@ static void func_800B76F8(void) {
     SetGeomScreen(D_800C9730);
 }
 
-s32 func_800B7C70(void) {
+static s32 func_800B7C70(void) {
     SVECTOR svec;
     SlotEntry* se;
     s32 val1;
@@ -1933,7 +1933,29 @@ s32 func_800B7C70(void) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B816C);
+static s32 func_800B816C(void) {
+    s32 ret = 0;
+    if (D_800C4D2C < 0) {
+        D_800C4D2C = 4;
+        D_800DCB48 = 0;
+        D_800C4D40 = 0;
+        D_800C4D44 = 16;
+        D_800C5C04 = 4;
+        D_800C4D2C = 0;
+        D_800C4D58 = 0;
+    }
+    D_800C4D58 += 12;
+    D_800C4D58 = CLAMP(D_800C4D58, 0, 799);
+    D_800DCB48++;
+    if (D_800DCB48 >= 64) {
+        ret = 1;
+        D_800C4D2C = 0;
+        D_800D23D8.header[0] = 0;
+        D_800C5C04 = 0;
+        D_800C4D58 = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B8230);
 
