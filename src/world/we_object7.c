@@ -1651,7 +1651,50 @@ void func_800B7178(void) {
     D_800C4DC8 = 0;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B7240);
+void func_800B7240(s32 idx) {
+    s32 *base;
+    s32 count;
+    s32 *entries;
+    u32 val;
+    D_800C987C = 0;
+    D_800C9878 = NULL;
+    val = D_800D23D8.header[0] - 1;
+    if (val < 2) {
+        base = D_800C976C;
+        entries = (void *)base + base[idx];
+        count = 0;
+        while (entries[count] != 0) {
+            count++;
+        }
+    } else {
+        val = D_800D23D8.header[0] - 3;
+        if (val) { val++; val--; } // match hack
+        val = (u8)val;
+        if (val < 2) {
+            base = D_800C976C;
+            if (idx == 64) {
+                idx = 0;
+            } else if (idx == 65) {
+                idx = 14;
+            } else if (idx == 66) {
+                idx = 1;
+            } else if (idx == 67) {
+                idx = 15;
+            }
+            entries = (void *)base + base[idx];
+            count = 0;
+            while (entries[count] != 0) {
+                count++;
+            }
+        } else {
+            return;
+        }
+    }
+    if (count != 0) {
+        s32 idx2 = func_8009CC3C() % count;
+        D_800C9878 = (void *)base + entries[idx2];
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B73A4);
 
