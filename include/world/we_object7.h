@@ -19,7 +19,7 @@ extern void func_800B4AA0(void);
 extern void func_800B56A0(void);
 extern void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAngles,
                           SVECTOR *outVec, WorldXform *xform, ActorRecord *recs);
-extern void func_800B6968(u32 vehicleId, VECTOR *);
+extern void func_800B6968(u32 vehicleId, SlotEntry *se);
 extern void func_800B7240(s8 v);
 extern void func_800B7530(ActorRecord *rec);
 extern void func_800B73A4(ActorRecord *rec);

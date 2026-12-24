@@ -27,6 +27,13 @@ extern VECTOR D_800DCB28;
 extern VECTOR D_800DCB38;
 extern VECTOR D_800DD670;
 
+static const VECTOR D_80098760 = {
+    .vx = 3072,
+    .vy = 3072,
+    .vz = 3072,
+    .pad = 0
+};
+
 static void func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
 static void func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
 static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *actor);
@@ -1412,7 +1419,165 @@ KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorReco
     return node;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B6968);
+void func_800B6968(u32 vehicleId, SlotEntry *se) {
+    SVECTOR svecsBuf1[4];
+    SVECTOR svecsBuf2[4];
+    SVECTOR svecBuf1;
+    SVECTOR svecBuf2;
+    Vec3 vec3Buf[4];
+    MATRIX matBuf;
+    SVECTOR svecBuf3;
+    SVECTOR svecBuf4;
+    VECTOR vecBuf1;
+    s16 uBase;
+    s16 clutBase;
+    POLY_FT4 *poly;
+    s32 seDiff;
+    s32 primIdx;
+    s32 i;
+    s32 j;
+    s16 vyOffset;
+    s8 modelId2;
+    u32 vehicleId2;
+    s32 u;
+    s32 v;
+    s32 w;
+    s32 h;
+
+    uBase = 0;
+    clutBase = 0;
+    poly = D_800C9720->ft4.base;
+    seDiff = se - D_800DBFB8;
+    if (poly >= D_800C9720->ft4.end - 3) {
+        return;
+    }
+    if (vehicleId - 32 < 9 || vehicleId == 132) {
+        uBase = 4;
+        clutBase = 16;
+    }
+    if (func_800B5ADC(se->modelId, svecsBuf1, NULL, 0) != 0) {
+        svecBuf3 = se->vec;
+        svecBuf4 = se->unk1C;
+        modelId2 = se->modelId;
+        vehicleId2 = ConvertModelIdToVehicleId(modelId2);
+        if (vehicleId2 < 10 || vehicleId2 == 128 || modelId2 == 2 || modelId2 == 3) {
+            vyOffset = -ONE / 2;
+        } else if (vehicleId2 - 32 < 9 || vehicleId2 == 132) {
+            vyOffset = -ONE / 4;
+        } else if (vehicleId2 == VEHICLE_RAGNAROK) {
+            vyOffset = ONE / 2;
+        } else if (vehicleId2 == VEHICLE_BALAMB_GARDEN || modelId2 == 79) {
+            vyOffset = ONE / 4;
+        } else if (modelId2 == 80) {
+            vyOffset = ONE / 2;
+            if (vyOffset) { vyOffset++; vyOffset--; } // dead code
+        } else {
+            vyOffset = 0;
+        }
+        svecBuf3.vz = 0;
+        svecBuf3.vx = 0;
+        svecBuf3.vy += vyOffset;
+        RotMatrix(&svecBuf3, &matBuf);
+        if (se->modelId == 64 && se->position.vy >= 65) {
+            vecBuf1 = D_80098760;
+            ScaleMatrix(&matBuf, &vecBuf1);
+        }
+        gte_SetRotMatrix(&matBuf);
+        matBuf.t[0] = svecBuf4.vx;
+        if (
+            (g_currentVehicle == VEHICLE_RAGNAROK && D_800C5C24 == seDiff)
+            || (g_currentVehicle == VEHICLE_BALAMB_GARDEN && D_800C5C2C == seDiff)
+            || (g_currentVehicle == VEHICLE_CHOCOBO && D_800C5C18 == seDiff)
+            || ((g_currentVehicle < 10 || g_currentVehicle == 128) && D_800C5C18 == seDiff)
+            || ((g_currentVehicle - 32 < 9 || g_currentVehicle == 132) && D_800C5C28 == seDiff)
+        ) {
+            matBuf.t[1] = D_800C97F4;
+        } else {
+            matBuf.t[1] = svecBuf4.vy;
+        }
+        matBuf.t[2] = svecBuf4.vz;
+        gte_SetTransMatrix(&matBuf);
+        for (i = 0; i < 4; i++) {
+            gte_ldv0(&svecsBuf1[i]);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stsv(&svecsBuf2[i]);
+        }
+        svecBuf1.vx = (svecsBuf2[1].vx + svecsBuf2[0].vx) >> 1;
+        svecBuf1.vy = (svecsBuf2[1].vy + svecsBuf2[0].vy) >> 1;
+        svecBuf1.vz = (svecsBuf2[1].vz + svecsBuf2[0].vz) >> 1;
+        svecBuf2.vx = (svecsBuf2[2].vx + svecsBuf2[3].vx) >> 1;
+        svecBuf2.vy = (svecsBuf2[2].vy + svecsBuf2[3].vy) >> 1;
+        svecBuf2.vz = (svecsBuf2[2].vz + svecsBuf2[3].vz) >> 1;
+        gte_SetRotMatrix(&D_800C9838);
+        gte_SetTransMatrix(&D_800C9838);
+        gte_ldv3c(&svecsBuf2[0]);
+        gte_rtpt();
+        gte_stsxy3c(&vec3Buf[0]);
+        gte_stsz3c(&vec3Buf[2]);
+        gte_ldv3c(&svecsBuf2[3]);
+        gte_rtpt();
+        gte_stsxy3c(&vec3Buf[1]);
+        gte_stsz3c(&vec3Buf[3]);
+        for (j = 0; j < 2; poly++, j++) {
+            setPolyFT4(poly);
+            setSemiTrans(poly, 1);
+            setRGB0(poly, 128, 128, 128);
+            u = ((uBase + 880) % 64) * 4;
+            w = 15;
+            v = 112 + j * 8;
+            h = 7;
+            poly->u2 = u;
+            poly->u0 = u;
+            poly->u3 = u + w;
+            poly->u1 = u + w;
+            poly->v1 = v;
+            poly->v0 = v;
+            poly->v3 = v + h;
+            poly->v2 = v + h;
+            setTPage(poly, 0, 2, 832, 0);
+            setClut(poly, clutBase + 880, 224);
+            if (j == 0) {
+                setPolyXY0(poly, vec3Buf[0].y);
+                setPolyXY1(poly, vec3Buf[0].z);
+                setPolyXY2(poly, vec3Buf[1].y);
+                setPolyXY3(poly, vec3Buf[1].z);
+                if (vec3Buf[2].y < vec3Buf[2].z) {
+                    primIdx = vec3Buf[3].y;
+                    if (vec3Buf[2].y < vec3Buf[3].y) {
+                        primIdx = vec3Buf[2].y;
+                    }
+                } else {
+                    primIdx = vec3Buf[3].y;
+                    if (vec3Buf[2].z < vec3Buf[3].y) {
+                        primIdx = vec3Buf[2].z;
+                    }
+                }
+            } else {
+                setPolyXY0(poly, vec3Buf[1].y);
+                setPolyXY1(poly, vec3Buf[1].z);
+                setPolyXY2(poly, vec3Buf[0].x);
+                setPolyXY3(poly, vec3Buf[1].x);
+                if (vec3Buf[3].y < vec3Buf[3].z) {
+                    primIdx = vec3Buf[2].x;
+                    if (vec3Buf[3].y < vec3Buf[2].x) {
+                        primIdx = vec3Buf[3].y;
+                    }
+                } else {
+                    primIdx = vec3Buf[2].x;
+                    if (vec3Buf[3].z < vec3Buf[2].x) {
+                        primIdx = vec3Buf[3].z;
+                    }
+                }
+            }
+            primIdx >>= 2;
+            if (primIdx >= 0x2000U) {
+                break;
+            }
+            addPrim(&D_800D244C->primList[primIdx >> 1], poly);
+        }
+    }
+    D_800C9720->ft4.base = poly;
+}
 
 /**
  * @brief Compute a layout offset for an actor based on a 1..4 step counter.
