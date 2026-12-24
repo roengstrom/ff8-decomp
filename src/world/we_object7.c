@@ -29,7 +29,7 @@ extern VECTOR D_800DD670;
 
 static void func_800B6034(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
 static void func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs);
-static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *recs);
+static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *actor);
 static void func_800B76F8(void);
 static s32 func_800B7C70(void);
 static s32 func_800B816C(void);
@@ -1350,33 +1350,67 @@ static void func_800B63C0(VECTOR *arg0, KeyframeNode *node, ActorRecord *recs) {
     }
 }
 
-/**
- * @brief Walk a sorted @c KeyframeNode list to find the entry matching
- * an actor's current phase, optionally writing an interpolation factor.
- *
- * Reads the actor's mode byte from @c D_800D23D8 and, combined with
- * @c unk03 / @c unk1F / @c flag1E, decides whether to:
- * - skip past leading @c -2 / @c -1 sentinels (modes 0 / 2);
- * - search forward for the first keyframe with @c time @>= @p cached
- *   and write a 0x1000-scaled interpolation factor to @p out (modes -1 / 1).
- *
- * When the matching entry is a @c -2 sentinel, decrements the next
- * entry's u16 time into @c D_800C987C.
- *
- * @param list   Keyframe list head (stride 0x20).
- * @param cached Current time / progress value to interpolate against.
- * @param out    Optional output for the 0..0x1000 interpolation factor.
- * @param actor  Actor record (used to look up the mode byte).
- * @return The list pointer advanced past the matched/inserted-at node.
- *
- * @note 93.30% match in permuter scratch at @c permuter/func_800B674C/base.c.
- * Key trick (found by permuter): declare @c clamped as @c u32 (not @c s16)
- * for the final interpolation factor — produces the right register
- * allocation for the post-clamp store sequence. Remaining gap is gcc 2.8.0
- * register-allocation differences in the dir dispatch and search loop
- * (@c addiu @c -1 vs @c addu @c t1, and v0/v1 swap in the loop body).
- */
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B674C);
+KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, ActorRecord *actor) {
+    u8 val1;
+    s32 val2;
+    s32 val3;
+    s32 val4;
+    s16 prev;
+    val1 = D_800D23D8.unk2[actor - D_800DD6A8];
+    val2 = -1;
+    if (val1 == 0xFF) {
+        val3 = val2;
+    } else {
+        if (val1 == 0) {
+            if (actor->unk03 == 1 || actor->unk03 == 2) {
+                if (actor->unk1F == 1) {
+                    val2 = 0;
+                } else if (actor->flag1E == val2) {
+                    if (actor->unk1F == 0) {
+                        val2 = 1;
+                    }
+                }
+            }
+        } else if (val1 == 1) {
+            if (actor->unk03 == 1 || actor->unk03 == 2) {
+                if (actor->unk1F == 1) {
+                    val2 = 2;
+                }
+            }
+        }
+        val3 = val2;
+    }
+    val4 = val3;
+    if (val4 >= 0 && val4 != 1) {
+        while (node->time != -1 && node->time != -2) {
+            node++;
+        }
+        if (outVal != NULL) {
+            *outVal = ONE;
+        }
+        if (node->time == -2) {
+            D_800C987C = node[1].time - 1;
+        }
+    } else {
+        prev = 0;
+        while (node->time != -1) {
+            if (node->time != -2 && arg1 - node->time <= 0) {
+                break;
+            }
+            prev = node->time;
+            node++;
+        }
+        if (outVal != NULL) {
+            if (node->time == -1) {
+                *outVal = ONE;
+            } else {
+                *outVal = ((arg1 - prev) << 12) / (node->time - prev);
+                *outVal = CLAMP(*outVal, 0, ONE);
+            }
+        }
+    }
+    return node;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B6968);
 
