@@ -1697,7 +1697,42 @@ void func_800B7240(s32 idx) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B73A4);
+void func_800B73A4(ActorRecord *rec) {
+    SVECTOR svecBuf;
+    VECTOR vecBuf;
+    VECTOR *vecs;
+    TrackEntry *entry;
+    s8 offset;
+    s32 i;
+    s32 idx1;
+    s32 idx2;
+    s32 sqrt;
+    vecs = rec->unk0C;
+    offset = rec->flag1E;
+    entry = rec->entries;
+    for (i = 0; i < rec->count; i++, entry++) {
+        if (offset == 1) {
+            idx1 = entry->prevHalf;
+        } else {
+            idx1 = 1;
+            idx1 = rec->unk01 - (entry->prevHalf + idx1);
+        }
+        idx2 = idx1 + offset;
+        svecBuf.vx = vecs[idx2].vx - vecs[idx1].vx;
+        svecBuf.vy = vecs[idx2].vy - vecs[idx1].vy;
+        svecBuf.vz = vecs[idx2].vz - vecs[idx1].vz;
+        gte_ldsv(&svecBuf);
+        gte_SQR(0);
+        gte_stlvnl(&vecBuf);
+        sqrt = SquareRoot0(vecBuf.vx + vecBuf.vy + vecBuf.vz);
+        entry->currWord = sqrt - entry->prevWord;
+        entry->prevWord = entry->currWord;
+        entry->currHalf = rec->unk01 - entry->prevHalf - 2;
+        entry->prevHalf = entry->currHalf;
+        rec->unk1F = rec->unk00 - rec->unk1F;
+    }
+    rec->flag1E = -rec->flag1E;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B7530);
 

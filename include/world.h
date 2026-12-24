@@ -391,7 +391,7 @@ typedef struct {
     /* 0x03 */ u8 unk03; // Byte counter (range-checked against 1..2).
     /* 0x04 */ u8 unk04[4];
     /* 0x08 */ u8 unk08[4];
-    /* 0x0C */ u32 *unk0C;
+    /* 0x0C */ VECTOR *unk0C;
     /* 0x10 */ s32 field10;
     /* 0x14 */ s32 field14;
     /* 0x18 */ TrackEntry *entries;
