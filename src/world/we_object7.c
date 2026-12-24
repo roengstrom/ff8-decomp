@@ -1734,7 +1734,49 @@ void func_800B73A4(ActorRecord *rec) {
     rec->flag1E = -rec->flag1E;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B7530);
+void func_800B7530(ActorRecord *rec) {
+    TrackEntry *entry;
+    TrackEntry *bestEntry;
+    s32 maxWord;
+    s32 maxHalf;
+    s32 i;
+    s32 half;
+    s32 zero;
+
+    bestEntry = rec->entries;
+    maxWord = 0;
+    maxHalf = 0;
+    entry = rec->entries;
+    for (i = 0; i < rec->count; i++, entry++) {
+        if (maxHalf < entry->prevHalf) {
+            maxHalf = entry->prevHalf;
+            maxWord = entry->prevWord;
+            bestEntry = entry;
+        } else if (maxHalf == entry->prevHalf && maxWord < entry->prevWord) {
+            maxWord = entry->prevWord;
+            bestEntry = entry;
+        }
+    }
+
+    zero = 0;
+    half = bestEntry->prevHalf;
+    entry = rec->entries;
+    for (i = 0; i < rec->count; i++, entry++) {
+        entry->prevHalf = half;
+        entry->prevWord = zero;
+    }
+
+    entry = rec->entries;
+    for (i = 0; i < rec->count; i++, entry++) {
+        entry->prevWord += func_800B7080(rec - D_800DD6A8, i);
+        func_800AEB58(entry, rec);
+    }
+    entry = rec->entries;
+    for (i = 0; i < rec->count; i++, entry++) {
+        entry->currHalf = entry->prevHalf;
+        entry->currWord = entry->prevWord;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B76F8);
 
