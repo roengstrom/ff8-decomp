@@ -1862,7 +1862,76 @@ static void func_800B76F8(void) {
     SetGeomScreen(D_800C9730);
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B7C70);
+s32 func_800B7C70(void) {
+    SVECTOR svec;
+    SlotEntry* se;
+    s32 val1;
+    s32 val2;
+    s32 angle1;
+    s32 angle2;
+    s32 i;
+    s32 ret;
+    val1 = (u8)D_800D226C->unk6C;
+    ret = 0;
+    if (D_800C4D2C < 0) {
+        D_800C4D2C = 311;
+        D_800DCB48 = 0;
+        D_800DCB4C = (D_800C97F4 - g_playerPosition.vz) / 60;
+        D_800DCB50 = (func_8009FF0C(128, val1) - D_800C9730) / 60;
+        D_800DCB52 = (func_800A009C(128, val1) - D_800C4D30) / 60;
+        val2 = func_800A0000(128, val1, D_800C97F4);
+        angle1 = getAngleDelta(val2, D_800D2390.tail.vx);
+        D_800DCB54 = angle1 / 60;
+        func_8009FF70(128, val1, &svec);
+        D_800DCB56 = (svec.vz - D_800D2390.head.vz) / 60;
+        for (i = 0; i < 5; i++) {
+            D_800DCB58[i] = func_800AC370(i, 60, 0);
+        }
+        for (i = 0; i < 4; i++) {
+            D_800DCB68[i] = func_800AC3EC(i, 60, 0);
+        }
+        D_800C4D40 = 0;
+        D_800C4D44 = 16;
+        D_800C4D2C ^= 4;
+        angle2 = getAngleDelta(D_800DBFB8[D_800C5C24].vec.vy, D_800D2390.tail.vy);
+        if (angle2 > 0) {
+            D_800DCB4E = abs(angle2) / 60;
+        } else {
+            D_800DCB4E = -abs(angle2) / 60;
+        }
+        D_800C4D58 = 0;
+    }
+    D_800D2390.tail.vy += D_800DCB4E;
+    D_800C4D58 += 8;
+    D_800C4D58 = CLAMP(D_800C4D58, 0, 319);
+    D_800C9730 += D_800DCB50;
+    D_800D2390.tail.vx += D_800DCB54;
+    D_800D2390.head.vz += D_800DCB56;
+    D_800C4D30 += D_800DCB52;
+    D_800DBFB8[D_800C5C24].position.vy += D_800DCB4C;
+    for (i = 0; i < 5; i++) {
+        D_800C53B8[i] += D_800DCB58[i];
+    }
+    for (i = 0; i < 4; i++) {
+        D_800C53EC[i] += D_800DCB68[i];
+    }
+    D_800DCB48++;
+    if (D_800DCB48 >= 61) {
+        ret = 1;
+        D_800C4D2C = 0;
+        D_800D23D8.header[0] = 0;
+        D_800C5C04 = 0;
+        D_800C4D58 = 0;
+    }
+    se = &D_800DBFB8[D_800C5C24];
+    g_playerPosition.vx = se->position.vx;
+    g_playerPosition.vy = -se->position.vz;
+    g_playerPosition.vz = se->position.vy;
+    worldPosToCell(&se->position, D_800C9770);
+    D_800C9770[1] = D_800DBFB8[D_800C5C24].vec;
+    SetGeomScreen(D_800C9730);
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B816C);
 
