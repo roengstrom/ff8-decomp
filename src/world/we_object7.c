@@ -19,6 +19,7 @@ extern SVECTOR D_800C5A44[];
 extern SVECTOR D_800C5D44;
 extern SVECTOR D_800C5D4C;
 extern KeyframeNode *D_800C5D58;
+extern ST_D_800DC9B8 D_800DCAC8;
 extern s32 D_800DCAD8;
 extern VECTOR D_800DCAE8;
 extern u32 D_800DCAF8;
@@ -2106,7 +2107,36 @@ s32 func_800B85DC(s16 *out) {
     return result;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B881C);
+void func_800B881C(void) {
+    ST_D_800DC9B8 buf;
+    GlyphQuery query;
+    u8 pad[16];
+    ST_D_800DC9B8 *bufPtr;
+    WorldBlockPolygon *poly;
+    s32 groundType;
+    s32 i;
+
+    bufPtr = &buf;
+    D_800DCAB8 = 3;
+    D_800DCAB9 = 0;
+    bufPtr->unk00 = g_playerPosition.vx;
+    bufPtr->unk04 = g_playerPosition.vz;
+    bufPtr->unk08 = -g_playerPosition.vy;
+    D_800DCAD8 = 0;
+    buf.unk0C = D_800C9770[1].vy;
+    D_800DCABA = -1;
+    query.pos.vx = buf.unk00;
+    query.pos.vy = buf.unk04;
+    query.pos.vz = buf.unk08;
+    query.buf.angle = worldPosToCell(&query.pos, &query.buf.proj);
+    poly = glyphAt(&query, NULL);
+    groundType = poly->groundType;
+    buf.unk0E = groundType < 6;
+    for (i = 0; i < 16; i++) {
+        D_800DC9B8[i] = buf;
+    }
+    D_800DCAC8 = buf;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B893C);
 

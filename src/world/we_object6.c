@@ -1768,7 +1768,7 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
         if (modelId == 3) {
             if ((D_800C5BFC == 4 && D_800DCABA == -1)
                 || D_800C5BFC == 5
-                || D_800DC9B8[D_800DCAB9][14] != 0) {
+                || D_800DC9B8[D_800DCAB9].unk0E != 0) {
                 D_800DDB00[lookup]->unk60 = 1;
                 continue;
             }

@@ -6,6 +6,7 @@
 
 /* File-private world data. */
 extern u8 *D_800C96C8;
+extern s8 D_800DCAB8;
 
 extern s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs);
 extern s32 func_800B33D8(SVECTOR *vec, s16 arg1, TrackEntry *te, SVECTOR *vecs);
