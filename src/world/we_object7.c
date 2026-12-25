@@ -50,6 +50,7 @@ static void func_800B76F8(void);
 static s32 func_800B7C70(void);
 static s32 func_800B816C(void);
 static s32 func_800B8230(void);
+static inline s32 FindIndexByModelId(s32 modelId);
 
 s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
     SVECTOR vecBuf1;
@@ -1984,7 +1985,53 @@ static s32 func_800B8230(void) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B83B4);
+static inline s32 FindIndexByModelId(s32 modelId) {
+    s32 i;
+    for (i = 0; i < D_800C5B50; i++) {
+        if (modelId == D_800DBFB8[i].modelId) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void func_800B83B4(WorldObjList *objList) {
+    ST_D_800C96FC *tbl;
+    SlotEntry *slot;
+    s32 i;
+    s32 id;
+    s32 slotId;
+
+    tbl = D_800C96FC;
+    for (i = 0; i < 2; i++) {
+        id = (&objList->unk6B)[i];
+        if (id == 0) {
+            continue;
+        }
+        func_8009D840(i);
+        if (tbl[id].vehicleId == VEHICLE_BALAMB_GARDEN) {
+            slotId = FindIndexByModelId(64);
+            slot = &D_800DBFB8[slotId];
+            slot->position.vx = tbl[id].unk00;
+            slot->position.vy = tbl[id].unk08;
+            slot->position.vz = tbl[id].unk04;
+            slot->vec.vy = tbl[id].unkB;
+            slotId = FindIndexByModelId(65);
+            slot = &D_800DBFB8[slotId];
+            slot->position.vx = tbl[id].unk00;
+            slot->position.vy = tbl[id].unk08;
+            slot->position.vz = tbl[id].unk04;
+            slot->vec.vy = tbl[id].unkB;
+        } else {
+            slotId = FindIndexByModelId(ConvertVehicleIdToModelId(tbl[id].vehicleId));
+            slot = &D_800DBFB8[slotId];
+            slot->position.vx = tbl[id].unk00;
+            slot->position.vy = tbl[id].unk08;
+            slot->position.vz = tbl[id].unk04;
+            slot->vec.vy = tbl[id].unkB;
+        }
+    }
+}
 
 
 
