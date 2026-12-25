@@ -1957,7 +1957,32 @@ static s32 func_800B816C(void) {
     return ret;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B8230);
+static s32 func_800B8230(void) {
+    s32 ret = 0;
+    if (D_800C4D2C < 0) {
+        D_800C4D2C = 4;
+        D_800DCB48 = 0;
+        D_800C4D40 = 0;
+        D_800C4D44 = 16;
+        D_800C4D2C = 0;
+        D_800DCB4C = (D_800C97F4 - g_playerPosition.vz) / 30;
+    }
+    D_800DBFB8[D_800C5C2C].position.vy += D_800DCB4C;
+    D_800DCB48++;
+    if (D_800DCB48 >= 31) {
+        ret = 1;
+        D_800D23D8.header[0] = 0;
+        D_800C5C04 = 0;
+        D_800C4D2C = 0;
+        D_800C4D58 = 0;
+    }
+    g_playerPosition.vx = D_800DBFB8[D_800C5C2C].position.vx;
+    g_playerPosition.vy = -D_800DBFB8[D_800C5C2C].position.vz;
+    g_playerPosition.vz = D_800DBFB8[D_800C5C2C].position.vy;
+    worldPosToCell(&D_800DBFB8[D_800C5C2C].position, D_800C9770);
+    D_800C9770[1] = D_800DBFB8[D_800C5C2C].vec;
+    return ret;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B83B4);
 
