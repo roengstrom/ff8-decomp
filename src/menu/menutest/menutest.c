@@ -1,13 +1,21 @@
 #include "common.h"
+#include "game.h"
 #include "memlayout.h"
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
 #include "menumain2b.h"
+#include "menumain3.h"
 #include "menutest.h"
 #include "gamestate.h"
+#include "numstr.h"
+#include "overlay.h"
+#include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
+#include "snd_sfx.h"
 #include "ui/display.h"
+#include "ui/font.h"
+#include "ui/text.h"
 
 /**
  * @brief Test menu task state, allocated by func_801F179C.
@@ -16,7 +24,7 @@
  * tick/draw callbacks).
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0x10];
+    /* 0x00 */ s32 task[4];
     /* 0x10 */ u16 state;
     /* 0x12 */ u8 pad12[0xE];
     /* 0x20 */ u8 *text;         /**< Text drawn centred in the bottom panel. */
@@ -65,7 +73,7 @@ typedef struct {
 
 extern s16 g_testChoiceCount;
 extern u8 g_testAnswer;
-extern s32 D_801E7ACC[2];
+extern s32 D_801E7ACC[3];
 extern u8 D_801E7ADC;
 extern u8 g_testQuestionText[];
 extern u8 g_testHeaderText[];
@@ -77,7 +85,8 @@ extern u8 D_801E69B8[];
 #define CalcCenter(maxW, tw, w) \
     do { (maxW) = (w); (tw) = ((maxW) - (tw)) / 2; break; } while (1)
 
-void func_801E5D74(TestMenuState *state);
+static s32 func_801E59B4(u8 *a0, u8 *a1, TestChoiceMark *a2);
+static void func_801E5D74(TestMenuState *state);
 
 /** @brief Look up string @p a0 in menu text category 0xD. */
 u8 *func_801E5800(s32 a0) {
@@ -126,8 +135,8 @@ void func_801E58B8(void) {
         return;
     }
     v0 = func_801F7A54();
-    intToDecStringShort(v0, (s32)p, 1);
-    replaceLeadingZeros((s32)p, 4, 1, 0x10);
+    intToDecStringShort(v0, p, 1);
+    replaceLeadingZeros(p, 4, 1, 0x10);
     if (*p == 0x10) {
         s32 c = 0x10;
         do {
@@ -138,8 +147,7 @@ void func_801E58B8(void) {
         u8 *q = p;
         if (*p != 0) {
             do {
-                v0 = getMenuString(0xB);
-                v0 = *(u8 *)(v0 + 1) + 0xFF;
+                v0 = getMenuString(0xB)[1] + 0xFF;
                 *q += v0;
                 q++;
             } while (*q != 0);
@@ -158,10 +166,122 @@ void func_801E58B8(void) {
  * @param a1 Output text buffer
  * @param a2 Output glyph position buffer (8 bytes per entry)
  * @return Number of lines processed (via $fp counter)
- * @note Handwritten assembly. Uses `addi $gp` (opcode 0x08, traps on overflow)
- *       for GP scratchpad redirection — the C compiler only emits `addiu`.
  */
-INCLUDE_ASM("asm/ovl/menutest/nonmatchings/menutest", func_801E59B4);
+static s32 func_801E59B4(u8 *a0, u8 *a1, TestChoiceMark *a2) {
+    s32 ch;
+    u8 *pos;
+    u8 *digits;
+    u8 *digit;
+    s32 x;
+    u8 buf[64];
+    u8 *tmp;
+    u8 *line;
+    u8 *saved;
+    s32 y;
+    s32 count;
+    s32 ret;
+    s32 digitOffset;
+
+    count = 0;
+    x = 0;
+    y = 0;
+    GP_SAVE_SCRATCH(tmp);
+    saved = tmp;
+    GP_ALLOC(line, 128);
+    if (a0 != NULL) {
+        while (1) {
+            if (a0 == NULL) {
+                break;
+            }
+            decodeMessage(a0, line, -1);
+            a0 = nextMessageLine(a0);
+            pos = line;
+            while (1) {
+                ch = *pos++;
+                if (ch == 1 || ch == 7 || ch == 0) {
+                    goto end;
+                }
+                if (ch == 0xA) {
+                    ch = *pos++;
+                    digits = buf;
+                    switch (ch) {
+                    case 0x21:
+                        intToDecStringShort(D_801E7ACC[2], digits, 1);
+                        break;
+                    case 0x22:
+                        intToDecStringShort(D_801E7ACC[1], digits, 1);
+                        break;
+                    case 0x26:
+                        digits = &D_801E7ADC;
+                        goto copy;
+                    case 0x20:
+                        intToDecStringShort(D_801E7ACC[0], digits, 1);
+                        break;
+                    }
+                    replaceLeadingZeros(digits, 4, 1, 0x10);
+                    while (*digits == 0x10) {
+                        digits++;
+                    }
+                    for (digit = digits; *digit != 0; digit++) {
+                        digitOffset = getMenuString(0xB)[1] + 0xFF;
+                        *digit += digitOffset;
+                    }
+                copy:
+                    while (*digits != 0) {
+                        *a1++ = *digits++;
+                    }
+                    continue;
+                }
+                if (ch == 0xB) {
+                    s32 code = *pos++;
+
+                    count++;
+                    a2->x = x;
+                    a2->y = y;
+                    a2->choice = code - 0x20;
+                    a2++;
+                    continue;
+                }
+                *a1++ = ch;
+                if (ch >= 0x19) {
+                    if (ch >= 0x20) {
+                        ch -= 0x20;
+                    } else if (ch < 0x1C) {
+                        ch *= 0xE0;
+                        *a1++ = *pos;
+                        ch += *pos++;
+                        ch -= 0x1520;
+                    } else {
+                        ch *= 0xE0;
+                        *a1++ = *pos;
+                        ch += *pos++;
+                        ch -= 0x18A0;
+                        ch |= 0x400;
+                    }
+                    x += getNibbleValue(ch);
+                } else if (ch == 2) {
+                    x = 0;
+                    y += 16;
+                    break;
+                } else if (ch < 0x10) {
+                    *a1++ = *pos;
+                    if (ch == 5) {
+                        ch = *pos++;
+                        x += getIconWidth(func_8002C734(ch));
+                        x++;
+                    } else {
+                        pos++;
+                    }
+                }
+            }
+        }
+    }
+end:
+    *a1 = 0;
+    GP_FREE(128);
+    GP_RESTORE_RET(saved, ret);
+    return count;
+}
 
 /**
  * @brief Lay out question @p index of a level's @p table: its answer goes to
@@ -190,7 +310,269 @@ void func_801E5D18(TestQuestionTable *table, s32 index) {
  * func_801E58B8, func_801F6800.
  * @param state Test menu state (s1 = state, s2 = &state->state, s3/s0 from g_menuDisplayCfg)
  */
-INCLUDE_ASM("asm/ovl/menutest/nonmatchings/menutest", func_801E5D74);
+static void func_801E5D74(TestMenuState *state) {
+    u16 inputRepeat = g_menuDisplayCfg.inputRepeat;
+    u16 inputNew = g_menuDisplayCfg.inputNew;
+    u16 *nextStep = &state->state;
+    u16 step;
+    s32 index;
+
+    step = *nextStep;
+again:
+    switch (step) {
+    case 0:
+        *nextStep = 1;
+        break;
+    case 1:
+        if (pollCdReadStatus() == 0) {
+            *nextStep = 2;
+        }
+        break;
+    case 2:
+        if (state->levelPicked == 1) {
+            step = 17;
+            goto again;
+        }
+        if (state->level >= TEST_LEVEL_COUNT) {
+            step = 3;
+            goto again;
+        }
+        if (func_801F7A54() == 0x1F) {
+            step = 9;
+            goto again;
+        }
+        if (D_801FABD4 < state->level + 1) {
+            step = 6;
+        } else {
+            step = 14;
+        }
+        goto again;
+    case 3:
+        state->text = func_801E5800(0x21);
+        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 5);
+        state->choice = 0;
+        *nextStep = 4;
+        break;
+    case 4:
+        state->intensity += ONE / 16;
+        if (state->intensity >= ONE) {
+            state->intensity = ONE;
+            *nextStep = 5;
+        }
+        func_801E582C(1, state);
+        break;
+    case 6:
+        D_801E7ACC[0] = D_801FABD4;
+        D_801E7ACC[1] = state->level;
+        state->text = func_801E5800(0x21);
+        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 10);
+        state->choice = 0;
+        *nextStep = 7;
+        break;
+    case 7:
+        state->intensity += ONE / 16;
+        if (state->intensity >= ONE) {
+            state->intensity = ONE;
+            *nextStep = 8;
+        }
+        func_801E582C(1, state);
+        break;
+    case 9:
+        func_801E58B8();
+        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 6);
+        state->choice = 1;
+        *nextStep = 10;
+        break;
+    case 10:
+        state->intensity += ONE / 16;
+        if (state->intensity >= ONE) {
+            state->intensity = ONE;
+            *nextStep = 11;
+        }
+        func_801E582C(1, state);
+        break;
+    case 11:
+        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
+        func_801E582C(1, state);
+        if (inputNew & PADRdown) {
+            sendSpuCommand(2);
+            if (state->choice == 0) {
+                *nextStep = 12;
+            } else {
+                *nextStep = 24;
+            }
+        }
+        if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            *nextStep = 24;
+        }
+        break;
+    case 12:
+        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 7);
+        state->choice = 0;
+        *nextStep = 13;
+        break;
+    case 13:
+        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
+        func_801E582C(1, state);
+        if (inputNew & PADRdown) {
+            sendSpuCommand(2);
+            if (state->choice == 0) {
+                *nextStep = 24;
+            } else {
+                *nextStep = 14;
+            }
+        }
+        if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            *nextStep = 24;
+        }
+        break;
+    case 14:
+        state->choice = 0;
+        D_801E7ACC[0] = state->level;
+        D_801E7ACC[1] = state->level + 1;
+        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, state->level != 0);
+        *nextStep = 15;
+        break;
+    case 15:
+        state->intensity += ONE / 16;
+        if (state->intensity >= ONE) {
+            state->intensity = ONE;
+            *nextStep = 16;
+        }
+        func_801E582C(1, state);
+        break;
+    case 16:
+        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
+        func_801E582C(1, state);
+        if (inputNew & PADRdown) {
+            sendSpuCommand(2);
+            if (state->choice) {
+                *nextStep = 24;
+            } else {
+                D_801E7ACC[0] = state->level + 1;
+                func_801E59B4(func_801E5800(0x13), g_testHeaderText, g_testChoiceMarks);
+                *nextStep = 18;
+            }
+        }
+        if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            *nextStep = 24;
+        }
+        break;
+    case 17:
+        D_801E7ACC[0] = state->level;
+        D_801E7ACC[1] = state->level + 1;
+        state->intensity += ONE / 16;
+        state->choice = 0;
+        if (state->intensity >= ONE) {
+            state->intensity = ONE;
+            *nextStep = 18;
+        }
+        break;
+    case 18:
+        state->choice = 0;
+        state->text = func_801E5800(0x1B);
+        func_801E5D18((TestQuestionTable *)MENU_SUBOVERLAY_ADDR, state->unk2E);
+        state->scroll = 0;
+        *nextStep = 19;
+        func_801E582C(1, state);
+        break;
+    case 19:
+        state->scroll -= 512;
+        if (state->scroll <= 0 || inputRepeat) {
+            state->scroll = 0;
+            func_801E582C(1, state);
+            *nextStep = 20;
+            step = 20;
+            goto again;
+        }
+        func_801E582C(1, state);
+        break;
+    case 20:
+        *nextStep = 21;
+    case 21:
+        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
+        func_801E582C(1, state);
+        if (inputNew & PADRdown) {
+            sendSpuCommand(2);
+            if (state->choice == g_testAnswer) {
+                state->score++;
+            }
+            state->unk2E++;
+            if (state->unk2E >= 10) {
+                *nextStep = 22;
+            } else {
+                *nextStep = 18;
+            }
+        }
+        break;
+    case 22:
+        state->choice = 0;
+        state->text = func_801E5800(0x21);
+        if (state->score == 10) {
+            D_801E7ACC[0] = state->level + 1;
+            playSoundEffect(22);
+            playSoundEffect(23);
+            playSoundEffect(24);
+            index = 8;
+            if (!state->levelPicked) {
+                g_gameState.mainData.tutoEntryCount++;
+                if (func_801F7A54() != 0x1F) {
+                    index = 2;
+                    func_801F7AD4(func_801F7A54() + 1);
+                } else {
+                    index = 3;
+                }
+                func_801E58B8();
+            }
+        } else {
+            sendSpuCommand(5);
+            D_801E7ACC[0] = state->score * 10;
+            if (state->levelPicked) {
+                index = 9;
+            } else {
+                index = 4;
+            }
+        }
+        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, index);
+        func_801E582C(1, state);
+        *nextStep = 23;
+        break;
+    case 5:
+    case 8:
+    case 23:
+        func_801E582C(1, state);
+        if (inputNew & PADRdown) {
+            sendSpuCommand(2);
+            *nextStep = 24;
+        }
+        break;
+    case 24:
+        *nextStep = 25;
+    case 25:
+        state->intensity -= ONE / 16;
+        if (state->intensity <= 0) {
+            state->intensity = 0;
+            *nextStep = 26;
+        }
+        func_801E582C(1, state);
+        break;
+    case 26:
+        if (pollCdReadStatus() == 0) {
+            *nextStep = 27;
+        }
+        break;
+    case 27:
+        func_801F18FC(state->task);
+        func_801F0BB0();
+        break;
+    }
+    func_801F1DB0(state->intensity);
+    setTextBrightness(state->intensity);
+    func_801F0948(state->intensity);
+}
 
 /**
  * Sets up a GPU frame with centered text display for the header area.
