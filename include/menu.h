@@ -6,6 +6,7 @@
 #include "psxsdk/libgpu.h"
 
 #define INVALID_ID 0xFF /**< Invalid or absent ID. */
+#define INVALID_BUTTON_ID 0xFFFF
 
 /**
  * @brief Menu task callbacks registered with func_801F179C.

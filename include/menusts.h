@@ -14,6 +14,7 @@
 
 #include "common.h"
 #include "battle.h"
+#include "menu.h"
 
 /* ======================================================================== */
 /* Public typedefs/structs                                                  */
@@ -38,16 +39,10 @@ typedef struct {
 /* Data owned by this unit                                                  */
 /* ======================================================================== */
 
-extern void *(*D_801E961C[])(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+extern MenuDrawCallback D_801E961C[];
 extern StatusEntry D_801E95CC[];
 extern BattleCharData D_801E9EE4;
 extern MenustsStatusEntry D_801E9964[]; /**< Status table (8-byte entries). */
 extern u8 D_801E99AC[];                 /**< Coordinate/string base data. */
-
-void *func_801E7D04(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-
-void *func_801E8598(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-
-void *func_801E86F0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 
 #endif /* MENUSTS_H */

@@ -14,12 +14,12 @@
 #include "ui/display.h"
 #include "ui/icon.h"
 
-void *func_801E6884(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-static void *func_801E69B0(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4);
+void *func_801E6884(void *ot, void *prim, s32 x, s32 y, s32 gfId, s32 level);
+void *func_801E6A8C(void *, void *, s32, s32, s32);
 
 static void func_801E592C(s32 arg0);
-static void func_801E59E0(s32 arg0, s32 arg1, AbilityListEntry *arg2);
-void *func_801E6A8C(void *, void *, s32, s32, s32);
+static void func_801E59E0(s32 gfId, s32 abilityCount, AbilityListEntry *abilities);
+static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 gfMask);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
 
@@ -49,11 +49,9 @@ void func_801E58C8(u8 *a0, s32 a1) {
  * @param a0 Linear index into the ability grid.
  */
 static void func_801E592C(s32 arg0) {
-    s32 x;
-    s32 y;
+    s32 x = arg0 % 8;
+    s32 y = arg0 / 8;
 
-    x = arg0 % 8;
-    y = arg0 / 8;
     x *= 40;
     y *= 72;
     func_801F0994(0, x + 36, y + 70);
@@ -76,21 +74,19 @@ void func_801E5988(s32 a0, u8 *a1) {
     AppendString(a1, val);
 }
 
-static void func_801E59E0(s32 arg0, s32 arg1, AbilityListEntry *arg2) {
-    s32 found;
+static void func_801E59E0(s32 gfId, s32 abilityCount, AbilityListEntry *abilities) {
+    s32 found = 0;
+    u8 learning = g_gameState.gfs[gfId].learning;
     s32 i;
-    u8 learning;
 
-    learning = g_gameState.gfs[arg0].learning;
-    found = 0;
     if (learning != ABILITY_NONE) {
-        for (i = 0; i < arg1; i++) {
-            if (arg2[i].slotIndex == learning) {
+        for (i = 0; i < abilityCount; i++) {
+            if (abilities[i].slotIndex == learning) {
                 found = 1;
             }
         }
         if (!found) {
-            g_gameState.gfs[arg0].learning = ABILITY_NONE;
+            g_gameState.gfs[gfId].learning = ABILITY_NONE;
         }
     }
 }
@@ -99,27 +95,21 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5A60);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6884);
 
-static void *func_801E69B0(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4) {
+static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 gfMask) {
     s32 i;
-    s32 row;
-    s32 column;
-    s32 x;
-    s32 y;
+    s32 gfX;
+    s32 gfY;
     s32 level;
 
     for (i = 0; i < GF_COUNT; i++) {
-        if ((arg4 >> i) & 1) {
-            row = i / 8;
-            column = i - row * 8;
-            x = column * 40;
-            x += 12;
-            y = row * 72;
-            y += 14;
+        if ((gfMask >> i) & 1) {
+            gfX = (i % 8) * 40 + 12;
+            gfY = (i / 8) * 72 + 14;
             level = g_battleChars.gfs[i].level;
-            arg1 = func_801E6884(arg0, arg1, arg2 + x, arg3 + y, i, level);
+            prim = func_801E6884(ot, prim, x + gfX, y + gfY, i, level);
         }
     }
-    return arg1;
+    return prim;
 }
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6A8C);
@@ -168,22 +158,14 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6BB8);
  * @param a1 Render context.
  */
 void *func_801E6C84(void *a0, void *a1) {
-    void *ctx = a0;
-    void *renderCtx = a1;
-    s32 mask;
-    void *result;
-    MenuDisplayConfig *cfg;
-
-    mask = getGfAvailabilityMask() & 0xFFFF;
-    result = func_801E69B0(ctx, renderCtx, 24, 56, mask);
-    cfg = &g_menuDisplayCfg;
-    cfg->iconType = ICON_GF;
-    cfg->iconSubType = 0;
-    cfg->windowBackgroundRect.x = 24;
-    cfg->windowBackgroundRect.y = 56;
-    cfg->windowBackgroundRect.w = 336;
-    cfg->windowBackgroundRect.h = 160;
-    return DrawMenuWindow(ctx, result, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    a1 = func_801E69B0(a0, a1, 24, 56, getGfAvailabilityMask());
+    g_menuDisplayCfg.iconType = ICON_GF;
+    g_menuDisplayCfg.iconSubType = 0;
+    g_menuDisplayCfg.windowBackgroundRect.x = 24;
+    g_menuDisplayCfg.windowBackgroundRect.y = 56;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.h = 160;
+    return DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
