@@ -26,6 +26,8 @@
 #define COMMAND_FLAG_04 0x04
 #define COMMAND_FLAG_08 0x08
 
+#define PROMPT_PANEL_OT_INDEX 4
+
 extern u8 D_801ED014;
 extern s32 popcount(s32 a0);
 extern s32 findNthSetBit(s32 a0, s32 a1);
@@ -598,7 +600,7 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
 static void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row) {
     s32 x = 202;
 
-    x -= ctx->pad5B[0] / 2;
+    x -= ctx->unk5B / 2;
     DrawMenuHandPointer(a1, 8, x, row * 13 + 120);
 }
 
@@ -615,7 +617,7 @@ static void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row) {
 static void func_801E6858(MagicMenuCtx *ctx, s32 a1, s32 row) {
     s32 x = 202;
 
-    x -= ctx->pad5B[0] / 2;
+    x -= ctx->unk5B / 2;
     DrawMenuHandPointer(a1, 8, x, row * 13 + 113);
 }
 
@@ -3155,7 +3157,7 @@ static void *func_801EBA68(MagicMenuCtx *ctx, u32 *ot, void *prim, s32 x, s32 y)
     s32 drawY;
     u8 *text;
 
-    ot += 4;
+    ot = &ot[PROMPT_PANEL_OT_INDEX];
     drawX = x + 10;
     drawY = y + 7;
     if (g_gameState.chars[ctx->charIdx].magic[ctx->slotCursor[ctx->charIdx]].magicId == MAGIC_NONE) {
@@ -3172,7 +3174,7 @@ static void *func_801EBA68(MagicMenuCtx *ctx, u32 *ot, void *prim, s32 x, s32 y)
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = y;
-    cfg->windowBackgroundRect.w = ctx->pad5B[0];
+    cfg->windowBackgroundRect.w = ctx->unk5B;
     cfg->windowBackgroundRect.h = 38;
     return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
