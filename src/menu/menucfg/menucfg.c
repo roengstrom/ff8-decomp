@@ -198,11 +198,16 @@ static u8 *func_801E59CC(s32 a0) {
 
 static void func_801E59F8(CfgContext *arg0) {
     u16 *statePtr;
-    s32 inputRepeat, inputNew;
-    u16 pressed, state;
-    s32 i, value;
-    s32 button, slot, j, oldSlot;
-    void *config;
+    s32 inputRepeat;
+    s32 inputNew;
+    u8 pressed;
+    u16 state;
+    s32 i;
+    s32 value;
+    s32 button;
+    s32 slot;
+    s32 j;
+    s32 oldSlot;
     u8 *bytes;
 
     func_801E587C(arg0);
@@ -298,8 +303,7 @@ restart:
             }
         case 3:
         case 5:
-            config = &g_gameState.config;
-            bytes = config;
+            bytes = &g_gameState.config.battleSpeed;
             value = bytes[D_801E6FD4[arg0->unk28].unk08];
             if ((inputRepeat & PADLright) && value) {
                 sendSpuCommand(1);
@@ -345,8 +349,8 @@ restart:
         func_801E5918(1, arg0->unk2A, arg0->unk26);
         switch (D_801E7094[arg0->unk2A].state) {
         case 0:
-            if (pressed & 0xFF) {
-                arg0->unk2C = findNthSetBit(pressed & 0xFF, 0);
+            if (pressed) {
+                arg0->unk2C = findNthSetBit(pressed, 0);
                 state = 8;
                 goto restart;
             }
@@ -678,9 +682,13 @@ static void *func_801E68E4(CfgContext *arg0, void *arg1, u8 *arg2, s32 arg3, s32
 }
 
 static void *func_801E698C(CfgContext *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
-    s32 i, x;
-    s32 color, var1, var3, var4, var5;
-    void *config;
+    s32 i;
+    s32 x;
+    s32 color;
+    s32 var1;
+    s32 var3;
+    s32 var4;
+    s32 var5;
     u8 *bytes;
     MenuDisplayConfig *display = &g_menuDisplayCfg;
     s32 y = arg4;
@@ -718,8 +726,7 @@ skip:
         case 5:
             x = arg3 + 185;
             var3 = D_801E6FD4[i].unk0A;
-            config = &g_gameState.config;
-            bytes = config;
+            bytes = &g_gameState.config.battleSpeed;
             var4 = (4 - bytes[D_801E6FD4[i].unk08]) * (ONE / 4);
             if (var3 < var4) {
                 var3 += ONE / 24;
