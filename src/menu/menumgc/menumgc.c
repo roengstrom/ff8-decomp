@@ -21,7 +21,10 @@
 #include "ui/icon.h"
 #include "ui/text.h"
 
-
+#define COMMAND_FLAG_01 0x01
+#define COMMAND_FLAG_02 0x02
+#define COMMAND_FLAG_04 0x04
+#define COMMAND_FLAG_08 0x08
 
 extern u8 D_801ED014;
 extern s32 popcount(s32 a0);
@@ -31,20 +34,20 @@ extern s32 findNthSetBit(s32 a0, s32 a1);
 static s32 func_801E5D64(s32 charA, s32 charB, s32 slotA, s32 slotB);
 s32 func_801E5E74(s32 fromChar, s32 toChar);
 static s32 func_801E5F5C(s32 charIdx, s32 spellId);
-s32 func_801E6058(s32 charIdx, s32 spellId);
-s32 func_801E626C(s32 charA, s32 charB, s32 slotA, s32 slotB);
+static s32 func_801E6058(s32 charIdx, s32 spellId);
+static s32 func_801E626C(s32 charA, s32 charB, s32 slotA, s32 slotB);
 s32 func_801E64FC(s32 charIdx, s32 order);
-void func_801E66C0(MagicMenuCtx *ctx);
-static void *func_801EAF50(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void func_801E66C0(MagicMenuCtx *ctx);
+static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
 static void *func_801EB0F4(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801EB2D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-static void *func_801EB454(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, MenuRowCallback arg5);
-static void *func_801EB6A4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-static void *func_801EB80C(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801EBA68(MagicMenuCtx *arg0, u32 *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801EB2D4(void *ot, void *prim, s32 page, s32 row, s32 xOffset);
+static void *func_801EB454(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, MenuRowCallback drawRow);
+static void *func_801EB6A4(void *ot, void *prim, s32 page, s32 row, s32 xOffset);
+static void *func_801EB80C(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *func_801EBA68(MagicMenuCtx *ctx, u32 *ot, void *prim, s32 x, s32 y);
 static void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row);
 static void func_801E6858(MagicMenuCtx *ctx, s32 a1, s32 row);
-void func_801E6940(MagicMenuCtx *ctx, s32 a1, s32 row);
+static void func_801E6940(MagicMenuCtx *ctx, s32 a1, s32 row);
 static s32 func_801E6B8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_801E6CCC(s32 arg0);
 static s32 func_801E6DD0(s32 charIdx, s32 spellId, s32 targetMask);
@@ -364,7 +367,7 @@ static s32 func_801E5F5C(s32 charIdx, s32 spellId) {
     return newHp < hp;
 }
 
-s32 func_801E6058(s32 arg0, s32 arg1) {
+static s32 func_801E6058(s32 arg0, s32 arg1) {
     BattleCharData stats;
     MagicSlot *magic;
     s32 hp = g_gameState.chars[arg0].currentHp;
@@ -430,7 +433,7 @@ s32 func_801E6058(s32 arg0, s32 arg1) {
     return newHp < hp;
 }
 
-s32 func_801E626C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+static s32 func_801E626C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 qtyA;
     s32 qtyB;
     s32 junctionA;
@@ -520,19 +523,19 @@ s32 func_801E668C(s32 a0) {
     return mask != 0;
 }
 
-void func_801E66C0(MagicMenuCtx *arg0) {
+static void func_801E66C0(MagicMenuCtx *arg0) {
     s32 charIdx = arg0->charIdx;
 
     if ((1 << charIdx) & _getJunctionableCharMask()) {
-        arg0->commandMask = 9;
+        arg0->commandMask = COMMAND_FLAG_01 | COMMAND_FLAG_08;
     } else {
-        arg0->commandMask = 8;
+        arg0->commandMask = COMMAND_FLAG_08;
     }
     if (func_801F79F8(SEALED_MAGIC)) {
-        arg0->commandMask = 8;
+        arg0->commandMask = COMMAND_FLAG_08;
     }
     if (popcount(func_80036EC0()) >= 2) {
-        arg0->commandMask |= 6;
+        arg0->commandMask |= COMMAND_FLAG_02 | COMMAND_FLAG_04;
     }
     if (!((arg0->commandMask >> arg0->commandIdx) & 1)) {
         arg0->commandIdx = func_80035B28(arg0->commandMask, arg0->commandIdx);
@@ -634,7 +637,7 @@ void func_801E68F0(s32 a0, s32 a1) {
     DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
 }
 
-void func_801E6940(MagicMenuCtx *arg0, s32 arg1, s32 arg2) {
+static void func_801E6940(MagicMenuCtx *arg0, s32 arg1, s32 arg2) {
     s32 slide = arg0->sortPopupSlide;
     s32 y = 0xD0 - arg0->sortOptionCount * 13;
 
@@ -2878,31 +2881,31 @@ dispatch:
     return;
 }
 
-static void *func_801EAF50(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
     MenuDisplayConfig *cfg;
     s16 *ids;
     s32 count;
     s32 top;
-    s32 x;
-    s32 y;
+    s32 drawX;
+    s32 drawY;
     u8 *text;
     s32 offset;
     s32 color;
 
-    if (arg0->sortOptionList == NULL || arg0->sortPopupSlide == 0) {
-        return arg2;
+    if (ctx->sortOptionList == NULL || ctx->sortPopupSlide == 0) {
+        return prim;
     }
-    offset = ONE - arg0->sortPopupSlide;
+    offset = ONE - ctx->sortPopupSlide;
     offset = g_menuEasingTable[offset / 64];
     offset = offset * 160 / ONE;
-    arg3 -= offset;
+    x -= offset;
     cfg = &g_menuDisplayCfg;
     ids = D_801EC820;
-    count = arg0->sortOptionCount;
+    count = ctx->sortOptionCount;
     color = DIALOG_COLOR_WHITE;
-    x = arg3 + 12;
+    drawX = x + 12;
     top = 202 - count * 13;
-    y = top + 6;
+    drawY = top + 6;
     while (1) {
         s32 id = *ids;
 
@@ -2910,18 +2913,18 @@ static void *func_801EAF50(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3,
             break;
         }
         text = GetMenuText(1, 8, id, 0);
-        arg2 = func_801F0FEC(arg1, arg2, x, y, text, color);
-        y += 13;
+        prim = func_801F0FEC(ot, prim, drawX, drawY, text, color);
+        drawY += 13;
         ids++;
     }
     cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
-    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.x = x;
     cfg->windowBackgroundRect.y = top;
     cfg->windowBackgroundRect.w = 166;
     cfg->windowBackgroundRect.h = count * 13 + 12;
-    arg2 = DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
-    return arg2;
+    prim = DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return prim;
 }
 
 static void *func_801EB0F4(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
@@ -2998,8 +3001,8 @@ void func_801EB250(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4) {
     func_801EFBB4(a1, a2, func_801EB1A0);
 }
 
-static void *func_801EB2D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 magicId = arg2 * 4 + arg3;
+static void *func_801EB2D4(void *ot, void *prim, s32 page, s32 row, s32 xOffset) {
+    s32 magicId = page * 4 + row;
     s32 charIdx = g_menuDisplayCfg.itemId;
     s32 qty = g_gameState.chars[charIdx].magic[magicId].quantity;
     s32 x;
@@ -3009,70 +3012,70 @@ static void *func_801EB2D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 ysum;
 
     magicId = g_gameState.chars[charIdx].magic[magicId].magicId;
-    x = g_menuDisplayCfg.windowBackgroundRect.x + arg4;
-    y = g_menuDisplayCfg.windowBackgroundRect.y + arg3 * 13;
+    x = g_menuDisplayCfg.windowBackgroundRect.x + xOffset;
+    y = g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
 
     if (qty != 0 && magicId != MAGIC_NONE) {
         if (func_801F1CE8(charIdx, magicId)) {
             xsum = x + 97;
             ysum = y + 7;
-            arg1 = drawIcon(arg0, arg1, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
+            prim = drawIcon(ot, prim, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
         }
         color = func_801E599C(magicId) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
         xsum = x + 12;
         ysum = y + 7;
-        arg1 = func_801F0FEC(arg0, arg1, xsum, ysum, getMagicNamePtr(magicId), color);
+        prim = func_801F0FEC(ot, prim, xsum, ysum, getMagicNamePtr(magicId), color);
         xsum = x + 142;
         ysum = y + 7;
-        arg1 = drawNumberMenuTint(arg0, arg1, (ysum << 16) | (xsum & 0xFFFF), qty, color);
+        prim = drawNumberMenuTint(ot, prim, (ysum << 16) | (xsum & 0xFFFF), qty, color);
     }
-    return arg1;
+    return prim;
 }
 
-static void *func_801EB454(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, MenuRowCallback arg5) {
+static void *func_801EB454(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, MenuRowCallback drawRow) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     CharMenuInfo *info;
     CharacterData *chr;
-    s32 offset = arg0->slideOffset;
-    s32 x;
-    s32 y;
+    s32 offset = ctx->slideOffset;
+    s32 drawX;
+    s32 drawY;
 
     offset = g_menuEasingTable[ABS(offset) / 64];
-    if (arg0->slideOffset < 0) {
+    if (ctx->slideOffset < 0) {
         offset = -offset;
     }
-    x = arg3;
-    y = arg4;
+    drawX = x;
+    drawY = y;
     if (offset != 0) {
-        info = &g_charMenuInfo[arg0->prevCharIdx];
-        chr = &g_gameState.chars[arg0->prevCharIdx];
+        info = &g_charMenuInfo[ctx->prevCharIdx];
+        chr = &g_gameState.chars[ctx->prevCharIdx];
         offset = offset * 384 / ONE;
-        x += offset;
-        x += arg0->slideOffset > 0 ? -384 : 384;
+        drawX += offset;
+        drawX += ctx->slideOffset > 0 ? -384 : 384;
         cfg = &g_menuDisplayCfg;
-        cfg->pageStart = arg0->upperPage;
-        cfg->pageEnd = arg0->upperPrevPage;
-        cfg->scrollOffset = arg0->upperPageSlide;
+        cfg->pageStart = ctx->upperPage;
+        cfg->pageEnd = ctx->upperPrevPage;
+        cfg->scrollOffset = ctx->upperPageSlide;
         cfg->dataPtr = NULL;
-        cfg->itemId = arg0->prevCharIdx;
-        arg2 = func_801F739C(arg1, arg2, x + 200, y + 56, arg0->prevCharIdx, arg5);
-        arg2 = func_801F64A4(arg1, arg2, x, y, chr, info, 1);
-        x = arg3 + offset;
-        y = arg4;
+        cfg->itemId = ctx->prevCharIdx;
+        prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->prevCharIdx, drawRow);
+        prim = func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
+        drawX = x + offset;
+        drawY = y;
     }
-    info = &g_charMenuInfo[arg0->charIdx];
-    chr = &g_gameState.chars[arg0->charIdx];
-    cfg->pageStart = arg0->upperPage;
-    cfg->pageEnd = arg0->upperPrevPage;
-    cfg->scrollOffset = arg0->upperPageSlide;
+    info = &g_charMenuInfo[ctx->charIdx];
+    chr = &g_gameState.chars[ctx->charIdx];
+    cfg->pageStart = ctx->upperPage;
+    cfg->pageEnd = ctx->upperPrevPage;
+    cfg->scrollOffset = ctx->upperPageSlide;
     cfg->dataPtr = NULL;
-    cfg->itemId = arg0->charIdx;
-    arg2 = func_801F739C(arg1, arg2, x + 200, y + 56, arg0->charIdx, arg5);
-    return func_801F64A4(arg1, arg2, x, y, chr, info, 1);
+    cfg->itemId = ctx->charIdx;
+    prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->charIdx, drawRow);
+    return func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
 }
 
-static void *func_801EB6A4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 magicId = arg2 * 4 + arg3;
+static void *func_801EB6A4(void *ot, void *prim, s32 page, s32 row, s32 xOffset) {
+    s32 magicId = page * 4 + row;
     s32 charIdx = g_menuDisplayCfg.itemId;
     s32 qty = g_gameState.chars[charIdx].magic[magicId].quantity;
     s32 x;
@@ -3082,96 +3085,96 @@ static void *func_801EB6A4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 ysum;
 
     magicId = g_gameState.chars[charIdx].magic[magicId].magicId;
-    x = g_menuDisplayCfg.windowBackgroundRect.x + arg4;
-    y = g_menuDisplayCfg.windowBackgroundRect.y + arg3 * 13;
+    x = g_menuDisplayCfg.windowBackgroundRect.x + xOffset;
+    y = g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
 
     if (qty != 0 && magicId != MAGIC_NONE) {
         if (func_801F1CE8(charIdx, magicId)) {
             xsum = x + 97;
             ysum = y + 7;
-            arg1 = drawIcon(arg0, arg1, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
+            prim = drawIcon(ot, prim, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
         }
         color = DIALOG_COLOR_WHITE;
         xsum = x + 12;
         ysum = y + 7;
-        arg1 = func_801F0FEC(arg0, arg1, xsum, ysum, getMagicNamePtr(magicId), color);
+        prim = func_801F0FEC(ot, prim, xsum, ysum, getMagicNamePtr(magicId), color);
         xsum = x + 142;
         ysum = y + 7;
-        arg1 = drawNumberMenuTint(arg0, arg1, (ysum << 16) | (xsum & 0xFFFF), qty, color);
+        prim = drawNumberMenuTint(ot, prim, (ysum << 16) | (xsum & 0xFFFF), qty, color);
     }
-    return arg1;
+    return prim;
 }
 
-static void *func_801EB80C(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801EB80C(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     CharMenuInfo *info;
     CharacterData *chr;
-    s32 offset = arg0->partnerSlideOffset;
-    s32 x;
-    s32 y;
+    s32 offset = ctx->partnerSlideOffset;
+    s32 drawX;
+    s32 drawY;
 
     offset = g_menuEasingTable[ABS(offset) / 64];
-    if (arg0->partnerSlideOffset < 0) {
+    if (ctx->partnerSlideOffset < 0) {
         offset = -offset;
     }
-    arg4 += 91;
-    x = arg3;
-    y = arg4;
+    y += 91;
+    drawX = x;
+    drawY = y;
     if (offset != 0) {
-        info = &g_charMenuInfo[arg0->prevCharIdx];
-        chr = &g_gameState.chars[arg0->prevCharIdx];
+        info = &g_charMenuInfo[ctx->prevCharIdx];
+        chr = &g_gameState.chars[ctx->prevCharIdx];
         offset = offset * 384 / ONE;
-        x += offset;
-        x += arg0->partnerSlideOffset > 0 ? -384 : 384;
+        drawX += offset;
+        drawX += ctx->partnerSlideOffset > 0 ? -384 : 384;
         cfg = &g_menuDisplayCfg;
-        cfg->pageStart = arg0->lowerPage;
-        cfg->pageEnd = arg0->lowerPrevPage;
-        cfg->scrollOffset = arg0->lowerPageSlide;
+        cfg->pageStart = ctx->lowerPage;
+        cfg->pageEnd = ctx->lowerPrevPage;
+        cfg->scrollOffset = ctx->lowerPageSlide;
         cfg->dataPtr = NULL;
-        cfg->itemId = arg0->prevCharIdx;
-        arg2 = func_801F739C(arg1, arg2, x + 200, y + 56, arg0->prevCharIdx, func_801EB6A4);
-        arg2 = func_801F64A4(arg1, arg2, x, y, chr, info, 1);
-        x = arg3 + offset;
-        y = arg4;
+        cfg->itemId = ctx->prevCharIdx;
+        prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->prevCharIdx, func_801EB6A4);
+        prim = func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
+        drawX = x + offset;
+        drawY = y;
     }
-    info = &g_charMenuInfo[arg0->partnerCharIdx];
-    chr = &g_gameState.chars[arg0->partnerCharIdx];
-    cfg->pageStart = arg0->lowerPage;
-    cfg->pageEnd = arg0->lowerPrevPage;
-    cfg->scrollOffset = arg0->lowerPageSlide;
+    info = &g_charMenuInfo[ctx->partnerCharIdx];
+    chr = &g_gameState.chars[ctx->partnerCharIdx];
+    cfg->pageStart = ctx->lowerPage;
+    cfg->pageEnd = ctx->lowerPrevPage;
+    cfg->scrollOffset = ctx->lowerPageSlide;
     cfg->dataPtr = NULL;
-    cfg->itemId = arg0->partnerCharIdx;
-    arg2 = func_801F739C(arg1, arg2, x + 200, y + 56, arg0->partnerCharIdx, func_801EB6A4);
-    return func_801F64A4(arg1, arg2, x, y, chr, info, 1);
+    cfg->itemId = ctx->partnerCharIdx;
+    prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->partnerCharIdx, func_801EB6A4);
+    return func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
 }
 
-static void *func_801EBA68(MagicMenuCtx *arg0, u32 *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801EBA68(MagicMenuCtx *ctx, u32 *ot, void *prim, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 color = DIALOG_COLOR_WHITE;
-    s32 x;
-    s32 y;
+    s32 drawX;
+    s32 drawY;
     u8 *text;
 
-    arg1 += 4;
-    x = arg3 + 10;
-    y = arg4 + 7;
-    if (g_gameState.chars[arg0->charIdx].magic[arg0->slotCursor[arg0->charIdx]].magicId == MAGIC_NONE) {
+    ot += 4;
+    drawX = x + 10;
+    drawY = y + 7;
+    if (g_gameState.chars[ctx->charIdx].magic[ctx->slotCursor[ctx->charIdx]].magicId == MAGIC_NONE) {
         text = GetMenuText(1, 8, 10, 0);
     } else {
         text = GetMenuText(1, 8, 5, 0);
     }
-    arg2 = func_801F0FEC(arg1, arg2, x, y, text, color);
-    y += 13;
+    prim = func_801F0FEC(ot, prim, drawX, drawY, text, color);
+    drawY += 13;
     text = GetMenuText(1, 8, 6, 0);
-    arg2 = func_801F0FEC(arg1, arg2, x, y, text, color);
+    prim = func_801F0FEC(ot, prim, drawX, drawY, text, color);
 
     cfg->iconType = ICON_CHOICE;
     cfg->iconSubType = 0;
-    cfg->windowBackgroundRect.x = arg3;
-    cfg->windowBackgroundRect.y = arg4;
-    cfg->windowBackgroundRect.w = arg0->pad5B[0];
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = ctx->pad5B[0];
     cfg->windowBackgroundRect.h = 38;
-    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EBBE4);
