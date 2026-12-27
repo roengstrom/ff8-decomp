@@ -40,8 +40,8 @@ static s32 func_801E6058(s32 charIdx, s32 spellId);
 static s32 func_801E626C(s32 charA, s32 charB, s32 slotA, s32 slotB);
 s32 func_801E64FC(s32 charIdx, s32 order);
 static void func_801E66C0(MagicMenuCtx *ctx);
-static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
-static void *func_801EB0F4(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 unused);
+static void *func_801EB0F4(MagicMenuCtx *ctx, void *arg1, void *arg2, s32 arg3, s32 arg4);
 static void *func_801EB2D4(void *ot, void *prim, s32 page, s32 row, s32 xOffset);
 static void *func_801EB454(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, MenuRowCallback drawRow);
 static void *func_801EB6A4(void *ot, void *prim, s32 page, s32 row, s32 xOffset);
@@ -525,22 +525,22 @@ s32 func_801E668C(s32 a0) {
     return mask != 0;
 }
 
-static void func_801E66C0(MagicMenuCtx *arg0) {
-    s32 charIdx = arg0->charIdx;
+static void func_801E66C0(MagicMenuCtx *ctx) {
+    s32 charIdx = ctx->charIdx;
 
     if ((1 << charIdx) & _getJunctionableCharMask()) {
-        arg0->commandMask = COMMAND_FLAG_01 | COMMAND_FLAG_08;
+        ctx->commandMask = COMMAND_FLAG_01 | COMMAND_FLAG_08;
     } else {
-        arg0->commandMask = COMMAND_FLAG_08;
+        ctx->commandMask = COMMAND_FLAG_08;
     }
     if (func_801F79F8(SEALED_MAGIC)) {
-        arg0->commandMask = COMMAND_FLAG_08;
+        ctx->commandMask = COMMAND_FLAG_08;
     }
     if (popcount(func_80036EC0()) >= 2) {
-        arg0->commandMask |= COMMAND_FLAG_02 | COMMAND_FLAG_04;
+        ctx->commandMask |= COMMAND_FLAG_02 | COMMAND_FLAG_04;
     }
-    if (!((arg0->commandMask >> arg0->commandIdx) & 1)) {
-        arg0->commandIdx = func_80035B28(arg0->commandMask, arg0->commandIdx);
+    if (!((ctx->commandMask >> ctx->commandIdx) & 1)) {
+        ctx->commandIdx = func_80035B28(ctx->commandMask, ctx->commandIdx);
     }
 }
 
@@ -639,15 +639,15 @@ void func_801E68F0(s32 a0, s32 a1) {
     DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
 }
 
-static void func_801E6940(MagicMenuCtx *arg0, s32 arg1, s32 arg2) {
-    s32 slide = arg0->sortPopupSlide;
-    s32 y = 0xD0 - arg0->sortOptionCount * 13;
+static void func_801E6940(MagicMenuCtx *ctx, s32 arg1, s32 arg2) {
+    s32 slide = ctx->sortPopupSlide;
+    s32 y = 208 - ctx->sortOptionCount * 13;
 
     y += arg2 * 13;
     slide = ONE - slide;
     slide = g_menuEasingTable[slide / 64];
     slide = slide * 160 / ONE;
-    DrawMenuHandPointer(arg1, 0, 0x2A - slide, y);
+    DrawMenuHandPointer(arg1, 0, 42 - slide, y);
 }
 
 /**
@@ -2883,7 +2883,7 @@ dispatch:
     return;
 }
 
-static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 unused) {
     MenuDisplayConfig *cfg;
     s16 *ids;
     s32 count;
@@ -2929,9 +2929,9 @@ static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y
     return prim;
 }
 
-static void *func_801EB0F4(MagicMenuCtx *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801EB0F4(MagicMenuCtx *ctx, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    s32 mask = arg0->commandMask;
+    s32 mask = ctx->commandMask;
 
     arg2 = func_801F5A38(arg1, arg2, arg3 + 26, arg4 + 6, 8, D_801EC814, mask);
     cfg->iconType = ICON_NONE;
