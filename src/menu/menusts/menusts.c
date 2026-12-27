@@ -597,7 +597,7 @@ void *func_801E86F0(void *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
  * @param arg6 Fifth render parameter
  */
 void *func_801E8850(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, 6);
+    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_SEIFER);
 }
 
 /**
@@ -610,7 +610,7 @@ void *func_801E8850(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
  * @param arg6 Fifth render parameter
  */
 void *func_801E8890(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, 7);
+    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_EDEA);
 }
 
 /**
@@ -623,7 +623,7 @@ void *func_801E8890(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
  * @param arg6 Fifth render parameter
  */
 void *func_801E88D0(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, 8);
+    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_LAGUNA);
 }
 
 /**
@@ -636,7 +636,7 @@ void *func_801E88D0(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
  * @param arg6 Fifth render parameter
  */
 void *func_801E8910(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, 9);
+    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_KIROS);
 }
 
 /**
@@ -649,7 +649,7 @@ void *func_801E8910(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
  * @param arg6 Fifth render parameter
  */
 void *func_801E8950(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, 10);
+    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_WARD);
 }
 
 /**
