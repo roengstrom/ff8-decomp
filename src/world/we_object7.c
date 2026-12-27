@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game.h"
+#include "psxsdk/inline_c.h"
 #include "psxsdk/libgte.h"
 #include "snd_init.h"
 #include "world.h"

@@ -12,17 +12,6 @@ typedef struct {
     u16 unk1;
 } ST_FUNC_800AEEB0;
 
-/**
- * Store 3 screen coordinates to continuous addresses.
- */
-#define gte_stsz3c(r0) __asm__ volatile (                \
-    "swc2   $17, 0( %0 );"                               \
-    "swc2   $18, 4( %0 );"                               \
-    "swc2   $19, 8( %0 )"                                \
-    :                                                    \
-    : "r"(r0)                                            \
-    : "memory")
-
 #define setPolyXY0(p, word) *(u32 *)&(p)->x0 = (word)
 #define setPolyXY1(p, word) *(u32 *)&(p)->x1 = (word)
 #define setPolyXY2(p, word) *(u32 *)&(p)->x2 = (word)
