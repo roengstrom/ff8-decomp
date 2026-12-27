@@ -64,7 +64,7 @@ static void func_801E6254(func_801E62A8_arg0 *arg0);
 static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *message);
 static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 arg4, s32 arg5);
+static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 arg5);
 static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4);
 static void *func_801E9118(func_801E62A8_arg0 *a0, void *a1, void *a2);
@@ -364,7 +364,7 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
     return ot;
 }
 
-static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 arg4, s32 arg5) {
+static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 arg5) {
     func_801E750C_entry *entry = D_801E9604;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 color;
@@ -415,7 +415,7 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7690);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7B20);
 
-void *func_801E7D04(void *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
+void *func_801E7D04(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused2) {
     RECT rect;
     s32 color = DIALOG_COLOR_WHITE;
     s32 count = 0;
@@ -522,7 +522,7 @@ static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E81B8);
 
-void *func_801E8598(void *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
+void *func_801E8598(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused2) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 color = DIALOG_COLOR_WHITE;
     s32 count = 0;
@@ -555,7 +555,7 @@ void *func_801E8598(void *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
     return prim;
 }
 
-void *func_801E86F0(void *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
+void *func_801E86F0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused2) {
     s32 count = 0;
     s32 color = DIALOG_COLOR_WHITE;
     u32 learned = g_gameState.mainData.limitBreaks.quistisLimits;
