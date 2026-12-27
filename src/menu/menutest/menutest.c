@@ -318,7 +318,7 @@ static void func_801E5D74(TestMenuState *state) {
     s32 index;
 
     step = *nextStep;
-again:
+restart:
     switch (step) {
     case 0:
         *nextStep = 1;
@@ -331,22 +331,22 @@ again:
     case 2:
         if (state->levelPicked == 1) {
             step = 17;
-            goto again;
+            goto restart;
         }
         if (state->level >= TEST_LEVEL_COUNT) {
             step = 3;
-            goto again;
+            goto restart;
         }
         if (func_801F7A54() == 0x1F) {
             step = 9;
-            goto again;
+            goto restart;
         }
         if (D_801FABD4 < state->level + 1) {
             step = 6;
         } else {
             step = 14;
         }
-        goto again;
+        goto restart;
     case 3:
         state->text = func_801E5800(0x21);
         func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 5);
@@ -486,7 +486,7 @@ again:
             func_801E582C(1, state);
             *nextStep = 20;
             step = 20;
-            goto again;
+            goto restart;
         }
         func_801E582C(1, state);
         break;
