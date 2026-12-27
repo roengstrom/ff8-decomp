@@ -52,6 +52,7 @@ typedef struct {
 extern func_801E8A08_entry D_801E954C[];
 extern func_801E750C_entry D_801E9604[];
 extern StatusEntry D_801E95A8[];
+extern MenuDrawCallback D_801E961C[];
 
 void func_801E5D28(func_801E62A8_arg0 *, s32, s32, s32);
 void *func_801E69E4(void *, void *, void *, s32, s32, s32);
@@ -589,66 +590,61 @@ void *func_801E86F0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused
 
 /**
  * @brief Status menu render wrapper with stat type 6.
- * @param a0 Unused parameter
  * @param a1 First render parameter
  * @param a2 Second render parameter
  * @param a3 Third render parameter
  * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8850(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
+void *func_801E8850(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
     return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_SEIFER);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 7.
- * @param a0 Unused parameter
  * @param a1 First render parameter
  * @param a2 Second render parameter
  * @param a3 Third render parameter
  * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8890(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
+void *func_801E8890(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
     return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_EDEA);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 8.
- * @param a0 Unused parameter
  * @param a1 First render parameter
  * @param a2 Second render parameter
  * @param a3 Third render parameter
  * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E88D0(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
+void *func_801E88D0(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
     return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_LAGUNA);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 9.
- * @param a0 Unused parameter
  * @param a1 First render parameter
  * @param a2 Second render parameter
  * @param a3 Third render parameter
  * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8910(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
+void *func_801E8910(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
     return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_KIROS);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 0xA.
- * @param a0 Unused parameter
  * @param a1 First render parameter
  * @param a2 Second render parameter
  * @param a3 Third render parameter
  * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8950(void *a0, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
+void *func_801E8950(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
     return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_WARD);
 }
 
