@@ -83,17 +83,6 @@ static s32 func_800B28C8(s32 arg0, SVECTOR *arg1, s16 arg2, s16 arg3, SlotEntry 
 static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
 
 /**
- * Store 3 screen coordinates to continuous addresses.
- */
-#define gte_stsz3c(r0) __asm__ volatile (                \
-    "swc2   $17, 0( %0 );"                               \
-    "swc2   $18, 4( %0 );"                               \
-    "swc2   $19, 8( %0 )"                                \
-    :                                                    \
-    : "r"(r0)                                            \
-    : "memory")
-
-/**
  * Store 3 screen coordinates to separate addresses.
  */
 #define gte_stsz3( r0, r1, r2 ) __asm__ volatile (       \
@@ -163,7 +152,6 @@ static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
     : "memory")
 
 #define getVectorXY(p) (*(s32 *)&(p)->vx)
-#define setPolyXY3(p, word) *(u32 *)&(p)->x3 = (word)
 #define setPolyUVClut0(p, word) *(u32 *)&(p)->u0 = (word)
 #define setPolyUVClut1(p, word) *(u32 *)&(p)->u1 = (word)
 #define setPolyUVClut2(p, word) *(u32 *)&(p)->u2 = (word)
@@ -1850,10 +1838,10 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
                             && modelId != 1
                             && (vehicleId != VEHICLE_CHOCOBO || D_800C5BFC != 4)) {
                             if (modelId == 3 || modelId == 64) {
-                                func_800B6968(vehicleId, &se1->position);
+                                func_800B6968(vehicleId, se1);
                             }
                         } else {
-                            func_800B6968(vehicleId, &se1->position);
+                            func_800B6968(vehicleId, se1);
                         }
                     }
                 }
@@ -1877,10 +1865,10 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
                         && vehicleId != 132
                         && modelId != 1) {
                         if (modelId == 3 || modelId == 64) {
-                            func_800B6968(vehicleId, &se1->position);
+                            func_800B6968(vehicleId, se1);
                         }
                     } else {
-                        func_800B6968(vehicleId, &se1->position);
+                        func_800B6968(vehicleId, se1);
                     }
                 }
             }
