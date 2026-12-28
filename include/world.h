@@ -131,6 +131,8 @@ typedef struct {
     /* 0x25 */ u8 pad25[3];
 } SlotEntry; /* 0x28 = 40 bytes */
 
+#define LOOKUP_TARGET_BUFFER_COUNT 2
+
 /**
  * @brief Lookup target reached via D_800DDB00[SlotEntry.lookupIdx].
  *
@@ -138,8 +140,8 @@ typedef struct {
  */
 typedef struct {
     /** 0x00 */ union {
-        /** 0x00 */ s32 value;
-        /** 0x00 */ struct D_800DDB00_unk00 *ptr;
+        /** 0x00 */ s32 unk00_0;
+        /** 0x00 */ struct D_800DDB00_unk00 *unk00_1;
     } unk00;
     /** 0x04 */ struct D_800DDB00_unk04 *unk04;
     /** 0x08 */ u8 pad08[4];
@@ -147,7 +149,7 @@ typedef struct {
     /* 0x0F */ u8 pad0F[0x44];
     /* 0x52 */ u16 field52;
     /** 0x54 */ u8 pad54[4];
-    /** 0x58 */ void *unk58[2];
+    /** 0x58 */ void *unk58[LOOKUP_TARGET_BUFFER_COUNT];
     /* 0x60 */ s8 unk60;
     /** 0x61 */ u8 pad61[15];
     /** 0x70 */ u8 unk70;

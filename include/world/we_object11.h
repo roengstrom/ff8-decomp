@@ -6,9 +6,9 @@
 #include "world/we_object3.h"
 
 typedef union {
-    /** 0x00 */ SVECTOR *vector;
-    /** 0x00 */ CVECTOR *color;
-    /** 0x00 */ s32 abe;
+    /** 0x00 */ SVECTOR *unk00_0;
+    /** 0x00 */ CVECTOR *unk00_1;
+    /** 0x00 */ s32 unk00_2;
 } __attribute__((transparent_union)) func_800C239C_arg2;
 
 extern void func_800BF80C(WorldBlock *p, s32 *ot, WorldPrimBank *pools);

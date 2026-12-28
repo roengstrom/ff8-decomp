@@ -1,8 +1,22 @@
 #include "world/we_object11.h"
 #include "world/we_object10.h"
 
+#define UNK00_SENTINEL (-1)
 #define UNK60_FLAG_2 0x2
 #define UNK60_FLAG_4 0x4
+
+enum {
+    UNK_800C239C_15 = 15,
+    UNK_800C239C_16 = 16,
+    UNK_800C239C_19 = 19,
+    UNK_800C239C_20 = 20,
+    UNK_800C239C_21 = 21,
+    UNK_800C239C_22 = 22,
+    UNK_800C239C_25 = 25,
+    UNK_800C239C_26 = 26,
+    UNK_800C239C_28 = 28,
+    UNK_800C239C_29 = 29,
+};
 
 struct D_800DDB00_unk00 {
     /** 0x00 */ u8 pad00[48];
@@ -37,80 +51,79 @@ void func_800C239C(s32 arg0, s32 arg1, func_800C239C_arg2 arg2, s32 unused) {
     s32 i;
     s32 j;
     void *packet;
+    POLY_FT4 *ft4;
     CVECTOR color;
 
-    if (D_800DDB00[arg0]->unk00.value == -1) {
+    if (D_800DDB00[arg0]->unk00.unk00_0 == UNK00_SENTINEL) {
         return;
     }
 
     switch (arg1) {
-    case 19:
+    case UNK_800C239C_19:
         D_800DDB00[arg0]->unk60 |= UNK60_FLAG_2;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C = *arg2.vector;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C = *arg2.unk00_0;
         break;
-    case 28:
+    case UNK_800C239C_28:
         D_800DDB00[arg0]->unk60 |= UNK60_FLAG_2;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C = *arg2.vector;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C = *arg2.unk00_0;
         break;
-    case 20:
-    case 29:
+    case UNK_800C239C_20:
+    case UNK_800C239C_29:
         D_800DDB00[arg0]->unk60 |= UNK60_FLAG_4;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C = *arg2.vector;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C = *arg2.unk00_0;
         break;
-    case 25:
+    case UNK_800C239C_25:
         D_800DDB00[arg0]->unk60 |= UNK60_FLAG_2;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vx += arg2.vector->vx;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vy += arg2.vector->vy;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vz += arg2.vector->vz;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vx += arg2.unk00_0->vx;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vy += arg2.unk00_0->vy;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vz += arg2.unk00_0->vz;
         break;
-    case 26:
+    case UNK_800C239C_26:
         D_800DDB00[arg0]->unk60 |= UNK60_FLAG_4;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vx = arg2.vector->vx;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vy = arg2.vector->vy;
-        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vz = arg2.vector->vz;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vx = arg2.unk00_0->vx;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vy = arg2.unk00_0->vy;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vz = arg2.unk00_0->vz;
         break;
-    case 21:
+    case UNK_800C239C_21:
         D_800DDB00[arg0]->unk60 &= ~UNK60_FLAG_2;
         break;
-    case 22:
+    case UNK_800C239C_22:
         D_800DDB00[arg0]->unk60 &= ~UNK60_FLAG_4;
         break;
-    case 15:
-        for (i = 0; i < 2; i++) {
+    case UNK_800C239C_15:
+        for (i = 0; i < LOOKUP_TARGET_BUFFER_COUNT; i++) {
             packet = D_800DDB00[arg0]->unk58[i];
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk30; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk30; j++) {
                 POLY_G3 *poly = packet;
 
-                SetSemiTrans(poly, arg2.abe);
+                SetSemiTrans(poly, arg2.unk00_2);
                 packet = &poly[1];
             }
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk34; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk34; j++) {
                 POLY_G4 *poly = packet;
 
-                SetSemiTrans(poly, arg2.abe);
+                SetSemiTrans(poly, arg2.unk00_2);
                 packet = &poly[1];
             }
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk38; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk38; j++) {
                 POLY_FT3 *poly = packet;
 
-                SetSemiTrans(poly, arg2.abe);
+                SetSemiTrans(poly, arg2.unk00_2);
                 packet = &poly[1];
             }
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk3C; j++) {
-                POLY_FT4 *poly = packet;
-
-                SetSemiTrans(poly, arg2.abe);
-                packet = &poly[1];
+            ft4 = packet;
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk3C; j++) {
+                SetSemiTrans(&ft4[j], arg2.unk00_2);
             }
         }
         break;
-    case 16:
-        color.r = arg2.color->r;
-        color.g = arg2.color->g;
-        color.b = arg2.color->b;
-        for (i = 0; i < 2; i++) {
+    case UNK_800C239C_16:
+        color.r = arg2.unk00_1->r;
+        color.g = arg2.unk00_1->g;
+        color.b = arg2.unk00_1->b;
+        for (i = 0; i < LOOKUP_TARGET_BUFFER_COUNT; i++) {
             packet = D_800DDB00[arg0]->unk58[i];
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk30; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk30; j++) {
                 POLY_G3 *poly = packet;
 
                 setRGB0(poly, color.r, color.g, color.b);
@@ -118,7 +131,7 @@ void func_800C239C(s32 arg0, s32 arg1, func_800C239C_arg2 arg2, s32 unused) {
                 setRGB2(poly, color.r, color.g, color.b);
                 packet = &poly[1];
             }
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk34; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk34; j++) {
                 POLY_G4 *poly = packet;
 
                 setRGB0(poly, color.r, color.g, color.b);
@@ -126,13 +139,13 @@ void func_800C239C(s32 arg0, s32 arg1, func_800C239C_arg2 arg2, s32 unused) {
                 setRGB2(poly, color.r, color.g, color.b);
                 packet = &poly[1];
             }
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk38; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk38; j++) {
                 POLY_FT3 *poly = packet;
 
                 setRGB0(poly, color.r, color.g, color.b);
                 packet = &poly[1];
             }
-            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk3C; j++) {
+            for (j = 0; j < D_800DDB00[arg0]->unk00.unk00_1->unk3C; j++) {
                 POLY_FT4 *poly = packet;
 
                 setRGB0(poly, color.r, color.g, color.b);
