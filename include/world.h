@@ -197,7 +197,7 @@ extern s32 D_800C4D2C;
 extern s32 D_800C4D40;
 extern s32 D_800C4D44;
 extern s32 D_800C4D58;
-extern s32 D_800C4D70;
+extern WorldBlockPolygon *D_800C4D70;
 extern s32 D_800C4D98;
 extern s32 D_800C4DA0;        /* = Entry12.val0 >> 1 (set by collectActiveKeyEntries) */
 extern s32 D_800C4DA4;        /* = Entry12.val1 >> 1 (set by collectActiveKeyEntries) */

@@ -26,6 +26,7 @@ typedef struct {
 #define setPolyXY2(p, word) *(u32 *)&(p)->x2 = (word)
 #define setPolyXY3(p, word) *(u32 *)&(p)->x3 = (word)
 
+extern VECTOR D_800C5C08;
 extern s32 D_800C5C34;
 extern ST_D_800DC9B8 D_800DC9B8[16];
 extern u8 D_800DCAB9;

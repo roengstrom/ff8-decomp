@@ -1148,7 +1148,7 @@ s32 func_800BEED4(void) {
     if (D_800D23D8.header[0] != 0xD) return;
     if (D_800C4DC0 == 0) return;
 
-    ret = func_800A358C(0x32, &D_800DBFB8[D_800C5C24], &D_800DBFB8[D_800C5C24].vec, 0);
+    ret = func_800A358C(VEHICLE_RAGNAROK, &D_800DBFB8[D_800C5C24], &D_800DBFB8[D_800C5C24].vec, 0);
     D_800C4DC4 = (ret >= 0);
     if (!D_800C4DC4) {
         D_800D23D8.header[0] = 0;
