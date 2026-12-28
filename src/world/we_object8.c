@@ -304,6 +304,88 @@ s32 func_800B97A0(s32 which, s16 angle, SVECTOR v[3]) {
     return rank[which];
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object8", func_800B99A4);
+s32 func_800B99A4(u16 *p) {
+    GlyphQuery query;
+    SVECTOR svec;
+    VECTOR vec;
+    AngleSlot angle;
+    SlotEntry *slot;
+    WorldBlockPolygon *poly;
+
+    if (D_800C5C34 >= 0) {
+        slot = &D_800DBFB8[D_800C5C34];
+        if (
+            (g_currentVehicle < 10 || g_currentVehicle == 128)
+            && slot->unk13 == 1
+            && D_800C4D98 != 0
+            && D_800C4D98 != 4
+        ) {
+            svec.vx = D_800C9770->vx - slot->unk1C.vx;
+            svec.vy = D_800C9770->vy - slot->unk1C.vy;
+            svec.vz = D_800C9770->vz - slot->unk1C.vz;
+            gte_ldsv(&svec);
+            gte_SQR(0);
+            gte_stlvnl(&vec);
+            if (vec.vx + vec.vz <= 39999U) {
+                *p = 712;
+                return 1;
+            }
+        }
+        if (D_800C4D98 == 0) {
+            D_800C4D70 = NULL;
+            D_800DBF48.vx = D_800C5C08.vx + func_8009CC3C() * 16;
+            D_800DBF48.vy = D_800C5C08.vy;
+            D_800DBF48.vz = D_800C5C08.vz - func_8009CC3C() * 16;
+            query.pos = D_800DBF48;
+            query.buf.angle = worldPosToCell(&query.pos, &query.buf.proj);
+            gte_ldtr(0, 0, 0);
+            poly = glyphAt(&query, &angle);
+            if (poly != NULL && D_800C4D64 != poly) {
+                if (poly->groundType == 8) {
+                    slot->position = D_800DBF48;
+                    slot->vec.vx = 0;
+                    slot->vec.vy = 0;
+                    slot->vec.vz = 0;
+                    D_800C5D68 = 0;
+                    D_800C4D70 = poly;
+                    slot->position.vy = angle.word;
+                    D_800C4D98 += 1;
+                }
+            }
+        }
+        if (D_800C4D98 == 1) {
+            D_800C5D68++;
+            if (D_800C5D68 >= 30) {
+                D_800C4D98 = 2;
+                D_800C5D68 = 0;
+            }
+            func_800AB2D4(&slot->position);
+        }
+        if (D_800C4D98 == 2) {
+            D_800C5D68++;
+            if (D_800C5D68 >= 30) {
+                D_800C4D98 = 3;
+                D_800C5D68 = 0;
+            }
+        }
+        if (D_800C4D98 == 3) {
+            D_800C5D68++;
+            if (D_800C5D68 >= 30) {
+                D_800C4D98 = 4;
+                D_800C5D68 = 0;
+            }
+            func_800AB2D4(&slot->position);
+        }
+        if (D_800C4D98 == 4) {
+            D_800C4D70 = NULL;
+            D_800C5D68++;
+            if (D_800C5D68 >= 60) {
+                D_800C4D98 = 0;
+                D_800C5D68 = 0;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object8", func_800B9D38);
