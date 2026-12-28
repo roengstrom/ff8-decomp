@@ -2138,6 +2138,54 @@ void func_800B881C(void) {
     D_800DCAC8 = buf;
 }
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object7", func_800B893C);
-
-
+void func_800B893C(void) {
+    ST_D_800DC9B8 buf;
+    GlyphQuery query;
+    ST_D_800DC9B8 *bufPtr;
+    if (D_800C5BFC != 0) {
+        buf.unk00 = (&D_800DBFB8[D_800C5C1C])->position.vx;
+        buf.unk04 = (&D_800DBFB8[D_800C5C1C])->position.vy;
+        buf.unk08 = (&D_800DBFB8[D_800C5C1C])->position.vz;
+        buf.unk0C = (&D_800DBFB8[D_800C5C1C])->vec.vy;
+        buf.unk0E = D_800C4D68->groundType < 6;
+    } else {
+        bufPtr = &buf;
+        bufPtr->unk00 = g_playerPosition.vx;
+        bufPtr->unk04 = g_playerPosition.vz;
+        bufPtr->unk08 = -g_playerPosition.vy;
+        buf.unk0C = D_800C9770[1].vy;
+        buf.unk0E = D_800C4D64->groundType < 6;
+    }
+    if (buf.unk00 != D_800DCAC8.unk00 || buf.unk08 != D_800DCAC8.unk08) {
+        D_800DC9B8[D_800DCAB8] = buf;
+        D_800DCAB8 = (D_800DCAB8 + 1U) % 16;
+    }
+    D_800DCAD8 = 0;
+    if (D_800C5C20 >= 0) {
+        if (
+            (g_currentVehicle == VEHICLE_CHOCOBO || D_800C5BFC != 0)
+            && (
+                D_800DCAB9 != ((D_800DCAB8 + 13U) % 16)
+                || (D_800C5BFC == 4 && D_800DCAB8 != D_800DCAB9)
+            )
+        ) {
+            if (D_800C4D50 == 0 || D_800DCAB9 == ((D_800DCAB8 + 17U) % 16)) {
+                D_800DCAB9 = (D_800DCAB9 + 1U) % 16;
+            }
+            D_800DCAD8 = 1;
+        }
+        if (D_800C5C20 >= 0) {
+            D_800DBFB8[D_800C5C20].position.vx = (&D_800DC9B8[D_800DCAB9])->unk00;
+            D_800DBFB8[D_800C5C20].position.vy = (&D_800DC9B8[D_800DCAB9])->unk04;
+            D_800DBFB8[D_800C5C20].position.vz = (&D_800DC9B8[D_800DCAB9])->unk08;
+            if (D_800DBFB8[D_800C5C20].position.vy > 64) {
+                D_800DBFB8[D_800C5C20].position.vy = 64;
+            }
+            query.pos = D_800DBFB8[D_800C5C20].position;
+            query.buf.angle = worldPosToCell(&query.pos, &query.buf);
+            D_800C4D6C = glyphAt(&query, NULL);
+            D_800DBFB8[D_800C5C20].vec.vy = (&D_800DC9B8[D_800DCAB9])->unk0C;
+        }
+    }
+    D_800DCAC8 = buf;
+}
