@@ -14,12 +14,12 @@
 #include "ui/display.h"
 #include "ui/icon.h"
 
-void *func_801E6884(void *ot, void *prim, s32 x, s32 y, s32 gfId, s32 level);
+void *func_801E6884(void *ot, void *prim, s32 x, s32 y, s32 arg4, s32 arg5);
 void *func_801E6A8C(void *, void *, s32, s32, s32);
 
 static void func_801E592C(s32 arg0);
-static void func_801E59E0(s32 gfId, s32 abilityCount, AbilityListEntry *abilities);
-static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 gfMask);
+static void func_801E59E0(s32 arg0, s32 arg1, AbilityListEntry *arg2);
+static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 arg4);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
 
@@ -74,19 +74,19 @@ void func_801E5988(s32 a0, u8 *a1) {
     AppendString(a1, val);
 }
 
-static void func_801E59E0(s32 gfId, s32 abilityCount, AbilityListEntry *abilities) {
+static void func_801E59E0(s32 arg0, s32 arg1, AbilityListEntry *arg2) {
     s32 found = 0;
-    u8 learning = g_gameState.gfs[gfId].learning;
+    u8 learning = g_gameState.gfs[arg0].learning;
     s32 i;
 
     if (learning != ABILITY_NONE) {
-        for (i = 0; i < abilityCount; i++) {
-            if (abilities[i].slotIndex == learning) {
+        for (i = 0; i < arg1; i++) {
+            if (arg2[i].slotIndex == learning) {
                 found = 1;
             }
         }
         if (!found) {
-            g_gameState.gfs[gfId].learning = ABILITY_NONE;
+            g_gameState.gfs[arg0].learning = ABILITY_NONE;
         }
     }
 }
@@ -95,14 +95,14 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5A60);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6884);
 
-static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 gfMask) {
+static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 arg4) {
     s32 i;
     s32 gfX;
     s32 gfY;
     s32 level;
 
     for (i = 0; i < GF_COUNT; i++) {
-        if ((gfMask >> i) & 1) {
+        if ((arg4 >> i) & 1) {
             gfX = (i % 8) * 40 + 12;
             gfY = (i / 8) * 72 + 14;
             level = g_battleChars.gfs[i].level;
@@ -173,16 +173,12 @@ void *func_801E6C84(void *ot, void *prim) {
  * a highlighted entry via drawIcon; otherwise skips. Then renders the
  * ability name and icon via func_801F0FEC and func_801F4EA8.
  *
- * @param a0    Entity/context pointer
- * @param a1    Display string or value (updated if highlighted)
- * @param a2    X position
- * @param a3    Y position
  * @param arg4  GF index (stride 152 into g_gameState)
  * @param arg6  Bit shift amount for ability flag test
  * @param arg7  Icon type (u16)
  * @param arg8  Extra parameter for func_801F0FEC
  */
-void func_801E6D20(void *a0, void *a1, s32 a2, s32 a3, s32 arg4, volatile u32 charId, s32 arg6, u16 arg7, s32 arg8) {
+void func_801E6D20(void *ot, void *prim, s32 x, s32 y, s32 arg4, volatile u32 charId, s32 arg6, u16 arg7, s32 arg8) {
     int new_var5;
     s32 new_var;
     s32 new_var4;
@@ -202,15 +198,15 @@ void func_801E6D20(void *a0, void *a1, s32 a2, s32 a3, s32 arg4, volatile u32 ch
     if (((*((u16 *)((base + ((2 * new_var2) * 76)) + new_var5))) >> arg6) & 1) {
         new_var4 = g_menuTint[MENU_TINT_NORMAL];
         result = (new_var2 = new_var4);
-        a1 = drawIcon(a0, a1, ICON_JUNCTION_MARK, a2 - 10, a3, result);
+        prim = drawIcon(ot, prim, ICON_JUNCTION_MARK, x - 10, y, result);
     }
 
-    arg4 = a2;
+    arg4 = x;
     do { new_var2 = arg4; } while (0);
-    arg6 = a3;
+    arg6 = y;
     new_var4 = arg6;
-    result = func_801F0FEC(a0, a1, arg4, arg6, ret, arg8);
-    func_801F4EA8(a0, ret = result, new_var2 + 0x6C, new_var4 + new_var3, arg7);
+    result = func_801F0FEC(ot, prim, arg4, arg6, ret, arg8);
+    func_801F4EA8(ot, ret = result, new_var2 + 0x6C, new_var4 + new_var3, arg7);
 }
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6E3C);

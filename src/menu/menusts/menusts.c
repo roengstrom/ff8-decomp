@@ -62,7 +62,7 @@ static s32 func_801E5800(s32 a0);
 static u8 *func_801E5848(s32 index);
 static void func_801E61B0(func_801E62A8_arg0 *arg0, s32 arg1, s32 arg2);
 static void func_801E6254(func_801E62A8_arg0 *arg0);
-static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *message);
+static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *arg4);
 static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 charId);
@@ -168,16 +168,16 @@ static void func_801E6254(func_801E62A8_arg0 *arg0) {
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E62A8);
 
-static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *message) {
+static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *arg4) {
     u8 text[128];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 textX;
     s32 textY;
 
-    if (message != NULL) {
+    if (arg4 != NULL) {
         textX = x + 10;
         textY = y + 9;
-        decodeMessage(message, text, -1);
+        decodeMessage(arg4, text, -1);
         prim = func_801F0FEC(ot, prim, textX, textY, text, DIALOG_COLOR_WHITE);
     }
     cfg->iconType = ICON_HELP;
@@ -632,9 +632,10 @@ void *func_801E8950(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) 
  * @brief Dispatch a status rendering operation through a function table.
  *
  * @param a0 Status entry data pointer
+ * @param a1 Function table index
  */
-void *func_801E8990(void *a0, s32 charId, void *ot, void *prim, s32 x, s32 y, s32 arg7) {
-    MenuDrawCallback drawCallback = D_801E961C[charId];
+void *func_801E8990(void *a0, s32 a1, void *ot, void *prim, s32 x, s32 y, s32 arg7) {
+    MenuDrawCallback drawCallback = D_801E961C[a1];
     void *result = drawCallback(a0, ot, prim, x, y, arg7);
     return DrawMenuWindow(ot, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
 }
