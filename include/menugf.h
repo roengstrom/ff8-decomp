@@ -47,11 +47,11 @@ void func_801E5988(s32 a0, u8 *a1);
 void func_801E6B3C(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4);
 
 /** @brief Render the GF panel body for the selected GF. */
-void *func_801E6C84(void *a0, void *a1);
+void *func_801E6C84(void *ot, void *prim);
 
 /** @brief Render a GF ability/compatibility entry. */
 void func_801E6D20(void *a0, void *a1, s32 a2, s32 a3, s32 arg4,
-                   volatile u32 arg5, s32 arg6, u16 arg7, s32 arg8);
+                   volatile u32 charId, s32 arg6, u16 arg7, s32 arg8);
 
 /** @brief Refresh the cached GF availability list. */
 void func_801E7C20(s32 unused);

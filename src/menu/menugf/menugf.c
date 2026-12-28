@@ -153,19 +153,16 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6BB8);
  * position constants to func_801E69B0 for rendering. Configures g_menuDisplayCfg
  * with icon 0x50, position (0x18, 0x38), dimensions (0x150 x 0xA0), and
  * calls DrawMenuWindow for final display.
- *
- * @param a0 GF context pointer.
- * @param a1 Render context.
  */
-void *func_801E6C84(void *a0, void *a1) {
-    a1 = func_801E69B0(a0, a1, 24, 56, getGfAvailabilityMask());
+void *func_801E6C84(void *ot, void *prim) {
+    prim = func_801E69B0(ot, prim, 24, 56, getGfAvailabilityMask());
     g_menuDisplayCfg.iconType = ICON_GF;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 56;
     g_menuDisplayCfg.windowBackgroundRect.w = 336;
     g_menuDisplayCfg.windowBackgroundRect.h = 160;
-    return DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
@@ -181,12 +178,11 @@ void *func_801E6C84(void *a0, void *a1) {
  * @param a2    X position
  * @param a3    Y position
  * @param arg4  GF index (stride 152 into g_gameState)
- * @param arg5  Parameter passed to getCharName
  * @param arg6  Bit shift amount for ability flag test
  * @param arg7  Icon type (u16)
  * @param arg8  Extra parameter for func_801F0FEC
  */
-void func_801E6D20(void *a0, void *a1, s32 a2, s32 a3, s32 arg4, volatile u32 arg5, s32 arg6, u16 arg7, s32 arg8) {
+void func_801E6D20(void *a0, void *a1, s32 a2, s32 a3, s32 arg4, volatile u32 charId, s32 arg6, u16 arg7, s32 arg8) {
     int new_var5;
     s32 new_var;
     s32 new_var4;
@@ -196,7 +192,7 @@ void func_801E6D20(void *a0, void *a1, s32 a2, s32 a3, s32 arg4, volatile u32 ar
     u8 *ret;
     s32 result;
 
-    new_var = arg5;
+    new_var = charId;
     ret = getCharName(new_var);
     new_var3 = 2;
     new_var5 = 0x4E8;

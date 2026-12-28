@@ -65,7 +65,7 @@ static void func_801E6254(func_801E62A8_arg0 *arg0);
 static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *message);
 static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 arg5);
+static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 charId);
 static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4);
 static void *func_801E9118(func_801E62A8_arg0 *a0, void *a1, void *a2);
@@ -365,7 +365,7 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
     return ot;
 }
 
-static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 arg5) {
+static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 charId) {
     func_801E750C_entry *entry = D_801E9604;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 color;
@@ -374,7 +374,7 @@ static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 a
     s32 last;
     s32 i;
 
-    entry += arg5;
+    entry += charId;
     x += 24;
     y += 187;
     textX = x + 26;
@@ -590,82 +590,53 @@ void *func_801E86F0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused
 
 /**
  * @brief Status menu render wrapper with stat type 6.
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8850(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_SEIFER);
+void *func_801E8850(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_SEIFER);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 7.
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8890(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_EDEA);
+void *func_801E8890(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_EDEA);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 8.
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E88D0(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_LAGUNA);
+void *func_801E88D0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_LAGUNA);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 9.
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8910(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_KIROS);
+void *func_801E8910(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_KIROS);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 0xA.
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void *func_801E8950(void *unused, void *a1, void *a2, s32 a3, s32 arg5, s32 arg6) {
-    return func_801E750C(a1, a2, a3, arg5, arg6, CHAR_WARD);
+void *func_801E8950(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_WARD);
 }
 
 /**
  * @brief Dispatch a status rendering operation through a function table.
  *
- * Looks up a function pointer from D_801E961C[a1], calls it with
- * (a0, a2, a3, stackArg1, stackArg2), then passes the result and
- * other parameters to DrawMenuWindow for GPU display.
- *
  * @param a0 Status entry data pointer
- * @param a1 Function table index
- * @param a2 Parameter passed as a1 to table function, then as a0 to DrawMenuWindow
- * @param a3 Parameter passed as a2 to table function
- * @param stackArg1 Passed as a3 to table function, then as stack arg to DrawMenuWindow
- * @param stackArg2 Passed as stack arg to table function, then as a2 to DrawMenuWindow
  */
-void *func_801E8990(void *a0, s32 a1, void *a2, void *a3, s32 arg5, s32 arg6, s32 arg7) {
-    MenuDrawCallback drawCallback = D_801E961C[a1];
-    void *result = drawCallback(a0, a2, a3, arg5, arg6, arg7);
-    return DrawMenuWindow(a2, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
+void *func_801E8990(void *a0, s32 charId, void *ot, void *prim, s32 x, s32 y, s32 arg7) {
+    MenuDrawCallback drawCallback = D_801E961C[charId];
+    void *result = drawCallback(a0, ot, prim, x, y, arg7);
+    return DrawMenuWindow(ot, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4) {
