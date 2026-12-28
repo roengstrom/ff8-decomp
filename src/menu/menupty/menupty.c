@@ -9,28 +9,50 @@
 #include "ui/text.h"
 #include "game.h"
 #include "ability.h"
+#include "render.h"
 
 #define FUNC_801F2240_FLAG_01 0x01
+#define FUNC_801F0028_FLAG_01 0x01
+#define FUNC_801E78BC_FLAG_01 0x01
+#define FUNC_801E78BC_FLAG_02 0x02
 
 typedef struct {
     /** 0x00 */ u8 pad00[32];
     /** 0x20 */ u8 *unk20;
-    /** 0x24 */ u8 pad24[32];
+    /** 0x24 */ u8 pad24[6];
+    /** 0x2A */ u16 unk2A;
+    /** 0x2C */ u8 pad2C[20];
+    /** 0x40 */ u8 unk40;
+    /** 0x41 */ u8 unk41;
+    /** 0x42 */ u8 unk42;
+    /** 0x43 */ u8 unk43;
     /** 0x44 */ u8 unk44[PARTY_SLOT_COUNT];
+    /** 0x47 */ u8 unk47[CHARACTER_COUNT];
 } func_801E7318_arg0;
 
 typedef struct {
-    /** 0x00 */ u8 pad00[59];
+    /** 0x00 */ u8 pad00[56];
+    /** 0x38 */ u8 unk38[PARTY_SLOT_COUNT];
     /** 0x3B */ u8 unk3B[CHARACTER_COUNT];
 } func_801E90D0_arg0;
 
+void func_801E5B6C(s32, s32);
 static u8 *func_801E5954(s32 a0);
+static u8 func_801E59AC(func_801E7318_arg0 *arg0);
+static s32 func_801E5CE8(s32 arg0, s32 arg1);
+static void func_801E5DE4(s32 arg0, s32 arg1);
 static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801E6B6C(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E6C68(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuInfo *arg4);
 static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4);
 static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2);
+static void func_801E78BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+static void func_801E7A6C(func_801E90D0_arg0 *arg0);
+static void *func_801E8A10(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
+static void *func_801E8AEC(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 static void *func_801E8BF4(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E8C8C(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 static void *func_801E9074(func_801E90D0_arg0 *a0, void *a1, void *a2);
@@ -78,7 +100,12 @@ s32 func_801E5980(s32 a0) {
  * @param a0 Party context pointer.
  * @return Attribute byte value.
  */
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E59AC);
+static u8 func_801E59AC(func_801E7318_arg0 *arg0) {
+    if (arg0->unk41 != 0) {
+        return arg0->unk47[arg0->unk43];
+    }
+    return arg0->unk44[arg0->unk42];
+}
 
 /**
  * @brief Compute party display offset based on mode flag.
@@ -104,11 +131,34 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5A08);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5B6C);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5CE8);
+static s32 func_801E5CE8(s32 arg0, s32 arg1) {
+    BattleCharData stats;
+    u16 hp0 = g_gameState.chars[arg0].currentHp;
+    u16 hp1 = g_gameState.chars[arg1].currentHp;
+    s32 newHp0;
+    s32 newHp1;
+
+    func_801E5B6C(arg0, arg1);
+    func_801F537C(arg0, &stats);
+    newHp0 = stats.currentHp;
+    func_801F537C(arg1, &stats);
+    newHp1 = stats.currentHp;
+    func_801E5B6C(arg0, arg1);
+    g_gameState.chars[arg0].currentHp = hp0;
+    g_gameState.chars[arg1].currentHp = hp1;
+    func_801F5440();
+    if (newHp1 < hp1) {
+        return arg1;
+    }
+    if (newHp0 < hp0) {
+        return arg0;
+    }
+    return INVALID_ID;
+}
 
 /** @brief Calls func_801E5B6C then func_801F5440 in sequence. */
-void func_801E5DE4(void) {
-    func_801E5B6C();
+static void func_801E5DE4(s32 arg0, s32 arg1) {
+    func_801E5B6C(arg0, arg1);
     func_801F5440();
 }
 
@@ -158,9 +208,44 @@ static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32
     return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6B6C);
+static void *func_801E6B6C(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    u32 tint = g_menuTint[MENU_TINT_NORMAL];
+    s32 character = arg0->unk47[arg5];
+    s32 x;
+    s32 y;
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6C68);
+    if (character == PARTY_SLOT_EMPTY) {
+        return arg2;
+    }
+    if (((arg0->unk2A >> character) & 1) && arg0->unk40 == 0) {
+        tint >>= 1;
+        tint &= 0x7F7F7F;
+        tint |= g_menuTint[MENU_TINT_NORMAL] & COLOUR_WORD_CODE;
+    }
+    x = arg5 % 4 * 38 + 10;
+    arg3 += x;
+    y = arg5 / 4 * 55 + 10;
+    return MenuDrawPortrait(g_gameState.chars[character].characterId, arg1, arg2,
+        arg3, arg4 + y, tint);
+}
+
+static void *func_801E6C68(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 i;
+
+    arg3 += 192;
+    arg4 += 56;
+    for (i = 0; i < CHARACTER_COUNT; i++) {
+        arg2 = func_801E6B6C(arg0, arg1, arg2, arg3, arg4, i);
+    }
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.w = 170;
+    cfg->windowBackgroundRect.h = 120;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Render a text label with color and position using drawNumberMenuTint.
@@ -368,7 +453,24 @@ void func_801E7854(s32 a0, s32 a1) {
     DrawMenuHandPointer(ctx, 0, 0x36, v0 * 50 + 0x4C);
 }
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E78BC);
+static void func_801E78BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 x;
+    s32 y;
+
+    if (arg1 == 0) {
+        x = (arg3 % 4) * 38 + 208;
+        y = (arg3 / 4) * 55 + 78;
+    } else {
+        x = 142;
+        arg2 = getBitRank(func_801F0028(), arg2);
+        y = arg2 * 50 + 76;
+    }
+    if (arg0 & FUNC_801E78BC_FLAG_02) {
+        x -= 4;
+        y -= 4;
+    }
+    DrawMenuHandPointer(arg0 & FUNC_801E78BC_FLAG_01, 0, x, y);
+}
 
 /**
  * @brief Render party member stat label at computed position.
@@ -419,7 +521,37 @@ void func_801E7A1C(u8 *a0) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7A6C);
+static void func_801E7A6C(func_801E90D0_arg0 *arg0) {
+    CharacterData *characters = g_gameState.chars;
+    u8 *battleParty = g_gameState.battleParty;
+    s32 i;
+    s32 count;
+    s32 character;
+    u8 first;
+
+    g_gameState.mainData.partyLockFlag |= PARTY_LOCK_LOCKED;
+    characters[CHAR_SQUALL].characterId = CHAR_SQUALL;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        *battleParty++ = PARTY_SLOT_EMPTY;
+        g_gameState.mainData.party.partyMembers[i] = PARTY_SLOT_EMPTY;
+    }
+    battleParty = g_gameState.battleParty;
+    count = 0;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        if ((func_801F0028() >> i) & FUNC_801F0028_FLAG_01) {
+            character = arg0->unk38[i];
+            if (character != PARTY_SLOT_EMPTY) {
+                characters[character].characterId = i + CHAR_LAGUNA;
+                g_gameState.mainData.party.partyMembers[count++] = character;
+                *battleParty++ = i + CHAR_LAGUNA;
+            }
+        }
+    }
+    first = g_gameState.mainData.party.partyMembers[1];
+    g_gameState.mainData.party.partyMembers[1] = g_gameState.mainData.party.partyMembers[0];
+    g_gameState.mainData.party.partyMembers[0] = first;
+    func_80036C74();
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7B9C);
 
@@ -431,9 +563,51 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E88B4);
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8964);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8A10);
+static void *func_801E8A10(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 character;
+    s32 x;
+    s32 y;
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E8AEC);
+    x = arg3 + 24;
+    y = arg4 + 8;
+    arg2 = MenuDrawPortrait(arg5 + CHAR_LAGUNA, arg1, arg2, x, y, g_menuTint[MENU_TINT_NORMAL]);
+    character = arg0->unk38[arg5];
+    if (character != PARTY_SLOT_EMPTY) {
+        x = arg3 + 72;
+        y = arg4 + 21;
+        arg2 = drawIcon(arg1, arg2, ICON_BIG_ARROW_LEFT, x, y, g_menuTint[MENU_TINT_NORMAL]);
+        x = arg3 + 112;
+        y = arg4 + 8;
+        arg2 = MenuDrawPortrait(character, arg1, arg2, x, y, g_menuTint[MENU_TINT_NORMAL]);
+    }
+    return arg2;
+}
+
+static void *func_801E8AEC(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 i;
+    s32 x;
+    s32 y;
+
+    arg3 += 24;
+    arg4 += 56;
+    x = arg3;
+    y = arg4;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        if ((func_801F0028() >> i) & FUNC_801F0028_FLAG_01) {
+            arg2 = func_801E8A10(arg0, arg1, arg2, x, y, i);
+            y += 50;
+        }
+    }
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.w = 168;
+    cfg->windowBackgroundRect.h = 160;
+    arg2 = DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return arg2;
+}
 
 static void *func_801E8BF4(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 chr = arg0->unk3B[arg5];

@@ -20,4 +20,6 @@ void SetModeBit0(void);
 void setModeBit(s32 a0);
 void dispatchVsyncCallback(void);
 
+s32 getBitRank(s32, s32);
+
 #endif /* RENDER_H */
