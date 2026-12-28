@@ -551,9 +551,9 @@ static void *func_801E6B6C(PartyMenuContext *arg0, void *ot, void *prim, s32 x, 
         tint &= 0x7F7F7F;
         tint |= g_menuTint[MENU_TINT_NORMAL] & COLOUR_WORD_CODE;
     }
-    offsetX = arg5 % 4 * 38 + 10;
+    offsetX = arg5 % CHARACTER_GRID_COLUMNS * 38 + 10;
     x += offsetX;
-    offsetY = arg5 / 4 * 55 + 10;
+    offsetY = arg5 / CHARACTER_GRID_COLUMNS * 55 + 10;
     return MenuDrawPortrait(g_gameState.chars[character].characterId, ot, prim,
         x, y + offsetY, tint);
 }
