@@ -137,12 +137,21 @@ typedef struct {
  * Only the @c field52 u16 is known so far.
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0xC];
+    /** 0x00 */ union {
+        /** 0x00 */ s32 value;
+        /** 0x00 */ struct D_800DDB00_unk00 *ptr;
+    } unk00;
+    /** 0x04 */ struct D_800DDB00_unk04 *unk04;
+    /** 0x08 */ u8 pad08[4];
     /* 0x0C */ u16 unk0C;
     /* 0x0F */ u8 pad0F[0x44];
     /* 0x52 */ u16 field52;
-    /* 0x54 */ u8 pad54[0xC];
+    /** 0x54 */ u8 pad54[4];
+    /** 0x58 */ void *unk58[2];
     /* 0x60 */ s8 unk60;
+    /** 0x61 */ u8 pad61[15];
+    /** 0x70 */ u8 unk70;
+    /** 0x71 */ u8 unk71;
 } LookupTarget;
 
 /**

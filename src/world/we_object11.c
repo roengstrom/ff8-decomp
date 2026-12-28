@@ -1,4 +1,22 @@
-#include "common.h"
+#include "world/we_object11.h"
+#include "world/we_object10.h"
+
+#define UNK60_FLAG_2 0x2
+#define UNK60_FLAG_4 0x4
+
+struct D_800DDB00_unk00 {
+    /** 0x00 */ u8 pad00[48];
+    /** 0x30 */ s32 unk30;
+    /** 0x34 */ s32 unk34;
+    /** 0x38 */ s32 unk38;
+    /** 0x3C */ s32 unk3C;
+};
+
+struct D_800DDB00_unk04 {
+    /** 0x00 */ u8 pad00[12];
+    /** 0x0C */ SVECTOR unk0C;
+    /** 0x14 */ u8 pad14[44];
+};
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800BF80C);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800BFBFC);
@@ -14,7 +32,117 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C0D00);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C1718);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C17E4);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C22B0);
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C239C);
+
+void func_800C239C(s32 arg0, s32 arg1, func_800C239C_arg2 arg2, s32 unused) {
+    s32 i;
+    s32 j;
+    void *packet;
+    CVECTOR color;
+
+    if (D_800DDB00[arg0]->unk00.value == -1) {
+        return;
+    }
+
+    switch (arg1) {
+    case 19:
+        D_800DDB00[arg0]->unk60 |= UNK60_FLAG_2;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C = *arg2.vector;
+        break;
+    case 28:
+        D_800DDB00[arg0]->unk60 |= UNK60_FLAG_2;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C = *arg2.vector;
+        break;
+    case 20:
+    case 29:
+        D_800DDB00[arg0]->unk60 |= UNK60_FLAG_4;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C = *arg2.vector;
+        break;
+    case 25:
+        D_800DDB00[arg0]->unk60 |= UNK60_FLAG_2;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vx += arg2.vector->vx;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vy += arg2.vector->vy;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk70 + 1].unk0C.vz += arg2.vector->vz;
+        break;
+    case 26:
+        D_800DDB00[arg0]->unk60 |= UNK60_FLAG_4;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vx = arg2.vector->vx;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vy = arg2.vector->vy;
+        D_800DDB00[arg0]->unk04[D_800DDB00[arg0]->unk71 + 1].unk0C.vz = arg2.vector->vz;
+        break;
+    case 21:
+        D_800DDB00[arg0]->unk60 &= ~UNK60_FLAG_2;
+        break;
+    case 22:
+        D_800DDB00[arg0]->unk60 &= ~UNK60_FLAG_4;
+        break;
+    case 15:
+        for (i = 0; i < 2; i++) {
+            packet = D_800DDB00[arg0]->unk58[i];
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk30; j++) {
+                POLY_G3 *poly = packet;
+
+                SetSemiTrans(poly, arg2.abe);
+                packet = &poly[1];
+            }
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk34; j++) {
+                POLY_G4 *poly = packet;
+
+                SetSemiTrans(poly, arg2.abe);
+                packet = &poly[1];
+            }
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk38; j++) {
+                POLY_FT3 *poly = packet;
+
+                SetSemiTrans(poly, arg2.abe);
+                packet = &poly[1];
+            }
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk3C; j++) {
+                POLY_FT4 *poly = packet;
+
+                SetSemiTrans(poly, arg2.abe);
+                packet = &poly[1];
+            }
+        }
+        break;
+    case 16:
+        color.r = arg2.color->r;
+        color.g = arg2.color->g;
+        color.b = arg2.color->b;
+        for (i = 0; i < 2; i++) {
+            packet = D_800DDB00[arg0]->unk58[i];
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk30; j++) {
+                POLY_G3 *poly = packet;
+
+                setRGB0(poly, color.r, color.g, color.b);
+                setRGB1(poly, color.r, color.g, color.b);
+                setRGB2(poly, color.r, color.g, color.b);
+                packet = &poly[1];
+            }
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk34; j++) {
+                POLY_G4 *poly = packet;
+
+                setRGB0(poly, color.r, color.g, color.b);
+                setRGB1(poly, color.r, color.g, color.b);
+                setRGB2(poly, color.r, color.g, color.b);
+                packet = &poly[1];
+            }
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk38; j++) {
+                POLY_FT3 *poly = packet;
+
+                setRGB0(poly, color.r, color.g, color.b);
+                packet = &poly[1];
+            }
+            for (j = 0; j < D_800DDB00[arg0]->unk00.ptr->unk3C; j++) {
+                POLY_FT4 *poly = packet;
+
+                setRGB0(poly, color.r, color.g, color.b);
+                packet = &poly[1];
+            }
+        }
+        break;
+    }
+}
+
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C2B04);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C2C00);
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object11", func_800C3278);
