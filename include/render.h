@@ -4,6 +4,8 @@
 #include "common.h"
 #include "battle_anim.h"
 
+s32 findNthSetBit(s32 arg0, s32 arg1);
+
 /* --- render flag bitmask (render.c) --- */
 
 /** @brief Global render-flag bitmask cleared and inspected during transitions. */
