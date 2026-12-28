@@ -143,7 +143,7 @@ typedef struct {
     /* 0x1A */ u8 pad1A[6];            /**< Unknown. */
     /* 0x20 */ u8 *itemPtr;            /**< Item/ability data pointer passed to rendering callbacks. */
     /* 0x24 */ u8 *itemPtr2;           /**< Secondary item/ability data pointer. */
-    /* 0x28 */ s32 dataPtr;            /**< Pointer to ability data table. */
+    /* 0x28 */ s16 *dataPtr;           /**< Pointer to ability data table. */
     /* 0x2C */ s32 dataPtr2;           /**< Magic-availability mask / secondary data pointer. */
     /* 0x30 */ u16 parentParam;        /**< Parameter from parent menu context. */
     /* 0x32 */ u16 discId;             /**< Current disc / GF availability mask. */

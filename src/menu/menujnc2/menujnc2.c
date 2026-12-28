@@ -1211,12 +1211,12 @@ void renderStatDeltaEntry(JunctionMenuCtx *ctx, s32 renderCtx, s32 column) {
     s16 buffer1[36];
     s16 buffer2[36];
 
-    if (ctx->dataPtr == 0) {
+    if (ctx->dataPtr == NULL) {
         return;
     }
 
     func_801F5984(D_801EEB1C, buffer1, 11);
-    func_801F5984((u8 *)ctx->dataPtr, buffer2, 11);
+    func_801F5984(ctx->dataPtr, buffer2, 11);
 
     {
         s32 statIdx = ctx->unk4E;
@@ -1917,7 +1917,7 @@ dispatch:
             }
             break;
         case 0x9:
-            ctx->dataPtr = (s32)D_801EEB38;
+            ctx->dataPtr = D_801EEB38;
             ctx->statInfo[2] = 7;
             ctx->unk40 = 0;
             ctx->unk4C = 0;
@@ -1957,7 +1957,7 @@ dispatch:
             }
             break;
         case 0xC:
-            ctx->dataPtr = (s32)D_801EEB30;
+            ctx->dataPtr = D_801EEB30;
             updateJunctionSlotCount(ctx);
             ctx->unk40 = 0;
             /* fallthrough */
@@ -2333,7 +2333,7 @@ dispatch:
             break;
         }
         case 0x23:
-            ctx->dataPtr = (s32)D_801EEB28;
+            ctx->dataPtr = D_801EEB28;
             ctx->unk36 = 0;
             ctx->unk4A = 0;
             ctx->unk58 = 0xA;
@@ -3601,7 +3601,7 @@ void *renderStatDeltaBar(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s
     s32 animScale;
     s32 h;
 
-    if (ctx->dataPtr == 0) {
+    if (ctx->dataPtr == NULL) {
         return cursorY;
     }
 
@@ -5352,7 +5352,7 @@ void initJunctionMenu(MenuParentCtx *parentCtx) {
         ctx->unk4E = 0;
         ctx->unk50 = 0;
         ctx->unk40 = 0;
-        ctx->dataPtr = (s32)D_801EEB28;
+        ctx->dataPtr = D_801EEB28;
         ctx->unk63 = 0;
         initJunctionChars(ctx->parentParam);
         initJunctionGfTable();
