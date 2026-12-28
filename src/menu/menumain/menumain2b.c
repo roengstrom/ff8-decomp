@@ -2504,23 +2504,20 @@ s32 func_801F7394(s32 a0) {
  * Sets up g_menuDisplayCfg rendering params (icon 0x4A), then renders
  * the list, scroll indicator, and footer/help text.
  */
-void func_801F739C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, MenuRowCallback a5) {
-    s32 base = (s32)&g_menuDisplayCfg;
-    s32 ret1;
-    s32 ret2;
+void *func_801F739C(void *a0, void *a1, s32 a2, s32 a3, s32 a4, MenuRowCallback a5) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-    *(u8 *)(base + 0x10) = 0x4A;  /* iconType */
-    *(u8 *)(base + 0x11) = 0;     /* iconSubType */
-    *(s16 *)&g_menuDisplayCfg = a2;     /* x */
-    *(s16 *)(base + 4) = 0x9A;    /* w */
-    *(s16 *)(base + 2) = a3;      /* y */
-    *(s16 *)(base + 6) = 0x40;    /* h */
-    *(u8 *)(base + 0x13) = 4;     /* columnCount */
-    *(u8 *)(base + 0x1E) = a4;    /* itemId */
-
-    ret1 = func_801F5F30(a0, a1, a2 + 0x24, a3, g_menuTint[MENU_TINT_NORMAL], *(u8 *)(base + 0x16) /* pageStart */);
-    ret2 = func_801F5F60(a0, ret1, g_menuTint[MENU_TINT_NORMAL], 3);
-    func_801EFBB4(a0, ret2, a5);
+    cfg->iconType = ICON_MAGIC;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = a2;
+    cfg->windowBackgroundRect.w = 154;
+    cfg->windowBackgroundRect.y = a3;
+    cfg->windowBackgroundRect.h = 64;
+    cfg->columnCount = 4;
+    cfg->itemId = a4;
+    a1 = func_801F5F30(a0, a1, a2 + 36, a3, g_menuTint[MENU_TINT_NORMAL], cfg->pageStart);
+    a1 = func_801F5F60(a0, a1, g_menuTint[MENU_TINT_NORMAL], 3);
+    return func_801EFBB4(a0, a1, a5);
 }
 
 s32 func_801F7454(s32 charId, s32 magicId, s32 amount) {

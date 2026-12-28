@@ -1,6 +1,7 @@
 #include "battle_results/number.h"
 #include "snd_sfx.h"
 #include "ui/display.h"
+#include "menu_tint.h"
 #include "character.h"
 #include "common.h"
 #include "render.h"
@@ -15,12 +16,18 @@
 #include "card.h"
 #include "menumgc.h"
 #include "numstr.h"
+#include "render.h"
 #include "psxsdk/libetc.h"
 #include "status.h"
 #include "ui/icon.h"
 #include "ui/text.h"
 
+#define COMMAND_FLAG_01 0x01
+#define COMMAND_FLAG_02 0x02
+#define COMMAND_FLAG_04 0x04
+#define COMMAND_FLAG_08 0x08
 
+#define PROMPT_PANEL_OT_INDEX 4
 
 extern u8 D_801ED014;
 extern s32 popcount(s32 a0);
@@ -29,13 +36,20 @@ extern s32 popcount(s32 a0);
 static s32 func_801E5D64(s32 charA, s32 charB, s32 slotA, s32 slotB);
 s32 func_801E5E74(s32 fromChar, s32 toChar);
 static s32 func_801E5F5C(s32 charIdx, s32 spellId);
-s32 func_801E6058(s32 charIdx, s32 spellId);
-s32 func_801E626C(s32 charA, s32 charB, s32 slotA, s32 slotB);
+static s32 func_801E6058(s32 charIdx, s32 spellId);
+static s32 func_801E626C(s32 charA, s32 charB, s32 slotA, s32 slotB);
 s32 func_801E64FC(s32 charIdx, s32 order);
-void func_801E66C0(MagicMenuCtx *ctx);
-void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row);
-void func_801E6858(MagicMenuCtx *ctx, s32 a1, s32 row);
-void func_801E6940(MagicMenuCtx *ctx, s32 a1, s32 row);
+static void func_801E66C0(MagicMenuCtx *ctx);
+static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 unused);
+static void *func_801EB0F4(MagicMenuCtx *ctx, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void *func_801EB2D4(void *ot, void *prim, s32 page, s32 row, s32 xOffset);
+static void *func_801EB454(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, MenuRowCallback drawRow);
+static void *func_801EB6A4(void *ot, void *prim, s32 page, s32 row, s32 xOffset);
+static void *func_801EB80C(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y);
+static void *func_801EBA68(MagicMenuCtx *ctx, u32 *ot, void *prim, s32 x, s32 y);
+static void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row);
+static void func_801E6858(MagicMenuCtx *ctx, s32 a1, s32 row);
+static void func_801E6940(MagicMenuCtx *ctx, s32 a1, s32 row);
 static s32 func_801E6B8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_801E6CCC(s32 arg0);
 static s32 func_801E6DD0(s32 charIdx, s32 spellId, s32 targetMask);
@@ -355,9 +369,128 @@ static s32 func_801E5F5C(s32 charIdx, s32 spellId) {
     return newHp < hp;
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6058);
+static s32 func_801E6058(s32 arg0, s32 arg1) {
+    BattleCharData stats;
+    MagicSlot *magic;
+    s32 hp = g_gameState.chars[arg0].currentHp;
+    s32 spellId;
+    u32 usedMask;
+    s32 qty;
+    s32 slot;
+    s32 moved;
+    s32 have;
+    s32 newHp;
+    s32 i;
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E626C);
+    func_801F7B10(arg0);
+    func_801F7B10(arg1);
+    spellId = g_gameState.chars[arg0].junctions[JUNCTION_HP];
+    if (spellId == MAGIC_NONE) {
+        return 0;
+    }
+    magic = g_gameState.chars[arg1].magic;
+    usedMask = 0;
+    for (i = 0; i < MAGIC_SLOT_COUNT; i++, magic++) {
+        s32 id = magic->magicId;
+        s32 count = magic->quantity;
+
+        if (id == spellId) {
+            if (count == 100) {
+                return 0;
+            }
+        } else if (id != MAGIC_NONE) {
+            usedMask |= 1U << i;
+        }
+    }
+    if (usedMask == 0xFFFFFFFF) {
+        return 0;
+    }
+    qty = func_801E5CAC(arg0, spellId);
+    if (qty == 0) {
+        return 0;
+    }
+    slot = func_801E5C00(arg0, spellId);
+    have = func_801E5CAC(arg1, spellId);
+    if (have != 0) {
+        moved = 100 - have;
+        if (qty < moved) {
+            moved = qty;
+        }
+    } else {
+        moved = 0;
+        for (i = 0; i < MAGIC_SLOT_COUNT; i++) {
+            if (g_gameState.chars[arg1].magic[i].magicId == MAGIC_NONE) {
+                moved = qty;
+            }
+        }
+    }
+    g_gameState.chars[arg0].magic[slot].quantity -= moved;
+    func_801F537C(arg0, &stats);
+    newHp = stats.currentHp;
+    g_gameState.chars[arg0].magic[slot].magicId = spellId;
+    g_gameState.chars[arg0].magic[slot].quantity = qty;
+    g_gameState.chars[arg0].junctions[JUNCTION_HP] = spellId;
+    g_gameState.chars[arg0].currentHp = hp;
+    func_801F5400(arg0);
+    return newHp < hp;
+}
+
+static s32 func_801E626C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 qtyA;
+    s32 qtyB;
+    s32 junctionA;
+    s32 junctionB;
+    s32 hpA;
+    s32 hpB;
+    s32 spellA;
+    s32 spellB;
+    s32 qty;
+
+    hpA = g_gameState.chars[arg0].currentHp;
+    qtyA = g_gameState.chars[arg0].magic[arg2].quantity;
+    spellA = g_gameState.chars[arg0].magic[arg2].magicId;
+    hpB = g_gameState.chars[arg1].currentHp;
+    qtyB = g_gameState.chars[arg1].magic[arg3].quantity;
+    spellB = g_gameState.chars[arg1].magic[arg3].magicId;
+    junctionA = func_801E5C50(arg0, spellA);
+    junctionB = func_801E5C50(arg1, spellB);
+    func_801F78D8(arg0, spellA);
+    func_801F78D8(arg1, spellB);
+    if (spellA != spellB) {
+        qty = func_801E5CAC(arg1, spellA);
+        if (qty != 0) {
+            qtyA = qty + func_801E5CAC(arg0, spellA);
+            g_gameState.chars[arg1].magic[arg3].magicId = MAGIC_NONE;
+            g_gameState.chars[arg1].magic[arg3].quantity = 0;
+            arg3 = func_801E5C00(arg1, spellA);
+        }
+        qty = func_801E5CAC(arg0, spellB);
+        if (qty != 0) {
+            qtyB = qty + func_801E5CAC(arg1, spellB);
+            g_gameState.chars[arg0].magic[arg2].magicId = MAGIC_NONE;
+            g_gameState.chars[arg0].magic[arg2].quantity = 0;
+            arg2 = func_801E5C00(arg0, spellB);
+        }
+    }
+    g_gameState.chars[arg0].magic[arg2].magicId = spellB;
+    g_gameState.chars[arg0].magic[arg2].quantity = qtyB;
+    g_gameState.chars[arg1].magic[arg3].magicId = spellA;
+    g_gameState.chars[arg1].magic[arg3].quantity = qtyA;
+    if (junctionA >= 0) {
+        func_801F784C(arg0, spellB, junctionA);
+    }
+    if (junctionB >= 0) {
+        func_801F784C(arg1, spellA, junctionB);
+    }
+    func_801F5400(arg0);
+    func_801F5400(arg1);
+    func_801F7B10(arg0);
+    func_801F7B10(arg1);
+    if (g_gameState.chars[arg0].currentHp < hpA) {
+        return 1;
+    }
+    return g_gameState.chars[arg1].currentHp < hpB;
+}
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E64FC);
 
@@ -392,7 +525,24 @@ s32 func_801E668C(s32 a0) {
     return mask != 0;
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E66C0);
+static void func_801E66C0(MagicMenuCtx *ctx) {
+    s32 charIdx = ctx->charIdx;
+
+    if ((1 << charIdx) & _getJunctionableCharMask()) {
+        ctx->commandMask = COMMAND_FLAG_01 | COMMAND_FLAG_08;
+    } else {
+        ctx->commandMask = COMMAND_FLAG_08;
+    }
+    if (func_801F79F8(SEALED_MAGIC)) {
+        ctx->commandMask = COMMAND_FLAG_08;
+    }
+    if (popcount(func_80036EC0()) >= 2) {
+        ctx->commandMask |= COMMAND_FLAG_02 | COMMAND_FLAG_04;
+    }
+    if (!((ctx->commandMask >> ctx->commandIdx) & 1)) {
+        ctx->commandIdx = func_80035B28(ctx->commandMask, ctx->commandIdx);
+    }
+}
 
 /**
  * @brief Get the quantity of a magic spell in a character's slot.
@@ -447,7 +597,12 @@ void func_801E67E0(s32 charIdx, s32 slotIdx, s32 value) {
  * @param a1 X position parameter.
  * @param a2 Row index (multiplied by 13 and offset by 0x78 for Y position).
  */
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6810);
+static void func_801E6810(MagicMenuCtx *ctx, s32 a1, s32 row) {
+    s32 x = 202;
+
+    x -= ctx->unk5B / 2;
+    DrawMenuHandPointer(a1, 8, x, row * 13 + 120);
+}
 
 /**
  * @brief Render magic entry with adjusted width based on character attribute.
@@ -459,7 +614,12 @@ INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6810);
  * @param a1 X position parameter.
  * @param a2 Row index (multiplied by 13 and offset by 0x71 for Y position).
  */
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6858);
+static void func_801E6858(MagicMenuCtx *ctx, s32 a1, s32 row) {
+    s32 x = 202;
+
+    x -= ctx->unk5B / 2;
+    DrawMenuHandPointer(a1, 8, x, row * 13 + 113);
+}
 
 /**
  * @brief Render magic entry at Y position computed from row modulo 4.
@@ -479,7 +639,16 @@ void func_801E68F0(s32 a0, s32 a1) {
     DrawMenuHandPointer(a0, 0, 0xD4, (a1 % 4) * 13 + 0x8D);
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801E6940);
+static void func_801E6940(MagicMenuCtx *ctx, s32 arg1, s32 arg2) {
+    s32 slide = ctx->sortPopupSlide;
+    s32 y = 208 - ctx->sortOptionCount * 13;
+
+    y += arg2 * 13;
+    slide = ONE - slide;
+    slide = g_menuEasingTable[slide / 64];
+    slide = slide * 160 / ONE;
+    DrawMenuHandPointer(arg1, 0, 42 - slide, y);
+}
 
 /**
  * @brief Draw the command-row cursor over command @p a2.
@@ -2714,9 +2883,65 @@ dispatch:
     return;
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EAF50);
+static void *func_801EAF50(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 unused) {
+    MenuDisplayConfig *cfg;
+    s16 *ids;
+    s32 count;
+    s32 top;
+    s32 drawX;
+    s32 drawY;
+    u8 *text;
+    s32 offset;
+    s32 color;
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB0F4);
+    if (ctx->sortOptionList == NULL || ctx->sortPopupSlide == 0) {
+        return prim;
+    }
+    offset = ONE - ctx->sortPopupSlide;
+    offset = g_menuEasingTable[offset / 64];
+    offset = offset * 160 / ONE;
+    x -= offset;
+    cfg = &g_menuDisplayCfg;
+    ids = D_801EC820;
+    count = ctx->sortOptionCount;
+    color = DIALOG_COLOR_WHITE;
+    drawX = x + 12;
+    top = 202 - count * 13;
+    drawY = top + 6;
+    while (1) {
+        s32 id = *ids;
+
+        if (id < 0) {
+            break;
+        }
+        text = GetMenuText(1, 8, id, 0);
+        prim = func_801F0FEC(ot, prim, drawX, drawY, text, color);
+        drawY += 13;
+        ids++;
+    }
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = top;
+    cfg->windowBackgroundRect.w = 166;
+    cfg->windowBackgroundRect.h = count * 13 + 12;
+    prim = DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return prim;
+}
+
+static void *func_801EB0F4(MagicMenuCtx *ctx, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 mask = ctx->commandMask;
+
+    arg2 = func_801F5A38(arg1, arg2, arg3 + 26, arg4 + 6, 8, D_801EC814, mask);
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = arg3;
+    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.w = 244;
+    cfg->windowBackgroundRect.h = 18;
+    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Render a list item with name lookup and positioned text.
@@ -2778,15 +3003,181 @@ void func_801EB250(u8 *a0, void *a1, void *a2, s32 a3, s32 arg4) {
     func_801EFBB4(a1, a2, func_801EB1A0);
 }
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB2D4);
+static void *func_801EB2D4(void *ot, void *prim, s32 page, s32 row, s32 xOffset) {
+    s32 magicId = page * 4 + row;
+    s32 charIdx = g_menuDisplayCfg.itemId;
+    s32 qty = g_gameState.chars[charIdx].magic[magicId].quantity;
+    s32 x;
+    s32 y;
+    s32 color;
+    s32 xsum;
+    s32 ysum;
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB454);
+    magicId = g_gameState.chars[charIdx].magic[magicId].magicId;
+    x = g_menuDisplayCfg.windowBackgroundRect.x + xOffset;
+    y = g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB6A4);
+    if (qty != 0 && magicId != MAGIC_NONE) {
+        if (func_801F1CE8(charIdx, magicId)) {
+            xsum = x + 97;
+            ysum = y + 7;
+            prim = drawIcon(ot, prim, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
+        }
+        color = func_801E599C(magicId) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+        xsum = x + 12;
+        ysum = y + 7;
+        prim = func_801F0FEC(ot, prim, xsum, ysum, getMagicNamePtr(magicId), color);
+        xsum = x + 142;
+        ysum = y + 7;
+        prim = drawNumberMenuTint(ot, prim, (ysum << 16) | (xsum & 0xFFFF), qty, color);
+    }
+    return prim;
+}
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EB80C);
+static void *func_801EB454(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y, MenuRowCallback drawRow) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    CharMenuInfo *info;
+    CharacterData *chr;
+    s32 offset = ctx->slideOffset;
+    s32 drawX;
+    s32 drawY;
 
-INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EBA68);
+    offset = g_menuEasingTable[ABS(offset) / 64];
+    if (ctx->slideOffset < 0) {
+        offset = -offset;
+    }
+    drawX = x;
+    drawY = y;
+    if (offset != 0) {
+        info = &g_charMenuInfo[ctx->prevCharIdx];
+        chr = &g_gameState.chars[ctx->prevCharIdx];
+        offset = offset * 384 / ONE;
+        drawX += offset;
+        drawX += ctx->slideOffset > 0 ? -384 : 384;
+        cfg = &g_menuDisplayCfg;
+        cfg->pageStart = ctx->upperPage;
+        cfg->pageEnd = ctx->upperPrevPage;
+        cfg->scrollOffset = ctx->upperPageSlide;
+        cfg->dataPtr = NULL;
+        cfg->itemId = ctx->prevCharIdx;
+        prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->prevCharIdx, drawRow);
+        prim = func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
+        drawX = x + offset;
+        drawY = y;
+    }
+    info = &g_charMenuInfo[ctx->charIdx];
+    chr = &g_gameState.chars[ctx->charIdx];
+    cfg->pageStart = ctx->upperPage;
+    cfg->pageEnd = ctx->upperPrevPage;
+    cfg->scrollOffset = ctx->upperPageSlide;
+    cfg->dataPtr = NULL;
+    cfg->itemId = ctx->charIdx;
+    prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->charIdx, drawRow);
+    return func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
+}
+
+static void *func_801EB6A4(void *ot, void *prim, s32 page, s32 row, s32 xOffset) {
+    s32 magicId = page * 4 + row;
+    s32 charIdx = g_menuDisplayCfg.itemId;
+    s32 qty = g_gameState.chars[charIdx].magic[magicId].quantity;
+    s32 x;
+    s32 y;
+    s32 color;
+    s32 xsum;
+    s32 ysum;
+
+    magicId = g_gameState.chars[charIdx].magic[magicId].magicId;
+    x = g_menuDisplayCfg.windowBackgroundRect.x + xOffset;
+    y = g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
+
+    if (qty != 0 && magicId != MAGIC_NONE) {
+        if (func_801F1CE8(charIdx, magicId)) {
+            xsum = x + 97;
+            ysum = y + 7;
+            prim = drawIcon(ot, prim, ICON_JUNCTION_MARK, xsum, ysum, g_menuTint[MENU_TINT_NORMAL]);
+        }
+        color = DIALOG_COLOR_WHITE;
+        xsum = x + 12;
+        ysum = y + 7;
+        prim = func_801F0FEC(ot, prim, xsum, ysum, getMagicNamePtr(magicId), color);
+        xsum = x + 142;
+        ysum = y + 7;
+        prim = drawNumberMenuTint(ot, prim, (ysum << 16) | (xsum & 0xFFFF), qty, color);
+    }
+    return prim;
+}
+
+static void *func_801EB80C(MagicMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    CharMenuInfo *info;
+    CharacterData *chr;
+    s32 offset = ctx->partnerSlideOffset;
+    s32 drawX;
+    s32 drawY;
+
+    offset = g_menuEasingTable[ABS(offset) / 64];
+    if (ctx->partnerSlideOffset < 0) {
+        offset = -offset;
+    }
+    y += 91;
+    drawX = x;
+    drawY = y;
+    if (offset != 0) {
+        info = &g_charMenuInfo[ctx->prevCharIdx];
+        chr = &g_gameState.chars[ctx->prevCharIdx];
+        offset = offset * 384 / ONE;
+        drawX += offset;
+        drawX += ctx->partnerSlideOffset > 0 ? -384 : 384;
+        cfg = &g_menuDisplayCfg;
+        cfg->pageStart = ctx->lowerPage;
+        cfg->pageEnd = ctx->lowerPrevPage;
+        cfg->scrollOffset = ctx->lowerPageSlide;
+        cfg->dataPtr = NULL;
+        cfg->itemId = ctx->prevCharIdx;
+        prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->prevCharIdx, func_801EB6A4);
+        prim = func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
+        drawX = x + offset;
+        drawY = y;
+    }
+    info = &g_charMenuInfo[ctx->partnerCharIdx];
+    chr = &g_gameState.chars[ctx->partnerCharIdx];
+    cfg->pageStart = ctx->lowerPage;
+    cfg->pageEnd = ctx->lowerPrevPage;
+    cfg->scrollOffset = ctx->lowerPageSlide;
+    cfg->dataPtr = NULL;
+    cfg->itemId = ctx->partnerCharIdx;
+    prim = func_801F739C(ot, prim, drawX + 200, drawY + 56, ctx->partnerCharIdx, func_801EB6A4);
+    return func_801F64A4(ot, prim, drawX, drawY, chr, info, 1);
+}
+
+static void *func_801EBA68(MagicMenuCtx *ctx, u32 *ot, void *prim, s32 x, s32 y) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color = DIALOG_COLOR_WHITE;
+    s32 drawX;
+    s32 drawY;
+    u8 *text;
+
+    ot = &ot[PROMPT_PANEL_OT_INDEX];
+    drawX = x + 10;
+    drawY = y + 7;
+    if (g_gameState.chars[ctx->charIdx].magic[ctx->slotCursor[ctx->charIdx]].magicId == MAGIC_NONE) {
+        text = GetMenuText(1, 8, 10, 0);
+    } else {
+        text = GetMenuText(1, 8, 5, 0);
+    }
+    prim = func_801F0FEC(ot, prim, drawX, drawY, text, color);
+    drawY += 13;
+    text = GetMenuText(1, 8, 6, 0);
+    prim = func_801F0FEC(ot, prim, drawX, drawY, text, color);
+
+    cfg->iconType = ICON_CHOICE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = ctx->unk5B;
+    cfg->windowBackgroundRect.h = 38;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 INCLUDE_ASM("asm/ovl/menumgc/nonmatchings/menumgc", func_801EBBE4);
 
