@@ -354,7 +354,7 @@ void func_800383B8(s32 key, s32 status) {
  *  @param a0 Table index (only low 8 bits used).
  *  @return The byte value at D_8005644B[a0 & 0xFF].
  */
-u8 lookupFieldTable(s32 tableIdx) {
+s32 lookupFieldTable(s32 tableIdx) {
     return D_8005644B[tableIdx & 0xFF];
 }
 

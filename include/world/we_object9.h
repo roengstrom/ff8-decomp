@@ -56,6 +56,11 @@ typedef struct {
     s32      entry_base_off;  /* 0x28: offset from blob base to first pool entry */
 } LookupBlob;
 
+typedef struct {
+    SVECTOR unk00[7];
+    s32 unk38[5];
+} ST_FUNC_800BA870; /* 0x4C bytes */
+
 /* File-private byte-array view of the game-state block (unsized to force
  * self-expanded global addressing for matching codegen). */
 
@@ -69,12 +74,22 @@ extern s32             D_800DD698;
 extern s32             D_800DD69C;
 extern s32             D_800C971C;
 
+extern s32 func_800BA870(ST_FUNC_800BA870 *arg0);
+extern void func_800BAC84(u8 *p);
 extern s32 func_800BC218(s32 modelId, VECTOR *, SVECTOR *);
 extern void func_800BC44C(void);
 extern s32 func_800BC46C(u16 *out);
 extern s32 func_800BC5E0(s32 modelId);
 extern s32 func_800BC688(s32 key, s32 start);
+extern u8 *func_800BC6E8(u8 *dst, s32 idx);
 extern u8 *func_800BC744(u8 *dst, s32 idx);
+extern u8 *func_800BC7D0(u8 *dst, s32 idx);
+extern void func_800BC8B8(u8 *buf, s32 magicId);
+extern void func_800BCA54(u8 *buf, s32 id);
+extern u8 *func_800BCA74(u8 *dst, s32 idx, u8 *p1, u8 *p2, u8 *p3, u8 *p4);
+extern u8 *func_800BCC70(u8 *dst, s32 idx, u8 *p1, u8 *p2, u8 *p3, u8 *p4);
+extern void func_800BCF30(s32 angle, Vec3 *out);
+extern s32 func_800BCF84(s32 id, s32 param);
 extern s32 func_800BD040(s32 unused);
 extern s32 func_800BD058(s32 amount);
 extern s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle);

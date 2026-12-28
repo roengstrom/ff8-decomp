@@ -64,7 +64,6 @@ extern CVECTOR D_8009815C;
 extern s16 D_800C5928[][4];
 extern s8 D_800C5968[][4];
 extern SlotEntry D_800C5B5C[];
-extern VECTOR D_800C5C08;
 extern s32 D_800C9FD4;
 extern u16 D_800DB0EC;
 extern u8 D_800DD668;
