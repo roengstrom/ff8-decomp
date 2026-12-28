@@ -20,6 +20,9 @@
 #define FUNC_801F0028_FLAG_01 0x01
 #define FUNC_801E78BC_FLAG_01 0x01
 #define FUNC_801E78BC_FLAG_02 0x02
+#define FUNC_801E5F94_FLAG_01 0x01
+#define CHARACTER_GRID_COLUMNS 4
+#define CHARACTER_GRID_ROWS (CHARACTER_COUNT / CHARACTER_GRID_COLUMNS)
 
 typedef struct {
     /** 0x00 */ s32 unk00[4];
@@ -60,11 +63,13 @@ void func_801E5800(func_801E7318_arg0 *arg0, s32 arg1);
 s32 func_801E5A08(func_801E7318_arg0 *arg0, s32 arg1, s32 arg2);
 void func_801E5B6C(s32, s32);
 void func_801E5E0C(func_801E7318_arg0 *arg0);
+static void func_801E58EC(func_801E7318_arg0 *a0, s32 a1);
 static u8 *func_801E5954(s32 a0);
+static u8 *func_801E5980(s32 a0);
 static s32 func_801E59AC(func_801E7318_arg0 *arg0);
 static s32 func_801E5CE8(s32 arg0, s32 arg1);
 static void func_801E5DE4(s32 arg0, s32 arg1);
-static void func_801E5F94(func_801E7318_arg0 *arg0);
+static void func_801E5F94(func_801E7318_arg0 *ctx);
 static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
@@ -99,10 +104,10 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5800);
  * @param a0 Party context pointer.
  * @param a1 Render context pointer.
  */
-void func_801E58EC(func_801E7318_arg0 *a0, s32 a1) {
+static void func_801E58EC(func_801E7318_arg0 *a0, s32 a1) {
     s16 buf[36];
     func_801F5984(D_801E9528, buf, 4);
-    DrawMenuHandPointer(a1, 0, buf[a0->unk40] + 0x32, 0xD);
+    DrawMenuHandPointer(a1, 0, buf[a0->unk40] + 50, 13);
 }
 
 /** @brief Draw inner panel with section id 0x4 and clear flag. */
@@ -111,7 +116,7 @@ static u8 *func_801E5954(s32 a0) {
 }
 
 /** @brief Draw inner panel with section id 0x4 and set flag. */
-u8 *func_801E5980(s32 a0) {
+static u8 *func_801E5980(s32 a0) {
     return GetMenuText(1, 4, a0, 1);
 }
 
@@ -189,37 +194,39 @@ static void func_801E5DE4(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5E0C);
 
-static void func_801E5F94(func_801E7318_arg0 *arg0) {
+static void func_801E5F94(func_801E7318_arg0 *ctx) {
     u16 *statePtr;
     u16 inputRepeat;
     u16 inputNew;
+    u16 state;
 
     inputRepeat = g_menuDisplayCfg.inputRepeat;
     inputNew = g_menuDisplayCfg.inputNew;
-    if (D_801E9540 != 0 && func_801F1200() != 0 && arg0->unk10 != 18) {
-        arg0->unk10 = 18;
+    if (D_801E9540 != 0 && func_801F1200() != 0 && ctx->unk10 != 18) {
+        ctx->unk10 = 18;
     }
-    statePtr = &arg0->unk10;
-    switch (*statePtr) {
+    statePtr = &ctx->unk10;
+    state = *statePtr;
+    switch (state) {
     case 0:
-        arg0->unk4F = 0;
-        arg0->unk26 = 0;
+        ctx->unk4F = 0;
+        ctx->unk26 = 0;
         *statePtr = 1;
         break;
     case 1:
-        arg0->unk26 += ONE / 16;
-        if (arg0->unk26 >= ONE) {
+        ctx->unk26 += ONE / 16;
+        if (ctx->unk26 >= ONE) {
             *statePtr = 2;
         }
-        func_801E58EC(arg0, 0);
-        func_801E5800(arg0, 1);
+        func_801E58EC(ctx, 0);
+        func_801E5800(ctx, 1);
         break;
     case 2:
-        if (arg0->unk41 != 0) {
-            s32 slot = arg0->unk43 % 4;
-            s32 row = arg0->unk43 / 4;
+        if (ctx->unk41 != 0) {
+            s32 slot = ctx->unk43 % CHARACTER_GRID_COLUMNS;
+            s32 row = ctx->unk43 / CHARACTER_GRID_COLUMNS;
 
-            if ((inputRepeat & PADLdown) && row < 1) {
+            if ((inputRepeat & PADLdown) && row < CHARACTER_GRID_ROWS - 1) {
                 row++;
                 sendSpuCommand(1);
             }
@@ -228,25 +235,25 @@ static void func_801E5F94(func_801E7318_arg0 *arg0) {
                 sendSpuCommand(1);
             }
             if ((inputNew & PADLleft) && slot == 0) {
-                if (arg0->unk4F == 1 && arg0->unk50 != PARTY_SLOT_EMPTY && ((arg0->unk2A >> arg0->unk50) & 1) && arg0->unk40 == 0) {
+                if (ctx->unk4F == 1 && ctx->unk50 != PARTY_SLOT_EMPTY && ((ctx->unk2A >> ctx->unk50) & FUNC_801E5F94_FLAG_01) && ctx->unk40 == 0) {
                     sendSpuCommand(5);
                 } else {
                     sendSpuCommand(1);
-                    arg0->unk41 = 0;
+                    ctx->unk41 = 0;
                 }
             } else {
                 if ((inputRepeat & PADLleft) && slot > 0) {
                     slot--;
                     sendSpuCommand(1);
                 }
-                if ((inputRepeat & PADLright) && slot < 3) {
+                if ((inputRepeat & PADLright) && slot < CHARACTER_GRID_COLUMNS - 1) {
                     slot++;
                     sendSpuCommand(1);
                 }
             }
-            arg0->unk43 = slot + row * 4;
+            ctx->unk43 = slot + row * CHARACTER_GRID_COLUMNS;
         } else {
-            s32 slot = arg0->unk42;
+            s32 slot = ctx->unk42;
 
             if ((inputRepeat & PADLdown) && slot < PARTY_SLOT_COUNT - 1) {
                 slot++;
@@ -256,118 +263,122 @@ static void func_801E5F94(func_801E7318_arg0 *arg0) {
                 slot--;
                 sendSpuCommand(1);
             }
-            arg0->unk42 = slot;
+            ctx->unk42 = slot;
             if (inputNew & PADLright) {
-                if (arg0->unk51 == 0) {
+                if (ctx->unk51 == 0) {
                     sendSpuCommand(5);
-                } else if (arg0->unk4F == 1) {
-                    if (arg0->unk50 != PARTY_SLOT_EMPTY && ((arg0->unk2A >> arg0->unk50) & 1) && arg0->unk40 == 0) {
+                } else if (ctx->unk4F == 1) {
+                    if (ctx->unk50 != PARTY_SLOT_EMPTY && ((ctx->unk2A >> ctx->unk50) & FUNC_801E5F94_FLAG_01) && ctx->unk40 == 0) {
                         sendSpuCommand(5);
                     } else {
                         sendSpuCommand(1);
-                        arg0->unk41 = 1;
+                        ctx->unk41 = 1;
                     }
                 } else {
                     sendSpuCommand(1);
-                    arg0->unk41 = 1;
+                    ctx->unk41 = 1;
                 }
             }
         }
-        func_801E58EC(arg0, 0);
-        if (arg0->unk4F != 0) {
-            func_801E5800(arg0, 0);
+        func_801E58EC(ctx, 0);
+        if (ctx->unk4F != 0) {
+            func_801E5800(ctx, 0);
         }
-        func_801E5800(arg0, 1);
+        func_801E5800(ctx, 1);
         if (inputNew & PADRdown) {
-            s32 character = func_801E59AC(arg0);
+            s32 character = func_801E59AC(ctx);
 
-            if (arg0->unk40 == 1 && (character == PARTY_SLOT_EMPTY || (arg0->unk50 == character && arg0->unk4F != 0))) {
+            if (ctx->unk40 == 1 && (character == PARTY_SLOT_EMPTY || (ctx->unk50 == character && ctx->unk4F != 0))) {
                 sendSpuCommand(5);
-            } else if (arg0->unk4F != 0) {
-                if (arg0->unk40 == 0) {
-                    if (func_801E5A08(arg0, arg0->unk50, character) != 0) {
+            } else if (ctx->unk4F != 0) {
+                if (ctx->unk40 == 0) {
+                    if (func_801E5A08(ctx, ctx->unk50, character) != 0) {
                         sendSpuCommand(2);
-                        arg0->unk4F = 0;
+                        ctx->unk4F = 0;
                     } else {
                         sendSpuCommand(5);
                     }
-                } else if (func_801E5CE8(arg0->unk50, character) == INVALID_ID) {
+                } else if (func_801E5CE8(ctx->unk50, character) == INVALID_ID) {
                     playSoundEffect(17);
-                    func_801E5DE4(arg0->unk50, character);
-                    arg0->unk4F = 0;
+                    func_801E5DE4(ctx->unk50, character);
+                    ctx->unk4F = 0;
                 } else {
                     sendSpuCommand(2);
                     *statePtr = 15;
                 }
             } else {
                 sendSpuCommand(2);
-                arg0->unk50 = character;
-                arg0->unk4F = 1;
-                arg0->unk34 = arg0->unk42;
-                arg0->unk32 = arg0->unk43;
-                arg0->unk36 = arg0->unk41;
+                ctx->unk50 = character;
+                ctx->unk4F = 1;
+                ctx->unk34 = ctx->unk42;
+                ctx->unk32 = ctx->unk43;
+                ctx->unk36 = ctx->unk41;
             }
         } else if (inputNew & PADRleft) {
-            if (func_801E59AC(arg0) != PARTY_SLOT_EMPTY) {
+            if (func_801E59AC(ctx) != PARTY_SLOT_EMPTY) {
                 sendSpuCommand(2);
                 *statePtr = 3;
             } else {
                 sendSpuCommand(5);
             }
         } else if (inputNew & PADRup) {
-            if (arg0->unk4F == 0 && arg0->unk40 == 0) {
+            if (ctx->unk4F == 0 && ctx->unk40 == 0) {
                 u16 status = STATUS_KO;
                 s32 i;
 
                 for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-                    s32 character = arg0->unk44[i];
+                    s32 character = ctx->unk44[i];
 
                     if (character == PARTY_SLOT_EMPTY) {
-                        goto skip;
+                        sendSpuCommand(5);
+                        *statePtr = 13;
+                        goto end;
                     }
                     status &= g_gameState.chars[character].statusFlags;
                 }
                 if (status != 0) {
-                    goto skip;
+                    sendSpuCommand(5);
+                    *statePtr = 13;
+                    break;
                 }
             }
             sendSpuCommand(3);
-            if (arg0->unk4F == 0) {
+            if (ctx->unk4F == 0) {
                 *statePtr = 11;
             } else {
-                arg0->unk42 = arg0->unk34;
-                arg0->unk43 = arg0->unk32;
-                arg0->unk41 = arg0->unk36;
-                arg0->unk4F = 0;
+                ctx->unk42 = ctx->unk34;
+                ctx->unk43 = ctx->unk32;
+                ctx->unk41 = ctx->unk36;
+                ctx->unk4F = 0;
             }
         }
         break;
     case 3:
-        arg0->unk3C = 0;
+        ctx->unk3C = 0;
         *statePtr = 3;
     case 4:
-        arg0->unk3A -= ONE / 8;
-        if (arg0->unk3A <= 0) {
-            arg0->unk3A = 0;
-            func_801F537C(func_801E59AC(arg0), &D_801E9548);
+        ctx->unk3A -= ONE / 8;
+        if (ctx->unk3A <= 0) {
+            ctx->unk3A = 0;
+            func_801F537C(func_801E59AC(ctx), &D_801E9548);
             *statePtr = 5;
         }
-        func_801F0948(arg0->unk26);
-        func_801E58EC(arg0, 0);
-        func_801F0948(arg0->unk3A);
-        if (arg0->unk4F != 0) {
-            func_801E5800(arg0, 0);
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        func_801F0948(ctx->unk3A);
+        if (ctx->unk4F != 0) {
+            func_801E5800(ctx, 0);
         }
-        func_801E5800(arg0, 1);
+        func_801E5800(ctx, 1);
         break;
     case 5:
-        arg0->unk3C += ONE / 8;
-        if (arg0->unk3C >= ONE) {
-            arg0->unk3C = ONE;
+        ctx->unk3C += ONE / 8;
+        if (ctx->unk3C >= ONE) {
+            ctx->unk3C = ONE;
             *statePtr = 6;
         }
-        func_801F0948(arg0->unk26);
-        func_801E58EC(arg0, 0);
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
         break;
     case 6:
         *statePtr = 7;
@@ -384,43 +395,43 @@ static void func_801E5F94(func_801E7318_arg0 *arg0) {
         if (closing) {
             *statePtr = 8;
         }
-        func_801F0948(arg0->unk26);
-        func_801E58EC(arg0, 0);
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
         break;
     }
     case 8:
         *statePtr = 9;
     case 9:
-        arg0->unk3C -= ONE / 8;
-        if (arg0->unk3C <= 0) {
-            arg0->unk3C = 0;
+        ctx->unk3C -= ONE / 8;
+        if (ctx->unk3C <= 0) {
+            ctx->unk3C = 0;
             *statePtr = 10;
         }
-        func_801F0948(arg0->unk26);
-        func_801E58EC(arg0, 0);
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
         break;
     case 10:
-        arg0->unk3A += ONE / 8;
-        if (arg0->unk3A >= ONE) {
-            arg0->unk3A = ONE;
+        ctx->unk3A += ONE / 8;
+        if (ctx->unk3A >= ONE) {
+            ctx->unk3A = ONE;
             *statePtr = 2;
         }
-        func_801F0948(arg0->unk26);
-        func_801E58EC(arg0, 0);
-        func_801F0948(arg0->unk3A);
-        if (arg0->unk4F != 0) {
-            func_801E5800(arg0, 0);
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        func_801F0948(ctx->unk3A);
+        if (ctx->unk4F != 0) {
+            func_801E5800(ctx, 0);
         }
-        func_801E5800(arg0, 1);
+        func_801E5800(ctx, 1);
         break;
     case 11:
         *statePtr = 12;
-        func_801E58EC(arg0, 1);
+        func_801E58EC(ctx, 1);
         break;
     case 12:
-        arg0->unk40 = func_801F76E0(inputRepeat, arg0->unk38, arg0->unk40);
-        arg0->unk20 = func_801E5980(arg0->unk40 + 2);
-        func_801E58EC(arg0, 1);
+        ctx->unk40 = func_801F76E0(inputRepeat, ctx->unk38, ctx->unk40);
+        ctx->unk20 = func_801E5980(ctx->unk40 + 2);
+        func_801E58EC(ctx, 1);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
             *statePtr = 2;
@@ -430,62 +441,59 @@ static void func_801E5F94(func_801E7318_arg0 *arg0) {
         }
         break;
     case 13:
-        arg0->unk3E = 1;
+        ctx->unk3E = 1;
         *statePtr = 14;
     case 14:
         if (inputNew & (PADRup | PADRdown)) {
-            arg0->unk3E = 0;
+            ctx->unk3E = 0;
             func_801F7BEC(inputNew);
             *statePtr = 2;
         }
         break;
     case 15:
-        arg0->unk3F = 1;
+        ctx->unk3F = 1;
         func_801F7148(func_801F6AFC(58), NULL, NULL, 88);
         *statePtr = 16;
     case 16:
-        arg0->unk3F = func_801F6768(inputRepeat, 2, arg0->unk3F);
+        ctx->unk3F = func_801F6768(inputRepeat, 2, ctx->unk3F);
         if (inputNew & PADRdown) {
-            if (arg0->unk3F != 0) {
+            if (ctx->unk3F != 0) {
                 sendSpuCommand(2);
             } else {
-                s32 character = func_801E59AC(arg0);
+                s32 character = func_801E59AC(ctx);
 
                 playSoundEffect(17);
-                func_801E5DE4(arg0->unk50, character);
-                arg0->unk4F = 0;
+                func_801E5DE4(ctx->unk50, character);
+                ctx->unk4F = 0;
             }
-            arg0->unk3F = 0xFF;
+            ctx->unk3F = INVALID_ID;
             *statePtr = 2;
         } else {
-            func_801F6F88(arg0->unk3F);
+            func_801F6F88(ctx->unk3F);
         }
-        break;
-    skip:
-        sendSpuCommand(5);
-        *statePtr = 13;
         break;
     case 17:
         *statePtr = 18;
     case 18:
-        arg0->unk26 -= ONE / 16;
-        if (arg0->unk26 <= 0) {
-            arg0->unk26 = 0;
-            if (arg0->unk38 == 3) {
-                func_801E5E0C(arg0);
+        ctx->unk26 -= ONE / 16;
+        if (ctx->unk26 <= 0) {
+            ctx->unk26 = 0;
+            if (ctx->unk38 == 3) {
+                func_801E5E0C(ctx);
                 recalcPartyStats();
             }
-            func_801F18FC(arg0->unk00);
+            func_801F18FC(ctx->unk00);
             func_801F0BB0();
             *statePtr = 2;
         }
-        func_801E58EC(arg0, 1);
+        func_801E58EC(ctx, 1);
         break;
     }
+end:
     if (func_801EFFB8() == MENU_PARTY_EXCHANGE || func_801EFFB8() == MENU_JUNCTION_TUTORIAL || D_801E9540 != 0) {
-        func_801F1DB0(arg0->unk26);
+        func_801F1DB0(ctx->unk26);
     }
-    func_801F0948(arg0->unk26);
+    func_801F0948(ctx->unk26);
 }
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6898);
