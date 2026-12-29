@@ -10,7 +10,6 @@
 extern u8 D_800F16A4[];
 extern u8 D_800F16A8[];
 extern u8 D_800F16AC[];
-extern u8 D_800F02F4[];
 extern u8 D_800F16B4[];
 extern u8 D_800F16BC[];
 extern u8 D_800F1468[];
@@ -245,7 +244,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object11", func_800BD508);
  */
 void func_800BD594(void) {
     D_800EF724 |= 0x8000;
-    *(u16 *)D_800F02F4 = 0;
+    D_800F02F4 = 0;
 }
 
 /**

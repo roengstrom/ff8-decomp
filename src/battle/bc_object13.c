@@ -29,10 +29,8 @@ extern u8 D_800F1B74[];
 extern u8 D_800F1B7C[];
 extern s32 D_800F1B78;
 extern s32 D_800F1B80;
-extern u8 D_800F02F4[];
 extern u8 D_800F0290[];
 extern u8 D_800F1AA0[];
-extern u8 D_800F02E8[];
 
 void func_800C372C(void);
 void func_800C3998(s16, s16);
@@ -53,13 +51,13 @@ s32 func_800C3418(s32);
  * @param a0 Entity pointer.
  * @param a1 Rendering mode value (bit 12 cleared before use).
  */
-void func_800C2B88(s32 a0, s32 a1) {
-    u8 *entity = *(u8 **)(a0 + 0x74);
+void func_800C2B88(BattleEffectSlot *a0, s32 a1) {
+    EffectStruct *entity = a0->unk074;
     a1 &= ~0x1000;
-    if (*(u16 *)(entity + 0x2C) & BATTLE_ENTITY_FLAG_UNK40) {
+    if (entity->unk2C & BATTLE_ENTITY_FLAG_UNK40) {
         func_800C2AB0(a0);
     } else {
-        entity[3] = a1;
+        entity->unk3 = a1;
     }
 }
 
@@ -189,7 +187,7 @@ s32 func_800C3694(u8 *a0) {
     s32 result;
     a0[0xC]++;
     result = rsin((a0[0xC] << 10) / a0[0xD]);
-    *(u16 *)D_800F02E8 = result;
+    D_800F02E8 = result;
     return (a0[0xC] >= a0[0xD]) << 1;
 }
 
@@ -199,8 +197,8 @@ s32 func_800C3694(u8 *a0) {
  * Clears D_800F02F4, sets D_800F02E8 to 0x1000, and clears bit 15 of D_800EF724.
  */
 void func_800C3704(void) {
-    *(u16 *)D_800F02F4 = 0;
-    *(u16 *)D_800F02E8 = 0x1000;
+    D_800F02F4 = 0;
+    D_800F02E8 = 0x1000;
     D_800EF724 &= 0x7FFF;
 }
 
@@ -227,7 +225,7 @@ void func_800C3998(s16 a0, s16 a1) {
     } else if (a0 < 8) {
         *(s16 *)(a0 * 2 + (s32)D_800F0290) = a1;
     } else if (a0 == 0x10) {
-        *(s16 *)D_800F02F4 = a1;
+        D_800F02F4 = a1;
     }
 }
 

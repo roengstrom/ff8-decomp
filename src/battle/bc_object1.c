@@ -917,7 +917,7 @@ void func_8009B0F8(s32 a0) {
  */
 
 SoundCmd* func_8009B134(s32 arg0, s32 arg1, void* unused) {
-    return func_800B8564(arg0, arg1);
+    return func_800B8564(arg0, arg1, unused);
 }
 
 /**

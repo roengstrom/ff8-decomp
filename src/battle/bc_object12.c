@@ -163,17 +163,17 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object12", func_800C07B4);
  * @param a1 Playback parameter.
  * @return a1 if playback started, 0 if entry not found.
  */
-s32 func_800C0AE4(s32 a0, s32 a1) {
+MATRIX *func_800C0AE4(s16 a0, MATRIX *a1) {
     VECTOR buf;
-    s32 result = func_800C07B4((s16)a0);
+    s32 result = func_800C07B4(a0);
     if (result != 0) {
         buf.vz = result;
         buf.vy = result;
         buf.vx = result;
-        ScaleMatrix((MATRIX *)a1, &buf);
+        ScaleMatrix(a1, &buf);
         return a1;
     }
-    return 0;
+    return NULL;
 }
 
 /**

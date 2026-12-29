@@ -1283,7 +1283,6 @@ extern s32 D_800EEC50;
 extern s8 D_800EEC54;
 extern s32 D_800EEC58;
 extern s8 D_800EEC60;
-extern s8 D_800F05D8;
 extern s8 D_800F1B88;
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object9", func_800B24C8);

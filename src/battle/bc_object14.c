@@ -4,19 +4,16 @@
 #include "battle/bc_object8.h"
 #include "battle/bc_object14.h"
 #include "battle/bc_object9.h"
+#include "battle/bc_object10.h"
 #include "psxsdk/libapi.h"
 
 
 extern u8 D_800FA4FC[];
 extern u8 D_800E662C[];
-extern u8 D_800F1B90[];
 extern u8 D_800FA4F8[];
 extern u8 D_800FA504[];
-extern u8 D_800FA500[];
 extern u8 D_800EEC54[];
-extern u8 D_800F02F4[];
 s32 func_800C5B1C(u8 *a0);
-s32 func_800C5A94(s32, s32);
 void func_800C5338(s32);
 void sndEnableReverb(s32);
 void sndDisableReverb(s32);
@@ -37,7 +34,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5188);
  * @param a0 Value to store.
  */
 void func_800C52C4(s32 a0) {
-    *(s32 *)D_800F1B90 = a0;
+    D_800F1B90 = a0;
 }
 
 /**
@@ -50,7 +47,7 @@ void func_800C52C4(s32 a0) {
  * @param a1 Second argument passed through.
  */
 void func_800C52D0(s32 a0, s32 a1) {
-    *(s32 *)D_800F1B90 = -1;
+    D_800F1B90 = -1;
     func_8009B5C4(a0, a1, 0, func_800C52C4);
 }
 
@@ -64,7 +61,7 @@ void func_800C52D0(s32 a0, s32 a1) {
  * @param a1 Second argument passed through.
  */
 void func_800C5304(s32 a0, s32 a1) {
-    *(s32 *)D_800F1B90 = -1;
+    D_800F1B90 = -1;
     func_8009B5C4(a0, a1, 1, func_800C52C4);
 }
 
@@ -81,12 +78,12 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5338);
  * @return Current value of D_800F1B90 after completion.
  */
 s32 func_800C53F0(void) {
-    if (*(s32 *)D_800F1B90 < 0) {
+    if (D_800F1B90 < 0) {
         EnterCriticalSection();
         sndEnableReverb(2);
         sndEnableReverb(3);
         ExitCriticalSection();
-        while (*(s32 *)D_800F1B90 < 0) {
+        while (D_800F1B90 < 0) {
             func_8009B6B0();
         }
         EnterCriticalSection();
@@ -94,7 +91,7 @@ s32 func_800C53F0(void) {
         sndDisableReverb(3);
         ExitCriticalSection();
     }
-    return *(s32 *)D_800F1B90;
+    return D_800F1B90;
 }
 
 /**
@@ -108,7 +105,7 @@ s32 func_800C53F0(void) {
  * @return -1 if D_800F1B90 < 0, otherwise current value of D_800F1B90.
  */
 s32 func_800C5490(void) {
-    volatile s32 *pVal = (volatile s32 *)D_800F1B90;
+    volatile s32 *pVal = &D_800F1B90;
     s32 val = *pVal;
     if (val < 0) {
         if (D_800EEC5C & BATTLE_STATE_UNK200) {
@@ -162,10 +159,10 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C5B1C);
  * @param a0 Entity pointer to store in handler.
  * @return Always 8.
  */
-s32 func_800C5B88(s32 a0) {
-    u8 *handler = (u8 *)func_800B853C(func_800C5B1C);
-    handler[0xD] = 0;
-    *(s32 *)(handler + 0x10) = a0;
+s32 func_800C5B88(ST_D_800F0408 *a0) {
+    ST_D_800F0578 *handler = func_800B853C(func_800C5B1C);
+    handler->unkD = 0;
+    handler->unk10 = a0;
     return 8;
 }
 
@@ -227,7 +224,7 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object14", func_800C66E4);
 /**
  * @brief Store constant 2 to D_800FA4F8.
  */
-void func_800C674C(void) {
+void func_800C674C(s32 a0) {
     *(u8 *)D_800FA4F8 = 2;
 }
 

@@ -223,7 +223,7 @@ static void effectRenderMesh(EffectMesh *mesh, u32 *ot, s32 mode,
     s->colour = *(u32 *)&render->r & EFFECT_PRIM_RGB;
     s->unk0AC = s->colour | EFFECT_PRIM_CODE(0x3C | 0x02);
     s->colour = s->colour | EFFECT_PRIM_CODE(0x34 | 0x02);
-    s->unk0B0 = slot->unk028 & EFFECT_PRIM_RGB;
+    s->unk0B0 = slot->unk028.word & EFFECT_PRIM_RGB;
     s->unk0B4 = s->unk0B0 | EFFECT_PRIM_CODE(0x2C);
     s->unk0B0 = s->unk0B0 | EFFECT_PRIM_CODE(0x24);
     s->view = render->unk034;

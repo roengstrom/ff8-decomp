@@ -97,6 +97,14 @@ void func_800B36B8(s32 size);
  */
 void *func_800B2C58(void *task);
 
+struct ST_D_800F0408;
+struct ST_D_800F0578;
+
+void func_800B3270(s32 *a0, u8 *a1);
+void func_800B32E0(s32 a0, s32 a1);
+void func_800B330C(s32 a0);
+void func_800B3574(void *a0, void *a1, s32 a2);
+
 /** @brief Submit @p m to the GTE as the pose for the next model. */
 void func_800B3650(MATRIX *m);
 
@@ -107,5 +115,11 @@ void func_800B3650(MATRIX *m);
  *             struct view of it, battle indexes @c D_800EF2D0 by stride.
  */
 void func_800B3960(void *slot, s32 id, s32 arg2, SVECTOR *out);
+
+void *func_800B3B54(struct BattleEffectSlot *, void *, void *);
+s32 func_800B42B4(struct ST_D_800F0578 *);
+s32 func_800B28C8(struct ST_D_800F0408 *);
+void func_800B44D8(struct ST_D_800F0408 *);
+s32 func_800B4920(struct ST_D_800F0578 *);
 
 #endif /* BC_OBJECT9_H */

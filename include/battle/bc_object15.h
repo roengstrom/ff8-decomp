@@ -4,7 +4,10 @@
 #include "common.h"
 #include "psxsdk/libgte.h"
 
+struct BattleEffectSlot;
+
 u8 *func_800C749C(void);
+s32 func_800C9628(struct BattleEffectSlot *a0, s32 a1, s32 a2);
 
 /**
  * @file

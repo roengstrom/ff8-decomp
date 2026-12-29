@@ -103,7 +103,7 @@ static void func_801A990C(EffectMesh *mesh, u32 *ot, s32 otShift,
     s->radiusY = render->radiusY;
     s->radiusZ = render->radiusZ;
     s->visible = slot->unk07C;
-    s->triColour = slot->unk028 & EFFECT_PRIM_RGB;
+    s->triColour = slot->unk028.word & EFFECT_PRIM_RGB;
     s->quadColour = s->triColour | EFFECT_PRIM_CODE(0x2C);
     s->triColour |= EFFECT_PRIM_CODE(0x24);
     s->rotation = render->rotation;

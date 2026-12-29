@@ -67,6 +67,7 @@ extern void RotTrans(SVECTOR *v0, VECTOR *v1, s32 *flag);
 void LoadAverageShort12(SVECTOR *v0, SVECTOR *v1, s32 p0, s32 p1, SVECTOR *v2);
 void LoadAverageCol(u8 *v0, u8 *v1, s32 p0, s32 p1, u8 *v2);
 MATRIX *RotMatrixX(s32 r, MATRIX *m);
+MATRIX *RotMatrixY(s32 r, MATRIX *m);
 s32 RotTransPers3(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2,
                   s32 *sxy0, s32 *sxy1, s32 *sxy2, s32 *p, s32 *flag);
 s32 RotTransPers4(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3,
@@ -91,6 +92,7 @@ s32 SquareRoot12(s32 a);   /**< Square root of a 20.12 fixed-point value. */
 s32 VectorNormal(VECTOR *v0, VECTOR *v1);   /**< Normalise @p v0 into @p v1; returns the squared length. */
 s32 VectorNormalS(VECTOR *v0, SVECTOR *v1);   /**< Normalise @p v0 into short @p v1; returns the squared length. */
 s32 VectorNormalSS(SVECTOR *v0, SVECTOR *v1);   /**< Normalise a short vector; returns the squared length. */
+void OuterProduct12(VECTOR *v0, VECTOR *v1, VECTOR *v2);
 s32 rsin(s32 a);
 s32 rcos(s32 a);
 s32 ratan2(s32 y, s32 x);   /**< Angle of (x, y); 0x1000 = full circle. */

@@ -8,8 +8,10 @@
  * @brief Battle model animation: TIM uploads, posing and OT output.
  */
 
+void func_800BB024(RECT *, void *);
+
 /** @brief Queue the TIM at @p tim for the renderer to upload. */
-void func_800BB084(u8 *tim);
+u8 *func_800BB084(u8 *tim);
 
 /**
  * @brief Link @p slot's posed model into an ordering table.

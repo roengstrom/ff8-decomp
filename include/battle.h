@@ -770,6 +770,9 @@ extern u8              D_800EEBE0[7];
 extern u8              D_800EEBE8[];
 extern u16             D_800EEFB0;
 extern u16             D_800EF724;
+
+#define D_800EF724_UNK8000 0x8000
+
 /* ---------------------------------------------------------------- *
  *  Battle-overlay function prototypes (battle internals).
  * ---------------------------------------------------------------- */
@@ -836,7 +839,8 @@ typedef struct BattleEffectSlot {
     /* 0x00 */ u16 flags;          /**< See @c BATTLE_SLOT_FLAG_*. */
     /* 0x02 */ u16 unk02;          // flags again?
     /* 0x04 */ u8 unk4;
-    /* 0x05 */ u8 pad5[3];
+    /* 0x05 */ u8 pad5[2];
+    /* 0x07 */ u8 unk7;
     /* 0x08 */ s32 unk8;
     /* 0x0C */ u16 unkC;
     /* 0x0E */ s16 facing;         /**< Angle the slot's model is turned to. */
@@ -847,7 +851,10 @@ typedef struct BattleEffectSlot {
                                         with. */
     /* 0x24 */ s16 unk024;
     /* 0x26 */ s16 unk026;
-    /* 0x28 */ u32 unk028;         /**< Packed RGB the textured prims are drawn with. */
+    /* 0x28 */ union {
+        u32 word;
+        CVECTOR colour;
+    } unk028;                      /**< Packed RGB the textured prims are drawn with. */
     /* 0x2C */ u8 pad02C[0x36 - 0x2C];
     /* 0x36 */ u16 unk036;
     /* 0x38 */ u8 pad038[0x3C - 0x38];
@@ -862,7 +869,13 @@ typedef struct BattleEffectSlot {
                                         its @c 0x2C halfword carries the flags. */
     /* 0x78 */ struct EffectAttachment *unk078;
     /* 0x7C */ u32 unk07C;         /**< Bit @c n set: mesh part @c n is drawn. */
-    /* 0x80 */ u8 pad080[0x9C - 0x80];
+    /* 0x80 */ u8 unk080;
+    /* 0x81 */ u8 unk081;
+    /* 0x82 */ u8 pad082[0x84 - 0x82];
+    /* 0x84 */ void *unk084;
+    /* 0x88 */ u8 *unk088;
+    /* 0x8C */ struct BattleEffectSlot *unk08C;
+    /* 0x90 */ u8 pad090[0x9C - 0x90];
 } BattleEffectSlot; /* 0x9C */
 
 /** @brief Per-entity battle records the effect overlays pose their models from. */
@@ -870,7 +883,40 @@ extern BattleEffectSlot D_800EF2D0[7];
 
 #define BATTLE_SLOT_FLAG_UNK02 0x2
 #define BATTLE_SLOT_FLAG_UNK04 0x4
+#define BATTLE_SLOT_FLAG_UNK10 0x10
 #define BATTLE_SLOT_FLAG_UNK20 0x20
+#define BATTLE_SLOT_FLAG_UNK400 0x400
+#define BATTLE_SLOT_FLAG_UNK800 0x800
+#define BATTLE_SLOT_FLAG_UNK1000 0x1000
+#define BATTLE_SLOT_FLAG_UNK2000 0x2000
+#define BATTLE_SLOT_FLAG_UNK4000 0x4000
+
+#define BATTLE_SLOT_UNK02_UNK8 0x8
+#define BATTLE_SLOT_UNK02_UNK40 0x40
+
+#define BATTLE_SLOT_UNK8_UNK1 0x1
+#define BATTLE_SLOT_UNK8_UNK2 0x2
+#define BATTLE_SLOT_UNK8_UNK4 0x4
+#define BATTLE_SLOT_UNK8_UNK8 0x8
+#define BATTLE_SLOT_UNK8_UNK10 0x10
+#define BATTLE_SLOT_UNK8_UNK20 0x20
+#define BATTLE_SLOT_UNK8_UNK40 0x40
+#define BATTLE_SLOT_UNK8_UNK80 0x80
+#define BATTLE_SLOT_UNK8_UNK100 0x100
+#define BATTLE_SLOT_UNK8_UNK200 0x200
+#define BATTLE_SLOT_UNK8_UNK400 0x400
+#define BATTLE_SLOT_UNK8_UNK800 0x800
+#define BATTLE_SLOT_UNK8_UNK1000 0x1000
+#define BATTLE_SLOT_UNK8_UNK2000 0x2000
+#define BATTLE_SLOT_UNK8_UNK20000 0x20000
+#define BATTLE_SLOT_UNK8_UNK40000 0x40000
+#define BATTLE_SLOT_UNK8_UNK80000 0x80000
+#define BATTLE_SLOT_UNK8_UNK100000 0x100000
+#define BATTLE_SLOT_UNK8_UNK200000 0x200000
+#define BATTLE_SLOT_UNK8_UNK400000 0x400000
+#define BATTLE_SLOT_UNK8_UNK800000 0x800000
+#define BATTLE_SLOT_UNK8_UNK1000000 0x1000000
+#define BATTLE_SLOT_UNK8_UNK2000000 0x2000000
 
 /**
  * @brief The battle renderer's graphics context.
@@ -879,7 +925,7 @@ extern BattleEffectSlot D_800EF2D0[7];
  * battle.bin's own.
  */
 typedef struct {
-    /* 0x00 */ u8 pad000[0x14];
+    /* 0x0000 */ u32 unk000[0x14 / 4];
     /* 0x0014 */ u32 frontOT[(0x44 - 0x14) / 4]; /**< Ordering table the screen overlays link into. */
     /* 0x0044 */ u32 ot[(0x4040 - 0x44) / 4];   /**< Ordering table the effects link into. */
     /* 0x4040 */ u8 unk4040[4];
@@ -892,9 +938,15 @@ typedef struct {
  * are also written together as one word.
  */
 typedef struct {
-    /* 0x00 */ u16 unk000;
+    /* 0x00 */ u8 unk000;
+    /* 0x01 */ u8 unk001_0 : 1;
+    /* 0x01 */ u8 unk001_1 : 1;
+    /* 0x01 */ u8 unk001_2 : 1;
     /* 0x02 */ u16 level;
-    /* 0x04 */ u8 pad004[0x28 - 0x4];
+    /* 0x04 */ u8 unk004[0x18 - 0x4];
+    /* 0x18 */ u8 *unk018;
+    /* 0x1C */ u8 pad01C[0x21 - 0x1C];
+    /* 0x21 */ u8 unk021[0x28 - 0x21];
     /* 0x28 */ u8 r;
     /* 0x29 */ u8 g;
     /* 0x2A */ u8 b;
@@ -911,8 +963,13 @@ extern BattleTint D_800EF738[];
  * @{
  */
 #define BATTLE_STATE_UNK001 0x1
+#define BATTLE_STATE_UNK008 0x8
+#define BATTLE_STATE_UNK010 0x10
+#define BATTLE_STATE_UNK020 0x20
+#define BATTLE_STATE_UNK080 0x80
 #define BATTLE_STATE_UNK100 0x100
 #define BATTLE_STATE_UNK200 0x200
+#define BATTLE_STATE_UNK400 0x400
 /** @} */
 
 /** @brief State the battle loop and its effects share; see the flags above. */
@@ -921,10 +978,24 @@ extern s32 D_800EEC5C;
 /** @brief Angle every sprite prim is rolled by unless it opts out. */
 extern s16 D_800F02A0;
 
+extern u8 D_800E3F78;
+extern SVECTOR D_800F02A8;
+extern SVECTOR D_800F02B0;
+extern SVECTOR D_800F02C0;
 extern s16 D_800F02C2;
 
 /** @brief The world matrix for this frame; effect matrices compose onto it. */
 extern MATRIX D_800F02C8;
+
+extern s16 D_800F02E8;
+extern u8 D_800F02EC;
+extern u16 D_800F02F4;
+extern u8 D_800F05D8;
+extern u16 D_800F1A1C;
+extern u8 D_800F1A24;
+extern u8 D_800F1A2C;
+extern s16 D_800FA500;
+extern DRAWENV D_800FA508[2];
 
 /** @brief The battle renderer's graphics context. */
 extern BattleGfx *D_800FA5E8;
