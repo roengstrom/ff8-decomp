@@ -2493,7 +2493,7 @@ dispatch:
             ctx->statScale = 0x1000;
             ctx->unk42 = 3;
             ctx->unk5C = 1;
-            func_801F7148(func_801F6AFC(0x3A), 0, renderInnerPanel(0x1D), 0x40);
+            func_801F7148(GetMenuLabel(0x3A), 0, renderInnerPanel(0x1D), 0x40);
             *statePtr = 0x2C;
             break;
         case 0x2C:
@@ -3167,7 +3167,7 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
     yBase += 0x7F;
     entry = D_801EEBA8;
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
 
     for (i = 0; i < 13; i++, entry++) {
         if (i == 10) {
@@ -3270,7 +3270,7 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     yBase += 0x78;
     entry = D_801EEB40;
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
 
     for (i = 0; i < 13; i++, entry++) {
         color = 7;
@@ -3365,7 +3365,7 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
     entry = D_801EEC10;
 
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
     i = 0;
     bufPtr = &buf[2];
 
@@ -3468,7 +3468,7 @@ void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     yBase += 0x93;
     entry = D_801EEC10;
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
     i = 0;
     bufPtr = &buf[2];
 
@@ -4098,7 +4098,7 @@ void *renderJunctionSlotDetail(void *renderCtx, void *cursorY, s32 x, s32 y, s32
             xPos = x + 0x98;
         }
         yPos = y + 2;
-        name = func_801F6AFC(0x14);
+        name = GetMenuLabel(0x14);
         cursorY = func_8002C56C(renderCtx, cursorY, xPos, yPos, name, available);
     }
     return cursorY;

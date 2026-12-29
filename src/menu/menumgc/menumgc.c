@@ -2767,7 +2767,7 @@ dispatch:
     /* 0x6A-0x6B: the shared yes/no box (returnState on Yes, exitState on No) */
     case 0x6A:
         playSoundEffect(0x10);
-        func_801F728C(func_801F6AFC(0x3A), 0x6F);
+        func_801F728C(GetMenuLabel(0x3A), 0x6F);
         ctx->yesNoCursor = 1;
         ctx->drawFlags |= MAGIC_DRAW_YES_NO;
         *statePtr = 0x6B;
@@ -2837,7 +2837,7 @@ dispatch:
         func_801F6F88(ctx->yesNoCursor | 0x80);
         return;
     case 0x6E:
-        func_801F728C(func_801F6AFC(0x3A), 0x6F);
+        func_801F728C(GetMenuLabel(0x3A), 0x6F);
         ctx->yesNoCursor = 1;
         func_801F6F88(0x81);
         *statePtr = 0x6F;

@@ -250,7 +250,7 @@ static void *func_801E6C68(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32
 /**
  * @brief Render a text label with color and position using drawNumberMenuTint.
  *
- * Calls func_801F6AFC(0x12) for font, func_801F0FEC to render text,
+ * Calls GetMenuLabel(0x12) for font, func_801F0FEC to render text,
  * then drawNumberMenuTint to combine color/position.
  *
  * @param a0 Color/attribute value.

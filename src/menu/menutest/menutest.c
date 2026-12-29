@@ -121,7 +121,7 @@ void func_801E582C(s32 a0, TestMenuState *state) {
 }
 
 /**
- * Decodes a string using func_801F7A54 key and intToDecStringShort/replaceLeadingZeros,
+ * Decodes a string using GetSeedRank key and intToDecStringShort/replaceLeadingZeros,
  * then copies it to D_801E7ADC via CopyString.
  */
 void func_801E58B8(void) {
@@ -129,12 +129,12 @@ void func_801E58B8(void) {
     u8 *p = buf;
     s32 v0;
 
-    v0 = func_801F7A54();
+    v0 = GetSeedRank();
     if (v0 == 0x1F) {
-        CopyString(&D_801E7ADC, func_801F6AFC(0x39));
+        CopyString(&D_801E7ADC, GetMenuLabel(0x39));
         return;
     }
-    v0 = func_801F7A54();
+    v0 = GetSeedRank();
     intToDecStringShort(v0, p, 1);
     replaceLeadingZeros(p, 4, 1, 0x10);
     if (*p == 0x10) {
@@ -337,7 +337,7 @@ restart:
             step = 3;
             goto restart;
         }
-        if (func_801F7A54() == 0x1F) {
+        if (GetSeedRank() == 0x1F) {
             step = 9;
             goto restart;
         }
@@ -349,7 +349,7 @@ restart:
         goto restart;
     case 3:
         state->text = func_801E5800(0x21);
-        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 5);
+        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 5);
         state->choice = 0;
         *nextStep = 4;
         break;
@@ -365,7 +365,7 @@ restart:
         D_801E7ACC[0] = D_801FABD4;
         D_801E7ACC[1] = state->level;
         state->text = func_801E5800(0x21);
-        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 10);
+        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 10);
         state->choice = 0;
         *nextStep = 7;
         break;
@@ -379,7 +379,7 @@ restart:
         break;
     case 9:
         func_801E58B8();
-        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 6);
+        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 6);
         state->choice = 1;
         *nextStep = 10;
         break;
@@ -408,7 +408,7 @@ restart:
         }
         break;
     case 12:
-        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, 7);
+        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 7);
         state->choice = 0;
         *nextStep = 13;
         break;
@@ -432,7 +432,7 @@ restart:
         state->choice = 0;
         D_801E7ACC[0] = state->level;
         D_801E7ACC[1] = state->level + 1;
-        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, state->level != 0);
+        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, state->level != 0);
         *nextStep = 15;
         break;
     case 15:
@@ -519,9 +519,9 @@ restart:
             index = 8;
             if (!state->levelPicked) {
                 g_gameState.mainData.tutoEntryCount++;
-                if (func_801F7A54() != 0x1F) {
+                if (GetSeedRank() != 0x1F) {
                     index = 2;
-                    func_801F7AD4(func_801F7A54() + 1);
+                    SetSeedRank(GetSeedRank() + 1);
                 } else {
                     index = 3;
                 }
@@ -536,7 +536,7 @@ restart:
                 index = 4;
             }
         }
-        func_801E5D18((TestQuestionTable *)MENU_IMAGE_ADDR, index);
+        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, index);
         func_801E582C(1, state);
         *nextStep = 23;
         break;

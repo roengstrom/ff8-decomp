@@ -208,7 +208,7 @@ static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 i = 0;
     s32 digitBase = g_numberFormat.digits[0];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    u8 *suffix = func_801F6AFC(20);
+    u8 *suffix = GetMenuLabel(20);
     s32 drawn = 0;
 
     while (1) {
@@ -287,7 +287,7 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
     s32 yPos;
 
     cfgPtr = &g_menuDisplayCfg;
-    bgBuf = func_801F6AFC(0x14);
+    bgBuf = GetMenuLabel(0x14);
     drawn = i;
     statusFlags = func_801E7278(&D_801E9EE4);
     strBuf2 = &strBuf[2];
@@ -485,7 +485,7 @@ static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4)
         }
         arg1 = drawNumber(arg0, arg1, xy, value, g_menuTint[MENU_TINT_NORMAL], clut);
         if (entry->unk2 & D_801E954C_FLAG_01) {
-            arg1 = func_8002C56C(arg0, arg1, x, y + 2, func_801F6AFC(20), clut);
+            arg1 = func_8002C56C(arg0, arg1, x, y + 2, GetMenuLabel(20), clut);
         }
         entry++;
     }

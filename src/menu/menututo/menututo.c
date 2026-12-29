@@ -334,7 +334,7 @@ top:
         if (D_801E4E18[ctx->sectionIndex].hasFlag != 0) {
             ctx->panelHandle = func_801E2910(D_801E4E18[ctx->sectionIndex].panelId);
         } else {
-            ctx->panelHandle = func_801F6AD0(D_801E4E18[ctx->sectionIndex].panelId);
+            ctx->panelHandle = GetMenuHelpText(D_801E4E18[ctx->sectionIndex].panelId);
         }
         func_801E293C(1, ctx->sectionIndex);
 
@@ -342,7 +342,7 @@ top:
             D_801E4EC0 = 0xFF;
 
             if (D_801E4E18[ctx->sectionIndex].panelId == 0x3D) {
-                if (func_801F7A54() < 0) {
+                if (GetSeedRank() < 0) {
                     sendSpuCommand(5);
                     break;
                 }
@@ -636,7 +636,7 @@ top:
         if (D_801E4E18[ctx->sectionIndex].hasFlag != 0) {
             ctx->panelHandle = func_801E2910(D_801E4E18[ctx->sectionIndex].panelId);
         } else {
-            ctx->panelHandle = func_801F6AD0(D_801E4E18[ctx->sectionIndex].panelId);
+            ctx->panelHandle = GetMenuHelpText(D_801E4E18[ctx->sectionIndex].panelId);
         }
         *statePtr = 0x13;
         break;
@@ -899,7 +899,7 @@ static void *func_801E4080(void *state, void *renderCtx, void *cursorY, s32 x, s
             color = 7;
         }
         if (table[i].panelId == 0x3D) {
-            if (func_801F7A54() < 0) {
+            if (GetSeedRank() < 0) {
                 color = 1;
             }
         }
@@ -911,7 +911,7 @@ static void *func_801E4080(void *state, void *renderCtx, void *cursorY, s32 x, s
         if (table[i].hasFlag) {
             textAddr = func_801E28E4(table[i].panelId);
         } else {
-            textAddr = func_801F6AFC(table[i].panelId);
+            textAddr = GetMenuLabel(table[i].panelId);
         }
         cursorY = func_801F0FEC(renderCtx, cursorY, xOff, yOff, textAddr, color);
         yOff += 0xF;

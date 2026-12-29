@@ -144,7 +144,7 @@ static void func_801E5800(func_801E5800_arg0 *task) {
         task->unk20 -= 0x100;
         if (task->unk20 <= 0) {
             task->unk20 = 0;
-            loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+            loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
             loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
             *statePtr = 0xF;
         }
@@ -199,7 +199,7 @@ static u8 *func_801E5C0C(s32 textId) {
 
 /** @brief Return a SpriteTable pointer to whatever sprite table is currently loaded to the menu image buffer */
 static SpriteTable *GetMenuImageBufferTable(void) {
-    return (SpriteTable *)MENU_IMAGE_ADDR;
+    return (SpriteTable *)MENU_ASSET_BUFFER_ADDR;
 }
 
 static void *func_801E5C34(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color, MagazinePageEntry *magPage) {

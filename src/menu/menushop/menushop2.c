@@ -17,7 +17,7 @@
 #include "game.h"
 #include "kernel.h"
 
-#define SYMBOL_PERCENT 20 // Passed as argument to func_801F6AFC
+#define SYMBOL_PERCENT 20 // Passed as argument to GetMenuLabel
 
 typedef struct {
     u8 pad00[0x10];                 /* 0x00 */
@@ -585,7 +585,7 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
             text = getItemName(itemId);
             a2 = func_801F0FEC(a1, a2, x, y, text, DIALOG_COLOR_WHITE);
 
-            text = func_801F6AFC(50);
+            text = GetMenuLabel(50);
 
             intToDecStringShort(quantity, numStr, getMenuString(11)[1]);
             replaceLeadingZeros(numStr, 4, getMenuString(11)[1], getMenuString(11)[0]);
@@ -601,7 +601,7 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
 
             AppendString(buffer, numStr + 2);
 
-            text = func_801F6AFC(51);
+            text = GetMenuLabel(51);
             AppendString(buffer, text);
     
             a2 = func_8002C56C(a1, a2, x + 52, y2, buffer, DIALOG_COLOR_WHITE);
@@ -745,7 +745,7 @@ static void *func_801E90F8(JunkShopMenuState *s, void *arg1, void *arg2, s32 arg
         color++; color--;
     }
 
-    text = func_801F6AFC(SYMBOL_PERCENT);
+    text = GetMenuLabel(SYMBOL_PERCENT);
     y2 = arg4 + 23;
     arg2 = func_8002C56C(arg1, arg2, x, y2, text, color);
 
@@ -792,7 +792,7 @@ static void *func_801E90F8(JunkShopMenuState *s, void *arg1, void *arg2, s32 arg
         tmp = func_801F7BE4(newWeaponHitRate);
         arg2 = drawNumberMenuTint(arg1, arg2, (y << 0x10) | (x & 0xFFFF), tmp, color);
 
-        text = func_801F6AFC(SYMBOL_PERCENT);
+        text = GetMenuLabel(SYMBOL_PERCENT);
         arg2 = func_8002C56C(arg1, arg2, x, y2, text, color);
         
         x = arg3 + 195;

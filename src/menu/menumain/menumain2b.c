@@ -601,7 +601,7 @@ DR_AREA *func_801F2FAC(P_TAG *ot, DR_AREA *prim) {
     if (entry != NULL) {
         for (i = 0; i < D_801FAB30; i++, entry++) {
             u32 color = (entry->unk1 != 0) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
-            u8 *text = func_801F6AFC(entry->unk0);
+            u8 *text = GetMenuLabel(entry->unk0);
             if (entry->unk0 == 6 && D_801FAB7C != 0) {
                 s32 w = getFirstLineWidth(text);
                 prim = drawIcon(ot, prim, 213, x + w, y + 1, g_menuTint[MENU_TINT_NORMAL]);
@@ -663,7 +663,7 @@ void *func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
     }
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     x += 16;
-    prim = func_8002C56C(ot, prim, x, y, func_801F6AFC(13), color);
+    prim = func_8002C56C(ot, prim, x, y, GetMenuLabel(13), color);
     x += 8;
     ptr = &buffer[0];
     intToDecStringShort(seconds, ptr, g_numberFormat.digits[0]);
@@ -721,7 +721,7 @@ static void *drawMenuClock(MainMenuCtx *s, void *ot, TSPRT *prim, s32 x, s32 y, 
     }
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     x += 16;
-    text = func_801F6AFC(13);
+    text = GetMenuLabel(13);
     if (s->colonTimer != 0) {
         setMenuBrightness(s->brightness);
     } else {
@@ -744,7 +744,7 @@ static void *func_801F36E8(void *ot, void *prim, s32 x, s32 y) {
     u8 buffer[16];
     s32 digitBase = g_numberFormat.digits[0];
     s32 x2 = x + 48;
-    s32 val = func_801F7A54();
+    s32 val = GetSeedRank();
     if (val >= 0) {
         prim = drawIconClut(ot, prim, ICON_SEED, x, y, g_menuTint[MENU_TINT_NORMAL], 450);
         if (val != 31) {
@@ -771,7 +771,7 @@ void *func_801F3824(void *ot, void *prim, s32 x, s32 y, u32 value) {
 /**
  * @brief Draw character name panel with icon.
  *
- * Looks up the character name via func_801F6AD0, renders it with
+ * Looks up the character name via GetMenuHelpText, renders it with
  * func_801F0FEC, configures g_menuDisplayCfg (icon 0x55), and draws
  * the panel border via DrawMenuWindow.
  */
@@ -779,7 +779,7 @@ void *func_801F38F8(s32 a0, s32 a1, s32 a2) {
     u8 *ret1;
     s32 ret2;
 
-    ret1 = func_801F6AD0(*(u8 *)(a0 + 0x46));
+    ret1 = GetMenuHelpText(*(u8 *)(a0 + 0x46));
     ret2 = func_801F0FEC(a1, a2, 0x22, 0xF, ret1, 7);
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
@@ -828,7 +828,7 @@ static void *func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
 }
 
 void *func_801F3ABC(s32 value, void *ot, SPRT *prim, s32 x, s32 y, u32 color) {
-    u8 *str = func_801F6AFC(18);
+    u8 *str = GetMenuLabel(18);
     prim = func_801F0FEC(ot, prim, x, y, str, color);
     x += 62;
     return drawNumberMenuTint(ot, prim, (y << 16) | (x & 0xFFFF), value, color);
@@ -848,7 +848,7 @@ static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, 
     replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
     ptr = &buffer[1];
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
-    text = func_801F6AFC(16);
+    text = GetMenuLabel(16);
     x += 33;
     prim = func_8002C56C(ot, prim, x, y, text, color);
     x += 9;
@@ -861,10 +861,10 @@ static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, 
 }
 
 void *func_801F3CE0(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, u32 color) {
-    prim = func_801F0FEC(ot, prim, x, y, func_801F6AFC(17), color);
+    prim = func_801F0FEC(ot, prim, x, y, GetMenuLabel(17), color);
     x += 62;
     prim = drawNumberMenuTint(ot, prim, (y << 0x10) | (x & 0xFFFF), value1, color);
-    prim = func_801F0FEC(ot, prim, x, y, func_801F6AFC(16), color);
+    prim = func_801F0FEC(ot, prim, x, y, GetMenuLabel(16), color);
     x += 48;
     return drawNumberMenuTint(ot, prim, (y << 0x10) | (x & 0xFFFF), value2, color);
 }
@@ -881,7 +881,7 @@ void *func_801F3DE4(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, 
     digitBase = g_numberFormat.digits[0];
     x2 = x;
     y2 = y;
-    text = func_801F6AFC(14);
+    text = GetMenuLabel(14);
     y -= 3;
     prim2 = drawDecodedText(ot, prim, x, y, text, color);
     x += 86;
@@ -892,7 +892,7 @@ void *func_801F3DE4(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, 
     ptr = &buffer[2];
     prim = func_8002C56C(ot, prim2, x, y + 2, ptr, color);
     prim = drawIcon(ot, prim, ICON_LETTER_P, x + 64, y + 2, g_menuTint[MENU_TINT_NORMAL]);
-    text = func_801F6AFC(15);
+    text = GetMenuLabel(15);
     prim3 = drawDecodedText(ot, prim, x2, y2 + 8, text, color);
     x = x2 + 86;
     ptr = &buffer[0];
@@ -1168,7 +1168,7 @@ static void *func_801F49A4(MainMenuCtx *s, void *ot, void *prim) {
     }
 
     cfg = &g_menuDisplayCfg;
-    text = func_801F6AFC(42);
+    text = GetMenuLabel(42);
 
     width = getFirstLineWidth(text) + 20;
     cfg->windowBackgroundRect.w = width;
@@ -2264,12 +2264,11 @@ u8 *func_801F6AA4(s32 a0) {
 }
 
 /** @brief Look up string @p a0 in menu text category 0, with the last flag set. */
-u8 *func_801F6AD0(s32 a0) {
+u8 *GetMenuHelpText(s32 a0) {
     return GetMenuText(0, 0, a0, 1);
 }
 
-/** @brief Look up character description string. */
-u8 *func_801F6AFC(s32 a0) {
+u8 *GetMenuLabel(s32 a0) {
     return GetMenuText(0, 0, a0, 0);
 }
 
@@ -2420,10 +2419,10 @@ void func_801F7148(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     u32 h;
     u32 w;
     if (arg1 == NULL) {
-        arg1 = func_801F6AFC(47);
+        arg1 = GetMenuLabel(47);
     }
     if (arg2 == NULL) {
-        arg2 = func_801F6AFC(48);
+        arg2 = GetMenuLabel(48);
     }
     if (arg0 != NULL) {
         D_801FACC8 = arg0;
