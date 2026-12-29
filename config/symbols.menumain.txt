@@ -128,4 +128,4 @@ g_menuEasingTable = 0x801FA3C8;
 g_menuDisplayCfg = 0x801FAB00;
 g_menumain_partyMemberMask = 0x801FABB8;
 func_9F9EFB00 = 0x9F9EFB00; // type:func
-g_charMenuInfo = 0x801FABC8;
+g_charMenuInfo = 0x801FABC8; // size:0x100

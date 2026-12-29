@@ -108,7 +108,6 @@ extern u8 s_currentSeedRankText[];
 extern u8 s_testQuestionText[];
 extern u8 s_testHeaderText[];
 extern TestChoice s_testChoices[];
-extern u8 D_801FABD4;
 extern ST_D_801FAB98 s_testTitleLabel[];
 
 static u8 *GetTestMenuLabel(s32 id);
@@ -327,7 +326,7 @@ restart:
             state = TEST_MENU_STATE_PREPARE_NO_TESTS_LEFT;
         } else if (GetSeedRank() == SEED_RANK_A) {
             state = TEST_MENU_STATE_PREPARE_RANK_A_PROMPT;
-        } else if (D_801FABD4 < ctx->testIndex + 1) {
+        } else if (g_charMenuInfo[0].currentLevel < ctx->testIndex + 1) {
             state = TEST_MENU_STATE_PREPARE_LEVEL_TOO_LOW;
         } else {
             state = TEST_MENU_STATE_PREPARE_TAKE_TEST_PROMPT;
@@ -348,7 +347,7 @@ restart:
         SetHandPointerToChoice(1, ctx);
         break;
     case TEST_MENU_STATE_PREPARE_LEVEL_TOO_LOW:
-        s_testMessageArgs[0] = D_801FABD4;
+        s_testMessageArgs[0] = g_charMenuInfo[0].currentLevel;
         s_testMessageArgs[1] = ctx->testIndex;
         ctx->footerText = GetTestMenuLabel(0x21);
         PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, TEST_MESSAGE_LEVEL_TOO_LOW);
