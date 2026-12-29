@@ -6,8 +6,18 @@
 #include "effect.h"
 #include "psxsdk/libc.h"
 
+#define FUNC_801A2C98_UNK_FIRST_16 16
+#define FUNC_801A2C98_UNK_COUNT_1 1
+#define FUNC_801A3944_UNK_LIMIT_40 40
+#define FUNC_801A3944_UNK_LIMIT_18 18
+#define FUNC_801A3944_UNK_LIMIT_16 16
+#define FUNC_801A3944_UNK_LIMIT_68 68
+#define FUNC_801A3944_UNK_LIMIT_75 75
+
+#define D_801DF76C_COUNT 17
+
 typedef struct {
-    /** 0x00 */ u8 pad00[12];
+    /** 0x00 */ u8 unk00[12];
     /** 0x0C */ s16 unk0C;
     /** 0x0E */ u8 pad0E[2];
     /** 0x10 */ SVECTOR unk10;
@@ -25,15 +35,13 @@ typedef struct {
 } func_801A2C98_work;
 
 extern MATRIX D_801CBDEC;
-extern SVECTOR D_801DD86C[120];
-extern D_801DF76C_entry D_801DF76C[17];
+extern D_801DF76C_entry D_801DF76C[D_801DF76C_COUNT];
 extern SVECTOR D_801E48CC;
 extern SVECTOR D_801E48D4;
 
 extern void func_801A2890(s32 arg0, s32 arg1);
 static void func_801A2C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 static s32 func_801A3944(func_801A3944_arg0 *arg0);
-static void func_801A4258(SVECTOR *arg0, SVECTOR *arg1);
 
 INCLUDE_ASM("asm/ovl/effect_146/nonmatchings/effect_146", func_801A0000);
 
@@ -75,8 +83,8 @@ static void func_801A2C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     s16 base;
 
     work = func_800B3698(sizeof(*work));
-    for (i = 16; i >= 0; i--) {
-        fraction = (i << 12) / 16;
+    for (i = FUNC_801A2C98_UNK_FIRST_16; i >= 0; i--) {
+        fraction = (i << 12) / FUNC_801A2C98_UNK_FIRST_16;
         if (i > 0) {
             random = rand();
             base = D_801DF76C[i - 1].unk08.vx - 64;
@@ -118,7 +126,7 @@ static void func_801A2C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
         D_801DF76C[i].unk00.vz = work->unk00.vz;
 
         angle = rsin((arg4 * fraction >> 12) + arg5);
-        for (j = 0; j < 1; j++) {
+        for (j = 0; j < FUNC_801A2C98_UNK_COUNT_1; j++) {
             angle = rsin(angle >> 2);
         }
         D_801DF76C[i].unk10 = arg1 * (ONE - ((ONE - arg3) * angle >> 12)) >> 12;
@@ -145,8 +153,8 @@ static s32 func_801A3944(func_801A3944_arg0 *arg0) {
 
     if (!(D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200))) {
         frame = arg0->unk0C;
-        if (frame < 40) {
-            fraction = (frame << 12) / 40;
+        if (frame < FUNC_801A3944_UNK_LIMIT_40) {
+            fraction = (frame << 12) / FUNC_801A3944_UNK_LIMIT_40;
             height = 80 + (4920 * fraction >> 12);
             radius = 1500 + (1500 * fraction >> 12);
             offset = 100 + (900 * fraction >> 12);
@@ -154,8 +162,8 @@ static s32 func_801A3944(func_801A3944_arg0 *arg0) {
             angle = 2048;
             phase = 3328 + (-3328 * fraction >> 12);
         } else {
-            frame -= 40;
-            if (frame < 18) {
+            frame -= FUNC_801A3944_UNK_LIMIT_40;
+            if (frame < FUNC_801A3944_UNK_LIMIT_18) {
                 height = 5000;
                 radius = 3000;
                 offset = 1000;
@@ -163,9 +171,9 @@ static s32 func_801A3944(func_801A3944_arg0 *arg0) {
                 angle = 2048;
                 phase = 0;
             } else {
-                frame -= 18;
-                if (frame < 18) {
-                    fraction = (frame << 12) / 18;
+                frame -= FUNC_801A3944_UNK_LIMIT_18;
+                if (frame < FUNC_801A3944_UNK_LIMIT_18) {
+                    fraction = (frame << 12) / FUNC_801A3944_UNK_LIMIT_18;
                     height = 5000 + (4000 * fraction >> 12);
                     radius = 3000 + (-2600 * fraction >> 12);
                     offset = 1000 + (-200 * fraction >> 12);
@@ -185,16 +193,16 @@ static s32 func_801A3944(func_801A3944_arg0 *arg0) {
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
 
-    if (arg0->unk0C < 16) {
+    if (arg0->unk0C < FUNC_801A3944_UNK_LIMIT_16) {
         scale = arg0->unk0C * 8;
-    } else if (arg0->unk0C < 68) {
+    } else if (arg0->unk0C < FUNC_801A3944_UNK_LIMIT_68) {
         scale = 128;
     } else {
-        scale = 128 - (arg0->unk0C - 68) * 16;
+        scale = 128 - (arg0->unk0C - FUNC_801A3944_UNK_LIMIT_68) * 16;
     }
     func_801A2890(arg0->unk0C * 100, scale);
     if (!(D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200))) {
-        return ++arg0->unk0C > 75 ? 2 : 0;
+        return ++arg0->unk0C > FUNC_801A3944_UNK_LIMIT_75 ? 2 : 0;
     }
     return 0;
 }
@@ -203,15 +211,7 @@ INCLUDE_ASM("asm/ovl/effect_146/nonmatchings/effect_146", func_801A3BF0);
 
 INCLUDE_ASM("asm/ovl/effect_146/nonmatchings/effect_146", func_801A3F80);
 
-static void func_801A4258(SVECTOR *arg0, SVECTOR *arg1) {
-    s32 i;
-
-    for (i = 0; i < 120; i++, arg0++, arg1++) {
-        D_801DD86C[i].vx = (arg1->vx - arg0->vx) / 12;
-        D_801DD86C[i].vy = (arg1->vy - arg0->vy) / 12;
-        D_801DD86C[i].vz = (arg1->vz - arg0->vz) / 12;
-    }
-}
+INCLUDE_ASM("asm/ovl/effect_146/nonmatchings/effect_146", func_801A4258);
 
 INCLUDE_ASM("asm/ovl/effect_146/nonmatchings/effect_146", func_801A4314);
 

@@ -1463,14 +1463,14 @@ static WorldSpriteRec *func_800A26E8(WorldBlock *p, WorldSpriteRec *rec, s32 v) 
 static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlockPolygon *end) {
     FeaEntry40C0 *e;
     int ok;
-    s32 code;
+    s32 packedFlags;
     WorldBlockPolygon *g;
     FeaEntry40C0 *slot;
     s32 found;
     WorldBlockPolygon *best;
     s32 bestAngle;
     s32 bestMetric;
-    s32 mode;
+    s32 vehicleId;
     s32 prevAngle;
     s32 packed;
     s16 want;
@@ -1483,7 +1483,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
     found = 0;
     best = NULL;
     bestAngle = 0x7FFFFFFF;
-    mode = g_currentVehicle;
+    vehicleId = g_currentVehicle;
     prevAngle = st->angle;
     want = key;
     /* regalloc: `ok` must be a real assignment — folding the test into the
@@ -1502,7 +1502,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
         if (!func_800BF024(e->val, point, &res1, end)) {
             continue;
         }
-        if (mode == 0x30) {
+        if (vehicleId == VEHICLE_BALAMB_GARDEN) {
             if (!(e->val->groundType >= 0x1E && e->val->groundType < 0x23)) {
                 if (g_playerPosition.vz > 0) {
                     continue;
@@ -1512,12 +1512,12 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
         if (found == 0) {
             found = -1;
         }
-        if (mode == 0x30 || mode == 0x32) {
-            code = e->val->groundType | e->val->textureFlags << 8 | e->val->walkabilityFlags << 16;
+        if (vehicleId == VEHICLE_BALAMB_GARDEN || vehicleId == VEHICLE_RAGNAROK) {
+            packedFlags = e->val->groundType | e->val->textureFlags << 8 | e->val->walkabilityFlags << 16;
             if (res1.word < bestAngle) {
-                packed = code;
+                packed = packedFlags;
                 bestAngle = res1.word;
-                if (func_800A45D8(code, (s16)mode)) {
+                if (func_800A45D8(packedFlags, (s16)vehicleId)) {
                     found = 1;
                     best = e->val;
                 }
@@ -1525,7 +1525,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
         } else {
             packed = e->val->groundType | e->val->textureFlags << 8 | e->val->walkabilityFlags << 16;
             bestAngle = res1.word;
-            if (func_800A45D8(packed, (s16)mode)) {
+            if (func_800A45D8(packed, (s16)vehicleId)) {
                 found = 1;
                 best = e->val;
             }
@@ -1540,15 +1540,15 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
             if (!func_800BF024(g, point, &res2, end)) {
                 continue;
             }
-            if (mode == 0x32
-                || (mode == 0x30 && ((g->groundType >= 0x1E && g->groundType < 0x23) || g_playerPosition.vz <= 0))
+            if (vehicleId == VEHICLE_RAGNAROK
+                || (vehicleId == VEHICLE_BALAMB_GARDEN && ((g->groundType >= 0x1E && g->groundType < 0x23) || g_playerPosition.vz <= 0))
                 || g->groundType < 6
                 || D_800C4D64->groundType < 6
-                || (mode != 0x30 && mode != 0x32
+                || (vehicleId != VEHICLE_BALAMB_GARDEN && vehicleId != VEHICLE_RAGNAROK
                     && (res2.word - prevAngle > 0 ? res2.word - prevAngle < 0xC8
                                                   : prevAngle - res2.word < 0xC8))) {
-                code = g->groundType| g->textureFlags << 8 | g->walkabilityFlags << 16;
-                if (mode != 0x30 && mode != 0x32) {
+                packedFlags = g->groundType| g->textureFlags << 8 | g->walkabilityFlags << 16;
+                if (vehicleId != VEHICLE_BALAMB_GARDEN && vehicleId != VEHICLE_RAGNAROK) {
                     metric = res2.word - prevAngle;
                     if (metric <= 0) {
                         metric = prevAngle - res2.word;
@@ -1560,7 +1560,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
                     found++;
                     bestMetric = metric;
                     best = g;
-                    packed = code;
+                    packed = packedFlags;
                     bestAngle = res2.word;
                 }
             }
@@ -1575,7 +1575,7 @@ static s32 func_800A2920(WorldBlock *glyph, WorldSprite *st, s16 key, WorldBlock
                 slot->val = best;
                 slot->hval = key;
             }
-            if (!func_800A45D8(packed, (s16)mode)) {
+            if (!func_800A45D8(packed, (s16)vehicleId)) {
                 best = NULL;
                 found = 0;
             }
@@ -1890,7 +1890,7 @@ s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 
  * again, which is what the rest of the world renderer expects.
  *
  * @param vehicleId Dispatch code; selects the scene for the spread and the bias.
- * @param slot   Slot whose @c position anchors the fan.
+ * @param pos Slot whose @c position anchors the fan.
  * @param angles Slot heading; only @c vy is read, as an unsigned angle.
  * @param flag   Passed through to @c func_800B21EC.
  * @return @c func_800B21EC's result — negative when the fan was rejected.
@@ -1903,7 +1903,7 @@ s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 
  *       registers live across these three calls. Both idioms are the ones
  *       @c func_800A2D50 uses for the same fan-building sequence.
  */
-s32 func_800A358C(s32 vehicleId, SlotEntry *slot, SVECTOR *angles, s32 flag) {
+s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *angles, s32 flag) {
     WorldSpriteRec rec;
     SVECTOR ang;
     SVECTOR yang;
@@ -1948,9 +1948,9 @@ s32 func_800A358C(s32 vehicleId, SlotEntry *slot, SVECTOR *angles, s32 flag) {
     gte_SetRotMatrix(&m);
     gte_SetTransVector(&xf);
 
-    e->pos.vx = slot->position.vx + xf.vx;
-    e->pos.vy = slot->position.vy + xf.vy;
-    e->pos.vz = slot->position.vz + xf.vz;
+    e->pos.vx = pos->vx + xf.vx;
+    e->pos.vy = pos->vy + xf.vy;
+    e->pos.vz = pos->vz + xf.vz;
     e->cellId = worldPosToCell(&e->pos, &e->cell);
     e->flag = WORLD_SPRITE_PLACED;
     e++;
@@ -1959,9 +1959,9 @@ s32 func_800A358C(s32 vehicleId, SlotEntry *slot, SVECTOR *angles, s32 flag) {
         gte_ldv0(&pts[i - 1]);
         gte_mvmva(1, 0, 0, 0, 0);
         gte_stlvnl(&xf);
-        e->pos.vx = slot->position.vx + xf.vx;
-        e->pos.vy = slot->position.vy + xf.vy;
-        e->pos.vz = slot->position.vz + xf.vz;
+        e->pos.vx = pos->vx + xf.vx;
+        e->pos.vy = pos->vy + xf.vy;
+        e->pos.vz = pos->vz + xf.vz;
         e->cellId = worldPosToCell(&e->pos, &e->cell);
         e->flag = WORLD_SPRITE_PLACED;
     }
@@ -2516,26 +2516,26 @@ void func_800A4420(WorldSpriteRec *rec, SVECTOR *ref, SVECTOR *ang, s32 size) {
  * @brief Tag-based flag lookup — larger sibling of @c func_800A4670.
  *
  * Returns 1 when @c D_800C4D20 is zero. Otherwise picks a bit from the
- * upper bytes of @p a based on @p b's low 16 bits:
- *   - 0x00..0x09, or 0x80: bit 7 of @c (a >> 16)
- *   - 0x20..0x28, or 0x84: bit 6 of @c (a >> 16)
- *   - 0x30: bit 5 of @c (a >> 16)
- *   - 0x31: bit 4 of @c (a >> 16)
+ * upper bytes of @p packedFlags based on @p vehicleId's low 16 bits:
+ *   - 0x00..0x09, or 0x80: bit 7 of @c (packedFlags >> 16)
+ *   - 0x20..0x28, or 0x84: bit 6 of @c (packedFlags >> 16)
+ *   - 0x30: bit 5 of @c (packedFlags >> 16)
+ *   - 0x31: bit 4 of @c (packedFlags >> 16)
  *   - otherwise: 1
  *
  * @note Purpose uncertain — likely command/slot flag dispatch.
  *
- * @param a Source word containing the flag bits in its upper bytes.
- * @param b Tag selector (low 16 bits examined).
+ * @param packedFlags Source word containing the flag bits in its upper bytes.
+ * @param vehicleId Tag selector (low 16 bits examined).
  * @return The extracted bit (0 or the mask value), or 1 as a default.
  */
-s32 func_800A45D8(u32 a, s32 b) {
-    u16 op = (u16)b;
+s32 func_800A45D8(u32 packedFlags, s32 vehicleId) {
+    u16 op = (u16)vehicleId;
     if (D_800C4D20 == 0) return 1;
-    if (op < 0xA || (s16)b == 0x80) return (a >> 16) & POLYGON_WALKABILITY_ON_FOOT;
-    if ((u16)(b - 0x20) < 9 || (s16)b == 0x84) return (a >> 16) & POLYGON_WALKABILITY_CAR;
-    if ((s16)b == 0x30) return (a >> 16) & POLYGON_WALKABILITY_BALAMB_GARDEN;
-    if ((s16)b == 0x31) return (a >> 16) & POLYGON_WALKABILITY_CHOCOBO;
+    if (op < 0xA || (s16)vehicleId == 0x80) return (packedFlags >> 16) & POLYGON_WALKABILITY_ON_FOOT;
+    if ((u16)(vehicleId - 0x20) < 9 || (s16)vehicleId == 0x84) return (packedFlags >> 16) & POLYGON_WALKABILITY_CAR;
+    if ((s16)vehicleId == VEHICLE_BALAMB_GARDEN) return (packedFlags >> 16) & POLYGON_WALKABILITY_BALAMB_GARDEN;
+    if ((s16)vehicleId == VEHICLE_CHOCOBO) return (packedFlags >> 16) & POLYGON_WALKABILITY_CHOCOBO;
     return 1;
 }
 

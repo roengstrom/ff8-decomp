@@ -93,6 +93,7 @@ void func_801F1AFC(void);
 void func_801F1B10(void);
 void func_801F1B4C(s32);
 void func_801F1CAC(void);
+s32 func_801F1CE8(s32 charId, s32 a1);
 void func_801F1D2C(char *, char *, void *);
 void func_801F1D34(ST_D_801FAB98 *a0);
 void func_801F1D84(void);

@@ -54,6 +54,8 @@ extern void func_800ABC98(void);
 extern void func_800ABEF0(SVECTOR *src, SVECTOR *rot, SVECTOR *trans,
                           DVECTOR *outSXY, u32 *outOTZ);
 extern void func_800ABD54(void);
+extern s32 func_800AC370(s32 idx, s32 divisor, s32 use_alt);
+extern s32 func_800AC3EC(s32 idx, s32 divisor, s32 use_alt);
 extern void func_800AC468(void *unused_a0, WorldViewXform *oa, WorldViewXform *mh, s32 mode);
 extern void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg, MATRIX *outMat,
                           SVECTOR *outAngles, SVECTOR *outOffset, SVECTOR *outRot);

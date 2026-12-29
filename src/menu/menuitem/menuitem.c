@@ -2134,7 +2134,7 @@ restart:
                     if (mask != 0xFF) {
                         if (!((getGfAvailabilityMask() >> mask) & 1)) {
                             sendSpuCommand(5);
-                            s->noticeMsg = func_801F6AFC(63);
+                            s->noticeMsg = GetMenuLabel(63);
                             *statePtr = 22;
                             setTextBrightness(s->brightness);
                             func_801F0948(s->menuColorIntensity);
@@ -2147,7 +2147,7 @@ restart:
                     }
                     if (getGfAvailabilityMask() == 0) {
                         sendSpuCommand(5);
-                        s->noticeMsg = func_801F6AFC(63);
+                        s->noticeMsg = GetMenuLabel(63);
                         *statePtr = 22;
                         setTextBrightness(s->brightness);
                         func_801F0948(s->menuColorIntensity);
@@ -2166,7 +2166,7 @@ restart:
                         goto restart;
                     }
                     sendSpuCommand(5);
-                    s->noticeMsg = func_801F6AFC(63);
+                    s->noticeMsg = GetMenuLabel(63);
                     *statePtr = 22;
                     setTextBrightness(s->brightness);
                     func_801F0948(s->menuColorIntensity);
@@ -2183,7 +2183,7 @@ restart:
                         goto restart;
                     }
                     sendSpuCommand(5);
-                    s->noticeMsg = func_801F6AFC(63);
+                    s->noticeMsg = GetMenuLabel(63);
                     *statePtr = 22;
                     setTextBrightness(s->brightness);
                     func_801F0948(s->menuColorIntensity);
@@ -2881,7 +2881,7 @@ restart:
 
     case 45:
         func_801E457C(s->itemId, s->itemSlots, s->primaryListIndex);
-        loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+        loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
         loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
         *statePtr = 46;
         break;
@@ -3343,7 +3343,7 @@ restart:
         magPage += func_801E2E70(s->itemId);
         s->pageStart = func_801E2E70(s->itemId);
         func_801E2CCC(magPage->pageTextureCategory, magPage->pageTexture);
-        loadSubOverlay(7, MENU_IMAGE_ADDR);
+        loadSubOverlay(7, MENU_ASSET_BUFFER_ADDR);
         loadSubOverlay(87, MENU_SUBOVERLAY_ADDR);
         *statePtr = 81;
         break;
@@ -3747,7 +3747,7 @@ restart:
         break;
 
     case 112:
-        loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+        loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
         loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
         *statePtr = 113;
         break;
@@ -4340,7 +4340,7 @@ static void *func_801E8C88(void *ot, PaperMatPrim *prim, MenuDisplayConfig *cfg,
 
 /** @brief Return a SpriteTable pointer to whatever sprite table is currently loaded to the menu image buffer */
 static SpriteTable *GetMenuImageBufferTable(void) {
-    return (SpriteTable *)MENU_IMAGE_ADDR;
+    return (SpriteTable *)MENU_ASSET_BUFFER_ADDR;
 }
 
 /**
