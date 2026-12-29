@@ -345,7 +345,7 @@ void showSeedRankNotification(s32 oldRank, s32 newRank, s32 oldSalary, s32 newSa
     CopyString(d->newSalaryText, salaryDigits);
     replaceLeadingZeros(d->newSalaryText, 4, ICON_THIN_DIGIT_0, ICON_BLANK);
 
-    if (oldRank < 0x1F)
+    if (oldRank < SEED_RANK_A)
     {
         intToDecStringShort(oldRank, buf, ICON_THIN_DIGIT_0);
         CopyString(d->oldRankText, &buf[3]);
@@ -356,7 +356,7 @@ void showSeedRankNotification(s32 oldRank, s32 newRank, s32 oldSalary, s32 newSa
         CopyString(d->oldRankText, rankAText);
     }
 
-    if (newRank < 0x1F)
+    if (newRank < SEED_RANK_A)
     {
         intToDecStringShort(newRank, buf, ICON_THIN_DIGIT_0);
         CopyString(d->newRankText, &buf[3]);

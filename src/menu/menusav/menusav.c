@@ -1098,7 +1098,7 @@ dispatch:
                         ClearPocketStationExecFlag();
                         WaitForMemoryCardsIdle();
                         dispatchVsyncCallback();
-                        loadSubOverlay(7, MENU_IMAGE_ADDR);
+                        loadSubOverlay(7, MENU_ASSET_BUFFER_ADDR);
                         loadSubOverlay(MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_TEXT, CHOCOBO_WORLD_HOW_TO_PLAY_TEXT_ADDR);
                         loadOverlayWithTimCallback(0xC, MENU_LOAD_BUFFER_ADDR);
                         *stepPtr = SAVE_MENU_MEMORY_CARD_SELECT_FADE_OUT;
@@ -2147,7 +2147,7 @@ dispatch:
     case SAVE_MENU_EXIT_START:
         ClearPocketStationExecFlag();
         WaitForMemoryCardsIdle();
-        loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+        loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
         loadOverlayWithTimCallback(0xA, MENU_IMAGE_ADDR2);
         *stepPtr = SAVE_MENU_EXIT;
     case SAVE_MENU_EXIT:
@@ -2361,7 +2361,7 @@ static void *SaveFileDrawLevel(void *ot, SPRT *prim, s32 x, s32 y, s32 slot) {
     ty = y + 17;
     getMenuString(0xB);
     color = DIALOG_COLOR_WHITE;
-    prim = func_801F0FEC(ot, prim, tx, ty, func_801F6AFC(0x12), color);
+    prim = func_801F0FEC(ot, prim, tx, ty, GetMenuLabel(0x12), color);
     tx = x + 176;
     return drawNumberMenuTint(ot, prim, (ty << 16) | (tx & 0xFFFF), data->leaderLevel, color);
 }
@@ -4409,7 +4409,7 @@ static u8 *GetChocoboWorldHowToPlayText(s32 textId) {
 }
 
 static SpriteTable *GetMenuImageBufferTable(void) {
-    return (SpriteTable *)MENU_IMAGE_ADDR;
+    return (SpriteTable *)MENU_ASSET_BUFFER_ADDR;
 }
 
 static void *DrawChocoboWorldHowToPlayPictures(void *ot, void *prim, MenuDisplayConfig *cfg, u32 color,
@@ -4599,7 +4599,7 @@ static void *DrawChocoboWorldBokoHp(void *ot, void *prim, s32 x, s32 y, s32 colo
         p = &hex[7];
     }
     CopyString(text, p);
-    AppendString(text, func_801F6AFC(0x10));
+    AppendString(text, GetMenuLabel(0x10));
     WriteEightHexDigits(b, hex, g_numberFormat.digits[0]);
     hex[8] = 0;
     if (b >= 0x10) {
@@ -4660,7 +4660,7 @@ static void *DrawChocoboWorldMiniMogStatus(ChocoboWorldMenuCtx *ctx, void *ot, v
 
     do { } while (0); // matching hack
     ty = y + 20;
-    prim = func_801F0FEC(ot, prim, tx, ty, func_801F6AFC(0x12), textColor);
+    prim = func_801F0FEC(ot, prim, tx, ty, GetMenuLabel(0x12), textColor);
     prim = DrawChocoboWorldBokoLevel(ot, prim, x + 205, ty, textColor, cw->bokoLevel);
     ty = y + 7;
     prim = func_801F0FEC(ot, prim, tx, ty, GetChocoboWorldLabel(CHOCOBO_TEXT_MOG), textColor);
@@ -4690,14 +4690,14 @@ static void *DrawChocoboWorldBokoStatus(ChocoboWorldMenuCtx *ctx, void *ot, void
     ty = y + 7;
     prim = func_801F0FEC(ot, prim, tx, ty, g_gameState.bokoName, textColor);
     ty = y + 20;
-    tmp = (s32)func_801F6AFC(0x12);
+    tmp = (s32)GetMenuLabel(0x12);
     prim = func_801F0FEC(ot, prim, tx, ty, (u8 *)tmp, textColor);
     tmp = x + 89;
     prim = DrawChocoboWorldBokoLevel(ot, prim, tmp, ty, textColor, cw->bokoLevel);
     ty = y + 7;
     prim = DrawPortrait(ot, prim, 14, x + 11, ty, color);
     ty = y + 33;
-    tmp = (s32)func_801F6AFC(0x11);
+    tmp = (s32)GetMenuLabel(0x11);
     prim = func_801F0FEC(ot, prim, tx, ty, (u8 *)tmp, textColor);
     tmp = x + 89;
     prim = DrawChocoboWorldBokoHp(ot, prim, tmp, ty, textColor, cw->currentHp, cw->maxHp);

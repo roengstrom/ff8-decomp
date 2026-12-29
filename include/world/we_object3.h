@@ -105,12 +105,12 @@ extern s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPo
 
 /* Place a five-sprite fan around a slot and emit it; returns func_800B21EC's
    result (negative when the fan was rejected). */
-extern s32 func_800A358C(s32 kind, SlotEntry *slot, SVECTOR *angles, s32 flag);
+extern s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *angles, s32 flag);
 extern void func_800A40C0(void);
 
 /* Visibility gate: picks a CMDPAR_VIS_* bit of packed code @p a by dispatch
    code @p b (only b's low 16 bits are examined; D_800C4D20 == 0 force-passes). */
-extern s32 func_800A45D8(u32 a, s32 b);
+extern s32 func_800A45D8(u32 packedFlags, s32 vehicleId);
 
 /* Per-frame world setup: advance the frame clock, run the renderers and flip
    the scene context. */

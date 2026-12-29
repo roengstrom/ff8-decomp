@@ -6,6 +6,15 @@
 #include "effect.h"
 #include "psxsdk/libc.h"
 
+#define FUNC_801A2844_UNK_LIMIT_23 23
+#define FUNC_801A2844_UNK_COUNT_1 1
+#define FUNC_801A2844_UNK_COUNT_20 20
+#define FUNC_801A2844_UNK_LIMIT_4 4
+#define FUNC_801A2C80_UNK_LIMIT_9 9
+#define FUNC_801A2C80_UNK_COUNT_8 8
+#define FUNC_801A2C80_UNK_LIMIT_4 4
+
+
 #define D_801CFF40_FLAG_UNK01 0x1
 #define D_801CFF40_FLAG_UNK02 0x2
 #define D_801CFF40_COUNT 100
@@ -19,7 +28,7 @@ typedef struct {
 } D_801CFF40_Struct;
 
 typedef struct {
-    /** 0x00 */ u8 pad00[12];
+    /** 0x00 */ u8 unk00[12];
     /** 0x0C */ u16 unk0C;
 } func_801A2844_arg0;
 
@@ -109,12 +118,12 @@ static s32 func_801A2844(func_801A2844_arg0 *arg0) {
     if (D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200)) {
         return 0;
     }
-    if (arg0->unk0C < 23) {
+    if (arg0->unk0C < FUNC_801A2844_UNK_LIMIT_23) {
         direction.vx = D_801CFD60.vx - D_801CFD58.vx;
         direction.vy = 0;
         direction.vz = D_801CFD60.vz - D_801CFD58.vz;
         VectorNormal(&direction, &direction);
-        for (i = 0; i < 1; i++) {
+        for (i = 0; i < FUNC_801A2844_UNK_COUNT_1; i++) {
             for (j = 0; j < D_801CFF40_COUNT; j++) {
                 if (!D_801CFF40[j].unk00) {
                     break;
@@ -135,11 +144,11 @@ static s32 func_801A2844(func_801A2844_arg0 *arg0) {
             particle->unk10.vx = speed * direction.vx >> 12;
             particle->unk10.vy = speed * direction.vy >> 12;
             particle->unk10.vz = speed * direction.vz >> 12;
-            particle->unk10.vy += rand() % 20 - 10;
+            particle->unk10.vy += rand() % FUNC_801A2844_UNK_COUNT_20 - 10;
         }
     }
     frame = ++arg0->unk0C;
-    if (frame < 4 || active) {
+    if (frame < FUNC_801A2844_UNK_LIMIT_4 || active) {
         return 0;
     }
     return 2;
@@ -182,8 +191,8 @@ static s32 func_801A2C80(func_801A2844_arg0 *arg0) {
     if (D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200)) {
         return 0;
     }
-    if (arg0->unk0C < 9) {
-        for (i = 0; i < 8; i++) {
+    if (arg0->unk0C < FUNC_801A2C80_UNK_LIMIT_9) {
+        for (i = 0; i < FUNC_801A2C80_UNK_COUNT_8; i++) {
             for (j = 0; j < D_801CFF40_COUNT; j++) {
                 if (!D_801CFF40[j].unk00) {
                     break;
@@ -204,7 +213,7 @@ static s32 func_801A2C80(func_801A2844_arg0 *arg0) {
         }
     }
     frame = ++arg0->unk0C;
-    if (frame < 4 || active) {
+    if (frame < FUNC_801A2C80_UNK_LIMIT_4 || active) {
         return 0;
     }
     return 2;

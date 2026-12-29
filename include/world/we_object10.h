@@ -22,9 +22,9 @@ extern LookupTarget  *D_800DDB00[];
 extern u8            *D_800C9E34;
 
 extern s32 func_800BD6EC(u32 vehicleId);
-extern void func_800BAC84(u8 *p);
-extern s32  func_800BA870(u8 *p);
+extern s32 func_800BD7E4(s32 charIdx);
 extern void func_800BE578(SVECTOR *dir, SVECTOR *out);
+extern s32 func_800BE63C(s32 reset);
 extern s32 func_800BEF6C(void);
 extern void func_8009C5FC(s32 *data);
 extern s32 func_800BD754(s32 modelId);

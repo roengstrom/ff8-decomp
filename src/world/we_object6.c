@@ -64,7 +64,6 @@ extern CVECTOR D_8009815C;
 extern s16 D_800C5928[][4];
 extern s8 D_800C5968[][4];
 extern SlotEntry D_800C5B5C[];
-extern VECTOR D_800C5C08;
 extern s32 D_800C9FD4;
 extern u16 D_800DB0EC;
 extern u8 D_800DD668;
@@ -81,17 +80,6 @@ static void func_800B1FD0(WorldObjList *objList, s32 idx);
 static void func_800B20E4(WorldObjList *objList, s32 actorIdx, s8 arg2, s32 arg3);
 static s32 func_800B28C8(s32 arg0, SVECTOR *arg1, s16 arg2, s16 arg3, SlotEntry *arg4, s32 arg5, s32 arg6, s32 arg7);
 static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
-
-/**
- * Store 3 screen coordinates to continuous addresses.
- */
-#define gte_stsz3c(r0) __asm__ volatile (                \
-    "swc2   $17, 0( %0 );"                               \
-    "swc2   $18, 4( %0 );"                               \
-    "swc2   $19, 8( %0 )"                                \
-    :                                                    \
-    : "r"(r0)                                            \
-    : "memory")
 
 /**
  * Store 3 screen coordinates to separate addresses.
@@ -163,7 +151,6 @@ static s32 func_800B2D94(SVECTOR *vecs1, SlotEntry *slot, SVECTOR *vecs2);
     : "memory")
 
 #define getVectorXY(p) (*(s32 *)&(p)->vx)
-#define setPolyXY3(p, word) *(u32 *)&(p)->x3 = (word)
 #define setPolyUVClut0(p, word) *(u32 *)&(p)->u0 = (word)
 #define setPolyUVClut1(p, word) *(u32 *)&(p)->u1 = (word)
 #define setPolyUVClut2(p, word) *(u32 *)&(p)->u2 = (word)
@@ -1780,7 +1767,7 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
         if (modelId == 3) {
             if ((D_800C5BFC == 4 && D_800DCABA == -1)
                 || D_800C5BFC == 5
-                || D_800DC9B8[D_800DCAB9][14] != 0) {
+                || D_800DC9B8[D_800DCAB9].unk0E != 0) {
                 D_800DDB00[lookup]->unk60 = 1;
                 continue;
             }
@@ -1850,10 +1837,10 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
                             && modelId != 1
                             && (vehicleId != VEHICLE_CHOCOBO || D_800C5BFC != 4)) {
                             if (modelId == 3 || modelId == 64) {
-                                func_800B6968(vehicleId, &se1->position);
+                                func_800B6968(vehicleId, se1);
                             }
                         } else {
-                            func_800B6968(vehicleId, &se1->position);
+                            func_800B6968(vehicleId, se1);
                         }
                     }
                 }
@@ -1877,10 +1864,10 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
                         && vehicleId != 132
                         && modelId != 1) {
                         if (modelId == 3 || modelId == 64) {
-                            func_800B6968(vehicleId, &se1->position);
+                            func_800B6968(vehicleId, se1);
                         }
                     } else {
-                        func_800B6968(vehicleId, &se1->position);
+                        func_800B6968(vehicleId, se1);
                     }
                 }
             }

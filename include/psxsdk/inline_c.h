@@ -158,4 +158,15 @@
     "mtc2 %1, $13"                                        \
     : : "r"(r0), "r"(r1), "r"(r2))
 
+/**
+ * Store 3 screen coordinates to continuous addresses.
+ */
+#define gte_stsz3c(r0) __asm__ volatile (                \
+    "swc2   $17, 0( %0 );"                               \
+    "swc2   $18, 4( %0 );"                               \
+    "swc2   $19, 8( %0 )"                                \
+    :                                                    \
+    : "r"(r0)                                            \
+    : "memory")
+
 #endif /* INLINE_C_H */

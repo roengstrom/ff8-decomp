@@ -8,7 +8,7 @@
 #define WORLD_BLOB_ADDR 0x800E8000
 #define LOAD_BUFFER_ADDR 0x801A0000 // Used for loading stuff from disc into ram
 #define SCRATCH_ADDR 0x801B0000
-#define MENU_IMAGE_ADDR 0x801CD000 // Load address of the menus' image data (TIM files)
+#define MENU_ASSET_BUFFER_ADDR 0x801CD000 // Load address of the menus' asset files (images, sprite tables, text)
 #define CHOCOBO_WORLD_HOW_TO_PLAY_TEXT_ADDR 0x801CE800
 #define MUSIC_BUFFER_ADDR 0x801D0000
 #define MENU_SUBOVERLAY_ADDR 0x801D1000

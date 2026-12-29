@@ -116,7 +116,7 @@ static void UpdateCardPictureLoad(CardMenuContext *ctx) {
     if (!pollCdReadStatus()) {
         g_currentCardPageImageFile = GetLastLoadedMngrpFile();
         if (g_requestedCardPageImageFile >= 0 && g_requestedCardPageImageFile != g_currentCardPageImageFile && g_requestedCardPageImageFile >= 0) {
-            loadOverlayWithTimCallback(g_requestedCardPageImageFile, MENU_IMAGE_ADDR);
+            loadOverlayWithTimCallback(g_requestedCardPageImageFile, MENU_ASSET_BUFFER_ADDR);
             g_requestedCardPageImageFile = -1;
             g_currentCardPageImageFile = -1;
         }
@@ -356,7 +356,7 @@ static void UpdateCardMenuState(CardMenuContext *ctx) {
         ctx->menuBrightness -= ONE / 16;
         if (ctx->menuBrightness <= 0) {
             ctx->menuBrightness = 0;
-            loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+            loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
             loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
             *step = CARD_MENU_STATE_CLOSE;
         } else {
@@ -522,7 +522,7 @@ static void *DrawCardInfoPanel(CardMenuContext *ctx, void *ot, void *head, s32 x
         if (value != 0) {
             for (i = 0; i < 8; i++) {
                 if ((value >> i) & 1) {
-                    head = func_801F0FEC(ot, head, posX, posY, func_801F6AFC(i + 0x15), color);
+                    head = func_801F0FEC(ot, head, posX, posY, GetMenuLabel(i + 0x15), color);
                     posX += 0x10;
                 }
             }

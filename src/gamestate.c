@@ -1,9 +1,8 @@
 #include "common.h"
+#include "render.h"
 #include "gamestate.h"
 #include "battle.h"
 #include "party_stats.h"
-
-extern s32 findNthSetBit(s32, s32);
 
 /** @brief 0x20-byte free-id table immediately before the D_80077EBC pair list. */
 typedef struct {
