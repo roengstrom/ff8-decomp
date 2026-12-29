@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+#define SEED_RANK_A 31
+
 /** @brief @c SeedRankNotification.state values, in the order the notification goes through them. */
 typedef enum {
     SEED_RANK_NOTIFICATION_SHOW = 0, /**< Starts over from @c roll and @c slide 0. */

@@ -7,6 +7,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libgte.h"
 #include "main.h"
+#include "world/we_object3.h"
 
 /** Analog axes sampled per frame: X, Y and the second stick's pair, per gamepad. */
 #define WORLD_PAD_AXES   8
@@ -70,6 +71,14 @@ typedef struct {
     /* 0x08 */ s16 z;
 } ST_D_800CA034; /* 0xA bytes */
 
+typedef struct {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ u8 vehicleId;
+    /* 0x0B */ u8 unkB;
+} ST_D_800C96FC; /* 0xC bytes */
+
 extern u8        D_800C4DCC[];
 extern u8        D_800C4FD3;
 extern u8        D_800C4FD4;
@@ -103,12 +112,12 @@ extern s32       D_800C4D94;
 extern VECTOR D_800C9700;
 extern s32       D_800C9714;
 extern ST_D_800C9758 D_800C9758[];        /* 15-byte light-matrix work buffer */
-extern u32      *D_800C97A0;
+extern WorldBlock *D_800C97A0;
 extern ST_D_800D2120 *D_800D2120;
 extern ST_D_800CA034 *D_800CA034;
 extern u8 *D_800D228C;
 extern void *D_800C9E84;
-extern void *D_800C96FC;
+extern ST_D_800C96FC *D_800C96FC;
 extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */

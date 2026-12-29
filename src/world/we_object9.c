@@ -1,4 +1,5 @@
 #include "common.h"
+#include "psxsdk/inline_c.h"
 #include "psxsdk/libc.h"
 #include "gamestate.h"
 #include "world.h"
@@ -1037,7 +1038,7 @@ s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 w
     if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), g_currentVehicle) == 0) {
         if (trigger) return 0;
     }
-    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->modelId), slot, &slot->vec, trigger);
+    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->modelId), &slot->position, &slot->vec, trigger);
     if (insertResult < 0) return trigger;
     return 0;
 }

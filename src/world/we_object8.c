@@ -1,8 +1,276 @@
+#include "283B0.h"
+#include "ability.h"
 #include "common.h"
 #include "psxsdk/libgte.h"
+#include "world.h"
 #include "world/we_object2.h"
+#include "world/we_object3.h"
+#include "world/we_object5.h"
+#include "world/we_object6.h"
+#include "world/we_object7.h"
+#include "world/we_object8.h"
+#include "world/we_object9.h"
 
-INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object8", func_800B8C70);
+typedef struct {
+    /* 0x00 */ VECTOR unk00;
+    /* 0x10 */ WorldBlock *unk10;
+    /* 0x14 */ WorldBlockPolygon *unk14;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ u8 unk1A;
+    /* 0x1B */ s8 unk1B;
+} ST_D_800DB7F8; /* 0x1C bytes */
+
+extern s32 D_800C5C00;
+extern s32 D_800C5D64;
+extern s32 D_800C5D68;
+extern s32 D_800C5D6C;
+extern ST_D_800DB7F8 D_800DB0F8[];
+extern ST_D_800DB7F8 D_800DB7F8[];
+extern s16 D_800DBEF8;
+extern s16 D_800DBEFA;
+extern Vec3 D_800DBF08;
+extern s16 D_800DBF18;
+extern MATRIX D_800DBF28;
+extern VECTOR D_800DBF48;
+extern u8 D_800DBF58[3];
+extern s32 D_800DBF68[3];
+extern s32 D_800DBF74;
+extern s32 D_800DBF78;
+extern s32 D_800DBF7C;
+extern u8 D_800DBF80;
+extern u8 D_800DBF81;
+extern s32 D_800DBF88[3];
+extern u8 D_800DBF94[3];
+extern s32 D_800DBF98[3];
+extern u8 D_800DCD78[];
+extern u8 D_800DCDF8[];
+
+static s32 func_800B97A0(s32 which, s16 angle, SVECTOR v[3]);
+
+s32 func_800B8C70(void) {
+    SVECTOR svecBuf1;
+    SVECTOR svecBuf2;
+    ST_D_800DB7F8 *st1;
+    WorldBlockPolygon *poly1;
+    WorldBlockPolygon *poly2;
+    SVECTOR *verts;
+    SVECTOR *svecPtr;
+    s32 *wordPtr;
+    s32 i;
+    s32 j;
+    s32 groundType; 
+    u32 packedFlags;
+    u32 idx;
+    s32 value;
+    s32 sqrt;
+
+    memset(&svecBuf1, 0, sizeof(SVECTOR));
+    if (D_800C5BFC == 0) {
+        return 0;
+    } else if (D_800C5BFC == 1) {
+        D_800DBEF8 = D_800C9770[1].vy;
+        D_800DB7F8->unk00.vx = g_playerPosition.vx;
+        D_800DB7F8->unk00.vy = g_playerPosition.vz;
+        D_800DB7F8->unk00.vz = -g_playerPosition.vy;
+        D_800DB7F8->unk18 = worldPosToCell(&D_800DB7F8->unk00, NULL);
+        func_800BCF30(D_800DB7F8->unk18, &D_800DBF08);
+        D_800DBEFA = -1;
+        D_800C5BFC = 2;
+        D_800C5C00 = 0;
+        D_800DBF18 = 0;
+        D_800DB7F8->unk10 = D_800C97A0;
+        D_800DB7F8->unk14 = D_800C4D64;
+    } else if (D_800C5BFC == 2) {
+        SVECTOR svecBuf3;
+        SVECTOR svecBuf4;
+        SVECTOR *vertPtrBuf[3];
+        SVECTOR svertsBuf1[3];
+        SVECTOR svertsBuf2[3];
+        u8 pad1[8];
+        GlyphQuery queryBuf1;
+        SVECTOR svecBuf6;
+        VECTOR vecBuf1;
+        AngleSlot slotBuf1[2];
+        u8 pad2[24];
+
+        if (D_800C5C00 == 0) {
+            svecBuf3.vx = 0;
+            svecBuf3.vz = 0;
+            D_800DBEF8 = D_800C9770[1].vy + D_800DBF18 * 512;
+            svecBuf3.vy = D_800DBEF8;
+            RotMatrix(&svecBuf3, &D_800DBF28);
+            D_800C5D64 = 0;
+        }
+        if (D_800C4D58 < 400) {
+            for (j = 0; j < 16; j++, D_800C5C00++) {
+                memset(&svecBuf4, 0, sizeof(SVECTOR));
+                st1 = &D_800DB7F8[D_800C5C00];
+                verts = (SVECTOR *)&st1->unk10->polygons[st1->unk10->polyCount];
+                for (i = 0; i < 3; i++) {
+                    vertPtrBuf[i] = &verts[st1->unk14->vertices[i]];
+                }
+                for (i = 0; i < 3; i++) {
+                    svecBuf4.vx += vertPtrBuf[i]->vx;
+                    svecBuf4.vz += vertPtrBuf[i]->vz;
+                }
+                svecBuf4.vx /= 3;
+                svecBuf4.vz /= 3;
+                for (i = 0; i < 3; i++) {
+                    (&svertsBuf1[i])->vx = (vertPtrBuf[i]->vx + vertPtrBuf[(i + 1) % 3]->vx) >> 1;
+                    (&svertsBuf1[i])->vy = (vertPtrBuf[i]->vy + vertPtrBuf[(i + 1) % 3]->vy) >> 1;
+                    (&svertsBuf1[i])->vz = (vertPtrBuf[i]->vz + vertPtrBuf[(i + 1) % 3]->vz) >> 1;
+                    (&svertsBuf2[i])->vx = (&svertsBuf1[i])->vx - svecBuf4.vx;
+                    (&svertsBuf2[i])->vy = (&svertsBuf1[i])->vy - svecBuf4.vy;
+                    (&svertsBuf2[i])->vz = (&svertsBuf1[i])->vz - svecBuf4.vz;
+                }
+                st1->unk1A = func_800B97A0(0, D_800DBEF8, svertsBuf2);
+                func_800AC9F4(&svecBuf6, D_800DB7F8->unk18, st1->unk18);
+                vecBuf1.vx = svecBuf6.vx + (&svertsBuf1[st1->unk1A])->vx;
+                vecBuf1.vy = svecBuf6.vy + (&svertsBuf1[st1->unk1A])->vy;
+                vecBuf1.vz = svecBuf6.vz + (&svertsBuf1[st1->unk1A])->vz;
+                st1->unk00.vx = vecBuf1.vx + D_800DBF08.x;
+                st1->unk00.vy = vecBuf1.vy + D_800DBF08.y;
+                st1->unk00.vz = vecBuf1.vz + D_800DBF08.z;
+                gte_SetRotMatrix(&D_800DBF28);
+                gte_SetTransVector(st1);
+                svecBuf1.vz = 24;
+                gte_ldv0(&svecBuf1);
+                gte_mvmva(1, 0, 0, 0, 0);
+                gte_stlvnl(&queryBuf1);
+                queryBuf1.buf.angle = worldPosToCell(&queryBuf1.pos, &queryBuf1.buf.proj);
+                poly1 = glyphAt(&queryBuf1, &slotBuf1[0]);
+                packedFlags = poly1->groundType | (poly1->textureFlags << 8) | (poly1->walkabilityFlags << 16);
+                if (
+                    func_800A45D8(packedFlags, VEHICLE_CHOCOBO) != 0
+                    && func_800A358C(VEHICLE_CHOCOBO, &queryBuf1.pos, &svecBuf2, 0) < 0
+                    && st1->unk14 != poly1
+                ) {
+                    st1[1].unk14 = poly1;
+                    st1[1].unk18 = queryBuf1.buf.angle;
+                    st1[1].unk10 = func_800A5EC4(queryBuf1.buf.angle);
+                    D_800C5D64 = 0;
+                    if (D_800DBEFA < D_800C5C00) {
+                        D_800DBEFA = D_800C5C00;
+                        for (i = 0; i < D_800DBEFA; i++) {
+                            D_800DB0F8[i] = D_800DB7F8[i];
+                        }
+                    }
+                    if (D_800C5C00 >= 63) {
+                        D_800C5BFC = 3;
+                        D_800C5C00 = 0;
+                        D_800DCABA = D_800DCAB8;
+                        break;
+                    }
+                    continue;
+                } else if (D_800DBF18 >= 8) {
+                    D_800C5BFC = 3;
+                    D_800C5C00 = 0;
+                    D_800C5D64 = 0;
+                    D_800DCABA = D_800DCAB8;
+                    break;
+                }
+
+                if (D_800C5D64 != 0) {
+                    if (D_800DBEFA < D_800C5C00) {
+                        D_800DBEFA = D_800C5C00;
+                        for (i = 0; i < D_800DBEFA; i++) {
+                            D_800DB0F8[i] = D_800DB7F8[i];
+                        }
+                        D_800C5C00 = 0;
+                        D_800DBF18++;
+                        D_800C5D64 = 0;
+                        continue;
+                    } else {
+                        D_800C5C00 = 0;
+                        D_800DBF18++;
+                        D_800C5D64 = 0;
+                        break;
+                    }
+                }
+
+                if (D_800C5C00 <= 0) {
+                    D_800C5C00 = 0;
+                    D_800DBF18++;
+                    D_800C5D64 = 0;
+                    break;
+                }
+
+                D_800C5C00--;
+                D_800C5D64 = 1;
+                idx = func_800B97A0(1, D_800DBEF8, svertsBuf2);
+                svecPtr = &svecBuf1 - -idx;
+                svecPtr += 9;
+                value = svecPtr->vz * svecPtr->vz + svecPtr->vx * svecPtr->vx;
+                sqrt = SquareRoot0(value);
+                svecBuf2.vx = ratan2(-svecPtr->vy, sqrt);
+                svecBuf2.vy = ratan2(svecPtr->vx, svecPtr->vz);
+                svecBuf2.vz = 0;
+                RotMatrix(&svecBuf2, &D_800DBF28);
+                D_800DBEF8 = svecBuf2.vy;
+            }
+        } else {
+            D_800C5BFC = 3;
+            D_800C5D64 = 0;
+            D_800C5C00 = 0;
+            D_800DCABA = D_800DCAB8;
+        }
+    } else if (D_800C5BFC == 3) {
+        if (D_800C4D58 >= 400) {
+            D_800C5BFC = 4;
+        }
+    } else if (D_800C5BFC == 4) {
+        MATRIX matBuf;
+        GlyphQuery queryBuf2;
+        SVECTOR svecBuf7;
+        u8 pad3[72];
+        AngleSlot slotBuf2[2];
+
+        if (D_800DBEFA - 1 <= D_800C5C00 || D_800DBFB8[D_800C5C1C].unk24 <= 0) {
+            D_800C5BFC = 5;
+            D_800C5C00 = 0;
+            return 0;
+        }
+        svecBuf7.vx = D_800DB0F8[D_800C5C00].unk00.vx - D_800DBFB8[D_800C5C1C].position.vx;
+        svecBuf7.vy = D_800DB0F8[D_800C5C00].unk00.vy - D_800DBFB8[D_800C5C1C].position.vy;
+        svecBuf7.vz = D_800DB0F8[D_800C5C00].unk00.vz - D_800DBFB8[D_800C5C1C].position.vz;
+        value = svecBuf7.vz * svecBuf7.vz + svecBuf7.vx * svecBuf7.vx;
+        sqrt = SquareRoot0(value);
+        svecBuf2.vx = ratan2(-svecBuf7.vy, sqrt);
+        svecBuf2.vy = ratan2(svecBuf7.vx, svecBuf7.vz);
+        svecBuf2.vz = 0;
+        svecBuf2.vx = 0;
+        RotMatrix(&svecBuf2, &matBuf);
+        gte_SetRotMatrix(&matBuf);
+        gte_SetTransVector(&D_800DBFB8[D_800C5C1C].position);
+        svecBuf1.vz = 48;
+        gte_ldv0(&svecBuf1);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl(&D_800DBFB8[D_800C5C1C].position);
+        D_800DBFB8[D_800C5C1C].vec.vy = svecBuf2.vy;
+        queryBuf2.pos = D_800DBFB8[D_800C5C1C].position;
+        queryBuf2.buf.angle = worldPosToCell(&queryBuf2.pos, &queryBuf2.buf.proj);
+        gte_ldtr(0, 0, 0);
+        poly2 = glyphAt(&queryBuf2, &slotBuf2[1]);
+        if (svecBuf7.vx + svecBuf7.vz < 200) {
+            D_800C5C00++;
+        }
+        wordPtr = &slotBuf2[1].word;
+        D_800C4D68 = poly2;
+        D_800DBFB8[D_800C5C1C].position.vy = *wordPtr;
+        groundType = poly2->groundType;
+        if (groundType < 6) {
+            D_800DBFB8[D_800C5C1C].position.vy = *wordPtr + 320;
+        }
+        if (D_800DCABA == D_800DCAB9) {
+            D_800DCABA = -1;
+        }
+    } else if (D_800C5BFC == 5) {
+        if (g_currentVehicle != VEHICLE_CHOCOBO) {
+            D_800C5BFC = 0;
+        }
+    }
+    return 0;
+}
 
 s32 func_800B97A0(s32 which, s16 angle, SVECTOR v[3]) {
     SVECTOR rot;

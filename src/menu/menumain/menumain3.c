@@ -131,7 +131,7 @@ void func_801F7A08(void) {
     }
 }
 
-s32 func_801F7A54(void) {
+s32 GetSeedRank(void) {
     FieldVars *fieldVars = &g_gameState.fieldVars;
     if (D_80083756 != 0 && !(g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED)) {
         s32 seedExp = (s16)fieldVars->seedExp;
@@ -144,12 +144,9 @@ s32 func_801F7A54(void) {
 /**
  * @brief Scale a value by 100 and store it clamped to [100, 3100] in g_gameState.fieldVars.seedExp.
  *
- * @note Purpose uncertain — appears to set a percentage-derived global
- *       (e.g. a speed or magnification parameter).
- *
  * @param n Input value; stored as n*100 clamped to 100..3100.
  */
-void func_801F7AD4(s32 n) {
+void SetSeedRank(s32 n) {
     s32 val = n * 100;
     s32 clamped;
 

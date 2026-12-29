@@ -3,4 +3,6 @@
 
 #include "common.h"
 
+void OpenTestMenu(void);
+
 #endif

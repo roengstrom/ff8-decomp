@@ -6,6 +6,11 @@
 #include "effect.h"
 #include "psxsdk/libc.h"
 
+#define FUNC_801A9AB4_UNK_LIMIT_120 120
+#define FUNC_801A9AB4_UNK_LIMIT_16 16
+#define FUNC_801A9AB4_UNK_LIMIT_140 140
+
+
 #define GRIEVER_DETACH_ORDER_RANGE 320
 #define GRIEVER_DETACH_HEIGHT -6000
 
@@ -25,14 +30,14 @@ typedef struct {
     /* 0x04 */ SVECTOR *vertices;
     /* 0x08 */ u16 triangleCount;
     /* 0x0A */ u16 quadCount;
-    /* 0x0C */ u8 pad00C[0x2C - 0x0C];
+    /* 0x0C */ u8 pad00C[32];
     /* 0x2C */ u16 *faceState;
-    /* 0x30 */ u8 pad030[0x58 - 0x30];
+    /* 0x30 */ u8 pad030[40];
     /* 0x58 */ SVECTOR faceVertices[4];
 } GrieverMesh;
 
 typedef struct {
-    /** 0x00 */ u8 pad00[12];
+    /** 0x00 */ u8 unk00[12];
     /** 0x0C */ s16 unk0C;
     /** 0x0E */ s16 unk0E;
 } func_801A9AB4_arg0;
@@ -207,7 +212,7 @@ static s32 func_801A9AB4(func_801A9AB4_arg0 *arg0) {
     D_801B4634_Struct *particles = D_801B4634;
 
     work = func_800B3698(sizeof(*work));
-    if (!(D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200)) && arg0->unk0C <= 120) {
+    if (!(D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200)) && arg0->unk0C <= FUNC_801A9AB4_UNK_LIMIT_120) {
         if (arg0->unk0C % UNK_801A9AB4_INTERVAL == 0) {
             for (i = 0; i < UNK_801B4634_COUNT; i++) {
                 if (!particles[i].unk00) {
@@ -254,8 +259,8 @@ static s32 func_801A9AB4(func_801A9AB4_arg0 *arg0) {
             SetTransMatrix(&work->unk28);
 
             draw->unk20 = UNK_801A1B3C_01 | UNK_801A1B3C_02 | UNK_801A1B3C_10 | UNK_801A1B3C_20;
-            if (particle->unk04 < 16) {
-                draw->unk0C = ONE - particle->unk04 * (ONE / 16);
+            if (particle->unk04 < FUNC_801A9AB4_UNK_LIMIT_16) {
+                draw->unk0C = ONE - particle->unk04 * (ONE / FUNC_801A9AB4_UNK_LIMIT_16);
                 draw->unk20 |= UNK_801A1B3C_40 | UNK_801A1B3C_80;
             }
             draw->unk14 = particle->unk12;
@@ -274,7 +279,7 @@ static s32 func_801A9AB4(func_801A9AB4_arg0 *arg0) {
     func_800B36B8(sizeof(*work));
 
     if (!(D_800EEC5C & (BATTLE_STATE_UNK001 | BATTLE_STATE_UNK200))) {
-        if (++arg0->unk0C >= 140) {
+        if (++arg0->unk0C >= FUNC_801A9AB4_UNK_LIMIT_140) {
             for (i = 0; i < UNK_801B4634_COUNT; i++) {
                 if (particles[i].unk00 & UNK_801B4634_02) {
                     particles[i].unk00 = 0;
