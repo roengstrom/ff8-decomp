@@ -1728,6 +1728,7 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
     u32 vehicleId;
     u32 modelId;
     s32 constant;
+    func_800C239C_arg2 color;
 
     constant = 6;
     val2 = func_800A5DC8(D_800D23C0.vx, D_800D23C0.vy);
@@ -1829,7 +1830,8 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
                             func_800C0084(lookup, &se1->unk1C, 0);
                         }
                         func_800C0154(lookup, &vec1, 0);
-                        func_800C239C(lookup, 16, &D_800DB0DC, 0);
+                        color.unk00_1 = &D_800DB0DC;
+                        func_800C239C(lookup, UNK_800C239C_16, color, 0);
                         if (vehicleId >= 10
                             && vehicleId != 128
                             && (vehicleId - 32) >= 9

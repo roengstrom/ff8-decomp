@@ -151,7 +151,10 @@ typedef struct {
  * @brief Lookup target reached via D_800DDB00[SlotEntry.lookupIdx].
  */
 typedef struct {
-    /* 0x00 */ D_800DDB00_unk00 *unk00;
+    /* 0x00 */ union {
+        /* 0x00 */ D_800DDB00_unk00 *unk00_1;
+        /* 0x00 */ s32 unk00_0;
+    } unk00;
     /* 0x04 */ D_800DDB00_unk04 *unk04;
     /* 0x08 */ u8 pad08[4];
     /* 0x0C */ u16 unk0C;
