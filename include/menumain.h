@@ -17,6 +17,10 @@
 #include "menu.h"
 #include "psxsdk/libgpu.h"
 
+typedef enum {
+    MENU_LABEL_SEED_RANK_A = 0x39,
+} MenuLabel;
+
 /**
  * @brief Stores the display, drawing, and ordering table data for a menu render buffer.
  *

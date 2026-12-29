@@ -15,6 +15,10 @@ typedef enum {
 } Mngrp1Section;
 
 typedef enum {
+    MNGRP2_SECTION_TUTORIAL = 0x0D,
+} Mngrp2Section;
+
+typedef enum {
     MENU_TEXT_LABEL = 0,
     MENU_TEXT_HELP = 1,
 } MenuTextVariant;
@@ -140,6 +144,7 @@ typedef enum {
     MNGRP_CHOCOBO_WORLD_PROGRAM = 0x03,
     MNGRP_CARD_PAGE_IMAGES = 0x30,
     MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_TEXT = 0x5A,
+    MNGRP_SEED_TEST_QUESTIONS = 0x60,
     MNGRP_CHOCOBO_WORLD_HOW_TO_PLAY_PICTURES = 0xB4
 } MngrpEntry;
 

@@ -13,734 +13,661 @@
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
 #include "snd_sfx.h"
+#include "table.h"
 #include "ui/display.h"
 #include "ui/font.h"
+#include "ui/icon.h"
+#include "ui/seed_rank.h"
 #include "ui/text.h"
 
-/**
- * @brief Test menu task state, allocated by func_801F179C.
- *
- * The first 0x10 bytes belong to the menumain allocator (task links and the
- * tick/draw callbacks).
- */
-typedef struct {
-    /* 0x00 */ s32 task[4];
-    /* 0x10 */ u16 state;
-    /* 0x12 */ u8 pad12[0xE];
-    /* 0x20 */ u8 *text;         /**< Text drawn centred in the bottom panel. */
-    /* 0x24 */ s16 intensity;    /**< Menu color intensity. */
-    /* 0x26 */ s16 score;        /**< Questions answered correctly. */
-    /* 0x28 */ u8 pad28[2];
-    /* 0x2A */ s16 scroll;       /**< Scroll position, looked up in the g_menuEasingTable falloff table. */
-    /* 0x2C */ u8 levelPicked;   /**< 1 when the tutorial menu picked a level (func_801E28D4() != 0xFF). */
-    /* 0x2D */ u8 level;         /**< Test level, 0-based. */
-    /* 0x2E */ u8 unk2E;
-    /* 0x2F */ u8 choice;        /**< Choice under the cursor: 0 = Yes, 1 = No. */
+
+typedef enum {
+    TEST_MENU_STATE_START = 0x00,
+    TEST_MENU_STATE_WAIT_FOR_QUESTION_LOAD = 0x01,
+    TEST_MENU_STATE_CHOOSE_FIRST_SCREEN = 0x02,
+    TEST_MENU_STATE_PREPARE_NO_TESTS_LEFT = 0x03,
+    TEST_MENU_STATE_FADE_IN_NO_TESTS_LEFT = 0x04,
+    TEST_MENU_STATE_NO_TESTS_LEFT = 0x05,
+    TEST_MENU_STATE_PREPARE_LEVEL_TOO_LOW = 0x06,
+    TEST_MENU_STATE_FADE_IN_LEVEL_TOO_LOW = 0x07,
+    TEST_MENU_STATE_LEVEL_TOO_LOW = 0x08,
+    TEST_MENU_STATE_PREPARE_RANK_A_PROMPT = 0x09,
+    TEST_MENU_STATE_FADE_IN_RANK_A_PROMPT = 0x0A,
+    TEST_MENU_STATE_RANK_A_PROMPT = 0x0B,
+    TEST_MENU_STATE_PREPARE_RANK_A_CONFIRM = 0x0C,
+    TEST_MENU_STATE_RANK_A_CONFIRM = 0x0D,
+    TEST_MENU_STATE_PREPARE_TAKE_TEST_PROMPT = 0x0E,
+    TEST_MENU_STATE_FADE_IN_TAKE_TEST_PROMPT = 0x0F,
+    TEST_MENU_STATE_TAKE_TEST_PROMPT = 0x10,
+    TEST_MENU_STATE_FADE_IN_REVIEW = 0x11,
+    TEST_MENU_STATE_PREPARE_QUESTION = 0x12,
+    TEST_MENU_STATE_SLIDE_QUESTION_IN = 0x13,
+    TEST_MENU_STATE_START_QUESTION = 0x14,
+    TEST_MENU_STATE_QUESTION = 0x15,
+    TEST_MENU_STATE_PREPARE_RESULT = 0x16,
+    TEST_MENU_STATE_RESULT = 0x17,
+    TEST_MENU_STATE_START_FADE_OUT = 0x18,
+    TEST_MENU_STATE_FADE_OUT = 0x19,
+    TEST_MENU_STATE_WAIT_FOR_DISC_IDLE = 0x1A,
+    TEST_MENU_STATE_CLOSE = 0x1B,
 } TestMenuState;
 
-/** @brief Number of SeeD test levels. */
-#define TEST_LEVEL_COUNT 30
+typedef enum {
+    TEST_TYPE_NORMAL = 0,
+    TEST_TYPE_REVIEW = 1,
+} TestType;
 
-/**
- * @brief mngrp.bin slice holding level 1's questions; level n is this plus n.
- *
- * Each level's slice is a TestQuestionTable.
- */
-#define TEST_FIRST_SLICE 0x60
+typedef enum {
+    TEST_MESSAGE_FIRST_TEST_PROMPT = 0,
+    TEST_MESSAGE_NEXT_TEST_PROMPT = 1,
+    TEST_MESSAGE_PASSED_RANK_UP = 2,
+    TEST_MESSAGE_PASSED_RANK_A = 3,
+    TEST_MESSAGE_FAILED = 4,
+    TEST_MESSAGE_NO_TESTS_LEFT = 5,
+    TEST_MESSAGE_RANK_A_PROMPT = 6,
+    TEST_MESSAGE_RANK_A_CONFIRM = 7,
+    TEST_MESSAGE_REVIEW_PASSED = 8,
+    TEST_MESSAGE_REVIEW_FAILED = 9,
+    TEST_MESSAGE_LEVEL_TOO_LOW = 10,
+} TestMessageId;
 
-/**
- * @brief A level's questions: a count, then each TestQuestion's byte offset from
- *        the start of the table (the layout of menumain's D_801F8BB8 text table too).
- */
 typedef struct {
-    u16 count;
-    u16 offsets[1];
-} TestQuestionTable;
+    /* 0x00 */ s32 task[4];
+    /* 0x10 */ u16 testMenuState;
+    /* 0x12 */ u8 pad12[0xE];
+    /* 0x20 */ u8 *footerText;
+    /* 0x24 */ s16 menuBrightness;
+    /* 0x26 */ s16 numCorrectAnswers;
+    /* 0x28 */ u8 pad28[2];
+    /* 0x2A */ s16 questionSlide;
+    /* 0x2C */ u8 testType; // see TestType enum
+    /* 0x2D */ u8 testIndex;
+    /* 0x2E */ u8 questionIndex;
+    /* 0x2F */ u8 selectedChoice;
+} TestMenuContext;
 
-/** @brief A SeeD test question, one entry of a TestQuestionTable. */
-typedef struct {
-    u8 answer;   /**< Correct answer: 0 = Yes, 1 = No. */
-    u8 text[1];  /**< Question text in FF8 encoding; a 0x0B marker precedes each choice. */
-} TestQuestion;
+#define SEED_TEST_COUNT 30
 
-/** @brief Position func_801E59B4 records for a choice marker, relative to the text origin. */
+
 typedef struct {
-    s16 x;
+    u8 correctAnswer;
+    u8 text[1];
+} TestMessage;
+
+typedef struct {
+    s16 x; // x and y for where the hand pointer should go to highlight the choice
     s16 y;
-    s16 choice;  /**< Choice the marker belongs to: its code minus 0x20. */
+    s16 choiceValue;
     s16 pad06;
-} TestChoiceMark;
+} TestChoice;
 
-extern s16 g_testChoiceCount;
-extern u8 g_testAnswer;
-extern s32 D_801E7ACC[3];
-extern u8 D_801E7ADC;
-extern u8 g_testQuestionText[];
-extern u8 g_testHeaderText[];
-extern TestChoiceMark g_testChoiceMarks[];
+extern s16 s_testChoiceCount;
+extern u8 s_testCorrectAnswer;
+extern s32 s_testMessageArgs[3];
+extern u8 s_currentSeedRankText[];
+extern u8 s_testQuestionText[];
+extern u8 s_testHeaderText[];
+extern TestChoice s_testChoices[];
 extern u8 D_801FABD4;
-extern u8 D_801E69B8[];
+extern ST_D_801FAB98 s_testTitleLabel[];
 
-/** Center offset: maxW = width, tw = (maxW - tw) / 2 */
-#define CalcCenter(maxW, tw, w) \
-    do { (maxW) = (w); (tw) = ((maxW) - (tw)) / 2; break; } while (1)
+static u8 *GetTestMenuLabel(s32 id);
+static void SetHandPointerToChoice(s32 isActive, TestMenuContext *ctx);
+static void UpdateSeedRankText(void);
+static s32 PrepareTestMenuText(u8 *message, u8 *output, TestChoice *choices);
+static void PrepareTestMessage(void *table, s32 index);
+static void UpdateTestMenu(TestMenuContext *ctx);
+static void *DrawTestMenuHeaderPanel(void *ot, SPRT *head);
+static void *DrawTestMenuMainPanel(TestMenuContext *ctx, void *ot, void *head);
+static void *DrawTestMenuFooterPanel(TestMenuContext *ctx, void *ot, SPRT *head);
+static void *DrawTestMenu(TestMenuContext *ctx, void *ot, void *head);
 
-static s32 func_801E59B4(u8 *a0, u8 *a1, TestChoiceMark *a2);
-static void func_801E5D74(TestMenuState *state);
+static u8 *GetTestMenuLabel(s32 id) {
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, MNGRP2_SECTION_TUTORIAL, id, MENU_TEXT_LABEL);
+}
 
-/** @brief Look up string @p a0 in menu text category 0xD. */
-u8 *func_801E5800(s32 a0) {
-    return GetMenuText(1, 0xD, a0, 0);
+static void SetHandPointerToChoice(s32 isActive, TestMenuContext *ctx) {
+    s32 x = s_testChoices[ctx->selectedChoice].x;
+    s32 y = s_testChoices[ctx->selectedChoice].y;
+    s32 slide;
+
+    x += 34;
+    y += 35;
+
+    slide = g_menuEasingTable[ctx->questionSlide / 64] * 384 / ONE;
+    DrawMenuHandPointer(isActive, 0, x - slide, y);
 }
 
 /**
- * Places the cursor on choice @c state->choice: its g_testChoiceMarks position
- * from the text origin (0x22, 0x23), slid left by the g_menuEasingTable falloff of
- * @c state->scroll, passed to DrawMenuHandPointer.
- * @param a0 Display mode parameter (passed through to DrawMenuHandPointer)
- * @param state Test menu state.
+ * @brief Fetch current seed level, convert it to string and store it in the global seed level string
  */
-void func_801E582C(s32 a0, TestMenuState *state) {
-    TestChoiceMark *marks = g_testChoiceMarks;
-    s32 idx = state->choice;
-    s32 scroll = state->scroll;
-    s32 x;
-    s32 y;
-    s32 v0;
-    s32 v1;
-
-    x = marks[idx].x; // load and add kept apart so the loads go straight into t0/a3
-    y = marks[idx].y;
-    x += 0x22;
-    y += 0x23;
-    if (scroll < 0) scroll += 0x3F;
-    v1 = g_menuEasingTable[scroll >> 6];
-    v0 = (v1 * 3) << 7;
-    if (v0 < 0) v0 += 0xFFF;
-    DrawMenuHandPointer(a0, 0, x - (v0 >> 12), y);
-}
-
-/**
- * Decodes a string using GetSeedRank key and intToDecStringShort/replaceLeadingZeros,
- * then copies it to D_801E7ADC via CopyString.
- */
-void func_801E58B8(void) {
-    u8 buf[0x20];
-    u8 *p = buf;
-    s32 v0;
-
-    v0 = GetSeedRank();
-    if (v0 == 0x1F) {
-        CopyString(&D_801E7ADC, GetMenuLabel(0x39));
-        return;
-    }
-    v0 = GetSeedRank();
-    intToDecStringShort(v0, p, 1);
-    replaceLeadingZeros(p, 4, 1, 0x10);
-    if (*p == 0x10) {
-        s32 c = 0x10;
-        do {
-            p++;
-        } while (*p == c);
-    }
-    {
-        u8 *q = p;
-        if (*p != 0) {
-            do {
-                v0 = getMenuString(0xB)[1] + 0xFF;
-                *q += v0;
-                q++;
-            } while (*q != 0);
-        }
-    }
-    CopyString(&D_801E7ADC, p);
-}
-
-/**
- * Text/string parser that processes encoded character data into display buffers.
- * Redirects GP to PS1 scratchpad (0x1F800300) for fast temporary storage,
- * then iterates over encoded input, handling control codes (0x00=end, 0x01=end,
- * 0x02=reset, 0x07=end, 0x0A=special decode, 0x0B=new line), character decoding
- * via intToDecStringShort/replaceLeadingZeros, and glyph width accumulation via getNibbleValue.
- * @param a0 Pointer to encoded input string
- * @param a1 Output text buffer
- * @param a2 Output glyph position buffer (8 bytes per entry)
- * @return Number of lines processed (via $fp counter)
- */
-static s32 func_801E59B4(u8 *a0, u8 *a1, TestChoiceMark *a2) {
-    s32 ch;
-    u8 *pos;
-    u8 *digits;
-    u8 *digit;
-    s32 x;
-    u8 buf[64];
-    u8 *tmp;
-    u8 *line;
-    u8 *saved;
-    s32 y;
-    s32 count;
-    s32 ret;
+static void UpdateSeedRankText(void) {
+    u8 buf[32];
+    u8 *text = buf;
+    u8 *ch;
     s32 digitOffset;
 
-    count = 0;
-    x = 0;
-    y = 0;
-    GP_SAVE_SCRATCH(tmp);
-    saved = tmp;
+    if (GetSeedRank() == SEED_RANK_A) {
+        CopyString(s_currentSeedRankText, GetMenuLabel(MENU_LABEL_SEED_RANK_A));
+        return;
+    }
+
+    intToDecStringShort(GetSeedRank(), buf, 1);
+    replaceLeadingZeros(buf, 4, 1, 0x10);
+    while (*text == 0x10) {
+        text++;
+    }
+
+    // encode the stringified numbers to ff8 encoding
+    for (ch = text; *ch != 0; ch++) {
+        digitOffset = getMenuString(0xB)[1] + 0xFF; // on a byte this subtracts the 1 the digits start from
+        *ch += digitOffset;
+    }
+
+    CopyString(s_currentSeedRankText, text);
+}
+
+/**
+ * @brief Turn a Test menu message into the text to draw, and calculate where the
+ *        hand pointer goes for each choice in it.
+ *
+ * @param message Message in the game's encoding, or NULL.
+ * @param output A string buffer that is populated with the formatted string.
+ * @param choices The choices the player will be prompted with. NULL if player don't get a prompt.
+ * @return Number of choices in the message.
+ */
+static s32 PrepareTestMenuText(u8 *message, u8 *output, TestChoice *choices) {
+    s32 choiceCount = 0;
+    s32 x = 0;
+    s32 y = 0;
+    u8 *tempGp;
+    u8 *line;
+    u8 *savedGp;
+    u8 *src;
+    s32 ch;
+
+    GP_SAVE_SCRATCH(tempGp);
+    savedGp = tempGp;
     GP_ALLOC(line, 128);
-    if (a0 != NULL) {
+    if (message != NULL) {
         while (1) {
-            if (a0 == NULL) {
+            if (message == NULL) {
                 break;
             }
-            decodeMessage(a0, line, -1);
-            a0 = nextMessageLine(a0);
-            pos = line;
+            decodeMessage(message, line, -1);
+            message = nextMessageLine(message);
+            src = line;
             while (1) {
-                ch = *pos++;
+                ch = *src++;
                 if (ch == 1 || ch == 7 || ch == 0) {
                     goto end;
                 }
                 if (ch == 0xA) {
-                    ch = *pos++;
-                    digits = buf;
+                    u8 number[64];
+                    u8 *insert;
+                    u8 *digit;
+                    s32 digitOffset;
+
+                    ch = *src++;
+                    insert = number;
                     switch (ch) {
                     case 0x21:
-                        intToDecStringShort(D_801E7ACC[2], digits, 1);
+                        intToDecStringShort(s_testMessageArgs[2], insert, 1);
                         break;
                     case 0x22:
-                        intToDecStringShort(D_801E7ACC[1], digits, 1);
+                        intToDecStringShort(s_testMessageArgs[1], insert, 1);
                         break;
                     case 0x26:
-                        digits = &D_801E7ADC;
+                        // the rank is kept as finished text, so it skips the number formatting
+                        insert = s_currentSeedRankText;
                         goto copy;
                     case 0x20:
-                        intToDecStringShort(D_801E7ACC[0], digits, 1);
+                        intToDecStringShort(s_testMessageArgs[0], insert, 1);
                         break;
                     }
-                    replaceLeadingZeros(digits, 4, 1, 0x10);
-                    while (*digits == 0x10) {
-                        digits++;
+                    replaceLeadingZeros(insert, 4, 1, 0x10);
+                    while (*insert == 0x10) {
+                        insert++;
                     }
-                    for (digit = digits; *digit != 0; digit++) {
+                    for (digit = insert; *digit != 0; digit++) {
                         digitOffset = getMenuString(0xB)[1] + 0xFF;
                         *digit += digitOffset;
                     }
                 copy:
-                    while (*digits != 0) {
-                        *a1++ = *digits++;
+                    while (*insert != 0) {
+                        *output++ = *insert++;
                     }
                     continue;
                 }
                 if (ch == 0xB) {
-                    s32 code = *pos++;
+                    s32 code = *src++;
 
-                    count++;
-                    a2->x = x;
-                    a2->y = y;
-                    a2->choice = code - 0x20;
-                    a2++;
+                    choiceCount++;
+                    choices->x = x;
+                    choices->y = y;
+                    choices->choiceValue = code - 0x20;
+                    choices++;
                     continue;
                 }
-                *a1++ = ch;
+                *output++ = ch;
                 if (ch >= 0x19) {
+                    s32 glyph;
+
                     if (ch >= 0x20) {
-                        ch -= 0x20;
+                        glyph = ch - 0x20;
                     } else if (ch < 0x1C) {
-                        ch *= 0xE0;
-                        *a1++ = *pos;
-                        ch += *pos++;
-                        ch -= 0x1520;
+                        glyph = ch * 0xE0;
+                        *output++ = *src;
+                        glyph += *src++;
+                        glyph -= 0x1520;
                     } else {
-                        ch *= 0xE0;
-                        *a1++ = *pos;
-                        ch += *pos++;
-                        ch -= 0x18A0;
-                        ch |= 0x400;
+                        glyph = ch * 0xE0;
+                        *output++ = *src;
+                        glyph += *src++;
+                        glyph -= 0x18A0;
+                        glyph |= 0x400;
                     }
-                    x += getNibbleValue(ch);
+                    x += getNibbleValue(glyph); // the glyph's width
                 } else if (ch == 2) {
                     x = 0;
                     y += 16;
                     break;
                 } else if (ch < 0x10) {
-                    *a1++ = *pos;
+                    *output++ = *src;
                     if (ch == 5) {
-                        ch = *pos++;
-                        x += getIconWidth(func_8002C734(ch));
+                        x += getIconWidth(func_8002C734(*src++));
                         x++;
                     } else {
-                        pos++;
+                        src++;
                     }
                 }
             }
         }
     }
 end:
-    *a1 = 0;
+    *output = 0;
     GP_FREE(128);
-    GP_RESTORE_RET(saved, ret);
-    return count;
+    GP_RESTORE_RET(savedGp, tempGp);
+    return choiceCount;
 }
 
 /**
- * @brief Lay out question @p index of a level's @p table: its answer goes to
- *        g_testAnswer, its text to g_testQuestionText, its choice markers to
- *        g_testChoiceMarks and their count to g_testChoiceCount.
- * @param table The level's questions.
- * @param index Question to lay out.
+ * @brief Prepare a Test menu message to show on screen to the player
+ * @param table Message table: the menu's own messages or the questions of one test.
+ * @param index Which message in the table to prepare to show.
  */
-void func_801E5D18(TestQuestionTable *table, s32 index) {
-    TestQuestion *question = (TestQuestion *)((u8 *)table + table->offsets[index]);
+static void PrepareTestMessage(void *table, s32 index) {
+    TestMessage *message = (TestMessage *)getTableEntry(table, index);
 
-    g_testAnswer = question->answer;
-    g_testChoiceCount = func_801E59B4(question->text, g_testQuestionText, g_testChoiceMarks);
+    s_testCorrectAnswer = message->correctAnswer;
+    s_testChoiceCount = PrepareTestMenuText(message->text, s_testQuestionText, s_testChoices);
 }
 
-/**
- * Menu test state machine — drives all menu navigation and display logic.
- * Uses a 28-case switch on @c state->state, with cases
- * handling: initial display (0), VSync wait (1), page transition checks (2),
- * resource allocation (3,6), fade-in animation (4,7,10,15), input polling (5,8,11),
- * text decode (9), scroll animation (13,14,19,20,25,26), page navigation (16,17),
- * confirmation (21,22), and cleanup/exit (27).
- * Reads input via func_801F0948/pollCdReadStatus, fades @c intensity, moves
- * @c scroll, tracks @c level, @c unk2E and @c choice, counts @c score, sets
- * @c text, and dispatches rendering via func_801E582C, func_801E5D18,
- * func_801E58B8, func_801F6800.
- * @param state Test menu state (s1 = state, s2 = &state->state, s3/s0 from g_menuDisplayCfg)
- */
-static void func_801E5D74(TestMenuState *state) {
+static void UpdateTestMenu(TestMenuContext *ctx) {
     u16 inputRepeat = g_menuDisplayCfg.inputRepeat;
     u16 inputNew = g_menuDisplayCfg.inputNew;
-    u16 *nextStep = &state->state;
-    u16 step;
-    s32 index;
+    u16 *statePtr = &ctx->testMenuState;
+    u16 state = ctx->testMenuState;
+    s32 message;
 
-    step = *nextStep;
 restart:
-    switch (step) {
-    case 0:
-        *nextStep = 1;
+    switch (state) {
+    case TEST_MENU_STATE_START:
+        *statePtr = TEST_MENU_STATE_WAIT_FOR_QUESTION_LOAD;
         break;
-    case 1:
+    case TEST_MENU_STATE_WAIT_FOR_QUESTION_LOAD:
         if (pollCdReadStatus() == 0) {
-            *nextStep = 2;
+            *statePtr = TEST_MENU_STATE_CHOOSE_FIRST_SCREEN;
         }
         break;
-    case 2:
-        if (state->levelPicked == 1) {
-            step = 17;
-            goto restart;
-        }
-        if (state->level >= TEST_LEVEL_COUNT) {
-            step = 3;
-            goto restart;
-        }
-        if (GetSeedRank() == 0x1F) {
-            step = 9;
-            goto restart;
-        }
-        if (D_801FABD4 < state->level + 1) {
-            step = 6;
+    case TEST_MENU_STATE_CHOOSE_FIRST_SCREEN:
+        if (ctx->testType == TEST_TYPE_REVIEW) {
+            state = TEST_MENU_STATE_FADE_IN_REVIEW;
+        } else if (ctx->testIndex >= SEED_TEST_COUNT) {
+            state = TEST_MENU_STATE_PREPARE_NO_TESTS_LEFT;
+        } else if (GetSeedRank() == SEED_RANK_A) {
+            state = TEST_MENU_STATE_PREPARE_RANK_A_PROMPT;
+        } else if (D_801FABD4 < ctx->testIndex + 1) {
+            state = TEST_MENU_STATE_PREPARE_LEVEL_TOO_LOW;
         } else {
-            step = 14;
+            state = TEST_MENU_STATE_PREPARE_TAKE_TEST_PROMPT;
         }
         goto restart;
-    case 3:
-        state->text = func_801E5800(0x21);
-        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 5);
-        state->choice = 0;
-        *nextStep = 4;
+    case TEST_MENU_STATE_PREPARE_NO_TESTS_LEFT:
+        ctx->footerText = GetTestMenuLabel(0x21);
+        PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, TEST_MESSAGE_NO_TESTS_LEFT);
+        ctx->selectedChoice = 0;
+        *statePtr = TEST_MENU_STATE_FADE_IN_NO_TESTS_LEFT;
         break;
-    case 4:
-        state->intensity += ONE / 16;
-        if (state->intensity >= ONE) {
-            state->intensity = ONE;
-            *nextStep = 5;
+    case TEST_MENU_STATE_FADE_IN_NO_TESTS_LEFT:
+        ctx->menuBrightness += ONE / 16;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
+            *statePtr = TEST_MENU_STATE_NO_TESTS_LEFT;
         }
-        func_801E582C(1, state);
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 6:
-        D_801E7ACC[0] = D_801FABD4;
-        D_801E7ACC[1] = state->level;
-        state->text = func_801E5800(0x21);
-        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 10);
-        state->choice = 0;
-        *nextStep = 7;
+    case TEST_MENU_STATE_PREPARE_LEVEL_TOO_LOW:
+        s_testMessageArgs[0] = D_801FABD4;
+        s_testMessageArgs[1] = ctx->testIndex;
+        ctx->footerText = GetTestMenuLabel(0x21);
+        PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, TEST_MESSAGE_LEVEL_TOO_LOW);
+        ctx->selectedChoice = 0;
+        *statePtr = TEST_MENU_STATE_FADE_IN_LEVEL_TOO_LOW;
         break;
-    case 7:
-        state->intensity += ONE / 16;
-        if (state->intensity >= ONE) {
-            state->intensity = ONE;
-            *nextStep = 8;
+    case TEST_MENU_STATE_FADE_IN_LEVEL_TOO_LOW:
+        ctx->menuBrightness += ONE / 16;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
+            *statePtr = TEST_MENU_STATE_LEVEL_TOO_LOW;
         }
-        func_801E582C(1, state);
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 9:
-        func_801E58B8();
-        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 6);
-        state->choice = 1;
-        *nextStep = 10;
+    case TEST_MENU_STATE_PREPARE_RANK_A_PROMPT:
+        UpdateSeedRankText();
+        PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, TEST_MESSAGE_RANK_A_PROMPT);
+        ctx->selectedChoice = 1;
+        *statePtr = TEST_MENU_STATE_FADE_IN_RANK_A_PROMPT;
         break;
-    case 10:
-        state->intensity += ONE / 16;
-        if (state->intensity >= ONE) {
-            state->intensity = ONE;
-            *nextStep = 11;
+    case TEST_MENU_STATE_FADE_IN_RANK_A_PROMPT:
+        ctx->menuBrightness += ONE / 16;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
+            *statePtr = TEST_MENU_STATE_RANK_A_PROMPT;
         }
-        func_801E582C(1, state);
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 11:
-        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
-        func_801E582C(1, state);
+    case TEST_MENU_STATE_RANK_A_PROMPT:
+        ctx->selectedChoice = func_801F6800(inputRepeat, s_testChoiceCount, ctx->selectedChoice);
+        SetHandPointerToChoice(1, ctx);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
-            if (state->choice == 0) {
-                *nextStep = 12;
+            if (ctx->selectedChoice == 0) {
+                *statePtr = TEST_MENU_STATE_PREPARE_RANK_A_CONFIRM;
             } else {
-                *nextStep = 24;
+                *statePtr = TEST_MENU_STATE_START_FADE_OUT;
             }
         }
         if (inputNew & PADRup) {
             sendSpuCommand(3);
-            *nextStep = 24;
+            *statePtr = TEST_MENU_STATE_START_FADE_OUT;
         }
         break;
-    case 12:
-        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, 7);
-        state->choice = 0;
-        *nextStep = 13;
+    case TEST_MENU_STATE_PREPARE_RANK_A_CONFIRM:
+        PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, TEST_MESSAGE_RANK_A_CONFIRM);
+        ctx->selectedChoice = 0;
+        *statePtr = TEST_MENU_STATE_RANK_A_CONFIRM;
         break;
-    case 13:
-        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
-        func_801E582C(1, state);
+    case TEST_MENU_STATE_RANK_A_CONFIRM:
+        ctx->selectedChoice = func_801F6800(inputRepeat, s_testChoiceCount, ctx->selectedChoice);
+        SetHandPointerToChoice(1, ctx);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
-            if (state->choice == 0) {
-                *nextStep = 24;
+            if (ctx->selectedChoice == 0) {
+                *statePtr = TEST_MENU_STATE_START_FADE_OUT;
             } else {
-                *nextStep = 14;
+                *statePtr = TEST_MENU_STATE_PREPARE_TAKE_TEST_PROMPT;
             }
         }
         if (inputNew & PADRup) {
             sendSpuCommand(3);
-            *nextStep = 24;
+            *statePtr = TEST_MENU_STATE_START_FADE_OUT;
         }
         break;
-    case 14:
-        state->choice = 0;
-        D_801E7ACC[0] = state->level;
-        D_801E7ACC[1] = state->level + 1;
-        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, state->level != 0);
-        *nextStep = 15;
+    case TEST_MENU_STATE_PREPARE_TAKE_TEST_PROMPT:
+        ctx->selectedChoice = 0;
+        s_testMessageArgs[0] = ctx->testIndex;
+        s_testMessageArgs[1] = ctx->testIndex + 1;
+        PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, ctx->testIndex ? TEST_MESSAGE_NEXT_TEST_PROMPT : TEST_MESSAGE_FIRST_TEST_PROMPT);
+        *statePtr = TEST_MENU_STATE_FADE_IN_TAKE_TEST_PROMPT;
         break;
-    case 15:
-        state->intensity += ONE / 16;
-        if (state->intensity >= ONE) {
-            state->intensity = ONE;
-            *nextStep = 16;
+    case TEST_MENU_STATE_FADE_IN_TAKE_TEST_PROMPT:
+        ctx->menuBrightness += ONE / 16;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
+            *statePtr = TEST_MENU_STATE_TAKE_TEST_PROMPT;
         }
-        func_801E582C(1, state);
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 16:
-        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
-        func_801E582C(1, state);
+    case TEST_MENU_STATE_TAKE_TEST_PROMPT:
+        ctx->selectedChoice = func_801F6800(inputRepeat, s_testChoiceCount, ctx->selectedChoice);
+        SetHandPointerToChoice(1, ctx);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
-            if (state->choice) {
-                *nextStep = 24;
+            if (ctx->selectedChoice) {
+                *statePtr = TEST_MENU_STATE_START_FADE_OUT;
             } else {
-                D_801E7ACC[0] = state->level + 1;
-                func_801E59B4(func_801E5800(0x13), g_testHeaderText, g_testChoiceMarks);
-                *nextStep = 18;
+                s_testMessageArgs[0] = ctx->testIndex + 1;
+                PrepareTestMenuText(GetTestMenuLabel(0x13), s_testHeaderText, s_testChoices);
+                *statePtr = TEST_MENU_STATE_PREPARE_QUESTION;
             }
         }
         if (inputNew & PADRup) {
             sendSpuCommand(3);
-            *nextStep = 24;
+            *statePtr = TEST_MENU_STATE_START_FADE_OUT;
         }
         break;
-    case 17:
-        D_801E7ACC[0] = state->level;
-        D_801E7ACC[1] = state->level + 1;
-        state->intensity += ONE / 16;
-        state->choice = 0;
-        if (state->intensity >= ONE) {
-            state->intensity = ONE;
-            *nextStep = 18;
+    case TEST_MENU_STATE_FADE_IN_REVIEW:
+        s_testMessageArgs[0] = ctx->testIndex;
+        s_testMessageArgs[1] = ctx->testIndex + 1;
+        ctx->menuBrightness += ONE / 16;
+        ctx->selectedChoice = 0;
+        if (ctx->menuBrightness >= ONE) {
+            ctx->menuBrightness = ONE;
+            *statePtr = TEST_MENU_STATE_PREPARE_QUESTION;
         }
         break;
-    case 18:
-        state->choice = 0;
-        state->text = func_801E5800(0x1B);
-        func_801E5D18((TestQuestionTable *)MENU_SUBOVERLAY_ADDR, state->unk2E);
-        state->scroll = 0;
-        *nextStep = 19;
-        func_801E582C(1, state);
+    case TEST_MENU_STATE_PREPARE_QUESTION:
+        ctx->selectedChoice = 0;
+        ctx->footerText = GetTestMenuLabel(0x1B);
+        PrepareTestMessage((void *)MENU_SUBOVERLAY_ADDR, ctx->questionIndex);
+        ctx->questionSlide = 0;
+        *statePtr = TEST_MENU_STATE_SLIDE_QUESTION_IN;
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 19:
-        state->scroll -= 512;
-        if (state->scroll <= 0 || inputRepeat) {
-            state->scroll = 0;
-            func_801E582C(1, state);
-            *nextStep = 20;
-            step = 20;
+    case TEST_MENU_STATE_SLIDE_QUESTION_IN:
+        ctx->questionSlide -= 512;
+        if (ctx->questionSlide <= 0 || inputRepeat) {
+            ctx->questionSlide = 0;
+            SetHandPointerToChoice(1, ctx);
+            state = *statePtr = TEST_MENU_STATE_START_QUESTION;
             goto restart;
         }
-        func_801E582C(1, state);
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 20:
-        *nextStep = 21;
-    case 21:
-        state->choice = func_801F6800(inputRepeat, g_testChoiceCount, state->choice);
-        func_801E582C(1, state);
+    case TEST_MENU_STATE_START_QUESTION:
+        *statePtr = TEST_MENU_STATE_QUESTION;
+    case TEST_MENU_STATE_QUESTION:
+        ctx->selectedChoice = func_801F6800(inputRepeat, s_testChoiceCount, ctx->selectedChoice);
+        SetHandPointerToChoice(1, ctx);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
-            if (state->choice == g_testAnswer) {
-                state->score++;
+            if (ctx->selectedChoice == s_testCorrectAnswer) {
+                ctx->numCorrectAnswers++;
             }
-            state->unk2E++;
-            if (state->unk2E >= 10) {
-                *nextStep = 22;
+            ctx->questionIndex++;
+            if (ctx->questionIndex >= 10) {
+                *statePtr = TEST_MENU_STATE_PREPARE_RESULT;
             } else {
-                *nextStep = 18;
+                *statePtr = TEST_MENU_STATE_PREPARE_QUESTION;
             }
         }
         break;
-    case 22:
-        state->choice = 0;
-        state->text = func_801E5800(0x21);
-        if (state->score == 10) {
-            D_801E7ACC[0] = state->level + 1;
+    case TEST_MENU_STATE_PREPARE_RESULT:
+        ctx->selectedChoice = 0;
+        ctx->footerText = GetTestMenuLabel(0x21);
+        if (ctx->numCorrectAnswers == 10) {
+            s_testMessageArgs[0] = ctx->testIndex + 1;
             playSoundEffect(22);
             playSoundEffect(23);
             playSoundEffect(24);
-            index = 8;
-            if (!state->levelPicked) {
+            message = TEST_MESSAGE_REVIEW_PASSED;
+            if (ctx->testType == TEST_TYPE_NORMAL) {
                 g_gameState.mainData.tutoEntryCount++;
-                if (GetSeedRank() != 0x1F) {
-                    index = 2;
+                if (GetSeedRank() != SEED_RANK_A) {
+                    message = TEST_MESSAGE_PASSED_RANK_UP;
                     SetSeedRank(GetSeedRank() + 1);
                 } else {
-                    index = 3;
+                    message = TEST_MESSAGE_PASSED_RANK_A;
                 }
-                func_801E58B8();
+                UpdateSeedRankText();
             }
         } else {
             sendSpuCommand(5);
-            D_801E7ACC[0] = state->score * 10;
-            if (state->levelPicked) {
-                index = 9;
+            s_testMessageArgs[0] = ctx->numCorrectAnswers * 10;
+            if (ctx->testType != TEST_TYPE_NORMAL) {
+                message = TEST_MESSAGE_REVIEW_FAILED;
             } else {
-                index = 4;
+                message = TEST_MESSAGE_FAILED;
             }
         }
-        func_801E5D18((TestQuestionTable *)MENU_ASSET_BUFFER_ADDR, index);
-        func_801E582C(1, state);
-        *nextStep = 23;
+        PrepareTestMessage((void *)MENU_ASSET_BUFFER_ADDR, message);
+        SetHandPointerToChoice(1, ctx);
+        *statePtr = TEST_MENU_STATE_RESULT;
         break;
-    case 5:
-    case 8:
-    case 23:
-        func_801E582C(1, state);
+    case TEST_MENU_STATE_NO_TESTS_LEFT:
+    case TEST_MENU_STATE_LEVEL_TOO_LOW:
+    case TEST_MENU_STATE_RESULT:
+        SetHandPointerToChoice(1, ctx);
         if (inputNew & PADRdown) {
             sendSpuCommand(2);
-            *nextStep = 24;
+            *statePtr = TEST_MENU_STATE_START_FADE_OUT;
         }
         break;
-    case 24:
-        *nextStep = 25;
-    case 25:
-        state->intensity -= ONE / 16;
-        if (state->intensity <= 0) {
-            state->intensity = 0;
-            *nextStep = 26;
+    case TEST_MENU_STATE_START_FADE_OUT:
+        *statePtr = TEST_MENU_STATE_FADE_OUT;
+    case TEST_MENU_STATE_FADE_OUT:
+        ctx->menuBrightness -= ONE / 16;
+        if (ctx->menuBrightness <= 0) {
+            ctx->menuBrightness = 0;
+            *statePtr = TEST_MENU_STATE_WAIT_FOR_DISC_IDLE;
         }
-        func_801E582C(1, state);
+        SetHandPointerToChoice(1, ctx);
         break;
-    case 26:
+    case TEST_MENU_STATE_WAIT_FOR_DISC_IDLE:
         if (pollCdReadStatus() == 0) {
-            *nextStep = 27;
+            *statePtr = TEST_MENU_STATE_CLOSE;
         }
         break;
-    case 27:
-        func_801F18FC(state->task);
+    case TEST_MENU_STATE_CLOSE:
+        func_801F18FC(ctx->task);
         func_801F0BB0();
         break;
     }
-    func_801F1DB0(state->intensity);
-    setTextBrightness(state->intensity);
-    func_801F0948(state->intensity);
+    func_801F1DB0(ctx->menuBrightness);
+    setTextBrightness(ctx->menuBrightness);
+    func_801F0948(ctx->menuBrightness);
 }
 
-/**
- * Sets up a GPU frame with centered text display for the header area.
- * Measures text width via measureMessage, centers it within 0xF4 pixels,
- * draws via drawMessageText, configures g_menuDisplayCfg display struct
- * (0x18, 0x6, 0xF4, 0x16), and submits via DrawMenuWindow.
- * @param a0 Display list pointer
- * @param a1 OT pointer
- * @return Result of DrawMenuWindow
- */
-void *func_801E64B4(P_TAG *a0, SPRT *a1) {
-    u8 *text = g_testHeaderText;
-    s32 maxW;
-    s32 v0;
-    s32 buf;
+static void *DrawTestMenuHeaderPanel(void *ot, SPRT *head) { // void *head doesn't match
+    s32 textWidth;
+    s32 x;
 
-    v0 = measureMessage(text);
-    CalcCenter(maxW, v0, 0xF4); // the macro's do/break/while(1) shape puts maxW in s3
-    drawMessageText(a0, v0 + 0x18, 0xC, text);
-    g_menuDisplayCfg.iconType = 0;
+    textWidth = measureMessage(s_testHeaderText);
+    x = (244 - textWidth) / 2;
+    x += 24;
+    drawMessageText(ot, x, 12, s_testHeaderText);
+    g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 6;
-    g_menuDisplayCfg.windowBackgroundRect.w = maxW;
+    g_menuDisplayCfg.windowBackgroundRect.w = 244;
     g_menuDisplayCfg.windowBackgroundRect.h = 22;
-    a1 = DrawMenuWindow(a0, a1, ONE, g_menuTint[MENU_TINT_NORMAL]);
-    return a1;
+    head = DrawMenuWindow(ot, head, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return head;
 }
 
-/**
- * Sets up GPU display for the scrollable text body area.
- * Computes scroll offset from g_menuEasingTable animation table (same pattern as
- * func_801E582C), draws text at the scroll-adjusted X position via drawMessageText,
- * then configures two g_menuDisplayCfg display regions:
- * first (0x1C, 0x21, 0x148, 0x9F) submitted via func_801EF800,
- * second (0x18, 0x1D, 0x150, 0xA7) submitted via DrawMenuWindow.
- * @param state Test menu state.
- * @param a1 Display list pointer
- * @param a2 OT pointer
- * @return Result of DrawMenuWindow
- */
-void *func_801E6570(TestMenuState *state, P_TAG *a1, DR_AREA *a2) {
-    s32 x = 0x22;
+static void *DrawTestMenuMainPanel(TestMenuContext *ctx, void *ot, void *head) {
+    s32 x = 34;
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    s32 scroll = state->scroll;
-    s32 v0;
-    s32 v1;
 
-    if (scroll < 0) scroll += 0x3F;
-    v1 = g_menuEasingTable[scroll >> 6]; // own variable: puts the lhu result in v0 for the multiply
-    v0 = (v1 * 3) << 7;
-    if (v0 < 0) v0 += 0xFFF;
-    x -= v0 >> 12;
+    x -= g_menuEasingTable[ctx->questionSlide / 64] * 384 / ONE;
 
-    a2 = func_801EF8D8(a1, a2);
-    drawMessageText(a1, x, 0x23, g_testQuestionText);
+    head = func_801EF8D8(ot, head);
+    drawMessageText(ot, x, 35, s_testQuestionText);
 
     cfg->windowBackgroundRect.x = 28;
     cfg->windowBackgroundRect.y = 33;
     cfg->windowBackgroundRect.w = 328;
     cfg->windowBackgroundRect.h = 159;
-    a2 = func_801EF800(a1, a2, &cfg->windowBackgroundRect);
+    head = func_801EF800(ot, head, &cfg->windowBackgroundRect);
 
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
     cfg->windowBackgroundRect.x = 24;
     cfg->windowBackgroundRect.y = 29;
     cfg->windowBackgroundRect.w = 336;
     cfg->windowBackgroundRect.h = 167;
-    return DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, head, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-/**
- * Sets up GPU display for a secondary text area, similar to func_801E64B4.
- * Centers @c state->text within 0x150 pixels, draws via drawMessageText
- * at Y=0xC8, configures g_menuDisplayCfg (0x18, 0xC4, 0x150, 0x14), and submits
- * via DrawMenuWindow.
- * @param state Test menu state.
- * @param a1 Display list pointer
- * @param a2 OT pointer
- * @return Result of DrawMenuWindow
- */
-void *func_801E66A8(TestMenuState *state, P_TAG *a1, SPRT *a2) {
-    s32 maxW;
-    s32 v0;
+static void *DrawTestMenuFooterPanel(TestMenuContext *ctx, void *ot, SPRT *head) {
+    s32 textWidth;
+    s32 x;
 
-    v0 = measureMessage(state->text);
-    CalcCenter(maxW, v0, 0x150);
-    drawMessageText(a1, v0 + 0x18, 0xC8, state->text);
-    g_menuDisplayCfg.iconType = 0;
+    textWidth = measureMessage(ctx->footerText);
+    x = (336 - textWidth) / 2;
+    x += 24;
+    drawMessageText(ot, x, 200, ctx->footerText);
+    g_menuDisplayCfg.iconType = ICON_NONE;
     g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
     g_menuDisplayCfg.windowBackgroundRect.y = 196;
-    g_menuDisplayCfg.windowBackgroundRect.w = maxW;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
     g_menuDisplayCfg.windowBackgroundRect.h = 20;
-    a2 = DrawMenuWindow(a1, a2, ONE, g_menuTint[MENU_TINT_NORMAL]);
-    return a2;
+    head = DrawMenuWindow(ot, head, ONE, g_menuTint[MENU_TINT_NORMAL]);
+
+    return head;
 }
 
-/**
- * Sets up menu display rendering pipeline.
- * @param state Test menu state.
- * @param a1 Display buffer 1
- * @param a2 Display buffer 2
- * @return Final display buffer pointer from func_801F1B10
- */
-void *func_801E6760(TestMenuState *state, P_TAG *a1, void *a2) {
-    void *v0;
-
+static void *DrawTestMenu(TestMenuContext *ctx, void *ot, void *head) {
     func_801F1AFC();
-    setMenuBrightness(state->intensity);
-    setNextPageMarkerBrightness(state->intensity);
-    v0 = func_801E64B4(a1, a2);
-    v0 = func_801E6570(state, a1, v0);
-    v0 = func_801E66A8(state, a1, v0);
+    setMenuBrightness(ctx->menuBrightness);
+    setNextPageMarkerBrightness(ctx->menuBrightness);
+    head = DrawTestMenuHeaderPanel(ot, head);
+    head = DrawTestMenuMainPanel(ctx, ot, head);
+    head = DrawTestMenuFooterPanel(ctx, ot, head);
     func_801F1B10();
-    return v0;
+
+    return head;
 }
 
-/**
- * @brief Test menu overlay entry: allocate the task state and run its first tick.
- *
- * func_801E5D74 is the task's tick callback and func_801E6760 its draw
- * callback. Runs the level the player picked in the tutorial menu, or level
- * tutoEntryCount when none was picked (func_801E28D4() returns
- * 0xFF), and loads that level's questions.
- */
-void func_801E67F0(void) {
-    TestMenuState *state;
-    s32 v0;
+void OpenTestMenu(void) {
+    TestMenuContext *ctx;
     u8 *text;
 
-    state = func_801F179C(func_801E5D74, func_801E6760);
+    ctx = func_801F179C(UpdateTestMenu, DrawTestMenu);
     func_801F0948(0);
     func_801F5440();
-    do {
-        v0 = pollCdReadStatus();
-    } while (v0 != 0);
-    if (state == NULL) {
+    while (pollCdReadStatus());
+    if (ctx == NULL) {
         return;
     }
-    state->score = 0;
-    func_801F1D34(D_801E69B8);
+    ctx->numCorrectAnswers = 0;
+    func_801F1D34(s_testTitleLabel);
     func_801F1DB0(0);
-    v0 = func_801E28D4();
-    if (v0 == 0xFF) {
-        state->levelPicked = 0;
-        state->level = g_gameState.mainData.tutoEntryCount;
-        text = func_801E5800(0x11);
-        func_801E59B4(text, g_testHeaderText, g_testChoiceMarks);
-        text = func_801E5800(0x1A);
+    if (func_801E28D4() == 0xFF) {
+        ctx->testType = TEST_TYPE_NORMAL;
+        ctx->testIndex = g_gameState.mainData.tutoEntryCount;
+        text = GetTestMenuLabel(0x11);
+        PrepareTestMenuText(text, s_testHeaderText, s_testChoices);
+        text = GetTestMenuLabel(0x1A);
     } else {
-        state->levelPicked = 1;
-        v0 = func_801E28D4();
-        state->level = v0;
-        D_801E7ACC[0] = state->level;
-        D_801E7ACC[1] = state->level + 1;
-        text = func_801E5800(0x16);
-        func_801E59B4(text, g_testHeaderText, g_testChoiceMarks);
-        text = func_801E5800(0x1B);
+        ctx->testType = TEST_TYPE_REVIEW;
+        ctx->testIndex = func_801E28D4();
+        s_testMessageArgs[0] = ctx->testIndex;
+        s_testMessageArgs[1] = ctx->testIndex + 1;
+        text = GetTestMenuLabel(0x16);
+        PrepareTestMenuText(text, s_testHeaderText, s_testChoices);
+        text = GetTestMenuLabel(0x1B);
     }
-    state->text = text;
-    state->unk2E = 0;
-    state->score = 0;
-    g_testQuestionText[0] = 0;
-    if (state->level < TEST_LEVEL_COUNT) {
-        loadSubOverlay(state->level + TEST_FIRST_SLICE, MENU_SUBOVERLAY_ADDR);
+    ctx->footerText = text;
+    ctx->questionIndex = 0;
+    ctx->numCorrectAnswers = 0;
+    s_testQuestionText[0] = 0;
+    if (ctx->testIndex < SEED_TEST_COUNT) {
+        loadSubOverlay(ctx->testIndex + MNGRP_SEED_TEST_QUESTIONS, MENU_SUBOVERLAY_ADDR);
     }
-    state->scroll = 0;
-    func_801E5D74(state);
+    ctx->questionSlide = 0;
+    UpdateTestMenu(ctx);
 }
