@@ -337,8 +337,8 @@ static s32 func_800B4A74(ST_D_800F0578 *arg0) {
         func_800C4900(0x15, 0, 0x80);
         for (i = 0, slot = D_800EF2D0; i < 3; i++, slot++) {
             if (slot->flags & BATTLE_SLOT_FLAG_UNK02) {
-                if (!(slot->unk8 & (BATTLE_SLOT_UNK8_UNK2 | BATTLE_SLOT_UNK8_UNK8 | BATTLE_SLOT_UNK8_UNK10 | BATTLE_SLOT_UNK8_UNK1000))) {
-                    func_800B5C10(slot, slot->unk8 & BATTLE_SLOT_UNK8_UNK400);
+                if (!(slot->unk8 & (BATTLE_CHAR_STATE_DEAD | BATTLE_CHAR_STATE_STOP | BATTLE_CHAR_STATE_PETRIFIED | BATTLE_CHAR_STATE_SLEEPING))) {
+                    func_800B5C10(slot, slot->unk8 & BATTLE_CHAR_STATE_ZOMBIE);
                     func_800C2AB0(slot, 0x11);
                 }
             }
@@ -376,8 +376,8 @@ static s32 func_800B4BAC(ST_D_800F0578 *arg0) {
             dst = func_801A0000 + ((s32 *)func_801A0000)[9];
             for (j = 0; j < 3; j++) {
                 if (D_800EF2D0[j].flags & BATTLE_SLOT_FLAG_UNK02) {
-                    if (!(D_800EF2D0[j].unk8 & (BATTLE_SLOT_UNK8_UNK2 | BATTLE_SLOT_UNK8_UNK8 | BATTLE_SLOT_UNK8_UNK10))) {
-                        func_800B5C10(&D_800EF2D0[j], D_800EF2D0[j].unk8 & BATTLE_SLOT_UNK8_UNK400);
+                    if (!(D_800EF2D0[j].unk8 & (BATTLE_CHAR_STATE_DEAD | BATTLE_CHAR_STATE_STOP | BATTLE_CHAR_STATE_PETRIFIED))) {
+                        func_800B5C10(&D_800EF2D0[j], D_800EF2D0[j].unk8 & BATTLE_CHAR_STATE_ZOMBIE);
                         for (i = 0; i < 6; i++) {
                             if (D_800EF2D0[j].unk4 == D_800E3D20[i].unk0) {
                                 dst = func_800B3B54(&D_800EF2D0[j], dst, func_801A0000 + ((s32 *)func_801A0000)[D_800E3D20[i].unk1 + 1]);
@@ -479,7 +479,7 @@ static s32 func_800B4E54(ST_D_800F0408 *entry) {
             if (D_800EF2D0[i].flags & BATTLE_SLOT_FLAG_UNK02) {
                 func_800B4DE8(i, 0x18, 1);
             } else {
-                D_800EF2D0[i].unk8 |= BATTLE_SLOT_UNK8_UNK1000000;
+                D_800EF2D0[i].unk8 |= BATTLE_CHAR_STATE_ATTEMPTING_ESCAPE;
             }
         }
         break;
@@ -488,7 +488,7 @@ static s32 func_800B4E54(ST_D_800F0408 *entry) {
             if (D_800EF2D0[i].flags & BATTLE_SLOT_FLAG_UNK02) {
                 func_800B4DE8(i, 0x18, 0);
             } else {
-                D_800EF2D0[i].unk8 &= ~BATTLE_SLOT_UNK8_UNK1000000;
+                D_800EF2D0[i].unk8 &= ~BATTLE_CHAR_STATE_ATTEMPTING_ESCAPE;
             }
         }
         break;
@@ -644,24 +644,24 @@ s32 func_800B5604(BattleEffectSlot* arg0) {
         mask = arg0->unk8;
         ret = 1;
         
-        if (mask & BATTLE_SLOT_UNK8_UNK2) {
+        if (mask & BATTLE_CHAR_STATE_DEAD) {
             ret = 3;
         } 
         
-        else if (!(mask & BATTLE_SLOT_UNK8_UNK1000)) {
-            if (mask & BATTLE_SLOT_UNK8_UNK1000000) {
+        else if (!(mask & BATTLE_CHAR_STATE_SLEEPING)) {
+            if (mask & BATTLE_CHAR_STATE_ATTEMPTING_ESCAPE) {
                 ret = 0x10;
             }
             
-            else if (mask & BATTLE_SLOT_UNK8_UNK800000) {
+            else if (mask & BATTLE_CHAR_STATE_QUEUED_ATTACK) {
                 ret = 0x13;
             }
             
-            else if (mask & BATTLE_SLOT_UNK8_UNK200000) {
+            else if (mask & BATTLE_CHAR_STATE_DEFEND) {
                 ret = 0x1D;
             }
             
-            else if (mask & (BATTLE_SLOT_UNK8_UNK1 | BATTLE_SLOT_UNK8_UNK20 | BATTLE_SLOT_UNK8_UNK1000 | BATTLE_SLOT_UNK8_UNK40000)) {
+            else if (mask & (BATTLE_CHAR_STATE_DYING | BATTLE_CHAR_STATE_POISONED | BATTLE_CHAR_STATE_SLEEPING | BATTLE_CHAR_STATE_CURSE)) {
                    ret = 2;
             }
         }
@@ -724,7 +724,7 @@ static void func_800B5748(BattleEffectSlot *arg0, s32 arg1) {
     u16 colour;
 
     dst = (u16 *)D_800FA5F0;
-    if (arg1 & BATTLE_SLOT_UNK8_UNK10) {
+    if (arg1 & BATTLE_CHAR_STATE_PETRIFIED) {
         src = D_800F0868[arg0 - D_800EF2D0];
         for (i = 0; i < 0x200; i++) {
             s32 level;
@@ -741,7 +741,7 @@ static void func_800B5748(BattleEffectSlot *arg0, s32 arg1) {
         ((u16 *)D_800FA5F0)[0x100] = 0;
         func_800BB024(&D_800E3D5C, (u16 *)D_800FA5F0);
         D_800FA5F0 = (s32)dst;
-    } else if (arg1 & BATTLE_SLOT_UNK8_UNK400) {
+    } else if (arg1 & BATTLE_CHAR_STATE_ZOMBIE) {
         src = D_800F0868[arg0 - D_800EF2D0];
         for (i = 0; i < 0x200; i++) {
             s32 level;
@@ -780,29 +780,29 @@ static void func_800B59CC(BattleEffectSlot *arg0, s32 arg1) {
             arg0->unk088[i] = 0;
         }
     }
-    if (set & (BATTLE_SLOT_UNK8_UNK2 | BATTLE_SLOT_UNK8_UNK8)) {
-        arg1 &= ~BATTLE_SLOT_UNK8_UNK800000;
+    if (set & (BATTLE_CHAR_STATE_DEAD | BATTLE_CHAR_STATE_STOP)) {
+        arg1 &= ~BATTLE_CHAR_STATE_QUEUED_ATTACK;
     }
-    if (set & BATTLE_SLOT_UNK8_UNK400000) {
+    if (set & BATTLE_CHAR_STATE_REMOVED_FROM_BATTLE) {
         if (arg0->unk4 < 0x10) {
             arg0->flags &= ~BATTLE_SLOT_FLAG_UNK02;
         } else {
             arg0->flags |= BATTLE_SLOT_FLAG_UNK10;
             func_800C63D4(arg0, 5);
-            arg1 &= ~BATTLE_SLOT_UNK8_UNK400000;
+            arg1 &= ~BATTLE_CHAR_STATE_REMOVED_FROM_BATTLE;
         }
     }
     if (arg0->unk4 < 0x10) {
-        if ((set | cleared) & (BATTLE_SLOT_UNK8_UNK10 | BATTLE_SLOT_UNK8_UNK400)) {
+        if ((set | cleared) & (BATTLE_CHAR_STATE_PETRIFIED | BATTLE_CHAR_STATE_ZOMBIE)) {
             func_800B5748(arg0, arg1);
         }
-        if (cleared & BATTLE_SLOT_UNK8_UNK2) {
+        if (cleared & BATTLE_CHAR_STATE_DEAD) {
             func_800C550C(arg0, 0, 0);
             arg0->flags |= BATTLE_SLOT_FLAG_UNK400;
         }
-        if (set & BATTLE_SLOT_UNK8_UNK1000) {
+        if (set & BATTLE_CHAR_STATE_SLEEPING) {
             func_800C550C(arg0, 0, 1);
-        } else if (cleared & BATTLE_SLOT_UNK8_UNK1000) {
+        } else if (cleared & BATTLE_CHAR_STATE_SLEEPING) {
             func_800C550C(arg0, 0, 0);
         }
     }
@@ -817,9 +817,9 @@ static s32 func_800B5B48(func_800B5B48_arg0 *arg0) {
 
     slot = arg0->unkC;
     func_800B59CC(slot, arg0->unk10);
-    mask = BATTLE_SLOT_UNK8_UNK10 | BATTLE_SLOT_UNK8_UNK20 | BATTLE_SLOT_UNK8_UNK40 | BATTLE_SLOT_UNK8_UNK80 | BATTLE_SLOT_UNK8_UNK100 | BATTLE_SLOT_UNK8_UNK400 | BATTLE_SLOT_UNK8_UNK1000 | BATTLE_SLOT_UNK8_UNK2000 | BATTLE_SLOT_UNK8_UNK20000 | BATTLE_SLOT_UNK8_UNK40000 | BATTLE_SLOT_UNK8_UNK80000 | BATTLE_SLOT_UNK8_UNK100000 | BATTLE_SLOT_UNK8_UNK2000000;
+    mask = BATTLE_CHAR_STATE_PETRIFIED | BATTLE_CHAR_STATE_POISONED | BATTLE_CHAR_STATE_BLIND | BATTLE_CHAR_STATE_SILENCED | BATTLE_CHAR_STATE_BERSERK | BATTLE_CHAR_STATE_ZOMBIE | BATTLE_CHAR_STATE_SLEEPING | BATTLE_CHAR_STATE_WHITE_TIMER | BATTLE_CHAR_STATE_AURA | BATTLE_CHAR_STATE_CURSE | BATTLE_CHAR_STATE_RED_TIMER | BATTLE_CHAR_STATE_INVINCIBLE | BATTLE_CHAR_STATE_MELTDOWN;
     if (slot->unk02 & BATTLE_SLOT_UNK02_UNK40) {
-        mask = BATTLE_SLOT_UNK8_UNK20 | BATTLE_SLOT_UNK8_UNK40 | BATTLE_SLOT_UNK8_UNK80 | BATTLE_SLOT_UNK8_UNK100 | BATTLE_SLOT_UNK8_UNK1000 | BATTLE_SLOT_UNK8_UNK2000 | BATTLE_SLOT_UNK8_UNK80000;
+        mask = BATTLE_CHAR_STATE_POISONED | BATTLE_CHAR_STATE_BLIND | BATTLE_CHAR_STATE_SILENCED | BATTLE_CHAR_STATE_BERSERK | BATTLE_CHAR_STATE_SLEEPING | BATTLE_CHAR_STATE_WHITE_TIMER | BATTLE_CHAR_STATE_RED_TIMER;
     }
     flags = arg0->unk10 & ~mask;
     first = slot;
@@ -866,7 +866,7 @@ void func_800B5C10(BattleEffectSlot *a0, s32 a1) {
  */
 void func_800B5C70(BattleEffectSlot *a0, s32 a1, s32 a2) {
     s32 result = func_800B555C(a1, a2);
-    s32 val = a0->unk8 & (BATTLE_SLOT_UNK8_UNK800000 | BATTLE_SLOT_UNK8_UNK1000000);
+    s32 val = a0->unk8 & (BATTLE_CHAR_STATE_QUEUED_ATTACK | BATTLE_CHAR_STATE_ATTEMPTING_ESCAPE);
     func_800B5C10(a0, val | result);
 }
 
@@ -875,7 +875,7 @@ static void func_800B5CB8(BattleEffectSlot *arg0) {
     s32 value;
 
     flags = arg0->unk8;
-    if (flags & BATTLE_SLOT_UNK8_UNK10) {
+    if (flags & BATTLE_CHAR_STATE_PETRIFIED) {
         if (arg0->unk4 < 0x10) {
             arg0->unk028.colour = D_800E3D10;
         } else {
@@ -883,30 +883,30 @@ static void func_800B5CB8(BattleEffectSlot *arg0) {
             arg0->unk028.colour.g = 0xFF;
             arg0->unk028.colour.b = 0xFF;
         }
-    } else if (flags & BATTLE_SLOT_UNK8_UNK100000) {
+    } else if (flags & BATTLE_CHAR_STATE_INVINCIBLE) {
         arg0->unk028.colour.r = D_800E3D10.r;
         arg0->unk028.colour.g = D_800E3D10.g;
         arg0->unk028.colour.b = D_800E3D10.b;
         arg0->unk028.colour.cd = 2;
         arg0->unk7 = 0;
-    } else if (flags & (BATTLE_SLOT_UNK8_UNK100 | BATTLE_SLOT_UNK8_UNK400 | BATTLE_SLOT_UNK8_UNK20000 | BATTLE_SLOT_UNK8_UNK40000 | BATTLE_SLOT_UNK8_UNK2000000)) {
-        if (flags & BATTLE_SLOT_UNK8_UNK400) {
+    } else if (flags & (BATTLE_CHAR_STATE_BERSERK | BATTLE_CHAR_STATE_ZOMBIE | BATTLE_CHAR_STATE_AURA | BATTLE_CHAR_STATE_CURSE | BATTLE_CHAR_STATE_MELTDOWN)) {
+        if (flags & BATTLE_CHAR_STATE_ZOMBIE) {
             if (arg0->unk4 < 0x10) {
                 arg0->unk028.colour = D_800E3D10;
                 return;
             }
             value = arg0->unk088[10]++;
             SetFarColor(0, 0x40, 0);
-        } else if (flags & BATTLE_SLOT_UNK8_UNK100) {
+        } else if (flags & BATTLE_CHAR_STATE_BERSERK) {
             value = arg0->unk088[18]++;
             SetFarColor(0xC0, 0x20, 0x20);
-        } else if (flags & BATTLE_SLOT_UNK8_UNK20000) {
+        } else if (flags & BATTLE_CHAR_STATE_AURA) {
             value = arg0->unk088[17]++;
             SetFarColor(0xFF, 0xC0, 0);
-        } else if (flags & BATTLE_SLOT_UNK8_UNK40000) {
+        } else if (flags & BATTLE_CHAR_STATE_CURSE) {
             value = arg0->unk088[18]++;
             SetFarColor(0x20, 0x20, 0x20);
-        } else if (flags & BATTLE_SLOT_UNK8_UNK2000000) {
+        } else if (flags & BATTLE_CHAR_STATE_MELTDOWN) {
             value = arg0->unk088[25]++;
             SetFarColor(0xA0, 0x60, 0xC0);
         }
@@ -933,9 +933,9 @@ static void func_800B5EC8(BattleEffectSlot *arg0) {
         return;
     }
     flags = arg0->unk8;
-    if (flags & BATTLE_SLOT_UNK8_UNK800) {
+    if (flags & BATTLE_CHAR_STATE_CONFUSED) {
         RotMatrixY(arg0->unk088[11]++ << 8, &arg0->mtx);
-    } else if (flags & BATTLE_SLOT_UNK8_UNK4) {
+    } else if (flags & BATTLE_CHAR_STATE_BACK_TO_ENEMY) {
         RotMatrixY(0x800, &arg0->mtx);
     }
 }
@@ -976,11 +976,11 @@ static void func_800B6100(BattleEffectSlot *arg0) {
     work->unk8.unk4 = RotTransPers(&work->unk0, (s32 *)&work->unk8, &work->unk10, &work->unk14);
     work->unk8.unk2 -= 8;
     if (!(work->unk10 & 0x60000)) {
-        if (arg0->unk8 & BATTLE_SLOT_UNK8_UNK2000) {
+        if (arg0->unk8 & BATTLE_CHAR_STATE_WHITE_TIMER) {
             func_800B5FD0(&work->unk8, D_800ED148.entities[arg0 - D_800EF2D0].perBit[12], 0xFFFFFF);
             work->unk8.unk2 -= 8;
         }
-        if (arg0->unk8 & BATTLE_SLOT_UNK8_UNK80000) {
+        if (arg0->unk8 & BATTLE_CHAR_STATE_RED_TIMER) {
             func_800B5FD0(&work->unk8, D_800ED148.entities[arg0 - D_800EF2D0].perBit[10], 0xFF);
         }
     }
@@ -994,7 +994,7 @@ static void func_800B6270(BattleEffectSlot *arg0) {
     if (arg0->unk074->unk0 != arg0->unk074->unk2 && arg0->unk074->unk0 != 8) {
         return;
     }
-    if (arg0->unk8 & BATTLE_SLOT_UNK8_UNK200) {
+    if (arg0->unk8 & BATTLE_CHAR_STATE_FLOATING) {
         arg0->pos.pad = (((rsin(arg0->unk088[9]++ << 8) + 0x1000) / 2 * -100) >> 12) - 200;
     }
 }
@@ -1004,25 +1004,25 @@ void func_800B6334(BattleEffectSlot *arg0) {
 
     arg0->pos.pad = 0;
     if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK800)) {
-        if (arg0->unk8 & (BATTLE_SLOT_UNK8_UNK10 | BATTLE_SLOT_UNK8_UNK100 | BATTLE_SLOT_UNK8_UNK400 | BATTLE_SLOT_UNK8_UNK20000 | BATTLE_SLOT_UNK8_UNK40000 | BATTLE_SLOT_UNK8_UNK100000 | BATTLE_SLOT_UNK8_UNK2000000)) {
+        if (arg0->unk8 & (BATTLE_CHAR_STATE_PETRIFIED | BATTLE_CHAR_STATE_BERSERK | BATTLE_CHAR_STATE_ZOMBIE | BATTLE_CHAR_STATE_AURA | BATTLE_CHAR_STATE_CURSE | BATTLE_CHAR_STATE_INVINCIBLE | BATTLE_CHAR_STATE_MELTDOWN)) {
             func_800B5CB8(arg0);
         } else {
             arg0->unk028.colour = D_800E3D10;
         }
     }
-    if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK2000) && (arg0->unk8 & (BATTLE_SLOT_UNK8_UNK4 | BATTLE_SLOT_UNK8_UNK800))) {
+    if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK2000) && (arg0->unk8 & (BATTLE_CHAR_STATE_BACK_TO_ENEMY | BATTLE_CHAR_STATE_CONFUSED))) {
         func_800B5EC8(arg0);
     }
-    if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK1000) && (arg0->unk8 & BATTLE_SLOT_UNK8_UNK200)) {
+    if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK1000) && (arg0->unk8 & BATTLE_CHAR_STATE_FLOATING)) {
         func_800B6270(arg0);
     }
     if (!(D_800EEC5C & (BATTLE_STATE_UNK010 | BATTLE_STATE_UNK400))) {
-        if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK04) && !(arg0->flags & BATTLE_SLOT_FLAG_UNK4000) && (arg0->unk8 & (BATTLE_SLOT_UNK8_UNK2000 | BATTLE_SLOT_UNK8_UNK80000))) {
+        if (!(arg0->flags & BATTLE_SLOT_FLAG_UNK04) && !(arg0->flags & BATTLE_SLOT_FLAG_UNK4000) && (arg0->unk8 & (BATTLE_CHAR_STATE_WHITE_TIMER | BATTLE_CHAR_STATE_RED_TIMER))) {
             func_800B6100(arg0);
         }
-        if ((arg0->unk8 & (BATTLE_SLOT_UNK8_UNK20 | BATTLE_SLOT_UNK8_UNK40 | BATTLE_SLOT_UNK8_UNK80 | BATTLE_SLOT_UNK8_UNK100 | BATTLE_SLOT_UNK8_UNK1000)) && !(arg0->flags & BATTLE_SLOT_FLAG_UNK04)) {
+        if ((arg0->unk8 & (BATTLE_CHAR_STATE_POISONED | BATTLE_CHAR_STATE_BLIND | BATTLE_CHAR_STATE_SILENCED | BATTLE_CHAR_STATE_BERSERK | BATTLE_CHAR_STATE_SLEEPING)) && !(arg0->flags & BATTLE_SLOT_FLAG_UNK04)) {
             for (i = 0; i < 0x20; i++) {
-                if ((arg0->unk8 & (BATTLE_SLOT_UNK8_UNK20 | BATTLE_SLOT_UNK8_UNK40 | BATTLE_SLOT_UNK8_UNK80 | BATTLE_SLOT_UNK8_UNK100 | BATTLE_SLOT_UNK8_UNK1000)) & (1 << i)) {
+                if ((arg0->unk8 & (BATTLE_CHAR_STATE_POISONED | BATTLE_CHAR_STATE_BLIND | BATTLE_CHAR_STATE_SILENCED | BATTLE_CHAR_STATE_BERSERK | BATTLE_CHAR_STATE_SLEEPING)) & (1 << i)) {
                     arg0->unk088[i] = func_800C9628(arg0, i, arg0->unk088[i]);
                 }
             }
