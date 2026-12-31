@@ -86,8 +86,8 @@ enum StatusWindowFlag {
 
 /** @brief Ability entry (8 bytes). */
 typedef struct {
-    u16 statParam0;   /**< +0x00: Name text offset. */
-    u16 statParam1;   /**< +0x02: Description text offset. */
+    u16 nameOffset;   /**< +0x00: Name text offset. */
+    u16 descOffset;   /**< +0x02: Description text offset. */
     u8 cap;           /**< +0x04: Ability cap value (checked by GetAbilityCap). */
     u8 typeField;     /**< +0x05: Command type ID or element/status type. */
     u8 bonusField;    /**< +0x06: Bonus value or GF field B value. */
@@ -304,8 +304,8 @@ typedef struct {
 
 /** @brief Non-battle item entry (4 bytes). */
 typedef struct {
-    u16 param0;    /**< +0x00: Name text offset (GetItemName). */
-    u16 param1;    /**< +0x02: Description text offset (GetItemDescription). */
+    u16 nameOffset; /**< +0x00: Name text offset. */
+    u16 descOffset; /**< +0x02: Description text offset. */
 } NonBattleItemEntry; /* 4 bytes */
 
 /** @brief Non-junctionable GF attack entry (20 bytes). */
@@ -663,7 +663,7 @@ enum MiscTextId {
 
 /** @brief Miscellaneous text pointer (2 bytes). */
 typedef struct {
-    u16 param0;    /**< +0x00: Text offset (GetKernelMiscText). */
+    u16 textOffset; /**< +0x00: Text offset. */
 } MiscTextEntry; /* 2 bytes */
 
 /**

@@ -12,7 +12,7 @@
  *
  * Strides through AbilityEntry[] reading the upper 4 bytes (cap | typeField
  * | bonusField | extraField packed as u32) of each entry. The next struct
- * field aligns to the following entry's statParam0/statParam1 (unused).
+ * field aligns to the following entry's nameOffset/descOffset (unused).
  */
 typedef struct {
     u32 flagWord;

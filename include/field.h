@@ -516,9 +516,6 @@ extern u16 g_seedSalaryTable[];
  * See @c src/field/opcodes.c for the full opcode-to-handler mapping.
  */
 
-/** @brief Field-only party-member status predicate (used by dialog opcodes). */
-extern s32 func_800211B4(s32 partyMember, s32 code);
-
 #define MODEL_FLAG_TEXTURE_ANIMATION 0x1
 
 typedef struct {

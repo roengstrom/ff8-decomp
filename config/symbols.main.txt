@@ -285,6 +285,7 @@ GetKernelText = 0x80020FBC; // type:func
 DecrementItem = 0x80020FEC; // type:func
 AddItemToInventory = 0x80021034; // type:func
 GetMagicInventoryStatus = 0x80021108; // type:func
+GiveCharacterMagic = 0x800211B4; // type:func
 IsMagicJunctioned = 0x80021290; // type:func
 IsBossBattle = 0x80021300; // type:func
 RunBattleModes = 0x80021358; // type:func
