@@ -694,7 +694,7 @@ static void func_800AE0C8(WorldObjList *worldObjList, SlotEntry *slotEntry, Slot
         D_800C5C28 = D_800C5B50;
         D_800C5B50++;
     }
-    if (!(gs->gfs[GF_CACTUAR].exists & GF_EXISTS)) {
+    if (!(gs->gfs[GF_CACTUAR].unlocked & GF_EXISTS)) {
         func_800BD82C(worldObjList, &D_800DBFB8[D_800C5B50], 94, 0, NULL, &D_800C5C08);
         D_800C5C34 = D_800C5B50;
         D_800C5B50++;

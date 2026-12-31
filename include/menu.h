@@ -227,7 +227,7 @@ typedef enum {
  */
 typedef struct {
     /* 0x00 */ u32 abilityFlags;      /**< OR'd into g_junctionChars[].availFlags. */
-    /* 0x04 */ u8 level;              /**< GF level (from g_battleChars.gfs). */
+    /* 0x04 */ u8 level;              /**< GF level (from g_partyData.gfs). */
     /* 0x05 */ u8 charIdx;            /**< Character this GF is junctioned to. */
     /* 0x06 */ u8 cmdSlotCount;       /**< Command slot count from this GF. */
     /* 0x07 */ u8 ablSlotCount;       /**< Ability slot count from this GF. */
@@ -238,7 +238,7 @@ typedef struct {
 /**
  * @brief One stat row of the junction slot-detail table (9 entries, HP..LCK).
  *
- * statOffset indexes the battle character stat block (g_battleChars /
+ * statOffset indexes the battle character stat block (g_partyData /
  * g_junctionPreview) in bytes; HP (entry 0) is a u16 stat, STR..LCK are u8.
  * junctionSlot is the JunctionType index of the stat's junction slot.
  */

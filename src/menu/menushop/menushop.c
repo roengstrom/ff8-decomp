@@ -183,7 +183,7 @@ static s32 func_801E583C(ShopMenuState *s, ShopAction action, s32 index) {
  * @brief Look up shop item and get its description string.
  *
  * Calls func_801E583C to validate the item, then if valid, calls
- * func_801E5800 to get item ID and getItemDesc to get its
+ * func_801E5800 to get item ID and GetItemDescription to get its
  * description string.
  *
  * @param s Shop context parameter.
@@ -194,7 +194,7 @@ static s32 func_801E583C(ShopMenuState *s, ShopAction action, s32 index) {
 static u8* func_801E58A0(ShopMenuState *s, ShopAction action, s32 index) {
     s32 valid = func_801E583C(s, action, index);
     if (valid) {
-        return getItemDesc(func_801E5800(s, action, index));
+        return GetItemDescription(func_801E5800(s, action, index));
     }
     return NULL;
 }
@@ -356,9 +356,9 @@ void func_801E5C08(u32 gil) {
     s32 i;
 
     if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
-        g_gameState.mainData.party.dreamGil = gil;
+        g_gameState.mainData.dreamGil = gil;
     } else {
-        g_gameState.mainData.party.gil = gil;
+        g_gameState.mainData.gil = gil;
     }
 
     itemSlots = g_gameState.mainData.itemSlots;
@@ -410,9 +410,9 @@ s32 func_801E5D28(void) {
     s32 i;
 
     if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
-        gil = g_gameState.mainData.party.dreamGil;
+        gil = g_gameState.mainData.dreamGil;
     } else {
-        gil = g_gameState.mainData.party.gil;
+        gil = g_gameState.mainData.gil;
     }
     
     itemSlots = (u8 *)g_gameState.mainData.itemSlots;
@@ -1229,7 +1229,7 @@ static void *func_801E6FD8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
             color = DIALOG_COLOR_GRAY;
         }
 
-        itemName = getItemName(itemId);
+        itemName = GetItemName(itemId);
         itemGlyph = func_801E5904(itemId) + 223;
 
         arg1 = drawIcon(arg0, arg1, itemGlyph, xBase + 11, yBase + 8, g_menuTint[MENU_TINT_NORMAL]);
@@ -1718,10 +1718,10 @@ void func_801E7D30(u8 *src, u8 *dst) {
 
             switch (srcVal) {
             case 0x26:
-                CopyString(bufferPtr, getWeaponName(D_801EB2E4));
+                CopyString(bufferPtr, GetWeaponName(D_801EB2E4));
                 break;
             case 0x27:
-                CopyString(bufferPtr, getCharName(D_801EB2E8));
+                CopyString(bufferPtr, GetCharacterName(D_801EB2E8));
                 break;
             }
 
@@ -1760,7 +1760,7 @@ u32 func_801E7E1C(s32 weaponId) {
  */
 static s32 func_801E7E4C(s32 weaponId) {
     s32 mask = 1 << weaponId;
-    s32 val = g_gameState.mainData.party.unlockedWeapons & mask;
+    s32 val = g_gameState.mainData.unlockedWeapons & mask;
     return val != 0;
 }
 
@@ -1816,7 +1816,7 @@ static s32 func_801E7E98(s32 weaponId, u32 gil) {
         }
     }
 
-    g_gameState.mainData.party.unlockedWeapons |= 1 << weaponId;
+    g_gameState.mainData.unlockedWeapons |= 1 << weaponId;
     return 1;
 }
 

@@ -38,12 +38,12 @@ void func_800A1940(s32 arg0) {
     func_800A589C(arg0);
 
     D_800ED148.entities[arg0].curAtb = 0;
-    g_battleChars.chars[arg0].currentAtb = D_800ED148.entities[arg0].curAtb;
+    g_partyData.chars[arg0].currentAtb = D_800ED148.entities[arg0].curAtb;
 }
 
 void func_800A19BC(s32 arg0, u16 arg1, s32 arg2) {
     if (arg2 < 0) {
-        if ((g_battleChars.chars[arg0].summoningCurrentHp == 0) || (arg1 & 0x35) || (arg2 & 0x14000)) {
+        if ((g_partyData.chars[arg0].summoningCurrentHp == 0) || (arg1 & 0x35) || (arg2 & 0x14000)) {
             D_800ED148.entities[arg0].flags &= ~(1 << 31);
             D_800ED148.entities[arg0].controlFlags &= ~0x400;
             return;
@@ -88,7 +88,7 @@ void func_800A1AB8(s32 arg0, u16 arg1, s32 arg2) {
         func_800AF6BC(arg0);
         func_800A1940(arg0);
         func_800A84CC(arg0);
-        g_battleChars.chars[arg0].characterId = PARTY_SLOT_EMPTY;
+        g_partyData.chars[arg0].characterId = PARTY_SLOT_EMPTY;
         func_800AE6C0();
         func_800D0530();
         func_800B243C(arg0);
@@ -164,7 +164,7 @@ void func_800A1DA0(s32 unused, s32 arg1, s32 arg2, BattleCharData* arg3, s32 unu
 void func_800A1E04(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 unused) {
     BattleCharData* temp_s0;
 
-    temp_s0 = &g_battleChars.chars[arg0];
+    temp_s0 = &g_partyData.chars[arg0];
     if (arg1 & 0x20) {
         func_800A1D78(arg0, arg1, arg2, temp_s0, arg3);
     } 
@@ -211,12 +211,12 @@ void func_800A1F74(SubEntry* arg0) {
 void func_800A2008(s32 attackerId, s32 targetId, s32 arg2) {
     if (attackerId < 3 && targetId > 2) { // if the attacker is a party member and the target is an enemy
         if (arg2 != 254) {
-            g_gameState.chars[g_gameState.mainData.party.partyMembers[attackerId]].kills++;
+            g_gameState.chars[g_gameState.mainData.partyMembers[attackerId]].kills++;
         }
     }
 
     if (targetId < 3) { // if the target is a party member
-        g_gameState.chars[g_gameState.mainData.party.partyMembers[targetId]].kos++;
+        g_gameState.chars[g_gameState.mainData.partyMembers[targetId]].kos++;
     }
 }
 
@@ -232,7 +232,7 @@ s32 func_800A20AC(s32 arg0) {
     s32 mask;
     s32 result;
 
-    temp_a0 = &g_battleChars.chars[arg0];
+    temp_a0 = &g_partyData.chars[arg0];
     result = 0;
     
     mask = 1;
@@ -260,7 +260,7 @@ s32 func_800A20AC(s32 arg0) {
  * @brief Count active party entities with display flag bit 0 set.
  *
  * Iterates through 3 party slots checking D_800ED148 (stride 0xD0) for
- * active flag bit 0 at +0x8C, and g_battleChars (stride 0x1D0) for display
+ * active flag bit 0 at +0x8C, and g_partyData (stride 0x1D0) for display
  * flag bit 0 at +0x1B2. Returns count of entities with both flags set.
  *
  * @return Number of active displayed party members (0-3).
@@ -270,7 +270,7 @@ s32 func_800A2150(void) {
     s32 val;
     
     for (i = val = 0; i < 3; i++) {
-        if ((D_800ED148.entities[i].controlFlags & 1) && (g_battleChars.chars[i].persistentStatus & STATUS_KO)) {
+        if ((D_800ED148.entities[i].controlFlags & 1) && (g_partyData.chars[i].persistentStatus & STATUS_KO)) {
             val++;
         }
     }
@@ -292,7 +292,7 @@ s32 func_800A21B0(s32 arg0) {
     s32 temp_a0;
     u8 temp_s2;
 
-    temp_s3 = &g_battleChars.chars[arg0];
+    temp_s3 = &g_partyData.chars[arg0];
     temp_s2 = g_kernel.characters[D_800ED148.entities[arg0].comFileId].crisisLevelHpMultiplier;
 
     if (!(g_battleConfig.sealedAbilities & SEALED_LIMIT_BREAK)) {
@@ -336,11 +336,11 @@ void func_800A2360(s32 arg0) {
     D_800ED148.entities[arg0].crisisLevel = temp_v0;
     
     if (temp_v0 != 0) {
-        g_battleChars.chars[arg0].abilityCommands[0].flags |= BTL_CMD_LIMIT_READY;
+        g_partyData.chars[arg0].abilityCommands[0].flags |= BTL_CMD_LIMIT_READY;
     }
     
     else {
-        g_battleChars.chars[arg0].abilityCommands[0].flags &= ~BTL_CMD_LIMIT_READY;
+        g_partyData.chars[arg0].abilityCommands[0].flags &= ~BTL_CMD_LIMIT_READY;
     }
 }
 
@@ -453,7 +453,7 @@ void func_800A2724(s32 arg0, s32 arg1, u8* arg2, u8* arg3, s32 arg4, s8* arg5, u
     }
 
     var_s1 = D_800ED148.entities[arg0].currentHp;
-    if ((arg0 < 3) && (D_800ED148.entities[arg0].hpDisplay != 0) && (D_800ED148.entities[arg0].flags & 0x80000000) && !(*arg3 & 1) && (g_battleChars.chars[arg0].summoningTimeLeft != 0) && !(*arg2 & 1)) {
+    if ((arg0 < 3) && (D_800ED148.entities[arg0].hpDisplay != 0) && (D_800ED148.entities[arg0].flags & 0x80000000) && !(*arg3 & 1) && (g_partyData.chars[arg0].summoningTimeLeft != 0) && !(*arg2 & 1)) {
         var_a0 = D_800ED148.entities[arg0].hpDisplay - arg1;
         if (var_a0 < 0) {
             var_a0 = 0;
@@ -461,7 +461,7 @@ void func_800A2724(s32 arg0, s32 arg1, u8* arg2, u8* arg3, s32 arg4, s8* arg5, u
         
         D_800ED148.entities[arg0].hpDisplay = var_a0;
         if (var_a0 == 0) {
-            g_gameState.gfs[g_battleChars.chars[arg0].summoningGfId - 64].kos++;
+            g_gameState.gfs[g_partyData.chars[arg0].summoningGfId - 64].kos++;
         }
         
         func_800A2480(arg0, D_800ED148.entities[arg0].currentHp, &D_800ED148.entities[arg0].status);
@@ -477,7 +477,7 @@ void func_800A2724(s32 arg0, s32 arg1, u8* arg2, u8* arg3, s32 arg4, s8* arg5, u
         }
         
         else {
-            if ((arg4 >= 3) && (arg1 != 0) && (g_battleChars.chars[arg0].characterAbilities & CHAR_ABILITY_RETURN_DAMAGE)) {
+            if ((arg4 >= 3) && (arg1 != 0) && (g_partyData.chars[arg0].characterAbilities & CHAR_ABILITY_RETURN_DAMAGE)) {
                 D_800ED148.entities[arg0].unkCC += arg1;
             }
             
@@ -593,16 +593,16 @@ s32 func_800A2D24(void) {
         !(chocoboData->flags & CHOCOBO_WORLD_BOKO_AWAY) && chocoboData->flags & CHOCOBO_WORLD_BOKO_ACQUIRED) {
         result = func_800A6DD8() * 100;
         if (g_gameState.mainData.partyLockFlag & 1) {
-            if (g_gameState.mainData.party.dreamGil >= result) {
-                g_gameState.mainData.party.dreamGil -= result;
+            if (g_gameState.mainData.dreamGil >= result) {
+                g_gameState.mainData.dreamGil -= result;
                 return 2;
             }
             
             return 1;
         }
         
-        if (g_gameState.mainData.party.gil >= result) {
-            g_gameState.mainData.party.gil -= result;
+        if (g_gameState.mainData.gil >= result) {
+            g_gameState.mainData.gil -= result;
             return 2;
         }
 
@@ -670,7 +670,7 @@ s32 func_800A2EF8(s32 arg0, s32 arg1) {
     }
 
     for (i = 0; i < 32; i++) {
-        if (g_battleChars.chars[arg0].magicArgs[i].id == arg1) {
+        if (g_partyData.chars[arg0].magicArgs[i].id == arg1) {
             return 1;
         }
     }
@@ -851,7 +851,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
     
     switch (arg1) {                                
         case 29:                                     
-            var_s2 = getBattleCommandName(arg1);
+            var_s2 = GetBattleCommandName(arg1);
             func_800A4FC4(func_800A4EA0(arg5, 0), &sp2A);
             if (func_8009ED2C(sp2A) == 0) {
                 func_800A42DC(50, &arg1, &arg6, &sp2E, &arg2);
@@ -875,12 +875,12 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                         arg6 = D_800E3CC5;
                         var_s3 = g_kernel.magic[arg2].hitCount;
                         sp2E = g_kernel.magic[arg2].animation;
-                        var_s2 = func_800B02AC(func_800B0248(getBattleCommandName(9), *getMenuString(0xB), getMagicNamePtr(arg2)));
+                        var_s2 = func_800B02AC(func_800B0248(GetBattleCommandName(9), *GetMiscText(0xB), GetMagicName(arg2)));
                         D_800ED148.header.unk8 = g_kernel.magic[arg2].gfCompatibility;
                     } 
                     
                     else {
-                        var_s2 = getBattleCommandName(arg1);
+                        var_s2 = GetBattleCommandName(arg1);
                         func_800A42DC(5, &arg1, &arg6, &sp2E, &arg2);
                     }
                     
@@ -898,7 +898,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                             
                             arg6 = D_800E3CBC[arg3];
                             sp2E = 15;
-                            var_s2 = getBattleCommandName(arg1);
+                            var_s2 = GetBattleCommandName(arg1);
                             
                             if (i == 1) {
                                 func_800A4320(
@@ -906,15 +906,15 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                                         func_800B0248(
                                             func_800B0248(
                                                 func_800B0248(
-                                                    getMenuString(9),
-                                                    *getMenuString(0xB),
+                                                    GetMiscText(9),
+                                                    *GetMiscText(0xB),
                                                     func_800B04A0(1, sp20)
                                                 ),
-                                                *getMenuString(0xB),
-                                                getMagicNamePtr(arg2)
+                                                *GetMiscText(0xB),
+                                                GetMagicName(arg2)
                                             ),
                                             7,
-                                            getMenuString(0x76)
+                                            GetMiscText(0x76)
                                         )
                                     )
                                 );
@@ -926,15 +926,15 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                                         func_800B0248(
                                             func_800B0248(
                                                 func_800B0248(
-                                                    getMenuString(9),
-                                                    *getMenuString(0xB),
+                                                    GetMiscText(9),
+                                                    *GetMiscText(0xB),
                                                     func_800B04A0(i, sp20)
                                                 ),
-                                                *getMenuString(0xB),
-                                                getMagicNamePtr(arg2)
+                                                *GetMiscText(0xB),
+                                                GetMagicName(arg2)
                                             ),
                                             7,
-                                            getMenuString(8)
+                                            GetMiscText(8)
                                         )
                                     )
                                 );
@@ -943,49 +943,49 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                             break;
                         }
                         
-                        var_s2 = getBattleCommandName(arg1);
+                        var_s2 = GetBattleCommandName(arg1);
                         func_800A42DC(5, &arg1, &arg6, &sp2E, &arg2);
                         break;
                     }
                     sp2A = arg2 - 64;
-                    if (!(g_gameState.gfs[sp2A].exists & 1)) {
-                        setGfExists(sp2A);
+                    if (!(g_gameState.gfs[sp2A].unlocked & 1)) {
+                        UnlockGF(sp2A);
                         g_battleConfig.obtainedGf[D_800ED148.unk1317++] = sp2A;
                         D_800ED148.unk1318 = 1;
                         sp2E = 15;
                         arg6 = D_800E3CC6;
-                        var_s2 = getBattleCommandName(arg1);
+                        var_s2 = GetBattleCommandName(arg1);
                         func_800A4320(
                             func_800B02AC(
                                 func_800B0248(
                                     func_800B0248(
-                                        getMenuString(0x33),
-                                        *getMenuString(0xB),
-                                        getMagicNamePtr(arg2)
+                                        GetMiscText(0x33),
+                                        *GetMiscText(0xB),
+                                        GetMagicName(arg2)
                                     ),
                                     7,
-                                    getMenuString(0x76)
+                                    GetMiscText(0x76)
                                 )
                             )
                         );
                     } 
                     
                     else {
-                        var_s2 = getBattleCommandName(arg1);
+                        var_s2 = GetBattleCommandName(arg1);
                         func_800A42DC(5, &arg1, &arg6, &sp2E, &arg2);
                     }
                     
                     break;
                     
                 default:
-                    var_s2 = getBattleCommandName(arg1);
+                    var_s2 = GetBattleCommandName(arg1);
                     func_800A42DC(5, &arg1, &arg6, &sp2E, &arg2);
                     break;
                 }
             }
             
             else {
-                var_s2 = getBattleCommandName(arg1);
+                var_s2 = GetBattleCommandName(arg1);
                 func_800A42DC(5, &arg1, &arg6, &sp2E, &arg2);
             }
             break;
@@ -1004,7 +1004,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             break;
             
         case 2:                                      
-            var_s2 = getMagicNamePtr(arg2);
+            var_s2 = GetMagicName(arg2);
             if (func_800A2EF8(arg0, arg2) != 0) {
                 if (D_800ED148.entities[arg0].status & 0x10) {
                     func_800A42DC(100, &arg1, &arg6, &sp2E, &arg2);
@@ -1027,7 +1027,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             var_s2 = 0;
             if (!(D_800ED148.entities[arg0].status & 0x10)) {
                 func_800A4618(
-                    ((g_gameState.chars[g_gameState.mainData.party.partyMembers[arg0]].gfCompatibility[arg2 - 64] * (g_gameState.config.battleSpeed + 1)) / 35),
+                    ((g_gameState.chars[g_gameState.mainData.partyMembers[arg0]].gfCompatibility[arg2 - 64] * (g_gameState.config.battleSpeed + 1)) / 35),
                     arg0,
                     254,
                     arg2,
@@ -1046,7 +1046,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                 break;
             }
             
-            if (g_battleChars.gfs[arg2 - 64].flags & 1) {
+            if (g_partyData.gfs[arg2 - 64].flags & 1) {
                 D_800ED148.unk12F7 = 1;
             }
     
@@ -1064,7 +1064,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             break;
             
         case 244:                                     
-            var_s2 = getItemName(arg3);
+            var_s2 = GetItemName(arg3);
             switch (arg2) {                            
                 case 65528:                                
                     func_800A42DC(55, &arg1, &arg6, &sp2E, &arg2);
@@ -1072,7 +1072,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                     
                 case 65529:                                
                     func_800A42B4(&arg1, &arg6, &sp2E, &arg2);
-                    func_800A4320(func_800B02AC(func_800B0248(getBokoName(), *getMenuString(0xB), getMenuString(0x38))));
+                    func_800A4320(func_800B02AC(func_800B0248(GetBokoName(), *GetMiscText(0xB), GetMiscText(0x38))));
                     break;
                     
                 default:
@@ -1094,17 +1094,17 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
         case 13:                                      
             var_s3 = g_kernel.battleItems[arg2].hitCount;
             sp2E = g_kernel.battleItems[arg2].animation;
-            var_s2 = getItemName(arg2);
+            var_s2 = GetItemName(arg2);
             break;
             
         case 250:                                     
             var_s3 = g_kernel.renzokukenFinishers[arg3].hitCount;
             sp2E = g_kernel.renzokukenFinishers[arg3].animation;
-            var_s2 = getRenzokukenFinisherName(arg3);
+            var_s2 = GetRenzokukenFinisherName(arg3);
             break;
             
         case 16:                                     
-            var_s2 = getMagicNamePtr(arg2);
+            var_s2 = GetMagicName(arg2);
             var_s3 = g_kernel.magic[arg2].hitCount;
             sp2E = g_kernel.magic[arg2].animation;
             if (arg2 >= 51) {
@@ -1116,7 +1116,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             D_800ED148.unk1325 = 1;
             D_800EEBD0 = func_800A9240(arg2);
             D_800ED148.unk1324 = arg2 - 101;
-            var_s2 = getShotName(D_800ED148.unk1324);
+            var_s2 = GetShotName(D_800ED148.unk1324);
             goto dummy;
             break;
             
@@ -1135,29 +1135,29 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             break;
             
         case 19:                                     
-            var_s3 = g_kernel.rinoaLimitBreaks2[arg3].hitCount;
-            sp2E = g_kernel.rinoaLimitBreaks2[arg3].animation;
-            var_s2 = getRinoaLimitBreak2Name(arg3);
+            var_s3 = g_kernel.rinoaLimitBreaks[arg3].hitCount;
+            sp2E = g_kernel.rinoaLimitBreaks[arg3].animation;
+            var_s2 = GetRinoaLimitBreakName(arg3);
             break;
             
         case 17 ... 18:                                   
         case 20 ... 22:                                
-            var_s3 = g_kernel.tempLimitBreaks[arg2].hitCount;
-            sp2E = g_kernel.tempLimitBreaks[arg2].animation;
-            var_s2 = getTempLimitBreakName(arg2);
+            var_s3 = g_kernel.temporaryCharacterLimitBreaks[arg2].hitCount;
+            sp2E = g_kernel.temporaryCharacterLimitBreaks[arg2].animation;
+            var_s2 = GetTemporaryCharacterLimitBreakName(arg2);
             break;
             
         case 15:                                      
             var_s3 = g_kernel.blueMagic[arg2].hitCount;
             sp2E = g_kernel.blueMagic[arg2].animation;
-            var_s2 = getBlueMagicName(arg2);
+            var_s2 = GetBlueMagicName(arg2);
             break;
             
         case 5:                                      
             arg5 = func_800A4EA0(arg5, 0);
             func_800A4FC4(arg5, &sp2A);
             sp2E = func_800A2E48(*D_800ED148.entities[sp2A].entityData, arg0);
-            var_s2 = getBattleCommandName(arg1);
+            var_s2 = GetBattleCommandName(arg1);
             if (func_800A2310(arg0) == 0) {
                 D_800ED148.unk1303 = 0;
                 arg2 = 65533;
@@ -1167,7 +1167,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                 D_800ED148.unk1303 = 1;
                 D_800ED148.unk1304 = 1;
                 arg2 = 65534;
-                temp_v0_5 = func_800A2EB8(func_8009B7BC(4), g_kernel.weapons[g_battleChars.chars[arg0].weaponId].renzokukenFinishers);
+                temp_v0_5 = func_800A2EB8(func_8009B7BC(4), g_kernel.weapons[g_partyData.chars[arg0].weaponId].renzokukenFinishers);
                 func_800A3054(arg0, 250, 65535, temp_v0_5, func_8009BAC4(temp_v0_5, arg5));
             }
             break;
@@ -1207,7 +1207,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                 default:
                     var_s3 = g_kernel.duel[arg2].hitCount;
                     sp2E = g_kernel.duel[arg2].animation;
-                    var_s2 = getDuelName(arg2);
+                    var_s2 = GetDuelMoveName(arg2);
                     D_800ED148.unk131C++;
                     break;
             }
@@ -1216,7 +1216,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
         case 239:                                     
             var_s3 = g_kernel.duel[arg2].hitCount;
             sp2E = g_kernel.duel[arg2].animation;
-            var_s2 = getDuelName(arg2);
+            var_s2 = GetDuelMoveName(arg2);
             break;
             
         case 8:                                      
@@ -1235,7 +1235,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             break;
             
         case 38:                                     
-            var_s2 = getBattleCommandName(arg1);
+            var_s2 = GetBattleCommandName(arg1);
             switch (func_800A2D24()) {                    
                 case 0:                                     
                     func_800A42DC(72, &arg1, &arg6, &sp2E, &arg2);
@@ -1256,7 +1256,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             break;
         
         case 7:                                      
-            var_s2 = getBattleCommandName(arg1);
+            var_s2 = GetBattleCommandName(arg1);
             D_800ED148.unk1326 = 0;
             func_800A4FC4(func_800A4EA0(arg5, 0), &sp2A);
             
@@ -1277,7 +1277,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             arg2 = g_kernel.battleCommands[arg1].abilityDataId;
             var_s3 = g_kernel.commandAbilityData[arg2].hitCount;
             sp2E = g_kernel.commandAbilityData[arg2].animation;
-            var_s2 = getBattleCommandName(arg1);
+            var_s2 = GetBattleCommandName(arg1);
             break;
             
         case 252:                                     
@@ -1286,7 +1286,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
             break;
             
         case 28:                                     
-            var_s2 = getBattleCommandName(arg1);
+            var_s2 = GetBattleCommandName(arg1);
             sp2E = 0;
             break;
             
@@ -1365,12 +1365,12 @@ void func_800A4320(u8* arg0) {
 }
 
 /**
- * @brief Call getMenuString and store the result to D_800EE424.
+ * @brief Call GetMiscText and store the result to D_800EE424.
  *
- * @param a0 Argument passed to getMenuString.
+ * @param a0 Argument passed to GetMiscText.
  */
 void func_800A432C(s32 a0) {
-    D_800ED148.unk12DC = getMenuString(a0);
+    D_800ED148.unk12DC = GetMiscText(a0);
 }
 
 /**
@@ -1383,7 +1383,7 @@ static void func_800A4350(s32 arg0, s32 arg1) {
     BattleCharData* var_v1;
     s32 i;
 
-    var_v1 = &g_battleChars.chars[arg0];
+    var_v1 = &g_partyData.chars[arg0];
     if (var_v1->summoningCurrentHp == 0) {
         for(i = 0; i < 16; i++){
             if (var_v1->gfArgs[i].id == arg1) {
@@ -1417,7 +1417,7 @@ void func_800A43C0(s32 arg0) {
 }
 
 void func_800A4434(u32 arg0, s32 unused, TaskEntry* arg2, BattleCharData* arg3) {
-    func_800A4350(arg0, g_battleChars.chars[arg0].summoningGfId);
+    func_800A4350(arg0, g_partyData.chars[arg0].summoningGfId);
     D_800ED148.entities[arg0].flags &= ~(1 << 31);
     arg3->summoningCountDownInProgress &= 0xFE;
     D_800ED148.entities[arg0].controlFlags &= ~CTRL_FLAG_400;
@@ -1430,7 +1430,7 @@ void func_800A44FC(s32 arg0) {
     BattleCharData* temp_s1;
 
     temp_s0 = &D_800ED148.taskData[arg0];
-    temp_s1 = &g_battleChars.chars[temp_s0->unkC];
+    temp_s1 = &g_partyData.chars[temp_s0->unkC];
     g_gameState.gfs[temp_s1->summoningGfId - 64].hp = temp_s1->summoningCurrentHp;
 
     if ((D_800ED148.entities[temp_s0->unkC].controlFlags & CTRL_FLAG_400)) {
@@ -1457,7 +1457,7 @@ void func_800A4618(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     TaskEntry* temp_v0;
     s32 temp_v0_2;
     
-    temp_s0 = &g_battleChars.chars[arg1];
+    temp_s0 = &g_partyData.chars[arg1];
     temp_v0 = &D_800ED148.taskData[func_8009B3D0(func_800A44FC)];
     
     temp_v0->unkC = arg1;
@@ -1471,7 +1471,7 @@ void func_800A4618(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp_v0_2 = g_gameState.gfs[arg3 - 64].hp;
     temp_s0->summoningCurrentHp = temp_v0_2;
     D_800ED148.entities[arg1].hpDisplay = temp_v0_2;
-    temp_s0->summoningMaxHp = g_battleChars.gfs[arg3 - 64].maxHp; 
+    temp_s0->summoningMaxHp = g_partyData.gfs[arg3 - 64].maxHp;
     D_800ED148.entities[arg1].flags |= 0x80000000;
     temp_s0->summoningCountDownInProgress |= 1;
 }
@@ -1538,7 +1538,7 @@ s32 func_800A4844(s32 arg0) {
 
 s32 func_800A4898(s32 arg0) {
     if (D_800ED148.entities[arg0].comFileId != 255) {
-        if ((g_battleChars.chars[arg0].characterAbilities & CHAR_ABILITY_COVER) && (func_800A4844(arg0) != 0)) {
+        if ((g_partyData.chars[arg0].characterAbilities & CHAR_ABILITY_COVER) && (func_800A4844(arg0) != 0)) {
             return arg0;
         }
 
@@ -1976,7 +1976,7 @@ void func_800A53C4(void) {
     s32 var_a0;
     
     for (i = 0; i < 3; i++) {
-        character = &g_battleChars.chars[i];
+        character = &g_partyData.chars[i];
         if (!(D_800ED148.entities[i].controlFlags & CTRL_FLAG_400)) {
             var_v1 = character->summoningTimeLeft;
             if (var_v1 != 0) {
@@ -2113,7 +2113,7 @@ s32 func_800A5688(s32 arg0) {
  * @brief Copy entity timer data to display structure for party members.
  *
  * For party members (index < 3), copies two words at offsets +0x10 and +0x14
- * from D_800ED158 (entity data, stride 0xD0) to g_battleChars (display data,
+ * from D_800ED158 (entity data, stride 0xD0) to g_partyData (display data,
  * stride 0x1D0) at offsets +0x180 and +0x184.
  *
  * @param idx Entity index.
@@ -2123,7 +2123,7 @@ void func_800A5778(s32 arg0) {
     BattleCharData* temp_v1;
 
     temp_a1 = &D_800ED148.entities[arg0];
-    temp_v1 = &g_battleChars.chars[arg0];
+    temp_v1 = &g_partyData.chars[arg0];
     
     if (arg0 < 3) {
         temp_v1->currentAtb = temp_a1->curAtb;
@@ -2238,7 +2238,7 @@ void func_800A5AF4(u32 arg0) {
     cmd->unk0 = arg0;
     func_8009B088(arg0, 1, 19, 0);
     func_8009B088(arg0, 1, 23, 0);
-    g_battleChars.chars[arg0].battleStatus = D_800ED148.entities[arg0].flags & 0x030E7FFF;
+    g_partyData.chars[arg0].battleStatus = D_800ED148.entities[arg0].flags & 0x030E7FFF;
 }
 
 void func_800A5BC4(void) {
@@ -2365,7 +2365,7 @@ void func_800A5F24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
             }
             
             D_800ED148.unk132C = func_800A2EB8(D_800ED148.entities[arg1].crisisLevel, g_gameState.mainData.limitBreaks.angeloCompleted / 16);
-            func_800A5A7C(arg1, arg2, arg3, D_800ED148.unk132C, func_800B0F9C(g_kernel.rinoaLimitBreaks2[D_800ED148.unk132C].targetInfo) | func_800B0F7C(g_kernel.rinoaLimitBreaks2[D_800ED148.unk132C].targetInfo), 0, &D_800ED148.unk1244[arg1].unk0[arg0]);
+            func_800A5A7C(arg1, arg2, arg3, D_800ED148.unk132C, func_800B0F9C(g_kernel.rinoaLimitBreaks[D_800ED148.unk132C].targetInfo) | func_800B0F7C(g_kernel.rinoaLimitBreaks[D_800ED148.unk132C].targetInfo), 0, &D_800ED148.unk1244[arg1].unk0[arg0]);
             return;
     }
 

@@ -178,9 +178,9 @@ void func_801E2ABC(TutoState *output) {
         CopyString(g_gameState.gfs[i].name, save->gfs[i].name);
     }
 
-    g_gameState.mainData.party.partyMembers[0] = 0;
-    g_gameState.mainData.party.partyMembers[1] = 1;
-    g_gameState.mainData.party.partyMembers[2] = 4;
+    g_gameState.mainData.partyMembers[0] = 0;
+    g_gameState.mainData.partyMembers[1] = 1;
+    g_gameState.mainData.partyMembers[2] = 4;
     g_gameState.battleParty[0] = 0;
     g_gameState.battleParty[1] = 1;
     g_gameState.battleParty[2] = 4;
@@ -200,9 +200,9 @@ void func_801E2ABC(TutoState *output) {
 
         output->fadeAlpha = mask;
         output->pageIndex.b.hi = count;
-        g_gameState.mainData.party.partyMembers[0] = 1;
-        g_gameState.mainData.party.partyMembers[1] = 0;
-        g_gameState.mainData.party.partyMembers[2] = 5;
+        g_gameState.mainData.partyMembers[0] = 1;
+        g_gameState.mainData.partyMembers[1] = 0;
+        g_gameState.mainData.partyMembers[2] = 5;
         g_gameState.battleParty[0] = 0;
         g_gameState.battleParty[1] = 1;
         g_gameState.battleParty[2] = 5;
@@ -215,7 +215,7 @@ void func_801E2ABC(TutoState *output) {
     g_gameState.mainData.limitBreaks.selphieLimits = 1;
     g_gameState.config.sealedAbilities = 0;
     g_gameState.mainData.partyLockFlag = 0;
-    g_gameState.mainData.party.trickLearning = 0;
+    g_gameState.mainData.trickLearning = 0;
     g_gameState.mainData.fieldD20 = 0;
     g_gameState.mainData.limitBreaks.zellLimits = 0x4F;
 

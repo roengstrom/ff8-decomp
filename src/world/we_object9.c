@@ -595,7 +595,7 @@ u8 *func_800BC82C(u8 *dst, s32 idx) {
  * @brief Zero-terminate buf and fill it with a magic spell's display name.
  *
  * Clears the first byte of @p buf before delegating to func_800BC8D8, which
- * resolves the magic name (via getMagicNamePtr) and copies glyphs into @p buf.
+ * resolves the magic name (via GetMagicName) and copies glyphs into @p buf.
  *
  * @param buf Destination string buffer; first byte is zeroed before filling.
  * @param magicId Magic spell ID whose name to look up.
@@ -608,17 +608,17 @@ void func_800BC8B8(u8 *buf, s32 magicId) {
 /**
  * @brief Append a magic-name string to @p dst (strcat variant).
  *
- * Looks up the magic name pointer via @c getMagicNamePtr and appends it
+ * Looks up the magic name pointer via @c GetMagicName and appends it
  * (including terminating null) to the existing null-terminated string in
  * @p dst.
  *
  * @param dst     Destination buffer with an existing null-terminated string.
- * @param magicId Magic ID to look up via @c getMagicNamePtr.
+ * @param magicId Magic ID to look up via @c GetMagicName.
  * @return @p dst (unchanged).
  */
 u8 *func_800BC8D8(u8 *dst, s32 magicId) {
     u8 new_var;
-    u8 *src = getMagicNamePtr(magicId);
+    u8 *src = GetMagicName(magicId);
     s32 len;
     s32 i;
     u8 c;
@@ -845,16 +845,16 @@ u8 *func_800BCC70(u8 *dst, s32 idx, u8 *p1, u8 *p2, u8 *p3, u8 *p4) {
 /**
  * @brief Append an item name to @p dst (strcat variant).
  *
- * Looks up the item name via @c getItemName and appends it (including the
+ * Looks up the item name via @c GetItemName and appends it (including the
  * terminating null) to the existing null-terminated string in @p dst.
  *
  * @param dst    Destination buffer with an existing null-terminated string.
- * @param itemId Item ID passed to @c getItemName.
+ * @param itemId Item ID passed to @c GetItemName.
  * @return @p dst (unchanged).
  */
 u8 *func_800BCE74(u8 *dst, s32 itemId) {
     u8 new_var;
-    u8 *src = getItemName(itemId);
+    u8 *src = GetItemName(itemId);
     s32 len;
     s32 i;
     u8 c;
@@ -888,7 +888,7 @@ u8 *func_800BCE74(u8 *dst, s32 itemId) {
  * @brief Zero-terminate buf and fill it with an item name via func_800BCE74.
  *
  * Mirrors func_800BC8B8 / func_800BCA54 but targets the item-name resolver
- * (func_800BCE74 dispatches to getItemName internally).
+ * (func_800BCE74 dispatches to GetItemName internally).
  *
  * @param buf Destination string buffer; first byte is zeroed before filling.
  * @param statId Item whose name to look up.
@@ -976,7 +976,7 @@ s32 func_800BCF84(s32 id, s32 param) {
 
 /** Checks if a counter has reached threshold 0xBB8. */
 s32 func_800BD040(s32 unused) {
-    return g_gameState.mainData.party.gil >= 0xBB8;
+    return g_gameState.mainData.gil >= 0xBB8;
 }
 
 /**

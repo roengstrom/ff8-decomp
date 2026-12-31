@@ -8,7 +8,7 @@
 #include "ability.h"
 
 void func_8002153C(s32 partySlot, s32 stat) {
-    CharacterData *cd = &g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]];
+    CharacterData *cd = &g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]];
 
     switch (stat) {
     case 0:
@@ -92,12 +92,12 @@ s32 evalStatCurve(s32 a0, s32 a1) {
 
 /**
  * @brief Compute a stat value for an entity by looking up parameters from two data tables.
- * @param a0 Entity index into g_battleChars (stride 464 bytes).
+ * @param a0 Entity index into g_partyData (stride 464 bytes).
  * @param a1 Level or modifier value passed to evalQuadraticCurve.
  * @return Result of evalQuadraticCurve using two u8 fields from g_kernel indexed by a secondary ID.
  */
 s32 evalEntityXpCurve(s32 entityIdx, s32 a1) {
-    u8 idx = g_battleChars.chars[entityIdx].characterId;
+    u8 idx = g_partyData.chars[entityIdx].characterId;
     return evalQuadraticCurve(a1, g_kernel.characters[idx].expPerLevel, g_kernel.characters[idx].expGrowth);
 }
 
@@ -252,13 +252,13 @@ s32 func_80021B58(s32 charIdx) {
         charId = g_gameState.chars[charIdx].characterId;
         switch (charId) {
             case 8:
-                val = g_gameState.mainData.party.gfIndex0;
+                val = g_gameState.mainData.gfIndex0;
                 break;
             case 9:
-                val = g_gameState.mainData.party.gfIndex1;
+                val = g_gameState.mainData.gfIndex1;
                 break;
             case 10:
-                val = g_gameState.mainData.party.gfIndex2;
+                val = g_gameState.mainData.gfIndex2;
                 break;
         }
     } else {
@@ -454,7 +454,7 @@ s32 getStatusResistance(s32 charIdx, s32 shiftBit) {
 
 
 s32 func_8002257C(s32 partySlot, u16 exp) {
-    s32 charIdx = g_gameState.mainData.party.partyMembers[partySlot];
+    s32 charIdx = g_gameState.mainData.partyMembers[partySlot];
     CharacterData *cd;
     BattleCharData *bc;
     s32 oldLevel;
@@ -465,7 +465,7 @@ s32 func_8002257C(s32 partySlot, u16 exp) {
         return PARTY_SLOT_EMPTY;
     }
     cd = &g_gameState.chars[charIdx];
-    bc = &g_battleChars.chars[partySlot];
+    bc = &g_partyData.chars[partySlot];
     oldLevel = findCharXpLevel(cd->experience, charIdx);
     cd->experience += exp;
     bc->currentExp = cd->experience;
@@ -478,7 +478,7 @@ s32 func_8002257C(s32 partySlot, u16 exp) {
     if (oldLevel != 100) {
         for (i = 0; i < level - oldLevel; i++) {
             if (bc->characterAbilities & CHAR_ABILITY_HP_BONUS) {
-                addCharMaxHp(partySlot, 30);
+                AddPartyMemberMaxHpBonus(partySlot, 30);
             }
             if (bc->characterAbilities & CHAR_ABILITY_STR_BONUS) {
                 func_8002153C(partySlot, 0);

@@ -79,7 +79,7 @@ s32 func_801E2934(void) {
  * @brief Look up an ability name string by index.
  *
  * If @p a0 is within bounds (less than D_801E3D9C), uses it to index
- * into D_801E3D84 to get an ability ID, then calls getAbilityDesc
+ * into D_801E3D84 to get an ability ID, then calls GetAbilityDescription
  * to get the corresponding string. Returns NULL if out of bounds.
  *
  * @param a0 Ability list index.
@@ -89,7 +89,7 @@ s32 func_801E2944(s32 a0) {
     if (a0 >= D_801E3D9C) {
         return 0;
     }
-    return getAbilityDesc(D_801E3D84[a0]);
+    return GetAbilityDescription(D_801E3D84[a0]);
 }
 
 /**
@@ -712,7 +712,7 @@ void *func_801E36AC(void *ctx, void *pkt, s32 col, s32 row, s32 scrollOffset) {
         } else {
             color = 7;
         }
-        pkt = func_801F0FEC(ctx, pkt, x, y, getAbilityName(abilityId), color);
+        pkt = func_801F0FEC(ctx, pkt, x, y, GetAbilityName(abilityId), color);
     }
     return pkt;
 }

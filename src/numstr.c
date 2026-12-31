@@ -405,7 +405,7 @@ static inline u8 *getNameString(s32 code, u8 *buf) {
             buf = g_gameState.angeloName;
             break;
         case 0x50:
-            buf = g_gameState.mainData.party.grieverName;
+            buf = g_gameState.mainData.grieverName;
             break;
         case 0x60:
             buf = g_gameState.bokoName;
@@ -509,8 +509,8 @@ static inline u8 *insertArgString(u8 *dst, s32 code, u8 *buf) {
  *   0x03 + byte — Two-byte name/string reference (type 3: names, locations)
  * 0x04 + byte — Two-byte numeric value format (type 4: the dialogs' message values)
  *   0x05-0x06, 0x08-0x0B + byte — Escape: next byte stored literally
- *   0x0C + byte — Magic spell name lookup via getMagicNamePtr
- *   0x0D + byte — Item name lookup via getItemName
+ *   0x0C + byte — Magic spell name lookup via GetMagicName
+ *   0x0D + byte — Item name lookup via GetItemName
  *   0x0E + byte — Character name table set 0 (idx * 224 + subByte)
  *   0x0F + byte — Character name table set 1 (idx * 224 + subByte)
  *   0x10-0x18   — Direct name lookup via getBattleCharNameWrapper (type 0);
@@ -587,10 +587,10 @@ void decodeMessage(u8 *input, u8 *output, s32 maxLen) {
                 output = insertArgString(output - 1, ch, tmpBuf);
             } else if (ch == 0xC) {
                 ch = *input++;
-                output = appendString(output - 1, getMagicNamePtr(ch - 0x20));
+                output = appendString(output - 1, GetMagicName(ch - 0x20));
             } else if (ch == 0xD) {
                 ch = *input++;
-                output = appendString(output - 1, getItemName(ch - 0x20));
+                output = appendString(output - 1, GetItemName(ch - 0x20));
             } else if (ch == 0xE || ch == 0xF) {
                 ch = (ch - 0xE) * 224;
                 lowCmd = *input++;

@@ -39,7 +39,7 @@ typedef struct {
     /** 0x48 */ u8 charIdx; // Character index into g_gameState.chars.
     /** 0x49 */ u8 unk49;
     /** 0x4A */ u8 pad4A;
-    /** 0x4B */ u8 magicId; // Magic id (input to getMagicNamePtr).
+    /** 0x4B */ u8 magicId; // Magic id (input to GetMagicName).
     /** 0x4C */ u8 pad4C;
     /** 0x4D */ u8 unk4D;
     /** 0x4E */ s8 unk4E;
@@ -122,13 +122,13 @@ static s32 func_801E5880(s32 arg0) {
     s32 i;
 
     for (i = 0; i < GF_COUNT; i++) {
-        if (g_gameState.gfs[i].exists & GF_EXISTS) {
+        if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
             s32 remaining = func_800369CC(i, entries, 0);
             AbilityListEntry *entry;
 
             for (entry = entries; remaining > 0; remaining--, entry++) {
-                if (entry->slotIndex == arg0 && maxLevel < g_battleChars.gfs[i].level) {
-                    maxLevel = g_battleChars.gfs[i].level;
+                if (entry->slotIndex == arg0 && maxLevel < g_partyData.gfs[i].level) {
+                    maxLevel = g_partyData.gfs[i].level;
                 }
             }
         }
@@ -149,11 +149,11 @@ static u8 *func_801E59A0(s32 arg0, func_801E59A0_arg1 *arg1) {
 
     switch (arg0) {
     case 2:
-        return getMagicNamePtr(id);
+        return GetMagicName(id);
     case 0:
     case 1:
     case 3:
-        return getItemName(id);
+        return GetItemName(id);
     case 4:
         return func_80023A54(id);
     default:
@@ -167,12 +167,12 @@ static u8 *func_801E5A1C(s32 arg0, func_801E59A0_arg1 *arg1) {
     switch (arg0) {
     case 0:
     case 2:
-        return getMagicNamePtr(id);
+        return GetMagicName(id);
     case 1:
     case 3:
-        return getItemName(id);
+        return GetItemName(id);
     case 4:
-        return getItemName(id);
+        return GetItemName(id);
     default:
         return NULL;
     }
@@ -635,7 +635,7 @@ static void *func_801E7C9C(void *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     MenuDisplayConfig *config;
 
     y = arg3 + 6;
-    text = getAbilityName(arg4);
+    text = GetAbilityName(arg4);
     width = getFirstLineWidth(text);
     width = 244 - width;
     x = width / 2;
@@ -729,13 +729,13 @@ void *func_801E7EB4(ExtMenuCtx *ctx, void *renderCtx, void *cursorY, s32 x, s32 
         textY = y + 8;
         charEntry = &g_gameState.chars[ctx->charIdx];
         cursorY = func_801F0FEC(renderCtx, cursorY, textX, textY,
-                                getCharName(charEntry->characterId), textAttr);
+                                GetCharacterName(charEntry->characterId), textAttr);
 
         textAttr = 7;
         textX = x + 0x22;
         textY = y + 0x18;
         cursorY = func_801F0FEC(renderCtx, cursorY, textX, textY,
-                                getMagicNamePtr(ctx->magicId), textAttr);
+                                GetMagicName(ctx->magicId), textAttr);
 
         byteVal = D_801E8C10[ctx->charIdx];
         textX = x + 0x88;

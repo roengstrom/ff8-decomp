@@ -282,7 +282,7 @@ static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuI
             y = arg3 + rowOffset;
             arg1 = drawIcon(arg0, arg1, arg4->abilities[i].category, arg2 + 10, y - 2, tint);
             color = DIALOG_COLOR_WHITE;
-            arg1 = func_801F0FEC(arg0, arg1, arg2 + 24, y, getAbilityName(id), color);
+            arg1 = func_801F0FEC(arg0, arg1, arg2 + 24, y, GetAbilityName(id), color);
         }
     }
     cfg->iconType = ICON_ABILITY;
@@ -313,7 +313,7 @@ static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4)
             } else {
                 color = DIALOG_COLOR_WHITE;
             }
-            arg1 = drawDecodedText(arg0, arg1, x, y, getMagicNamePtr(i + 64), color);
+            arg1 = drawDecodedText(arg0, arg1, x, y, GetMagicName(i + 64), color);
         }
     }
     return arg1;
@@ -533,7 +533,7 @@ static void func_801E7A6C(func_801E90D0_arg0 *arg0) {
     characters[CHAR_SQUALL].characterId = CHAR_SQUALL;
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         *battleParty++ = PARTY_SLOT_EMPTY;
-        g_gameState.mainData.party.partyMembers[i] = PARTY_SLOT_EMPTY;
+        g_gameState.mainData.partyMembers[i] = PARTY_SLOT_EMPTY;
     }
     battleParty = g_gameState.battleParty;
     count = 0;
@@ -542,14 +542,14 @@ static void func_801E7A6C(func_801E90D0_arg0 *arg0) {
             character = arg0->unk38[i];
             if (character != PARTY_SLOT_EMPTY) {
                 characters[character].characterId = i + CHAR_LAGUNA;
-                g_gameState.mainData.party.partyMembers[count++] = character;
+                g_gameState.mainData.partyMembers[count++] = character;
                 *battleParty++ = i + CHAR_LAGUNA;
             }
         }
     }
-    first = g_gameState.mainData.party.partyMembers[1];
-    g_gameState.mainData.party.partyMembers[1] = g_gameState.mainData.party.partyMembers[0];
-    g_gameState.mainData.party.partyMembers[0] = first;
+    first = g_gameState.mainData.partyMembers[1];
+    g_gameState.mainData.partyMembers[1] = g_gameState.mainData.partyMembers[0];
+    g_gameState.mainData.partyMembers[0] = first;
     func_80036C74();
 }
 

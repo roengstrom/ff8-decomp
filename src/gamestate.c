@@ -18,7 +18,7 @@ static void func_80036FE0(s32 charIdx);
  * Clears junctioned GFs, commands, abilities, and junction slots for the
  * given character. Temporarily sets the character as party leader to trigger
  * stat recalculation, clears status (preserving bit 7), sets HP from
- * g_battleChars.chars[0].maxHp, then restores the original party slot.
+ * g_partyData.chars[0].maxHp, then restores the original party slot.
  *
  * @param charIndex Character index (clamped to 0-7).
  */
@@ -54,17 +54,17 @@ clamped_done:
         }
     }
 
-    savedSlot = g_gameState.mainData.party.partyMembers[0];
-    g_gameState.mainData.party.partyMembers[0] = charIndex;
+    savedSlot = g_gameState.mainData.partyMembers[0];
+    g_gameState.mainData.partyMembers[0] = charIndex;
     recalcPartyStats();
 
     do {
         chr->statusFlags &= 0x80;
     } while (0);
 
-    chr->currentHp = g_battleChars.chars[0].maxHp;
+    chr->currentHp = g_partyData.chars[0].maxHp;
 
-    g_gameState.mainData.party.partyMembers[0] = savedSlot;
+    g_gameState.mainData.partyMembers[0] = savedSlot;
     recalcPartyStats();
 }
 
@@ -82,28 +82,28 @@ void func_80036C74(void) {
     u8 tmp;
 
     for (i = 0; i < 3; i++) {
-        if (g_gameState.mainData.party.partyMembers[i] == 0xFF) {
+        if (g_gameState.mainData.partyMembers[i] == 0xFF) {
             return;
         }
     }
 
     for (i = 0; i < 3; i++) {
-        if (g_gameState.mainData.party.partyMembers[i] != 0) {
+        if (g_gameState.mainData.partyMembers[i] != 0) {
             first = i;
             break;
         }
     }
 
     for (i = 0; i < 3; i++) {
-        if ((g_gameState.mainData.party.partyMembers[i] != 0) && (first != i)) {
+        if ((g_gameState.mainData.partyMembers[i] != 0) && (first != i)) {
             second = i;
             break;
         }
     }
 
-    tmp = g_gameState.mainData.party.partyMembers[second];
-    g_gameState.mainData.party.partyMembers[second] = g_gameState.mainData.party.partyMembers[first];
-    g_gameState.mainData.party.partyMembers[first] = tmp;
+    tmp = g_gameState.mainData.partyMembers[second];
+    g_gameState.mainData.partyMembers[second] = g_gameState.mainData.partyMembers[first];
+    g_gameState.mainData.partyMembers[first] = tmp;
 }
 
 
@@ -143,7 +143,7 @@ void func_80036D44(s32 mask) {
     g_gameState.chars[0].characterId = 8;
     newSlots[0] = 8;
     for (i = 0; i < 3; i++) {
-        u8 slot = g_gameState.mainData.party.partyMembers[i];
+        u8 slot = g_gameState.mainData.partyMembers[i];
         if (slot == 0xFF) {
             continue;
         }
@@ -158,11 +158,11 @@ void func_80036D44(s32 mask) {
                 newSlots[slotCount] = abilityId;
                 slotCount++;
             } else {
-                g_gameState.mainData.party.partyMembers[i] = 0xFF;
+                g_gameState.mainData.partyMembers[i] = 0xFF;
             }
             abilityId++;
         } else {
-            g_gameState.mainData.party.partyMembers[i] = 0xFF;
+            g_gameState.mainData.partyMembers[i] = 0xFF;
         }
     }
 
@@ -194,9 +194,9 @@ void func_80036D44(s32 mask) {
  * @param charId Character ID for the party leader.
  */
 void setPartyLeader(s32 charId) {
-    g_gameState.mainData.party.partyMembers[0] = charId;
-    g_gameState.mainData.party.partyMembers[1] = 0xFF;
-    g_gameState.mainData.party.partyMembers[2] = 0xFF;
+    g_gameState.mainData.partyMembers[0] = charId;
+    g_gameState.mainData.partyMembers[1] = 0xFF;
+    g_gameState.mainData.partyMembers[2] = 0xFF;
     recalcPartyStats();
 }
 
@@ -218,7 +218,7 @@ u32 func_80036EC0(void) {
     if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
         partyMask = 0;
         for (i = 0; i < 3; i++) {
-            u8 slot = g_gameState.mainData.party.partyMembers[i];
+            u8 slot = g_gameState.mainData.partyMembers[i];
             if (slot != 0xFF) {
                 partyMask |= (1 << slot);
             }
@@ -240,7 +240,7 @@ u32 func_80036EC0(void) {
 /**
  * @brief Build a 16-bit bitmask of GF availability flags.
  *
- * Iterates over 16 GFs, checking the exists flag. Sets the corresponding
+ * Iterates over 16 GFs, checking the unlocked flag. Sets the corresponding
  * bit in the result mask for each available GF.
  *
  * @return Bitmask where bit N is set if GF N is available.
@@ -250,7 +250,7 @@ u16 getGfAvailabilityMask(void) {
     s32 i;
 
     for (i = 0; i < GF_COUNT; i++) {
-        if (g_gameState.gfs[i].exists & 1) {
+        if (g_gameState.gfs[i].unlocked & 1) {
             mask |= (1 << i);
         }
     }
@@ -264,7 +264,7 @@ u16 getGfAvailabilityMask(void) {
  * @param gfIdx GF index (0-15).
  */
 static void copyGfHpToSave(s32 gfIdx) {
-    g_gameState.gfs[gfIdx].hp = g_battleChars.gfs[gfIdx].maxHp;
+    g_gameState.gfs[gfIdx].hp = g_partyData.gfs[gfIdx].maxHp;
 }
 
 
@@ -273,7 +273,7 @@ static void copyGfHpToSave(s32 gfIdx) {
  *        then restore original party slots.
  *
  * Saves the current party, clears it, sets the leader to trigger
- * stat recalculation, then writes g_battleChars.chars[0].maxHp to the character's
+ * stat recalculation, then writes g_partyData.chars[0].maxHp to the character's
  * currentHp and clears all status flags except bit 7. Finally
  * restores the saved party and recalculates stats.
  *
@@ -284,17 +284,17 @@ static void func_80036FE0(s32 charIdx) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        saved[i] = g_gameState.mainData.party.partyMembers[i];
-        g_gameState.mainData.party.partyMembers[i] = 0xFF;
+        saved[i] = g_gameState.mainData.partyMembers[i];
+        g_gameState.mainData.partyMembers[i] = 0xFF;
     }
 
     setPartyLeader(charIdx);
 
-    g_gameState.chars[charIdx].currentHp = g_battleChars.chars[0].maxHp;
+    g_gameState.chars[charIdx].currentHp = g_partyData.chars[0].maxHp;
     g_gameState.chars[charIdx].statusFlags &= 0x80;
 
     for (i = 0; i < 3; i++) {
-        g_gameState.mainData.party.partyMembers[i] = saved[i];
+        g_gameState.mainData.partyMembers[i] = saved[i];
     }
 
     recalcPartyStats();

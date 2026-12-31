@@ -41,7 +41,7 @@ u8 findPartySlot(u8 characterId) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if (g_gameState.mainData.party.partyMembers[i] == characterId) {
+        if (g_gameState.mainData.partyMembers[i] == characterId) {
             return i;
         }
     }
@@ -73,8 +73,8 @@ s32 func_80037C6C(s32 charId) {
     s32 i;
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_gameState.mainData.party.partyMembers[i] != PARTY_SLOT_EMPTY
-            && g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].characterId == id) {
+        if (g_gameState.mainData.partyMembers[i] != PARTY_SLOT_EMPTY
+            && g_gameState.chars[g_gameState.mainData.partyMembers[i]].characterId == id) {
             return (u8)i;
         }
     }
@@ -235,7 +235,7 @@ void func_80038030(u8 *musicBuffer) {
     sndCmdF1();
     sndSetMasterVolume(0x7F);
 
-    if (isBossBattle() == 0) {
+    if (IsBossBattle() == 0) {
         sndPlaySfx(0xA, 0, 0x80, 0x7F);
         sndPlaySfx(0xB, 0, 0x80, 0x7F);
         sndPlaySfx(0xC, 0, 0x80, 0x7F);

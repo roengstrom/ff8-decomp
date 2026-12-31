@@ -58,7 +58,7 @@ typedef struct {
     /* 0x00 */ u8 name[12];              /**< GF name (null-terminated). */
     /* 0x0C */ u32 exp;                  /**< Total experience points. */
     /* 0x10 */ u8 unknown10;             /**< Unknown. */
-    /* 0x11 */ u8 exists;                /**< GF exists/unlocked flag. */
+    /* 0x11 */ u8 unlocked; /**< GF exists/unlocked flag. */
     /* 0x12 */ u16 hp;                   /**< Current HP. */
     /* 0x14 */ s32 completeAbilities[4]; /**< Learned ability flags (128-bit bitfield, accessed as 4 words). */
     /* 0x24 */ u8 aps[24];              /**< AP per ability slot (22 used + 2 unused). */
@@ -72,7 +72,7 @@ typedef struct {
 
 #define GF_COUNT 16
 
-/** @brief GfSaveData.exists bit 0: GF is unlocked/owned. */
+/** @brief GfSaveData.unlocked bit 0: GF is unlocked/owned. */
 #define GF_EXISTS 0x01
 
 /** @brief GF IDs (index into GfSaveData array). */
@@ -172,28 +172,6 @@ enum SealedAbilityFlag {
 #define BTN_SQUARE   7
 #define BTN_SELECT   8
 #define BTN_START    11
-
-/* ======================================================================== */
-/* Misc1 — Party, Gil, Griever Name                                        */
-/* ======================================================================== */
-
-/**
- * @brief Miscellaneous save data block 1 (32 bytes).
- *
- * At g_gameState + 0xAF4 (0x80077E6C).
- * Contains active party members, gil, unlocked weapons, and the Griever name.
- */
-typedef struct {
-    /* 0x00 */ u8 partyMembers[4];     /**< Active party member IDs (slot 3 always 0xFF). */
-    /* 0x04 */ u32 unlockedWeapons;    /**< Bitfield of unlocked weapon upgrades. */
-    /* 0x08 */ u8 grieverName[12];     /**< Player-chosen name for Griever. */
-    /* 0x14 */ u8 gfIndex0;            /**< GF index for character slot 0 (party locked mode). */
-    /* 0x15 */ u8 gfIndex1;            /**< GF index for character slot 1 (party locked mode). */
-    /* 0x16 */ u8 gfIndex2;            /**< GF index for character slot 2 (party locked mode). */
-    /* 0x17 */ u8 trickLearning;       /**< Index (0-7) of Angelo trick currently being learned. */
-    /* 0x18 */ u32 gil;                /**< Current gil. */
-    /* 0x1C */ u32 dreamGil;           /**< Gil held during Laguna dream sequences. */
-} PartyData; /* 0x20 = 32 bytes */
 
 /* ======================================================================== */
 /* Limit Breaks                                                             */
@@ -327,7 +305,7 @@ typedef enum {
 #define GAMESTATE_PERSOS_OFFSET     0x490  /**< CharacterData[8] (1216 bytes). */
 #define GAMESTATE_SHOPS_OFFSET      0x950  /**< ShopData[20] (400 bytes). */
 #define GAMESTATE_CONFIG_OFFSET     0xAE0  /**< GameConfig (20 bytes). */
-#define GAMESTATE_PARTY_DATA_OFFSET 0xAF4  /**< PartyData (32 bytes). */
+#define GAMESTATE_PARTY_DATA_OFFSET 0xAF4  /**< Party members, gil, Griever name (32 bytes). */
 #define GAMESTATE_LIMITB_OFFSET     0xB14  /**< LimitBreakData (16 bytes). */
 #define GAMESTATE_ITEMS_OFFSET      0xB24  /**< ItemData (428 bytes). */
 #define GAMESTATE_MISC2_OFFSET      0xCD0  /**< Battle vars / misc (144 bytes). */
@@ -345,8 +323,16 @@ typedef enum {
  * during tutorial save/restore.
  */
 typedef struct {
-    /* 0x00 */ PartyData     party;                       /**< Party/gil/Griever (32 bytes). */
-    /* 0x20 */ LimitBreakData limitBreaks;                /**< Limit break progress (16 bytes). */
+    /* 0x00 */ u8 partyMembers[4]; /**< Active party member IDs (slot 3 always 0xFF). */
+    /* 0x04 */ u32 unlockedWeapons; /**< Bitfield of unlocked weapon upgrades. */
+    /* 0x08 */ u8 grieverName[12]; /**< Player-chosen name for Griever. */
+    /* 0x14 */ u8 gfIndex0; /**< GF index for character slot 0 (party locked mode). */
+    /* 0x15 */ u8 gfIndex1; /**< GF index for character slot 1 (party locked mode). */
+    /* 0x16 */ u8 gfIndex2; /**< GF index for character slot 2 (party locked mode). */
+    /* 0x17 */ u8 trickLearning; /**< Index (0-7) of Angelo trick currently being learned. */
+    /* 0x18 */ u32 gil; /**< Current gil. */
+    /* 0x1C */ u32 dreamGil; /**< Gil held during Laguna dream sequences. */
+    /* 0x20 */ LimitBreakData limitBreaks;               /**< Limit break progress (16 bytes). */
     /* 0x30 */ u8            battleOrder[32];              /**< Battle item menu ordering. */
     /* 0x50 */ ItemSlot      itemSlots[198];  /**< Item inventory (198 slots). */
     /* 0x1DC */ volatile s32 playTimeSeconds; /**< @c 0xCD0: play time in seconds; @ref VsyncHandler steps it every ~59.8 vsyncs (a second on NTSC). */
@@ -496,7 +482,7 @@ typedef enum {
 } TutorialUnlockFlag;
 
 /* --- Save / GF / chocobo-world state setters --- */
-extern void setGfExists(s32 gfId);
+extern void UnlockGF(s32 gfId);
 extern void SetTutorialUnlockFlag(s32 bitIdx);
 extern void ClearTutorialUnlockFlag(s32 bitIdx);
 extern s32 TestTutorialUnlockFlag(s32 bitIdx);

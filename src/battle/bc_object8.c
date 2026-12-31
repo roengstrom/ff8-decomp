@@ -7,34 +7,34 @@
 u8 func_800B00E8(s32 arg0) {
     switch (arg0) {
         case 0:
-            return getMenuString(0xB)[1];
+            return GetMiscText(0xB)[1];
 
         case 1:
-            return getMenuString(0xB)[2];
+            return GetMiscText(0xB)[2];
             
         case 2:
-            return getMenuString(0xB)[3];
+            return GetMiscText(0xB)[3];
 
         case 3:
-            return getMenuString(0xB)[4];
+            return GetMiscText(0xB)[4];
             
         case 4:
-            return getMenuString(0xB)[5];
+            return GetMiscText(0xB)[5];
 
         case 5:
-            return getMenuString(0xB)[6];
+            return GetMiscText(0xB)[6];
 
         case 6:
-            return getMenuString(0xB)[7];
+            return GetMiscText(0xB)[7];
 
         case 7:
-            return getMenuString(0xB)[8];
+            return GetMiscText(0xB)[8];
 
         case 8:
-            return getMenuString(0xB)[9];
+            return GetMiscText(0xB)[9];
             
         case 9:
-            return getMenuString(0xB)[10];
+            return GetMiscText(0xB)[10];
     }
 }
 

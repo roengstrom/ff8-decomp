@@ -184,7 +184,7 @@ u8 *func_800B57E8(s32 maxCount, s32 abilityId) {
                 ptr++;
                 *ptr += base[0xD38 + memberIdx];
                 charId = func_80037C6C(base[0xD38 + memberIdx]);
-                if (hasJunctionedAbility(charId, abilityId)) {
+                if (IsMagicJunctioned(charId, abilityId)) {
                     ptr += 2;
                     *ptr = 5;
                     ptr++;
@@ -194,8 +194,8 @@ u8 *func_800B57E8(s32 maxCount, s32 abilityId) {
                 break;
             case 6:
                 charId = func_80037C6C(base[0xD38 + memberIdx]) & 0xFF;
-                if (!func_80021108(base[0xAF4 + charId], abilityId)) {
-                    if (g_battleChars.chars[charId].fieldAbilities & FIELD_ABILITY_DRAW) {
+                if (!GetMagicInventoryStatus(base[0xAF4 + charId], abilityId)) {
+                    if (g_partyData.chars[charId].fieldAbilities & FIELD_ABILITY_DRAW) {
                         ptr++;
                         *ptr = 0x27;
                     }
@@ -231,8 +231,8 @@ s32 func_800B5990(void) {
     recalcPartyStats();
 
     for (i = 0; i < 3; i++) {
-        if (g_gameState.mainData.party.partyMembers[i] != 0xFF) {
-            if (g_battleChars.chars[i].fieldAbilities & FIELD_ABILITY_DRAW) {
+        if (g_gameState.mainData.partyMembers[i] != 0xFF) {
+            if (g_partyData.chars[i].fieldAbilities & FIELD_ABILITY_DRAW) {
                 return 1;
             }
         }
@@ -379,7 +379,7 @@ s32 opHandler_DRAWPOINT(Actor *actor) {
             return 1;
         }
 
-        if (g_battleChars.chars[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
+        if (g_partyData.chars[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
             func_800A455C(g_fieldVars->memberSlot[D_800DE4D2]);
             sndPlaySfx(0x43, 0, 0x80, 0x7F);
             actor->field_0x204++;
@@ -397,9 +397,9 @@ s32 opHandler_DRAWPOINT(Actor *actor) {
         break;
 
     case 6:
-        if (g_battleChars.chars[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
+        if (g_partyData.chars[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
             for (i = 0; i < D_800DE4D0; i++) {
-                if (func_800211B4(g_gameState.mainData.party.partyMembers[D_800DE4D3], tableResult & 0x3F)) {
+                if (func_800211B4(g_gameState.mainData.partyMembers[D_800DE4D3], tableResult & 0x3F)) {
                     break;
                 }
             }

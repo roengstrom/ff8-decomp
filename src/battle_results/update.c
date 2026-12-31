@@ -37,7 +37,7 @@ void formatRewardName(s32 id, u8 *buf)
     cond = id & REWARD_CARD;
 
     if (cond) {
-        src = getMenuString(0x6E);
+        src = GetMiscText(0x6E);
 
         while (1) {
             c = *src;
@@ -65,7 +65,7 @@ void formatRewardName(s32 id, u8 *buf)
             if (c == 0) break;
         }
     } else {
-        CopyString(dst, getItemName(id));
+        CopyString(dst, GetItemName(id));
     }
 }
 
@@ -106,10 +106,10 @@ void formatMessage(u8 *msg, u8 *dst, s32 reward, s32 arg3, s32 ability, s32 numb
         buf[0] = 0;
         switch (c) {
         case 0x25:
-            CopyString(p, getAbilityName(ability));
+            CopyString(p, GetAbilityName(ability));
             break;
         case 0x26:
-            CopyString(p, getMagicNamePtr(magic));
+            CopyString(p, GetMagicName(magic));
             break;
         case 0x23:
             formatRewardName(reward, p);
@@ -121,7 +121,7 @@ void formatMessage(u8 *msg, u8 *dst, s32 reward, s32 arg3, s32 ability, s32 numb
                 p++;
             }
             for (q = p; *q != 0; q++) {
-                *q = *q - 1 + getMenuString(0xB)[1];
+                *q = *q - 1 + GetMiscText(0xB)[1];
             }
             break;
         }
@@ -192,11 +192,11 @@ static void stepExpRows(void) {
  * Sets each named row's step (@c expStep) to all the EXP still to add and runs
  * one count-up step (stepExpRows), so level-ups and their popups come out as
  * if counted. Then adds the row's battle EXP (@c unk574 + @c unk57A of
- * g_battleChars) to the party member (func_8002257C) and takes the row's level,
+ * g_partyData) to the party member (func_8002257C) and takes the row's level,
  * current EXP and EXP to the next level from the result, capped at level 100
  * as in stepExpRows.
  * @note @c ch starts as NULL although every use sets it first: with a value
- *       from before the loop, &g_battleChars stays in its own register when
+ *       from before the loop, &g_partyData stays in its own register when
  *       the loop sets up its pointers, as in the binary.
  */
 static void finishExpRows(void) {
@@ -215,8 +215,8 @@ static void finishExpRows(void) {
     stepExpRows();
     for (i = 0; i < 3; i++) {
         if (ctx->names[i] != NULL) {
-            ch = &g_battleChars.chars[i];
-            level = func_8002257C(i, g_battleChars.unk574[i] + g_battleChars.unk57A[i]);
+            ch = &g_partyData.chars[i];
+            level = func_8002257C(i, g_partyData.unk574[i] + g_partyData.unk57A[i]);
             next = evalEntityXpCurve(i, level);
             ctx->level[i] = level;
             exp = ch->currentExp;
@@ -261,7 +261,7 @@ static s32 addRewardCard(s32 id, s32 count) {
 
 
 /**
- * @brief Return a reward's description: the item's (getItemDesc), or NULL for
+ * @brief Return a reward's description: the item's (GetItemDescription), or NULL for
  * a card (@p id has REWARD_CARD set).
  *
  * @param id Reward id: an item, or a card when REWARD_CARD is set.
@@ -269,7 +269,7 @@ static s32 addRewardCard(s32 id, s32 count) {
  */
 u8 *getRewardDesc(s32 id) {
     if (id & REWARD_CARD) return NULL;
-    return getItemDesc(id);
+    return GetItemDescription(id);
 }
 
 
@@ -350,8 +350,8 @@ dispatch:
         *step = 1;
         break;
     case 1:
-        ctx->title = getMenuString(0x17);
-        ctx->prompt = getMenuString(0x16);
+        ctx->title = GetMiscText(0x17);
+        ctx->prompt = GetMiscText(0x16);
         ctx->page = 0;
         *step = 2;
         break;
@@ -430,11 +430,11 @@ dispatch:
         ctx->unk39 = 0;
         ctx->descProgress += 0x100;
         if (ctx->rewardCount != 0 || ctx->gfWindowCount == 0) {
-            ctx->title = getMenuString(0x15);
-            ctx->prompt = getMenuString(0x16);
+            ctx->title = GetMiscText(0x15);
+            ctx->prompt = GetMiscText(0x16);
         } else {
             ctx->title = NULL;
-            ctx->prompt = getMenuString(0x16);
+            ctx->prompt = GetMiscText(0x16);
         }
         if (ctx->descProgress >= 0x1000) {
             ctx->descProgress = 0x1000;
@@ -449,7 +449,7 @@ dispatch:
             if (ctx->unk39 == 0 && ctx->rewardCount == 0) {
                 ctx->messageProgress = 0x200;
                 ctx->unk44 = -1;
-                ctx->message = getMenuString(0x1C);
+                ctx->message = GetMiscText(0x1C);
                 ctx->unk4C = 0;
             }
             ctx->unk39 = 1;
@@ -473,7 +473,7 @@ dispatch:
                 full = addItemToInventory(reward->id, reward->count);
                 func_800370AC(reward->id);
             }
-            ctx->message = getMenuString(full != 0 ? 0x18 : 6);
+            ctx->message = GetMiscText(full != 0 ? 0x18 : 6);
             ctx->unk44 = 0x258;
             ctx->messageReward = reward->id;
             sendSpuCommand(8);
@@ -569,7 +569,7 @@ dispatch:
         goto dispatch;
     case 0x19:
         sendSpuCommand(8);
-        ctx->title = getMenuString(0x6F);
+        ctx->title = GetMiscText(0x6F);
         ctx->page = 2;
         if (ctx->ap == 0) {
             state = 0x1C;
@@ -598,7 +598,7 @@ dispatch:
         state = 0x1C;
         goto dispatch;
     case 0x1C:
-        ctx->prompt = getMenuString(0x16);
+        ctx->prompt = GetMiscText(0x16);
         ctx->page = 3;
         ctx->gfWindowsShown = 0;
         *step = 0x1D;

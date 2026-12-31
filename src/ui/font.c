@@ -53,7 +53,7 @@ void func_8002C130(void) {
 
     glyph = D_8008371C;
     for (i = 0; i < 10; i++, glyph++) {
-        idx = i + getMenuString(11)[1];
+        idx = i + GetMiscText(11)[1];
         idx -= 0x20;
         n = getNibbleValue(idx);
         glyph->width = n;
@@ -70,25 +70,25 @@ void func_8002C130(void) {
         v *= TEXT_GLYPH_SIZE;
         glyph->uv = (n & 0xFF) | ((v & 0xFF) << 8);
     }
-    g_numberFormat.digits[0] = getMenuString(11)[1];
-    g_numberFormat.digits[1] = getMenuString(11)[2];
-    g_numberFormat.digits[2] = getMenuString(11)[3];
-    g_numberFormat.digits[3] = getMenuString(11)[4];
-    g_numberFormat.digits[4] = getMenuString(11)[5];
-    g_numberFormat.digits[5] = getMenuString(11)[6];
-    g_numberFormat.digits[6] = getMenuString(11)[7];
-    g_numberFormat.digits[7] = getMenuString(11)[8];
-    g_numberFormat.digits[8] = getMenuString(11)[9];
-    g_numberFormat.digits[9] = getMenuString(11)[10];
-    g_numberFormat.digits[10] = getMenuString(11)[11];
-    g_numberFormat.digits[11] = getMenuString(11)[12];
-    g_numberFormat.digits[12] = getMenuString(11)[13];
-    g_numberFormat.digits[13] = getMenuString(11)[14];
-    g_numberFormat.digits[14] = getMenuString(11)[15];
-    g_numberFormat.digits[15] = getMenuString(11)[16];
-    g_numberFormat.separator = getMenuString(11)[0x14];
-    g_numberFormat.unk11 = getMenuString(11)[0x11];
-    g_numberFormat.unk12 = getMenuString(11)[0];
+    g_numberFormat.digits[0] = GetMiscText(11)[1];
+    g_numberFormat.digits[1] = GetMiscText(11)[2];
+    g_numberFormat.digits[2] = GetMiscText(11)[3];
+    g_numberFormat.digits[3] = GetMiscText(11)[4];
+    g_numberFormat.digits[4] = GetMiscText(11)[5];
+    g_numberFormat.digits[5] = GetMiscText(11)[6];
+    g_numberFormat.digits[6] = GetMiscText(11)[7];
+    g_numberFormat.digits[7] = GetMiscText(11)[8];
+    g_numberFormat.digits[8] = GetMiscText(11)[9];
+    g_numberFormat.digits[9] = GetMiscText(11)[10];
+    g_numberFormat.digits[10] = GetMiscText(11)[11];
+    g_numberFormat.digits[11] = GetMiscText(11)[12];
+    g_numberFormat.digits[12] = GetMiscText(11)[13];
+    g_numberFormat.digits[13] = GetMiscText(11)[14];
+    g_numberFormat.digits[14] = GetMiscText(11)[15];
+    g_numberFormat.digits[15] = GetMiscText(11)[16];
+    g_numberFormat.separator = GetMiscText(11)[0x14];
+    g_numberFormat.unk11 = GetMiscText(11)[0x11];
+    g_numberFormat.unk12 = GetMiscText(11)[0];
 }
 
 

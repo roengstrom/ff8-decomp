@@ -143,9 +143,9 @@ void updateSeedLevel(void) {
        register higher and the byte-match is lost. */
     i = g_seedSalaryTable[((s16)g_fieldVars->seedExp) / 100];
     salary = g_seedSalaryTable[(s16)g_fieldVars->seedExp / 100];
-    g_gameState.mainData.party.gil += salary * 10;
-    if (g_gameState.mainData.party.gil > 0x5F5E0FEu)
-        g_gameState.mainData.party.gil = 0x5F5E0FF;
+    g_gameState.mainData.gil += salary * 10;
+    if (g_gameState.mainData.gil > 0x5F5E0FEu)
+        g_gameState.mainData.gil = 0x5F5E0FF;
 
     if (!(g_fieldVars->stateFlags & FIELD_STATE_SALARY_DISPLAY_OFF)) {
         if (!(g_fieldVars->stateFlags & FIELD_STATE_MOVIE_PLAYING)) {
@@ -173,10 +173,10 @@ void func_800BD5E0(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (g_gameState.gfs[i].exists & 1) {
+        if (g_gameState.gfs[i].unlocked & 1) {
             u16 hp = g_gameState.gfs[i].hp;
             if (hp != 0) {
-                if (g_gameState.gfs[i].hp < g_battleChars.gfs[i].maxHp) {
+                if (g_gameState.gfs[i].hp < g_partyData.gfs[i].maxHp) {
                     g_gameState.gfs[i].hp++;
                 }
             }
@@ -197,15 +197,15 @@ void func_800BD64C(void) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        u8 charIdx = g_gameState.mainData.party.partyMembers[i];
+        u8 charIdx = g_gameState.mainData.partyMembers[i];
         if (charIdx != 0xFF) {
-            if (g_battleChars.chars[i].fieldAbilities & FIELD_ABILITY_MOVE_HP_UP) {
-                u16 hp = g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].currentHp;
+            if (g_partyData.chars[i].fieldAbilities & FIELD_ABILITY_MOVE_HP_UP) {
+                u16 hp = g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp;
                 if (hp != 0) {
-                    if ((s32)g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].currentHp <
-                        (s32)g_battleChars.chars[i].maxHp) {
-                        g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].currentHp =
-                            g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].currentHp + 1;
+                    if ((s32)g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp <
+                        (s32)g_partyData.chars[i].maxHp) {
+                        g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp =
+                            g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp + 1;
                     }
                 }
             }
@@ -219,7 +219,7 @@ void func_800BD64C(void) {
  * Identical body to @c func_800C49CC in we_object13. When Rinoa
  * (@c CHAR_RINOA = 4) is in the battle party, decrements the
  * learning-points counter for the currently-learning Angelo trick
- * (index at @c mainData.party.trickLearning). When the counter
+ * (index at @c mainData.trickLearning). When the counter
  * reaches 0 and the trick isn't already completed, sets the completed
  * bit and plays the learn SFX (@c 0x83).
  */
@@ -228,7 +228,7 @@ void func_800BD6EC(void) {
 
     for (i = 0; i < 3; i++) {
         if (g_gameState.battleParty[i] == CHAR_RINOA) {
-            u8 idx = g_gameState.mainData.party.trickLearning;
+            u8 idx = g_gameState.mainData.trickLearning;
             if (g_gameState.mainData.limitBreaks.angeloPoints[idx] != 0) {
                 g_gameState.mainData.limitBreaks.angeloPoints[idx]--;
             } else {
@@ -352,8 +352,8 @@ void func_800BD9C4(FieldFrameBuf *frame) {
     if (g_cdReadState.flags & 1) return;
 
     func_800BD804(g_fieldContext.fieldStepDelta);
-    g_fieldVars->gilMirror      = g_gameState.mainData.party.gil;
-    g_fieldVars->dreamGilMirror = g_gameState.mainData.party.dreamGil;
+    g_fieldVars->gilMirror      = g_gameState.mainData.gil;
+    g_fieldVars->dreamGilMirror = g_gameState.mainData.dreamGil;
     g_fieldContext.menuArg = g_fieldVars->menuArgs;
 
     {

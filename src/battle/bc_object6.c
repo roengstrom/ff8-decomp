@@ -96,12 +96,12 @@ void func_800AB6F4(s32 arg0) {
             func_800B02AC(
                 func_800B0248(
                     func_800B0248(
-                        func_800B0248(getMenuString(0x13), *getMenuString(0xB), func_800B04A0(1, &sp18)),
-                        *getMenuString(0xB),
-                        getMagicNamePtr(D_800ED148.actionByte0)
+                        func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(1, &sp18)),
+                        *GetMiscText(0xB),
+                        GetMagicName(D_800ED148.actionByte0)
                     ),
                     7,
-                    getMenuString(0x76)
+                    GetMiscText(0x76)
                 )
             ),
             (g_gameState.config.battleMsgSpeed * 8) + 8,
@@ -116,12 +116,12 @@ void func_800AB6F4(s32 arg0) {
             func_800B02AC(
                 func_800B0248(
                     func_800B0248(
-                        func_800B0248(getMenuString(0x13), *getMenuString(0xB), func_800B04A0(arg0, &sp18)),
-                        *getMenuString(0xB),
-                        getMagicNamePtr(D_800ED148.actionByte0)
+                        func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(arg0, &sp18)),
+                        *GetMiscText(0xB),
+                        GetMagicName(D_800ED148.actionByte0)
                     ),
                     7,
-                    getMenuString(8)
+                    GetMiscText(8)
                 )
             ),
             (g_gameState.config.battleMsgSpeed * 8) + 8,
@@ -136,10 +136,10 @@ void func_800AB844(s32 arg0) {
     s32 temp_s1;
     s32 temp_s1_2;
 
-    temp_s1 = func_800B0248(getBattleCharName(arg0), 7, getMenuString(0x1B));
-    temp_s1_2 = func_800B0248(temp_s1, *getMenuString(0xB), getMagicNamePtr(D_800ED148.actionByte0));
+    temp_s1 = func_800B0248(GetPartyMemberName(arg0), 7, GetMiscText(0x1B));
+    temp_s1_2 = func_800B0248(temp_s1, *GetMiscText(0xB), GetMagicName(D_800ED148.actionByte0));
 
-    func_8009AF3C(func_800B02AC(func_800B0248(temp_s1_2, *getMenuString(0xB), getMenuString(117))), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
+    func_8009AF3C(func_800B02AC(func_800B0248(temp_s1_2, *GetMiscText(0xB), GetMiscText(117))), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
 }
 
 s32 func_800AB914(s32 arg0, s32 arg1) {
@@ -276,18 +276,18 @@ void func_800AD5D4(s32 partySlot, u8* arg1) {
     
     if ((arg1 != 0) && (partySlot < 3)) {
         for (i = 0; i < 16; i++) {
-            if (g_gameState.gfs[i].exists & 1) {
-                g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]].gfCompatibility[i] = 
-                    g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]].gfCompatibility[i] + arg1[i] - 100;
+            if (g_gameState.gfs[i].unlocked & 1) {
+                g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]].gfCompatibility[i] =
+                    g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]].gfCompatibility[i] + arg1[i] - 100;
     
                 
-                if (g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]].gfCompatibility[i] > 6000) {
-                    g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]].gfCompatibility[i] = 6000;
+                if (g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]].gfCompatibility[i] > 6000) {
+                    g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]].gfCompatibility[i] = 6000;
                 }
                 
                 
-                if (g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]].gfCompatibility[i] < 1000) {
-                    g_gameState.chars[g_gameState.mainData.party.partyMembers[partySlot]].gfCompatibility[i] = 1000;
+                if (g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]].gfCompatibility[i] < 1000) {
+                    g_gameState.chars[g_gameState.mainData.partyMembers[partySlot]].gfCompatibility[i] = 1000;
                 }
             }
         }
@@ -605,11 +605,11 @@ s32 func_800ADF08(s32 arg0, s32 arg1) {
                 D_800ED148.unk12F0++;
                 
                 if (!(D_800ED148.entities[temp_s0->link.fwd].flags & 0x02000000) && (D_800EE4C0.unk1 == 2) && (D_800ED148.unk12F4 == 0)) {
-                    if ((g_battleChars.chars[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX2_1) && (result == 2)) {
+                    if ((g_partyData.chars[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX2_1) && (result == 2)) {
                         var_s4 = 1;
                     } 
                         
-                    else if ((g_battleChars.chars[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX3_1) && (result == 3)) {
+                    else if ((g_partyData.chars[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX3_1) && (result == 3)) {
                         var_s4 = 1;
                     }
                         
@@ -808,12 +808,12 @@ s32 func_800AE64C(void) {
 /**
  * @brief Store two display values from func_800AE5D8 and func_800AE64C.
  *
- * Calls func_800AE5D8, stores result to g_battleChars[0x570] as u16,
- * then calls func_800AE64C, stores result to g_battleChars[0x572].
+ * Calls func_800AE5D8, stores result to g_partyData[0x570] as u16,
+ * then calls func_800AE64C, stores result to g_partyData[0x572].
  */
 void func_800AE6C0(void) {
-    g_battleChars.unk570 = func_800AE5D8();
-    g_battleChars.unk572 = func_800AE64C();
+    g_partyData.unk570 = func_800AE5D8();
+    g_partyData.unk572 = func_800AE64C();
 }
 
 /**
@@ -996,7 +996,7 @@ void func_800AEA0C(void) {
  *
  * Sets D_800EE446 to 1, calls func_8009B134(0x70, 0x80, 0) to
  * allocate a message entry, then func_8009AE08(0xA) to set mode.
- * If a0 is not -1, calls getMenuString to look up the character,
+ * If a0 is not -1, calls GetMiscText to look up the character,
  * then func_8009AF3C with animation parameters derived from
  * @c GameConfig.battleMsgSpeed and a stack argument of 0x56.
  *
@@ -1008,7 +1008,7 @@ void func_800AEACC(s32 arg0) {
     func_8009AE08(10);
     
     if (arg0 != -1) {
-        func_8009AF3C(getMenuString(arg0), g_gameState.config.battleMsgSpeed * 8 + 8, 3, 128, 86);
+        func_8009AF3C(GetMiscText(arg0), g_gameState.config.battleMsgSpeed * 8 + 8, 3, 128, 86);
     }
 }
 
@@ -1156,7 +1156,7 @@ s32 func_800AEEAC(void) {
     s32 result;
     
     result = func_8009B15C();
-    if (g_battleChars.abilityFlags & 2) {
+    if (g_partyData.abilityFlags & 2) {
         if (result < 128) return 0;
         if (result < 242) return 1;
         if (result < 261) return 2;
@@ -1183,8 +1183,8 @@ void func_800AEF34(s32 arg0) {
 
     if ((temp_s1->unk14D >= func_8009B15C()) && (D_800ED148.unk12FA < 24)) {
         result = func_800AEEAC();
-        g_battleChars.unk5E0[D_800ED148.unk12FA].unk0   = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk0;
-        g_battleChars.unk5E0[D_800ED148.unk12FA++].unk1 = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk1;
+        g_partyData.unk5E0[D_800ED148.unk12FA].unk0   = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk0;
+        g_partyData.unk5E0[D_800ED148.unk12FA++].unk1 = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk1;
     } 
 }
 
@@ -1201,7 +1201,7 @@ void func_800AF068(s32 arg0) {
     
     if (var_s0 >= func_8009B15C()) {
         if ((D_800ED148.unk1316 < 8) && (temp_s1->unkF8 != 255)) {
-            g_battleChars.unk610[D_800ED148.unk1316++] = temp_s1->unkF8;
+            g_partyData.unk610[D_800ED148.unk1316++] = temp_s1->unkF8;
         }
     }
 }

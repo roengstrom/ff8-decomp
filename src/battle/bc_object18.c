@@ -116,10 +116,10 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D33F8);
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D365C);
 
 /**
- * @brief Clamp a0 and call getMenuString with offset.
+ * @brief Clamp a0 and call GetMiscText with offset.
  *
  * If a0 >= 0x20, subtracts 0x10 to wrap it back. Then calls
- * getMenuString with the adjusted value plus 0x39.
+ * GetMiscText with the adjusted value plus 0x39.
  *
  * @param a0 Input index, clamped if >= 0x20.
  */
@@ -127,7 +127,7 @@ void func_800D3708(s32 a0) {
     if (a0 >= 0x20) {
         a0 -= 0x10;
     }
-    getMenuString(a0 + 0x39);
+    GetMiscText(a0 + 0x39);
 }
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D3734);
@@ -603,13 +603,13 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D69BC);
 /**
  * @brief Get pointer to entity data at given index.
  *
- * returns a pointer to g_battleChars.chars[index].gfArgs.
+ * returns a pointer to g_partyData.chars[index].gfArgs.
  *
  * @param index Entity index.
  * @return Pointer to entity data.
  */
 BattleCommandArgument* func_800D6AC8(s32 index) {
-    return g_battleChars.chars[index].gfArgs;
+    return g_partyData.chars[index].gfArgs;
 }
 
 /**

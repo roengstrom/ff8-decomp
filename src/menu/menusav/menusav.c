@@ -690,25 +690,25 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
     // Fill in the summary that the save list shows. The leader is the first filled party slot.
     leader = 0;
     for (i = 0; i < 3; i++) {
-        if (save->state.mainData.party.partyMembers[i] != 0xFF) {
+        if (save->state.mainData.partyMembers[i] != 0xFF) {
             leader = i;
             break;
         }
     }
-    save->state.leaderLevel = g_battleChars.chars[leader].currentLevel;
+    save->state.leaderLevel = g_partyData.chars[leader].currentLevel;
     for (i = 0; i < 3; i++) {
-        id = save->state.mainData.party.partyMembers[i];
+        id = save->state.mainData.partyMembers[i];
         if (id != 0xFF) {
             id = save->state.chars[id].characterId;
         }
         save->state.partyCharacterIds[i] = id;
     }
-    save->state.leaderHp = g_battleChars.chars[leader].currentHp;
-    save->state.leaderMaxHp = g_battleChars.chars[leader].maxHp;
+    save->state.leaderHp = g_partyData.chars[leader].currentHp;
+    save->state.leaderMaxHp = g_partyData.chars[leader].maxHp;
     if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
-        save->state.gil = save->state.mainData.party.dreamGil;
+        save->state.gil = save->state.mainData.dreamGil;
     } else {
-        save->state.gil = save->state.mainData.party.gil;
+        save->state.gil = save->state.mainData.gil;
     }
     save->state.playTimeSeconds = save->state.mainData.playTimeSeconds;
     save->state.saveSequence = ++g_highestSaveSequence;
@@ -834,11 +834,11 @@ static void InitNewGameNamesAndParty(void) {
     CopyString(g_gameState.rinoaName, GetSaveMenuLabel(SAVE_TEXT_RINOA));
     CopyString(g_gameState.angeloName, GetSaveMenuLabel(SAVE_TEXT_ANGELO));
     CopyString(g_gameState.bokoName, GetSaveMenuLabel(SAVE_TEXT_BOKO));
-    CopyString(g_gameState.mainData.party.grieverName, GetSaveMenuLabel(SAVE_TEXT_GRIEVER));
+    CopyString(g_gameState.mainData.grieverName, GetSaveMenuLabel(SAVE_TEXT_GRIEVER));
     for (i = 0; i < 3; i++) {
-        id = g_gameState.mainData.party.partyMembers[i];
+        id = g_gameState.mainData.partyMembers[i];
         if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
-            g_gameState.mainData.party.partyMembers[i] = PARTY_SLOT_EMPTY;
+            g_gameState.mainData.partyMembers[i] = PARTY_SLOT_EMPTY;
         }
         id = g_gameState.battleParty[i];
         if (id != PARTY_SLOT_EMPTY && !(g_gameState.chars[id].exists & CHAR_FLAG_PRESENT)) {
@@ -2345,7 +2345,7 @@ static void *SaveFileDrawDisc(void *ot, void *prim, s32 x, s32 y, s32 slot) {
     tx = x + 196;
     prim = drawIcon(ot, prim, ICON_DISC, tx, y + 19, g_menuTint[MENU_TINT_NORMAL]);
     tx = x + 228;
-    buf[0] = getMenuString(0xB)[2] + data->disc;
+    buf[0] = GetMiscText(0xB)[2] + data->disc;
     buf[1] = 0;
     return func_8002C56C(ot, prim, tx, y + 19, buf, DIALOG_COLOR_WHITE);
 }
@@ -2359,7 +2359,7 @@ static void *SaveFileDrawLevel(void *ot, SPRT *prim, s32 x, s32 y, s32 slot) {
     data = GetSaveBlockHeader(slot);
     tx = x + 136;
     ty = y + 17;
-    getMenuString(0xB);
+    GetMiscText(0xB);
     color = DIALOG_COLOR_WHITE;
     prim = func_801F0FEC(ot, prim, tx, ty, GetMenuLabel(0x12), color);
     tx = x + 176;
@@ -2476,7 +2476,7 @@ static void *SaveFileDrawPartyLeaderName(void *ot, void *prim, s32 x, s32 y, s32
         } else if (id == CHAR_RINOA) {
             name = data->rinoaName;
         } else {
-            name = getCharName(id);
+            name = GetCharacterName(id);
         }
         prim = func_801F0FEC(ot, prim, tx, ty, name, DIALOG_COLOR_WHITE);
     }
@@ -2952,8 +2952,8 @@ void OpenTitleMenu(s32 a0) {
 }
 
 static void ClearGameState(void) {
-    // division by 16 because memzero16 reset chunks of 16 bytes, so this clears the entire gamestate
-    memzero16((s32 *)&g_gameState, sizeof(GameState) / 16);
+    // division by 16 because Zero16ByteBlocks reset chunks of 16 bytes, so this clears the entire gamestate
+    Zero16ByteBlocks((s32 *)&g_gameState, sizeof(GameState) / 16);
 }
 
 static void ResetTripleTriadDataWrapper(void) {
@@ -3009,7 +3009,7 @@ static MemoryCardStatus GetPocketStationCardStatus(s32 cardStatus) {
 static s32 CalculateChocoboWorldPairingId(void) {
     s32 result;
 
-    result = g_gameState.mainData.playTimeSeconds ^ g_gameState.mainData.party.gil ^ (g_gameState.mainData.battlesWon << 16);
+    result = g_gameState.mainData.playTimeSeconds ^ g_gameState.mainData.gil ^ (g_gameState.mainData.battlesWon << 16);
     return result ^ GetPocketStationSerialNumber();
 }
 
@@ -4560,7 +4560,7 @@ static void *DrawChocoboWorldReceivedItemRow(void *ot, void *prim, s32 page, s32
     offsetY = rowInPage * 13 + 9;
     rowY = cfg->windowBackgroundRect.y + offsetY;
     prim = drawIcon(ot, prim, func_801F6B28(id) + 223, rowX, rowY - 2, g_menuTint[MENU_TINT_NORMAL]);
-    prim = func_801F0FEC(ot, prim, rowX + 13, rowY, getItemName(id), color);
+    prim = func_801F0FEC(ot, prim, rowX + 13, rowY, GetItemName(id), color);
     countX = rowX + 145;
     return drawNumberMenuTint(ot, prim, (rowY << 16) | (countX & 0xFFFF), count, color);
 }

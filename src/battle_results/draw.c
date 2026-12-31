@@ -688,13 +688,13 @@ static DR_AREA *drawExpRow(P_TAG *ot, DR_AREA *prim, s32 idx, s32 x, s32 y, s32 
     s32 col;
     u8 *str;
 
-    digit = getMenuString(0xB)[1];
-    blank = getMenuString(0xB)[0];
+    digit = GetMiscText(0xB)[1];
+    blank = GetMiscText(0xB)[0];
     if (ctx->names[idx] != NULL) {
         if (ctx->levelUpTimer[idx] != 0) {
             prim = resetDrawArea(ot, prim);
             col = 7;
-            prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, x + 0x5D, y + 8, getMenuString(0x30), col);
+            prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, x + 0x5D, y + 8, GetMiscText(0x30), col);
             ctx->rect.x = x + 0x53;
             ctx->rect.w = ctx->levelUpWidth;
             ctx->rect.y = y + 4;
@@ -706,7 +706,7 @@ static DR_AREA *drawExpRow(P_TAG *ot, DR_AREA *prim, s32 idx, s32 x, s32 y, s32 
         if (popup != 0 && popup < 0x41) {
             prim = resetDrawArea(ot, prim);
             col = 7;
-            str = getMenuString(0x31);
+            str = GetMiscText(0x31);
             tx = (0x194 - ctx->noExpWidth) / 2;
             prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, y + 8, str, col);
             ctx->rect.x = tx - 10;
@@ -722,13 +722,13 @@ static DR_AREA *drawExpRow(P_TAG *ot, DR_AREA *prim, s32 idx, s32 x, s32 y, s32 
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, ctx->names[idx], col);
         col = 7;
         tx = x + 0xA6;
-        str = getMenuString(0x1D);
+        str = GetMiscText(0x1D);
         ty = y + 5;
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, str, col);
-        str = getMenuString(0x1E);
+        str = GetMiscText(0x1E);
         ty = y + 0x14;
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, str, col);
-        str = getMenuString(0x1F);
+        str = GetMiscText(0x1F);
         ty = y + 0x23;
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, str, col);
         tx = x + 0xE3;
@@ -814,12 +814,12 @@ static DR_AREA *drawGfLevelUpWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     s32 w;
     s32 x;
 
-    sep[0] = getMenuString(0xB)[0];
+    sep[0] = GetMiscText(0xB)[0];
     sep[1] = 0;
-    CopyString(text, getMenuString(0x79));
-    AppendString(text, getMagicNamePtr(gf + 0x40));
+    CopyString(text, GetMiscText(0x79));
+    AppendString(text, GetMagicName(gf + 0x40));
     AppendString(text, sep);
-    AppendString(text, getMenuString(0x30));
+    AppendString(text, GetMiscText(0x30));
     w = getFirstLineWidth(text);
     x = (0x170 - w) / 2;
     prim = drawDecodedText(ot, prim, x + 8, y + 7, text, 7);
@@ -872,10 +872,10 @@ static DR_AREA *drawGfLearnedWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     s32 nameIndent;
     s32 col = 7;
 
-    label = getMenuString(0x7F);
-    name = getAbilityName(ability);
+    label = GetMiscText(0x7F);
+    name = GetAbilityName(ability);
     CopyString(nameBuf, name);
-    AppendString(nameBuf, getMenuString(0x7E));
+    AppendString(nameBuf, GetMiscText(0x7E));
     name = nameBuf;
     labelW = getFirstLineWidth(label);
     if (ability < 20) {
@@ -893,8 +893,8 @@ static DR_AREA *drawGfLearnedWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     } else {
         icon = ICON_ABILITY_JUNCTION + 6;
     }
-    CopyString(text, getMenuString(0x79));
-    AppendString(text, getMagicNamePtr(gf + 0x40));
+    CopyString(text, GetMiscText(0x79));
+    AppendString(text, GetMagicName(gf + 0x40));
     textW = getFirstLineWidth(text);
     nameW = getFirstLineWidth(name);
     nameW += 0x10;
@@ -946,7 +946,7 @@ static DR_AREA *drawGfApWindow(P_TAG *ot, DR_AREA *prim, s32 t, s32 color, s32 a
     s32 y;
     DR_AREA *p;
 
-    formatMessage(getMenuString(0x6D), ctx->text[3], 0, 0, 0, ap, 0);
+    formatMessage(GetMiscText(0x6D), ctx->text[3], 0, 0, 0, ap, 0);
     size = getTextSize(ctx->text[3]);
     h = size >> 16;
     w = size & 0xFFFF;

@@ -487,13 +487,13 @@ static void InitTestParty(void) {
     for (i = 0; i < CHARACTER_COUNT; i++) {
         g_gameState.chars[i].exists |= CHAR_FLAG_PRESENT | CHAR_FLAG_UNK08;
     }
-    g_gameState.mainData.party.partyMembers[0] = CHAR_SQUALL;
-    g_gameState.mainData.party.partyMembers[1] = CHAR_ZELL;
-    g_gameState.mainData.party.partyMembers[2] = CHAR_IRVINE;
-    g_gameState.mainData.party.partyMembers[3] = PARTY_SLOT_EMPTY;
-    g_gameState.gfs[0].exists |= GF_EXISTS;
-    g_gameState.gfs[1].exists |= GF_EXISTS;
-    g_gameState.gfs[2].exists |= GF_EXISTS;
+    g_gameState.mainData.partyMembers[0] = CHAR_SQUALL;
+    g_gameState.mainData.partyMembers[1] = CHAR_ZELL;
+    g_gameState.mainData.partyMembers[2] = CHAR_IRVINE;
+    g_gameState.mainData.partyMembers[3] = PARTY_SLOT_EMPTY;
+    g_gameState.gfs[0].unlocked |= GF_EXISTS;
+    g_gameState.gfs[1].unlocked |= GF_EXISTS;
+    g_gameState.gfs[2].unlocked |= GF_EXISTS;
     id = 1;
     for (i = 0; i < ITEM_SLOT_COUNT; i++) {
         g_gameState.mainData.itemSlots[i].id = id++;
@@ -517,7 +517,7 @@ static void InitTestPartyMaxed(void) {
     g_gameState.chars[CHAR_RINOA].weaponId = WEAPON_SHOOTING_STAR;
     g_gameState.chars[CHAR_SELPHIE].weaponId = WEAPON_STRANGE_VISION;
     for (i = 0; i < GF_COUNT; i++) {
-        g_gameState.gfs[i].exists |= GF_EXISTS;
+        g_gameState.gfs[i].unlocked |= GF_EXISTS;
     }
     for (i = 0; i < GF_COUNT; i++) {
         g_gameState.gfs[i].completeAbilities[0] = -2;
@@ -525,10 +525,10 @@ static void InitTestPartyMaxed(void) {
         g_gameState.gfs[i].completeAbilities[2] = -1;
         g_gameState.gfs[i].completeAbilities[3] = 0x3FFFFFF;
     }
-    g_gameState.mainData.party.partyMembers[0] = CHAR_ZELL;
-    g_gameState.mainData.party.partyMembers[1] = CHAR_SQUALL;
-    g_gameState.mainData.party.partyMembers[2] = CHAR_SELPHIE;
-    g_gameState.mainData.party.partyMembers[3] = PARTY_SLOT_EMPTY;
+    g_gameState.mainData.partyMembers[0] = CHAR_ZELL;
+    g_gameState.mainData.partyMembers[1] = CHAR_SQUALL;
+    g_gameState.mainData.partyMembers[2] = CHAR_SELPHIE;
+    g_gameState.mainData.partyMembers[3] = PARTY_SLOT_EMPTY;
     g_gameState.mainData.limitBreaks.quistisLimits = 0xFFFF;
     chocobo->bokoLevel = 10;
     chocobo->bokoAttack = 3;

@@ -480,10 +480,10 @@ static s32 func_801E6018(u8 *arg0, u8 *arg1, TextMarker *arg2) {
                                 ch -= 48;
                                 value = g_gameState.gfs[ch].kos;
                             }
-                            intToDecString(value, buf, getMenuString(11)[1]);
-                            replaceLeadingZeros(buf, 9, getMenuString(11)[1], getMenuString(11)[0]);
+                            intToDecString(value, buf, GetMiscText(11)[1]);
+                            replaceLeadingZeros(buf, 9, GetMiscText(11)[1], GetMiscText(11)[0]);
                             p = buf;
-                            while (*p == getMenuString(11)[0]) {
+                            while (*p == GetMiscText(11)[0]) {
                                 p++;
                             }
                             while (*p != 0) {

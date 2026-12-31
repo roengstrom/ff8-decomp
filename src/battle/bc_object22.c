@@ -34,19 +34,19 @@ void func_800E06D8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 /**
- * @brief Call getMenuString with a0 + 2.
+ * @brief Call GetMiscText with a0 + 2.
  *
  * @param a0 Base value; 2 is added before passing.
  */
 void func_800E071C(s32 a0) {
-    getMenuString(a0 + 2);
+    GetMiscText(a0 + 2);
 }
 
 /**
- * @brief Wrapper for getMenuString.
+ * @brief Wrapper for GetMiscText.
  */
 void func_800E073C(void) {
-    getMenuString();
+    GetMiscText();
 }
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object22", func_800E075C);

@@ -398,7 +398,7 @@ static void *func_801E8978(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 avail
             if (listedCharacters & mask) {
                 color = DIALOG_COLOR_WHITE;
             }
-            charName = getCharName(g_gameState.chars[i].characterId);
+            charName = GetCharacterName(g_gameState.chars[i].characterId);
             arg1 = func_801F0FEC(arg0, arg1, x, y, charName, color);
             y += 13;
         }
@@ -519,7 +519,7 @@ static void *func_801E8BD8(JunkShopMenuState *s, void *arg1, void *arg2, s32 arg
                 if (weaponId & 0x80) {
                     color = DIALOG_COLOR_WHITE;
                 }
-                arg2 = func_801F0FEC(arg1, arg2, x, y, getWeaponName(weaponId % 64), color);
+                arg2 = func_801F0FEC(arg1, arg2, x, y, GetWeaponName(weaponId % 64), color);
                 x = arg3 + 189;
                 price = func_801E7E1C(weaponId % 64) * s->priceMultiplier / 1000;
                 arg2 = drawNumberMenuTint(arg1, arg2, (y << 0x10) | (x & 0xFFFF), price, color);
@@ -582,13 +582,13 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
         quantity = *itemsPtr++;
 
         if (itemId) {
-            text = getItemName(itemId);
+            text = GetItemName(itemId);
             a2 = func_801F0FEC(a1, a2, x, y, text, DIALOG_COLOR_WHITE);
 
             text = GetMenuLabel(50);
 
-            intToDecStringShort(quantity, numStr, getMenuString(11)[1]);
-            replaceLeadingZeros(numStr, 4, getMenuString(11)[1], getMenuString(11)[0]);
+            intToDecStringShort(quantity, numStr, GetMiscText(11)[1]);
+            replaceLeadingZeros(numStr, 4, GetMiscText(11)[1], GetMiscText(11)[0]);
 
             y2 = y + 13;
             y += 23;
@@ -596,8 +596,8 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
             CopyString(buffer, numStr + 2);
             AppendString(buffer, text);
 
-            intToDecStringShort(D_801EB088[itemId], numStr, getMenuString(11)[1]);
-            replaceLeadingZeros(numStr, 4, getMenuString(11)[1], getMenuString(11)[0]);
+            intToDecStringShort(D_801EB088[itemId], numStr, GetMiscText(11)[1]);
+            replaceLeadingZeros(numStr, 4, GetMiscText(11)[1], GetMiscText(11)[0]);
 
             AppendString(buffer, numStr + 2);
 
@@ -749,7 +749,7 @@ static void *func_801E90F8(JunkShopMenuState *s, void *arg1, void *arg2, s32 arg
     y2 = arg4 + 23;
     arg2 = func_8002C56C(arg1, arg2, x, y2, text, color);
 
-    text = getWeaponName(oldWeaponId);
+    text = GetWeaponName(oldWeaponId);
     x = arg3 + 12;
     y = arg4 + 7;
     arg2 = func_801F0FEC(arg1, arg2, x, y, text, color);

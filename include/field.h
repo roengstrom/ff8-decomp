@@ -234,8 +234,8 @@ typedef struct {
     /* 0x2C */ u16 charKos[8];          /**< Snapshot of @c chars[i].kos. */
     /* 0x3C */ u8 pad3C[0x08];
     /* 0x44 */ s32 killSum;             /**< Sum of @c chars[i].kills across all 8 characters. */
-    /* 0x48 */ s32 gilMirror;           /**< Mirror of @c g_gameState.mainData.party.gil, kept in sync by fe_object6. */
-    /* 0x4C */ s32 dreamGilMirror;      /**< Mirror of @c g_gameState.mainData.party.dreamGil. */
+    /* 0x48 */ s32 gilMirror;           /**< Mirror of @c g_gameState.mainData.gil, kept in sync by fe_object6. */
+    /* 0x4C */ s32 dreamGilMirror;      /**< Mirror of @c g_gameState.mainData.dreamGil. */
     /* 0x50 */ s32 currentMovieFrame;
     /* 0x54 */ u16 field54;
     /* 0x56 */ u8 field56;              /**< Copy of @c g_worldTransfer.vehicle. */

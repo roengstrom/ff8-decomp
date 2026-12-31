@@ -98,17 +98,17 @@ s32 func_801E586C(s32 index) {
 }
 
 /**
- * @brief Wrapper that calls getMagicNamePtr with @p a0 offset by 0x33.
+ * @brief Wrapper that calls GetMagicName with @p a0 offset by 0x33.
  */
 void func_801E5890(s32 a0) {
-    getMagicNamePtr(a0 + 0x33);
+    GetMagicName(a0 + 0x33);
 }
 
 /**
- * @brief Wrapper that calls getSpellDesc with @p a0 offset by 0x33.
+ * @brief Wrapper that calls GetMagicDescription with @p a0 offset by 0x33.
  */
 void func_801E58B0(s32 a0) {
-    getSpellDesc(a0 + 0x33);
+    GetMagicDescription(a0 + 0x33);
 }
 
 /** @brief Look up string @p a0 in menu text category 7. */
@@ -218,7 +218,7 @@ static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
         if (D_801E9EE4.atkElements & (1 << i)) {
             arg1 = drawIcon(arg0, arg1, entry->statusId, arg2 + 10, arg3 + 14, g_menuTint[MENU_TINT_NORMAL]);
             intToDecStringShort(D_801E9EE4.atkElementPercent, text, digitBase);
-            replaceLeadingZeros(&text[2], 2, digitBase, *getMenuString(11));
+            replaceLeadingZeros(&text[2], 2, digitBase, *GetMiscText(11));
             arg1 = func_8002C56C(arg0, arg1, arg2 + 90, arg3 + 18, &text[2], DIALOG_COLOR_WHITE);
             arg1 = func_8002C56C(arg0, arg1, arg2 + 114, arg3 + 19, suffix, DIALOG_COLOR_WHITE);
             drawn = 1;
@@ -304,7 +304,7 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
             drawn++;
             yPos += 4;
             intToDecStringShort(D_801E9EE4.atkStatusHitChance - 100, strBuf, digitBase);
-            replaceLeadingZeros(strBuf2, 2, digitBase, *getMenuString(0xB));
+            replaceLeadingZeros(strBuf2, 2, digitBase, *GetMiscText(0xB));
             ot = func_8002C56C(displayList, ot, x + 0x5A, yPos, strBuf2, 7);
             ot = func_8002C56C(displayList, ot, x + 0x72, yPos + 1, bgBuf, 7);
             yStep += 0xE;

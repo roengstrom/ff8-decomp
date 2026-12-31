@@ -61,16 +61,16 @@ static void *func_801EBD40(MagicMenuCtx *arg0, u32 *arg1, u8 *arg2, s32 arg3, s3
  *
  * Copies bytes from @p src to @p dst, expanding two escape sequences:
  * - `0x0A 0x26`: substitutes a numeric value derived from @p spellId via
- *   getMagicNamePtr, converted to a string by CopyString.
+ *   GetMagicName, converted to a string by CopyString.
  * - `0x0A 0x27`: substitutes the name of the character identified by
- *   g_gameState.chars[@p charIdx].characterId, looked up via getCharName
+ *   g_gameState.chars[@p charIdx].characterId, looked up via GetCharacterName
  *   and converted to a string by CopyString.
  * Unrecognized escape sequences are silently skipped.
  * The output string is null-terminated.
  *
  * @param src     Source string to format (null-terminated, may contain escape sequences).
  * @param dst     Destination buffer to write the formatted string.
- * @param spellId Magic spell ID passed to getMagicNamePtr for the 0x26 substitution.
+ * @param spellId Magic spell ID passed to GetMagicName for the 0x26 substitution.
  * @param charIdx Character index for the 0x27 name substitution.
  */
 void menumgc_formatSpellCharName(u8 *src, u8 *dst, s32 spellId, s32 charIdx) {
@@ -95,13 +95,13 @@ escape:
             goto copy_check;
 esc26:
             {
-                u8 *val = getMagicNamePtr(spellId);
+                u8 *val = GetMagicName(spellId);
                 CopyString(local_buf, val);
                 goto copy_check;
             }
 esc27:
             {
-                u8 *val = getCharName(g_gameState.chars[charIdx].characterId);
+                u8 *val = GetCharacterName(g_gameState.chars[charIdx].characterId);
                 CopyString(local_buf, val);
             }
 copy_check:
@@ -850,7 +850,7 @@ static u8 *func_801E6F54(s32 charIdx, s32 slot, s32 page) {
     id = g_gameState.chars[charIdx].magic[slot].magicId;
     text = NULL;
     if (quantity && id != MAGIC_NONE) {
-        text = getSpellDesc(id);
+        text = GetMagicDescription(id);
     }
     return text;
 }
@@ -2250,7 +2250,7 @@ dispatch:
         ctx->drawMode = 5;
         ctx->upperSlot = ctx->slotCursor[ctx->charIdx];
         ctx->lowerSlot = ctx->upperSlot;
-        ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->upperSlot));
+        ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->upperSlot));
         ctx->rearrangeSlide = 0x1000;
         ctx->upperPageSlide = 0;
         ctx->lowerPageSlide = 0;
@@ -2272,7 +2272,7 @@ dispatch:
     case 0x4D:
         ctx->upperSlot = 0;
         ctx->lowerSlot = 0;
-        ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->upperSlot));
+        ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->upperSlot));
         ctx->upperPage = ctx->upperSlot / 4;
         ctx->lowerPage = ctx->lowerSlot / 4;
         *statePtr = 0x4E;
@@ -2327,7 +2327,7 @@ dispatch:
                 goto dispatch;
             }
         }
-        ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->upperSlot));
+        ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->upperSlot));
         if (inputNew & PADRup) {
             sendSpuCommand(3);
             *statePtr = 0x5B;
@@ -2375,7 +2375,7 @@ dispatch:
             ctx->upperSlot = page * 4 + slot;
             ctx->upperPage = page;
             ctx->upperPageSlide = -0xE67;
-            ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->upperSlot));
+            ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->upperSlot));
             *statePtr = 0x51;
         }
         /* fallthrough */
@@ -2412,7 +2412,7 @@ dispatch:
             ctx->upperSlot = page * 4 + slot;
             ctx->upperPage = page;
             ctx->upperPageSlide = 0xE67;
-            ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->upperSlot));
+            ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->upperSlot));
             *statePtr = 0x53;
         }
         /* fallthrough */
@@ -2460,7 +2460,7 @@ dispatch:
                 *statePtr = 0x58;
                 return;
             }
-            ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->lowerSlot));
+            ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->lowerSlot));
             if (inputNew & PADRup) {
                 sendSpuCommand(3);
                 *statePtr = 0x4E;
@@ -2493,7 +2493,7 @@ dispatch:
         ctx->lowerSlot = page * 4 + slot;
         ctx->lowerPage = page;
         ctx->lowerPageSlide = -0xE67;
-        ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->lowerSlot));
+        ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->lowerSlot));
         *statePtr = 0x57;
         /* fallthrough */
     }
@@ -2530,7 +2530,7 @@ dispatch:
         ctx->lowerSlot = page * 4 + slot;
         ctx->lowerPage = page;
         ctx->lowerPageSlide = 0xE67;
-        ctx->itemPtr = getSpellDesc(func_801E6648(ctx->charIdx, ctx->lowerSlot));
+        ctx->itemPtr = GetMagicDescription(func_801E6648(ctx->charIdx, ctx->lowerSlot));
         *statePtr = 0x59;
         /* fallthrough */
     }
@@ -3026,7 +3026,7 @@ static void *func_801EB2D4(void *ot, void *prim, s32 page, s32 row, s32 xOffset)
         color = func_801E599C(magicId) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
         xsum = x + 12;
         ysum = y + 7;
-        prim = func_801F0FEC(ot, prim, xsum, ysum, getMagicNamePtr(magicId), color);
+        prim = func_801F0FEC(ot, prim, xsum, ysum, GetMagicName(magicId), color);
         xsum = x + 142;
         ysum = y + 7;
         prim = drawNumberMenuTint(ot, prim, (ysum << 16) | (xsum & 0xFFFF), qty, color);
@@ -3099,7 +3099,7 @@ static void *func_801EB6A4(void *ot, void *prim, s32 page, s32 row, s32 xOffset)
         color = DIALOG_COLOR_WHITE;
         xsum = x + 12;
         ysum = y + 7;
-        prim = func_801F0FEC(ot, prim, xsum, ysum, getMagicNamePtr(magicId), color);
+        prim = func_801F0FEC(ot, prim, xsum, ysum, GetMagicName(magicId), color);
         xsum = x + 142;
         ysum = y + 7;
         prim = drawNumberMenuTint(ot, prim, (ysum << 16) | (xsum & 0xFFFF), qty, color);
@@ -3190,19 +3190,19 @@ static void *func_801EBD40(MagicMenuCtx *arg0, u32 *arg1, u8 *arg2, s32 arg3, s3
     void *prim;
 
     arg1 += 4;
-    text = getMagicNamePtr(arg0->exchangeSpellId);
+    text = GetMagicName(arg0->exchangeSpellId);
     prim = func_801F0FEC(arg1, arg2, arg3 + 9, arg4 + 9, text, color);
 
     x = arg3 + 16;
     y = arg4 + 28;
-    text = getCharName(g_gameState.chars[arg0->charIdx].characterId);
+    text = GetCharacterName(g_gameState.chars[arg0->charIdx].characterId);
     arg2 = func_801F0FEC(arg1, prim, x, y, text, color);
     x = arg3 + 127;
     arg2 = drawNumberMenuTint(arg1, arg2, (y << 16) | (x & 0xFFFF), arg0->charQty, color);
 
     x = arg3 + 16;
     y = arg4 + 52;
-    text = getCharName(g_gameState.chars[arg0->partnerCharIdx].characterId);
+    text = GetCharacterName(g_gameState.chars[arg0->partnerCharIdx].characterId);
     arg2 = func_801F0FEC(arg1, arg2, x, y, text, color);
     x = arg3 + 127;
     arg2 = drawNumberMenuTint(arg1, arg2, (y << 16) | (x & 0xFFFF), arg0->partnerQty, color);

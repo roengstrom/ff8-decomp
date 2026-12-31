@@ -533,7 +533,7 @@ void func_8009CA14(s32 arg0) {
  * the dst's 0x800 control flag, and renders a formatted message string
  * via @c func_800B0248 chained calls. The "count == 1" branch produces a
  * single-stat phrase; otherwise produces a multi-stat phrase with an extra
- * @c getMenuString(0x77) clause. On result 0/2 it shows a generic message.
+ * @c GetMiscText(0x77) clause. On result 0/2 it shows a generic message.
  *
  * @param srcIdx Source entity slot index.
  * @param dstIdx Target entity slot index.
@@ -559,14 +559,14 @@ void func_8009CAD8(s32 arg0, s32 arg1) {
 
             
             if (sp19 == 1) {
-                result = func_800B0248(func_800B0248(getMenuString(0x13), *getMenuString(0xB), func_800B04A0(sp19, sp10)), *getMenuString(0xB), getMenuString(0x47));
-                result = func_800B0248(func_800B0248(result, 7, getItemName(sp18)), 7, getMenuString(0x73));
+                result = func_800B0248(func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(sp19, sp10)), *GetMiscText(0xB), GetMiscText(0x47));
+                result = func_800B0248(func_800B0248(result, 7, GetItemName(sp18)), 7, GetMiscText(0x73));
                 func_800A4320(func_800B02AC(result));
             } 
             
             else {
-                result = func_800B0248(func_800B0248(getMenuString(0x13), *getMenuString(0xB), func_800B04A0(sp19, sp10)), *getMenuString(0xB), getMenuString(0x47));
-                result = func_800B0248(func_800B0248(func_800B0248(result, 7, getItemName(sp18)), 7, getMenuString(0x77)), 7, getMenuString(0x73));
+                result = func_800B0248(func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(sp19, sp10)), *GetMiscText(0xB), GetMiscText(0x47));
+                result = func_800B0248(func_800B0248(func_800B0248(result, 7, GetItemName(sp18)), 7, GetMiscText(0x77)), 7, GetMiscText(0x73));
                 func_800A4320(func_800B02AC(result));
             }
             break;
@@ -689,7 +689,7 @@ s32 func_8009CF38(s32 attackerIdx, s32 targetIdx, s32 power, u32 type) {
 
             case 16:
                 if (targetIdx < 3) {
-                    dmg = g_gameState.chars[g_gameState.mainData.party.partyMembers[targetIdx]].kills * power;
+                    dmg = g_gameState.chars[g_gameState.mainData.partyMembers[targetIdx]].kills * power;
                 } 
                 
                 else {
@@ -1128,12 +1128,12 @@ s32 func_8009E110(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 break;
 
             case 9:
-                var_s1 = D_800ED148.entities[arg0].maxHp - g_battleChars.chars[arg0].currentHp;
+                var_s1 = D_800ED148.entities[arg0].maxHp - g_partyData.chars[arg0].currentHp;
                 break;
         }
 
         if (((D_800ED148.unk130E & 3) == 2) && (arg0 < 3)) {
-            if (g_battleChars.chars[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
+            if (g_partyData.chars[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
                 var_s1 *= 2;
             }
         }
@@ -1191,7 +1191,7 @@ s32 func_8009E418(s32 arg0, s32 arg1, s32 arg2) {
     
 
     var_a1 = D_800ED148.entities[arg1].maxHp / 8;
-    if ((D_800EE4C0.unk1 == 4 || D_800EE4C0.unk1 == 13) && arg0 < 3 && g_battleChars.chars[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
+    if ((D_800EE4C0.unk1 == 4 || D_800EE4C0.unk1 == 13) && arg0 < 3 && g_partyData.chars[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
         var_a1 = D_800ED148.entities[arg1].maxHp / 4;
     }
     
@@ -1238,9 +1238,9 @@ void func_8009E5C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_s1 = 0x59;
     }
     
-    temp_s0_2 = func_800B0248(func_800B0074(arg3), 7, getMenuString(0x58));
-    temp_s1 = func_800B0248(temp_s0_2, 7, getMenuString(var_s1));
-    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *getMenuString(0xB), func_800B04A0(var_s2, &sp10))));
+    temp_s0_2 = func_800B0248(func_800B0074(arg3), 7, GetMiscText(0x58));
+    temp_s1 = func_800B0248(temp_s0_2, 7, GetMiscText(var_s1));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *GetMiscText(0xB), func_800B04A0(var_s2, &sp10))));
 }
 
 s32 func_8009E684(s32 unused, s32 arg1, s32 arg2, s32 arg3) {
@@ -1334,8 +1334,8 @@ s32 func_8009E95C(void) {
     D_800ED148.actionByte1 = 1;
     D_800EE4C0.flags5 |= 1;
 
-    temp_s0 = func_800B0248(getMenuString(0x47), 7, getItemName(D_800ED148.actionByte0));
-    func_800A4320(func_800B02AC(func_800B0248(temp_s0, 7, getMenuString(0x40))));
+    temp_s0 = func_800B0248(GetMiscText(0x47), 7, GetItemName(D_800ED148.actionByte0));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s0, 7, GetMiscText(0x40))));
     return 0;
 }
 
@@ -1358,7 +1358,7 @@ s32 func_8009EA08(s32 unused, s32 arg1) {
     }
     
     if (D_800ED148.unk1322 == 0) {
-        func_800A4320(getMenuString(0x36));
+        func_800A4320(GetMiscText(0x36));
         D_800ED148.unk1322++;
     }
     
@@ -1393,22 +1393,22 @@ void func_8009EAEC(s32 charIdx) {
 
     if (count != 0) {
         for (i = 0; i < count; i++) {
-            g_gameState.gfs[sp10[i]].hp += (D_800ED148.effectMult * g_battleChars.gfs[sp10[i]].maxHp) / 100;
+            g_gameState.gfs[sp10[i]].hp += (D_800ED148.effectMult * g_partyData.gfs[sp10[i]].maxHp) / 100;
 
             func_8002363C(sp10[i]);
 
             for (j = 0; j < 16; j++) {
-                if (g_battleChars.chars[charIdx].gfArgs[j].id == sp10[i] + 64) {
-                    g_battleChars.chars[charIdx].gfArgs[j].flags &= 253;
+                if (g_partyData.chars[charIdx].gfArgs[j].id == sp10[i] + 64) {
+                    g_partyData.chars[charIdx].gfArgs[j].flags &= 253;
                     break;
                 }
             }
         }
 
         if (D_800ED148.entities[charIdx].flags & 0x80000000) {
-            id = g_battleChars.chars[charIdx].summoningGfId - 64;
-            g_battleChars.chars[charIdx].summoningCurrentHp = g_battleChars.gfs[id].hp;
-            D_800ED148.entities[charIdx].hpDisplay = g_battleChars.chars[charIdx].summoningCurrentHp;
+            id = g_partyData.chars[charIdx].summoningGfId - 64;
+            g_partyData.chars[charIdx].summoningCurrentHp = g_partyData.gfs[id].hp;
+            D_800ED148.entities[charIdx].hpDisplay = g_partyData.chars[charIdx].summoningCurrentHp;
         }
     }
     
@@ -1458,9 +1458,9 @@ void func_8009EE44(s32 unused, s32 arg1) {
 
     D_800ED148.entities[arg1].flags |= BATTLE_ENTITY_FLAG_BIT_16;
     D_800EE4C0.flags5 |= 1;
-    temp_s0_2 = func_800B0248(getMenuString(9), *getMenuString(0xB), getMenuString(0x47));
+    temp_s0_2 = func_800B0248(GetMiscText(9), *GetMiscText(0xB), GetMiscText(0x47));
     temp_s1_2 = func_800B0248(temp_s0_2, 7, func_80023A54(D_800ED148.unk1315));
-    func_800A4320(func_800B02AC(func_800B0248(temp_s1_2, *getMenuString(0xB), getMenuString(0x10))));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s1_2, *GetMiscText(0xB), GetMiscText(0x10))));
 }
 
 s32 func_8009EF64(s32 arg0) {
@@ -1521,7 +1521,7 @@ s32 func_8009F040(s32 arg0, s32 arg1, s32 unused) {
             D_800EE4C0.flags5 |= 1;
             
         
-            func_800A4320(resolveKernelPtr(
+            func_800A4320(GetKernelText(
                 g_kernel.devour[D_800ED148.unk1327].descOffset, 
                 g_kernel.devourText, 
                 &g_kernel
@@ -1578,7 +1578,7 @@ void func_8009F168(s32 arg0, s32 arg1) {
         func_8002153C(arg0, 5);
     }
 
-    addCharMaxHp(arg0, g_kernel.devour[arg1].raisedMaxHp);
+    AddPartyMemberMaxHpBonus(arg0, g_kernel.devour[arg1].raisedMaxHp);
 }
 
 /**
@@ -2092,7 +2092,7 @@ void func_8009FE14(s32 arg0) {
             break;
 
         case 254:
-            D_800EEBC0 = g_battleChars.gfs[D_800EE4C0.statusCode - 64].sumMagBonus;
+            D_800EEBC0 = g_partyData.gfs[D_800EE4C0.statusCode - 64].sumMagBonus;
             D_800EEBB9 = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].element;
             D_800EEBBA = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].statusAccuracy;
             D_800EEBC2 = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].status1;
@@ -2120,11 +2120,11 @@ void func_8009FE14(s32 arg0) {
             break;
 
         case 19:
-            D_800EEBB8 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].elementPercent;
-            D_800EEBB9 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].element;
-            D_800EEBBA = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].statusAccuracy;
-            D_800EEBC2 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].status1;
-            D_800EEBC4 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].status2;
+            D_800EEBB8 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].elementPercent;
+            D_800EEBB9 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].element;
+            D_800EEBBA = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].statusAccuracy;
+            D_800EEBC2 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].status1;
+            D_800EEBC4 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].status2;
             break;
 
         case 17:
@@ -2132,11 +2132,11 @@ void func_8009FE14(s32 arg0) {
         case 20:
         case 21:
         case 22:
-            D_800EEBB8 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].elementPercent;
-            D_800EEBB9 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].element;
-            D_800EEBBA = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].statusAccuracy;
-            D_800EEBC2 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].status1;
-            D_800EEBC4 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].status2;
+            D_800EEBB8 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].elementPercent;
+            D_800EEBB9 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].element;
+            D_800EEBBA = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].statusAccuracy;
+            D_800EEBC2 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].status1;
+            D_800EEBC4 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].status2;
             break;
 
         case 15:
@@ -2219,7 +2219,7 @@ void func_8009FE14(s32 arg0) {
             D_800EEBC2 = D_800ED148.entities[arg0].hitStatus1;
             D_800EEBC4 = D_800ED148.entities[arg0].unk20;
             D_800EEBBB = D_800ED148.entities[arg0].unkBD[7];
-            D_800EEBBC = g_kernel.weapons[g_battleChars.chars[arg0].weaponId].critBonus;
+            D_800EEBBC = g_kernel.weapons[g_partyData.chars[arg0].weaponId].critBonus;
             break;
     }
 }
@@ -2230,9 +2230,9 @@ s32 func_800A085C(void) {
     s32 count = 0;
 
     for (i = 0; i < 16; i++) {
-        if (g_gameState.gfs[i].exists & 1) {
+        if (g_gameState.gfs[i].unlocked & 1) {
             count++;
-            total += g_battleChars.gfs[i].level;
+            total += g_partyData.gfs[i].level;
         }
     }
 
@@ -2412,9 +2412,9 @@ void func_800A09D0(s32 arg0) {
         case 28:
             if (D_800ED148.entities[temp_s4].comFileId != 0 && D_800ED148.entities[temp_s4].comFileId != 6) {
                 func_8009FCF4(0);
-                var_s3 = g_kernel.weapons[g_battleChars.chars[temp_s4].weaponId].power;
+                var_s3 = g_kernel.weapons[g_partyData.chars[temp_s4].weaponId].power;
                 D_800EE4C0.unk4 = 4;
-                var_a0 = g_kernel.weapons[g_battleChars.chars[temp_s4].weaponId].attackType;
+                var_a0 = g_kernel.weapons[g_partyData.chars[temp_s4].weaponId].attackType;
                 D_800EE4C0.unkC = func_8009F930(var_a0, temp_s4, arg0, var_s3);
             } 
 
@@ -2481,10 +2481,10 @@ void func_800A09D0(s32 arg0) {
             break;
 
         case 19:       
-            func_8009FCF4(g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].attackFlags);
-            var_s3 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].power;
-            D_800EE4C0.unk4 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].hitAnimation;
-            var_a0 = g_kernel.rinoaLimitBreaks2[D_800EE4C0.unk3].attackType;
+            func_8009FCF4(g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].attackFlags);
+            var_s3 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].power;
+            D_800EE4C0.unk4 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].hitAnimation;
+            var_a0 = g_kernel.rinoaLimitBreaks[D_800EE4C0.unk3].attackType;
             D_800EE4C0.unkC = func_8009F930(var_a0, temp_s4, arg0, var_s3);
             break;
 
@@ -2493,10 +2493,10 @@ void func_800A09D0(s32 arg0) {
         case 20:       
         case 21:       
         case 22:       
-            func_8009FCF4(g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].attackFlags);
-            var_s3 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].power;
-            D_800EE4C0.unk4 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].hitAnimation;
-            var_a0 = g_kernel.tempLimitBreaks[D_800EE4C0.statusCode].attackType;
+            func_8009FCF4(g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].attackFlags);
+            var_s3 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].power;
+            D_800EE4C0.unk4 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].hitAnimation;
+            var_a0 = g_kernel.temporaryCharacterLimitBreaks[D_800EE4C0.statusCode].attackType;
             D_800EE4C0.unkC = func_8009F930(var_a0, temp_s4, arg0, var_s3);
             break;
 
@@ -2574,7 +2574,7 @@ void func_800A09D0(s32 arg0) {
             if (D_800ED148.unk131E != 0) {
                 D_800EEBBD = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].powerModifier;
                 D_800EEBBE = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].levelModifier;
-                D_800EEBBF = g_battleChars.gfs[D_800EE4C0.statusCode - 64].level;
+                D_800EEBBF = g_partyData.gfs[D_800EE4C0.statusCode - 64].level;
                 func_8009FCF4(g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].attackFlags);
                 var_s3 = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].power;
                 D_800EE4C0.unk4 = g_kernel.junctionableGfs[D_800EE4C0.statusCode - 64].hitAnimation;
@@ -2594,13 +2594,13 @@ void func_800A09D0(s32 arg0) {
             break;
 
         case 251:       
-            var_s3 = g_kernel.characters[g_gameState.chars[g_gameState.mainData.party.partyMembers[temp_s4]].characterId].renzokukenHitPower;
+            var_s3 = g_kernel.characters[g_gameState.chars[g_gameState.mainData.partyMembers[temp_s4]].characterId].renzokukenHitPower;
             goto wait_oh_god_make_it_stop;
 
         case 243:       
         case 248:       
         case 253:       
-            var_s3 = g_kernel.weapons[g_battleChars.chars[temp_s4].weaponId].power;
+            var_s3 = g_kernel.weapons[g_partyData.chars[temp_s4].weaponId].power;
             wait_oh_god_make_it_stop:
             func_8009FCF4(0);
             D_800EE4C0.unk4 = 4;
@@ -2689,7 +2689,7 @@ static void func_800A1760(s32 arg0, BattleCharData* arg1) {
 
 
 /**
- * @brief Set masked attribute values on a g_battleChars table entry (stride 0x1D0).
+ * @brief Set masked attribute values on a g_partyData table entry (stride 0x1D0).
  *
  * Stores a masked u16 at offset 0x1B2 and a masked u32 at offset 0x188.
  *
@@ -2700,7 +2700,7 @@ static void func_800A1760(s32 arg0, BattleCharData* arg1) {
 void func_800A184C(s32 arg0, u16 arg1, s32 arg2) {
     BattleCharData* temp_v1;
 
-    temp_v1 = &g_battleChars.chars[arg0];
+    temp_v1 = &g_partyData.chars[arg0];
     temp_v1->persistentStatus = arg1 & 127;
     temp_v1->battleStatus = arg2 & 0x030E7FFF;
 }
@@ -2708,14 +2708,14 @@ void func_800A184C(s32 arg0, u16 arg1, s32 arg2) {
 /**
  * @brief Check entity attribute bit and call func_800A1760.
  *
- * Computes g_battleChars + a0 * 0x1D0, checks bit 0x10 in the
+ * Computes g_partyData + a0 * 0x1D0, checks bit 0x10 in the
  * halfword at offset 0x1B2. Calls func_800A1760 with 1 if the
  * bit is set, or 0 if clear.
  *
  * @param a0 Entity index (stride 0x1D0).
  */
 void func_800A1888(s32 arg0) {
-    BattleCharData* temp_a1 = &g_battleChars.chars[arg0];
+    BattleCharData* temp_a1 = &g_partyData.chars[arg0];
     
     if (temp_a1->persistentStatus & STATUS_SILENCE) {
         func_800A1760(1, temp_a1);

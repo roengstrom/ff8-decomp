@@ -296,11 +296,11 @@ void func_801F04E8(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     SetDispMask(0);
     func_801F6888();
     func_801F72C4();
-    if (g_gameState.mainData.party.gil > 99999999) {
-        g_gameState.mainData.party.gil = 99999999;
+    if (g_gameState.mainData.gil > 99999999) {
+        g_gameState.mainData.gil = 99999999;
     }
-    if (g_gameState.mainData.party.dreamGil > 99999999) {
-        g_gameState.mainData.party.dreamGil = 99999999;
+    if (g_gameState.mainData.dreamGil > 99999999) {
+        g_gameState.mainData.dreamGil = 99999999;
     }
     BuildMenuEasingTable();
     func_801F1D84();
@@ -1400,7 +1400,7 @@ void func_801F1DBC(s32 a0) {
 
 /** @brief Save the 3 active party slot IDs from g_gameState.mainData into @c ctx->party. */
 void func_801F1E20(MainMenuCtx *ctx) {
-    u8 *src = g_gameState.mainData.party.partyMembers;
+    u8 *src = g_gameState.mainData.partyMembers;
     u8 *dst = ctx->party;
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -1410,7 +1410,7 @@ void func_801F1E20(MainMenuCtx *ctx) {
 
 /** @brief Restore the 3 active party slot IDs from @c ctx->party to g_gameState.mainData. */
 void func_801F1E54(MainMenuCtx *ctx) {
-    u8 *dst = g_gameState.mainData.party.partyMembers;
+    u8 *dst = g_gameState.mainData.partyMembers;
     u8 *src = ctx->party;
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -1549,7 +1549,7 @@ s32 func_801F2240(s32 arg0) {
     BattleGfEntry* temp_v1;
     s32 var;
 
-    temp_v1 = &g_battleChars.gfs[arg0];
+    temp_v1 = &g_partyData.gfs[arg0];
 
     var = 0;
     if (temp_v1->hp < 1) {
@@ -1580,7 +1580,7 @@ static void func_801F22A8(void) {
     i = 0;
 
     for (; i < 3; i++) {
-        u8 val = g_gameState.mainData.party.partyMembers[i];
+        u8 val = g_gameState.mainData.partyMembers[i];
         if (val != PARTY_SLOT_EMPTY) {
             result |= (1 << val);
         }
