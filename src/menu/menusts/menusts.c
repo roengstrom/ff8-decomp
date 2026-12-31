@@ -389,7 +389,7 @@ static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 c
     }
     last = entry->unk1;
     for (i = entry->unk0; i <= last; i++) {
-        prim = func_801F0FEC(ot, prim, textX, textY, getTempLimitBreakName(i), color);
+        prim = func_801F0FEC(ot, prim, textX, textY, GetTemporaryCharacterLimitBreakName(i), color);
         textY += 13;
     }
     cfg->iconType = ICON_SPECIAL;
@@ -443,7 +443,7 @@ void *func_801E7D04(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused
         if (learned & (1 << i)) {
             textX = x + 25;
             textY = y + 26 + count * 13;
-            prim = func_801F0FEC(ot, prim, textX, textY, getDuelName(i), color);
+            prim = func_801F0FEC(ot, prim, textX, textY, GetDuelMoveName(i), color);
             buttons = g_kernel.duel[i].buttons;
             textX = x + 148;
             for (j = 0; j < 5; j++) {
@@ -576,7 +576,7 @@ void *func_801E86F0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused
         if (learned & (1 << i)) {
             textX = x + 26 + (count % 2) * 180;
             textY = y + 9 + (count / 2) * 13;
-            prim = func_801F0FEC(ot, prim, textX, textY, getBlueMagicName(i), color);
+            prim = func_801F0FEC(ot, prim, textX, textY, GetBlueMagicName(i), color);
             count++;
         }
     }

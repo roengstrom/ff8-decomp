@@ -106,7 +106,7 @@ static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 arg4) {
         if ((arg4 >> i) & 1) {
             gfX = (i % 8) * 40 + 12;
             gfY = (i / 8) * 72 + 14;
-            level = g_battleChars.gfs[i].level;
+            level = g_partyData.gfs[i].level;
             prim = func_801E6884(ot, prim, x + gfX, y + gfY, i, level);
         }
     }
