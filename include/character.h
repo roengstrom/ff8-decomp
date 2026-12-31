@@ -173,6 +173,9 @@ typedef enum {
     MAGIC_THE_END     = 56
 } MagicId;
 
+/** @brief Battle ID of GF 0; GF n is BATTLE_GF_ID_BASE + n. */
+#define BATTLE_GF_ID_BASE 0x40
+
 #define MAGIC_SLOT_COUNT 32
 
 /** @brief CharacterData::exists bit 0: character is present in the roster. */

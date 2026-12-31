@@ -71,7 +71,7 @@ void func_801E5988(s32 a0, u8 *a1) {
     u8 *val;
     val = GetKernelMiscText(MISC_TEXT_GF_SPACE);
     CopyString(a1, val);
-    val = GetMagicName(a0 + 0x40);
+    val = GetMagicName(a0 + BATTLE_GF_ID_BASE);
     AppendString(a1, val);
 }
 

@@ -191,17 +191,17 @@ u8 *GetAbilityDescription(s32 abilityId) {
 }
 
 u8 *GetMagicName(s32 magicId) {
-    if (magicId < 0x40) {
+    if (magicId < BATTLE_GF_ID_BASE) {
         return GetKernelText(g_kernel.magic[magicId].nameOffset, g_kernel.magicText);
     }
-    return g_gameState.gfs[magicId - 0x40].name;
+    return g_gameState.gfs[magicId - BATTLE_GF_ID_BASE].name;
 }
 
 u8 *GetMagicDescription(s32 magicId) {
-    if (magicId < 0x40) {
+    if (magicId < BATTLE_GF_ID_BASE) {
         return GetKernelText(g_kernel.magic[magicId].descOffset, g_kernel.magicText);
     }
-    return GetKernelText(g_kernel.junctionableGfs[magicId - 0x40].descOffset, g_kernel.junctionableGfsText);
+    return GetKernelText(g_kernel.junctionableGfs[magicId - BATTLE_GF_ID_BASE].descOffset, g_kernel.junctionableGfsText);
 }
 
 u8 *GetItemName(s32 itemId) {

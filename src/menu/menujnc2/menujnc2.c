@@ -3840,7 +3840,7 @@ void *renderGfMagicGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s3
                 color = 7;
             }
 
-            namePtr = GetMagicName(i + 0x40);
+            namePtr = GetMagicName(i + BATTLE_GF_ID_BASE);
             cursorY = drawDecodedText(renderCtx, cursorY, x, y - 3, namePtr, color);
         }
     } while (++i < numGfs);
@@ -3891,7 +3891,7 @@ void *renderGfMagicEntry(void *renderCtx, void *cursorY, s32 col, s32 row, s32 x
         if (gf->charIdx != 0xFF) {
             color = gf->charIdx == g_menuDisplayCfg.itemAttr;
         }
-        namePtr = GetMagicName(idx + 0x40);
+        namePtr = GetMagicName(idx + BATTLE_GF_ID_BASE);
         cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.windowBackgroundRect.x + xOff, 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13, namePtr, color);
         if (gf->charIdx != 0xFF) {
             ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;

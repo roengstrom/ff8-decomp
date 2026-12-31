@@ -947,7 +947,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                         func_800A42DC(5, &arg1, &arg6, &sp2E, &arg2);
                         break;
                     }
-                    sp2A = arg2 - 64;
+                    sp2A = arg2 - BATTLE_GF_ID_BASE;
                     if (!(g_gameState.gfs[sp2A].unlocked & 1)) {
                         UnlockGF(sp2A);
                         g_battleConfig.obtainedGf[D_800ED148.unk1317++] = sp2A;

@@ -509,9 +509,6 @@ enum BattleCommandFlag {
     BTL_CMD_FLASH = 0x20 // the line flashes
 };
 
-/** @brief Battle ID of GF 0; GF n is BATTLE_GF_ID_BASE + n. */
-#define BATTLE_GF_ID_BASE 0x40
-
 enum BattleStat {
     BATTLE_STAT_STR = 0,
     BATTLE_STAT_VIT = 1,

@@ -343,7 +343,7 @@ static s32 func_801E2848(u8 *src, u8 *dst) {
                         name = func_801E281C(D_801ECE34 + 4);
                         break;
                     case 36:
-                        name = GetMagicName(D_801ECE30 + 64);
+                        name = GetMagicName(D_801ECE30 + BATTLE_GF_ID_BASE);
                         break;
                     case 37:
                         name = GetAbilityName(D_801ECE2C);
@@ -3941,7 +3941,7 @@ static void *func_801E820C(void *ot, void *prim, s32 x, s32 y, s32 gfId) {
     strY = y + ((gfId / 2) * 13);
     gfHpStatus = func_801F2240(gfId);
     color = func_801F3FB4(gfHpStatus);
-    magicName = GetMagicName(gfId + 64);
+    magicName = GetMagicName(gfId + BATTLE_GF_ID_BASE);
     return drawDecodedText(ot, prim, strX, strY, magicName, color);
 }
 

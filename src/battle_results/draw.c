@@ -818,7 +818,7 @@ static DR_AREA *drawGfLevelUpWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     sep[0] = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     sep[1] = 0;
     CopyString(text, GetKernelMiscText(MISC_TEXT_GF_SPACE));
-    AppendString(text, GetMagicName(gf + 0x40));
+    AppendString(text, GetMagicName(gf + BATTLE_GF_ID_BASE));
     AppendString(text, sep);
     AppendString(text, GetKernelMiscText(MISC_TEXT_LEVEL_UP_2));
     w = getFirstLineWidth(text);
@@ -895,7 +895,7 @@ static DR_AREA *drawGfLearnedWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
         icon = ICON_ABILITY_JUNCTION + 6;
     }
     CopyString(text, GetKernelMiscText(MISC_TEXT_GF_SPACE));
-    AppendString(text, GetMagicName(gf + 0x40));
+    AppendString(text, GetMagicName(gf + BATTLE_GF_ID_BASE));
     textW = getFirstLineWidth(text);
     nameW = getFirstLineWidth(name);
     nameW += 0x10;

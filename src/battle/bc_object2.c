@@ -1398,7 +1398,7 @@ void func_8009EAEC(s32 charIdx) {
             func_8002363C(sp10[i]);
 
             for (j = 0; j < 16; j++) {
-                if (g_partyData.chars[charIdx].gfArgs[j].id == sp10[i] + 64) {
+                if (g_partyData.chars[charIdx].gfArgs[j].id == sp10[i] + BATTLE_GF_ID_BASE) {
                     g_partyData.chars[charIdx].gfArgs[j].flags &= 253;
                     break;
                 }

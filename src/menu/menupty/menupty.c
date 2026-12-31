@@ -313,7 +313,7 @@ static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4)
             } else {
                 color = DIALOG_COLOR_WHITE;
             }
-            arg1 = drawDecodedText(arg0, arg1, x, y, GetMagicName(i + 64), color);
+            arg1 = drawDecodedText(arg0, arg1, x, y, GetMagicName(i + BATTLE_GF_ID_BASE), color);
         }
     }
     return arg1;
