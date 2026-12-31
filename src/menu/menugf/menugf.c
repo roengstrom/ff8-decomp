@@ -1,17 +1,26 @@
 #include "common.h"
 #include "game.h"
 #include "gamestate.h"
+#include "battle.h"
 #include "menu.h"
 #include "menumain.h"
 #include "menumain2.h"
 #include "menu_tint.h"
 #include "card.h"
+#include "ability.h"
+#include "ability_list.h"
 #include "menugf.h"
 #include "psxsdk/libgte.h"
 #include "ui/display.h"
+#include "ui/icon.h"
 #include "kernel.h"
 
+void *func_801E6884(void *ot, void *prim, s32 x, s32 y, s32 arg4, s32 arg5);
 void *func_801E6A8C(void *, void *, s32, s32, s32);
+
+static void func_801E592C(s32 arg0);
+static void func_801E59E0(s32 arg0, s32 arg1, AbilityListEntry *arg2);
+static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 arg4);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5800);
 
@@ -40,7 +49,14 @@ void func_801E58C8(u8 *a0, s32 a1) {
  *
  * @param a0 Linear index into the ability grid.
  */
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E592C);
+static void func_801E592C(s32 arg0) {
+    s32 x = arg0 % 8;
+    s32 y = arg0 / 8;
+
+    x *= 40;
+    y *= 72;
+    func_801F0994(0, x + 36, y + 70);
+}
 
 /**
  * @brief Configure GF ability display by looking up base and alternate addresses.
@@ -59,13 +75,43 @@ void func_801E5988(s32 a0, u8 *a1) {
     AppendString(a1, val);
 }
 
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E59E0);
+static void func_801E59E0(s32 arg0, s32 arg1, AbilityListEntry *arg2) {
+    s32 found = 0;
+    u8 learning = g_gameState.gfs[arg0].learning;
+    s32 i;
+
+    if (learning != ABILITY_NONE) {
+        for (i = 0; i < arg1; i++) {
+            if (arg2[i].slotIndex == learning) {
+                found = 1;
+            }
+        }
+        if (!found) {
+            g_gameState.gfs[arg0].learning = ABILITY_NONE;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E5A60);
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6884);
 
-INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E69B0);
+static void *func_801E69B0(void *ot, void *prim, s32 x, s32 y, u16 arg4) {
+    s32 i;
+    s32 gfX;
+    s32 gfY;
+    s32 level;
+
+    for (i = 0; i < GF_COUNT; i++) {
+        if ((arg4 >> i) & 1) {
+            gfX = (i % 8) * 40 + 12;
+            gfY = (i / 8) * 72 + 14;
+            level = g_battleChars.gfs[i].level;
+            prim = func_801E6884(ot, prim, x + gfX, y + gfY, i, level);
+        }
+    }
+    return prim;
+}
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6A8C);
 
@@ -108,26 +154,16 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6BB8);
  * position constants to func_801E69B0 for rendering. Configures g_menuDisplayCfg
  * with icon 0x50, position (0x18, 0x38), dimensions (0x150 x 0xA0), and
  * calls DrawMenuWindow for final display.
- *
- * @param a0 GF context pointer.
- * @param a1 Render context.
  */
-void func_801E6C84(s32 a0, s32 a1) {
-    s32 ctx = a0;
-    s32 renderCtx = a1;
-    s32 result;
-    u8 *cfg;
-
-    result = getGfAvailabilityMask() & 0xFFFF;
-    result = func_801E69B0(ctx, renderCtx, 0x18, 0x38, result);
-    cfg = &g_menuDisplayCfg;
-    *(u8 *)(cfg + 0x10) = 0x50;
-    *(u8 *)(cfg + 0x11) = 0;
+void *func_801E6C84(void *ot, void *prim) {
+    prim = func_801E69B0(ot, prim, 24, 56, getGfAvailabilityMask());
+    g_menuDisplayCfg.iconType = ICON_GF;
+    g_menuDisplayCfg.iconSubType = 0;
     g_menuDisplayCfg.windowBackgroundRect.x = 24;
-    *(s16 *)(cfg + 0x02) = 0x38;
-    *(s16 *)(cfg + 0x04) = 0x150;
-    *(s16 *)(cfg + 0x06) = 0xA0;
-    DrawMenuWindow(ctx, result, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    g_menuDisplayCfg.windowBackgroundRect.y = 56;
+    g_menuDisplayCfg.windowBackgroundRect.w = 336;
+    g_menuDisplayCfg.windowBackgroundRect.h = 160;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
@@ -138,17 +174,13 @@ void func_801E6C84(s32 a0, s32 a1) {
  * a highlighted entry via drawIcon; otherwise skips. Then renders the
  * ability name and icon via func_801F0FEC and func_801F4EA8.
  *
- * @param a0    Entity/context pointer
- * @param a1    Display string or value (updated if highlighted)
- * @param a2    X position
- * @param a3    Y position
  * @param arg4  GF index (stride 152 into g_gameState)
  * @param arg5  Parameter passed to GetCharacterName
  * @param arg6  Bit shift amount for ability flag test
  * @param arg7  Icon type (u16)
  * @param arg8  Extra parameter for func_801F0FEC
  */
-void func_801E6D20(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, volatile unsigned int arg5, s32 arg6, u16 arg7, s32 arg8) {
+void func_801E6D20(void *ot, void *prim, s32 x, s32 y, s32 arg4, volatile u32 charId, s32 arg6, u16 arg7, s32 arg8) {
     int new_var5;
     s32 new_var;
     s32 new_var4;
@@ -158,7 +190,7 @@ void func_801E6D20(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, volatile unsigned i
     u8 *ret;
     s32 result;
 
-    new_var = arg5;
+    new_var = charId;
     ret = GetCharacterName(new_var);
     new_var3 = 2;
     new_var5 = 0x4E8;
@@ -168,15 +200,15 @@ void func_801E6D20(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, volatile unsigned i
     if (((*((u16 *)((base + ((2 * new_var2) * 76)) + new_var5))) >> arg6) & 1) {
         new_var4 = g_menuTint[MENU_TINT_NORMAL];
         result = (new_var2 = new_var4);
-        a1 = drawIcon(a0, a1, 0xC0, a2 - 10, a3, result);
+        prim = drawIcon(ot, prim, ICON_JUNCTION_MARK, x - 10, y, result);
     }
 
-    arg4 = a2;
+    arg4 = x;
     do { new_var2 = arg4; } while (0);
-    arg6 = a3;
+    arg6 = y;
     new_var4 = arg6;
-    result = func_801F0FEC(a0, a1, arg4, arg6, ret, arg8);
-    func_801F4EA8(a0, ret = result, new_var2 + 0x6C, new_var4 + new_var3, arg7);
+    result = func_801F0FEC(ot, prim, arg4, arg6, ret, arg8);
+    func_801F4EA8(ot, ret = result, new_var2 + 0x6C, new_var4 + new_var3, arg7);
 }
 
 INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E6E3C);

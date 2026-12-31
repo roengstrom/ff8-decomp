@@ -5,6 +5,10 @@
 #include "menumain.h"
 #include "menumain2.h"
 #include "menusts.h"
+#include "ui/window.h"
+#include "kernel.h"
+#include "render.h"
+#include "character.h"
 #include "numstr.h"
 #include "gamestate.h"
 #include "ui/icon.h"
@@ -16,6 +20,9 @@
 #include "ui/text.h"
 #include "kernel.h"
 
+#define DUEL_BUTTONS_FLAG_0800 0x0800
+#define DUEL_BUTTONS_MASK 0xF0FF
+#define FIELD_D20_FLAG_0002 0x0002
 #define FIELD_D20_FLAG_8000 0x8000
 #define D_801E954C_FLAG_01 0x01
 #define D_801E954C_FLAG_10 0x10
@@ -31,6 +38,11 @@ typedef struct {
 } func_801E62A8_arg0;
 
 typedef struct {
+    /** 0x00 */ u8 unk0;
+    /** 0x01 */ u8 unk1;
+} func_801E750C_entry;
+
+typedef struct {
     /** 0x00 */ u16 unk0;
     /** 0x02 */ u16 unk2;
     /** 0x04 */ u16 unk4;
@@ -39,7 +51,9 @@ typedef struct {
 } func_801E8A08_entry;
 
 extern func_801E8A08_entry D_801E954C[];
+extern func_801E750C_entry D_801E9604[];
 extern StatusEntry D_801E95A8[];
+extern MenuDrawCallback D_801E961C[];
 
 void func_801E5D28(func_801E62A8_arg0 *, s32, s32, s32);
 void *func_801E69E4(void *, void *, void *, s32, s32, s32);
@@ -49,8 +63,10 @@ static s32 func_801E5800(s32 a0);
 static u8 *func_801E5848(s32 index);
 static void func_801E61B0(func_801E62A8_arg0 *arg0, s32 arg1, s32 arg2);
 static void func_801E6254(func_801E62A8_arg0 *arg0);
+static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *arg4);
 static void *func_801E6B84(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 charId);
 static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4);
 static void *func_801E9118(func_801E62A8_arg0 *a0, void *a1, void *a2);
@@ -101,8 +117,8 @@ s32 func_801E586C(s32 index) {
 /**
  * @brief Wrapper that calls GetMagicName with @p a0 offset by 0x33.
  */
-void func_801E5890(s32 a0) {
-    GetMagicName(a0 + 0x33);
+u8 *func_801E5890(s32 a0) {
+    return GetMagicName(a0 + MAGIC_FULL_CURE);
 }
 
 /**
@@ -153,7 +169,26 @@ static void func_801E6254(func_801E62A8_arg0 *arg0) {
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E62A8);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E68A4);
+static void *func_801E68A4(void *ot, void *prim, s32 x, s32 y, u8 *arg4) {
+    u8 text[128];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 textX;
+    s32 textY;
+
+    if (arg4 != NULL) {
+        textX = x + 10;
+        textY = y + 9;
+        decodeMessage(arg4, text, -1);
+        prim = func_801F0FEC(ot, prim, textX, textY, text, DIALOG_COLOR_WHITE);
+    }
+    cfg->iconType = ICON_HELP;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.w = 324;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 26;
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
+}
 
 /**
  * @brief Configure and draw a status menu panel border.
@@ -331,7 +366,40 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
     return ot;
 }
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E750C);
+static void *func_801E750C(void *ot, void *prim, s32 x, s32 y, s32 unused, s32 charId) {
+    func_801E750C_entry *entry = D_801E9604;
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color;
+    s32 textX;
+    s32 textY;
+    s32 last;
+    s32 i;
+
+    entry += charId;
+    x += 24;
+    y += 187;
+    textX = x + 26;
+    textY = y + 9;
+    if (entry->unk0 == INVALID_ID) {
+        return prim;
+    }
+    color = DIALOG_COLOR_WHITE;
+    if (func_801F79F8(SEALED_LIMIT_BREAK)) {
+        color = DIALOG_COLOR_GRAY;
+    }
+    last = entry->unk1;
+    for (i = entry->unk0; i <= last; i++) {
+        prim = func_801F0FEC(ot, prim, textX, textY, getTempLimitBreakName(i), color);
+        textY += 13;
+    }
+    cfg->iconType = ICON_SPECIAL;
+    cfg->windowBackgroundRect.w = 158;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 28;
+    return prim;
+}
 
 /**
  * @brief Compute centered X position after subtracting rendered width.
@@ -349,7 +417,92 @@ INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7690);
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7B20);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E7D04);
+void *func_801E7D04(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused2) {
+    RECT rect;
+    s32 color = DIALOG_COLOR_WHITE;
+    s32 count = 0;
+    s32 menuTint = g_menuTint[MENU_TINT_NORMAL];
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    u32 learned = g_gameState.mainData.limitBreaks.zellLimits;
+    u16 *buttons;
+    s32 button;
+    s32 first;
+    s32 second;
+    u8 *text;
+    s32 textX;
+    s32 textY;
+    s32 i;
+    s32 j;
+
+    x += 24;
+    y += 56;
+    if (func_801F79F8(SEALED_LIMIT_BREAK)) {
+        color = DIALOG_COLOR_GRAY;
+    }
+    for (i = 0; i < 10; i++) {
+        if (learned & (1 << i)) {
+            textX = x + 25;
+            textY = y + 26 + count * 13;
+            prim = func_801F0FEC(ot, prim, textX, textY, getDuelName(i), color);
+            buttons = g_kernel.duel[i].buttons;
+            textX = x + 148;
+            for (j = 0; j < 5; j++) {
+                button = *buttons++;
+                if (button == INVALID_BUTTON_ID) {
+                    break;
+                }
+                if (button & DUEL_BUTTONS_FLAG_0800) {
+                    first = findNthSetBit(button & DUEL_BUTTONS_MASK, 0);
+                    second = findNthSetBit(button & DUEL_BUTTONS_MASK, 1);
+                    prim = drawIcon(ot, prim, first + ICON_BUTTON_L2, textX - 8, textY, menuTint);
+                    prim = drawIcon(ot, prim, second + ICON_BUTTON_L2, textX + 8, textY, menuTint);
+                } else {
+                    prim = drawIcon(ot, prim, findNthSetBit(button & DUEL_BUTTONS_MASK, 0) + ICON_BUTTON_L2, textX, textY, menuTint);
+                }
+                if (j > 0) {
+                    prim = drawIcon(ot, prim, ICON_DOT, textX - 16, textY, menuTint);
+                }
+                textX += 40;
+            }
+            count++;
+        }
+    }
+    color = DIALOG_COLOR_WHITE;
+    prim = drawIcon(ot, prim, ICON_SPECIAL, x, y + 17, menuTint);
+    rect.x = x;
+    rect.y = y;
+    rect.w = 192;
+    rect.h = 18;
+    prim = func_8002B898(ot, prim, &rect, menuTint);
+    rect.x = x + 192;
+    rect.w = 70;
+    prim = func_8002B898(ot, prim, &rect, menuTint);
+    rect.x = x + 262;
+    rect.w = 74;
+    prim = func_8002B898(ot, prim, &rect, menuTint);
+    rect.x = x;
+    rect.y = y + 17;
+    rect.w = 336;
+    rect.h = 143;
+    prim = func_8002B898(ot, prim, &rect, menuTint);
+    textX = x + 24;
+    textY = y + 4;
+    prim = func_801F0FEC(ot, prim, textX, textY, func_801E58D0(9), color);
+    text = func_801E58D0(10);
+    textX = func_801E7644(x + 192, 70, text);
+    color = (g_gameState.mainData.fieldD20 & FIELD_D20_FLAG_0002) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
+    prim = func_801F0FEC(ot, prim, textX, textY, text, color);
+    color = (color == DIALOG_COLOR_WHITE) ? DIALOG_COLOR_GRAY : DIALOG_COLOR_WHITE;
+    textX = func_801E7644(x + 262, 74, text);
+    prim = func_801F0FEC(ot, prim, textX, textY, func_801E58D0(11), color);
+    cfg->iconType = ICON_NONE;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.w = 336;
+    cfg->windowBackgroundRect.h = 160;
+    return prim;
+}
 
 static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 textX;
@@ -371,93 +524,121 @@ static void *func_801E811C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E81B8);
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E8598);
+void *func_801E8598(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused2) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
+    s32 color = DIALOG_COLOR_WHITE;
+    s32 count = 0;
+    u32 learned = g_gameState.mainData.limitBreaks.selphieLimits;
+    s32 textX;
+    s32 textY;
+    s32 i;
 
-INCLUDE_ASM("asm/ovl/menusts/nonmatchings/menusts", func_801E86F0);
+    x += 24;
+    y += 161;
+    if (func_801F79F8(SEALED_LIMIT_BREAK)) {
+        color = DIALOG_COLOR_GRAY;
+    }
+    for (i = 0; i < 6; i++) {
+        if (learned & (1 << i)) {
+            textX = x + 25;
+            textY = y + 8;
+            textX += (count % 2) * 160;
+            textY += (count / 2) * 13;
+            prim = func_801F0FEC(ot, prim, textX, textY, func_801E5890(i), color);
+            count++;
+        }
+    }
+    cfg->iconType = ICON_SPECIAL;
+    cfg->windowBackgroundRect.w = 336;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 55;
+    return prim;
+}
+
+void *func_801E86F0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 unused2) {
+    s32 count = 0;
+    s32 color = DIALOG_COLOR_WHITE;
+    u32 learned = g_gameState.mainData.limitBreaks.quistisLimits;
+    MenuDisplayConfig *cfg;
+    s32 textX;
+    s32 textY;
+    s32 i;
+
+    x += 24;
+    y += 96;
+    cfg = &g_menuDisplayCfg;
+    if (func_801F79F8(SEALED_LIMIT_BREAK)) {
+        color = DIALOG_COLOR_GRAY;
+    }
+    for (i = 0; i < 16; i++) {
+        if (learned & (1 << i)) {
+            textX = x + 26 + (count % 2) * 180;
+            textY = y + 9 + (count / 2) * 13;
+            prim = func_801F0FEC(ot, prim, textX, textY, getBlueMagicName(i), color);
+            count++;
+        }
+    }
+    cfg->iconType = ICON_SPECIAL;
+    cfg->windowBackgroundRect.w = 336;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
+    cfg->windowBackgroundRect.h = 119;
+    return prim;
+}
 
 /**
  * @brief Status menu render wrapper with stat type 6.
- * @param a0 Unused parameter
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void func_801E8850(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6) {
-    func_801E750C(a1, a2, a3, arg5, arg6, 6);
+void *func_801E8850(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_SEIFER);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 7.
- * @param a0 Unused parameter
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void func_801E8890(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6) {
-    func_801E750C(a1, a2, a3, arg5, arg6, 7);
+void *func_801E8890(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_EDEA);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 8.
- * @param a0 Unused parameter
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void func_801E88D0(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6) {
-    func_801E750C(a1, a2, a3, arg5, arg6, 8);
+void *func_801E88D0(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_LAGUNA);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 9.
- * @param a0 Unused parameter
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void func_801E8910(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6) {
-    func_801E750C(a1, a2, a3, arg5, arg6, 9);
+void *func_801E8910(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_KIROS);
 }
 
 /**
  * @brief Status menu render wrapper with stat type 0xA.
- * @param a0 Unused parameter
- * @param a1 First render parameter
- * @param a2 Second render parameter
- * @param a3 Third render parameter
- * @param arg5 Fourth render parameter
  * @param arg6 Fifth render parameter
  */
-void func_801E8950(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6) {
-    func_801E750C(a1, a2, a3, arg5, arg6, 0xA);
+void *func_801E8950(void *unused, void *ot, void *prim, s32 x, s32 y, s32 arg6) {
+    return func_801E750C(ot, prim, x, y, arg6, CHAR_WARD);
 }
 
 /**
  * @brief Dispatch a status rendering operation through a function table.
  *
- * Looks up a function pointer from D_801E961C[a1], calls it with
- * (a0, a2, a3, stackArg1, stackArg2), then passes the result and
- * other parameters to DrawMenuWindow for GPU display.
- *
  * @param a0 Status entry data pointer
  * @param a1 Function table index
- * @param a2 Parameter passed as a1 to table function, then as a0 to DrawMenuWindow
- * @param a3 Parameter passed as a2 to table function
- * @param stackArg1 Passed as a3 to table function, then as stack arg to DrawMenuWindow
- * @param stackArg2 Passed as stack arg to table function, then as a2 to DrawMenuWindow
  */
-void func_801E8990(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5, s32 arg6, s32 arg7) {
-    s32 (*fn)(s32, s32, s32, s32, s32, s32) = (void *)D_801E961C[a1];
-    s32 result = fn(a0, a2, a3, arg5, arg6, arg7);
-    DrawMenuWindow(a2, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
+void *func_801E8990(void *a0, s32 a1, void *ot, void *prim, s32 x, s32 y, s32 arg7) {
+    MenuDrawCallback drawCallback = D_801E961C[a1];
+    void *result = drawCallback(a0, ot, prim, x, y, arg7);
+    return DrawMenuWindow(ot, result, arg7, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4) {

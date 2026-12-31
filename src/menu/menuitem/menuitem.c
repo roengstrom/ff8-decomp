@@ -28,7 +28,6 @@
 #include "ui/window.h"
 
 #define ALL_GFS 0xFF /**< Targets all GFs. */
-#define INVALID_BUTTON_ID 0xFFFF /** Invalid or absent button ID. */
 
 enum {
     STRING_TO_SCROLL_TO_GO_TO_ITEM_SCREEN = 22,
