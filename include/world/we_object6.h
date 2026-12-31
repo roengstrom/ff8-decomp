@@ -12,8 +12,23 @@ typedef struct {
     u16 unk1;
 } ST_FUNC_800AEEB0;
 
+typedef struct {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ u8 unk0E;
+    /* 0x0F */ u8 pad0F;
+} ST_D_800DC9B8; /* 0x10 bytes */
+
+#define setPolyXY0(p, word) *(u32 *)&(p)->x0 = (word)
+#define setPolyXY1(p, word) *(u32 *)&(p)->x1 = (word)
+#define setPolyXY2(p, word) *(u32 *)&(p)->x2 = (word)
+#define setPolyXY3(p, word) *(u32 *)&(p)->x3 = (word)
+
+extern VECTOR D_800C5C08;
 extern s32 D_800C5C34;
-extern u8 D_800DC9B8[][16];
+extern ST_D_800DC9B8 D_800DC9B8[16];
 extern u8 D_800DCAB9;
 extern s8 D_800DCABA;
 

@@ -119,7 +119,7 @@ static void VsyncHandler(void) {
         func_800D0608();
         break;
     case RENDER_BATTLE_RESULTS:
-        vsyncGameHandler();
+        UpdateBattleResults();
         break;
     }
 

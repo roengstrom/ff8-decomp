@@ -2,39 +2,40 @@
 #include "battle.h"
 #include "game.h"
 #include "battle/bc_object8.h"
+#include "kernel.h"
 
 // returns 1-A as a string value
 u8 func_800B00E8(s32 arg0) {
     switch (arg0) {
         case 0:
-            return getMenuString(0xB)[1];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[1];
 
         case 1:
-            return getMenuString(0xB)[2];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[2];
             
         case 2:
-            return getMenuString(0xB)[3];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[3];
 
         case 3:
-            return getMenuString(0xB)[4];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[4];
             
         case 4:
-            return getMenuString(0xB)[5];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[5];
 
         case 5:
-            return getMenuString(0xB)[6];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[6];
 
         case 6:
-            return getMenuString(0xB)[7];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[7];
 
         case 7:
-            return getMenuString(0xB)[8];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[8];
 
         case 8:
-            return getMenuString(0xB)[9];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[9];
             
         case 9:
-            return getMenuString(0xB)[10];
+            return GetKernelMiscText(MISC_TEXT_DIGITS)[10];
     }
 }
 

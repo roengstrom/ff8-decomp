@@ -412,7 +412,7 @@ restart:
 
         s->unk46 = 7;
         limit1 = 0;
-        partyMembers1 = g_gameState.mainData.party.partyMembers;
+        partyMembers1 = g_gameState.mainData.partyMembers;
         i = 0;
 
         do {
@@ -432,7 +432,7 @@ restart:
         limit2 = s->unk30;
         limit2 %= 3;
         i = limit2;
-        partyMembers2 = g_gameState.mainData.party.partyMembers;
+        partyMembers2 = g_gameState.mainData.partyMembers;
 
         do {
             i--;
@@ -601,7 +601,7 @@ DR_AREA *func_801F2FAC(P_TAG *ot, DR_AREA *prim) {
     if (entry != NULL) {
         for (i = 0; i < D_801FAB30; i++, entry++) {
             u32 color = (entry->unk1 != 0) ? DIALOG_COLOR_WHITE : DIALOG_COLOR_GRAY;
-            u8 *text = func_801F6AFC(entry->unk0);
+            u8 *text = GetMenuLabel(entry->unk0);
             if (entry->unk0 == 6 && D_801FAB7C != 0) {
                 s32 w = getFirstLineWidth(text);
                 prim = drawIcon(ot, prim, 213, x + w, y + 1, g_menuTint[MENU_TINT_NORMAL]);
@@ -659,11 +659,11 @@ void *func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
     intToDecStringShort(minutes, ptr, g_numberFormat.digits[0]);
     ptr = &buffer[3];
     if (*ptr == g_numberFormat.digits[0]) {
-        *ptr = getMenuString(11)[0];
+        *ptr = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     }
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     x += 16;
-    prim = func_8002C56C(ot, prim, x, y, func_801F6AFC(13), color);
+    prim = func_8002C56C(ot, prim, x, y, GetMenuLabel(13), color);
     x += 8;
     ptr = &buffer[0];
     intToDecStringShort(seconds, ptr, g_numberFormat.digits[0]);
@@ -717,11 +717,11 @@ static void *drawMenuClock(MainMenuCtx *s, void *ot, TSPRT *prim, s32 x, s32 y, 
     intToDecStringShort(time, ptr, g_numberFormat.digits[0]);
     ptr = &buffer[3];
     if (*ptr == g_numberFormat.digits[0]) {
-        *ptr = getMenuString(11)[0];
+        *ptr = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     }
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     x += 16;
-    text = func_801F6AFC(13);
+    text = GetMenuLabel(13);
     if (s->colonTimer != 0) {
         setMenuBrightness(s->brightness);
     } else {
@@ -744,12 +744,12 @@ static void *func_801F36E8(void *ot, void *prim, s32 x, s32 y) {
     u8 buffer[16];
     s32 digitBase = g_numberFormat.digits[0];
     s32 x2 = x + 48;
-    s32 val = func_801F7A54();
+    s32 val = GetSeedRank();
     if (val >= 0) {
         prim = drawIconClut(ot, prim, ICON_SEED, x, y, g_menuTint[MENU_TINT_NORMAL], 450);
         if (val != 31) {
             intToDecStringShort(val, &buffer[0], digitBase);
-            replaceLeadingZeros(&buffer[2], 2, digitBase, getMenuString(11)[0]);
+            replaceLeadingZeros(&buffer[2], 2, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
             prim = func_8002C56C(ot, prim, x2, y, &buffer[2], 7);
         } else {
             prim = drawIconClut(ot, prim, ICON_A_YELLOW, x2, y, g_menuTint[MENU_TINT_NORMAL], 450);
@@ -762,7 +762,7 @@ void *func_801F3824(void *ot, void *prim, s32 x, s32 y, u32 value) {
     u8 buffer[16];
     s32 digitBase = g_numberFormat.digits[0];
     intToDecString(value, &buffer[0], digitBase);
-    replaceLeadingZeros(&buffer[2], 7, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(&buffer[2], 7, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     prim = func_8002C56C(ot, prim, x, y, &buffer[2], 7);
     x += 64;
     return drawIcon(ot, prim, 11, x, y, g_menuTint[MENU_TINT_NORMAL]);
@@ -771,7 +771,7 @@ void *func_801F3824(void *ot, void *prim, s32 x, s32 y, u32 value) {
 /**
  * @brief Draw character name panel with icon.
  *
- * Looks up the character name via func_801F6AD0, renders it with
+ * Looks up the character name via GetMenuHelpText, renders it with
  * func_801F0FEC, configures g_menuDisplayCfg (icon 0x55), and draws
  * the panel border via DrawMenuWindow.
  */
@@ -779,7 +779,7 @@ void *func_801F38F8(s32 a0, s32 a1, s32 a2) {
     u8 *ret1;
     s32 ret2;
 
-    ret1 = func_801F6AD0(*(u8 *)(a0 + 0x46));
+    ret1 = GetMenuHelpText(*(u8 *)(a0 + 0x46));
     ret2 = func_801F0FEC(a1, a2, 0x22, 0xF, ret1, 7);
     g_menuDisplayCfg.iconType = 0x55;
     g_menuDisplayCfg.iconSubType = 0;
@@ -802,7 +802,7 @@ void *func_801F3994(u8 *text, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
  * the first char of menu string 0xB) and prints them 18 pixels below via
  * func_8002C56C.
  *
- * @note getMenuString (main exe) is deliberately called without a prototype
+ * @note GetKernelMiscText (main exe) is deliberately called without a prototype
  *       here, as in the original build; bc_object2.h carries the battle-side
  *       declaration and menumain must not include battle-overlay headers.
  *
@@ -822,13 +822,13 @@ static void *func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
     cursor = (s32)drawIconClut((void *)ctx, (TSPRT *)dl, ICON_LV_YELLOW, y, a4, g_menuTint[MENU_TINT_NORMAL], (a5 << 6) + 2);
     y += 0x12;
     intToDecStringShort(val, buf, digits);
-    str = (u8 *)getMenuString(0xB);
+    str = (u8 *)GetKernelMiscText(MISC_TEXT_DIGITS);
     replaceLeadingZeros(buf + 2, 2, digits, str[0]);
     return func_8002C56C(ctx, cursor, y, a4, buf + 2, a5);
 }
 
 void *func_801F3ABC(s32 value, void *ot, SPRT *prim, s32 x, s32 y, u32 color) {
-    u8 *str = func_801F6AFC(18);
+    u8 *str = GetMenuLabel(18);
     prim = func_801F0FEC(ot, prim, x, y, str, color);
     x += 62;
     return drawNumberMenuTint(ot, prim, (y << 16) | (x & 0xFFFF), value, color);
@@ -845,26 +845,26 @@ static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, 
     ptr = &buffer[0];
     intToDecStringShort(value1, ptr, digitBase);
     ptr = &buffer[1];
-    replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(ptr, 3, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[1];
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
-    text = func_801F6AFC(16);
+    text = GetMenuLabel(16);
     x += 33;
     prim = func_8002C56C(ot, prim, x, y, text, color);
     x += 9;
     ptr = &buffer[0];
     intToDecStringShort(value2, ptr, digitBase);
     ptr = &buffer[1];
-    replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(ptr, 3, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[1];
     return func_8002C56C(ot, prim, x, y, ptr, color);
 }
 
 void *func_801F3CE0(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, u32 color) {
-    prim = func_801F0FEC(ot, prim, x, y, func_801F6AFC(17), color);
+    prim = func_801F0FEC(ot, prim, x, y, GetMenuLabel(17), color);
     x += 62;
     prim = drawNumberMenuTint(ot, prim, (y << 0x10) | (x & 0xFFFF), value1, color);
-    prim = func_801F0FEC(ot, prim, x, y, func_801F6AFC(16), color);
+    prim = func_801F0FEC(ot, prim, x, y, GetMenuLabel(16), color);
     x += 48;
     return drawNumberMenuTint(ot, prim, (y << 0x10) | (x & 0xFFFF), value2, color);
 }
@@ -881,24 +881,24 @@ void *func_801F3DE4(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, 
     digitBase = g_numberFormat.digits[0];
     x2 = x;
     y2 = y;
-    text = func_801F6AFC(14);
+    text = GetMenuLabel(14);
     y -= 3;
     prim2 = drawDecodedText(ot, prim, x, y, text, color);
     x += 86;
     ptr = &buffer[0];
     intToDecString(value1, ptr, digitBase);
     ptr = &buffer[2];
-    replaceLeadingZeros(ptr, 7, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(ptr, 7, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[2];
     prim = func_8002C56C(ot, prim2, x, y + 2, ptr, color);
     prim = drawIcon(ot, prim, ICON_LETTER_P, x + 64, y + 2, g_menuTint[MENU_TINT_NORMAL]);
-    text = func_801F6AFC(15);
+    text = GetMenuLabel(15);
     prim3 = drawDecodedText(ot, prim, x2, y2 + 8, text, color);
     x = x2 + 86;
     ptr = &buffer[0];
     intToDecString(value2, ptr, digitBase);
     ptr = &buffer[2];
-    replaceLeadingZeros(ptr, 7, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(ptr, 7, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[2];
     prim = func_8002C56C(ot, prim3, x, y2 + 10, ptr, color);
     return drawIcon(ot, prim, ICON_LETTER_P, x2 + 150, y2 + 10, g_menuTint[MENU_TINT_NORMAL]);
@@ -936,7 +936,7 @@ static void *func_801F3FE8(MainMenuCtx *s, void *ot, void *prim, s32 arg3) {
         CharMenuInfo *charMenuInfo = &g_charMenuInfo[charId];
         CharacterData *charData = &g_gameState.chars[charId];
         u32 color = func_801F3FB4(charMenuInfo->statusFlags);
-        u8 *charName = getCharName(charData->characterId);
+        u8 *charName = GetCharacterName(charData->characterId);
         s32 y3 = y + 44;
         prim = func_801F3994(charName, ot, prim, 40, y3, color);
         y3 = y + 46;
@@ -992,7 +992,7 @@ static void *func_801F42A4(MainMenuCtx *ctx, void *ot, void *prim, s32 partySlot
         CharMenuInfo *charMenuInfo = &g_charMenuInfo[charId];
         CharacterData *charData = &g_gameState.chars[charId];
         s32 color = func_801F3FB4(charMenuInfo->statusFlags);
-        u8 *charName = getCharName(charData->characterId);
+        u8 *charName = GetCharacterName(charData->characterId);
         prim = func_801F3994(charName, ot, prim, 40, itemY, color);
         x = 162;
         itemY = yOffset + 46;
@@ -1037,7 +1037,7 @@ static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y,
     y += index / 2 * 24;
     drawX = x + 9;
     drawY = y + 4;
-    charName = getCharName(character->characterId);
+    charName = GetCharacterName(character->characterId);
     prim = func_801F0FEC(ot, prim, drawX, drawY, charName, color);
     clut = (color * 64) + 2;
     drawY = y + 17;
@@ -1046,7 +1046,7 @@ static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y,
     ptr = &buffer[0];
     intToDecStringShort(menuInfo->currentLevel, ptr, digitBase);
     ptr = &buffer[2];
-    replaceLeadingZeros(ptr, 2, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(ptr, 2, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     prim = func_8002C56C(ot, prim, drawX, drawY, ptr, color);
     drawX = x + 59;
     prim = drawIconClut(ot, prim, ICON_HP_YELLOW, drawX, drawY, g_menuTint[MENU_TINT_NORMAL], clut);
@@ -1054,7 +1054,7 @@ static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y,
     ptr = &buffer[0];
     intToDecStringShort(menuInfo->currentHp, ptr, digitBase);
     ptr = &buffer[1];
-    replaceLeadingZeros(ptr, 3, digitBase, getMenuString(11)[0]);
+    replaceLeadingZeros(ptr, 3, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     prim = func_8002C56C(ot, prim, drawX, drawY, ptr, color);
     drawX = x + 59;
     drawY = y + 25;
@@ -1168,7 +1168,7 @@ static void *func_801F49A4(MainMenuCtx *s, void *ot, void *prim) {
     }
 
     cfg = &g_menuDisplayCfg;
-    text = func_801F6AFC(42);
+    text = GetMenuLabel(42);
 
     width = getFirstLineWidth(text) + 20;
     cfg->windowBackgroundRect.w = width;
@@ -1206,9 +1206,9 @@ static void *func_801F4A98(MainMenuCtx *s, void *ot, void *prim) {
     prim = func_801F38F8(s, ot, prim);
     prim = func_801F486C(s, ot, prim);
     if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
-        gil = g_gameState.mainData.party.dreamGil;
+        gil = g_gameState.mainData.dreamGil;
     } else {
-        gil = g_gameState.mainData.party.gil;
+        gil = g_gameState.mainData.gil;
     }
     prim = func_801F36E8(ot, prim, x + 10, y + 16);
     prim = func_801F3824(ot, prim, x + 10, y + 27, gil);
@@ -1399,7 +1399,7 @@ void func_801F5190(s32 charId) {
     s32 i;
 
     data = &g_charMenuInfo[charId];
-    btlChars = &g_battleChars.chars[0];
+    btlChars = &g_partyData.chars[0];
     setPartyLeader(charId);
     data->currentLevel = btlChars->currentLevel;
     data->currentHp = btlChars->currentHp;
@@ -1435,8 +1435,8 @@ void func_801F5300(void) {
     s32 i = 0;
 
     for (; i < 3; i++) {
-        D_801FABC4[i] = g_gameState.mainData.party.partyMembers[i];
-        g_gameState.mainData.party.partyMembers[i] = PARTY_SLOT_EMPTY;
+        D_801FABC4[i] = g_gameState.mainData.partyMembers[i];
+        g_gameState.mainData.partyMembers[i] = PARTY_SLOT_EMPTY;
     }
 }
 
@@ -1445,7 +1445,7 @@ void func_801F5340(void) {
     s32 i = 0;
 
     for (; i < 3; i++) {
-        g_gameState.mainData.party.partyMembers[i] = D_801FABC4[i];
+        g_gameState.mainData.partyMembers[i] = D_801FABC4[i];
     }
 }
 
@@ -1453,12 +1453,12 @@ void func_801F5340(void) {
  * @brief Recalculate party slot @p a0's stats and copy the result to @p dst.
  *
  * @param a0  Party slot to recalculate.
- * @param dst Receives the computed stat sheet (g_battleChars' first entry).
+ * @param dst Receives the computed stat sheet (g_partyData' first entry).
  */
 void func_801F537C(s32 a0, BattleCharData *dst) {
     func_801F5300();
     func_801F5190(a0);
-    *dst = g_battleChars.chars[0];
+    *dst = g_partyData.chars[0];
     func_801F5340();
     recalcPartyStats();
 }
@@ -1492,7 +1492,7 @@ static void func_801F5490(MainMenuCtx *ctx) {
     } else {
         s32 val2 = ctx->field20;
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-            s32 member = g_gameState.mainData.party.partyMembers[i];
+            s32 member = g_gameState.mainData.partyMembers[i];
             if (member != PARTY_SLOT_EMPTY) {
                 val2 &= ~(1 << member);
             }
@@ -1504,7 +1504,7 @@ static void func_801F5490(MainMenuCtx *ctx) {
         }
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        s32 member = g_gameState.mainData.party.partyMembers[i];
+        s32 member = g_gameState.mainData.partyMembers[i];
         if (member != PARTY_SLOT_EMPTY && ((ctx->field20 >> member) & 1)) {
             val1 |= 1 << member;
             ctx->party[i] = member;
@@ -1636,7 +1636,7 @@ void func_801F5868(s32 entityId, s32 hp) {
     if (entityId >= 16) {
         s32 gfId = entityId - 16;
         g_gameState.gfs[gfId].hp = hp;
-        g_battleChars.gfs[gfId].hp = hp;
+        g_partyData.gfs[gfId].hp = hp;
     } else {
         g_gameState.chars[entityId].currentHp = hp;
         g_charMenuInfo[entityId].currentHp = hp;
@@ -1649,7 +1649,7 @@ s32 func_801F58EC(s32 entityId) {
         return g_charMenuInfo[entityId].maxHp;
     } else {
         s32 gfId = entityId - 16;
-        return g_battleChars.gfs[gfId].maxHp;
+        return g_partyData.gfs[gfId].maxHp;
     }
 }
 
@@ -1659,7 +1659,7 @@ s32 func_801F5938(s32 entityId) {
         return g_charMenuInfo[entityId].currentLevel;
     } else {
         s32 gfId = entityId - 16;
-        return g_battleChars.gfs[gfId].level;
+        return g_partyData.gfs[gfId].level;
     }
 }
 
@@ -1952,7 +1952,7 @@ void *func_801F605C(void* ot, void* prim, s32 x, s32 y, CharMenuInfo *info) {
             color = DIALOG_COLOR_GRAY;
         }
         if (cmdId != BATTLE_CMD_NONE) {
-            u8 *cmdName = getBattleCommandName(cmdId);
+            u8 *cmdName = GetBattleCommandName(cmdId);
             prim = func_801F0FEC(ot, prim, x2, y2, cmdName, color);
         }
         y2 += 13;
@@ -2051,7 +2051,7 @@ void *func_801F64A4(void *ot, void *prim, s32 x, s32 y, CharacterData *chr, Char
     prim = MenuDrawPortrait(chr->characterId, ot, prim, x2, y2, g_menuTint[0]);
     x2 = x + 79;
     color = func_801F3FB4(info->statusFlags);
-    chrName = getCharName(chr->characterId);
+    chrName = GetCharacterName(chr->characterId);
     prim = func_801F3994(chrName, ot, prim, x2, y2, color);
     y2 = y + 75;
     prim = func_801F3ABC(info->currentLevel, ot, prim, x2, y2, color);
@@ -2084,7 +2084,7 @@ void *func_801F65F0(void *a0, void *a1, s32 a2, s32 a3, CharacterData *a4, CharM
  * @brief Draw a weapon's name in its status panel slot.
  *
  * Anchors g_menuDisplayCfg at (x+200, y+121) with a 154x22 box and no
- * icon, draws the name from getWeaponName(weaponId) at (x+209, y+128)
+ * icon, draws the name from GetWeaponName(weaponId) at (x+209, y+128)
  * via func_801F0FEC, then draws the panel frame with DrawMenuWindow at
  * full intensity.
  *
@@ -2111,7 +2111,7 @@ void func_801F66B0(s32 ctx, s32 dl, s32 x, s32 y, s32 weaponId) {
     g_menuDisplayCfg.windowBackgroundRect.y = y;
     g_menuDisplayCfg.windowBackgroundRect.h = 22;
     y += 7;
-    name = getWeaponName(weaponId);
+    name = GetWeaponName(weaponId);
     dl = func_801F0FEC(ctx, dl, x, y, name, 7);
     DrawMenuWindow(ctx, dl, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
@@ -2264,12 +2264,11 @@ u8 *func_801F6AA4(s32 a0) {
 }
 
 /** @brief Look up string @p a0 in menu text category 0, with the last flag set. */
-u8 *func_801F6AD0(s32 a0) {
+u8 *GetMenuHelpText(s32 a0) {
     return GetMenuText(0, 0, a0, 1);
 }
 
-/** @brief Look up character description string. */
-u8 *func_801F6AFC(s32 a0) {
+u8 *GetMenuLabel(s32 a0) {
     return GetMenuText(0, 0, a0, 0);
 }
 
@@ -2286,11 +2285,11 @@ static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId) {
     CharacterData *chr = &g_gameState.chars[charId];
     charId = chr->characterId;
     color = func_801F3FB4(chr->statusFlags);
-    chrName = getCharName(charId);
+    chrName = GetCharacterName(charId);
     prim2 = func_801F0FEC(ot, prim, x, y, chrName, color);
     prim = drawIconClut(ot, prim2, ICON_HP_YELLOW, x + 104, y + 2, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
-    intToDecStringShort(chr->currentHp, buffer, getMenuString(11)[1]);
-    replaceLeadingZeros(buffer, 4, getMenuString(11)[1], getMenuString(11)[0]);
+    intToDecStringShort(chr->currentHp, buffer, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+    replaceLeadingZeros(buffer, 4, GetKernelMiscText(MISC_TEXT_DIGITS)[1], GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     return func_8002C56C(ot, prim, x + 116, y + 2, buffer, color);
 }
 
@@ -2420,10 +2419,10 @@ void func_801F7148(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     u32 h;
     u32 w;
     if (arg1 == NULL) {
-        arg1 = func_801F6AFC(47);
+        arg1 = GetMenuLabel(47);
     }
     if (arg2 == NULL) {
-        arg2 = func_801F6AFC(48);
+        arg2 = GetMenuLabel(48);
     }
     if (arg0 != NULL) {
         D_801FACC8 = arg0;
@@ -2469,7 +2468,7 @@ void func_801F72C4(void) {
 
     D_801FACE8 = 0;
     for (i = 0; i < 16; i++) {
-        if (g_gameState.gfs[i].exists & GF_EXISTS) {
+        if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
             s32 n = func_800369CC(i, list, 0);
             AbilityListEntry *p = list;
 
@@ -2504,23 +2503,20 @@ s32 func_801F7394(s32 a0) {
  * Sets up g_menuDisplayCfg rendering params (icon 0x4A), then renders
  * the list, scroll indicator, and footer/help text.
  */
-void func_801F739C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, MenuRowCallback a5) {
-    s32 base = (s32)&g_menuDisplayCfg;
-    s32 ret1;
-    s32 ret2;
+void *func_801F739C(void *a0, void *a1, s32 a2, s32 a3, s32 a4, MenuRowCallback a5) {
+    MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-    *(u8 *)(base + 0x10) = 0x4A;  /* iconType */
-    *(u8 *)(base + 0x11) = 0;     /* iconSubType */
-    *(s16 *)&g_menuDisplayCfg = a2;     /* x */
-    *(s16 *)(base + 4) = 0x9A;    /* w */
-    *(s16 *)(base + 2) = a3;      /* y */
-    *(s16 *)(base + 6) = 0x40;    /* h */
-    *(u8 *)(base + 0x13) = 4;     /* columnCount */
-    *(u8 *)(base + 0x1E) = a4;    /* itemId */
-
-    ret1 = func_801F5F30(a0, a1, a2 + 0x24, a3, g_menuTint[MENU_TINT_NORMAL], *(u8 *)(base + 0x16) /* pageStart */);
-    ret2 = func_801F5F60(a0, ret1, g_menuTint[MENU_TINT_NORMAL], 3);
-    func_801EFBB4(a0, ret2, a5);
+    cfg->iconType = ICON_MAGIC;
+    cfg->iconSubType = 0;
+    cfg->windowBackgroundRect.x = a2;
+    cfg->windowBackgroundRect.w = 154;
+    cfg->windowBackgroundRect.y = a3;
+    cfg->windowBackgroundRect.h = 64;
+    cfg->columnCount = 4;
+    cfg->itemId = a4;
+    a1 = func_801F5F30(a0, a1, a2 + 36, a3, g_menuTint[MENU_TINT_NORMAL], cfg->pageStart);
+    a1 = func_801F5F60(a0, a1, g_menuTint[MENU_TINT_NORMAL], 3);
+    return func_801EFBB4(a0, a1, a5);
 }
 
 s32 func_801F7454(s32 charId, s32 magicId, s32 amount) {

@@ -32,7 +32,7 @@ static void clearCharSlotData(BattleCharData *charData);
 
 
 void func_800229FC(s32 slot) {
-    BattleCharData *bc = &g_battleChars.chars[slot];
+    BattleCharData *bc = &g_partyData.chars[slot];
     s32 i;
 
     for (i = 0; i < 32; i++) {
@@ -41,7 +41,7 @@ void func_800229FC(s32 slot) {
             bc->magicArgs[i].flags = BTL_CMD_ARG_TARGETS_KO;
         }
 	// Should this be called isMagicJunctioned()?
-        if (hasJunctionedAbility(slot, bc->magicArgs[i].id)) {
+        if (IsMagicJunctioned(slot, bc->magicArgs[i].id)) {
             bc->magicArgs[i].flags |= BTL_CMD_ARG_JUNCTIONED;
         }
         bc->magicArgs[i].targetInfo = g_kernel.magic[bc->magicArgs[i].id].targetInfo;
@@ -105,7 +105,7 @@ static void applyPartyAbilityFlags(s32 charIdx) {
         u8 ability = g_gameState.chars[charIdx].abilities[i];
         u32 idx = ability - PARTY_ABILITY_FIRST;
         if (idx < PARTY_ABILITY_END - PARTY_ABILITY_FIRST) {
-            g_battleChars.abilityFlags |= g_kernel.partyAbilities[idx].typeField;
+            g_partyData.abilityFlags |= g_kernel.partyAbilities[idx].typeField;
         }
     }
 }
@@ -180,7 +180,7 @@ static void clearCharSlotData(BattleCharData *charData) {
 
 void func_80022E08(s32 charIdx, s32 slot) {
     CharacterData *cd = &g_gameState.chars[charIdx];
-    BattleCharData *bc = &g_battleChars.chars[slot];
+    BattleCharData *bc = &g_partyData.chars[slot];
     u16 gfBits;
     s32 i;
     s32 j;
@@ -287,7 +287,7 @@ s32 clampToMaxHp(s32 value) {
 
 void func_800231E0(s32 charIdx, s32 battleSlot) {
     CharacterData *cd = &g_gameState.chars[charIdx];
-    BattleCharData *bc = &g_battleChars.chars[battleSlot];
+    BattleCharData *bc = &g_partyData.chars[battleSlot];
     s32 i;
     s32 hp;
 
@@ -349,7 +349,7 @@ void func_800231E0(s32 charIdx, s32 battleSlot) {
 
 
 void func_8002363C(s32 gfIdx) {
-    BattleGfEntry *gs = &g_battleChars.gfs[gfIdx];
+    BattleGfEntry *gs = &g_partyData.gfs[gfIdx];
     GfSaveData *save = &g_gameState.gfs[gfIdx];
     u32 bits;
     s32 ability;
@@ -394,7 +394,7 @@ void func_8002363C(s32 gfIdx) {
 void recalcAllGfStats(void) {
     s32 i;
     for (i = 0; i < GF_COUNT; i++) {
-        if (g_gameState.gfs[i].exists & GF_EXISTS) {
+        if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
             func_8002363C(i);
         }
     }
@@ -404,11 +404,11 @@ void recalcAllGfStats(void) {
 void recalcPartyStats(void) {
     s32 i;
 
-    g_battleChars.abilityFlags = 0;
+    g_partyData.abilityFlags = 0;
 
     for (i = 0; i < 3; i++) {
-        func_80022E08(g_gameState.mainData.party.partyMembers[i], i);
-        func_800231E0(g_gameState.mainData.party.partyMembers[i], i);
+        func_80022E08(g_gameState.mainData.partyMembers[i], i);
+        func_800231E0(g_gameState.mainData.partyMembers[i], i);
     }
 
     recalcAllGfStats();

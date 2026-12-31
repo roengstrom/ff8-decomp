@@ -13,6 +13,7 @@
 #include "psxsdk/libgte.h"
 #include "ui/display.h"
 #include "ui/icon.h"
+#include "kernel.h"
 
 void *func_801E6884(void *ot, void *prim, s32 x, s32 y, s32 arg4, s32 arg5);
 void *func_801E6A8C(void *, void *, s32, s32, s32);
@@ -60,17 +61,17 @@ static void func_801E592C(s32 arg0) {
 /**
  * @brief Configure GF ability display by looking up base and alternate addresses.
  *
- * Calls getMenuString(0x79) for a base lookup, passes the result with @p a1
- * to CopyString. Then calls getMagicNamePtr on @p a0+0x40 for an alternate
+ * Calls GetKernelMiscText(MISC_TEXT_GF_SPACE) for a base lookup, passes the result with @p a1
+ * to CopyString. Then calls GetMagicName on @p a0+0x40 for an alternate
  * lookup, passing that result with @p a1 to AppendString.
  *
  * @param a1 Destination or context pointer for ability storage.
  */
 void func_801E5988(s32 a0, u8 *a1) {
     u8 *val;
-    val = getMenuString(0x79);
+    val = GetKernelMiscText(MISC_TEXT_GF_SPACE);
     CopyString(a1, val);
-    val = getMagicNamePtr(a0 + 0x40);
+    val = GetMagicName(a0 + 0x40);
     AppendString(a1, val);
 }
 
@@ -174,6 +175,7 @@ void *func_801E6C84(void *ot, void *prim) {
  * ability name and icon via func_801F0FEC and func_801F4EA8.
  *
  * @param arg4  GF index (stride 152 into g_gameState)
+ * @param arg5  Parameter passed to GetCharacterName
  * @param arg6  Bit shift amount for ability flag test
  * @param arg7  Icon type (u16)
  * @param arg8  Extra parameter for func_801F0FEC
@@ -189,7 +191,7 @@ void func_801E6D20(void *ot, void *prim, s32 x, s32 y, s32 arg4, volatile u32 ch
     s32 result;
 
     new_var = charId;
-    ret = getCharName(new_var);
+    ret = GetCharacterName(new_var);
     new_var3 = 2;
     new_var5 = 0x4E8;
     base = (s32)&g_gameState;

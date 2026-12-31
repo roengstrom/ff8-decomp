@@ -11,6 +11,7 @@
 #include "ui/icon.h"
 #include "ui/sprite.h"
 #include "ui/text.h"
+#include "kernel.h"
 
 /** @brief Entity naming menu options. */
 enum {
@@ -191,7 +192,7 @@ static void func_801E9DE4(u8 *str) {
  *
  * Returns 0 if the string is empty or consists entirely of space characters.
  * Otherwise, returns 1 if any character differs from the space character
- * obtained from the first byte of getMenuString(11).
+ * obtained from the first byte of GetKernelMiscText(MISC_TEXT_DIGITS).
  *
  * @param str Pointer to a null-terminated string.
  * @return 1 if the string contains a non-space character, 0 otherwise.
@@ -203,7 +204,7 @@ static s32 func_801E9E10(u8 *str) {
             if (ch == '\0') {
                 break;
             }
-            if (ch != getMenuString(11)[0]) {
+            if (ch != GetKernelMiscText(MISC_TEXT_DIGITS)[0]) {
                 return 1;
             }
         }
@@ -237,7 +238,7 @@ static void func_801E9EA8(EntityNamingMenuState *s, s32 isGridCharacter) {
     if (isGridCharacter != 0) {
         charPtr = &func_801E9E7C(D_801EB320[s->charGridIndex].strIds[row])[col];
     } else {
-        charPtr = &getMenuString(11)[0];
+        charPtr = &GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     }
     *nextCharPtr++ = *charPtr;
     *nextCharPtr = '\0';

@@ -39,7 +39,7 @@ s32 GetCardAttribute(s32 cardId, CardAttribute attribute) {
         case CARD_LOCATION_USED_UP:
             return (s32)getTableEntry(g_tripleTriadStrings, 50);
         case CARD_LOCATION_SQUALL:
-            return (s32)getCharName(CHAR_SQUALL);
+            return (s32)GetCharacterName(CHAR_SQUALL);
         default:
             return (s32)func_801F6324(g_cardLocationNameIds[data->cardLocations[cardId - TRIPLE_TRIAD_FIRST_RARE_CARD]]);
         }

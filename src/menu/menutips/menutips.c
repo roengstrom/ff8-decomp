@@ -9,6 +9,7 @@
 #include "psxsdk/libgpu.h"
 #include "psxsdk/libetc.h"
 #include "psxsdk/libgte.h"
+#include "kernel.h"
 
 #include "snd_sfx.h"
 #include "ui/dialog.h"
@@ -480,10 +481,10 @@ static s32 func_801E6018(u8 *arg0, u8 *arg1, TextMarker *arg2) {
                                 ch -= 48;
                                 value = g_gameState.gfs[ch].kos;
                             }
-                            intToDecString(value, buf, getMenuString(11)[1]);
-                            replaceLeadingZeros(buf, 9, getMenuString(11)[1], getMenuString(11)[0]);
+                            intToDecString(value, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+                            replaceLeadingZeros(buf, 9, GetKernelMiscText(MISC_TEXT_DIGITS)[1], GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
                             p = buf;
-                            while (*p == getMenuString(11)[0]) {
+                            while (*p == GetKernelMiscText(MISC_TEXT_DIGITS)[0]) {
                                 p++;
                             }
                             while (*p != 0) {

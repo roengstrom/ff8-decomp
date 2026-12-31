@@ -99,10 +99,10 @@ s32 func_800997E8(u16 *arg0) {
     end = (void *)D_800C97D0 + D_800C97D0->count;
     ptr = D_800C9ED8;
     result = 0;
-    if (g_battleChars.abilityFlags & 8) {
+    if (g_partyData.abilityFlags & 8) {
         val1 = 2;
     } else {
-        s32 tmp = g_battleChars.abilityFlags & 4;
+        s32 tmp = g_partyData.abilityFlags & 4;
         val1 = 0 < tmp;
     }
     if (val1 == 2) {

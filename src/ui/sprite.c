@@ -81,7 +81,7 @@ void func_80037308(NameFont *font, NameStrip out[PARTY_SLOT_COUNT])
         scratchPtr = scratch;
         pen = scratch + SCRATCH_MARGIN;
 
-        charId = g_gameState.mainData.party.partyMembers[i];
+        charId = g_gameState.mainData.partyMembers[i];
 
         if (charId == PARTY_SLOT_EMPTY) {
             continue;
@@ -102,7 +102,7 @@ void func_80037308(NameFont *font, NameStrip out[PARTY_SLOT_COUNT])
 
         ch = g_gameState.chars;
         ch += charId;
-        name = getCharName(ch->characterId);
+        name = GetCharacterName(ch->characterId);
 
         while (1) {
             code = *name++;

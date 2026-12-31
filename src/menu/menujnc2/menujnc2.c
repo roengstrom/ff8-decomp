@@ -114,7 +114,7 @@ next_string:
         if (ch == 0xA) {
             ch = *pos++;
             if (ch == 0x27) {
-                for (name = getCharName(nameId); *name != 0; name++) {
+                for (name = GetCharacterName(nameId); *name != 0; name++) {
                     *dst++ = *name;
                 }
                 continue;
@@ -954,7 +954,7 @@ void snapshotJunctionPreview(s32 charIdx) {
     g_gameState.chars[charIdx].junctedGfs = g_junctionChars[charIdx].junctedGfs;
     buildAvailableAbilities(charIdx);
     syncCharacterHp(charIdx);
-    CopyBytes((u8 *)&g_battleChars, (u8 *)&g_junctionPreview, sizeof(BattleCharData));
+    CopyBytes((u8 *)&g_partyData, (u8 *)&g_junctionPreview, sizeof(BattleCharData));
     g_gameState.chars[charIdx].junctedGfs = saved;
     func_801F1B4C(charIdx);
 }
@@ -1570,9 +1570,9 @@ void previewJunctionChange(s32 charIdx, s32 gfIdx, s32 slot, s32 abilityId) {
  *
  * For type 1 (commands): looks up the command ability ID from D_801EEF10,
  * reads its battle command from g_kernel, and returns that command's
- * description via getBattleCommandDesc.
+ * description via GetBattleCommandDescription.
  * For type 2 (abilities): looks up ability ID from D_801EEF40 and
- * returns its description via getAbilityDesc.
+ * returns its description via GetAbilityDescription.
  *
  * @param type Lookup type (0=none, 1=command, 2=ability).
  * @param index Index into the lookup table.
@@ -1593,7 +1593,7 @@ u8 *getAbilityNamePtr(s32 type, s32 index) {
             gfData = (u8 *)&g_kernel;
             stride = 8;
             /* g_kernel ability range J: typeField at offset 0x4180 + 5 = 0x4185 */
-            result = getBattleCommandDesc(gfData[(cmdId - 0x14) * stride + 0x4185]);
+            result = GetBattleCommandDescription(gfData[(cmdId - 0x14) * stride + 0x4185]);
         } else {
             result = NULL;
         }
@@ -1601,7 +1601,7 @@ u8 *getAbilityNamePtr(s32 type, s32 index) {
     case 2:
         if (index < D_801EEF9A) {
             u8 ablId = D_801EEF40[index * 2];
-            result = getAbilityDesc(ablId);
+            result = GetAbilityDescription(ablId);
         } else {
             result = NULL;
         }
@@ -2133,9 +2133,9 @@ dispatch:
             }
             if (col != 0) {
                 if (fr < 3) {
-                    { s32 b = (s32)&g_kernel; u8 *p = (u8 *)((col - 0x14) * 8 + b); ctx->itemPtr = getBattleCommandDesc(p[0x4185]); }
+                    { s32 b = (s32)&g_kernel; u8 *p = (u8 *)((col - 0x14) * 8 + b); ctx->itemPtr = GetBattleCommandDescription(p[0x4185]); }
                 } else {
-                    ctx->itemPtr = getAbilityDesc(col);
+                    ctx->itemPtr = GetAbilityDescription(col);
                 }
             } else {
                 ctx->itemPtr = NULL;
@@ -2493,7 +2493,7 @@ dispatch:
             ctx->statScale = 0x1000;
             ctx->unk42 = 3;
             ctx->unk5C = 1;
-            func_801F7148(func_801F6AFC(0x3A), 0, renderInnerPanel(0x1D), 0x40);
+            func_801F7148(GetMenuLabel(0x3A), 0, renderInnerPanel(0x1D), 0x40);
             *statePtr = 0x2C;
             break;
         case 0x2C:
@@ -2997,12 +2997,12 @@ dispatch:
             grp = g_gameState.chars[ctx->charIdx].magic[ctx->unk50].magicId;
             col = D_801EEAC0[ctx->unk58];
             if (g_gameState.chars[ctx->charIdx].junctions[col] == grp) {
-                if (func_801F1CE8(ctx->charIdx, grp, ctx->charIdx) != 0) {
+                if (func_801F1CE8(ctx->charIdx, grp) != 0) {
                     func_801F78D8(ctx->charIdx, grp);
                     ctx->unk61 = 1;
                 }
             } else {
-                func_801F78D8(ctx->charIdx, grp, ctx->charIdx);
+                func_801F78D8(ctx->charIdx, grp);
                 ctx->unk61 = 1;
                 g_gameState.chars[ctx->charIdx].junctions[col] = grp;
             }
@@ -3167,7 +3167,7 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
     yBase += 0x7F;
     entry = D_801EEBA8;
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
 
     for (i = 0; i < 13; i++, entry++) {
         if (i == 10) {
@@ -3183,7 +3183,7 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
         y = tmp + yBase;
 
         baseFlags = encodeBattleAbilityFlags(&g_junctionPreview);
-        currentFlags = encodeBattleAbilityFlags((BattleCharData *)&g_battleChars);
+        currentFlags = encodeBattleAbilityFlags((BattleCharData *)&g_partyData);
 
         /* Preview stat value when ability slot i is junctioned (else 0). */
         bit = 1 << i;
@@ -3197,7 +3197,7 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
         bit = 1 << i;
         tmp = bit;
         if (currentFlags & tmp) {
-            currentVal = ((BattleCharData *)&g_battleChars)->atkStatusHitChance - 100;
+            currentVal = ((BattleCharData *)&g_partyData)->atkStatusHitChance - 100;
         } else {
             currentVal = 0;
         }
@@ -3221,9 +3221,9 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
-        fmtParam = getMenuString(0xB)[1];
-        replaceLeadingZeros(&buf[2], 2, fmtParam, getMenuString(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(&buf[2], 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, &buf[2], color);
     }
@@ -3270,7 +3270,7 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     yBase += 0x78;
     entry = D_801EEB40;
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
 
     for (i = 0; i < 13; i++, entry++) {
         color = 7;
@@ -3285,7 +3285,7 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
         statOffset = entry->statOffset;
         /* Preview byte read first (held), then current byte; both decoded. */
         tmp = ((u8 *)&g_junctionPreview)[statOffset];
-        currentVal = ((u8 *)&g_battleChars)[statOffset];
+        currentVal = ((u8 *)&g_partyData)[statOffset];
         indicator = 7;
         baseVal = func_801F5104(tmp);
         currentVal = func_801F5104(currentVal);
@@ -3304,9 +3304,9 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
-        fmtParam = getMenuString(0xB)[1];
-        replaceLeadingZeros(&buf[2], 2, fmtParam, getMenuString(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(&buf[2], 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, &buf[2], color);
     }
@@ -3330,7 +3330,7 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
  * Shown when the user is navigating junction to EL-A/D > Elemental attack.
  * Iterates the D_801EEC10 table (8 rows). Each row compares the preview
  * element flags/value (g_junctionPreview atkElem fields) against the current ones
- * (g_battleChars.chars[0].atkElements/g_battleChars.chars[0].atkElementPercent) via a per-row bit test to pick the up/down change
+ * (g_partyData.chars[0].atkElements/g_partyData.chars[0].atkElementPercent) via a per-row bit test to pick the up/down change
  * indicator, then renders the label, indicator, and the numeric value.
  *
  * @param renderCtx Render context.
@@ -3358,14 +3358,14 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
     u8 buf[12];
 
     baseFlags = g_junctionPreview.atkElements;
-    currentFlags = g_battleChars.chars[0].atkElements;
+    currentFlags = g_partyData.chars[0].atkElements;
 
     xBase += 0x88;
     yBase += 0x93;
     entry = D_801EEC10;
 
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
     i = 0;
     bufPtr = &buf[2];
 
@@ -3388,7 +3388,7 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
         bit = 1 << i;
         tmp = bit;
         if (currentFlags & tmp) {
-            currentVal = g_battleChars.chars[0].atkElementPercent;
+            currentVal = g_partyData.chars[0].atkElementPercent;
         } else {
             currentVal = 0;
         }
@@ -3409,9 +3409,9 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
-        fmtParam = getMenuString(0xB)[1];
-        replaceLeadingZeros(bufPtr, 2, fmtParam, getMenuString(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(bufPtr, 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, bufPtr, color);
     }
@@ -3435,7 +3435,7 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
  * Shown when the user is navigating junction to EL-A/D > Elemental defence.
  * Sibling of renderStatTableC (shares the D_801EEC10 table). Iterates 8 rows;
  * each reads a u16 stat value at the row's statOffset from the preview char
- * data (g_junctionPreview) and the current char (g_battleChars), compares them
+ * data (g_junctionPreview) and the current char (g_partyData), compares them
  * for the up/down change indicator, optionally draws @c ICON_GREEN_STAR when
  * func_801F5144 holds (a value of 901 or more), then renders the label, indicator, and formatted value.
  *
@@ -3468,7 +3468,7 @@ void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
     yBase += 0x93;
     entry = D_801EEC10;
     cfg = &g_menuDisplayCfg;
-    fmtResult = func_801F6AFC(0x14);
+    fmtResult = GetMenuLabel(0x14);
     i = 0;
     bufPtr = &buf[2];
 
@@ -3484,7 +3484,7 @@ void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
         previewBase = (u8 *)&g_junctionPreview;
         statOffset = entry->statOffset;
         baseVal = *(u16 *)(previewBase + statOffset);
-        currentVal = *(u16 *)((u8 *)&g_battleChars + statOffset);
+        currentVal = *(u16 *)((u8 *)&g_partyData + statOffset);
         indicator = 7;
         color = 7;
         if (baseVal < currentVal) {
@@ -3506,9 +3506,9 @@ void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, getMenuString(0xB)[1]);
-        fmtParam = getMenuString(0xB)[1];
-        replaceLeadingZeros(bufPtr, 2, fmtParam, getMenuString(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(bufPtr, 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, bufPtr, color);
     }
@@ -3562,7 +3562,7 @@ void *renderStatGrid(void *renderCtx, void *cursorY, s32 x, s32 y) {
             yPos = y + yOff;
             cursorY = drawIcon(ctx, cursorY, table->category + ICON_ABILITY_JUNCTION, xPos, yPos - 2, g_menuTint[MENU_TINT_NORMAL]);
             xPos += 14;
-            namePtr = getAbilityName(table->slotIndex);
+            namePtr = GetAbilityName(table->slotIndex);
             gfInfo = 7;
             table++;
             i++;
@@ -3840,7 +3840,7 @@ void *renderGfMagicGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s3
                 color = 7;
             }
 
-            namePtr = getMagicNamePtr(i + 0x40);
+            namePtr = GetMagicName(i + 0x40);
             cursorY = drawDecodedText(renderCtx, cursorY, x, y - 3, namePtr, color);
         }
     } while (++i < numGfs);
@@ -3891,7 +3891,7 @@ void *renderGfMagicEntry(void *renderCtx, void *cursorY, s32 col, s32 row, s32 x
         if (gf->charIdx != 0xFF) {
             color = gf->charIdx == g_menuDisplayCfg.itemAttr;
         }
-        namePtr = getMagicNamePtr(idx + 0x40);
+        namePtr = GetMagicName(idx + 0x40);
         cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.windowBackgroundRect.x + xOff, 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13, namePtr, color);
         if (gf->charIdx != 0xFF) {
             ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
@@ -3974,7 +3974,7 @@ s32 checkJunctionCompat(s32 currentMask, s32 availMask, s32 abilityBit) {
  * Iterates over junction slots for a stat type, rendering each assigned
  * magic name with availability coloring, compatibility indicators, and
  * stat value formatting. Calls checkJunctionCompat to check slot availability
- * and getMagicNamePtr for spell name lookup.
+ * and GetMagicName for spell name lookup.
  *
  * @param renderCtx Render context.
  * @param cursorY Current cursor Y position.
@@ -4025,14 +4025,14 @@ void *renderJunctionSlotDetail(void *renderCtx, void *cursorY, s32 x, s32 y, s32
            pointer variable colors differently. */
         name = (u8 *)&g_junctionPreview + D_801EEAD4[slotIdx].statOffset;
         baseVal = *(u16 *)name;
-        name = (u8 *)&g_battleChars + D_801EEAD4[slotIdx].statOffset;
+        name = (u8 *)&g_partyData + D_801EEAD4[slotIdx].statOffset;
         curVal = *(u16 *)name;
     } else {
         name = (u8 *)&g_junctionPreview + D_801EEAD4[slotIdx].statOffset;
         /* Regalloc: preview byte staged through yPos (dead here) before baseVal. */
         yPos = *name;
         baseVal = yPos;
-        name = (u8 *)&g_battleChars + D_801EEAD4[slotIdx].statOffset;
+        name = (u8 *)&g_partyData + D_801EEAD4[slotIdx].statOffset;
         curVal = *name;
     }
     xPos = x + 0x20;
@@ -4045,7 +4045,7 @@ void *renderJunctionSlotDetail(void *renderCtx, void *cursorY, s32 x, s32 y, s32
            in the second test's block (delay-slot placement). */
         magicBit = 1 << slot;
         if (availFlags & magicBit) {
-            name = getMagicNamePtr(magicId);
+            name = GetMagicName(magicId);
         } else {
             name = renderInnerPanel(0x1A);
         }
@@ -4098,7 +4098,7 @@ void *renderJunctionSlotDetail(void *renderCtx, void *cursorY, s32 x, s32 y, s32
             xPos = x + 0x98;
         }
         yPos = y + 2;
-        name = func_801F6AFC(0x14);
+        name = GetMenuLabel(0x14);
         cursorY = func_8002C56C(renderCtx, cursorY, xPos, yPos, name, available);
     }
     return cursorY;
@@ -4262,7 +4262,7 @@ void *renderElemJunctionPanel(void *renderCtx, void *cursorY, s32 x, s32 y, s32 
     if (magicId == 0) {
         name = renderInnerPanel(0x1A);
     } else {
-        name = getMagicNamePtr(magicId);
+        name = GetMagicName(magicId);
     }
     cursorY = func_801F0FEC(renderCtx, cursorY, x + nameCol, yPos, name, available);
 
@@ -4291,7 +4291,7 @@ void *renderElemJunctionPanel(void *renderCtx, void *cursorY, s32 x, s32 y, s32 
             if (magicId == 0) {
                 name = renderInnerPanel(0x1A);
             } else {
-                name = getMagicNamePtr(magicId);
+                name = GetMagicName(magicId);
             }
             cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, name, available);
         }
@@ -4344,7 +4344,7 @@ void *renderStatusJunctionPanel(void *renderCtx, void *cursorY, s32 x, s32 y, s3
     if (magicId == 0) {
         name = renderInnerPanel(0x1A);
     } else {
-        name = getMagicNamePtr(magicId);
+        name = GetMagicName(magicId);
     }
     cursorY = func_801F0FEC(renderCtx, cursorY, x + nameCol, yPos, name, available);
 
@@ -4373,7 +4373,7 @@ void *renderStatusJunctionPanel(void *renderCtx, void *cursorY, s32 x, s32 y, s3
             if (magicId == 0) {
                 name = renderInnerPanel(0x1A);
             } else {
-                name = getMagicNamePtr(magicId);
+                name = GetMagicName(magicId);
             }
             cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, name, available);
         }
@@ -4616,7 +4616,7 @@ void *renderMagicJunctionEntry(void *renderCtx, void *cursorY, s32 col, s32 row,
         if ((mask & bit) == 0) {
             color = 0;
         }
-        namePtr = getMagicNamePtr(magicId);
+        namePtr = GetMagicName(magicId);
         cursorY = func_801F0FEC(renderCtx, cursorY, 0xC + g_menuDisplayCfg.windowBackgroundRect.x + xOff, 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13, namePtr, color);
         ysum = 7 + g_menuDisplayCfg.windowBackgroundRect.y + row * 13;
         xsum = 0x6C + g_menuDisplayCfg.windowBackgroundRect.x + xOff;
@@ -4759,7 +4759,7 @@ void *renderAbilityListEntry(void *ctx, void *cursorY, s32 row, s32 col, s32 pan
                     }
                 }
             }
-            cursorY = func_801F0FEC(ctx, cursorY, stringX, textY, getAbilityName(abilityId), highlight);
+            cursorY = func_801F0FEC(ctx, cursorY, stringX, textY, GetAbilityName(abilityId), highlight);
         }
     }
     return cursorY;
@@ -4830,9 +4830,9 @@ void *renderAbilityListPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursor
  * @brief Render the character's 3 equipped-command rows with junction highlighting.
  *
  * Reads the character index from @c ctx->charIdx, renders the character title (looked
- * up via @c getBattleCommandName from @c g_charMenuInfo[charIdx].unk12), then loops over the
+ * up via @c GetBattleCommandName from @c g_charMenuInfo[charIdx].unk12), then loops over the
  * 3 equipped commands (@c g_gameState.chars[charIdx].commands[i]). Each command is
- * drawn with its category icon (@c getAbilityCategory) and name (@c getAbilityName),
+ * drawn with its category icon (@c getAbilityCategory) and name (@c GetAbilityName),
  * highlighted (color 1 instead of 7) when the junction slot being edited — queried
  * per-category via @c func_801F79F8(mask) — matches the command id (0x14-0x18). The
  * surrounding panel is closed via @c DrawMenuWindow.
@@ -4864,7 +4864,7 @@ void *renderStatRowGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s3
     xPos = x + 0x21;
     yPos = y + 9;
     highlight = 7;
-    title = getBattleCommandName((*(cmiTable = &g_charMenuInfo))[ctx->charIdx].commandIds[0]);
+    title = GetBattleCommandName((*(cmiTable = &g_charMenuInfo))[ctx->charIdx].commandIds[0]);
     cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, title, highlight);
 
     for (i = 0; i < 3; i++) {
@@ -4891,7 +4891,7 @@ void *renderStatRowGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s3
             xPos = getAbilityCategory(cmdId) + 0xD8;
             cursorY = drawIcon(renderCtx, cursorY, xPos, x + 0x13, yPos - 2, g_menuTint[MENU_TINT_NORMAL]);
             xPos = x + 0x21;
-            cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, getAbilityName(cmdId), highlight);
+            cursorY = func_801F0FEC(renderCtx, cursorY, xPos, yPos, GetAbilityName(cmdId), highlight);
         }
         xPos = x + 7;
         cursorY = drawIcon(renderCtx, cursorY, ICON_SMALL_ARROW_RIGHT, xPos, yPos + 2, g_menuTint[MENU_TINT_NORMAL]);
@@ -4912,7 +4912,7 @@ void *renderStatRowGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s3
  * Reads the character index from @c ctx->charIdx and renders up to
  * @c g_junctionChars[charIdx].abilityRows ability rows for that character. Each nonzero
  * ability slot draws a category icon (via @c getAbilityCategory) and the
- * ability name (via @c getAbilityName), plus a fixed separator glyph; the
+ * ability name (via @c GetAbilityName), plus a fixed separator glyph; the
  * running display-list pointer is threaded through @c drawIcon /
  * @c func_801F0FEC and the surrounding panel is closed with @c DrawMenuWindow.
  *
@@ -4946,7 +4946,7 @@ void *renderGfCompatGrid(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY, s
             if (gf != 0) {
                 result = drawIcon(renderCtx, result, getAbilityCategory(gf) + ICON_ABILITY_JUNCTION, x + 0x2E, y2 - 2, g_menuTint[MENU_TINT_NORMAL]);
                 cursorY = x + 0x3C;
-                result = func_801F0FEC(renderCtx, result, cursorY, y2, getAbilityName(gf), new_var);
+                result = func_801F0FEC(renderCtx, result, cursorY, y2, GetAbilityName(gf), new_var);
             }
             result = drawIcon(renderCtx, result, ICON_SMALL_ARROW_RIGHT, x + 0x22, y2 + 2, g_menuTint[MENU_TINT_NORMAL]);
             i++;
@@ -5028,7 +5028,7 @@ void *renderCharSwitchPanel(JunctionMenuCtx *ctx, void *renderCtx, void *cursorY
  * @brief Render a character name and status bar in the junction menu.
  *
  * Sets up g_menuDisplayCfg dimensions, optionally renders the character
- * name (looked up via getCharName from the character's ID in g_gameState),
+ * name (looked up via GetCharacterName from the character's ID in g_gameState),
  * then draws a color bar via DrawMenuWindow.
  *
  * @param renderCtx Render context handle.
@@ -5053,7 +5053,7 @@ void *renderCharNameBar(void *renderCtx, void *cursorY, s32 x, s32 height, s32 c
     do {
         if (charIdx != 0xFF) {
             s32 gfInfo = func_801F3FB4((*(menuInfo = &g_charMenuInfo[charIdx])).statusFlags);
-            u8 *namePtr = getCharName(g_gameState.chars[charIdx].characterId);
+            u8 *namePtr = GetCharacterName(g_gameState.chars[charIdx].characterId);
             cursorY = func_801F0FEC(renderCtx, cursorY, x, height, namePtr, gfInfo);
         }
         return DrawMenuWindow(renderCtx, cursorY, ONE, g_menuTint[MENU_TINT_NORMAL]);
@@ -5263,7 +5263,7 @@ void initJunctionGfTable(void) {
         gf = &g_junctionGfTable[i];
         gf->charIdx = 0xFF;
         gf->abilityFlags = 0;
-        level = g_battleChars.gfs[i].level;
+        level = g_partyData.gfs[i].level;
         gf->cmdSlotCount = 0;
         gf->ablSlotCount = 0;
         gf->maxAbilitySlots = 2;

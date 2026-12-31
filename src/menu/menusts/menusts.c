@@ -18,6 +18,7 @@
 #include "menumain3.h"
 #include "battle_results/number.h"
 #include "ui/text.h"
+#include "kernel.h"
 
 #define DUEL_BUTTONS_FLAG_0800 0x0800
 #define DUEL_BUTTONS_MASK 0xF0FF
@@ -114,17 +115,17 @@ s32 func_801E586C(s32 index) {
 }
 
 /**
- * @brief Wrapper that calls getMagicNamePtr with @p a0 offset by 0x33.
+ * @brief Wrapper that calls GetMagicName with @p a0 offset by 0x33.
  */
 u8 *func_801E5890(s32 a0) {
-    return getMagicNamePtr(a0 + MAGIC_FULL_CURE);
+    return GetMagicName(a0 + MAGIC_FULL_CURE);
 }
 
 /**
- * @brief Wrapper that calls getSpellDesc with @p a0 offset by 0x33.
+ * @brief Wrapper that calls GetMagicDescription with @p a0 offset by 0x33.
  */
 void func_801E58B0(s32 a0) {
-    getSpellDesc(a0 + 0x33);
+    GetMagicDescription(a0 + 0x33);
 }
 
 /** @brief Look up string @p a0 in menu text category 7. */
@@ -243,7 +244,7 @@ static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 i = 0;
     s32 digitBase = g_numberFormat.digits[0];
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
-    u8 *suffix = func_801F6AFC(20);
+    u8 *suffix = GetMenuLabel(20);
     s32 drawn = 0;
 
     while (1) {
@@ -253,7 +254,7 @@ static void *func_801E709C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
         if (D_801E9EE4.atkElements & (1 << i)) {
             arg1 = drawIcon(arg0, arg1, entry->statusId, arg2 + 10, arg3 + 14, g_menuTint[MENU_TINT_NORMAL]);
             intToDecStringShort(D_801E9EE4.atkElementPercent, text, digitBase);
-            replaceLeadingZeros(&text[2], 2, digitBase, *getMenuString(11));
+            replaceLeadingZeros(&text[2], 2, digitBase, *GetKernelMiscText(MISC_TEXT_DIGITS));
             arg1 = func_8002C56C(arg0, arg1, arg2 + 90, arg3 + 18, &text[2], DIALOG_COLOR_WHITE);
             arg1 = func_8002C56C(arg0, arg1, arg2 + 114, arg3 + 19, suffix, DIALOG_COLOR_WHITE);
             drawn = 1;
@@ -322,7 +323,7 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
     s32 yPos;
 
     cfgPtr = &g_menuDisplayCfg;
-    bgBuf = func_801F6AFC(0x14);
+    bgBuf = GetMenuLabel(0x14);
     drawn = i;
     statusFlags = func_801E7278(&D_801E9EE4);
     strBuf2 = &strBuf[2];
@@ -339,7 +340,7 @@ s32 func_801E72D8(s32 displayList, s32 ot, s32 x, s32 y, s32 mode) {
             drawn++;
             yPos += 4;
             intToDecStringShort(D_801E9EE4.atkStatusHitChance - 100, strBuf, digitBase);
-            replaceLeadingZeros(strBuf2, 2, digitBase, *getMenuString(0xB));
+            replaceLeadingZeros(strBuf2, 2, digitBase, *GetKernelMiscText(MISC_TEXT_DIGITS));
             ot = func_8002C56C(displayList, ot, x + 0x5A, yPos, strBuf2, 7);
             ot = func_8002C56C(displayList, ot, x + 0x72, yPos + 1, bgBuf, 7);
             yStep += 0xE;
@@ -666,7 +667,7 @@ static void *func_801E8A08(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 *arg4)
         }
         arg1 = drawNumber(arg0, arg1, xy, value, g_menuTint[MENU_TINT_NORMAL], clut);
         if (entry->unk2 & D_801E954C_FLAG_01) {
-            arg1 = func_8002C56C(arg0, arg1, x, y + 2, func_801F6AFC(20), clut);
+            arg1 = func_8002C56C(arg0, arg1, x, y + 2, GetMenuLabel(20), clut);
         }
         entry++;
     }

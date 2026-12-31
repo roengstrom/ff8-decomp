@@ -6,6 +6,7 @@
 #include "main.h"
 #include "gf.h"
 #include "gamestate.h"
+#include "game.h"
 #include "field_init.h"
 #include "field_init_font.h"
 #include "peripherals/gamepad.h"
@@ -69,7 +70,7 @@ void loadKernel(void) {
     }
 
     cdReadSync(g_kernelFileDesc.sector, g_kernelFileDesc.size, LOAD_BUFFER_ADDR, 0);
-    memcopy((u8 *)LOAD_BUFFER_ADDR, &g_kernel, g_kernelFileDesc.size);
+    CopyBytes3((u8 *)LOAD_BUFFER_ADDR, (u8 *)&g_kernel, g_kernelFileDesc.size);
 }
 
 /**

@@ -10,6 +10,7 @@
 #include "psxsdk/libgte.h"
 #include "field/field_data.h"
 #include "field/fe_object6.h"
+#include "game.h"
 
 /**
  * Pops 3 stack values (target, volume, pan), looks up an SFX entry in
@@ -1583,7 +1584,7 @@ s32 opHandler_MENUSHOP(ScriptContext *context) {
  * counter halfword @c D_800704AA is set per case (mostly @c val+2 with
  * two paired swaps and special cases for @c 19 = chocobo-world enable
  * and @c 20 = stand-alone counter 28). Cases 3..18 also call
- * @c setGfExists for the corresponding GF id; the @c 8 / @c 9 and
+ * @c UnlockGF for the corresponding GF id; the @c 8 / @c 9 and
  * @c 14 / @c 15 pairs are deliberately written swapped in source to
  * match the original case body order.
  *
@@ -1599,22 +1600,22 @@ s32 opHandler_MENUNAME(ScriptContext *context) {
     case 0:  D_800704AA = 2;  break;
     case 1:  D_800704AA = 3;  break;
     case 2:  D_800704AA = 4;  break;
-    case 3:  D_800704AA = 5;  setGfExists(0);  break;
-    case 4:  D_800704AA = 6;  setGfExists(1);  break;
-    case 5:  D_800704AA = 7;  setGfExists(2);  break;
-    case 6:  D_800704AA = 8;  setGfExists(3);  break;
-    case 7:  D_800704AA = 9;  setGfExists(4);  break;
-    case 9:  D_800704AA = 10; setGfExists(5);  break;
-    case 8:  D_800704AA = 11; setGfExists(6);  break;
-    case 10: D_800704AA = 12; setGfExists(7);  break;
-    case 11: D_800704AA = 13; setGfExists(8);  break;
-    case 12: D_800704AA = 14; setGfExists(9);  break;
-    case 13: D_800704AA = 15; setGfExists(0xA); break;
-    case 15: D_800704AA = 16; setGfExists(0xB); break;
-    case 14: D_800704AA = 17; setGfExists(0xC); break;
-    case 16: D_800704AA = 18; setGfExists(0xD); break;
-    case 17: D_800704AA = 19; setGfExists(0xE); break;
-    case 18: D_800704AA = 20; setGfExists(0xF); break;
+    case 3:  D_800704AA = 5;  UnlockGF(0);  break;
+    case 4:  D_800704AA = 6;  UnlockGF(1);  break;
+    case 5:  D_800704AA = 7;  UnlockGF(2);  break;
+    case 6:  D_800704AA = 8;  UnlockGF(3);  break;
+    case 7:  D_800704AA = 9;  UnlockGF(4);  break;
+    case 9:  D_800704AA = 10; UnlockGF(5);  break;
+    case 8:  D_800704AA = 11; UnlockGF(6);  break;
+    case 10: D_800704AA = 12; UnlockGF(7);  break;
+    case 11: D_800704AA = 13; UnlockGF(8);  break;
+    case 12: D_800704AA = 14; UnlockGF(9);  break;
+    case 13: D_800704AA = 15; UnlockGF(0xA); break;
+    case 15: D_800704AA = 16; UnlockGF(0xB); break;
+    case 14: D_800704AA = 17; UnlockGF(0xC); break;
+    case 16: D_800704AA = 18; UnlockGF(0xD); break;
+    case 17: D_800704AA = 19; UnlockGF(0xE); break;
+    case 18: D_800704AA = 20; UnlockGF(0xF); break;
     case 19: D_800704AA = 27; enableChocoboWorld(); break;
     case 20: D_800704AA = 28; break;
     }
@@ -1805,7 +1806,7 @@ s32 opHandler_ADDMAGIC(ScriptContext *context) {
     if (slot != 0xFF) {
         s32 i;
         for (i = 0; i < count; i++) {
-            if (func_800211B4(g_gameState.mainData.party.partyMembers[slot], val2) != 0) {
+            if (func_800211B4(g_gameState.mainData.partyMembers[slot], val2) != 0) {
                 return 2;
             }
         }
@@ -1825,7 +1826,7 @@ s32 opHandler_OP16A(ScriptContext *context) {
 }
 
 /**
- * Pops two parameters from the stack and calls addItemToInventory(val1, val2).
+ * Pops two parameters from the stack and calls AddItemToInventory(val1, val2).
  *
  * @param actor Pointer to the Actor event-script context.
  * @return 2 (continue processing).
@@ -1835,12 +1836,12 @@ s32 opHandler_ADDITEM(ScriptContext *context) {
 
     val1 = POP(context);
     val2 = POP(context);
-    addItemToInventory(val1, val2);
+    AddItemToInventory(val1, val2);
     return 2;
 }
 
 /**
- * Pop a gil delta and add it to @c g_gameState.mainData.party.gil,
+ * Pop a gil delta and add it to @c g_gameState.mainData.gil,
  * clamped to the FF gil cap of 99,999,999. Mirror the new total into
  * @c g_fieldVars->gilMirror.
  *
@@ -1849,11 +1850,11 @@ s32 opHandler_ADDITEM(ScriptContext *context) {
  */
 s32 opHandler_ADDGIL(ScriptContext *context) {
     s32 delta = POP(context);
-    g_gameState.mainData.party.gil += delta;
-    if (g_gameState.mainData.party.gil > 0x05F5E0FE) {
-        g_gameState.mainData.party.gil = 0x05F5E0FF;
+    g_gameState.mainData.gil += delta;
+    if (g_gameState.mainData.gil > 0x05F5E0FE) {
+        g_gameState.mainData.gil = 0x05F5E0FF;
     }
-    g_fieldVars->gilMirror = g_gameState.mainData.party.gil;
+    g_fieldVars->gilMirror = g_gameState.mainData.gil;
     return 2;
 }
 
@@ -1866,11 +1867,11 @@ s32 opHandler_ADDGIL(ScriptContext *context) {
  */
 s32 opHandler_ADDPASTGIL(ScriptContext *context) {
     s32 delta = POP(context);
-    g_gameState.mainData.party.dreamGil += delta;
-    if (g_gameState.mainData.party.dreamGil > 0x05F5E0FE) {
-        g_gameState.mainData.party.dreamGil = 0x05F5E0FF;
+    g_gameState.mainData.dreamGil += delta;
+    if (g_gameState.mainData.dreamGil > 0x05F5E0FE) {
+        g_gameState.mainData.dreamGil = 0x05F5E0FF;
     }
-    g_fieldVars->dreamGilMirror = g_gameState.mainData.party.dreamGil;
+    g_fieldVars->dreamGilMirror = g_gameState.mainData.dreamGil;
     return 2;
 }
 

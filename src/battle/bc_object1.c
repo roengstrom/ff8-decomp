@@ -107,7 +107,7 @@ void func_80099F18(void) {
 
 void func_80099F58(void) {
     if (D_800ED148.header.control != 0) {
-        func_8009AF3C(getMenuString(4), 1, 2, 240, 86);
+        func_8009AF3C(GetKernelMiscText(MISC_TEXT_CANT_ESCAPE), 1, 2, 240, 86);
     }
 }
 
@@ -1270,7 +1270,7 @@ void func_8009B6B0(void) {
  *
  * Computes VRAM page from a0 (shifted left 7), reads base pointer
  * from D_800E19B4, calls cdReadSync to load the segment, then
- * calls memcopy to start playback.
+ * calls CopyBytes3 to start playback.
  *
  * @param a0 Sound bank index (u16).
  * @param a1 Playback parameters pointer.
@@ -1280,7 +1280,7 @@ void func_8009B6D0(u16 arg0, u8* arg1) {
 
     tmp = arg0 * 128;
     cdReadSync(*D_800E19B4 + (tmp / 2048), 0x800, 0x801C0000, 0);
-    memcopy((tmp & 0x7FF) | 0x801C0000, arg1, 0x80);
+    CopyBytes3((tmp & 0x7FF) | 0x801C0000, arg1, 0x80);
 }
 
 /**

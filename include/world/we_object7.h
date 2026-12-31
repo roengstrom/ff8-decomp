@@ -6,6 +6,7 @@
 
 /* File-private world data. */
 extern u8 *D_800C96C8;
+extern u8 D_800DCAB8;
 
 extern s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs);
 extern s32 func_800B33D8(SVECTOR *vec, s16 arg1, TrackEntry *te, SVECTOR *vecs);
@@ -19,8 +20,8 @@ extern void func_800B4AA0(void);
 extern void func_800B56A0(void);
 extern void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAngles,
                           SVECTOR *outVec, WorldXform *xform, ActorRecord *recs);
-extern void func_800B6968(u32 vehicleId, VECTOR *);
-extern void func_800B7240(s8 v);
+extern void func_800B6968(u32 vehicleId, SlotEntry *se);
+extern void func_800B7240(s32 idx);
 extern void func_800B7530(ActorRecord *rec);
 extern void func_800B73A4(ActorRecord *rec);
 extern void func_800B83B4(WorldObjList *objList);

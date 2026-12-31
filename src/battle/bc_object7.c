@@ -54,9 +54,9 @@ s32 func_800AF358(s32 arg0, s32 arg1, s32 arg2) {
 
     if (arg2 == 0) {
         for (i = 0; i < 32; i++) {
-            if (g_battleChars.chars[arg0].magicArgs[i].id == arg1) {
-                if (g_battleChars.chars[arg0].magicArgs[i].count < 100) {
-                    g_battleChars.chars[arg0].magicArgs[i].count++;
+            if (g_partyData.chars[arg0].magicArgs[i].id == arg1) {
+                if (g_partyData.chars[arg0].magicArgs[i].count < 100) {
+                    g_partyData.chars[arg0].magicArgs[i].count++;
                     return 0;
                 }
                 
@@ -65,9 +65,9 @@ s32 func_800AF358(s32 arg0, s32 arg1, s32 arg2) {
         }
         
         for (i = 0; i < 32; i++) {
-            if (g_battleChars.chars[arg0].magicArgs[i].id == 0) {
-                g_battleChars.chars[arg0].magicArgs[i].id = arg1;
-                g_battleChars.chars[arg0].magicArgs[i].count++;
+            if (g_partyData.chars[arg0].magicArgs[i].id == 0) {
+                g_partyData.chars[arg0].magicArgs[i].id = arg1;
+                g_partyData.chars[arg0].magicArgs[i].count++;
                 func_800229FC(arg0);
                 return 0;
             }
@@ -77,12 +77,12 @@ s32 func_800AF358(s32 arg0, s32 arg1, s32 arg2) {
     }
     
     for (i = 0; i < 32; i++) {
-        if (g_battleChars.chars[arg0].magicArgs[i].id == arg1) {
-            if (g_battleChars.chars[arg0].magicArgs[i].count != 0) {
-                g_battleChars.chars[arg0].magicArgs[i].count--;
+        if (g_partyData.chars[arg0].magicArgs[i].id == arg1) {
+            if (g_partyData.chars[arg0].magicArgs[i].count != 0) {
+                g_partyData.chars[arg0].magicArgs[i].count--;
                 
-                if (g_battleChars.chars[arg0].magicArgs[i].count == 0) {
-                    g_battleChars.chars[arg0].magicArgs[i].id = 0;
+                if (g_partyData.chars[arg0].magicArgs[i].count == 0) {
+                    g_partyData.chars[arg0].magicArgs[i].id = 0;
                     func_800229FC(arg0);
                     return 255;
                 }
@@ -206,7 +206,7 @@ void func_800AF6BC(s32 arg0) {
     BattleEntity* entity;
 
     entity = &D_800ED148.entities[arg0];
-    partyMember = &g_gameState.chars[g_gameState.mainData.party.partyMembers[arg0]];
+    partyMember = &g_gameState.chars[g_gameState.mainData.partyMembers[arg0]];
     
     partyMember->currentHp = entity->currentHp;
     partyMember->statusFlags = entity->status &= ~STATUS_BERSERK;
@@ -220,7 +220,7 @@ void func_800AF6BC(s32 arg0) {
  * Walks @c D_800ED148.entities[0..2] (BattleSystem block) — for any slot whose
  * @c comFileId is not 0xFF, calls @c func_800AF6BC(i) (which copies the
  * entity's animation halfwords into the per-character anim cache) and then
- * mirrors @c entity->status into @c g_battleChars.chars[i].persistentStatus.
+ * mirrors @c entity->status into @c g_partyData.chars[i].persistentStatus.
  * Finishes by calling @c func_800AF654 to rebuild the global anim list.
  */
 void func_800AF740(void) {
@@ -229,7 +229,7 @@ void func_800AF740(void) {
     for (i = 0; i < 3; i++) {
         if (D_800ED148.entities[i].comFileId != 255) {
             func_800AF6BC(i);
-            g_battleChars.chars[i].persistentStatus = D_800ED148.entities[i].status;
+            g_partyData.chars[i].persistentStatus = D_800ED148.entities[i].status;
         }
     }
     
@@ -248,8 +248,8 @@ void func_800AF7C4(void) {
             continue;
         }
         
-        temp_a3 = &g_gameState.chars[g_gameState.mainData.party.partyMembers[i]];
-        character = &g_battleChars.chars[i];
+        temp_a3 = &g_gameState.chars[g_gameState.mainData.partyMembers[i]];
+        character = &g_partyData.chars[i];
         
         for (j = 0; j < 32; j++) {
             temp_a3->magic[j].magicId  = character->magicArgs[j].id;
@@ -291,7 +291,7 @@ s32 func_800AF918(s32 arg0, u8* arg1) {
     bit = 1;
 
     for (i = 0; i < 16; i++) {
-        if (g_gameState.chars[g_gameState.mainData.party.partyMembers[arg0]].junctedGfs & bit) {
+        if (g_gameState.chars[g_gameState.mainData.partyMembers[arg0]].junctedGfs & bit) {
             *arg1++ = i;
             count++;
         }
@@ -390,24 +390,24 @@ void func_800AFD0C(void) {
     
     for (i = 3; i < 7; i++) {
         if (!(D_800ED148.entities[i].status & 1)) {
-            g_battleChars.unk574[0] = func_800AF9C4(g_battleChars.unk574[0] + func_800AF9C4(func_800AFA64(i)));
+            g_partyData.unk574[0] = func_800AF9C4(g_partyData.unk574[0] + func_800AF9C4(func_800AFA64(i)));
         }
     }
     
-    tmp = g_battleChars.unk574[0];
+    tmp = g_partyData.unk574[0];
     for (i = 0; i < 3; i++) {
         if ((D_800ED148.entities[i].status & 1) || (D_800ED148.entities[i].status & 4)) {
-            g_battleChars.unk574[i] = 0;
-            g_battleChars.unk57A[i] = 0;
+            g_partyData.unk574[i] = 0;
+            g_partyData.unk57A[i] = 0;
         } 
         
         else {
-            g_battleChars.unk574[i] = tmp;
+            g_partyData.unk574[i] = tmp;
         }
     }
 
-    temp_s2 = g_battleChars.unk5C0[0];
-    g_battleChars.unk5C0[0] = 0;
+    temp_s2 = g_partyData.unk5C0[0];
+    g_partyData.unk5C0[0] = 0;
     for (i = 0; i < 3; i++) {
         if (!(D_800ED148.entities[i].controlFlags & 1) || ((D_800ED148.entities[i].status & 1) && (D_800ED148.entities[i].status & 4))) {
               continue;  
@@ -418,12 +418,12 @@ void func_800AFD0C(void) {
             u16 div = tmp / idx;
             for (j = 0; j < idx; j++) {
                 if (g_gameState.gfs[sp10[j]].hp != 0) {
-                    g_battleChars.unk580[sp10[j]] = div;
-                    g_battleChars.unk5C0[sp10[j]] = temp_s2;
+                    g_partyData.unk580[sp10[j]] = div;
+                    g_partyData.unk5C0[sp10[j]] = temp_s2;
                 } 
                 
                 else {
-                    g_battleChars.unk5A0[sp10[j]] = 0;
+                    g_partyData.unk5A0[sp10[j]] = 0;
                 }
             }
         }
@@ -440,7 +440,7 @@ void func_800AFD0C(void) {
  * @param a0 Index into @c g_kernel.nonJunctionableGfAttacks.
  */
 u8* func_800AFF30(s32 a0) {
-  return resolveKernelPtr(g_kernel.nonJunctionableGfAttacks[a0].nameOffset, g_kernel.nonJunctionableGfAttacksText);
+  return GetKernelText(g_kernel.nonJunctionableGfAttacks[a0].nameOffset, g_kernel.nonJunctionableGfAttacksText);
 }
 
 /**
@@ -449,7 +449,7 @@ u8* func_800AFF30(s32 a0) {
  * @param a0 Index into @c g_kernel.junctionableGfs, offset by @c 0x40.
  */
 u8* func_800AFF70(s32 a0) {
-    return resolveKernelPtr(g_kernel.junctionableGfs[a0 - 64].nameOffset, g_kernel.junctionableGfsText);
+    return GetKernelText(g_kernel.junctionableGfs[a0 - 64].nameOffset, g_kernel.junctionableGfsText);
 }
 
 /**
@@ -458,35 +458,35 @@ u8* func_800AFF70(s32 a0) {
  * @param a0 Index into @c g_kernel.enemyAttacks.
  */
 u8* func_800AFFB4(s32 a0) {
-    return resolveKernelPtr(g_kernel.enemyAttacks[a0].nameOffset, g_kernel.enemyAttacksText);
+    return GetKernelText(g_kernel.enemyAttacks[a0].nameOffset, g_kernel.enemyAttacksText);
 }
 
 /**
- * @brief Call getMenuString with argument 0xA.
+ * @brief Call GetKernelMiscText with argument 0xA.
  */
 void func_800AFFF4(void) {
-    getMenuString(0xA);
+    GetKernelMiscText(MISC_TEXT_QUESTION_MARKS_4);
 }
 
 /**
- * @brief Call getMenuString with argument 0xC.
+ * @brief Call GetKernelMiscText with argument 0xC.
  */
 void func_800B0014(void) {
-    getMenuString(0xC);
+    GetKernelMiscText(MISC_TEXT_ALL_ENEMIES);
 }
 
 /**
- * @brief Call getMenuString with argument 0xD.
+ * @brief Call GetKernelMiscText with argument 0xD.
  */
 void func_800B0034(void) {
-    getMenuString(0xD);
+    GetKernelMiscText(MISC_TEXT_ALL_PARTY_MEMBERS);
 }
 
 /**
- * @brief Call getMenuString with argument 0xE.
+ * @brief Call GetKernelMiscText with argument 0xE.
  */
 void func_800B0054(void) {
-    getMenuString(0xE);
+    GetKernelMiscText(MISC_TEXT_ALL);
 }
 
 /**
@@ -500,15 +500,15 @@ BattleEntityData* func_800B0074(s32 idx) {
 }
 
 /**
- * @brief Call getMenuString with argument 0xF.
+ * @brief Call GetKernelMiscText with argument 0xF.
  */
 void func_800B00A8(void) {
-    getMenuString(0xF);
+    GetKernelMiscText(MISC_TEXT_NO_MORE_SPACE);
 }
 
 /**
- * @brief Call getMenuString with argument 0x10.
+ * @brief Call GetKernelMiscText with argument 0x10.
  */
 void func_800B00C8(void) {
-    getMenuString(0x10);
+    GetKernelMiscText(MISC_TEXT_CARD_GLYPH_AA);
 }

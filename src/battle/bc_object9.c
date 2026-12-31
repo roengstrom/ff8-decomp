@@ -37,10 +37,10 @@ u8 *func_800B0328(u8 *src) {
 /**
  * @brief Return the description of Rinoa limit break (part 1) @p a0.
  *
- * @param a0 Index into @c g_kernel.rinoaLimitBreaks1.
+ * @param a0 Index into @c g_kernel.rinoaLimitBreakCategories.
  */
 u8* func_800B0360(s32 a0) {
-    return resolveKernelPtr(g_kernel.rinoaLimitBreaks1[a0].descOffset, g_kernel.rinoaLimitBreaks1Text);
+    return GetKernelText(g_kernel.rinoaLimitBreakCategories[a0].descOffset, g_kernel.rinoaLimitBreakCategoriesText);
 }
 
 void* func_800B0398(u8* arg0) {
@@ -224,10 +224,10 @@ void func_800B0808(s32 arg0, u8* arg1) {
     s32 temp_s0;
     s32 temp_s1;
 
-    temp_s0 = func_800B0248(arg0, 7, getMenuString(0x1B));
-    temp_s1 = func_800B0248(temp_s0, *getMenuString(0xB), arg1);
+    temp_s0 = func_800B0248(arg0, 7, GetKernelMiscText(MISC_TEXT_APOSTROPHE_S));
+    temp_s1 = func_800B0248(temp_s0, *GetKernelMiscText(MISC_TEXT_DIGITS), arg1);
 
-    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *getMenuString(0xB), getMenuString(0x74))));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_WORE_OFF))));
     func_800AD960();
 }
 
@@ -235,7 +235,7 @@ void func_800B08AC(s32 arg0, s32 arg1) {
     s32 var_s0;
     
     if (arg0 < 3) {
-        var_s0 = getBattleCharName(arg0);
+        var_s0 = GetPartyMemberName(arg0);
     } 
     
     else {
@@ -243,15 +243,15 @@ void func_800B08AC(s32 arg0, s32 arg1) {
     }
 
     if (arg1 & 0x40) {
-        func_800B0808(var_s0, getMenuString(0x4F));
+        func_800B0808(var_s0, GetKernelMiscText(MISC_TEXT_SHELL));
     }
     
     if (arg1 & 0x20) {
-        func_800B0808(var_s0, getMenuString(0x4E));
+        func_800B0808(var_s0, GetKernelMiscText(MISC_TEXT_PROTECT));
     }
     
     if (arg1 & 0x80) {
-        func_800B0808(var_s0, getMenuString(0x50));
+        func_800B0808(var_s0, GetKernelMiscText(MISC_TEXT_REFLECT));
     }
 }
 
@@ -366,7 +366,7 @@ s8 func_800B0C68(s32 arg0, s32 arg1) {
     s32 i;
     
     for (i = 0; i < 32; i++) {
-        var_v1 = &g_battleChars.chars[arg0];
+        var_v1 = &g_partyData.chars[arg0];
         if (var_v1->magicArgs[i].id == arg1) {
             return var_v1->magicArgs[i].count;
         }
@@ -381,7 +381,7 @@ s32 func_800B0CC4(s32 arg0, s32 arg1) {
     BattleCharData* character;
     
     count = 0;
-    character = &g_battleChars.chars[arg0];
+    character = &g_partyData.chars[arg0];
     
     if (arg1 == 0) {
         for (i = 0; i < 32; i++) {
@@ -418,7 +418,7 @@ s32 func_800B0D8C(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        var_v1 = &g_battleChars.chars[arg0];
+        var_v1 = &g_partyData.chars[arg0];
         if (var_v1->abilityCommands[i].commandId == arg1) {
             return 0;
         }
@@ -581,7 +581,7 @@ u16 func_800B1104(s32 a0) {
  * @brief Resolve the action ID and flags for one of the player's command slots.
  *
  * Picks a deterministic-but-pseudorandom variant via func_8009B15C() % 3 and
- * dispatches on the command type stored at g_battleChars.chars[selfIdx].abilityCommands[cmdIdx].
+ * dispatches on the command type stored at g_partyData.chars[selfIdx].abilityCommands[cmdIdx].
  *
  * - cmd 1 / 12 (Attack-like): writes only *outFlags (no ID resolved).
  * - cmd 2 (Magic): resolves a spell ID via func_800B0DDC; combined element/status flags
@@ -590,7 +590,7 @@ u16 func_800B1104(s32 a0) {
  *   to consume a charge, then reads flags from g_kernel.battleItems[id].targetInfo via
  *   func_800B1050/F9C/F7C.
  *
- * @param selfIdx     Party slot index into g_battleChars.chars (0..2).
+ * @param selfIdx     Party slot index into g_partyData.chars (0..2).
  * @param cmdIdx      Command slot index (0..3) within the chosen char.
  * @param outId       Output: resolved action ID, or 0xFF on lookup failure.
  * @param outFlags    Output: combined 16-bit element/status flags.
@@ -598,7 +598,7 @@ u16 func_800B1104(s32 a0) {
  */
 s32 func_800B115C(s32 selfIdx, s32 cmdIdx, s32 *outId, u16 *outFlags) {
     u8 var = func_8009B15C() % 3;
-    s32 cmd = g_battleChars.chars[selfIdx].abilityCommands[cmdIdx].commandId;
+    s32 cmd = g_partyData.chars[selfIdx].abilityCommands[cmdIdx].commandId;
     s32 result;
 
     *outId = 0;
@@ -669,7 +669,7 @@ s32 func_800B1438(s32 arg0) {
     BattleCharData* character;
 
     count = 0;
-    character = &g_battleChars.chars[arg0];
+    character = &g_partyData.chars[arg0];
     
     for (i = 0; i < 32; i++) {
         if ((character->magicArgs[i].id != 0) && (g_kernel.magic[character->magicArgs[i].id].targetInfo & 0x40)) {
@@ -1142,7 +1142,7 @@ void func_800B21B4(void) {
     s32 i;
     
     for (i = 0; i < 3; i++) {
-        D_800EE9E8.subEntries[i].array0[0].unk3 = g_gameState.mainData.party.partyMembers[i];
+        D_800EE9E8.subEntries[i].array0[0].unk3 = g_gameState.mainData.partyMembers[i];
     }
 }
 
@@ -1222,10 +1222,10 @@ void func_800B2388(void) {
     s32 idx;
 
     idx = D_800ED148.unk1301;
-    g_gameState.mainData.party.partyMembers[idx] = D_800ED148.unk1328;
+    g_gameState.mainData.partyMembers[idx] = D_800ED148.unk1328;
     
-    func_80022E08(g_gameState.mainData.party.partyMembers[idx], idx);
-    func_800231E0(g_gameState.mainData.party.partyMembers[idx], idx);
+    func_80022E08(g_gameState.mainData.partyMembers[idx], idx);
+    func_800231E0(g_gameState.mainData.partyMembers[idx], idx);
     recalcAllGfStats();
     func_800A7518(idx);
     func_800A71C0(idx);

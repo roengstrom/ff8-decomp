@@ -42,7 +42,7 @@ static void runResultsFrame(void) {
  * @brief Return nonzero once the results thread has finished and been closed
  * (stepResultsThread sets @c D_80083928).
  */
-s32 isResultsThreadDone(void) {
+s32 IsResultsThreadDone(void) {
     return D_80083928;
 }
 
@@ -108,7 +108,7 @@ static void stepResultsThread(void) {
 
 
 /** @brief Switch to the results thread, ResultsScreen::thread. */
-void switchToResultsThread(void) {
+void SwitchToResultsThread(void) {
     ResultsScreen *ctx = (ResultsScreen *)getScratchAddr(0);
 
     switchThread(ctx->thread);
@@ -204,7 +204,7 @@ void startBattleResults(void) {
         ctx->rewards[i].id = 0;
         ctx->rewards[i].count = 0;
     }
-    drop = g_battleChars.unk5E0;
+    drop = g_partyData.unk5E0;
     count = 0;
     for (i = 0; i < 24; i++, drop++) {
         if (drop->unk0 == 0) {
@@ -226,7 +226,7 @@ void startBattleResults(void) {
             }
         }
     }
-    card = g_battleChars.unk610;
+    card = g_partyData.unk610;
     for (i = 0; i < 8; i++) {
         id = *card++;
         if (id == 0xFF) {
@@ -263,9 +263,9 @@ void startBattleResults(void) {
     stack = getThreadStackTop();
     for (i = 0; i < 3; i++) {
         ctx->noExpPopup[i] = 0;
-        if (g_battleChars.chars[i].characterId != PARTY_SLOT_EMPTY) {
-            level = g_battleChars.chars[i].currentLevel;
-            status = g_battleChars.chars[i].persistentStatus;
+        if (g_partyData.chars[i].characterId != PARTY_SLOT_EMPTY) {
+            level = g_partyData.chars[i].currentLevel;
+            status = g_partyData.chars[i].persistentStatus;
             ctx->nameColor[i] = 7;
             if (status & STATUS_HP_CRITICAL) {
                 ctx->nameColor[i] = 2;
@@ -281,8 +281,8 @@ void startBattleResults(void) {
             } else {
                 prev = evalEntityXpCurve(i, level - 1);
                 next = evalEntityXpCurve(i, level);
-                ctx->expAcquired[i] = g_battleChars.unk574[i] + g_battleChars.unk57A[i];
-                ctx->nextLevelExp[i] = g_battleChars.chars[i].expToNextLevel;
+                ctx->expAcquired[i] = g_partyData.unk574[i] + g_partyData.unk57A[i];
+                ctx->nextLevelExp[i] = g_partyData.chars[i].expToNextLevel;
                 if (ctx->expAcquired[i] == 0) {
                     ctx->noExpPopup[i] = 0x41;
                     ctx->noExpRows |= 1 << i;
@@ -293,9 +293,9 @@ void startBattleResults(void) {
                 }
                 ctx->expStep[i] = next;
             }
-            ctx->names[i] = getBattleCharName(i);
-            ctx->currentExp[i] = g_battleChars.chars[i].currentExp;
-            ctx->level[i] = g_battleChars.chars[i].currentLevel;
+            ctx->names[i] = GetPartyMemberName(i);
+            ctx->currentExp[i] = g_partyData.chars[i].currentExp;
+            ctx->level[i] = g_partyData.chars[i].currentLevel;
         } else {
             ctx->names[i] = NULL;
             ctx->expStep[i] = 0;
@@ -308,14 +308,14 @@ void startBattleResults(void) {
     ctx->prompt = NULL;
     ctx->unk26E = 0;
     setTextBrightness(0x1000);
-    ctx->levelUpWidth = getFirstLineWidth(getMenuString(0x30)) + 0x14;
+    ctx->levelUpWidth = getFirstLineWidth(GetKernelMiscText(MISC_TEXT_LEVEL_UP_2)) + 0x14;
     ctx->gfLevelUp = 0;
     ctx->gfWindows = 0;
     ctx->ap = 0;
     for (i = 0; i < GF_COUNT; i++) {
         ctx->gfLearned[i] = 0xFF;
-        if (g_gameState.gfs[i].exists & GF_EXISTS) {
-            exp = g_battleChars.unk580[i] + g_battleChars.unk5A0[i];
+        if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
+            exp = g_partyData.unk580[i] + g_partyData.unk5A0[i];
             if (func_8002274C(i, 0) != func_8002274C(i, exp)) {
                 ctx->gfLevelUp |= 1 << i;
                 ctx->gfWindows |= 1 << i;
@@ -323,10 +323,10 @@ void startBattleResults(void) {
             learning = g_gameState.gfs[i].learning;
             n = func_800369CC(i, list, 1);
             found = 0;
-            if (g_battleChars.unk5C0[i] != 0) {
+            if (g_partyData.unk5C0[i] != 0) {
                 for (m = 0; m < n; m++) {
                     if (learning == list[m].slotIndex && list[m].type == 1) {
-                        ctx->ap = g_battleChars.unk5C0[i];
+                        ctx->ap = g_partyData.unk5C0[i];
                         found = 1;
                     }
                 }
@@ -340,7 +340,7 @@ void startBattleResults(void) {
                 }
             }
             if (found) {
-                if (AddAbilityExp(i, g_battleChars.unk5C0[i])) {
+                if (AddAbilityExp(i, g_partyData.unk5C0[i])) {
                     learned = 0;
                     for (j = 0; j < n; j++) {
                         if (learning == list[j].slotIndex && list[j].type == 1) {
@@ -373,7 +373,7 @@ void startBattleResults(void) {
             }
         }
     }
-    ctx->noExpWidth = getFirstLineWidth(getMenuString(0x31));
+    ctx->noExpWidth = getFirstLineWidth(GetKernelMiscText(MISC_TEXT_DIDNT_RECEIVE_EXP));
     ctx->gfWindowCount = 0;
     for (i = 0; i < GF_COUNT; i++) {
         if ((ctx->gfWindows >> i) & 1) {

@@ -38,10 +38,10 @@ void func_800ADB68(u8 *buf, s32 arg) {
 void func_800ADC04(void) {
     s32 i;
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_gameState.mainData.party.partyMembers[i] != PARTY_SLOT_EMPTY
-            && g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].currentHp == 0) {
-            g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].currentHp = 1;
-            g_gameState.chars[g_gameState.mainData.party.partyMembers[i]].statusFlags &= ~1u;
+        if (g_gameState.mainData.partyMembers[i] != PARTY_SLOT_EMPTY
+            && g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp == 0) {
+            g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp = 1;
+            g_gameState.chars[g_gameState.mainData.partyMembers[i]].statusFlags &= ~1u;
         }
     }
 }
@@ -1377,7 +1377,7 @@ s32 opHandler_ADDPARTY(ScriptContext *context) {
     if (newSlot != first) {
         g_gameState.battleParty[newSlot] = popped;
         partySlot = (newSlot = findPartySlot(0xFF));
-        g_gameState.mainData.party.partyMembers[partySlot] = findCharacterSlot(popped);
+        g_gameState.mainData.partyMembers[partySlot] = findCharacterSlot(popped);
     }
 
     if (popped >= 8) {
@@ -1413,9 +1413,9 @@ s32 opHandler_SUBPARTY(ScriptContext *context) {
     slot = func_80037C6C(charId);
     if (slot != PARTY_SLOT_EMPTY) {
         if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
-            func_80036B90(g_gameState.mainData.party.partyMembers[slot]);
+            func_80036B90(g_gameState.mainData.partyMembers[slot]);
         }
-        g_gameState.mainData.party.partyMembers[slot] = PARTY_SLOT_EMPTY;
+        g_gameState.mainData.partyMembers[slot] = PARTY_SLOT_EMPTY;
     }
     recalcPartyStats();
     func_800ADC04();
@@ -1461,7 +1461,7 @@ s32 opHandler_CHANGEPARTY(ScriptContext *context) {
         }
     }
 
-    g_gameState.mainData.party.partyMembers[slot] = findCharacterSlot(popped1);
+    g_gameState.mainData.partyMembers[slot] = findCharacterSlot(popped1);
     g_gameState.battleParty[popped2] = popped1;
     recalcPartyStats();
     return 2;
@@ -1469,12 +1469,12 @@ s32 opHandler_CHANGEPARTY(ScriptContext *context) {
 
 /**
  * @brief Pop 3 character ids and replace the active battle party (and
- *        mirrored mainData.party) with them.
+ *        mirrored mainData.partyMembers) with them.
  *
  * If the party-lock flag is set, any popped value of @c 0xFF triggers a
  * cleanup of the existing battleParty slot (@c findCharacterSlot +
  * @c func_80036B90), then writes the new battleParty entries, and
- * mirrors them into @c mainData.party via @c findCharacterSlot on the
+ * mirrors them into @c mainData.partyMembers via @c findCharacterSlot on the
  * just-written battleParty (with slots 0/1 swapped).
  *
  * If the lock flag is clear, just writes the popped values directly
@@ -1503,17 +1503,17 @@ s32 opHandler_SETPARTY(ScriptContext *context) {
         g_gameState.battleParty[0] = slot0;
         g_gameState.battleParty[1] = slot1;
 
-        g_gameState.mainData.party.partyMembers[2] = findCharacterSlot(g_gameState.battleParty[2]);
-        g_gameState.mainData.party.partyMembers[1] = findCharacterSlot(g_gameState.battleParty[0]);
-        g_gameState.mainData.party.partyMembers[0] = findCharacterSlot(g_gameState.battleParty[1]);
+        g_gameState.mainData.partyMembers[2] = findCharacterSlot(g_gameState.battleParty[2]);
+        g_gameState.mainData.partyMembers[1] = findCharacterSlot(g_gameState.battleParty[0]);
+        g_gameState.mainData.partyMembers[0] = findCharacterSlot(g_gameState.battleParty[1]);
     } else {
         g_gameState.battleParty[0] = slot0;
         g_gameState.battleParty[1] = slot1;
         g_gameState.battleParty[2] = slot2;
 
-        g_gameState.mainData.party.partyMembers[2] = slot2;
-        g_gameState.mainData.party.partyMembers[1] = slot0;
-        g_gameState.mainData.party.partyMembers[0] = slot1;
+        g_gameState.mainData.partyMembers[2] = slot2;
+        g_gameState.mainData.partyMembers[1] = slot0;
+        g_gameState.mainData.partyMembers[0] = slot1;
     }
 
     recalcPartyStats();
@@ -1694,7 +1694,7 @@ s32 opHandler_SETPARTY2(ScriptContext *context, s32 a1) {
  *        @c g_gameState's active party and battle-party slots.
  *
  * For each of the 3 party slots:
- *   - save battleParty[i] and mainData.party[i] into local buffers,
+ *   - save battleParty[i] and mainData.partyMembers[i] into local buffers,
  *   - copy partyOrderA[i] → battleParty[i] and partyOrderB[i] → party[i],
  *   - write the saved values back into partyOrderA[i] / partyOrderB[i].
  *
@@ -1705,9 +1705,9 @@ s32 opHandler_SWAP(ScriptContext *context) {
     s32 i;
     for (i = 0; i < 3; i++) {
         savedBattle[i]                = g_gameState.battleParty[i];
-        savedParty[i]                 = g_gameState.mainData.party.partyMembers[i];
+        savedParty[i]                 = g_gameState.mainData.partyMembers[i];
         g_gameState.battleParty[i]    = g_fieldVars->partyOrderA[i];
-        g_gameState.mainData.party.partyMembers[i] = g_fieldVars->partyOrderB[i];
+        g_gameState.mainData.partyMembers[i] = g_fieldVars->partyOrderB[i];
         g_fieldVars->partyOrderA[i]   = savedBattle[i];
         g_fieldVars->partyOrderB[i]   = savedParty[i];
     }

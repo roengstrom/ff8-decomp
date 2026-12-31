@@ -337,19 +337,19 @@ static s32 func_801E2848(u8 *src, u8 *dst) {
                     name = buffer;
                     switch (ch) {
                     case 39:
-                        name = getCharName(g_gameState.chars[D_801ECE28].characterId);
+                        name = GetCharacterName(g_gameState.chars[D_801ECE28].characterId);
                         break;
                     case 40:
                         name = func_801E281C(D_801ECE34 + 4);
                         break;
                     case 36:
-                        name = getMagicNamePtr(D_801ECE30 + 64);
+                        name = GetMagicName(D_801ECE30 + 64);
                         break;
                     case 37:
-                        name = getAbilityName(D_801ECE2C);
+                        name = GetAbilityName(D_801ECE2C);
                         break;
                     case 41:
-                        name = getBlueMagicName(D_801ECE24);
+                        name = GetBlueMagicName(D_801ECE24);
                         break;
                     case 34:
                         intToDecStringShort(D_801ECE38, name, 1);
@@ -358,7 +358,7 @@ static s32 func_801E2848(u8 *src, u8 *dst) {
                             name++;
                         }
                         for (pName = name; *pName != 0; pName++) {
-                            u8 tmp = getMenuString(11)[1] + 255;
+                            u8 tmp = GetKernelMiscText(MISC_TEXT_DIGITS)[1] + 255;
                             *pName += tmp;
                         }
                     }
@@ -488,7 +488,7 @@ static s32 func_801E2C44(ItemSlot *itemSlots, s32 itemId, s32 itemCount) {
  */
 static u8 *func_801E2C80(s32 abilityListIndex) {
     if (abilityListIndex < D_801ECC10) {
-        return getAbilityDesc(D_801ECB60[abilityListIndex].slotIndex);
+        return GetAbilityDescription(D_801ECB60[abilityListIndex].slotIndex);
     }
     return NULL;
 }
@@ -921,7 +921,7 @@ static s32 func_801E347C(s32 charId, s32 itemId) {
     increaseAmount = func_801E2E8C(itemId);
 
     for (i = 0; i < GF_COUNT; i++) {
-        if (g_gameState.gfs[i].exists & GF_EXISTS) {
+        if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
             gfMask |= func_801E338C(charId, itemId, i);
         }
     }
@@ -986,7 +986,7 @@ static s32 func_801E35B8(s32 charId, s32 itemId) {
         decreaseAmount = (u32)increaseAmount / 2;
     }
 
-    if (!(g_gameState.gfs[gfId].exists & GF_EXISTS)) {
+    if (!(g_gameState.gfs[gfId].unlocked & GF_EXISTS)) {
         return 0;
     }
      
@@ -1885,7 +1885,7 @@ static void func_801E4BB4(ItemMenuState *s) {
     s->itemId = id;
 
     if (id && count) {
-        s->helpMsg = getItemDesc(id);
+        s->helpMsg = GetItemDescription(id);
     } else {
         s->helpMsg = NULL;    
     }
@@ -1908,7 +1908,7 @@ static void func_801E4C14(ItemMenuState *s) {
     s->itemId = id;
 
     if (id && count) {
-        s->helpMsg = getItemDesc(id);
+        s->helpMsg = GetItemDescription(id);
     } else {
         s->helpMsg = NULL;    
     }
@@ -1942,7 +1942,7 @@ static void func_801E4C74(u8* src, u8* dst, s32 abilityId) {
             *buffer = 0;
             
             if (ch == 0x25) {
-                CopyString(bufferPtr, getAbilityName(abilityId));
+                CopyString(bufferPtr, GetAbilityName(abilityId));
             }
             
             while (*bufferPtr != 0) {
@@ -2133,7 +2133,7 @@ restart:
                     if (mask != 0xFF) {
                         if (!((getGfAvailabilityMask() >> mask) & 1)) {
                             sendSpuCommand(5);
-                            s->noticeMsg = func_801F6AFC(63);
+                            s->noticeMsg = GetMenuLabel(63);
                             *statePtr = 22;
                             setTextBrightness(s->brightness);
                             func_801F0948(s->menuColorIntensity);
@@ -2146,7 +2146,7 @@ restart:
                     }
                     if (getGfAvailabilityMask() == 0) {
                         sendSpuCommand(5);
-                        s->noticeMsg = func_801F6AFC(63);
+                        s->noticeMsg = GetMenuLabel(63);
                         *statePtr = 22;
                         setTextBrightness(s->brightness);
                         func_801F0948(s->menuColorIntensity);
@@ -2165,7 +2165,7 @@ restart:
                         goto restart;
                     }
                     sendSpuCommand(5);
-                    s->noticeMsg = func_801F6AFC(63);
+                    s->noticeMsg = GetMenuLabel(63);
                     *statePtr = 22;
                     setTextBrightness(s->brightness);
                     func_801F0948(s->menuColorIntensity);
@@ -2182,7 +2182,7 @@ restart:
                         goto restart;
                     }
                     sendSpuCommand(5);
-                    s->noticeMsg = func_801F6AFC(63);
+                    s->noticeMsg = GetMenuLabel(63);
                     *statePtr = 22;
                     setTextBrightness(s->brightness);
                     func_801F0948(s->menuColorIntensity);
@@ -2196,13 +2196,13 @@ restart:
                     goto restart;
                 case ITEM_TYPE_MAGICAL_LAMP:
                     state = 65;
-                    if (!(g_gameState.gfs[GF_DIABLOS].exists & GF_EXISTS)) {
+                    if (!(g_gameState.gfs[GF_DIABLOS].unlocked & GF_EXISTS)) {
                         if (D_8008520B == 0) {
                             sendSpuCommand(2);
                             D_8008520C = 1;
                             func_801E457C(s->itemId, s->itemSlots, s->primaryListIndex);
                             setModeData(func_801E2E70(s->itemId) | (func_801E2E8C(s->itemId) << 8));
-                            setGfExists(5);
+                            UnlockGF(5);
                             state = 112;
                             goto restart;
                         }
@@ -2614,7 +2614,7 @@ restart:
                 *statePtr = 33;
             } else {
                 if (D_801ECB20[s->battlePrimaryListIndex].count != 0) {
-                    s->helpMsg = getItemDesc(D_801ECB20[s->battlePrimaryListIndex].id);
+                    s->helpMsg = GetItemDescription(D_801ECB20[s->battlePrimaryListIndex].id);
                 } else {
                     s->helpMsg = NULL;
                 }
@@ -2649,7 +2649,7 @@ restart:
         s->battlePrimaryListPageStart = page;
         s->battlePrimaryListScrollOffset = -3687;
         if (D_801ECB20[s->battlePrimaryListIndex].count != 0) {
-            s->helpMsg = getItemDesc(D_801ECB20[s->battlePrimaryListIndex].id);
+            s->helpMsg = GetItemDescription(D_801ECB20[s->battlePrimaryListIndex].id);
         } else {
             s->helpMsg = NULL;
         }
@@ -2689,7 +2689,7 @@ restart:
         s->battlePrimaryListPageStart = page;
         s->battlePrimaryListScrollOffset = 3687;
         if (D_801ECB20[s->battlePrimaryListIndex].count != 0) {
-            s->helpMsg = getItemDesc(D_801ECB20[s->battlePrimaryListIndex].id);
+            s->helpMsg = GetItemDescription(D_801ECB20[s->battlePrimaryListIndex].id);
         } else {
             s->helpMsg = NULL;
         }
@@ -2728,7 +2728,7 @@ restart:
                 *statePtr = 39;
             } else {
                 if (D_801ECB20[s->battleSecondaryListIndex].count != 0) {
-                    s->helpMsg = getItemDesc(D_801ECB20[s->battleSecondaryListIndex].id);
+                    s->helpMsg = GetItemDescription(D_801ECB20[s->battleSecondaryListIndex].id);
                 } else {
                     s->helpMsg = NULL;
                 }
@@ -2768,7 +2768,7 @@ restart:
         s->pageStart = page;
         s->scrollOffset = -3687;
         if (D_801ECB20[s->battleSecondaryListIndex].count != 0) {
-            s->helpMsg = getItemDesc(D_801ECB20[s->battleSecondaryListIndex].id);
+            s->helpMsg = GetItemDescription(D_801ECB20[s->battleSecondaryListIndex].id);
         } else {
             s->helpMsg = NULL;
         }
@@ -2809,7 +2809,7 @@ restart:
         s->pageStart = page;
         s->scrollOffset = 3687;
         if (D_801ECB20[s->battleSecondaryListIndex].count != 0) {
-            s->helpMsg = getItemDesc(D_801ECB20[s->battleSecondaryListIndex].id);
+            s->helpMsg = GetItemDescription(D_801ECB20[s->battleSecondaryListIndex].id);
         } else {
             s->helpMsg = NULL;
         }
@@ -2880,7 +2880,7 @@ restart:
 
     case 45:
         func_801E457C(s->itemId, s->itemSlots, s->primaryListIndex);
-        loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+        loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
         loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
         *statePtr = 46;
         break;
@@ -2930,7 +2930,7 @@ restart:
         s32 itemId;
         s32 itemCount;
         state = 65;
-        if (!(g_gameState.gfs[GF_DOOMTRAIN].exists & GF_EXISTS)) {
+        if (!(g_gameState.gfs[GF_DOOMTRAIN].unlocked & GF_EXISTS)) {
             ingredients = D_801EC710;
             while (1) {
                 itemId = ingredients->id;
@@ -3024,7 +3024,7 @@ restart:
             setDialogTextSpeed(0, 0);
             closeDialogInstant(0);
             setDialogBrightness(0, 4096);
-            setGfExists(11);
+            UnlockGF(11);
             func_801E457C(s->itemId, s->itemSlots, s->primaryListIndex);
             *statePtr = 58;
         }
@@ -3342,7 +3342,7 @@ restart:
         magPage += func_801E2E70(s->itemId);
         s->pageStart = func_801E2E70(s->itemId);
         func_801E2CCC(magPage->pageTextureCategory, magPage->pageTexture);
-        loadSubOverlay(7, MENU_IMAGE_ADDR);
+        loadSubOverlay(7, MENU_ASSET_BUFFER_ADDR);
         loadSubOverlay(87, MENU_SUBOVERLAY_ADDR);
         *statePtr = 81;
         break;
@@ -3746,7 +3746,7 @@ restart:
         break;
 
     case 112:
-        loadOverlayWithTimCallback(9, MENU_IMAGE_ADDR);
+        loadOverlayWithTimCallback(9, MENU_ASSET_BUFFER_ADDR);
         loadOverlayWithTimCallback(10, MENU_IMAGE_ADDR2);
         *statePtr = 113;
         break;
@@ -3841,7 +3841,7 @@ static void *func_801E7D18(void *ot, void *prim, s32 page, s32 rowInPage, s32 x)
 
     x4 = x2 + 13;
     y4 = tmp;
-    prim = func_801F0FEC(ot, prim, x4, y4, getItemName(id), color);
+    prim = func_801F0FEC(ot, prim, x4, y4, GetItemName(id), color);
 
     x5 = x2 + 145;
     y5 = tmp;
@@ -3941,7 +3941,7 @@ static void *func_801E820C(void *ot, void *prim, s32 x, s32 y, s32 gfId) {
     strY = y + ((gfId / 2) * 13);
     gfHpStatus = func_801F2240(gfId);
     color = func_801F3FB4(gfHpStatus);
-    magicName = getMagicNamePtr(gfId + 64);
+    magicName = GetMagicName(gfId + 64);
     return drawDecodedText(ot, prim, strX, strY, magicName, color);
 }
 
@@ -4040,7 +4040,7 @@ static void *func_801E84A4(void *ot, void *prim, s32 page, s32 rowInPage, s32 x)
     xBase = cfg->windowBackgroundRect.x + x;
     yBase = cfg->windowBackgroundRect.y + rowInPage * 13;
 
-    itemName = getItemName(id);
+    itemName = GetItemName(id);
     xCoord = xBase + 12;
     yCoord = yBase + 7;
     prim = func_801F0FEC(ot, prim, xCoord, yCoord, itemName, color);
@@ -4142,7 +4142,7 @@ static void *func_801E8780(void *ot, void *prim, s32 ablPage, s32 ablRowInPage, 
     yCoord += 9;
 
     prim = drawIcon(ot, prim, abl->category + 216, xCoord, yCoord - 2, g_menuTint[MENU_TINT_NORMAL]);
-    return func_801F0FEC(ot, prim, xCoord + 13, yCoord, getAbilityName(slot), color);
+    return func_801F0FEC(ot, prim, xCoord + 13, yCoord, GetAbilityName(slot), color);
 }
 
 /**
@@ -4256,7 +4256,7 @@ static void *func_801E8AF0(void *ot, void *prim, MenuDisplayConfig *cfg, s32 col
         return prim;
     }
 
-    g_gameState.mainData.party.unlockedWeapons |= 1 << magPage->weaponId;
+    g_gameState.mainData.unlockedWeapons |= 1 << magPage->weaponId;
 
     xBase = cfg->windowBackgroundRect.x;
     xBase += magPage->weaponListX;
@@ -4280,7 +4280,7 @@ static void *func_801E8AF0(void *ot, void *prim, MenuDisplayConfig *cfg, s32 col
             
             x = xBase + 14;
             y = yBase;
-            itemName = getItemName(id);
+            itemName = GetItemName(id);
             prim = func_801F0FEC(ot, prim, x, y, itemName, 7);
 
             x = xBase + magPage->weaponXOffset;
@@ -4339,7 +4339,7 @@ static void *func_801E8C88(void *ot, PaperMatPrim *prim, MenuDisplayConfig *cfg,
 
 /** @brief Return a SpriteTable pointer to whatever sprite table is currently loaded to the menu image buffer */
 static SpriteTable *GetMenuImageBufferTable(void) {
-    return (SpriteTable *)MENU_IMAGE_ADDR;
+    return (SpriteTable *)MENU_ASSET_BUFFER_ADDR;
 }
 
 /**

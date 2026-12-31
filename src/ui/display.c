@@ -16,6 +16,7 @@
 #include "peripherals/gamepad.h"
 #include "psxsdk/libapi.h"
 #include "gamestate.h"
+#include "kernel.h"
 
 #define SCRATCH_PTR ((void *)SCRATCH_ADDR)
 
@@ -68,7 +69,7 @@ top:
     digit = ch - '0';
     if ((u32)digit < 10) {
         ch = digit;
-        base = ((u8 *)getMenuString(11))[1];
+        base = ((u8 *)GetKernelMiscText(MISC_TEXT_DIGITS))[1];
         count++;
         goto store;
     }
@@ -77,7 +78,7 @@ top:
     ch = ch - 'A';
     if ((u32)ch >= 26) goto top;
 
-    base = ((u8 *)getMenuString(11))[11];
+    base = ((u8 *)GetKernelMiscText(MISC_TEXT_DIGITS))[11];
     count++;
 
 store:
@@ -182,16 +183,16 @@ s32 compareBytes(u8 *a, u8 *b, s32 count) {
 }
 
 
-/** @brief Wrapper for getCharName. */
-void getCharNameWrapper(void) { getCharName(); }
+/** @brief Wrapper for GetCharacterName. */
+void getCharNameWrapper(void) { GetCharacterName(); }
 
 
-/** @brief Wrapper for getCharName (duplicate of getCharNameWrapper). */
-void getCharNameWrapper2(void) { getCharName(); }
+/** @brief Wrapper for GetCharacterName (duplicate of getCharNameWrapper). */
+void getCharNameWrapper2(void) { GetCharacterName(); }
 
 
-/** @brief Wrapper for getBattleCharName. */
-void getBattleCharNameWrapper(void) { getBattleCharName(); }
+/** @brief Wrapper for GetPartyMemberName. */
+void getBattleCharNameWrapper(void) { GetPartyMemberName(); }
 
 
 /**
@@ -584,7 +585,7 @@ void InitUserInterface(u8 *vramBase, s32 vramSize)
     initButtonRemap();
     resetSeedRankNotification();
     resetGauges();
-    setDigitBaseCode(((u8 *)getMenuString(0xB))[1]);
+    setDigitBaseCode(((u8 *)GetKernelMiscText(MISC_TEXT_DIGITS))[1]);
     g_engine.seedRankNotification.salaryEnabled = 0;
     g_cardFileActive = 0;
 }

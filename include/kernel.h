@@ -304,8 +304,8 @@ typedef struct {
 
 /** @brief Non-battle item entry (4 bytes). */
 typedef struct {
-    u16 param0;    /**< +0x00: Name text offset (getItemName). */
-    u16 param1;    /**< +0x02: Description text offset (getItemDesc). */
+    u16 param0;    /**< +0x00: Name text offset (GetItemName). */
+    u16 param1;    /**< +0x02: Description text offset (GetItemDescription). */
 } NonBattleItemEntry; /* 4 bytes */
 
 /** @brief Non-junctionable GF attack entry (20 bytes). */
@@ -382,7 +382,7 @@ typedef struct {
     u16 status1;           /**< +0x10 */
     u16 pad12;
     u32 status2;           /**< +0x14 */
-} TempLimitBreakEntry; /* 24 bytes */
+} TemporaryCharacterLimitBreakEntry; /* 24 bytes */
 
 /** @brief Blue magic entry (16 bytes). */
 typedef struct {
@@ -464,7 +464,7 @@ typedef struct {
     u8 targetInfo;         /**< +0x05 */
     u8 unk06;              /**< +0x06: Unused (0xFF). */
     u8 pad07;
-} RinoaLimitBreak1Entry; /* 8 bytes */
+} RinoaLimitBreakCategoryEntry; /* 8 bytes */
 
 /** @brief Rinoa limit break (part 2) entry (20 bytes). */
 typedef struct {
@@ -482,7 +482,7 @@ typedef struct {
     u8 statusAccuracy;     /**< +0x0D */
     u16 status1;           /**< +0x0E */
     u32 status2;           /**< +0x10 */
-} RinoaLimitBreak2Entry; /* 20 bytes */
+} RinoaLimitBreakEntry; /* 20 bytes */
 
 /** @brief One magic of a Slot (Selphie limit break) set (2 bytes). */
 typedef struct {
@@ -530,15 +530,146 @@ typedef struct {
     u8 shotTimers[4];            /**< +0x38: Per crisis level 1-4. */
 } KernelMisc; /* 0x3C bytes */
 
+enum MiscTextId {
+    MISC_TEXT_GAME_OVER = 0, // Game over...
+    MISC_TEXT_ESCAPED = 1, // Escaped
+    MISC_TEXT_GF = 2, // GF
+    MISC_TEXT_PAUSE = 3, // PAUSE
+    MISC_TEXT_CANT_ESCAPE = 4, // Can't escape
+    MISC_TEXT_DRAW_FAILED = 5, // Draw failed!
+    MISC_TEXT_RECEIVED_X = 6, // Received {0A}{23}
+    MISC_TEXT_LEARNED_EXCLAMATION = 7, // learned!
+    MISC_TEXT_S_EXCLAMATION = 8, // s!
+    MISC_TEXT_RECEIVED = 9, // Received
+    MISC_TEXT_QUESTION_MARKS_4 = 10, // ????
+    MISC_TEXT_DIGITS = 11, // {20}0123456789ABCDEF:/.,
+    MISC_TEXT_ALL_ENEMIES = 12, // All enemies
+    MISC_TEXT_ALL_PARTY_MEMBERS = 13, // All party members
+    MISC_TEXT_ALL = 14, // All
+    MISC_TEXT_NO_MORE_SPACE = 15, // No more space
+    MISC_TEXT_CARD_GLYPH_AA = 16, // Card{AA}
+    MISC_TEXT_COULDNT_STEAL = 17, // Couldn't steal
+    MISC_TEXT_HAS_NOTHING = 18, // Has nothing
+    MISC_TEXT_STOLE = 19, // Stole
+    MISC_TEXT_CANT_SELECT = 20, // Can't select
+    MISC_TEXT_ITEM_RECEIVED = 21, // Item received
+    MISC_TEXT_TO_CONFIRM = 22, // to confirm
+    MISC_TEXT_EXP_RECEIVED = 23, // EXP received
+    MISC_TEXT_X_OVER_100_WAS_DISCARDED = 24, // {0A}{23}{NL}over 100 was discarded
+    MISC_TEXT_END = 25, // End
+    MISC_TEXT_IS = 26, // is
+    MISC_TEXT_APOSTROPHE_S = 27, // 's
+    MISC_TEXT_COULDNT_FIND_ANY_ITEMS = 28, // Couldn't find any items!
+    MISC_TEXT_EXP_ACQUIRED = 29, // EXP Acquired
+    MISC_TEXT_CURRENT_EXP = 30, // Current EXP
+    MISC_TEXT_NEXT_LEVEL = 31, // Next LEVEL
+    MISC_TEXT_LEVEL_UP = 32, // LEVEL UP!
+    MISC_TEXT_LEVEL = 33, // LEVEL
+    MISC_TEXT_HP = 34, // HP
+    MISC_TEXT_STATUS = 35, // Status
+    MISC_TEXT_MONSTER = 36, // Monster
+    MISC_TEXT_VERY_WEAK_AGAINST = 37, // Very weak against
+    MISC_TEXT_WEAK_AGAINST = 38, // Weak against
+    MISC_TEXT_STRONG_AGAINST = 39, // Strong against
+    MISC_TEXT_HAS_NO_EFFECT = 40, // has no effect
+    MISC_TEXT_ABSORBS = 41, // Absorbs
+    MISC_TEXT_ATTACK_INEFFECTIVE = 42, // attack ineffective
+    MISC_TEXT_ATTACK_EFFECTIVE = 43, // attack effective
+    MISC_TEXT_CHANCE_FOR_FIRST_STRIKE = 44, // Chance for first strike!
+    MISC_TEXT_BACK_ATTACKED = 45, // Back attacked!
+    MISC_TEXT_STRUCK_FIRST = 46, // Struck first!
+    MISC_TEXT_BACK_ATTACK_EXCLAMATION = 47, // Back attack!
+    MISC_TEXT_LEVEL_UP_2 = 48, // LEVEL UP!
+    MISC_TEXT_DIDNT_RECEIVE_EXP = 49, // Didn't receive EXP
+    MISC_TEXT_CANT_TURN_INTO_A_CARD = 50, // Can't turn into a card!
+    MISC_TEXT_ACQUIRED = 51, // Acquired
+    MISC_TEXT_CANT_USE_ON_GF = 52, // Can't use on GF
+    MISC_TEXT_NOT_ENOUGH_MONEY = 53, // Not enough money
+    MISC_TEXT_GF_RECOVERED_HP = 54, // GF recovered HP!
+    MISC_TEXT_NOTHING_HAPPENED = 55, // Nothing happened
+    MISC_TEXT_IS_NOT_HERE = 56, // is not here
+    MISC_TEXT_KO = 57, // KO
+    MISC_TEXT_POISON = 58, // Poison
+    MISC_TEXT_PETRIFY = 59, // Petrify
+    MISC_TEXT_DARKNESS = 60, // Darkness
+    MISC_TEXT_SILENCE = 61, // Silence
+    MISC_TEXT_BERSERK = 62, // Berserk
+    MISC_TEXT_ZOMBIE = 63, // Zombie
+    MISC_TEXT_GLYPH_AA_FOUND = 64, // {AA} Found!
+    MISC_TEXT_TIMES = 65, // Times
+    MISC_TEXT_CAST = 66, // Cast
+    MISC_TEXT_DO_OVER = 67, // Do over
+    MISC_TEXT_USE_INDICATED_MAGIC = 68, // Use indicated magic
+    MISC_TEXT_TURN_THE_SLOT_AGAIN = 69, // Turn the slot again
+    MISC_TEXT_AP_RECEIVED = 70, // AP received
+    MISC_TEXT_GLYPH_A9 = 71, // {A9}
+    MISC_TEXT_MINIMOG_IS_NOT_HERE = 72, // MiniMog is not here
+    MISC_TEXT_SLEEP = 73, // Sleep
+    MISC_TEXT_HASTE = 74, // Haste
+    MISC_TEXT_SLOW = 75, // Slow
+    MISC_TEXT_STOP = 76, // Stop
+    MISC_TEXT_REGEN = 77, // Regen
+    MISC_TEXT_PROTECT = 78, // Protect
+    MISC_TEXT_SHELL = 79, // Shell
+    MISC_TEXT_REFLECT = 80, // Reflect
+    MISC_TEXT_AURA = 81, // Aura
+    MISC_TEXT_CURSE = 82, // Curse
+    MISC_TEXT_DOOM = 83, // Doom
+    MISC_TEXT_INVINCIBLE = 84, // Invincible
+    MISC_TEXT_PETRIFYING = 85, // Petrifying
+    MISC_TEXT_FLOAT = 86, // Float
+    MISC_TEXT_CONFUSE = 87, // Confuse
+    MISC_TEXT_APOSTROPHE_S_LEVEL_WENT = 88, // 's Level went{20}
+    MISC_TEXT_UP_BY = 89, // up by
+    MISC_TEXT_DOUBLE = 90, // Double
+    MISC_TEXT_TRIPLE = 91, // Triple
+    MISC_TEXT_DEFEND = 92, // Defend
+    MISC_TEXT_PHYSICAL_ATTACK_INEFFECTIVE = 93, // Physical attack ineffective
+    MISC_TEXT_MAGIC_INEFFECTIVE = 94, // Magic ineffective
+    MISC_TEXT_DOWN_BY = 95, // down by
+    MISC_TEXT_BACK_ATTACK = 96, // Back attack
+    MISC_TEXT_VIT_0 = 97, // Vit 0
+    MISC_TEXT_ANGEL_WING = 98, // Angel Wing
+    MISC_TEXT_FLY = 99, // Fly
+    MISC_TEXT_CANT_USE_MAGIC = 100, // Can't use magic
+    MISC_TEXT_CODE_05_5D = 101, // {05}{5D}
+    MISC_TEXT_CODE_05_5E = 102, // {05}{5E}
+    MISC_TEXT_CODE_05_5F = 103, // {05}{5F}
+    MISC_TEXT_CODE_05_60 = 104, // {05}{60}
+    MISC_TEXT_CODE_05_61 = 105, // {05}{61}
+    MISC_TEXT_CODE_05_62 = 106, // {05}{62}
+    MISC_TEXT_CODE_05_63 = 107, // {05}{63}
+    MISC_TEXT_CODE_05_64 = 108, // {05}{64}
+    MISC_TEXT_GF_RECEIVED_X_AP = 109, // GF received {0A}{20}AP!
+    MISC_TEXT_X_S_CARD = 110, // {0A}{23}'s Card
+    MISC_TEXT_RAISING_GF = 111, // Raising GF
+    MISC_TEXT_COULDNT_DEVOUR = 112, // Couldn't Devour!
+    MISC_TEXT_QUESTION_MARKS_5 = 113, // ?????
+    MISC_TEXT_UNDEAD = 114, // Undead
+    MISC_TEXT_GLYPH_AA = 115, // {AA}
+    MISC_TEXT_WORE_OFF = 116, // wore off!
+    MISC_TEXT_WAS_BLOWN_AWAY = 117, // was blown away!
+    MISC_TEXT_EXCLAMATION = 118, // !
+    MISC_TEXT_S = 119, // s
+    MISC_TEXT_LEARNED = 120, // learned
+    MISC_TEXT_GF_SPACE = 121, // GF{20}
+    MISC_TEXT_DUMMY_1 = 122, // Dummy
+    MISC_TEXT_DUMMY_2 = 123, // Dummy
+    MISC_TEXT_DUMMY_3 = 124, // Dummy
+    MISC_TEXT_DUMMY_4 = 125, // Dummy
+    MISC_TEXT_EXCLAMATION_2 = 126, // !
+    MISC_TEXT_LEARNED_2 = 127 // learned
+};
+
 /** @brief Miscellaneous text pointer (2 bytes). */
 typedef struct {
-    u16 param0;    /**< +0x00: Text offset (getMenuString). */
+    u16 param0;    /**< +0x00: Text offset (GetKernelMiscText). */
 } MiscTextEntry; /* 2 bytes */
 
 /**
  * @brief kernel.bin: a section count and offset table, then the data sections.
  *
- * The @c ...Text fields hold each section's text offset, which resolveKernelPtr
+ * The @c ...Text fields hold each section's text offset, which GetKernelText
  * adds to the text-relative offsets stored in the entries.
  */
 typedef struct {
@@ -561,12 +692,12 @@ typedef struct {
     /* 0x00B8 */ s32 partyAbilitiesText;
     /* 0x00BC */ s32 gfAbilitiesText;
     /* 0x00C0 */ s32 menuAbilitiesText;
-    /* 0x00C4 */ s32 tempLimitBreaksText;
+    /* 0x00C4 */ s32 temporaryCharacterLimitBreaksText;
     /* 0x00C8 */ s32 blueMagicText;
     /* 0x00CC */ s32 shotText;
     /* 0x00D0 */ s32 duelText;
-    /* 0x00D4 */ s32 rinoaLimitBreaks1Text;
-    /* 0x00D8 */ s32 rinoaLimitBreaks2Text;
+    /* 0x00D4 */ s32 rinoaLimitBreakCategoriesText;
+    /* 0x00D8 */ s32 rinoaLimitBreaksText;
     /* 0x00DC */ s32 devourText;
     /* 0x00E0 */ s32 miscText;
     /* 0x00E4 */ BattleCommandEntry battleCommands[39];
@@ -587,14 +718,14 @@ typedef struct {
     /* 0x4350 */ AbilityEntry partyAbilities[5];
     /* 0x4378 */ AbilityEntry gfAbilities[9];
     /* 0x43C0 */ AbilityEntry menuAbilities[24];
-    /* 0x4480 */ TempLimitBreakEntry tempLimitBreaks[5];
+    /* 0x4480 */ TemporaryCharacterLimitBreakEntry temporaryCharacterLimitBreaks[5];
     /* 0x44F8 */ BlueMagicEntry blueMagic[16];
     /* 0x45F8 */ BlueMagicParamEntry blueMagicParams[16 * 4];
     /* 0x47F8 */ ShotEntry shot[8];
     /* 0x48B8 */ DuelEntry duel[10];
     /* 0x49F8 */ DuelSequence duelParams[25];
-    /* 0x4A5C */ RinoaLimitBreak1Entry rinoaLimitBreaks1[2];
-    /* 0x4A6C */ RinoaLimitBreak2Entry rinoaLimitBreaks2[5];
+    /* 0x4A5C */ RinoaLimitBreakCategoryEntry rinoaLimitBreakCategories[2];
+    /* 0x4A6C */ RinoaLimitBreakEntry rinoaLimitBreaks[5];
     /* 0x4AD0 */ u8 slotArray[5][12];
     /* 0x4B0C */ SlotSetMagic slotSets[16][8];
     /* 0x4C0C */ DevourEntry devour[16];

@@ -9,6 +9,7 @@
 #include "numstr.h"
 #include "game.h"
 #include "menu_tint.h"
+#include "kernel.h"
 
 extern u8 g_digitBaseCode;
 extern u16 D_80052974[];
@@ -53,7 +54,7 @@ void func_8002C130(void) {
 
     glyph = D_8008371C;
     for (i = 0; i < 10; i++, glyph++) {
-        idx = i + getMenuString(11)[1];
+        idx = i + GetKernelMiscText(MISC_TEXT_DIGITS)[1];
         idx -= 0x20;
         n = getNibbleValue(idx);
         glyph->width = n;
@@ -70,25 +71,25 @@ void func_8002C130(void) {
         v *= TEXT_GLYPH_SIZE;
         glyph->uv = (n & 0xFF) | ((v & 0xFF) << 8);
     }
-    g_numberFormat.digits[0] = getMenuString(11)[1];
-    g_numberFormat.digits[1] = getMenuString(11)[2];
-    g_numberFormat.digits[2] = getMenuString(11)[3];
-    g_numberFormat.digits[3] = getMenuString(11)[4];
-    g_numberFormat.digits[4] = getMenuString(11)[5];
-    g_numberFormat.digits[5] = getMenuString(11)[6];
-    g_numberFormat.digits[6] = getMenuString(11)[7];
-    g_numberFormat.digits[7] = getMenuString(11)[8];
-    g_numberFormat.digits[8] = getMenuString(11)[9];
-    g_numberFormat.digits[9] = getMenuString(11)[10];
-    g_numberFormat.digits[10] = getMenuString(11)[11];
-    g_numberFormat.digits[11] = getMenuString(11)[12];
-    g_numberFormat.digits[12] = getMenuString(11)[13];
-    g_numberFormat.digits[13] = getMenuString(11)[14];
-    g_numberFormat.digits[14] = getMenuString(11)[15];
-    g_numberFormat.digits[15] = getMenuString(11)[16];
-    g_numberFormat.separator = getMenuString(11)[0x14];
-    g_numberFormat.unk11 = getMenuString(11)[0x11];
-    g_numberFormat.unk12 = getMenuString(11)[0];
+    g_numberFormat.digits[0] = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+    g_numberFormat.digits[1] = GetKernelMiscText(MISC_TEXT_DIGITS)[2];
+    g_numberFormat.digits[2] = GetKernelMiscText(MISC_TEXT_DIGITS)[3];
+    g_numberFormat.digits[3] = GetKernelMiscText(MISC_TEXT_DIGITS)[4];
+    g_numberFormat.digits[4] = GetKernelMiscText(MISC_TEXT_DIGITS)[5];
+    g_numberFormat.digits[5] = GetKernelMiscText(MISC_TEXT_DIGITS)[6];
+    g_numberFormat.digits[6] = GetKernelMiscText(MISC_TEXT_DIGITS)[7];
+    g_numberFormat.digits[7] = GetKernelMiscText(MISC_TEXT_DIGITS)[8];
+    g_numberFormat.digits[8] = GetKernelMiscText(MISC_TEXT_DIGITS)[9];
+    g_numberFormat.digits[9] = GetKernelMiscText(MISC_TEXT_DIGITS)[10];
+    g_numberFormat.digits[10] = GetKernelMiscText(MISC_TEXT_DIGITS)[11];
+    g_numberFormat.digits[11] = GetKernelMiscText(MISC_TEXT_DIGITS)[12];
+    g_numberFormat.digits[12] = GetKernelMiscText(MISC_TEXT_DIGITS)[13];
+    g_numberFormat.digits[13] = GetKernelMiscText(MISC_TEXT_DIGITS)[14];
+    g_numberFormat.digits[14] = GetKernelMiscText(MISC_TEXT_DIGITS)[15];
+    g_numberFormat.digits[15] = GetKernelMiscText(MISC_TEXT_DIGITS)[16];
+    g_numberFormat.separator = GetKernelMiscText(MISC_TEXT_DIGITS)[0x14];
+    g_numberFormat.unk11 = GetKernelMiscText(MISC_TEXT_DIGITS)[0x11];
+    g_numberFormat.unk12 = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
 }
 
 

@@ -732,7 +732,7 @@ extern s16             D_8005F11C;
 extern u8              D_8005F170;   /**< Cleared once at boot by loadKernel and set only by
                                             the debug overlay's entry, which only RunBattleModes state 4
                                             reaches; gates the magic menu's refill-all shortcut. */
-extern BattleCharState g_battleChars;  // 0x80078720
+extern BattleCharState g_partyData;  // 0x80078720
 extern BattleConfig    g_battleConfig; // 0x80082C08
 extern u8              D_80098030[];
 extern BattleSceneCtx* D_800D244C;

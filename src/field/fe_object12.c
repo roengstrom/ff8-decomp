@@ -162,12 +162,12 @@ s32 func_800C0410(s32 itemId) {
 }
 
 /**
- * Copies 0x40 bytes from g_gameState.chars[5].magic to g_gameState.chars[6].magic using memcopy,
- * then calls memzero16 with g_gameState.chars[6].magic and mode 4.
+ * Copies 0x40 bytes from g_gameState.chars[5].magic to g_gameState.chars[6].magic using CopyBytes3,
+ * then calls Zero16ByteBlocks with g_gameState.chars[6].magic and mode 4.
  */
 void func_800C0448(void) {
-    memcopy(g_gameState.chars[6].magic, g_gameState.chars[5].magic, 0x40);
-    memzero16(g_gameState.chars[6].magic, 4);
+    CopyBytes3((u8 *)g_gameState.chars[6].magic, (u8 *)g_gameState.chars[5].magic, sizeof(g_gameState.chars[5].magic));
+    Zero16ByteBlocks(g_gameState.chars[6].magic, 4);
 }
 
 /**
@@ -247,7 +247,7 @@ next_char:
  * Walks all 32 magic slots of @c g_gameState.chars[7]; each stocked spell
  * (@c magicId @c != @c 0) is applied via @c func_800C048C, then the whole
  * magic list is zeroed. @c g_gameState.chars[7].magic aliases @c &g_gameState.chars[7].magic
- * (same address, 64 bytes); @c memzero16 clears it in 16-byte units.
+ * (same address, 64 bytes); @c Zero16ByteBlocks clears it in 16-byte units.
  */
 void func_800C0634(void) {
     s32 i;
@@ -259,5 +259,5 @@ void func_800C0634(void) {
             func_800C048C(magicId, quantity);
         }
     }
-    memzero16(g_gameState.chars[7].magic, 4);
+    Zero16ByteBlocks(g_gameState.chars[7].magic, 4);
 }

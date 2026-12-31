@@ -197,7 +197,7 @@ extern s32 D_800C4D2C;
 extern s32 D_800C4D40;
 extern s32 D_800C4D44;
 extern s32 D_800C4D58;
-extern s32 D_800C4D70;
+extern WorldBlockPolygon *D_800C4D70;
 extern s32 D_800C4D98;
 extern s32 D_800C4DA0;        /* = Entry12.val0 >> 1 (set by collectActiveKeyEntries) */
 extern s32 D_800C4DA4;        /* = Entry12.val1 >> 1 (set by collectActiveKeyEntries) */
@@ -391,7 +391,7 @@ typedef struct {
     /* 0x03 */ u8 unk03; // Byte counter (range-checked against 1..2).
     /* 0x04 */ u8 unk04[4];
     /* 0x08 */ u8 unk08[4];
-    /* 0x0C */ u32 *unk0C;
+    /* 0x0C */ VECTOR *unk0C;
     /* 0x10 */ s32 field10;
     /* 0x14 */ s32 field14;
     /* 0x18 */ TrackEntry *entries;
@@ -411,13 +411,15 @@ typedef struct {
 typedef struct {
     /* 0x00 */ s16 time;
     /* 0x02 */ s8 unk02;
-    /* 0x03 */ u8 pad03[1];
+    /* 0x03 */ s8 unk03;
     /* 0x04 */ s8 unk04;
     /* 0x05 */ u8 pad05[3];
     /* 0x08 */ s32 unk08;
     /* 0x0C */ s32 unk0C;
     /* 0x10 */ s32 unk10;
-    /* 0x14 */ u8 pad[0xC];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
 } KeyframeNode;                      /* 0x20 bytes */
 
 extern ActorRecord D_800DD6A8[2];

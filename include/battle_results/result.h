@@ -85,8 +85,8 @@ typedef struct {
 
 extern u8 D_80083929; /**< Set by the update when the results screen is finished. */
 
-void switchToResultsThread(void);
-s32 isResultsThreadDone(void);
+void SwitchToResultsThread(void);
+s32 IsResultsThreadDone(void);
 void startBattleResults(void);
 
 #endif /* BATTLE_RESULTS_RESULT_H */
