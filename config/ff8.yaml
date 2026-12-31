@@ -733,6 +733,8 @@ binaries:
     - [0x41E84, c, psxsdk/libc/index]
     - [0x41E94, .data, main]
     - [0x41E9C, data]
+    - [0x43098, .data, game]
+    - [0x430F4, data]
     - [0x88140, .data, wm2field]
     - [0x88800, data]
   - [0x191000]

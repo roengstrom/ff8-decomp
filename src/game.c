@@ -21,8 +21,12 @@
 
 u8 *GetKernelText(u16 a0, s32 a1);
 
-extern u8 D_80052898[];
-extern u16 g_bossBattleScenes[];
+static u8 D_80052898[] = {0};
+static u16 s_bossBattleScenes[] = {
+    9, 10, 13, 26, 27, 28, 29, 62, 63, 79, 83, 84, 94, 104, 118, 119, 120, 136, 147, 161, 164, 189,
+    190, 194, 216, 317, 326, 354, 363, 372, 377, 410, 431, 441, 462, 483, 511, 794, 795, 796, 810,
+    813, 832, 0xFFFF
+};
 
 void UpdateBattleResults(void) {
     SwitchToResultsThread();
@@ -30,7 +34,6 @@ void UpdateBattleResults(void) {
         g_renderMode = RENDER_IDLE;
     }
 }
-
 
 /**
  * @brief Zero memory in 16-byte (4-word) chunks.
@@ -440,8 +443,8 @@ s32 IsBossBattle(void) {
     s32 found = 0;
     s32 i;
 
-    for (i = 0; g_bossBattleScenes[i] != 0xFFFF; i++) {
-        if (g_battleConfig.battleSceneId == g_bossBattleScenes[i]) {
+    for (i = 0; s_bossBattleScenes[i] != 0xFFFF; i++) {
+        if (g_battleConfig.battleSceneId == s_bossBattleScenes[i]) {
             found = 1;
             break;
         }
