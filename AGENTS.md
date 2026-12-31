@@ -80,6 +80,22 @@ A symbol that belongs to the overlay underneath is named in that overlay's symbo
 never again in the overlay on top. When a binary from this table is split for the first time,
 give it this list, and add its symbols file to the lists of the overlays that run on top of it.
 
+## Battle effects
+
+Every battle effect (a spell, a summon, an enemy attack) is its own overlay, `effect_NNN`.
+The overlays share no code in the binary: each one carries its own copy of the code it uses.
+The sharing is in the source, and there are two kinds of effect:
+
+- Most effects are C code on top of a shared library, `src/effect/lib/`. Each file there is
+  one library member. An overlay links only the members it uses, in its own order, and its
+  entry in `config/ff8.yaml` lists them as `[offset, c, lib/<member>]`. A constant that
+  differs between effects goes in `include/effect/params/effect_NNN/effect_params.h`, which
+  the Makefile puts on that overlay's include path.
+- 58 effects run a script instead: 006, 018, 075, 077, 201-206, 208, 211, 219-223, 228-250,
+  252-258, 261-270 and 331. These are the summons, boss deaths, some limit breaks and large
+  enemy attacks. A script engine compiled into the overlay steps through 16-bit bytecode
+  that is stored in the overlay's data.
+
 ## Naming
 
 Do not make up names, and do not rename anything, based on what you infer from the code.
