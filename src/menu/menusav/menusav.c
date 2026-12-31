@@ -4118,7 +4118,7 @@ dispatch:
             src++;
             count = *src;
             src++;
-            addItemToInventory(item, count);
+            AddItemToInventory(item, count);
         }
         UpdateChocoboWorldMenuEntries(ctx);
         func_801F6888();

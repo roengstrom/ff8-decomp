@@ -514,7 +514,7 @@ void func_8009CA14(s32 arg0) {
     
     else {
         func_800AF654();
-        addItemToInventory(D_800ED148.actionByte0, D_800ED148.actionByte1);
+        AddItemToInventory(D_800ED148.actionByte0, D_800ED148.actionByte1);
         func_800A864C();
     }
 
@@ -1521,11 +1521,7 @@ s32 func_8009F040(s32 arg0, s32 arg1, s32 unused) {
             D_800EE4C0.flags5 |= 1;
             
         
-            func_800A4320(GetKernelText(
-                g_kernel.devour[D_800ED148.unk1327].descOffset, 
-                g_kernel.devourText, 
-                &g_kernel
-            ));
+            func_800A4320(GetKernelText(g_kernel.devour[D_800ED148.unk1327].descOffset, g_kernel.devourText));
         }
             
         else {

@@ -11,7 +11,7 @@ void UpdateBattleResults(void);
 void RunBattleModes(void);
 
 s32 IsBossBattle(void);
-s32 addItemToInventory(s32 itemId, s32 amount);
+s32 AddItemToInventory(s32 itemId, s32 amount);
 void AddPartyMemberMaxHpBonus(s32 partyIdx, s32 amount);
 s32 IsMagicJunctioned(s32 partySlot, s32 magicId);
 
@@ -19,6 +19,7 @@ u8 *GetBattleCommandName(s32 id);
 
 /** @brief Look up entry @p stringId of the kernel's misc text table. */
 u8 *GetKernelMiscText(s32 stringId);
+u8 *GetKernelText(u16 offset, s32 tableBase);
 
 /** @brief Name of battle party member @p entityIdx (Squall's and Rinoa's are the player's). */
 u8 *GetPartyMemberName(s32 entityIdx);

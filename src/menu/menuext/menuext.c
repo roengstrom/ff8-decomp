@@ -445,9 +445,9 @@ static s32 func_801E60C4(s32 card) {
     return GetCardCount(card);
 }
 
-/** @brief Call addItemToInventory then func_800370AC with same argument. */
+/** @brief Call AddItemToInventory then func_800370AC with same argument. */
 void func_801E60E4(s32 a0, s32 a1) {
-    addItemToInventory(a0, a1);
+    AddItemToInventory(a0, a1);
     func_800370AC(a0);
 }
 

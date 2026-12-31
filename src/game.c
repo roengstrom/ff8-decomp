@@ -19,8 +19,6 @@
 
 #define OVERLAY_PTR ((void *)OVERLAY_ADDR)
 
-u8 *GetKernelText(u16 a0, s32 a1);
-
 static u8 s_emptyText[] = {0};
 static u16 s_bossBattleScenes[] = {
     9, 10, 13, 26, 27, 28, 29, 62, 63, 79, 83, 84, 94, 104, 118, 119, 120, 136, 147, 161, 164, 189,
@@ -86,7 +84,6 @@ u8 *GetRinoaLimitBreakCategoryName(s32 id) {
     u8 *result;
 
     if (id != 0) {
-        // angel wing
         result = GetKernelText(g_kernel.rinoaLimitBreakCategories[id].nameOffset, g_kernel.rinoaLimitBreakCategoriesText);
     } else {
         result = g_gameState.angeloName;
@@ -324,7 +321,7 @@ void DecrementItem(s32 itemId) {
  * @return 0 if the count is below 100 after it was added. 1 if the count reached 100,
  *         or if the inventory is full and the item could not be added.
  */
-s32 addItemToInventory(s32 itemId, s32 amount) {
+s32 AddItemToInventory(s32 itemId, s32 amount) {
     ItemSlot *slots = g_gameState.mainData.itemSlots;
     u8 *ptr;
     s32 i;

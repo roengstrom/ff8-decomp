@@ -2099,7 +2099,7 @@ s32 func_800B85DC(s16 *out) {
             } else if (op->op == SCRIPT_OP_CODE_ADD_ITEM) {
                 s8 lo = op->param;
                 u8 hi = op->param >> 8;
-                addItemToInventory(lo, hi);
+                AddItemToInventory(lo, hi);
             }
             op++;
         }

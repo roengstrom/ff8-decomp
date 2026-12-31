@@ -471,7 +471,7 @@ dispatch:
             if (reward->id >= REWARD_CARD) {
                 full = addRewardCard(reward->id, reward->count);
             } else {
-                full = addItemToInventory(reward->id, reward->count);
+                full = AddItemToInventory(reward->id, reward->count);
                 func_800370AC(reward->id);
             }
             ctx->message = GetKernelMiscText(full != 0 ? MISC_TEXT_X_OVER_100_WAS_DISCARDED : MISC_TEXT_RECEIVED_X);

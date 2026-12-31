@@ -10,6 +10,7 @@
 #include "psxsdk/libgte.h"
 #include "field/field_data.h"
 #include "field/fe_object6.h"
+#include "game.h"
 
 /**
  * Pops 3 stack values (target, volume, pan), looks up an SFX entry in
@@ -1825,7 +1826,7 @@ s32 opHandler_OP16A(ScriptContext *context) {
 }
 
 /**
- * Pops two parameters from the stack and calls addItemToInventory(val1, val2).
+ * Pops two parameters from the stack and calls AddItemToInventory(val1, val2).
  *
  * @param actor Pointer to the Actor event-script context.
  * @return 2 (continue processing).
@@ -1835,7 +1836,7 @@ s32 opHandler_ADDITEM(ScriptContext *context) {
 
     val1 = POP(context);
     val2 = POP(context);
-    addItemToInventory(val1, val2);
+    AddItemToInventory(val1, val2);
     return 2;
 }
 
