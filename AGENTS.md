@@ -96,6 +96,8 @@ Until it's verified, keep the placeholder: `func_XXXXXXXX`, `D_XXXXXXXX`, `unkXX
 When a verified name does go in:
 
 - Function names are PascalCase (`SetLevel`, `IsKnockedOut`), `static` ones too.
+- Data names are camelCase with a prefix: `g_` for globals (`g_gameState`), `s_` for data
+  that is `static` in its file (`s_powersOfTen`).
 - Rename the entry for that address in the owning symbols file (entries are sorted by
   address) and in the C, then run `make split`. Never give one address a second name in
   another file.
