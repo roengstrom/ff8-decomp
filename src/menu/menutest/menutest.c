@@ -19,6 +19,7 @@
 #include "ui/icon.h"
 #include "ui/seed_rank.h"
 #include "ui/text.h"
+#include "kernel.h"
 
 
 typedef enum {
@@ -159,7 +160,7 @@ static void UpdateSeedRankText(void) {
 
     // encode the stringified numbers to ff8 encoding
     for (ch = text; *ch != 0; ch++) {
-        digitOffset = GetMiscText(0xB)[1] + 0xFF; // on a byte this subtracts the 1 the digits start from
+        digitOffset = GetKernelMiscText(MISC_TEXT_DIGITS)[1] + 0xFF; // on a byte this subtracts the 1 the digits start from
         *ch += digitOffset;
     }
 
@@ -229,7 +230,7 @@ static s32 PrepareTestMenuText(u8 *message, u8 *output, TestChoice *choices) {
                         insert++;
                     }
                     for (digit = insert; *digit != 0; digit++) {
-                        digitOffset = GetMiscText(0xB)[1] + 0xFF;
+                        digitOffset = GetKernelMiscText(MISC_TEXT_DIGITS)[1] + 0xFF;
                         *digit += digitOffset;
                     }
                 copy:

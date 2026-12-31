@@ -1,6 +1,8 @@
 #include "common.h"
 #include "gamestate.h"
 #include "battle.h"
+#include "kernel.h"
+#include "game.h"
 
 extern u8 D_80102E40[];
 extern u8 D_80102E70[];
@@ -116,10 +118,10 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D33F8);
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D365C);
 
 /**
- * @brief Clamp a0 and call GetMiscText with offset.
+ * @brief Clamp a0 and call GetKernelMiscText with offset.
  *
  * If a0 >= 0x20, subtracts 0x10 to wrap it back. Then calls
- * GetMiscText with the adjusted value plus 0x39.
+ * GetKernelMiscText with the adjusted value plus 0x39.
  *
  * @param a0 Input index, clamped if >= 0x20.
  */
@@ -127,7 +129,7 @@ void func_800D3708(s32 a0) {
     if (a0 >= 0x20) {
         a0 -= 0x10;
     }
-    GetMiscText(a0 + 0x39);
+    GetKernelMiscText(a0 + MISC_TEXT_KO);
 }
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object18", func_800D3734);

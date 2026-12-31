@@ -659,7 +659,7 @@ void *func_801F3270(void *ot, void *prim, s32 x, s32 y, u32 arg4) {
     intToDecStringShort(minutes, ptr, g_numberFormat.digits[0]);
     ptr = &buffer[3];
     if (*ptr == g_numberFormat.digits[0]) {
-        *ptr = GetMiscText(11)[0];
+        *ptr = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     }
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     x += 16;
@@ -717,7 +717,7 @@ static void *drawMenuClock(MainMenuCtx *s, void *ot, TSPRT *prim, s32 x, s32 y, 
     intToDecStringShort(time, ptr, g_numberFormat.digits[0]);
     ptr = &buffer[3];
     if (*ptr == g_numberFormat.digits[0]) {
-        *ptr = GetMiscText(11)[0];
+        *ptr = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     }
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     x += 16;
@@ -749,7 +749,7 @@ static void *func_801F36E8(void *ot, void *prim, s32 x, s32 y) {
         prim = drawIconClut(ot, prim, ICON_SEED, x, y, g_menuTint[MENU_TINT_NORMAL], 450);
         if (val != 31) {
             intToDecStringShort(val, &buffer[0], digitBase);
-            replaceLeadingZeros(&buffer[2], 2, digitBase, GetMiscText(11)[0]);
+            replaceLeadingZeros(&buffer[2], 2, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
             prim = func_8002C56C(ot, prim, x2, y, &buffer[2], 7);
         } else {
             prim = drawIconClut(ot, prim, ICON_A_YELLOW, x2, y, g_menuTint[MENU_TINT_NORMAL], 450);
@@ -762,7 +762,7 @@ void *func_801F3824(void *ot, void *prim, s32 x, s32 y, u32 value) {
     u8 buffer[16];
     s32 digitBase = g_numberFormat.digits[0];
     intToDecString(value, &buffer[0], digitBase);
-    replaceLeadingZeros(&buffer[2], 7, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(&buffer[2], 7, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     prim = func_8002C56C(ot, prim, x, y, &buffer[2], 7);
     x += 64;
     return drawIcon(ot, prim, 11, x, y, g_menuTint[MENU_TINT_NORMAL]);
@@ -802,7 +802,7 @@ void *func_801F3994(u8 *text, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
  * the first char of menu string 0xB) and prints them 18 pixels below via
  * func_8002C56C.
  *
- * @note GetMiscText (main exe) is deliberately called without a prototype
+ * @note GetKernelMiscText (main exe) is deliberately called without a prototype
  *       here, as in the original build; bc_object2.h carries the battle-side
  *       declaration and menumain must not include battle-overlay headers.
  *
@@ -822,7 +822,7 @@ static void *func_801F39D0(s32 val, s32 ctx, s32 dl, s32 y, s32 a4, s32 a5) {
     cursor = (s32)drawIconClut((void *)ctx, (TSPRT *)dl, ICON_LV_YELLOW, y, a4, g_menuTint[MENU_TINT_NORMAL], (a5 << 6) + 2);
     y += 0x12;
     intToDecStringShort(val, buf, digits);
-    str = (u8 *)GetMiscText(0xB);
+    str = (u8 *)GetKernelMiscText(MISC_TEXT_DIGITS);
     replaceLeadingZeros(buf + 2, 2, digits, str[0]);
     return func_8002C56C(ctx, cursor, y, a4, buf + 2, a5);
 }
@@ -845,7 +845,7 @@ static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, 
     ptr = &buffer[0];
     intToDecStringShort(value1, ptr, digitBase);
     ptr = &buffer[1];
-    replaceLeadingZeros(ptr, 3, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(ptr, 3, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[1];
     prim = func_8002C56C(ot, prim, x, y, ptr, color);
     text = GetMenuLabel(16);
@@ -855,7 +855,7 @@ static void *func_801F3B64(s32 value1, s32 value2, void *ot, void *prim, s32 x, 
     ptr = &buffer[0];
     intToDecStringShort(value2, ptr, digitBase);
     ptr = &buffer[1];
-    replaceLeadingZeros(ptr, 3, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(ptr, 3, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[1];
     return func_8002C56C(ot, prim, x, y, ptr, color);
 }
@@ -888,7 +888,7 @@ void *func_801F3DE4(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, 
     ptr = &buffer[0];
     intToDecString(value1, ptr, digitBase);
     ptr = &buffer[2];
-    replaceLeadingZeros(ptr, 7, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(ptr, 7, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[2];
     prim = func_8002C56C(ot, prim2, x, y + 2, ptr, color);
     prim = drawIcon(ot, prim, ICON_LETTER_P, x + 64, y + 2, g_menuTint[MENU_TINT_NORMAL]);
@@ -898,7 +898,7 @@ void *func_801F3DE4(s32 value1, s32 value2, void *ot, void *prim, s32 x, s32 y, 
     ptr = &buffer[0];
     intToDecString(value2, ptr, digitBase);
     ptr = &buffer[2];
-    replaceLeadingZeros(ptr, 7, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(ptr, 7, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     ptr = &buffer[2];
     prim = func_8002C56C(ot, prim3, x, y2 + 10, ptr, color);
     return drawIcon(ot, prim, ICON_LETTER_P, x2 + 150, y2 + 10, g_menuTint[MENU_TINT_NORMAL]);
@@ -1046,7 +1046,7 @@ static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y,
     ptr = &buffer[0];
     intToDecStringShort(menuInfo->currentLevel, ptr, digitBase);
     ptr = &buffer[2];
-    replaceLeadingZeros(ptr, 2, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(ptr, 2, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     prim = func_8002C56C(ot, prim, drawX, drawY, ptr, color);
     drawX = x + 59;
     prim = drawIconClut(ot, prim, ICON_HP_YELLOW, drawX, drawY, g_menuTint[MENU_TINT_NORMAL], clut);
@@ -1054,7 +1054,7 @@ static void *func_801F4454(MainMenuCtx *ctx, void *ot, void *prim, s32 x, s32 y,
     ptr = &buffer[0];
     intToDecStringShort(menuInfo->currentHp, ptr, digitBase);
     ptr = &buffer[1];
-    replaceLeadingZeros(ptr, 3, digitBase, GetMiscText(11)[0]);
+    replaceLeadingZeros(ptr, 3, digitBase, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     prim = func_8002C56C(ot, prim, drawX, drawY, ptr, color);
     drawX = x + 59;
     drawY = y + 25;
@@ -2288,8 +2288,8 @@ static void *func_801F6B54(void *ot, void *prim, s32 x, s32 y, s32 charId) {
     chrName = GetCharacterName(charId);
     prim2 = func_801F0FEC(ot, prim, x, y, chrName, color);
     prim = drawIconClut(ot, prim2, ICON_HP_YELLOW, x + 104, y + 2, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
-    intToDecStringShort(chr->currentHp, buffer, GetMiscText(11)[1]);
-    replaceLeadingZeros(buffer, 4, GetMiscText(11)[1], GetMiscText(11)[0]);
+    intToDecStringShort(chr->currentHp, buffer, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+    replaceLeadingZeros(buffer, 4, GetKernelMiscText(MISC_TEXT_DIGITS)[1], GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
     return func_8002C56C(ot, prim, x + 116, y + 2, buffer, color);
 }
 

@@ -224,10 +224,10 @@ void func_800B0808(s32 arg0, u8* arg1) {
     s32 temp_s0;
     s32 temp_s1;
 
-    temp_s0 = func_800B0248(arg0, 7, GetMiscText(0x1B));
-    temp_s1 = func_800B0248(temp_s0, *GetMiscText(0xB), arg1);
+    temp_s0 = func_800B0248(arg0, 7, GetKernelMiscText(MISC_TEXT_APOSTROPHE_S));
+    temp_s1 = func_800B0248(temp_s0, *GetKernelMiscText(MISC_TEXT_DIGITS), arg1);
 
-    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *GetMiscText(0xB), GetMiscText(0x74))));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_WORE_OFF))));
     func_800AD960();
 }
 
@@ -243,15 +243,15 @@ void func_800B08AC(s32 arg0, s32 arg1) {
     }
 
     if (arg1 & 0x40) {
-        func_800B0808(var_s0, GetMiscText(0x4F));
+        func_800B0808(var_s0, GetKernelMiscText(MISC_TEXT_SHELL));
     }
     
     if (arg1 & 0x20) {
-        func_800B0808(var_s0, GetMiscText(0x4E));
+        func_800B0808(var_s0, GetKernelMiscText(MISC_TEXT_PROTECT));
     }
     
     if (arg1 & 0x80) {
-        func_800B0808(var_s0, GetMiscText(0x50));
+        func_800B0808(var_s0, GetKernelMiscText(MISC_TEXT_REFLECT));
     }
 }
 

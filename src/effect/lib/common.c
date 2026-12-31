@@ -9,6 +9,7 @@
 #include "psxsdk/inline_c.h"
 #include "effect/lib/common.h"
 #include "ui/font.h"
+#include "kernel.h"
 
 /**
  * @brief Cache the sixteen hex digit glyphs and reset the debug text cursor.
@@ -17,22 +18,22 @@
  *       so a loop or a cached pointer does not match.
  */
 void effectTextInit(void) {
-    g_effectHexGlyphs[0] = GetMiscText(11)[1];
-    g_effectHexGlyphs[1] = GetMiscText(11)[2];
-    g_effectHexGlyphs[2] = GetMiscText(11)[3];
-    g_effectHexGlyphs[3] = GetMiscText(11)[4];
-    g_effectHexGlyphs[4] = GetMiscText(11)[5];
-    g_effectHexGlyphs[5] = GetMiscText(11)[6];
-    g_effectHexGlyphs[6] = GetMiscText(11)[7];
-    g_effectHexGlyphs[7] = GetMiscText(11)[8];
-    g_effectHexGlyphs[8] = GetMiscText(11)[9];
-    g_effectHexGlyphs[9] = GetMiscText(11)[10];
-    g_effectHexGlyphs[10] = GetMiscText(11)[11];
-    g_effectHexGlyphs[11] = GetMiscText(11)[12];
-    g_effectHexGlyphs[12] = GetMiscText(11)[13];
-    g_effectHexGlyphs[13] = GetMiscText(11)[14];
-    g_effectHexGlyphs[14] = GetMiscText(11)[15];
-    g_effectHexGlyphs[15] = GetMiscText(11)[16];
+    g_effectHexGlyphs[0] = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+    g_effectHexGlyphs[1] = GetKernelMiscText(MISC_TEXT_DIGITS)[2];
+    g_effectHexGlyphs[2] = GetKernelMiscText(MISC_TEXT_DIGITS)[3];
+    g_effectHexGlyphs[3] = GetKernelMiscText(MISC_TEXT_DIGITS)[4];
+    g_effectHexGlyphs[4] = GetKernelMiscText(MISC_TEXT_DIGITS)[5];
+    g_effectHexGlyphs[5] = GetKernelMiscText(MISC_TEXT_DIGITS)[6];
+    g_effectHexGlyphs[6] = GetKernelMiscText(MISC_TEXT_DIGITS)[7];
+    g_effectHexGlyphs[7] = GetKernelMiscText(MISC_TEXT_DIGITS)[8];
+    g_effectHexGlyphs[8] = GetKernelMiscText(MISC_TEXT_DIGITS)[9];
+    g_effectHexGlyphs[9] = GetKernelMiscText(MISC_TEXT_DIGITS)[10];
+    g_effectHexGlyphs[10] = GetKernelMiscText(MISC_TEXT_DIGITS)[11];
+    g_effectHexGlyphs[11] = GetKernelMiscText(MISC_TEXT_DIGITS)[12];
+    g_effectHexGlyphs[12] = GetKernelMiscText(MISC_TEXT_DIGITS)[13];
+    g_effectHexGlyphs[13] = GetKernelMiscText(MISC_TEXT_DIGITS)[14];
+    g_effectHexGlyphs[14] = GetKernelMiscText(MISC_TEXT_DIGITS)[15];
+    g_effectHexGlyphs[15] = GetKernelMiscText(MISC_TEXT_DIGITS)[16];
     g_effectHexGlyphs[16] = 0;
     g_effectTextX = 10;
     g_effectTextY = 20;

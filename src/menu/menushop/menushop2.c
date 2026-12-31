@@ -587,8 +587,8 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
 
             text = GetMenuLabel(50);
 
-            intToDecStringShort(quantity, numStr, GetMiscText(11)[1]);
-            replaceLeadingZeros(numStr, 4, GetMiscText(11)[1], GetMiscText(11)[0]);
+            intToDecStringShort(quantity, numStr, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+            replaceLeadingZeros(numStr, 4, GetKernelMiscText(MISC_TEXT_DIGITS)[1], GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
 
             y2 = y + 13;
             y += 23;
@@ -596,8 +596,8 @@ static void *func_801E8D84(JunkShopMenuState *s, void *a1, void *a2, s32 a3, s32
             CopyString(buffer, numStr + 2);
             AppendString(buffer, text);
 
-            intToDecStringShort(D_801EB088[itemId], numStr, GetMiscText(11)[1]);
-            replaceLeadingZeros(numStr, 4, GetMiscText(11)[1], GetMiscText(11)[0]);
+            intToDecStringShort(D_801EB088[itemId], numStr, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+            replaceLeadingZeros(numStr, 4, GetKernelMiscText(MISC_TEXT_DIGITS)[1], GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
 
             AppendString(buffer, numStr + 2);
 

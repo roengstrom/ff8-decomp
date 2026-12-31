@@ -285,10 +285,10 @@ u8 *GetBattleCommandDescription(s32 id) {
 }
 
 static u8 *GetPauseLabel(void) {
-    return GetMiscText(MISC_TEXT_PAUSE);
+    return GetKernelMiscText(MISC_TEXT_PAUSE);
 }
 
-u8 *GetMiscText(s32 id) {
+u8 *GetKernelMiscText(s32 id) {
     return GetKernelText(g_kernel.miscTextPointers[id].param0, g_kernel.miscText);
 }
 

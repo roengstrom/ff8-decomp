@@ -3221,9 +3221,9 @@ void *renderStatTableA(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, GetMiscText(0xB)[1]);
-        fmtParam = GetMiscText(0xB)[1];
-        replaceLeadingZeros(&buf[2], 2, fmtParam, GetMiscText(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(&buf[2], 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, &buf[2], color);
     }
@@ -3304,9 +3304,9 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, GetMiscText(0xB)[1]);
-        fmtParam = GetMiscText(0xB)[1];
-        replaceLeadingZeros(&buf[2], 2, fmtParam, GetMiscText(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(&buf[2], 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, &buf[2], color);
     }
@@ -3409,9 +3409,9 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, GetMiscText(0xB)[1]);
-        fmtParam = GetMiscText(0xB)[1];
-        replaceLeadingZeros(bufPtr, 2, fmtParam, GetMiscText(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(bufPtr, 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, bufPtr, color);
     }
@@ -3506,9 +3506,9 @@ void *renderStatTableD(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
             cy2 = drawIconClut(renderCtx, cy2, indicator, x, y, g_menuTint[MENU_TINT_NORMAL], (color * 64) + 2);
         }
         x += 0xA;
-        intToDecStringShort(currentVal, buf, GetMiscText(0xB)[1]);
-        fmtParam = GetMiscText(0xB)[1];
-        replaceLeadingZeros(bufPtr, 2, fmtParam, GetMiscText(0xB)[0]);
+        intToDecStringShort(currentVal, buf, GetKernelMiscText(MISC_TEXT_DIGITS)[1]);
+        fmtParam = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+        replaceLeadingZeros(bufPtr, 2, fmtParam, GetKernelMiscText(MISC_TEXT_DIGITS)[0]);
         AppendString(buf, fmtResult);
         cursorY = func_8002C56C(renderCtx, cy2, x, y, bufPtr, color);
     }

@@ -16,6 +16,7 @@
 #include "menu_tint.h"
 #include "ui/icon.h"
 #include "numstr.h"
+#include "kernel.h"
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
@@ -688,13 +689,13 @@ static DR_AREA *drawExpRow(P_TAG *ot, DR_AREA *prim, s32 idx, s32 x, s32 y, s32 
     s32 col;
     u8 *str;
 
-    digit = GetMiscText(0xB)[1];
-    blank = GetMiscText(0xB)[0];
+    digit = GetKernelMiscText(MISC_TEXT_DIGITS)[1];
+    blank = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     if (ctx->names[idx] != NULL) {
         if (ctx->levelUpTimer[idx] != 0) {
             prim = resetDrawArea(ot, prim);
             col = 7;
-            prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, x + 0x5D, y + 8, GetMiscText(0x30), col);
+            prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, x + 0x5D, y + 8, GetKernelMiscText(MISC_TEXT_LEVEL_UP_2), col);
             ctx->rect.x = x + 0x53;
             ctx->rect.w = ctx->levelUpWidth;
             ctx->rect.y = y + 4;
@@ -706,7 +707,7 @@ static DR_AREA *drawExpRow(P_TAG *ot, DR_AREA *prim, s32 idx, s32 x, s32 y, s32 
         if (popup != 0 && popup < 0x41) {
             prim = resetDrawArea(ot, prim);
             col = 7;
-            str = GetMiscText(0x31);
+            str = GetKernelMiscText(MISC_TEXT_DIDNT_RECEIVE_EXP);
             tx = (0x194 - ctx->noExpWidth) / 2;
             prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, y + 8, str, col);
             ctx->rect.x = tx - 10;
@@ -722,13 +723,13 @@ static DR_AREA *drawExpRow(P_TAG *ot, DR_AREA *prim, s32 idx, s32 x, s32 y, s32 
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, ctx->names[idx], col);
         col = 7;
         tx = x + 0xA6;
-        str = GetMiscText(0x1D);
+        str = GetKernelMiscText(MISC_TEXT_EXP_ACQUIRED);
         ty = y + 5;
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, str, col);
-        str = GetMiscText(0x1E);
+        str = GetKernelMiscText(MISC_TEXT_CURRENT_EXP);
         ty = y + 0x14;
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, str, col);
-        str = GetMiscText(0x1F);
+        str = GetKernelMiscText(MISC_TEXT_NEXT_LEVEL);
         ty = y + 0x23;
         prim = (DR_AREA *)drawDecodedText(ot, (TSPRT *)prim, tx, ty, str, col);
         tx = x + 0xE3;
@@ -814,12 +815,12 @@ static DR_AREA *drawGfLevelUpWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     s32 w;
     s32 x;
 
-    sep[0] = GetMiscText(0xB)[0];
+    sep[0] = GetKernelMiscText(MISC_TEXT_DIGITS)[0];
     sep[1] = 0;
-    CopyString(text, GetMiscText(0x79));
+    CopyString(text, GetKernelMiscText(MISC_TEXT_GF_SPACE));
     AppendString(text, GetMagicName(gf + 0x40));
     AppendString(text, sep);
-    AppendString(text, GetMiscText(0x30));
+    AppendString(text, GetKernelMiscText(MISC_TEXT_LEVEL_UP_2));
     w = getFirstLineWidth(text);
     x = (0x170 - w) / 2;
     prim = drawDecodedText(ot, prim, x + 8, y + 7, text, 7);
@@ -872,10 +873,10 @@ static DR_AREA *drawGfLearnedWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     s32 nameIndent;
     s32 col = 7;
 
-    label = GetMiscText(0x7F);
+    label = GetKernelMiscText(MISC_TEXT_LEARNED_2);
     name = GetAbilityName(ability);
     CopyString(nameBuf, name);
-    AppendString(nameBuf, GetMiscText(0x7E));
+    AppendString(nameBuf, GetKernelMiscText(MISC_TEXT_EXCLAMATION_2));
     name = nameBuf;
     labelW = getFirstLineWidth(label);
     if (ability < 20) {
@@ -893,7 +894,7 @@ static DR_AREA *drawGfLearnedWindow(P_TAG *ot, TSPRT *prim, s32 y, s32 t, s32 co
     } else {
         icon = ICON_ABILITY_JUNCTION + 6;
     }
-    CopyString(text, GetMiscText(0x79));
+    CopyString(text, GetKernelMiscText(MISC_TEXT_GF_SPACE));
     AppendString(text, GetMagicName(gf + 0x40));
     textW = getFirstLineWidth(text);
     nameW = getFirstLineWidth(name);
@@ -946,7 +947,7 @@ static DR_AREA *drawGfApWindow(P_TAG *ot, DR_AREA *prim, s32 t, s32 color, s32 a
     s32 y;
     DR_AREA *p;
 
-    formatMessage(GetMiscText(0x6D), ctx->text[3], 0, 0, 0, ap, 0);
+    formatMessage(GetKernelMiscText(MISC_TEXT_GF_RECEIVED_X_AP), ctx->text[3], 0, 0, 0, ap, 0);
     size = getTextSize(ctx->text[3]);
     h = size >> 16;
     w = size & 0xFFFF;

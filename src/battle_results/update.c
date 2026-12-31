@@ -10,6 +10,7 @@
 #include "numstr.h"
 #include "snd_init.h"
 #include "snd_sfx.h"
+#include "kernel.h"
 
 /* --- Private functions --- */
 
@@ -37,7 +38,7 @@ void formatRewardName(s32 id, u8 *buf)
     cond = id & REWARD_CARD;
 
     if (cond) {
-        src = GetMiscText(0x6E);
+        src = GetKernelMiscText(MISC_TEXT_X_S_CARD);
 
         while (1) {
             c = *src;
@@ -121,7 +122,7 @@ void formatMessage(u8 *msg, u8 *dst, s32 reward, s32 arg3, s32 ability, s32 numb
                 p++;
             }
             for (q = p; *q != 0; q++) {
-                *q = *q - 1 + GetMiscText(0xB)[1];
+                *q = *q - 1 + GetKernelMiscText(MISC_TEXT_DIGITS)[1];
             }
             break;
         }
@@ -350,8 +351,8 @@ dispatch:
         *step = 1;
         break;
     case 1:
-        ctx->title = GetMiscText(0x17);
-        ctx->prompt = GetMiscText(0x16);
+        ctx->title = GetKernelMiscText(MISC_TEXT_EXP_RECEIVED);
+        ctx->prompt = GetKernelMiscText(MISC_TEXT_TO_CONFIRM);
         ctx->page = 0;
         *step = 2;
         break;
@@ -430,11 +431,11 @@ dispatch:
         ctx->unk39 = 0;
         ctx->descProgress += 0x100;
         if (ctx->rewardCount != 0 || ctx->gfWindowCount == 0) {
-            ctx->title = GetMiscText(0x15);
-            ctx->prompt = GetMiscText(0x16);
+            ctx->title = GetKernelMiscText(MISC_TEXT_ITEM_RECEIVED);
+            ctx->prompt = GetKernelMiscText(MISC_TEXT_TO_CONFIRM);
         } else {
             ctx->title = NULL;
-            ctx->prompt = GetMiscText(0x16);
+            ctx->prompt = GetKernelMiscText(MISC_TEXT_TO_CONFIRM);
         }
         if (ctx->descProgress >= 0x1000) {
             ctx->descProgress = 0x1000;
@@ -449,7 +450,7 @@ dispatch:
             if (ctx->unk39 == 0 && ctx->rewardCount == 0) {
                 ctx->messageProgress = 0x200;
                 ctx->unk44 = -1;
-                ctx->message = GetMiscText(0x1C);
+                ctx->message = GetKernelMiscText(MISC_TEXT_COULDNT_FIND_ANY_ITEMS);
                 ctx->unk4C = 0;
             }
             ctx->unk39 = 1;
@@ -473,7 +474,7 @@ dispatch:
                 full = addItemToInventory(reward->id, reward->count);
                 func_800370AC(reward->id);
             }
-            ctx->message = GetMiscText(full != 0 ? 0x18 : 6);
+            ctx->message = GetKernelMiscText(full != 0 ? MISC_TEXT_X_OVER_100_WAS_DISCARDED : MISC_TEXT_RECEIVED_X);
             ctx->unk44 = 0x258;
             ctx->messageReward = reward->id;
             sendSpuCommand(8);
@@ -569,7 +570,7 @@ dispatch:
         goto dispatch;
     case 0x19:
         sendSpuCommand(8);
-        ctx->title = GetMiscText(0x6F);
+        ctx->title = GetKernelMiscText(MISC_TEXT_RAISING_GF);
         ctx->page = 2;
         if (ctx->ap == 0) {
             state = 0x1C;
@@ -598,7 +599,7 @@ dispatch:
         state = 0x1C;
         goto dispatch;
     case 0x1C:
-        ctx->prompt = GetMiscText(0x16);
+        ctx->prompt = GetKernelMiscText(MISC_TEXT_TO_CONFIRM);
         ctx->page = 3;
         ctx->gfWindowsShown = 0;
         *step = 0x1D;

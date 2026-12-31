@@ -107,7 +107,7 @@ void func_80099F18(void) {
 
 void func_80099F58(void) {
     if (D_800ED148.header.control != 0) {
-        func_8009AF3C(GetMiscText(4), 1, 2, 240, 86);
+        func_8009AF3C(GetKernelMiscText(MISC_TEXT_CANT_ESCAPE), 1, 2, 240, 86);
     }
 }
 

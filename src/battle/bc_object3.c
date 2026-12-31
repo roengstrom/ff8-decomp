@@ -875,7 +875,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                         arg6 = D_800E3CC5;
                         var_s3 = g_kernel.magic[arg2].hitCount;
                         sp2E = g_kernel.magic[arg2].animation;
-                        var_s2 = func_800B02AC(func_800B0248(GetBattleCommandName(9), *GetMiscText(0xB), GetMagicName(arg2)));
+                        var_s2 = func_800B02AC(func_800B0248(GetBattleCommandName(9), *GetKernelMiscText(MISC_TEXT_DIGITS), GetMagicName(arg2)));
                         D_800ED148.header.unk8 = g_kernel.magic[arg2].gfCompatibility;
                     } 
                     
@@ -906,15 +906,15 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                                         func_800B0248(
                                             func_800B0248(
                                                 func_800B0248(
-                                                    GetMiscText(9),
-                                                    *GetMiscText(0xB),
+                                                    GetKernelMiscText(MISC_TEXT_RECEIVED),
+                                                    *GetKernelMiscText(MISC_TEXT_DIGITS),
                                                     func_800B04A0(1, sp20)
                                                 ),
-                                                *GetMiscText(0xB),
+                                                *GetKernelMiscText(MISC_TEXT_DIGITS),
                                                 GetMagicName(arg2)
                                             ),
                                             7,
-                                            GetMiscText(0x76)
+                                            GetKernelMiscText(MISC_TEXT_EXCLAMATION)
                                         )
                                     )
                                 );
@@ -926,15 +926,15 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                                         func_800B0248(
                                             func_800B0248(
                                                 func_800B0248(
-                                                    GetMiscText(9),
-                                                    *GetMiscText(0xB),
+                                                    GetKernelMiscText(MISC_TEXT_RECEIVED),
+                                                    *GetKernelMiscText(MISC_TEXT_DIGITS),
                                                     func_800B04A0(i, sp20)
                                                 ),
-                                                *GetMiscText(0xB),
+                                                *GetKernelMiscText(MISC_TEXT_DIGITS),
                                                 GetMagicName(arg2)
                                             ),
                                             7,
-                                            GetMiscText(8)
+                                            GetKernelMiscText(MISC_TEXT_S_EXCLAMATION)
                                         )
                                     )
                                 );
@@ -959,12 +959,12 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                             func_800B02AC(
                                 func_800B0248(
                                     func_800B0248(
-                                        GetMiscText(0x33),
-                                        *GetMiscText(0xB),
+                                        GetKernelMiscText(MISC_TEXT_ACQUIRED),
+                                        *GetKernelMiscText(MISC_TEXT_DIGITS),
                                         GetMagicName(arg2)
                                     ),
                                     7,
-                                    GetMiscText(0x76)
+                                    GetKernelMiscText(MISC_TEXT_EXCLAMATION)
                                 )
                             )
                         );
@@ -1072,7 +1072,7 @@ s32 func_800A30F8(s32 arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4, u16 arg5, u8 ar
                     
                 case 65529:                                
                     func_800A42B4(&arg1, &arg6, &sp2E, &arg2);
-                    func_800A4320(func_800B02AC(func_800B0248(GetBokoName(), *GetMiscText(0xB), GetMiscText(0x38))));
+                    func_800A4320(func_800B02AC(func_800B0248(GetBokoName(), *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_IS_NOT_HERE))));
                     break;
                     
                 default:
@@ -1365,12 +1365,12 @@ void func_800A4320(u8* arg0) {
 }
 
 /**
- * @brief Call GetMiscText and store the result to D_800EE424.
+ * @brief Call GetKernelMiscText and store the result to D_800EE424.
  *
- * @param a0 Argument passed to GetMiscText.
+ * @param a0 Argument passed to GetKernelMiscText.
  */
 void func_800A432C(s32 a0) {
-    D_800ED148.unk12DC = GetMiscText(a0);
+    D_800ED148.unk12DC = GetKernelMiscText(a0);
 }
 
 /**

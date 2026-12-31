@@ -9,6 +9,7 @@
 #include "menugf.h"
 #include "psxsdk/libgte.h"
 #include "ui/display.h"
+#include "kernel.h"
 
 void *func_801E6A8C(void *, void *, s32, s32, s32);
 
@@ -44,7 +45,7 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E592C);
 /**
  * @brief Configure GF ability display by looking up base and alternate addresses.
  *
- * Calls GetMiscText(0x79) for a base lookup, passes the result with @p a1
+ * Calls GetKernelMiscText(MISC_TEXT_GF_SPACE) for a base lookup, passes the result with @p a1
  * to CopyString. Then calls GetMagicName on @p a0+0x40 for an alternate
  * lookup, passing that result with @p a1 to AppendString.
  *
@@ -52,7 +53,7 @@ INCLUDE_ASM("asm/ovl/menugf/nonmatchings/menugf", func_801E592C);
  */
 void func_801E5988(s32 a0, u8 *a1) {
     u8 *val;
-    val = GetMiscText(0x79);
+    val = GetKernelMiscText(MISC_TEXT_GF_SPACE);
     CopyString(a1, val);
     val = GetMagicName(a0 + 0x40);
     AppendString(a1, val);

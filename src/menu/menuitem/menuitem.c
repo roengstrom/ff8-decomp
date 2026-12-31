@@ -359,7 +359,7 @@ static s32 func_801E2848(u8 *src, u8 *dst) {
                             name++;
                         }
                         for (pName = name; *pName != 0; pName++) {
-                            u8 tmp = GetMiscText(11)[1] + 255;
+                            u8 tmp = GetKernelMiscText(MISC_TEXT_DIGITS)[1] + 255;
                             *pName += tmp;
                         }
                     }

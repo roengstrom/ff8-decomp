@@ -663,7 +663,7 @@ enum MiscTextId {
 
 /** @brief Miscellaneous text pointer (2 bytes). */
 typedef struct {
-    u16 param0;    /**< +0x00: Text offset (GetMiscText). */
+    u16 param0;    /**< +0x00: Text offset (GetKernelMiscText). */
 } MiscTextEntry; /* 2 bytes */
 
 /**

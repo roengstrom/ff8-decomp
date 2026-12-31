@@ -533,7 +533,7 @@ void func_8009CA14(s32 arg0) {
  * the dst's 0x800 control flag, and renders a formatted message string
  * via @c func_800B0248 chained calls. The "count == 1" branch produces a
  * single-stat phrase; otherwise produces a multi-stat phrase with an extra
- * @c GetMiscText(0x77) clause. On result 0/2 it shows a generic message.
+ * @c GetKernelMiscText(MISC_TEXT_S) clause. On result 0/2 it shows a generic message.
  *
  * @param srcIdx Source entity slot index.
  * @param dstIdx Target entity slot index.
@@ -559,14 +559,14 @@ void func_8009CAD8(s32 arg0, s32 arg1) {
 
             
             if (sp19 == 1) {
-                result = func_800B0248(func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(sp19, sp10)), *GetMiscText(0xB), GetMiscText(0x47));
-                result = func_800B0248(func_800B0248(result, 7, GetItemName(sp18)), 7, GetMiscText(0x73));
+                result = func_800B0248(func_800B0248(GetKernelMiscText(MISC_TEXT_STOLE), *GetKernelMiscText(MISC_TEXT_DIGITS), func_800B04A0(sp19, sp10)), *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_GLYPH_A9));
+                result = func_800B0248(func_800B0248(result, 7, GetItemName(sp18)), 7, GetKernelMiscText(MISC_TEXT_GLYPH_AA));
                 func_800A4320(func_800B02AC(result));
             } 
             
             else {
-                result = func_800B0248(func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(sp19, sp10)), *GetMiscText(0xB), GetMiscText(0x47));
-                result = func_800B0248(func_800B0248(func_800B0248(result, 7, GetItemName(sp18)), 7, GetMiscText(0x77)), 7, GetMiscText(0x73));
+                result = func_800B0248(func_800B0248(GetKernelMiscText(MISC_TEXT_STOLE), *GetKernelMiscText(MISC_TEXT_DIGITS), func_800B04A0(sp19, sp10)), *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_GLYPH_A9));
+                result = func_800B0248(func_800B0248(func_800B0248(result, 7, GetItemName(sp18)), 7, GetKernelMiscText(MISC_TEXT_S)), 7, GetKernelMiscText(MISC_TEXT_GLYPH_AA));
                 func_800A4320(func_800B02AC(result));
             }
             break;
@@ -1230,17 +1230,17 @@ void func_8009E5C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     
     if (arg2 == 0) {
         var_s2 = arg1 - arg0;    
-        var_s1 = 0x5F;
+        var_s1 = MISC_TEXT_DOWN_BY;
     }
         
     else {
         var_s2 = arg0 - arg1;
-        var_s1 = 0x59;
+        var_s1 = MISC_TEXT_UP_BY;
     }
     
-    temp_s0_2 = func_800B0248(func_800B0074(arg3), 7, GetMiscText(0x58));
-    temp_s1 = func_800B0248(temp_s0_2, 7, GetMiscText(var_s1));
-    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *GetMiscText(0xB), func_800B04A0(var_s2, &sp10))));
+    temp_s0_2 = func_800B0248(func_800B0074(arg3), 7, GetKernelMiscText(MISC_TEXT_APOSTROPHE_S_LEVEL_WENT));
+    temp_s1 = func_800B0248(temp_s0_2, 7, GetKernelMiscText(var_s1));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s1, *GetKernelMiscText(MISC_TEXT_DIGITS), func_800B04A0(var_s2, &sp10))));
 }
 
 s32 func_8009E684(s32 unused, s32 arg1, s32 arg2, s32 arg3) {
@@ -1334,8 +1334,8 @@ s32 func_8009E95C(void) {
     D_800ED148.actionByte1 = 1;
     D_800EE4C0.flags5 |= 1;
 
-    temp_s0 = func_800B0248(GetMiscText(0x47), 7, GetItemName(D_800ED148.actionByte0));
-    func_800A4320(func_800B02AC(func_800B0248(temp_s0, 7, GetMiscText(0x40))));
+    temp_s0 = func_800B0248(GetKernelMiscText(MISC_TEXT_GLYPH_A9), 7, GetItemName(D_800ED148.actionByte0));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s0, 7, GetKernelMiscText(MISC_TEXT_GLYPH_AA_FOUND))));
     return 0;
 }
 
@@ -1358,7 +1358,7 @@ s32 func_8009EA08(s32 unused, s32 arg1) {
     }
     
     if (D_800ED148.unk1322 == 0) {
-        func_800A4320(GetMiscText(0x36));
+        func_800A4320(GetKernelMiscText(MISC_TEXT_GF_RECOVERED_HP));
         D_800ED148.unk1322++;
     }
     
@@ -1458,9 +1458,9 @@ void func_8009EE44(s32 unused, s32 arg1) {
 
     D_800ED148.entities[arg1].flags |= BATTLE_ENTITY_FLAG_BIT_16;
     D_800EE4C0.flags5 |= 1;
-    temp_s0_2 = func_800B0248(GetMiscText(9), *GetMiscText(0xB), GetMiscText(0x47));
+    temp_s0_2 = func_800B0248(GetKernelMiscText(MISC_TEXT_RECEIVED), *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_GLYPH_A9));
     temp_s1_2 = func_800B0248(temp_s0_2, 7, func_80023A54(D_800ED148.unk1315));
-    func_800A4320(func_800B02AC(func_800B0248(temp_s1_2, *GetMiscText(0xB), GetMiscText(0x10))));
+    func_800A4320(func_800B02AC(func_800B0248(temp_s1_2, *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_CARD_GLYPH_AA))));
 }
 
 s32 func_8009EF64(s32 arg0) {

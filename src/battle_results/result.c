@@ -308,7 +308,7 @@ void startBattleResults(void) {
     ctx->prompt = NULL;
     ctx->unk26E = 0;
     setTextBrightness(0x1000);
-    ctx->levelUpWidth = getFirstLineWidth(GetMiscText(0x30)) + 0x14;
+    ctx->levelUpWidth = getFirstLineWidth(GetKernelMiscText(MISC_TEXT_LEVEL_UP_2)) + 0x14;
     ctx->gfLevelUp = 0;
     ctx->gfWindows = 0;
     ctx->ap = 0;
@@ -373,7 +373,7 @@ void startBattleResults(void) {
             }
         }
     }
-    ctx->noExpWidth = getFirstLineWidth(GetMiscText(0x31));
+    ctx->noExpWidth = getFirstLineWidth(GetKernelMiscText(MISC_TEXT_DIDNT_RECEIVE_EXP));
     ctx->gfWindowCount = 0;
     for (i = 0; i < GF_COUNT; i++) {
         if ((ctx->gfWindows >> i) & 1) {

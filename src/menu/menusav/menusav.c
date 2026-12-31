@@ -32,6 +32,7 @@
 #include "ui/window.h"
 #include "ui/gauge.h"
 #include "numstr.h"
+#include "kernel.h"
 
 #ifdef ADD_OMITTED_INCLUDES
 #include "snd_init.h"
@@ -2345,7 +2346,7 @@ static void *SaveFileDrawDisc(void *ot, void *prim, s32 x, s32 y, s32 slot) {
     tx = x + 196;
     prim = drawIcon(ot, prim, ICON_DISC, tx, y + 19, g_menuTint[MENU_TINT_NORMAL]);
     tx = x + 228;
-    buf[0] = GetMiscText(0xB)[2] + data->disc;
+    buf[0] = GetKernelMiscText(MISC_TEXT_DIGITS)[2] + data->disc;
     buf[1] = 0;
     return func_8002C56C(ot, prim, tx, y + 19, buf, DIALOG_COLOR_WHITE);
 }
@@ -2359,7 +2360,7 @@ static void *SaveFileDrawLevel(void *ot, SPRT *prim, s32 x, s32 y, s32 slot) {
     data = GetSaveBlockHeader(slot);
     tx = x + 136;
     ty = y + 17;
-    GetMiscText(0xB);
+    GetKernelMiscText(MISC_TEXT_DIGITS);
     color = DIALOG_COLOR_WHITE;
     prim = func_801F0FEC(ot, prim, tx, ty, GetMenuLabel(0x12), color);
     tx = x + 176;

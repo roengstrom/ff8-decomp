@@ -462,31 +462,31 @@ u8* func_800AFFB4(s32 a0) {
 }
 
 /**
- * @brief Call GetMiscText with argument 0xA.
+ * @brief Call GetKernelMiscText with argument 0xA.
  */
 void func_800AFFF4(void) {
-    GetMiscText(0xA);
+    GetKernelMiscText(MISC_TEXT_QUESTION_MARKS_4);
 }
 
 /**
- * @brief Call GetMiscText with argument 0xC.
+ * @brief Call GetKernelMiscText with argument 0xC.
  */
 void func_800B0014(void) {
-    GetMiscText(0xC);
+    GetKernelMiscText(MISC_TEXT_ALL_ENEMIES);
 }
 
 /**
- * @brief Call GetMiscText with argument 0xD.
+ * @brief Call GetKernelMiscText with argument 0xD.
  */
 void func_800B0034(void) {
-    GetMiscText(0xD);
+    GetKernelMiscText(MISC_TEXT_ALL_PARTY_MEMBERS);
 }
 
 /**
- * @brief Call GetMiscText with argument 0xE.
+ * @brief Call GetKernelMiscText with argument 0xE.
  */
 void func_800B0054(void) {
-    GetMiscText(0xE);
+    GetKernelMiscText(MISC_TEXT_ALL);
 }
 
 /**
@@ -500,15 +500,15 @@ BattleEntityData* func_800B0074(s32 idx) {
 }
 
 /**
- * @brief Call GetMiscText with argument 0xF.
+ * @brief Call GetKernelMiscText with argument 0xF.
  */
 void func_800B00A8(void) {
-    GetMiscText(0xF);
+    GetKernelMiscText(MISC_TEXT_NO_MORE_SPACE);
 }
 
 /**
- * @brief Call GetMiscText with argument 0x10.
+ * @brief Call GetKernelMiscText with argument 0x10.
  */
 void func_800B00C8(void) {
-    GetMiscText(0x10);
+    GetKernelMiscText(MISC_TEXT_CARD_GLYPH_AA);
 }

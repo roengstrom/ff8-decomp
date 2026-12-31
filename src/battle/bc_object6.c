@@ -96,12 +96,12 @@ void func_800AB6F4(s32 arg0) {
             func_800B02AC(
                 func_800B0248(
                     func_800B0248(
-                        func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(1, &sp18)),
-                        *GetMiscText(0xB),
+                        func_800B0248(GetKernelMiscText(MISC_TEXT_STOLE), *GetKernelMiscText(MISC_TEXT_DIGITS), func_800B04A0(1, &sp18)),
+                        *GetKernelMiscText(MISC_TEXT_DIGITS),
                         GetMagicName(D_800ED148.actionByte0)
                     ),
                     7,
-                    GetMiscText(0x76)
+                    GetKernelMiscText(MISC_TEXT_EXCLAMATION)
                 )
             ),
             (g_gameState.config.battleMsgSpeed * 8) + 8,
@@ -116,12 +116,12 @@ void func_800AB6F4(s32 arg0) {
             func_800B02AC(
                 func_800B0248(
                     func_800B0248(
-                        func_800B0248(GetMiscText(0x13), *GetMiscText(0xB), func_800B04A0(arg0, &sp18)),
-                        *GetMiscText(0xB),
+                        func_800B0248(GetKernelMiscText(MISC_TEXT_STOLE), *GetKernelMiscText(MISC_TEXT_DIGITS), func_800B04A0(arg0, &sp18)),
+                        *GetKernelMiscText(MISC_TEXT_DIGITS),
                         GetMagicName(D_800ED148.actionByte0)
                     ),
                     7,
-                    GetMiscText(8)
+                    GetKernelMiscText(MISC_TEXT_S_EXCLAMATION)
                 )
             ),
             (g_gameState.config.battleMsgSpeed * 8) + 8,
@@ -136,10 +136,10 @@ void func_800AB844(s32 arg0) {
     s32 temp_s1;
     s32 temp_s1_2;
 
-    temp_s1 = func_800B0248(GetPartyMemberName(arg0), 7, GetMiscText(0x1B));
-    temp_s1_2 = func_800B0248(temp_s1, *GetMiscText(0xB), GetMagicName(D_800ED148.actionByte0));
+    temp_s1 = func_800B0248(GetPartyMemberName(arg0), 7, GetKernelMiscText(MISC_TEXT_APOSTROPHE_S));
+    temp_s1_2 = func_800B0248(temp_s1, *GetKernelMiscText(MISC_TEXT_DIGITS), GetMagicName(D_800ED148.actionByte0));
 
-    func_8009AF3C(func_800B02AC(func_800B0248(temp_s1_2, *GetMiscText(0xB), GetMiscText(117))), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
+    func_8009AF3C(func_800B02AC(func_800B0248(temp_s1_2, *GetKernelMiscText(MISC_TEXT_DIGITS), GetKernelMiscText(MISC_TEXT_WAS_BLOWN_AWAY))), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
 }
 
 s32 func_800AB914(s32 arg0, s32 arg1) {
@@ -996,7 +996,7 @@ void func_800AEA0C(void) {
  *
  * Sets D_800EE446 to 1, calls func_8009B134(0x70, 0x80, 0) to
  * allocate a message entry, then func_8009AE08(0xA) to set mode.
- * If a0 is not -1, calls GetMiscText to look up the character,
+ * If a0 is not -1, calls GetKernelMiscText to look up the character,
  * then func_8009AF3C with animation parameters derived from
  * @c GameConfig.battleMsgSpeed and a stack argument of 0x56.
  *
@@ -1008,7 +1008,7 @@ void func_800AEACC(s32 arg0) {
     func_8009AE08(10);
     
     if (arg0 != -1) {
-        func_8009AF3C(GetMiscText(arg0), g_gameState.config.battleMsgSpeed * 8 + 8, 3, 128, 86);
+        func_8009AF3C(GetKernelMiscText(arg0), g_gameState.config.battleMsgSpeed * 8 + 8, 3, 128, 86);
     }
 }
 

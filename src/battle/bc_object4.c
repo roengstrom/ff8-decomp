@@ -5,6 +5,7 @@
 #include "gamestate.h"
 #include "battle/bc_object4.h"
 #include "battle/bc_object22.h"
+#include "game.h"
 
 static s32 func_800A9284(BattleCharData* arg0);
 
@@ -308,19 +309,19 @@ void func_800A68AC(s32 arg0) {
 void func_800A69BC(void) {
     switch (D_800ED148.unk1308) {
         case 1:
-            func_8009AF3C(GetMiscText(0x2E), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
+            func_8009AF3C(GetKernelMiscText(MISC_TEXT_STRUCK_FIRST), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
             break;
         
         case 2:
-            func_8009AF3C(GetMiscText(0x2D), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
+            func_8009AF3C(GetKernelMiscText(MISC_TEXT_BACK_ATTACKED), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
             break;
         
         case 3:
-            func_8009AF3C(GetMiscText(0x2C), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
+            func_8009AF3C(GetKernelMiscText(MISC_TEXT_CHANCE_FOR_FIRST_STRIKE), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
             break;
         
         case 4:
-            func_8009AF3C(GetMiscText(0x2F), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
+            func_8009AF3C(GetKernelMiscText(MISC_TEXT_BACK_ATTACK_EXCLAMATION), (g_gameState.config.battleMsgSpeed * 8) + 8, 3, 128, 86);
             break;
     }
 }
