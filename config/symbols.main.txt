@@ -1474,6 +1474,7 @@ McxAllInfo = 0x800509C0;
 McxExecFlag = 0x80050BC4;
 index = 0x80051684;
 g_fileTableDesc = 0x80051694;
+s_emptyText = 0x80052898;
 s_bossBattleScenes = 0x8005289C;
 g_meshBaseMatrix = 0x800528F4;
 g_glowTints = 0x80052914;

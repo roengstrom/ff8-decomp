@@ -21,7 +21,7 @@
 
 u8 *GetKernelText(u16 a0, s32 a1);
 
-static u8 D_80052898[] = {0};
+static u8 s_emptyText[] = {0};
 static u16 s_bossBattleScenes[] = {
     9, 10, 13, 26, 27, 28, 29, 62, 63, 79, 83, 84, 94, 104, 118, 119, 120, 136, 147, 161, 164, 189,
     190, 194, 216, 317, 326, 354, 363, 372, 377, 410, 431, 441, 462, 483, 511, 794, 795, 796, 810,
@@ -297,7 +297,7 @@ u8 *GetKernelText(u16 offset, s32 tableBase) {
     if (offset != 0xFFFF) {
         result = tableBase + (offset + (u8 *)&g_kernel);
     } else {
-        result = D_80052898;
+        result = s_emptyText;
     }
     return result;
 }
