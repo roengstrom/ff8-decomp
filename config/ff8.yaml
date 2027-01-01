@@ -393,6 +393,7 @@ binaries:
     target_path: original/bin/menu/menupty.ovl
     src_path: src/menu/menupty
     symbol_addrs_path: [config/symbols.main.txt, config/symbols.menumain.txt, config/symbols.menupty.txt]
+    section_order: [.text, .rodata, .data, .bss]
   segments:
   - name: menupty
     type: code
@@ -401,6 +402,8 @@ binaries:
     subsegments:
     - [0x0, c, menupty]
     - [0x3C7C, .rodata, menupty]
+    - [0x3D28, .data, menupty]
+    - [0x3D38, data]
   - [0x3D40]
 - name: menusav
   sha1: 11db278b2b7d0bf82d49003a789c316c8db78517

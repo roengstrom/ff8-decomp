@@ -10,25 +10,48 @@
 #include "game.h"
 #include "ability.h"
 #include "render.h"
+#include "menumain3.h"
+#include "party_stats.h"
+#include "snd_sfx.h"
+#include "status.h"
+#include "psxsdk/libetc.h"
 
 #define FUNC_801F2240_FLAG_01 0x01
 #define FUNC_801F0028_FLAG_01 0x01
 #define FUNC_801E78BC_FLAG_01 0x01
 #define FUNC_801E78BC_FLAG_02 0x02
+#define FUNC_801E5F94_FLAG_01 0x01
+#define CHARACTER_GRID_COLUMNS 4
+#define CHARACTER_GRID_ROWS (CHARACTER_COUNT / CHARACTER_GRID_COLUMNS)
 
 typedef struct {
-    /** 0x00 */ u8 pad00[32];
+    /** 0x00 */ s32 unk00[4];
+    /** 0x10 */ u16 unk10;
+    /** 0x12 */ u8 pad12[14];
     /** 0x20 */ u8 *unk20;
-    /** 0x24 */ u8 pad24[6];
+    /** 0x24 */ u8 pad24[2];
+    /** 0x26 */ s16 unk26;
+    /** 0x28 */ u8 pad28[2];
     /** 0x2A */ u16 unk2A;
-    /** 0x2C */ u8 pad2C[20];
+    /** 0x2C */ u8 pad2C[6];
+    /** 0x32 */ u16 unk32;
+    /** 0x34 */ u16 unk34;
+    /** 0x36 */ u16 unk36;
+    /** 0x38 */ u16 unk38;
+    /** 0x3A */ u16 unk3A;
+    /** 0x3C */ u16 unk3C;
+    /** 0x3E */ u8 unk3E;
+    /** 0x3F */ u8 unk3F;
     /** 0x40 */ u8 unk40;
     /** 0x41 */ u8 unk41;
     /** 0x42 */ u8 unk42;
     /** 0x43 */ u8 unk43;
     /** 0x44 */ u8 unk44[PARTY_SLOT_COUNT];
     /** 0x47 */ u8 unk47[CHARACTER_COUNT];
-} func_801E7318_arg0;
+    /** 0x4F */ u8 unk4F;
+    /** 0x50 */ u8 unk50;
+    /** 0x51 */ u8 unk51;
+} PartyMenuContext;
 
 typedef struct {
     /** 0x00 */ u8 pad00[56];
@@ -36,19 +59,25 @@ typedef struct {
     /** 0x3B */ u8 unk3B[CHARACTER_COUNT];
 } func_801E90D0_arg0;
 
+void func_801E5800(PartyMenuContext *arg0, s32 arg1);
+s32 func_801E5A08(PartyMenuContext *arg0, s32 arg1, s32 arg2);
 void func_801E5B6C(s32, s32);
+void func_801E5E0C(PartyMenuContext *arg0);
+static void func_801E58EC(PartyMenuContext *a0, s32 isActive);
 static u8 *func_801E5954(s32 a0);
-static u8 func_801E59AC(func_801E7318_arg0 *arg0);
+static u8 *func_801E5980(s32 id);
+static s32 func_801E59AC(PartyMenuContext *arg0);
 static s32 func_801E5CE8(s32 arg0, s32 arg1);
 static void func_801E5DE4(s32 arg0, s32 arg1);
-static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
-static void *func_801E6B6C(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-static void *func_801E6C68(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
+static void func_801E5F94(PartyMenuContext *ctx);
+static void *func_801E6948(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y);
+static void *func_801E69F4(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5);
+static void *func_801E6AA0(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y);
+static void *func_801E6B6C(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5);
+static void *func_801E6C68(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y);
 static void *func_801E6F54(void *arg0, void *arg1, s32 arg2, s32 arg3, CharMenuInfo *arg4);
 static void *func_801E708C(void *arg0, void *arg1, s32 arg2, s32 arg3, u16 arg4);
-static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2);
+static void *func_801E72BC(PartyMenuContext *unused, void *ot, void *prim);
 static void func_801E78BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 static void func_801E7A6C(func_801E90D0_arg0 *arg0);
 static void *func_801E8A10(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -58,9 +87,10 @@ static void *func_801E8C8C(func_801E90D0_arg0 *arg0, void *arg1, void *arg2, s32
 static void *func_801E9074(func_801E90D0_arg0 *a0, void *a1, void *a2);
 static u16 func_801E92B8(void);
 
-static const s16 D_801E9528[4];
-static const s16 D_801E9530[4];
+static s16 D_801E9528[4] = {2, 3, -1, 0};
+static s16 D_801E9530[4] = {1, 3, -1, 0};
 extern u8 D_801E9540;
+extern BattleCharData D_801E9548;
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5800);
 
@@ -72,12 +102,11 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5800);
  * with y=0xD.
  *
  * @param a0 Party context pointer.
- * @param a1 Render context pointer.
  */
-void func_801E58EC(u8 *a0, s32 a1) {
+static void func_801E58EC(PartyMenuContext *a0, s32 isActive) {
     s16 buf[36];
     func_801F5984(D_801E9528, buf, 4);
-    DrawMenuHandPointer(a1, 0, buf[a0[0x40]] + 0x32, 0xD);
+    DrawMenuHandPointer(isActive, 0, buf[a0->unk40] + 50, 13);
 }
 
 /** @brief Draw inner panel with section id 0x4 and clear flag. */
@@ -86,8 +115,8 @@ static u8 *func_801E5954(s32 a0) {
 }
 
 /** @brief Draw inner panel with section id 0x4 and set flag. */
-s32 func_801E5980(s32 a0) {
-    return GetMenuText(1, 4, a0, 1);
+static u8 *func_801E5980(s32 id) {
+    return GetMenuText(MENU_TEXT_TABLE_MNGRP, 4, id, MENU_TEXT_HELP);
 }
 
 /**
@@ -100,7 +129,7 @@ s32 func_801E5980(s32 a0) {
  * @param a0 Party context pointer.
  * @return Attribute byte value.
  */
-static u8 func_801E59AC(func_801E7318_arg0 *arg0) {
+static s32 func_801E59AC(PartyMenuContext *arg0) {
     if (arg0->unk41 != 0) {
         return arg0->unk47[arg0->unk43];
     }
@@ -164,87 +193,387 @@ static void func_801E5DE4(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5E0C);
 
-INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E5F94);
+static void func_801E5F94(PartyMenuContext *ctx) {
+    u16 *statePtr;
+    u16 inputRepeat;
+    u16 inputNew;
+    u16 state;
+
+    inputRepeat = g_menuDisplayCfg.inputRepeat;
+    inputNew = g_menuDisplayCfg.inputNew;
+    if (D_801E9540 != 0 && func_801F1200() != 0 && ctx->unk10 != 18) {
+        ctx->unk10 = 18;
+    }
+    statePtr = &ctx->unk10;
+    state = *statePtr;
+    switch (state) {
+    case 0:
+        ctx->unk4F = 0;
+        ctx->unk26 = 0;
+        *statePtr = 1;
+        break;
+    case 1:
+        ctx->unk26 += ONE / 16;
+        if (ctx->unk26 >= ONE) {
+            *statePtr = 2;
+        }
+        func_801E58EC(ctx, 0);
+        func_801E5800(ctx, 1);
+        break;
+    case 2:
+        if (ctx->unk41 != 0) {
+            s32 slot = ctx->unk43 % CHARACTER_GRID_COLUMNS;
+            s32 row = ctx->unk43 / CHARACTER_GRID_COLUMNS;
+
+            if ((inputRepeat & PADLdown) && row < CHARACTER_GRID_ROWS - 1) {
+                row++;
+                sendSpuCommand(1);
+            }
+            if ((inputRepeat & PADLup) && row > 0) {
+                row--;
+                sendSpuCommand(1);
+            }
+            if ((inputNew & PADLleft) && slot == 0) {
+                if (ctx->unk4F == 1 && ctx->unk50 != PARTY_SLOT_EMPTY && ((ctx->unk2A >> ctx->unk50) & FUNC_801E5F94_FLAG_01) && ctx->unk40 == 0) {
+                    sendSpuCommand(5);
+                } else {
+                    sendSpuCommand(1);
+                    ctx->unk41 = 0;
+                }
+            } else {
+                if ((inputRepeat & PADLleft) && slot > 0) {
+                    slot--;
+                    sendSpuCommand(1);
+                }
+                if ((inputRepeat & PADLright) && slot < CHARACTER_GRID_COLUMNS - 1) {
+                    slot++;
+                    sendSpuCommand(1);
+                }
+            }
+            ctx->unk43 = slot + row * CHARACTER_GRID_COLUMNS;
+        } else {
+            s32 slot = ctx->unk42;
+
+            if ((inputRepeat & PADLdown) && slot < PARTY_SLOT_COUNT - 1) {
+                slot++;
+                sendSpuCommand(1);
+            }
+            if ((inputRepeat & PADLup) && slot > 0) {
+                slot--;
+                sendSpuCommand(1);
+            }
+            ctx->unk42 = slot;
+            if (inputNew & PADLright) {
+                if (ctx->unk51 == 0) {
+                    sendSpuCommand(5);
+                } else if (ctx->unk4F == 1) {
+                    if (ctx->unk50 != PARTY_SLOT_EMPTY && ((ctx->unk2A >> ctx->unk50) & FUNC_801E5F94_FLAG_01) && ctx->unk40 == 0) {
+                        sendSpuCommand(5);
+                    } else {
+                        sendSpuCommand(1);
+                        ctx->unk41 = 1;
+                    }
+                } else {
+                    sendSpuCommand(1);
+                    ctx->unk41 = 1;
+                }
+            }
+        }
+        func_801E58EC(ctx, 0);
+        if (ctx->unk4F != 0) {
+            func_801E5800(ctx, 0);
+        }
+        func_801E5800(ctx, 1);
+        if (inputNew & PADRdown) {
+            s32 character = func_801E59AC(ctx);
+
+            if (ctx->unk40 == 1 && (character == PARTY_SLOT_EMPTY || (ctx->unk50 == character && ctx->unk4F != 0))) {
+                sendSpuCommand(5);
+            } else if (ctx->unk4F != 0) {
+                if (ctx->unk40 == 0) {
+                    if (func_801E5A08(ctx, ctx->unk50, character) != 0) {
+                        sendSpuCommand(2);
+                        ctx->unk4F = 0;
+                    } else {
+                        sendSpuCommand(5);
+                    }
+                } else if (func_801E5CE8(ctx->unk50, character) == INVALID_ID) {
+                    playSoundEffect(17);
+                    func_801E5DE4(ctx->unk50, character);
+                    ctx->unk4F = 0;
+                } else {
+                    sendSpuCommand(2);
+                    *statePtr = 15;
+                }
+            } else {
+                sendSpuCommand(2);
+                ctx->unk50 = character;
+                ctx->unk4F = 1;
+                ctx->unk34 = ctx->unk42;
+                ctx->unk32 = ctx->unk43;
+                ctx->unk36 = ctx->unk41;
+            }
+        } else if (inputNew & PADRleft) {
+            if (func_801E59AC(ctx) != PARTY_SLOT_EMPTY) {
+                sendSpuCommand(2);
+                *statePtr = 3;
+            } else {
+                sendSpuCommand(5);
+            }
+        } else if (inputNew & PADRup) {
+            if (ctx->unk4F == 0 && ctx->unk40 == 0) {
+                u16 status = STATUS_KO;
+                s32 i;
+
+                for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+                    s32 character = ctx->unk44[i];
+
+                    if (character == PARTY_SLOT_EMPTY) {
+                        sendSpuCommand(5);
+                        *statePtr = 13;
+                        goto end;
+                    }
+                    status &= g_gameState.chars[character].statusFlags;
+                }
+                if (status != 0) {
+                    sendSpuCommand(5);
+                    *statePtr = 13;
+                    break;
+                }
+            }
+            sendSpuCommand(3);
+            if (ctx->unk4F == 0) {
+                *statePtr = 11;
+            } else {
+                ctx->unk42 = ctx->unk34;
+                ctx->unk43 = ctx->unk32;
+                ctx->unk41 = ctx->unk36;
+                ctx->unk4F = 0;
+            }
+        }
+        break;
+    case 3:
+        ctx->unk3C = 0;
+        *statePtr = 3;
+    case 4:
+        ctx->unk3A -= ONE / 8;
+        if (ctx->unk3A <= 0) {
+            ctx->unk3A = 0;
+            func_801F537C(func_801E59AC(ctx), &D_801E9548);
+            *statePtr = 5;
+        }
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        func_801F0948(ctx->unk3A);
+        if (ctx->unk4F != 0) {
+            func_801E5800(ctx, 0);
+        }
+        func_801E5800(ctx, 1);
+        break;
+    case 5:
+        ctx->unk3C += ONE / 8;
+        if (ctx->unk3C >= ONE) {
+            ctx->unk3C = ONE;
+            *statePtr = 6;
+        }
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        break;
+    case 6:
+        *statePtr = 7;
+    case 7: {
+        s32 closing = 0;
+
+        if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            closing = 1;
+        } else if (inputNew & (PADRdown | PADRleft)) {
+            sendSpuCommand(2);
+            closing = 1;
+        }
+        if (closing) {
+            *statePtr = 8;
+        }
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        break;
+    }
+    case 8:
+        *statePtr = 9;
+    case 9:
+        ctx->unk3C -= ONE / 8;
+        if (ctx->unk3C <= 0) {
+            ctx->unk3C = 0;
+            *statePtr = 10;
+        }
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        break;
+    case 10:
+        ctx->unk3A += ONE / 8;
+        if (ctx->unk3A >= ONE) {
+            ctx->unk3A = ONE;
+            *statePtr = 2;
+        }
+        func_801F0948(ctx->unk26);
+        func_801E58EC(ctx, 0);
+        func_801F0948(ctx->unk3A);
+        if (ctx->unk4F != 0) {
+            func_801E5800(ctx, 0);
+        }
+        func_801E5800(ctx, 1);
+        break;
+    case 11:
+        *statePtr = 12;
+        func_801E58EC(ctx, 1);
+        break;
+    case 12:
+        ctx->unk40 = func_801F76E0(inputRepeat, ctx->unk38, ctx->unk40);
+        ctx->unk20 = func_801E5980(ctx->unk40 + 2);
+        func_801E58EC(ctx, 1);
+        if (inputNew & PADRdown) {
+            sendSpuCommand(2);
+            *statePtr = 2;
+        } else if (inputNew & PADRup) {
+            sendSpuCommand(3);
+            *statePtr = 17;
+        }
+        break;
+    case 13:
+        ctx->unk3E = 1;
+        *statePtr = 14;
+    case 14:
+        if (inputNew & (PADRup | PADRdown)) {
+            ctx->unk3E = 0;
+            func_801F7BEC(inputNew);
+            *statePtr = 2;
+        }
+        break;
+    case 15:
+        ctx->unk3F = 1;
+        func_801F7148(func_801F6AFC(58), NULL, NULL, 88);
+        *statePtr = 16;
+    case 16:
+        ctx->unk3F = func_801F6768(inputRepeat, 2, ctx->unk3F);
+        if (inputNew & PADRdown) {
+            if (ctx->unk3F != 0) {
+                sendSpuCommand(2);
+            } else {
+                s32 character = func_801E59AC(ctx);
+
+                playSoundEffect(17);
+                func_801E5DE4(ctx->unk50, character);
+                ctx->unk4F = 0;
+            }
+            ctx->unk3F = INVALID_ID;
+            *statePtr = 2;
+        } else {
+            func_801F6F88(ctx->unk3F);
+        }
+        break;
+    case 17:
+        *statePtr = 18;
+    case 18:
+        ctx->unk26 -= ONE / 16;
+        if (ctx->unk26 <= 0) {
+            ctx->unk26 = 0;
+            if (ctx->unk38 == 3) {
+                func_801E5E0C(ctx);
+                recalcPartyStats();
+            }
+            func_801F18FC(ctx->unk00);
+            func_801F0BB0();
+            *statePtr = 2;
+        }
+        func_801E58EC(ctx, 1);
+        break;
+    }
+end:
+    if (func_801EFFB8() == MENU_PARTY_EXCHANGE || func_801EFFB8() == MENU_JUNCTION_TUTORIAL || D_801E9540 != 0) {
+        func_801F1DB0(ctx->unk26);
+    }
+    func_801F0948(ctx->unk26);
+}
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E6898);
 
-static void *func_801E6948(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E6948(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
 
-    arg2 = func_801F0FEC(arg1, arg2, arg3 + 40, arg4 + 38, arg0->unk20, DIALOG_COLOR_WHITE);
+    prim = func_801F0FEC(ot, prim, x + 40, y + 38, arg0->unk20, DIALOG_COLOR_WHITE);
     cfg->iconType = ICON_HELP;
     cfg->iconSubType = 0;
-    cfg->windowBackgroundRect.x = arg3 + 30;
-    cfg->windowBackgroundRect.y = arg4 + 29;
+    cfg->windowBackgroundRect.x = x + 30;
+    cfg->windowBackgroundRect.y = y + 29;
     cfg->windowBackgroundRect.w = 324;
     cfg->windowBackgroundRect.h = 26;
-    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-static void *func_801E69F4(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+static void *func_801E69F4(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
     s32 chr = arg0->unk44[arg5];
 
     if (chr == PARTY_SLOT_EMPTY) {
-        return arg2;
+        return prim;
     }
-    return func_801F64A4(arg1, arg2, arg3 - 32, arg4 + (arg5 * 50 - 49), &g_gameState.chars[chr], &g_charMenuInfo[chr], 0);
+    return func_801F64A4(ot, prim, x - 32, y + (arg5 * 50 - 49), &g_gameState.chars[chr], &g_charMenuInfo[chr], 0);
 }
 
-static void *func_801E6AA0(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E6AA0(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 i;
 
-    arg3 += 24;
-    arg4 += 56;
+    x += 24;
+    y += 56;
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        arg2 = func_801E69F4(arg0, arg1, arg2, arg3, arg4, i);
+        prim = func_801E69F4(arg0, ot, prim, x, y, i);
     }
-    cfg->iconType = 0;
+    cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
-    cfg->windowBackgroundRect.x = arg3;
-    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
     cfg->windowBackgroundRect.w = 168;
     cfg->windowBackgroundRect.h = 160;
-    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
-static void *func_801E6B6C(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+static void *func_801E6B6C(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y, s32 arg5) {
     u32 tint = g_menuTint[MENU_TINT_NORMAL];
     s32 character = arg0->unk47[arg5];
-    s32 x;
-    s32 y;
+    s32 offsetX;
+    s32 offsetY;
 
     if (character == PARTY_SLOT_EMPTY) {
-        return arg2;
+        return prim;
     }
     if (((arg0->unk2A >> character) & 1) && arg0->unk40 == 0) {
         tint >>= 1;
         tint &= 0x7F7F7F;
         tint |= g_menuTint[MENU_TINT_NORMAL] & COLOUR_WORD_CODE;
     }
-    x = arg5 % 4 * 38 + 10;
-    arg3 += x;
-    y = arg5 / 4 * 55 + 10;
-    return MenuDrawPortrait(g_gameState.chars[character].characterId, arg1, arg2,
-        arg3, arg4 + y, tint);
+    offsetX = arg5 % CHARACTER_GRID_COLUMNS * 38 + 10;
+    x += offsetX;
+    offsetY = arg5 / CHARACTER_GRID_COLUMNS * 55 + 10;
+    return MenuDrawPortrait(g_gameState.chars[character].characterId, ot, prim,
+        x, y + offsetY, tint);
 }
 
-static void *func_801E6C68(func_801E7318_arg0 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+static void *func_801E6C68(PartyMenuContext *arg0, void *ot, void *prim, s32 x, s32 y) {
     MenuDisplayConfig *cfg = &g_menuDisplayCfg;
     s32 i;
 
-    arg3 += 192;
-    arg4 += 56;
+    x += 192;
+    y += 56;
     for (i = 0; i < CHARACTER_COUNT; i++) {
-        arg2 = func_801E6B6C(arg0, arg1, arg2, arg3, arg4, i);
+        prim = func_801E6B6C(arg0, ot, prim, x, y, i);
     }
     cfg->iconType = ICON_NONE;
     cfg->iconSubType = 0;
-    cfg->windowBackgroundRect.x = arg3;
-    cfg->windowBackgroundRect.y = arg4;
+    cfg->windowBackgroundRect.x = x;
+    cfg->windowBackgroundRect.y = y;
     cfg->windowBackgroundRect.w = 170;
     cfg->windowBackgroundRect.h = 120;
-    return DrawMenuWindow(arg1, arg2, ONE, g_menuTint[MENU_TINT_NORMAL]);
+    return DrawMenuWindow(ot, prim, ONE, g_menuTint[MENU_TINT_NORMAL]);
 }
 
 /**
@@ -326,15 +655,11 @@ INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E71A0);
  *
  * Calls func_801E5954(7) to get a graphics source, then calls func_801F4274
  * with position parameters, the graphics result, and fixed size constants.
- *
- * @param a0 Unused
- * @param a1 X position
- * @param a2 Y position
  */
-static void *func_801E72BC(func_801E7318_arg0 *a0, void *a1, void *a2) {
+static void *func_801E72BC(PartyMenuContext *unused, void *ot, void *prim) {
     u8 *result = func_801E5954(7);
 
-    return func_801F4274(a1, a2, result, 192, 107, ONE);
+    return func_801F4274(ot, prim, result, 192, 107, ONE);
 }
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7318);
@@ -554,10 +879,6 @@ static void func_801E7A6C(func_801E90D0_arg0 *arg0) {
 }
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E7B9C);
-
-/* Party slot coordinate tables */
-static const s16 D_801E9528[4] = {2, 3, -1, 0};
-static const s16 D_801E9530[4] = {1, 3, -1, 0};
 
 INCLUDE_ASM("asm/ovl/menupty/nonmatchings/menupty", func_801E88B4);
 

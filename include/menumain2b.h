@@ -34,6 +34,7 @@ s32 func_801F57A4(s32);
 s32 func_801F57DC(s32);
 void func_801F5868(s32, s32);
 s32 func_801F58EC(s32);
+s32 func_801F5984(u16 *src, u16 *dst, s32 a2);
 void *func_801F5A38(void *ot, void *prim, s32 x, s32 y, u32 stringType, s16 *stringIds, u32 availableStrings);
 void *func_801F5EFC(void *, void *, s32, s32, s32, s32);
 void *func_801F5F30(void *, void *, s32, s32, s32, s32);
