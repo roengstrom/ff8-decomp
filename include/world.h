@@ -113,57 +113,40 @@ typedef enum {
     POLYGON_WALKABILITY_ON_FOOT = 0x80,
 } PolygonWalkabilityFlag;
 
+
+enum {
+    ANIM_MODE_SPIN_Z_CONST = 1, // Constant-speed rotation around the Z axis
+    ANIM_MODE_SPIN_Y_CONST = 2, // Constant-speed rotation around the Y axis
+    ANIM_MODE_SPIN_Y_ACCEL = 3, // Accelerating rotation around the Y axis
+    ANIM_MODE_SPIN_Z_CONST_ALT_X = 4, // Rotation around the Z axis with X alternating between 0 and 786
+};
+
+enum {
+    MODEL_SQUALL_CASUAL = 0,
+    MODEL_RAGNAROK = 1,
+    MODEL_CHOCOBO = 2,
+    MODEL_BOKO_CHOCOBO = 3,
+    MODEL_SQUALL_SEED = 4,
+    MODEL_ZELL_CASUAL = 5,
+    MODEL_SELPHIE_CASUAL = 6,
+    MODEL_BALAMB_GARDEN = 64,
+    MODEL_JUMBO_CACTUAR = 94,
+};
+
 /**
- * @brief Slot entry in the D_800DBFB8 table (stride 40 bytes).
- *
- * Each entry describes one battle/world slot. Fields are added as
- * usages are discovered.
+ * @brief Instance data for a world map object.
  */
 typedef struct {
-    /* 0x00 */ VECTOR position;     /**< Slot world position (vx/vy/vz; vy compared to world camera angle). */
+    /* 0x00 */ VECTOR position; // Position relative to the world space.
     /* 0x10 */ s8 modelId; // Model ID from wmsetXX.obj file.
-    /* 0x11 */ s8 unk11;
-    /* 0x12 */ s8 lookupIdx;        /**< Index into D_800DDB00 when >= 0. */
+    /* 0x11 */ s8 animMode;
+    /* 0x12 */ s8 modelInstanceId;
     /* 0x13 */ s8 unk13;
-    /* 0x14 */ SVECTOR vec;         /**< First 8 bytes of the tail — vy/vz used by func_800BDxxx perturb-and-emit helpers. */
-    /* 0x1C */ SVECTOR unk1C;
-    /* 0x24 */ s8 unk24;
+    /* 0x14 */ SVECTOR rotation;
+    /* 0x1C */ SVECTOR camPosition; // Position relative to the camera/view space.
+    /* 0x24 */ s8 visible;
     /* 0x25 */ u8 pad25[3];
-} SlotEntry; /* 0x28 = 40 bytes */
-
-#define LOOKUP_TARGET_BUFFER_COUNT 2
-
-typedef struct {
-    /* 0x00 */ u8 pad00[48];
-    /* 0x30 */ s32 unk30;
-    /* 0x34 */ s32 unk34;
-    /* 0x38 */ s32 unk38;
-    /* 0x3C */ s32 unk3C;
-} D_800DDB00_unk00;
-
-typedef struct {
-    /* 0x00 */ u8 pad00[12];
-    /* 0x0C */ SVECTOR unk0C;
-    /* 0x14 */ u8 pad14[44];
-} D_800DDB00_unk04;
-
-/**
- * @brief Lookup target reached via D_800DDB00[SlotEntry.lookupIdx].
- */
-typedef struct {
-    /* 0x00 */ D_800DDB00_unk00 *unk00;
-    /* 0x04 */ D_800DDB00_unk04 *unk04;
-    /* 0x08 */ u8 pad08[4];
-    /* 0x0C */ u16 unk0C;
-    /* 0x0E */ u8 pad0F[0x44];
-    /* 0x52 */ u16 field52;
-    /* 0x54 */ u8 pad54[4];
-    /* 0x58 */ void *unk58[LOOKUP_TARGET_BUFFER_COUNT];
-    /* 0x60 */ s8 unk60;
-    /* 0x61 */ u8 pad61[15];
-    /* 0x70 */ u8 unk70;
-    /* 0x71 */ u8 unk71;
-} LookupTarget;
+} WorldObjectInstance; /* 0x28 = 40 bytes */
 
 /**
  * @brief 12-byte keyed record used by D_800C9880's packed lookup buffer.
@@ -251,7 +234,7 @@ extern s32 D_800C5D54;
  */
 extern u8 *D_800C976C;
 extern u8 D_800C5984[][2];
-extern u16 D_800C5C44[];
+extern SVECTOR D_800C5C44[];
 extern s32 D_800C97A4;
 extern s32 D_800C9878;
 extern s16 D_800C987C;
@@ -336,7 +319,7 @@ extern s16            D_800C97EA;        /**< Worldmap screen width reference. *
 extern SVECTOR        D_800C97F8[2];     /**< Composed rotation pair fed to func_800ACC68. */
 extern WorldXform     D_800D2390;        /**< World-transform record (16 bytes). */
 extern VECTOR         D_800D23C0;        /**< Composed camera/world position output. */
-extern SlotEntry      D_800DBFB8[];       /**< Battle/world slot table (stride 0x28). */
+extern WorldObjectInstance D_800DBFB8[];       /**< Battle/world slot table (stride 0x28). */
 
 
 /**
@@ -560,7 +543,7 @@ typedef struct {
                                        start and restores @c cmd from it on a
                                        warm one. */
     /* 0x6C */ s32 unk6C; /**< Flags word; see SLOT_FLAG_CMD_MIRROR. */
-    /* 0x70 */ u8 pad70[0x4];
+    /* 0x70 */ u32 unk70;
     /* 0x74 */ u32 flags[2];      /**< 64-bit flag set (low/high). */
     /* 0x7C */ u8 bytes[2];       /**< Action bytes selectable by 0xFF2E. */
     /* 0x7E */ u8 pad7E[2];

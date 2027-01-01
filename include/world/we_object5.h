@@ -66,7 +66,7 @@ extern void func_800ACBD0(VECTOR *out, SVECTOR *in);
    per-pixel blend and the STP-bit packing). */
 extern void func_800ABDD8(CVECTOR *input, u16 *output, s32 z, s16 count);
 
-extern s32  func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *vec, u16 flags);
+extern s32 func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *rot, u16 flags);
 
 extern void func_800AC2B8(void);
 

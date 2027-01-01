@@ -1,19 +1,37 @@
 #include "common.h"
+#include "item.h"
+#include "peripherals/vibration.h"
 #include "psxsdk/inline_c.h"
 #include "psxsdk/libc.h"
 #include "gamestate.h"
 #include "world.h"
 #include "world/script_op.h"
 #include "world/we_object5.h"
+#include "world/we_object8.h"
 #include "world/we_object9.h"
+#include "world/we_object11.h"
 #include "world/we_object3.h"
 #include "world/we_object1.h"
 #include "world/we_object6.h"
 
-
-
 #define SPAWN_FLAG_LIFETIME_JITTER 1
 #define SPAWN_FLAG_SIZE_JITTER     2
+
+extern s32 D_800C5D84;
+extern u8 D_800C5D88[];
+extern u8 D_800C5D8A[];
+extern u8 D_800C5D8C[];
+extern s32 D_800C5D90;
+extern s32 D_800C5D94;
+extern s32 D_800C5D98;
+extern s32 D_800DBFA4;
+extern s32 D_800DBFA8;
+extern LINE_G2 D_800DD0D8[];
+extern u8 D_800DD5D8[];
+
+static void func_800BBD74(WorldObjectInstance *src, s32 visRange);
+static void func_800BBF0C(WorldObjectInstance *src);
+static void func_800BC09C(WorldObjectInstance *src);
 
 INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object9", func_800BA870);
 
@@ -142,7 +160,7 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object9", func_800BB4E8);
  * @param src Particle source (position descriptor + velocity template).
  * @param visRange Visibility threshold (higher = farther allowed).
  */
-void func_800BBD74(ParticleSource *src, s32 visRange) {
+static void func_800BBD74(WorldObjectInstance *src, s32 visRange) {
     SVECTOR localVel;
     VECTOR  localPos;
     s32      jitter;
@@ -151,15 +169,15 @@ void func_800BBD74(ParticleSource *src, s32 visRange) {
     u32      worldCam;
 
     worldCam = D_800C97F4;
-    localPos = src->pos;
-    dx       = ((u16) D_800C97F4) - (u16)src->pos.vy;
+    localPos = src->position;
+    dx       = ((u16) D_800C97F4) - (u16)src->position.vy;
     localPos.vy = worldCam;
     if ((func_8009CC3C() + (dx >> 2)) >= visRange) return;
     absdx = (dx >= 0) ? dx : -dx;
     if (absdx >= 0x258) return;
 
     /* Left-side spawn: +0x320 angle offset + RNG jitter on angle/height */
-    localVel = src->vel;
+    localVel = src->rotation;
     localVel.vy += 0x320;
     jitter = (func_8009CC3C() - 0x80) * 8;
     localVel.vy += jitter;
@@ -169,7 +187,7 @@ void func_800BBD74(ParticleSource *src, s32 visRange) {
                   SPAWN_FLAG_SIZE_JITTER | SPAWN_FLAG_LIFETIME_JITTER);
 
     /* Right-side spawn: -0x320 angle offset + RNG jitter on angle/height */
-    localVel = src->vel;
+    localVel = src->rotation;
     localVel.vy -= 0x320;
     jitter = (func_8009CC3C() - 0x80) * 8;
     localVel.vy += jitter;
@@ -179,7 +197,7 @@ void func_800BBD74(ParticleSource *src, s32 visRange) {
                   SPAWN_FLAG_SIZE_JITTER | SPAWN_FLAG_LIFETIME_JITTER);
 }
 
-void func_800BBF0C(ParticleSource *src) {
+static void func_800BBF0C(WorldObjectInstance *src) {
     SVECTOR localVel;
     VECTOR localPos;
     s32 jitter;
@@ -187,13 +205,13 @@ void func_800BBF0C(ParticleSource *src) {
     u32 worldCam;
 
     worldCam = D_800C97F4;
-    localPos = src->pos;
-    dx = D_800C97F4 - src->pos.vy;
+    localPos = src->position;
+    dx = D_800C97F4 - src->position.vy;
     localPos.vy = worldCam;
     if (D_800C4D4C <= (func_8009CC3C() + (dx >> 2))) return;
     if (abs(dx) >= 420) return;
 
-    localVel = src->vel;
+    localVel = src->rotation;
     localVel.vy += 800;
     jitter = (func_8009CC3C() - 0x80) * 8;
     localVel.vy += jitter;
@@ -201,7 +219,7 @@ void func_800BBF0C(ParticleSource *src) {
     func_800AC0A0(0xF, &localPos, &localVel,
         SPAWN_FLAG_SIZE_JITTER | SPAWN_FLAG_LIFETIME_JITTER);
 
-    localVel = src->vel;
+    localVel = src->rotation;
     localVel.vy -= 800;
     jitter = (func_8009CC3C() - 0x80) * 8;
     localVel.vy += jitter;
@@ -226,7 +244,7 @@ void func_800BBF0C(ParticleSource *src) {
  *
  * @param src Particle source (position descriptor + velocity template).
  */
-void func_800BC09C(ParticleSource *src) {
+static void func_800BC09C(WorldObjectInstance *src) {
     SVECTOR localVel;
     VECTOR  localPos;
     s32      jitter;
@@ -234,13 +252,13 @@ void func_800BC09C(ParticleSource *src) {
     u32      worldCam;
 
     worldCam = D_800C97F4;
-    localPos = src->pos;
+    localPos = src->position;
     threshold = D_800C4D4C >> 1;
     localPos.vy = worldCam;
-    if ((func_8009CC3C() + ((s32)(D_800C97F4 - src->pos.vy) >> 4)) >= threshold) return;
+    if ((func_8009CC3C() + ((s32)(D_800C97F4 - src->position.vy) >> 4)) >= threshold) return;
 
     /* Left-side spawn: +0x320 angle offset + RNG jitter on angle/height */
-    localVel = src->vel;
+    localVel = src->rotation;
     localVel.vy += 0x320;
     jitter = (func_8009CC3C() - 0x80) * 8;
     localVel.vy += jitter;
@@ -249,7 +267,7 @@ void func_800BC09C(ParticleSource *src) {
     func_800AC0A0(0x14, &localPos, &localVel, 3);
 
     /* Right-side spawn: -0x320 angle offset + RNG jitter on angle/height */
-    localVel = src->vel;
+    localVel = src->rotation;
     localVel.vy -= 0x320;
     jitter = (func_8009CC3C() - 0x80) * 8;
     localVel.vy += jitter;
@@ -434,7 +452,7 @@ s32 func_800BC5E0(s32 modelId) {
     u32 vehicleId = ConvertModelIdToVehicleId(modelId);
 
     if (vehicleId < 0xA) return -0x800;
-    if (vehicleId == 0x80 || modelId == 2 || modelId == 3) return -0x800;
+    if (vehicleId == 0x80 || modelId == MODEL_CHOCOBO || modelId == MODEL_BOKO_CHOCOBO) return -0x800;
     if (vehicleId - 0x20 < 9 || vehicleId == 0x84) return -0x400;
     if (vehicleId == VEHICLE_RAGNAROK) return 0x800;
     if (vehicleId != VEHICLE_BALAMB_GARDEN && modelId != 0x4F) {
@@ -891,11 +909,11 @@ u8 *func_800BCE74(u8 *dst, s32 itemId) {
  * (func_800BCE74 dispatches to GetItemName internally).
  *
  * @param buf Destination string buffer; first byte is zeroed before filling.
- * @param statId Item whose name to look up.
+ * @param itemId Item whose name to look up.
  */
-void func_800BCF10(u8 *buf, s32 statId) {
+void func_800BCF10(u8 *buf, s32 itemId) {
     buf[0] = 0;
-    func_800BCE74(buf, statId);
+    func_800BCE74(buf, itemId);
 }
 
 
@@ -1020,7 +1038,7 @@ s32 func_800BD058(s32 amount) {
  * @param worldAngle Current world camera angle for proximity test.
  * @return 1 if the slot was newly inserted, 0 otherwise or on rejection.
  */
-s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle) {
+s32 func_800BD09C(WorldObjectInstance *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle) {
     s32 delta = slot->position.vy - worldAngle;
     s32 insertResult;
     s32 trigger;
@@ -1038,7 +1056,7 @@ s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 w
     if (func_800A4670(poly->groundType | (poly->textureFlags << 8) | (poly->walkabilityFlags << 16), g_currentVehicle) == 0) {
         if (trigger) return 0;
     }
-    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->modelId), &slot->position, &slot->vec, trigger);
+    insertResult = func_800A358C(ConvertModelIdToVehicleId(slot->modelId), &slot->position, &slot->rotation, trigger);
     if (insertResult < 0) return trigger;
     return 0;
 }
@@ -1114,7 +1132,7 @@ s32 func_800BD2A0(s16 *outLow, s16 *outHigh) {
     s32 result = 0;
 
     if (slotIdx >= 0) {
-        SlotEntry *slot = &D_800DBFB8[slotIdx];
+        WorldObjectInstance *slot = &D_800DBFB8[slotIdx];
         s32 *vp;
         vec[0] = slot->position.vx;
         vp = vec;
@@ -1155,7 +1173,7 @@ s32 func_800BD380(s16 *outLow, s16 *outHigh) {
     s32 result = 0;
 
     if (slotIdx >= 0) {
-        SlotEntry *slot = &D_800DBFB8[slotIdx];
+        WorldObjectInstance *slot = &D_800DBFB8[slotIdx];
         s32 *vp;
         vec[0] = slot->position.vx;
         vp = vec;
@@ -1191,7 +1209,7 @@ s32 func_800BD460(s16 *outLow, s16 *outHigh) {
     s32 result = 0;
 
     if (slotIdx >= 0) {
-        SlotEntry *slot = &D_800DBFB8[slotIdx];
+        WorldObjectInstance *slot = &D_800DBFB8[slotIdx];
         s32 *vp;
         vec[0] = slot->position.vx;
         vp = vec;

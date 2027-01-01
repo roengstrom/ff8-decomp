@@ -40,7 +40,7 @@ s32 func_800BD6EC(u32 vehicleId) {
     s32 count = D_800C5B50;
     if (count > 0) {
         s32 bound = count;
-        SlotEntry *entry = &D_800DBFB8[0];
+        WorldObjectInstance *entry = &D_800DBFB8[0];
         do {
             if (modelId == entry->modelId) return i;
             i++;
@@ -51,7 +51,7 @@ s32 func_800BD6EC(u32 vehicleId) {
 }
 
 /**
- * @brief Linear search D_800DBFB8 for the first SlotEntry whose marker matches @p target.
+ * @brief Linear search D_800DBFB8 for the first WorldObjectInstance whose marker matches @p target.
  *
  * Scans the first @c D_800C5B50 entries of @c D_800DBFB8, comparing each
  * entry's @c marker byte against @p target. Returns the slot index on
@@ -66,7 +66,7 @@ s32 func_800BD754(s32 modelId) {
     if (count > 0) {
         s32 i = 0;
         s32 bound = count;
-        SlotEntry *entry = &D_800DBFB8[0];
+        WorldObjectInstance *entry = &D_800DBFB8[0];
         do {
             if (modelId == entry->modelId) return i;
             i++;
@@ -123,7 +123,7 @@ s32 func_800BD7E4(s32 charIdx) {
     return 0;
 }
 
-s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 modelId, s32 flag, SVECTOR *rot, VECTOR *trans) {
+s32 func_800BD82C(WorldObjList *worldObjList, WorldObjectInstance *slot, s32 modelId, s32 animMode, SVECTOR *rot, VECTOR *trans) {
     s32 i;
     s32 count;
 
@@ -132,11 +132,11 @@ s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 modelId, s32 
             slot->position = *trans;
         }
         if (rot != NULL) {
-            slot->vec = *rot;
+            slot->rotation = *rot;
         }
         slot->modelId = modelId;
-        if (flag >= 0) {
-            slot->unk11 = flag;
+        if (animMode >= 0) {
+            slot->animMode = animMode;
         }
     }
 
@@ -145,12 +145,12 @@ s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 modelId, s32 
             worldObjList->ids[i] = modelId;
             if (modelId < FIRST_OBJ_ID) {
                 if (slot != NULL) {
-                    slot->lookupIdx = count;
+                    slot->modelInstanceId = count;
                 }
                 return 1;
             }
             if (slot != NULL) {
-                slot->lookupIdx = -1;
+                slot->modelInstanceId = -1;
             }
             return 0;
         }
@@ -408,19 +408,19 @@ void func_800BDBE0(u8 *target, s32 unitCount) {
  *     (each biased by @c -0x80, scaled by @c 8 and @c 4 respectively).
  *  4. @c func_800AC0A0(0xE, input, scratch, 3) dispatches the result.
  */
-void func_800BDC94(SlotEntry *input) {
+void func_800BDC94(WorldObjectInstance *input) {
     SVECTOR buf;
     s32 r;
     s32 threshold = D_800C4D4C * 2;
     if (func_8009CC3C() >= threshold) return;
-    buf = input->vec;
+    buf = input->rotation;
     buf.vy += 0x320;
     r = func_8009CC3C();
     buf.vy += (r - 0x80) * 8;
     r = func_8009CC3C();
     buf.vz += (r - 0x80) * 4;
     func_800AC0A0(0xE, &input->position, &buf, 3);
-    buf = input->vec;
+    buf = input->rotation;
     buf.vy -= 0x320;
     r = func_8009CC3C();
     buf.vy += (r - 0x80) * 8;
@@ -438,19 +438,19 @@ void func_800BDC94(SlotEntry *input) {
  * Otherwise emits twice with the same snapshot + perturb pipeline. See
  * @c func_800BDC94 for the per-emit body details.
  */
-void func_800BDDC4(SlotEntry *input) {
+void func_800BDDC4(WorldObjectInstance *input, s32 unused) {
     SVECTOR buf;
     s32 r;
     s32 threshold = D_800C4D4C * 4;
     if (func_8009CC3C() >= threshold) return;
-    buf = input->vec;
+    buf = input->rotation;
     buf.vy += 0x320;
     r = func_8009CC3C();
     buf.vy += (r - 0x80) * 8;
     r = func_8009CC3C();
     buf.vz += (r - 0x80) * 4;
     func_800AC0A0(3, &input->position, &buf, 3);
-    buf = input->vec;
+    buf = input->rotation;
     buf.vy -= 0x320;
     r = func_8009CC3C();
     buf.vy += (r - 0x80) * 8;
@@ -459,7 +459,7 @@ void func_800BDDC4(SlotEntry *input) {
     func_800AC0A0(3, &input->position, &buf, 3);
 }
 
-s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2) {
+s32 func_800BDEF4(WorldObjectInstance *arg0, s32 arg1, s32 arg2) {
     VECTOR pos;
     SVECTOR vec;
     s32 marker;
@@ -481,10 +481,10 @@ s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2) {
     if (func_8009CC3C() < threshold) {
         pos = arg0->position;
         pos.vy = D_800C97F4;
-        vec = arg0->vec;
+        vec = arg0->rotation;
         vec.vy += (func_8009CC3C() - 128) * 16;
         func_800AC0A0(marker, &pos, &vec, 3);
-        vec = arg0->vec;
+        vec = arg0->rotation;
         vec.vy -= (func_8009CC3C() - 128) * 16;
     }
 }
@@ -505,9 +505,9 @@ INCLUDE_ASM("asm/ovl/world/nonmatchings/we_object10", func_800BE040);
 s32 func_800BE158(s32 idx) {
     s32 result = -1;
     if (idx >= 0) {
-        s8 lookup = D_800DBFB8[idx].lookupIdx;
-        if (lookup >= 0) {
-            result = D_800DDB00[lookup]->field52;
+        s8 modelInstanceId = D_800DBFB8[idx].modelInstanceId;
+        if (modelInstanceId >= 0) {
+            result = D_800DDB00[modelInstanceId]->animationPhase;
         }
     }
     return result;
@@ -525,30 +525,30 @@ s32 func_800BE158(s32 idx) {
  * and scaled by @c 8 / @c 4 respectively), then dispatches to
  * @c func_800AC0A0 with marker @c marker+4.
  */
-void func_800BE1A8(SlotEntry *input, s32 marker, s32 threshold) {
-    SVECTOR vec;
+void func_800BE1A8(WorldObjectInstance *input, s32 marker, s32 threshold) {
+    SVECTOR rot;
     VECTOR pos;
     s32 r;
     if (func_8009CC3C() >= threshold) return;
-    vec = input->vec;
+    rot = input->rotation;
     pos = input->position;
     pos.vy -= 0x140;
     r = func_8009CC3C();
-    vec.vy += (r - 0x80) * 8;
+    rot.vy += (r - 0x80) * 8;
     r = func_8009CC3C();
-    vec.vz += (r - 0x80) * 4;
-    func_800AC0A0(marker + 4, &pos, &vec, 3);
+    rot.vz += (r - 0x80) * 4;
+    func_800AC0A0(marker + 4, &pos, &rot, 3);
 }
 
-void func_800BE284(SlotEntry *arg0) {
+void func_800BE284(WorldObjectInstance *arg0) {
     MATRIX mat;
     SVECTOR rot;
     VECTOR pos;
     s32 i;
 
-    rot.vx = arg0->vec.vx;
-    rot.vy = arg0->vec.vy;
-    rot.vz = -arg0->vec.vz;
+    rot.vx = arg0->rotation.vx;
+    rot.vy = arg0->rotation.vy;
+    rot.vz = -arg0->rotation.vz;
     RotMatrix(&rot, &mat);
     for (i = 0; i < 2; i++) {
         gte_SetRotMatrix(&mat);
@@ -565,18 +565,18 @@ void func_800BE284(SlotEntry *arg0) {
     }
 }
 
-void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1) {
+void func_800BE3D0(WorldObjectInstance *arg0, WorldObjectInstance *arg1) {
     VECTOR pos;
     SVECTOR rot;
     SVECTOR delta;
     SVECTOR temp;
 
     pos = arg0->position;
-    temp = arg1->unk1C;
-    temp.vy = arg0->unk1C.vy;
-    delta.vx = temp.vx - arg0->unk1C.vx;
-    delta.vy = temp.vy - arg0->unk1C.vy;
-    delta.vz = temp.vz - arg0->unk1C.vz;
+    temp = arg1->camPosition;
+    temp.vy = arg0->camPosition.vy;
+    delta.vx = temp.vx - arg0->camPosition.vx;
+    delta.vy = temp.vy - arg0->camPosition.vy;
+    delta.vz = temp.vz - arg0->camPosition.vz;
     rot.vx = ratan2(-delta.vy, SquareRoot0(delta.vz * delta.vz + delta.vx * delta.vx));
     rot.vy = ratan2(delta.vx, delta.vz);
     rot.vz = 0;
@@ -1148,7 +1148,7 @@ s32 func_800BEED4(void) {
     if (D_800D23D8.header[0] != 0xD) return;
     if (D_800C4DC0 == 0) return;
 
-    ret = func_800A358C(VEHICLE_RAGNAROK, &D_800DBFB8[D_800C5C24], &D_800DBFB8[D_800C5C24].vec, 0);
+    ret = func_800A358C(VEHICLE_RAGNAROK, &D_800DBFB8[D_800C5C24], &D_800DBFB8[D_800C5C24].rotation, 0);
     D_800C4DC4 = (ret >= 0);
     if (!D_800C4DC4) {
         D_800D23D8.header[0] = 0;
@@ -1164,8 +1164,8 @@ s32 func_800BEED4(void) {
  * @return 1 if a 0x4F-marker slot exists, 0 otherwise.
  */
 s32 func_800BEF6C(void) {
-    SlotEntry *entry = &D_800DBFB8[0];
-    SlotEntry *end = entry + D_800C5B50;
+    WorldObjectInstance *entry = &D_800DBFB8[0];
+    WorldObjectInstance *end = entry + D_800C5B50;
     if (entry < end) {
         do {
             if (entry->modelId == 0x4F) return 1;

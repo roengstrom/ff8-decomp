@@ -105,7 +105,7 @@ extern s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPo
 
 /* Place a five-sprite fan around a slot and emit it; returns func_800B21EC's
    result (negative when the fan was rejected). */
-extern s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *angles, s32 flag);
+extern s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *rot, s32 flag);
 extern void func_800A40C0(void);
 
 /* Visibility gate: picks a CMDPAR_VIS_* bit of packed code @p a by dispatch

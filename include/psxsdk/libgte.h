@@ -84,6 +84,8 @@ void DpqColor(CVECTOR *v0, s32 p, CVECTOR *v1);
 void InitGeom(void);
 void SetGeomOffset(s32 ofx, s32 ofy);   /**< Set GTE screen offset OFX/OFY (signed, scaled <<16). */
 void SetGeomScreen(s32 h);   /**< Set GTE projection-plane distance H (screen depth). */
+void SetFogFar(s32 a, s32 h);
+void SetFogNear(s32 a, s32 h);
 
 /* --- GTE math --- */
 

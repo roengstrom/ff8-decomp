@@ -507,7 +507,7 @@ void func_800ABEF0(SVECTOR *src, SVECTOR *rot, SVECTOR *trans,
  * @param flags  @c SLOT_FLAG_JITTER_SCALE → RNG-jitter @c scale by [-0x80, +0x7F].
  *               @c SLOT_FLAG_JITTER_LIMIT → RNG-jitter @c limit by [-4, +3].
  */
-s32 func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *vec, u16 flags) {
+s32 func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *rot, u16 flags) {
     Slot30     *slot;
     KindParams *kp;
     SVECTOR    *vcp;
@@ -535,7 +535,7 @@ s32 func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *vec, u16 flags) {
 
     vcp = &vec_copy;
     vcp2 = vcp;
-    memcpy(vcp2, vec, 8);
+    memcpy(vcp2, rot, 8);
 
     if (flags & SLOT_FLAG_JITTER_SCALE) {
         slot->scale += func_8009CC3C() - 0x80;

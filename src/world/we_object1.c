@@ -1,7 +1,6 @@
 #include "common.h"
 #include "cd.h"
 #include "sound.h"
-#include "field.h"
 #include "memlayout.h"
 #include "world.h"
 #include "gamestate.h"

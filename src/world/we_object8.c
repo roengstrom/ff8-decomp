@@ -5,6 +5,7 @@
 #include "world.h"
 #include "world/we_object2.h"
 #include "world/we_object3.h"
+#include "world/we_object4.h"
 #include "world/we_object5.h"
 #include "world/we_object6.h"
 #include "world/we_object7.h"
@@ -225,7 +226,7 @@ s32 func_800B8C70(void) {
         u8 pad3[72];
         AngleSlot slotBuf2[2];
 
-        if (D_800DBEFA - 1 <= D_800C5C00 || D_800DBFB8[D_800C5C1C].unk24 <= 0) {
+        if (D_800DBEFA - 1 <= D_800C5C00 || D_800DBFB8[D_800C5C1C].visible <= 0) {
             D_800C5BFC = 5;
             D_800C5C00 = 0;
             return 0;
@@ -246,7 +247,7 @@ s32 func_800B8C70(void) {
         gte_ldv0(&svecBuf1);
         gte_mvmva(1, 0, 0, 0, 0);
         gte_stlvnl(&D_800DBFB8[D_800C5C1C].position);
-        D_800DBFB8[D_800C5C1C].vec.vy = svecBuf2.vy;
+        D_800DBFB8[D_800C5C1C].rotation.vy = svecBuf2.vy;
         queryBuf2.pos = D_800DBFB8[D_800C5C1C].position;
         queryBuf2.buf.angle = worldPosToCell(&queryBuf2.pos, &queryBuf2.buf.proj);
         gte_ldtr(0, 0, 0);
@@ -309,7 +310,7 @@ s32 func_800B99A4(u16 *p) {
     SVECTOR svec;
     VECTOR vec;
     AngleSlot angle;
-    SlotEntry *slot;
+    WorldObjectInstance *slot;
     WorldBlockPolygon *poly;
 
     if (D_800C5C34 >= 0) {
@@ -320,9 +321,9 @@ s32 func_800B99A4(u16 *p) {
             && D_800C4D98 != 0
             && D_800C4D98 != 4
         ) {
-            svec.vx = D_800C9770->vx - slot->unk1C.vx;
-            svec.vy = D_800C9770->vy - slot->unk1C.vy;
-            svec.vz = D_800C9770->vz - slot->unk1C.vz;
+            svec.vx = D_800C9770->vx - slot->camPosition.vx;
+            svec.vy = D_800C9770->vy - slot->camPosition.vy;
+            svec.vz = D_800C9770->vz - slot->camPosition.vz;
             gte_ldsv(&svec);
             gte_SQR(0);
             gte_stlvnl(&vec);
@@ -343,9 +344,9 @@ s32 func_800B99A4(u16 *p) {
             if (poly != NULL && D_800C4D64 != poly) {
                 if (poly->groundType == 8) {
                     slot->position = D_800DBF48;
-                    slot->vec.vx = 0;
-                    slot->vec.vy = 0;
-                    slot->vec.vz = 0;
+                    slot->rotation.vx = 0;
+                    slot->rotation.vy = 0;
+                    slot->rotation.vz = 0;
                     D_800C5D68 = 0;
                     D_800C4D70 = poly;
                     slot->position.vy = angle.word;

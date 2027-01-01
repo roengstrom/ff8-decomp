@@ -2,7 +2,6 @@
 #include "283B0.h"
 #include "gamestate.h"
 #include "battle.h"
-#include "field.h"
 #include "sound.h"
 #include "snd_init.h"
 #include "psxsdk/libcd.h"

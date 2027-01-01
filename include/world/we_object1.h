@@ -71,13 +71,16 @@ typedef struct {
     /* 0x08 */ s16 z;
 } ST_D_800CA034; /* 0xA bytes */
 
+/** 
+ * @brief Represent a fixed spot where a story event puts a vehicle.
+ */
 typedef struct {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s16 unk08;
+    /* 0x00 */ s32 x;
+    /* 0x04 */ s32 z;
+    /* 0x08 */ s16 y;
     /* 0x0A */ u8 vehicleId;
-    /* 0x0B */ u8 unkB;
-} ST_D_800C96FC; /* 0xC bytes */
+    /* 0x0B */ u8 angle;
+} VehiclePlacement; /* 0xC bytes */
 
 extern u8        D_800C4DCC[];
 extern u8        D_800C4FD3;
@@ -117,7 +120,7 @@ extern ST_D_800D2120 *D_800D2120;
 extern ST_D_800CA034 *D_800CA034;
 extern u8 *D_800D228C;
 extern void *D_800C9E84;
-extern ST_D_800C96FC *D_800C96FC;
+extern VehiclePlacement *D_800C96FC;
 extern s32       D_800D212C;
 extern s32       D_800D2458;
 extern s32       D_800C4CA4[];   /* source config table */

@@ -6,15 +6,6 @@
 #include "world.h"
 #include "psxsdk/libgte.h"
 
-/* Particle source: position + velocity (with 4-byte gap between). Stride 0x28.
-   func_800AC0A0 takes these two as VECTOR/SVECTOR; the spawner reads .vy of
-   each as the heading and .vz of the velocity as the height. */
-typedef struct {
-    VECTOR  pos;
-    u32     pad10;
-    SVECTOR vel;
-} ParticleSource;
-
 typedef struct {
     s32 a;
     s32 b;
@@ -75,8 +66,8 @@ extern s32             D_800DD69C;
 extern s32             D_800C971C;
 
 extern s32 func_800BA870(ST_FUNC_800BA870 *arg0);
-extern void func_800BAC84(u8 *p);
-extern s32 func_800BC218(s32 modelId, VECTOR *, SVECTOR *);
+extern void func_800BAC84(ST_FUNC_800BA870 *arg0);
+extern s32 func_800BC218(s32 modelId, VECTOR *arg1, SVECTOR *arg2);
 extern void func_800BC44C(void);
 extern s32 func_800BC46C(u16 *out);
 extern s32 func_800BC5E0(s32 modelId);
@@ -92,22 +83,21 @@ extern void func_800BCF30(s32 angle, Vec3 *out);
 extern s32 func_800BCF84(s32 id, s32 param);
 extern s32 func_800BD040(s32 unused);
 extern s32 func_800BD058(s32 amount);
-extern s32 func_800BD09C(SlotEntry *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle);
+extern s32 func_800BD09C(WorldObjectInstance *slot, s32 vehicleId, WorldBlockPolygon *poly, s32 worldAngle);
 extern void func_800BD180(void);
 extern void func_800BD540(WorldObjList *e);
-extern void func_800BFFEC(void);
 extern void func_800C2C00(s32 a, s32 b, s32 c, s32 d, s32 e, U64 *f, s32 g, U64 *h);
 extern u8 *func_800BC8D8(u8 *buf, s32 magicId);
-extern u8 *func_800BC974(u8 *buf, s32 id);
-extern u8 *func_800BCE74(u8 *buf, s32 statId);
+extern u8 *func_800BC974(u8 *buf, s32 num);
+extern u8 *func_800BCE74(u8 *buf, s32 itemId);
 
-extern void func_800BB150(Slot *slot);
+extern s32 func_800BB150(Slot *slot);
 extern void func_800BB4E8(void);
 
 extern void func_800BC51C(VECTOR *src, VECTOR *dst);
 
 extern void func_800BC544(VECTOR *src, VECTOR *dst);
-extern s32 func_800BD09C(SlotEntry *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldAngle);
+extern s32 func_800BD09C(WorldObjectInstance *slot, s32 arg1, WorldBlockPolygon *poly, s32 worldAngle);
 extern void func_800BD22C(VECTOR *src, SVECTOR *rot, s32 vehicleId, s32 cmd2);
 extern s32 func_800BD640(u8 kind, ActorRecord *t);
 
