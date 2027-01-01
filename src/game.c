@@ -4,7 +4,6 @@
 #include "ui/countdown.h"
 #include "gf.h"
 #include "gamestate.h"
-#include "party_stats.h"
 #include "ability.h"
 #include "debug.h"
 #include "battle_results/result.h"
@@ -471,10 +470,4 @@ void RunBattleModes(void) {
             return;
         }
     }
-}
-
-void AddPartyMemberMaxHpBonus(s32 partySlot, s32 amount) {
-    u8 idx = g_gameState.mainData.partyMembers[partySlot];
-    CharacterData *ch = &g_gameState.chars[idx];
-    ch->maxHpBonus = clampToMaxHp(ch->maxHpBonus + amount);
 }

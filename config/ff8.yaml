@@ -637,7 +637,7 @@ binaries:
     subsegments:
     - [0x800, .rodata, main]
     - [0x840, .rodata, snd_note]
-    - [0x918, .rodata, gf_curve]
+    - [0x918, .rodata, character_stats]
     - [0x950, .rodata, party_stats]
     - [0x988, .rodata, peripherals/gamepad]
     - [0x9C4, .rodata, peripherals/memcard]
@@ -682,8 +682,7 @@ binaries:
     - [0xC9A8, c, snd_track]
     - [0xFDC8, hasm, cpu]
     - [0x10DD0, c, game]
-    - [0x11D3C, c, gf_curve]
-    - [0x12FF4, c, ability]
+    - [0x11CE0, c, character_stats]
     - [0x131FC, c, party_stats]
     - [0x14100, c, item]
     - [0x14560, c, btl_transition]

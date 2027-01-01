@@ -3,7 +3,7 @@
 #include "battle.h"
 #include "gamestate.h"
 #include "gf.h"
-#include "gf_curve.h"
+#include "character_stats.h"
 #include "party_stats.h"
 #include "game.h"
 
@@ -193,10 +193,10 @@ void func_80022E08(s32 charIdx, s32 slot) {
     }
     bc->currentHp = cd->currentHp;
     bc->currentExp = cd->experience;
-    bc->expToNextLevel = getXpToNextLevel(cd->experience, charIdx);
-    bc->currentLevel = findCharXpLevel(cd->experience, charIdx);
+    bc->expToNextLevel = GetCharacterExpToNextLevel(cd->experience, charIdx);
+    bc->currentLevel = GetCharacterLevelFromExp(cd->experience, charIdx);
     bc->modelVariant = cd->modelVariant;
-    bc->weaponId = func_80021B58(charIdx);
+    bc->weaponId = GetCharacterWeaponId(charIdx);
     bc->persistentStatus = cd->statusFlags;
     bc->battleStatus = 0;
     bc->characterAbilities = getCharAbilityFlags(charIdx);
@@ -254,7 +254,7 @@ void func_80022E08(s32 charIdx, s32 slot) {
     bc->limitBreakCommand.flags = 0;
 
     for (i = 0; i < 9; i++) {
-        bc->statMultipliers[i] = getStatMultiplier(charIdx, i);
+        bc->statMultipliers[i] = GetCharacterStatPercent(charIdx, i);
     }
     bc->fieldAbilities = getFieldAbilities(bc);
 }
@@ -300,38 +300,38 @@ void func_800231E0(s32 charIdx, s32 battleSlot) {
 
     func_800229FC(battleSlot);
 
-    bc->expToNextLevel = getXpToNextLevel(cd->experience, charIdx);
-    bc->currentLevel = findCharXpLevel(cd->experience, charIdx);
+    bc->expToNextLevel = GetCharacterExpToNextLevel(cd->experience, charIdx);
+    bc->currentLevel = GetCharacterLevelFromExp(cd->experience, charIdx);
 
-    hp = clampToMaxHp(bc->statMultipliers[JUNCTION_HP] * calcHpFromLevel(bc->currentLevel, charIdx) / 100);
+    hp = clampToMaxHp(bc->statMultipliers[JUNCTION_HP] * CalculateCharacterBaseMaxHp(bc->currentLevel, charIdx) / 100);
     bc->maxHp = hp;
     if (bc->maxHp < cd->currentHp) {
         cd->currentHp = hp;
         bc->currentHp = hp;
     }
 
-    bc->stats[BATTLE_STAT_STR] = clampToByte(bc->statMultipliers[JUNCTION_STR] * func_80021C10(bc->currentLevel, charIdx, JUNCTION_STR) / 100);
-    bc->stats[BATTLE_STAT_VIT] = clampToByte(bc->statMultipliers[JUNCTION_VIT] * func_80021C10(bc->currentLevel, charIdx, JUNCTION_VIT) / 100);
-    bc->stats[BATTLE_STAT_MAG] = clampToByte(bc->statMultipliers[JUNCTION_MAG] * func_80021C10(bc->currentLevel, charIdx, JUNCTION_MAG) / 100);
-    bc->stats[BATTLE_STAT_SPR] = clampToByte(bc->statMultipliers[JUNCTION_SPR] * func_80021C10(bc->currentLevel, charIdx, JUNCTION_SPR) / 100);
-    bc->stats[BATTLE_STAT_SPD] = clampToByte(bc->statMultipliers[JUNCTION_SPD] * func_80021C10(bc->currentLevel, charIdx, JUNCTION_SPD) / 100);
-    bc->stats[BATTLE_STAT_LCK] = clampToByte(bc->statMultipliers[JUNCTION_LCK] * func_80021C10(bc->currentLevel, charIdx, JUNCTION_LCK) / 100);
-    bc->stats[BATTLE_STAT_HIT] = clampToByte(bc->statMultipliers[JUNCTION_HIT] * calcHitStat(charIdx) / 100);
-    bc->stats[BATTLE_STAT_EVA] = clampToByte(bc->statMultipliers[JUNCTION_EVA] * calcEvaStat(charIdx, bc->stats[BATTLE_STAT_SPD]) / 100);
+    bc->stats[BATTLE_STAT_STR] = clampToByte(bc->statMultipliers[JUNCTION_STR] * CalculateCharacterBaseStat(bc->currentLevel, charIdx, JUNCTION_STR) / 100);
+    bc->stats[BATTLE_STAT_VIT] = clampToByte(bc->statMultipliers[JUNCTION_VIT] * CalculateCharacterBaseStat(bc->currentLevel, charIdx, JUNCTION_VIT) / 100);
+    bc->stats[BATTLE_STAT_MAG] = clampToByte(bc->statMultipliers[JUNCTION_MAG] * CalculateCharacterBaseStat(bc->currentLevel, charIdx, JUNCTION_MAG) / 100);
+    bc->stats[BATTLE_STAT_SPR] = clampToByte(bc->statMultipliers[JUNCTION_SPR] * CalculateCharacterBaseStat(bc->currentLevel, charIdx, JUNCTION_SPR) / 100);
+    bc->stats[BATTLE_STAT_SPD] = clampToByte(bc->statMultipliers[JUNCTION_SPD] * CalculateCharacterBaseStat(bc->currentLevel, charIdx, JUNCTION_SPD) / 100);
+    bc->stats[BATTLE_STAT_LCK] = clampToByte(bc->statMultipliers[JUNCTION_LCK] * CalculateCharacterBaseStat(bc->currentLevel, charIdx, JUNCTION_LCK) / 100);
+    bc->stats[BATTLE_STAT_HIT] = clampToByte(bc->statMultipliers[JUNCTION_HIT] * CalculateCharacterBaseHit(charIdx) / 100);
+    bc->stats[BATTLE_STAT_EVA] = clampToByte(bc->statMultipliers[JUNCTION_EVA] * CalculateCharacterBaseEva(charIdx, bc->stats[BATTLE_STAT_SPD]) / 100);
 
-    bc->atkElements = getAtkElements(charIdx);
-    bc->atkElementPercent = getAtkElementPercent(charIdx);
+    bc->atkElements = GetAttackElements(charIdx);
+    bc->atkElementPercent = GetAttackElementPercent(charIdx);
 
     for (i = 0; i < 8; i++) {
-        bc->elemResistances[i] = getElemResistance(charIdx, i);
+        bc->elemResistances[i] = GetElementResistance(charIdx, i);
     }
 
-    bc->atkBattleStatus = decodeAtkStatusMask(charIdx);
-    bc->atkPersistentStatus = getAtkStatusFlags(charIdx);
-    bc->atkStatusHitChance = calcAtkStatusHit(charIdx);
+    bc->atkBattleStatus = GetAttackBattleStatuses(charIdx);
+    bc->atkPersistentStatus = GetAttackPersistentStatuses(charIdx);
+    bc->atkStatusHitChance = GetAttackStatusChance(charIdx);
 
     for (i = 0; i < 13; i++) {
-        bc->statusResistances[i] = getStatusResistance(charIdx, i);
+        bc->statusResistances[i] = GetStatusResistance(charIdx, i);
     }
 
     if (bc->battleStatus & (BATTLE_STATUS_DOUBLE | BATTLE_STATUS_TRIPLE)) {
@@ -360,7 +360,7 @@ void func_8002363C(s32 gfIdx) {
     gs->hpPercent = 100;
     gs->flags = 0;
     gs->sumMagBonus = 0;
-    gs->level = findAbilityLevel(save->exp, gfIdx);
+    gs->level = GetGfLevelFromExp(save->exp, gfIdx);
     gs->exp = save->exp;
     ability = 2 * 32;
     for (k = 2; k < 4; k++) {
@@ -379,7 +379,7 @@ void func_8002363C(s32 gfIdx) {
             ability++;
         }
     }
-    gs->maxHp = clampToMaxHp(gs->hpPercent * evalStatCurve(gs->level, gfIdx) / 100);
+    gs->maxHp = clampToMaxHp(gs->hpPercent * CalculateGfBaseMaxHp(gs->level, gfIdx) / 100);
     if (gs->maxHp < save->hp) {
         save->hp = gs->maxHp;
     }

@@ -228,8 +228,8 @@ typedef struct {
     u8 xpQuadDiv;          /**< +0x15: Curve quadratic divisor. */
     u8 xpConst;            /**< +0x16: Curve constant term. */
     u8 xpParamA;           /**< +0x17: Unknown. */
-    u8 xpParamB;           /**< +0x18: Linear coeff for evalAbilityCurve. */
-    u8 xpParamC;           /**< +0x19: Quad divisor for evalAbilityCurve. */
+    u8 xpParamB;           /**< +0x18: Linear coeff for CalculateGfNextLevelExp. */
+    u8 xpParamC;           /**< +0x19: Quad divisor for CalculateGfNextLevelExp. */
     u8 pad1A;              /**< +0x1A: Unknown. */
     u8 statusAccuracy;     /**< +0x1B */
     GfAbilitySlot abilities[GF_ABILITY_SLOT_COUNT]; /**< +0x1C..+0x6F */

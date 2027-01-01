@@ -11,6 +11,7 @@
 #include "kernel.h"
 #include "gamestate.h"
 #include "game.h"
+#include "character_stats.h"
 #include "psxsdk/libetc.h"
 #include "battle/bc_object2.h"
 #include "battle/bc_object6.h"
@@ -1551,27 +1552,27 @@ void func_8009F168(s32 arg0, s32 arg1) {
      
     temp_s0 = g_kernel.devour[arg1].raisedStat;
     if (temp_s0 & DEVOUR_RAISE_STR) {
-        func_8002153C(arg0, 0);
+        AddPartyMemberStatBonus(arg0, BATTLE_STAT_STR);
     }
 
     if (temp_s0 & DEVOUR_RAISE_VIT) {
-        func_8002153C(arg0, 1);
+        AddPartyMemberStatBonus(arg0, BATTLE_STAT_VIT);
     }
 
     if (temp_s0 & DEVOUR_RAISE_MAG) {
-        func_8002153C(arg0, 2);
+        AddPartyMemberStatBonus(arg0, BATTLE_STAT_MAG);
     }
 
     if (temp_s0 & DEVOUR_RAISE_SPR) {
-        func_8002153C(arg0, 3);
+        AddPartyMemberStatBonus(arg0, BATTLE_STAT_SPR);
     }
 
     if (temp_s0 & DEVOUR_RAISE_SPD) {
-        func_8002153C(arg0, 4);
+        AddPartyMemberStatBonus(arg0, BATTLE_STAT_SPD);
     }
 
     if (temp_s0 & DEVOUR_RAISE_LUCK) {
-        func_8002153C(arg0, 5);
+        AddPartyMemberStatBonus(arg0, BATTLE_STAT_LCK);
     }
 
     AddPartyMemberMaxHpBonus(arg0, g_kernel.devour[arg1].raisedMaxHp);
