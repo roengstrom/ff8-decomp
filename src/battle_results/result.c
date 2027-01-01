@@ -5,7 +5,6 @@
 #include "battle_results/display.h"
 #include "battle_results/draw.h"
 #include "battle_results/update.h"
-#include "ability.h"
 #include "battle.h"
 #include "card.h"
 #include "character.h"
@@ -14,7 +13,7 @@
 #include "game.h"
 #include "gamestate.h"
 #include "party_stats.h"
-#include "gf_curve.h"
+#include "character_stats.h"
 #include "thread.h"
 #include "kernel.h"
 
@@ -277,10 +276,10 @@ void startBattleResults(void) {
                 ctx->expAcquired[i] = 0;
                 ctx->nextLevelExp[i] = 0;
                 ctx->expStep[i] = 0;
-                ctx->currentExp[i] = evalEntityXpCurve(i, level);
+                ctx->currentExp[i] = CalculatePartyMemberNextLevelExp(i, level);
             } else {
-                prev = evalEntityXpCurve(i, level - 1);
-                next = evalEntityXpCurve(i, level);
+                prev = CalculatePartyMemberNextLevelExp(i, level - 1);
+                next = CalculatePartyMemberNextLevelExp(i, level);
                 ctx->expAcquired[i] = g_partyData.unk574[i] + g_partyData.unk57A[i];
                 ctx->nextLevelExp[i] = g_partyData.chars[i].expToNextLevel;
                 if (ctx->expAcquired[i] == 0) {
@@ -316,7 +315,7 @@ void startBattleResults(void) {
         ctx->gfLearned[i] = 0xFF;
         if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
             exp = g_partyData.unk580[i] + g_partyData.unk5A0[i];
-            if (func_8002274C(i, 0) != func_8002274C(i, exp)) {
+            if (AddGfExp(i, 0) != AddGfExp(i, exp)) {
                 ctx->gfLevelUp |= 1 << i;
                 ctx->gfWindows |= 1 << i;
             }

@@ -6,7 +6,7 @@
 #include "ui/display.h"
 #include "battle_results/result.h"
 #include "game.h"
-#include "gf_curve.h"
+#include "character_stats.h"
 #include "numstr.h"
 #include "snd_init.h"
 #include "snd_sfx.h"
@@ -139,7 +139,7 @@ void formatMessage(u8 *msg, u8 *dst, s32 reward, s32 arg3, s32 ability, s32 numb
  *
  * For each row with a name, moves @c expStep of @c expAcquired into
  * @c currentExp; when no more than a step is left, moves all of it and clears
- * the step. A row whose current EXP reaches evalEntityXpCurve for its
+ * the step. A row whose current EXP reaches CalculatePartyMemberNextLevelExp for its
  * @c level levels up, with the "LEVEL UP!" popup (@c levelUpTimer = 0x20), up
  * to level 100. @c nextLevelExp is then the EXP still needed for the next
  * level; at level 100 the current EXP is held at level 99's curve value and
@@ -163,19 +163,19 @@ static void stepExpRows(void) {
             }
             ctx->currentExp[i] += exp;
             ctx->expAcquired[i] -= exp;
-            next = evalEntityXpCurve(i, ctx->level[i]);
+            next = CalculatePartyMemberNextLevelExp(i, ctx->level[i]);
             if (ctx->currentExp[i] >= next) {
                 if (ctx->level[i] < 100) {
                     levelUp = 1;
                     ctx->level[i]++;
                     ctx->levelUpTimer[i] = 0x20;
-                    next = evalEntityXpCurve(i, ctx->level[i]);
+                    next = CalculatePartyMemberNextLevelExp(i, ctx->level[i]);
                 }
             }
             if (ctx->level[i] < 100) {
                 ctx->nextLevelExp[i] = next - ctx->currentExp[i];
             } else {
-                ctx->currentExp[i] = evalEntityXpCurve(i, 99);
+                ctx->currentExp[i] = CalculatePartyMemberNextLevelExp(i, 99);
                 ctx->nextLevelExp[i] = 0;
                 ctx->expAcquired[i] = 0;
             }
@@ -193,7 +193,7 @@ static void stepExpRows(void) {
  * Sets each named row's step (@c expStep) to all the EXP still to add and runs
  * one count-up step (stepExpRows), so level-ups and their popups come out as
  * if counted. Then adds the row's battle EXP (@c unk574 + @c unk57A of
- * g_partyData) to the party member (func_8002257C) and takes the row's level,
+ * g_partyData) to the party member (AddPartyMemberExp) and takes the row's level,
  * current EXP and EXP to the next level from the result, capped at level 100
  * as in stepExpRows.
  * @note @c ch starts as NULL although every use sets it first: with a value
@@ -217,8 +217,8 @@ static void finishExpRows(void) {
     for (i = 0; i < 3; i++) {
         if (ctx->names[i] != NULL) {
             ch = &g_partyData.chars[i];
-            level = func_8002257C(i, g_partyData.unk574[i] + g_partyData.unk57A[i]);
-            next = evalEntityXpCurve(i, level);
+            level = AddPartyMemberExp(i, g_partyData.unk574[i] + g_partyData.unk57A[i]);
+            next = CalculatePartyMemberNextLevelExp(i, level);
             ctx->level[i] = level;
             exp = ch->currentExp;
             ctx->expAcquired[i] = 0;
@@ -226,7 +226,7 @@ static void finishExpRows(void) {
             ctx->nextLevelExp[i] = next - exp;
             ctx->currentExp[i] = exp;
             if (level == 100) {
-                ctx->currentExp[i] = evalEntityXpCurve(i, 99);
+                ctx->currentExp[i] = CalculatePartyMemberNextLevelExp(i, 99);
                 ctx->nextLevelExp[i] = 0;
                 ctx->expAcquired[i] = 0;
                 ctx->expStep[i] = 0;

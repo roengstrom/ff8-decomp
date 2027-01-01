@@ -15,7 +15,6 @@ void DecrementItem(s32 itemId);
 s32 AddItemToInventory(s32 itemId, s32 amount);
 s32 GetMagicInventoryStatus(s32 charId, s32 magicId);
 s32 GiveCharacterMagic(CharacterId charId, MagicId magicId);
-void AddPartyMemberMaxHpBonus(s32 partySlot, s32 amount);
 s32 IsMagicJunctioned(s32 partySlot, s32 magicId);
 
 u8 *GetBattleCommandName(s32 id);

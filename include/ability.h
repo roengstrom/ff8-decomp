@@ -168,7 +168,4 @@ enum CharacterAbilityFlag {
     CHAR_ABILITY_RIBBON = 0x80000
 };
 
-/** @brief Give @p amount AP to GF @p gfIdx's learning ability; returns it once its AP is full, else 0. */
-s32 AddAbilityExp(s32 gfIdx, s32 amount);
-
 #endif /* ABILITY_H */
