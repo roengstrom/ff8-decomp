@@ -131,18 +131,38 @@ typedef struct {
     /* 0x25 */ u8 pad25[3];
 } SlotEntry; /* 0x28 = 40 bytes */
 
+#define LOOKUP_TARGET_BUFFER_COUNT 2
+
+typedef struct {
+    /* 0x00 */ u8 pad00[48];
+    /* 0x30 */ s32 unk30;
+    /* 0x34 */ s32 unk34;
+    /* 0x38 */ s32 unk38;
+    /* 0x3C */ s32 unk3C;
+} D_800DDB00_unk00;
+
+typedef struct {
+    /* 0x00 */ u8 pad00[12];
+    /* 0x0C */ SVECTOR unk0C;
+    /* 0x14 */ u8 pad14[44];
+} D_800DDB00_unk04;
+
 /**
  * @brief Lookup target reached via D_800DDB00[SlotEntry.lookupIdx].
- *
- * Only the @c field52 u16 is known so far.
  */
 typedef struct {
-    /* 0x00 */ u8 pad00[0xC];
+    /* 0x00 */ D_800DDB00_unk00 *unk00;
+    /* 0x04 */ D_800DDB00_unk04 *unk04;
+    /* 0x08 */ u8 pad08[4];
     /* 0x0C */ u16 unk0C;
-    /* 0x0F */ u8 pad0F[0x44];
+    /* 0x0E */ u8 pad0F[0x44];
     /* 0x52 */ u16 field52;
-    /* 0x54 */ u8 pad54[0xC];
+    /* 0x54 */ u8 pad54[4];
+    /* 0x58 */ void *unk58[LOOKUP_TARGET_BUFFER_COUNT];
     /* 0x60 */ s8 unk60;
+    /* 0x61 */ u8 pad61[15];
+    /* 0x70 */ u8 unk70;
+    /* 0x71 */ u8 unk71;
 } LookupTarget;
 
 /**

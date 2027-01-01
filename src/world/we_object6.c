@@ -1829,7 +1829,7 @@ void func_800B04CC(SVECTOR *unused1, MATRIX *m, WorldObjList *worldObjList, s32 
                             func_800C0084(lookup, &se1->unk1C, 0);
                         }
                         func_800C0154(lookup, &vec1, 0);
-                        func_800C239C(lookup, 16, &D_800DB0DC, 0);
+                        func_800C239C(lookup, UNK_800C239C_16, &D_800DB0DC, 0);
                         if (vehicleId >= 10
                             && vehicleId != 128
                             && (vehicleId - 32) >= 9
