@@ -8,9 +8,9 @@
 extern u8 *D_800C96C8;
 extern u8 D_800DCAB8;
 
-extern s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs);
+extern s32 func_800B310C(SVECTOR *vec, s16 arg1, WorldObjectInstance *slot, SVECTOR *vecs);
 extern s32 func_800B33D8(SVECTOR *vec, s16 arg1, TrackEntry *te, SVECTOR *vecs);
-extern s32 func_800B368C(SVECTOR *vecs, SlotEntry *slot, s16 arg2);
+extern s32 func_800B368C(SVECTOR *vecs, WorldObjectInstance *slot, s16 arg2);
 extern void func_800B3868(ActorRecord *obj);
 extern s32 func_800B3AB8(ActorRecord *ar, s32 arg1);
 extern s32 func_800B3ED0(SVECTOR *vecs1, SVECTOR *vecs2);
@@ -20,7 +20,7 @@ extern void func_800B4AA0(void);
 extern void func_800B56A0(void);
 extern void func_800B5C60(KeyframeNode *node, s16 count, MATRIX *outMat, SVECTOR *outAngles,
                           SVECTOR *outVec, WorldXform *xform, ActorRecord *recs);
-extern void func_800B6968(u32 vehicleId, SlotEntry *se);
+extern void func_800B6968(u32 vehicleId, WorldObjectInstance *se);
 extern void func_800B7240(s32 idx);
 extern void func_800B7530(ActorRecord *rec);
 extern void func_800B73A4(ActorRecord *rec);

@@ -1891,7 +1891,7 @@ s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 
  *
  * @param vehicleId Dispatch code; selects the scene for the spread and the bias.
  * @param pos Slot whose @c position anchors the fan.
- * @param angles Slot heading; only @c vy is read, as an unsigned angle.
+ * @param rot Slot heading; only @c vy is read, as an unsigned angle.
  * @param flag   Passed through to @c func_800B21EC.
  * @return @c func_800B21EC's result — negative when the fan was rejected.
  *
@@ -1903,7 +1903,7 @@ s32 func_800A2D50(s32 vehicleId, s16 angZ, SVECTOR *angles, VECTOR *hitPos, s32 
  *       registers live across these three calls. Both idioms are the ones
  *       @c func_800A2D50 uses for the same fan-building sequence.
  */
-s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *angles, s32 flag) {
+s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *rot, s32 flag) {
     WorldSpriteRec rec;
     SVECTOR ang;
     SVECTOR yang;
@@ -1923,7 +1923,7 @@ s32 func_800A358C(s32 vehicleId, VECTOR *pos, SVECTOR *angles, s32 flag) {
     memset(&ang, 0, sizeof(ang));
     memset(&yang, 0, sizeof(yang));
     modelId = ConvertVehicleIdToModelId(vehicleId);
-    angBase = angles->vy;
+    angBase = rot->vy;
     base = rec.sprite;
     pang = &ang;
     RotMatrix(&yang, &m);

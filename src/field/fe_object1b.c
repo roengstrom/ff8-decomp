@@ -134,13 +134,13 @@ void func_800A63AC(FieldFrameBuf *arg0, FieldView *arg1, s32 arg2) {
     s32 untexturedQuadBytes;
 
     for (i = 0; i < g_fieldActorCount; i++) {
-        if (D_800D9630[i]->modelSlot.modelId != NO_MODEL) {
+        if (D_800D9630[i]->model != NO_MODEL) {
             func_800AA5F8(i);
         }
     }
 
     for (i = 0; i < g_fieldActorCount; i++) {
-        if (D_800D9630[i]->modelSlot.modelId != NO_MODEL) {
+        if (D_800D9630[i]->model != NO_MODEL) {
             if (D_800D9630[i]->renderFlags & ENTITY_RENDER_FLAG_10) {
                 D_800D9630[i]->renderFlags &= ~ENTITY_RENDER_FLAG_10;
                 D_800D9630[i]->renderFlags |= ENTITY_RENDER_FLAG_8;
@@ -152,21 +152,21 @@ void func_800A63AC(FieldFrameBuf *arg0, FieldView *arg1, s32 arg2) {
                 primIndex = 0;
                 triangleIndex = 0;
                 quadIndex = 0;
-                untexturedTriangleBytes = D_800D9630[i]->modelSlot.model->unk30 * sizeof(POLY_G3);
-                untexturedQuadBytes = D_800D9630[i]->modelSlot.model->unk34 * sizeof(POLY_G4);
+                untexturedTriangleBytes = D_800D9630[i]->model->g3Count * sizeof(POLY_G3);
+                untexturedQuadBytes = D_800D9630[i]->model->g4Count * sizeof(POLY_G4);
                 trianglePrims = (POLY_FT3 *)((u8 *)currentPrims + untexturedTriangleBytes + untexturedQuadBytes);
                 otherTrianglePrims = (POLY_FT3 *)((u8 *)otherPrims + untexturedTriangleBytes + untexturedQuadBytes);
-                for (groupIndex = 0; groupIndex < D_800D9630[i]->modelSlot.model->drawGroupCount; groupIndex++) {
-                    for (j = 0; j < D_800D9630[i]->modelSlot.model->drawGroups[groupIndex].triangleCount; j++) {
+                for (groupIndex = 0; groupIndex < D_800D9630[i]->model->drawGroupCount; groupIndex++) {
+                    for (j = 0; j < D_800D9630[i]->model->drawGroups[groupIndex].triangleCount; j++) {
                         if (D_800D9630[i]->primOrderIndices[primIndex] != 0) {
                             otherTrianglePrims[triangleIndex] = trianglePrims[triangleIndex];
                         }
                         triangleIndex++;
                         primIndex++;
                     }
-                    quadPrims = (POLY_FT4 *)(trianglePrims + D_800D9630[i]->modelSlot.model->triangleCount);
-                    otherQuadPrims = (POLY_FT4 *)(otherTrianglePrims + D_800D9630[i]->modelSlot.model->triangleCount);
-                    for (j = 0; j < D_800D9630[i]->modelSlot.model->drawGroups[groupIndex].quadCount; j++) {
+                    quadPrims = (POLY_FT4 *)(trianglePrims + D_800D9630[i]->model->triangleCount);
+                    otherQuadPrims = (POLY_FT4 *)(otherTrianglePrims + D_800D9630[i]->model->triangleCount);
+                    for (j = 0; j < D_800D9630[i]->model->drawGroups[groupIndex].quadCount; j++) {
                         if (D_800D9630[i]->primOrderIndices[primIndex] != 0) {
                             otherQuadPrims[quadIndex] = quadPrims[quadIndex];
                         }
@@ -190,13 +190,13 @@ void func_800A63AC(FieldFrameBuf *arg0, FieldView *arg1, s32 arg2) {
     func_800ACBD4(&arg0->ot[1], arg1);
 
     for (i = 0; i < g_fieldActorCount; i++) {
-        if (D_800D9630[i]->modelSlot.modelId != NO_MODEL && (D_800D9630[i]->renderFlags & ENTITY_RENDER_FLAG_8)) {
+        if (D_800D9630[i]->model != NO_MODEL && (D_800D9630[i]->renderFlags & ENTITY_RENDER_FLAG_8)) {
             primIndex = 0;
             triangleIndex = 0;
             quadIndex = 0;
-            trianglePrims = (POLY_FT3 *)((POLY_G4 *)(D_800D9630[i]->prims + D_800D9630[i]->modelSlot.model->unk30) + D_800D9630[i]->modelSlot.model->unk34);
-            for (groupIndex = 0; groupIndex < D_800D9630[i]->modelSlot.model->drawGroupCount; groupIndex++) {
-                for (j = 0; j < D_800D9630[i]->modelSlot.model->drawGroups[groupIndex].triangleCount; j++) {
+            trianglePrims = (POLY_FT3 *)((POLY_G4 *)(D_800D9630[i]->prims + D_800D9630[i]->model->g3Count) + D_800D9630[i]->model->g4Count);
+            for (groupIndex = 0; groupIndex < D_800D9630[i]->model->drawGroupCount; groupIndex++) {
+                for (j = 0; j < D_800D9630[i]->model->drawGroups[groupIndex].triangleCount; j++) {
                     if (D_800D9630[i]->primOrderIndices[primIndex] != 0) {
                         setaddr(&trianglePrims[triangleIndex], getaddr(&arg0->ot[D_800D9630[i]->primOrderIndices[primIndex]]));
                         setaddr(&arg0->ot[D_800D9630[i]->primOrderIndices[primIndex]], &trianglePrims[triangleIndex]);
@@ -204,8 +204,8 @@ void func_800A63AC(FieldFrameBuf *arg0, FieldView *arg1, s32 arg2) {
                     primIndex++;
                     triangleIndex++;
                 }
-                quadPrims = (POLY_FT4 *)(trianglePrims + D_800D9630[i]->modelSlot.model->triangleCount);
-                for (j = 0; j < D_800D9630[i]->modelSlot.model->drawGroups[groupIndex].quadCount; j++) {
+                quadPrims = (POLY_FT4 *)(trianglePrims + D_800D9630[i]->model->triangleCount);
+                for (j = 0; j < D_800D9630[i]->model->drawGroups[groupIndex].quadCount; j++) {
                     if (D_800D9630[i]->primOrderIndices[primIndex] != 0) {
                         setaddr(&quadPrims[quadIndex], getaddr(&arg0->ot[D_800D9630[i]->primOrderIndices[primIndex]]));
                         setaddr(&arg0->ot[D_800D9630[i]->primOrderIndices[primIndex]], &quadPrims[quadIndex]);
@@ -237,21 +237,21 @@ void func_800A6A80(s32 arg0, s32 arg1, ModelInstance **arg2) {
     firstTriangleIndex = 0;
     firstQuadIndex = 0;
     primIndex = 0;
-    for (i = 0; i < (*arg2)->modelSlot.model->drawGroupCount; i++) {
+    for (i = 0; i < (*arg2)->model->drawGroupCount; i++) {
         groupVertexIndex = 0;
-        for (skinObjectIndex = (*arg2)->modelSlot.model->drawGroups[i].firstSkinObjectIndex; skinObjectIndex < (*arg2)->modelSlot.model->drawGroups[i].firstSkinObjectIndex + (*arg2)->modelSlot.model->drawGroups[i].skinObjectCount; skinObjectIndex++) {
-            if ((*arg2)->modelSlot.model->drawGroups[i].unk8.pad & MCH_DRAW_GROUP_FLAG_1) {
+        for (skinObjectIndex = (*arg2)->model->drawGroups[i].firstSkinObjectIndex; skinObjectIndex < (*arg2)->model->drawGroups[i].firstSkinObjectIndex + (*arg2)->model->drawGroups[i].skinObjectCount; skinObjectIndex++) {
+            if ((*arg2)->model->drawGroups[i].unk8.pad & MCH_DRAW_GROUP_FLAG_1) {
                 m.t[0] = 0;
                 m.t[1] = 0;
                 m.t[2] = 0;
-                SetRotMatrix(&(*arg2)->bones[(*arg2)->modelSlot.model->skinObjects[skinObjectIndex].boneId].transform);
+                SetRotMatrix(&(*arg2)->bones[(*arg2)->model->skinObjects[skinObjectIndex].boneId].transform);
                 SetTransMatrix(&m);
-                group = &(*arg2)->modelSlot.model->drawGroups[i];
+                group = &(*arg2)->model->drawGroups[i];
                 groupMoveStep.vx = (group->unk4 * (group->unk18.vx - group->unk8.vx)) / group->unk18.pad;
                 groupMoveStep.vy = (group->unk4 * (group->unk18.vy - group->unk8.vy)) / group->unk18.pad;
                 groupMoveStep.vz = (group->unk4 * (group->unk18.vz - group->unk8.vz)) / group->unk18.pad;
                 RotTrans(&groupMoveStep, &rotatedOffset, &D_800DD6C8);
-                m = (*arg2)->bones[(*arg2)->modelSlot.model->skinObjects[skinObjectIndex].boneId].transform;
+                m = (*arg2)->bones[(*arg2)->model->skinObjects[skinObjectIndex].boneId].transform;
                 m.t[0] += rotatedOffset.vx;
                 m.t[1] += rotatedOffset.vy;
                 m.t[2] += rotatedOffset.vz;
@@ -264,45 +264,45 @@ void func_800A6A80(s32 arg0, s32 arg1, ModelInstance **arg2) {
                 if (group->unk18.pad < ++group->unk4) {
                     group->unk8.pad = (group->unk8.pad ^ MCH_DRAW_GROUP_FLAG_1) | MCH_DRAW_GROUP_FLAG_4;
                 } else {
-                    (*arg2)->cachedAnimationStart = (SVECTOR *)-1;
+                    (*arg2)->cachedAnimationStart = NO_ANIMATION_START;
                 }
-            } else if ((*arg2)->modelSlot.model->drawGroups[i].unk8.pad & MCH_DRAW_GROUP_FLAG_4) {
+            } else if ((*arg2)->model->drawGroups[i].unk8.pad & MCH_DRAW_GROUP_FLAG_4) {
                 m.t[0] = 0;
                 m.t[1] = 0;
                 m.t[2] = 0;
-                SetRotMatrix(&(*arg2)->bones[(*arg2)->modelSlot.model->skinObjects[skinObjectIndex].boneId].transform);
+                SetRotMatrix(&(*arg2)->bones[(*arg2)->model->skinObjects[skinObjectIndex].boneId].transform);
                 SetTransMatrix(&m);
-                group = &(*arg2)->modelSlot.model->drawGroups[i];
+                group = &(*arg2)->model->drawGroups[i];
                 RotTrans(&group->unk18, &rotatedOffset, &D_800DD6C8);
-                m = (*arg2)->bones[(*arg2)->modelSlot.model->skinObjects[skinObjectIndex].boneId].transform;
+                m = (*arg2)->bones[(*arg2)->model->skinObjects[skinObjectIndex].boneId].transform;
                 m.t[0] += rotatedOffset.vx;
                 m.t[1] += rotatedOffset.vy;
                 m.t[2] += rotatedOffset.vz;
                 SetRotMatrix(&m);
                 SetTransMatrix(&m);
             } else {
-                SetRotMatrix(&(*arg2)->bones[(*arg2)->modelSlot.model->skinObjects[skinObjectIndex].boneId].transform);
-                SetTransMatrix(&(*arg2)->bones[(*arg2)->modelSlot.model->skinObjects[skinObjectIndex].boneId].transform);
+                SetRotMatrix(&(*arg2)->bones[(*arg2)->model->skinObjects[skinObjectIndex].boneId].transform);
+                SetTransMatrix(&(*arg2)->bones[(*arg2)->model->skinObjects[skinObjectIndex].boneId].transform);
             }
             inst = *arg2;
-            model = inst->modelSlot.model;
+            model = inst->model;
             firstVertexIndex = model->skinObjects[skinObjectIndex].firstVertexIndex;
             if (!(inst->renderFlags & RENDER_FLAG_EXTRA_BONE_HIDDEN) || model->skinObjects[skinObjectIndex].boneId != inst->extraBone + 1) {
                 func_800AD048(&model->vertices[firstVertexIndex], &D_800D96B0[groupVertexIndex], &D_800D6720[groupVertexIndex], model->skinObjects[skinObjectIndex].vertexCount);
             } else {
-                for (j = 0; j < (*arg2)->modelSlot.model->skinObjects[skinObjectIndex].vertexCount; j++) {
+                for (j = 0; j < (*arg2)->model->skinObjects[skinObjectIndex].vertexCount; j++) {
                     D_800D96B0[groupVertexIndex + j] = 0;
                     D_800D6720[groupVertexIndex + j] = 0;
                 }
             }
-            groupVertexIndex += (*arg2)->modelSlot.model->skinObjects[skinObjectIndex].vertexCount;
+            groupVertexIndex += (*arg2)->model->skinObjects[skinObjectIndex].vertexCount;
         }
-        func_800AD0E8((POLY_FT3 *)((POLY_G4 *)((*arg2)->prims + (*arg2)->modelSlot.model->unk30) + (*arg2)->modelSlot.model->unk34) + firstTriangleIndex, &(*arg2)->modelSlot.model->triangles[firstTriangleIndex], &(*arg2)->primOrderIndices[primIndex], (*arg2)->modelSlot.model->drawGroups[i].triangleCount);
-        firstTriangleIndex += (*arg2)->modelSlot.model->drawGroups[i].triangleCount;
-        primIndex += (*arg2)->modelSlot.model->drawGroups[i].triangleCount;
-        func_800AD300((POLY_FT4 *)((POLY_FT3 *)((POLY_G4 *)((*arg2)->prims + (*arg2)->modelSlot.model->unk30) + (*arg2)->modelSlot.model->unk34) + (*arg2)->modelSlot.model->triangleCount) + firstQuadIndex, &(*arg2)->modelSlot.model->quads[firstQuadIndex], &(*arg2)->primOrderIndices[primIndex], (*arg2)->modelSlot.model->drawGroups[i].quadCount);
-        firstQuadIndex += (*arg2)->modelSlot.model->drawGroups[i].quadCount;
-        primIndex += (*arg2)->modelSlot.model->drawGroups[i].quadCount;
+        func_800AD0E8((POLY_FT3 *)((POLY_G4 *)((*arg2)->prims + (*arg2)->model->g3Count) + (*arg2)->model->g4Count) + firstTriangleIndex, &(*arg2)->model->triangles[firstTriangleIndex], &(*arg2)->primOrderIndices[primIndex], (*arg2)->model->drawGroups[i].triangleCount);
+        firstTriangleIndex += (*arg2)->model->drawGroups[i].triangleCount;
+        primIndex += (*arg2)->model->drawGroups[i].triangleCount;
+        func_800AD300((POLY_FT4 *)((POLY_FT3 *)((POLY_G4 *)((*arg2)->prims + (*arg2)->model->g3Count) + (*arg2)->model->g4Count) + (*arg2)->model->triangleCount) + firstQuadIndex, &(*arg2)->model->quads[firstQuadIndex], &(*arg2)->primOrderIndices[primIndex], (*arg2)->model->drawGroups[i].quadCount);
+        firstQuadIndex += (*arg2)->model->drawGroups[i].quadCount;
+        primIndex += (*arg2)->model->drawGroups[i].quadCount;
     }
 }
 
@@ -367,19 +367,19 @@ void func_800A7224(s32 idx, u16 *vals, s32 mode) {
         *(RenderSlotVec4 *)&D_800D9630[idx]->unk10 = *(RenderSlotVec4 *)vals;
         break;
     case 1:
-        D_800D9630[idx]->unk10 += vals[0];
-        D_800D9630[idx]->unk12 += vals[1];
-        D_800D9630[idx]->unk14 += vals[2];
+        D_800D9630[idx]->unk10.vx += vals[0];
+        D_800D9630[idx]->unk10.vy += vals[1];
+        D_800D9630[idx]->unk10.vz += vals[2];
         break;
     }
 
     slot = D_800D9630[idx];
     if ((*(u32 *)&slot->field84 != *(u32 *)&slot->unk10) |
-        (slot->field88 != (s16)slot->unk14)) {
+        (slot->field88 != slot->unk10.vz)) {
         slot->renderFlags &= 0xE7;
-        D_800D9630[idx]->field84 = D_800D9630[idx]->unk10;
-        D_800D9630[idx]->field86 = D_800D9630[idx]->unk12;
-        D_800D9630[idx]->field88 = D_800D9630[idx]->unk14;
+        D_800D9630[idx]->field84 = D_800D9630[idx]->unk10.vx;
+        D_800D9630[idx]->field86 = D_800D9630[idx]->unk10.vy;
+        D_800D9630[idx]->field88 = D_800D9630[idx]->unk10.vz;
     }
 }
 
@@ -408,19 +408,19 @@ void func_800A736C(s32 idx, u16 *vals, s32 mode) {
         *(RenderSlotVec4 *)&D_800D9630[idx]->unk18 = *(RenderSlotVec4 *)vals;
         break;
     case 1:
-        D_800D9630[idx]->unk18 += vals[0];
-        D_800D9630[idx]->unk1A += vals[1];
-        D_800D9630[idx]->unk1C += vals[2];
+        D_800D9630[idx]->unk18.vx += vals[0];
+        D_800D9630[idx]->unk18.vy += vals[1];
+        D_800D9630[idx]->unk18.vz += vals[2];
         break;
     }
 
     slot = D_800D9630[idx];
     if ((*(u32 *)&slot->field8C != *(u32 *)&slot->unk18) |
-        (slot->field90 != (s16)slot->unk1C)) {
+        (slot->field90 != slot->unk18.vz)) {
         slot->renderFlags &= 0xE7;
-        D_800D9630[idx]->field8C = D_800D9630[idx]->unk18;
-        D_800D9630[idx]->field8E = D_800D9630[idx]->unk1A;
-        D_800D9630[idx]->field90 = D_800D9630[idx]->unk1C;
+        D_800D9630[idx]->field8C = D_800D9630[idx]->unk18.vx;
+        D_800D9630[idx]->field8E = D_800D9630[idx]->unk18.vy;
+        D_800D9630[idx]->field90 = D_800D9630[idx]->unk18.vz;
     }
 }
 
@@ -439,18 +439,18 @@ void func_800A736C(s32 idx, u16 *vals, s32 mode) {
  * @param vals  Transform values to store (mode 0) or accumulate (mode 1).
  * @param mode  Selects overwrite (0), accumulate (1), or no-op.
  */
-void func_800A74B4(s32 idx, EntityRenderXform *vals, s32 mode) {
+void func_800A74B4(s32 idx, VECTOR *vals, s32 mode) {
     ModelInstance *slot;
 
     switch (mode) {
     case 0:
         slot = D_800D9630[idx];
-        slot->xform = *vals;
+        slot->unk20 = *vals;
         break;
     case 1:
-        D_800D9630[idx]->xform.field20 += vals->field20;
-        D_800D9630[idx]->xform.field24 += vals->field24;
-        D_800D9630[idx]->xform.field28 += vals->field28;
+        D_800D9630[idx]->unk20.vx += vals->vx;
+        D_800D9630[idx]->unk20.vy += vals->vy;
+        D_800D9630[idx]->unk20.vz += vals->vz;
         break;
     }
 }
@@ -509,8 +509,8 @@ void *func_800A7564(MchModelHeader *arg0, s32 arg1, s32 arg2, s32 arg3) {
         skinCountPtr = &D_800D6620[arg3]->skinObjectCount;
         *skinCountPtr = D_800D60A0->skinObjectCount;
         D_800D6620[arg3]->boneCount = D_800D60A0->boneCount;
-        D_800D6620[arg3]->unk30 = D_800D60A0->untexturedTriangleCount;
-        D_800D6620[arg3]->unk34 = D_800D60A0->untexturedQuadCount;
+        D_800D6620[arg3]->g3Count = D_800D60A0->untexturedTriangleCount;
+        D_800D6620[arg3]->g4Count = D_800D60A0->untexturedQuadCount;
         D_800D6620[arg3]->triangleCount = D_800D60A0->texturedTriangleCount;
         D_800D6620[arg3]->quadCount = D_800D60A0->texturedQuadCount;
         faceCount = D_800D60A0->faceCount;
@@ -524,8 +524,8 @@ void *func_800A7564(MchModelHeader *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         D_800D6620[modelIndex]->boneTemplate = (MchBone *)(D_800D6620[modelIndex] + 1);
         D_800D6620[modelIndex]->unk04 = (ModelUnk04 *)(D_800D6620[modelIndex]->boneTemplate + D_800D60A0->boneCount + 1);
-        D_800D6620[modelIndex]->unk08 = (ModelUnk08 *)(D_800D6620[modelIndex]->unk04 + D_800D6620[modelIndex]->unk30);
-        D_800D6620[modelIndex]->triangles = (ModelTriangle *)(D_800D6620[modelIndex]->unk08 + D_800D6620[modelIndex]->unk34);
+        D_800D6620[modelIndex]->unk08 = (ModelUnk08 *)(D_800D6620[modelIndex]->unk04 + D_800D6620[modelIndex]->g3Count);
+        D_800D6620[modelIndex]->triangles = (ModelTriangle *)(D_800D6620[modelIndex]->unk08 + D_800D6620[modelIndex]->g4Count);
         D_800D6620[modelIndex]->quads = (ModelQuad *)(D_800D6620[modelIndex]->triangles + D_800D6620[modelIndex]->triangleCount);
         D_800D6620[modelIndex]->textureAnimation = (MchTextureAnimation *)(D_800D6620[modelIndex]->quads + D_800D6620[modelIndex]->quadCount);
         D_800D6620[modelIndex]->vertices = (SVECTOR *)((u8 *)D_800D6620[modelIndex]->textureAnimation + (D_800D60A0->textureAnimationSectionSize << 3));
@@ -660,7 +660,7 @@ POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
         return NULL;
     }
     D_800D9630[arg0] = arg2;
-    arg2->modelSlot.model = D_800D6620[arg1];
+    arg2->model = D_800D6620[arg1];
     D_800D9630[arg0]->renderFlags = 0;
     D_800D9630[arg0]->animFlags = 0;
     D_800D9630[arg0]->unk61 = 0x11;
@@ -668,11 +668,11 @@ POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
     D_800D9630[arg0]->headBone = D_800D6620[arg1]->headBone;
     D_800D9630[arg0]->bodyBone = D_800D6620[arg1]->bodyBone;
     D_800D9630[arg0]->extraBone = D_800D6620[arg1]->extraBone;
-    D_800D9630[arg0]->cachedAnimationStart = (SVECTOR *)-1;
+    D_800D9630[arg0]->cachedAnimationStart = NO_ANIMATION_START;
     D_800D9630[arg0]->cachedPhase = 0xFFFF;
     D_800D9630[arg0]->animationIndex = 0;
     D_800D9630[arg0]->bones = (MchBone *)&D_800D9630[arg0]->subBuffer;
-    FastMemCpy((u8 *)D_800D9630[arg0]->bones, (u8 *)D_800D9630[arg0]->modelSlot.model->boneTemplate, D_800D9630[arg0]->modelSlot.model->boneCount * sizeof(MchBone) + sizeof(MchBone));
+    FastMemCpy((u8 *)D_800D9630[arg0]->bones, (u8 *)D_800D9630[arg0]->model->boneTemplate, D_800D9630[arg0]->model->boneCount * sizeof(MchBone) + sizeof(MchBone));
     D_800D9630[arg0]->animationCount = D_800D6620[arg1]->animationCount;
     D_800D9630[arg0]->animationTable = D_800D6620[arg1]->animationTable;
     D_800D9630[arg0]->animationStart = D_800D6620[arg1]->animations;
@@ -682,13 +682,13 @@ POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
     D_800D9630[arg0]->bones->boneVector.vx = 0;
     D_800D9630[arg0]->bones->boneVector.vy = 0;
     D_800D9630[arg0]->bones->boneVector.vz = 0;
-    primCursor = (u16 *)&D_800D9630[arg0]->bones[D_800D9630[arg0]->modelSlot.model->boneCount + 2];
+    primCursor = (u16 *)&D_800D9630[arg0]->bones[D_800D9630[arg0]->model->boneCount + 2];
     D_800D9630[arg0]->primOrderIndices = primCursor;
-    for (j = 0; j < D_800D6620[arg1]->unk30 + D_800D6620[arg1]->unk34 + D_800D6620[arg1]->triangleCount + D_800D6620[arg1]->quadCount; j++) {
+    for (j = 0; j < D_800D6620[arg1]->g3Count + D_800D6620[arg1]->g4Count + D_800D6620[arg1]->triangleCount + D_800D6620[arg1]->quadCount; j++) {
         D_800D9630[arg0]->primOrderIndices[0] = 0;
         D_800D9630[arg0]->primOrderIndices[j] = 0;
     }
-    primCursor += D_800D6620[arg1]->unk30 + D_800D6620[arg1]->unk34 + D_800D6620[arg1]->triangleCount + D_800D6620[arg1]->quadCount;
+    primCursor += D_800D6620[arg1]->g3Count + D_800D6620[arg1]->g4Count + D_800D6620[arg1]->triangleCount + D_800D6620[arg1]->quadCount;
     misalign = (u32)primCursor & 3;
     if (misalign != 0) {
         primCursor = (u16 *)((u8 *)primCursor + (4 - misalign));
@@ -703,7 +703,7 @@ POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
         D_800D9630[arg0]->primBuffers[i] = (POLY_G3 *)ft4;
         D_800D5EE0[i] = (POLY_G3 *)ft4;
         g3 = (POLY_G3 *)ft4;
-        for (j = 0; j < D_800D6620[arg1]->unk30; j++) {
+        for (j = 0; j < D_800D6620[arg1]->g3Count; j++) {
             func_8004D684(g3);
             g3->r0 = D_800D6620[arg1]->unk04[j].unkC.r;
             g3->g0 = D_800D6620[arg1]->unk04[j].unkC.g;
@@ -718,7 +718,7 @@ POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
         }
         g4 = (POLY_G4 *)g3;
         D_800D5EE8[i] = g4;
-        for (j = 0; j < D_800D6620[arg1]->unk34; j++) {
+        for (j = 0; j < D_800D6620[arg1]->g4Count; j++) {
             func_8004D6C4(g4);
             g4->r0 = D_800D6620[arg1]->unk08[j].unk10.r;
             g4->g0 = D_800D6620[arg1]->unk08[j].unk10.g;
@@ -771,15 +771,15 @@ POLY_FT4 *func_800A81AC(s32 arg0, s32 arg1, ModelInstance *arg2) {
             ft4++;
         }
     }
-    D_800D9630[arg0]->unk10 = 0;
-    D_800D9630[arg0]->unk12 = 0x190;
-    D_800D9630[arg0]->unk14 = 0;
-    D_800D9630[arg0]->unk18 = 0;
-    D_800D9630[arg0]->unk1A = 0;
-    D_800D9630[arg0]->unk1C = 0;
-    D_800D9630[arg0]->xform.field20 = 0x1000;
-    D_800D9630[arg0]->xform.field24 = 0x1000;
-    D_800D9630[arg0]->xform.field28 = 0x1000;
+    D_800D9630[arg0]->unk10.vx = 0;
+    D_800D9630[arg0]->unk10.vy = 0x190;
+    D_800D9630[arg0]->unk10.vz = 0;
+    D_800D9630[arg0]->unk18.vx = 0;
+    D_800D9630[arg0]->unk18.vy = 0;
+    D_800D9630[arg0]->unk18.vz = 0;
+    D_800D9630[arg0]->unk20.vx = ONE;
+    D_800D9630[arg0]->unk20.vy = ONE;
+    D_800D9630[arg0]->unk20.vz = ONE;
     D_800D9630[arg0]->unk50 = 0;
     D_800D9630[arg0]->animationPhase = 0;
     return ft4;
@@ -802,17 +802,17 @@ s32 *func_800A8CDC(s32 idx, s32 firstWord, ModelInstance *slot) {
         return NULL;
     }
     D_800D9630[idx] = slot;
-    slot->modelSlot.modelId = firstWord;
+    slot->model = firstWord;
     D_800D9630[idx]->renderFlags = 0;
-    D_800D9630[idx]->unk10 = 0;
-    D_800D9630[idx]->unk12 = 0x190;
-    D_800D9630[idx]->unk14 = 0;
-    D_800D9630[idx]->unk18 = 0;
-    D_800D9630[idx]->unk1A = 0;
-    D_800D9630[idx]->unk1C = 0;
-    D_800D9630[idx]->xform.field20 = 0x1000;
-    D_800D9630[idx]->xform.field24 = 0x1000;
-    D_800D9630[idx]->xform.field28 = 0x1000;
+    D_800D9630[idx]->unk10.vx = 0;
+    D_800D9630[idx]->unk10.vy = 0x190;
+    D_800D9630[idx]->unk10.vz = 0;
+    D_800D9630[idx]->unk18.vx = 0;
+    D_800D9630[idx]->unk18.vy = 0;
+    D_800D9630[idx]->unk18.vz = 0;
+    D_800D9630[idx]->unk20.vx = ONE;
+    D_800D9630[idx]->unk20.vy = ONE;
+    D_800D9630[idx]->unk20.vz = ONE;
     D_800D9630[idx]->unk50 = 0;
     D_800D9630[idx]->animationPhase = 0;
     D_800D9630[idx]->renderFlags = 0;
@@ -937,37 +937,37 @@ s32 func_800A9434(s32 arg0, s32 arg1, u32 arg2, s16 *arg3, s32 arg4) {
     POLY_FT4 *ft4;
     s32 unused[2];
 
-    if (D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk8.pad & (MCH_DRAW_GROUP_FLAG_1 | MCH_DRAW_GROUP_FLAG_2)) {
+    if (D_800D9630[arg0]->model->drawGroups[arg2].unk8.pad & (MCH_DRAW_GROUP_FLAG_1 | MCH_DRAW_GROUP_FLAG_2)) {
         return -1;
     }
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk8.pad = 0;
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.pad = arg4;
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk4 = 1;
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk8.vx = D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.vx;
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk8.vy = D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.vy;
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk8.vz = D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.vz;
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.vx += arg3[0];
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.vy += arg3[1];
-    D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk18.vz += arg3[2];
+    D_800D9630[arg0]->model->drawGroups[arg2].unk8.pad = 0;
+    D_800D9630[arg0]->model->drawGroups[arg2].unk18.pad = arg4;
+    D_800D9630[arg0]->model->drawGroups[arg2].unk4 = 1;
+    D_800D9630[arg0]->model->drawGroups[arg2].unk8.vx = D_800D9630[arg0]->model->drawGroups[arg2].unk18.vx;
+    D_800D9630[arg0]->model->drawGroups[arg2].unk8.vy = D_800D9630[arg0]->model->drawGroups[arg2].unk18.vy;
+    D_800D9630[arg0]->model->drawGroups[arg2].unk8.vz = D_800D9630[arg0]->model->drawGroups[arg2].unk18.vz;
+    D_800D9630[arg0]->model->drawGroups[arg2].unk18.vx += arg3[0];
+    D_800D9630[arg0]->model->drawGroups[arg2].unk18.vy += arg3[1];
+    D_800D9630[arg0]->model->drawGroups[arg2].unk18.vz += arg3[2];
     switch (arg1) {
     case 0x30:
-        D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].unk8.pad |= MCH_DRAW_GROUP_FLAG_1;
+        D_800D9630[arg0]->model->drawGroups[arg2].unk8.pad |= MCH_DRAW_GROUP_FLAG_1;
         func_800A97E4(arg0, 0x25, 0, 0);
         break;
     case 0x32:
         sumA = 0;
         sumB = 0;
         for (j = 0; j < arg2; j++) {
-            sumA += D_800D9630[arg0]->modelSlot.model->drawGroups[j].triangleCount;
-            sumB += D_800D9630[arg0]->modelSlot.model->drawGroups[j].quadCount;
+            sumA += D_800D9630[arg0]->model->drawGroups[j].triangleCount;
+            sumB += D_800D9630[arg0]->model->drawGroups[j].quadCount;
         }
         for (k = 0; k < 2; k++) {
-            ft3 = (POLY_FT3 *)((POLY_G4 *)(D_800D9630[arg0]->primBuffers[k] + D_800D9630[arg0]->modelSlot.model->unk30) + D_800D9630[arg0]->modelSlot.model->unk34);
-            for (j = 0; j < D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].triangleCount; j++) {
+            ft3 = (POLY_FT3 *)((POLY_G4 *)(D_800D9630[arg0]->primBuffers[k] + D_800D9630[arg0]->model->g3Count) + D_800D9630[arg0]->model->g4Count);
+            for (j = 0; j < D_800D9630[arg0]->model->drawGroups[arg2].triangleCount; j++) {
                 ft3[sumA + j].pad1 = arg4;
             }
-            ft4 = (POLY_FT4 *)((POLY_FT3 *)((POLY_G4 *)(D_800D9630[arg0]->primBuffers[k] + D_800D9630[arg0]->modelSlot.model->unk30) + D_800D9630[arg0]->modelSlot.model->unk34) + D_800D9630[arg0]->modelSlot.model->triangleCount);
-            for (j = 0; j < D_800D9630[arg0]->modelSlot.model->drawGroups[arg2].quadCount; j++) {
+            ft4 = (POLY_FT4 *)((POLY_FT3 *)((POLY_G4 *)(D_800D9630[arg0]->primBuffers[k] + D_800D9630[arg0]->model->g3Count) + D_800D9630[arg0]->model->g4Count) + D_800D9630[arg0]->model->triangleCount);
+            for (j = 0; j < D_800D9630[arg0]->model->drawGroups[arg2].quadCount; j++) {
                 ft4[sumB + j].pad1 = arg4;
             }
         }
@@ -986,16 +986,16 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
     POLY_FT3 *ft3;
     POLY_FT4 *ft4;
 
-    if (D_800D9630[spatialIdx]->modelSlot.modelId == NO_MODEL) {
+    if (D_800D9630[spatialIdx]->model == NO_MODEL) {
         return -1;
     }
     switch (cmd) {
     case 0x27:
-        if (!(D_800D9630[spatialIdx]->modelSlot.model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
+        if (!(D_800D9630[spatialIdx]->model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
             return 1;
         }
-        if ((s16)D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->unkA >= 0) {
-            D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->unkA = arg3;
+        if ((s16)D_800D9630[spatialIdx]->model->textureAnimation->unkA >= 0) {
+            D_800D9630[spatialIdx]->model->textureAnimation->unkA = arg3;
             if (arg2 != 0) {
                 D_800D9630[spatialIdx]->frameTimer = arg2;
                 D_800D9630[spatialIdx]->timerReload = arg2;
@@ -1004,39 +1004,39 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
                 D_800D9630[spatialIdx]->timerReload = rand() % 8 + 1;
             }
         } else {
-            D_800D9630[spatialIdx]->frameTimer = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->unkA;
-            D_800D9630[spatialIdx]->timerReload = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->unkA;
+            D_800D9630[spatialIdx]->frameTimer = D_800D9630[spatialIdx]->model->textureAnimation->unkA;
+            D_800D9630[spatialIdx]->timerReload = D_800D9630[spatialIdx]->model->textureAnimation->unkA;
         }
         D_800D9630[spatialIdx]->animFlags &= 0xF;
         D_800D9630[spatialIdx]->animFlags |= ENTITY_ANIM_FLAG_10;
-        D_800D9630[spatialIdx]->frameIdx = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCount;
+        D_800D9630[spatialIdx]->frameIdx = D_800D9630[spatialIdx]->model->textureAnimation->frameCount;
         break;
     case 0x2F:
-        if (!(D_800D9630[spatialIdx]->modelSlot.model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
+        if (!(D_800D9630[spatialIdx]->model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
             return 1;
         }
         D_800D9630[spatialIdx]->animFlags &= 0xF;
         D_800D9630[spatialIdx]->animFlags |= ENTITY_ANIM_FLAG_20;
-        rect.w = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->width;
-        rect.h = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->height;
-        rect.x = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCoords[0];
-        rect.y = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCoords[1];
-        MoveImage(&rect, D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->destX, D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->unk8);
+        rect.w = D_800D9630[spatialIdx]->model->textureAnimation->width;
+        rect.h = D_800D9630[spatialIdx]->model->textureAnimation->height;
+        rect.x = D_800D9630[spatialIdx]->model->textureAnimation->frameCoords[0];
+        rect.y = D_800D9630[spatialIdx]->model->textureAnimation->frameCoords[1];
+        MoveImage(&rect, D_800D9630[spatialIdx]->model->textureAnimation->destX, D_800D9630[spatialIdx]->model->textureAnimation->unk8);
         break;
     case 0x2E:
-        if (!(D_800D9630[spatialIdx]->modelSlot.model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
+        if (!(D_800D9630[spatialIdx]->model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
             return 1;
         }
         D_800D9630[spatialIdx]->animFlags &= 0xF;
         D_800D9630[spatialIdx]->animFlags |= ENTITY_ANIM_FLAG_40;
-        rect.w = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->width;
-        rect.h = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->height;
-        rect.x = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCoords[D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCount * 2 - 2];
-        rect.y = D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCoords[D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->frameCount * 2 - 1];
-        MoveImage(&rect, D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->destX, D_800D9630[spatialIdx]->modelSlot.model->textureAnimation->unk8);
+        rect.w = D_800D9630[spatialIdx]->model->textureAnimation->width;
+        rect.h = D_800D9630[spatialIdx]->model->textureAnimation->height;
+        rect.x = D_800D9630[spatialIdx]->model->textureAnimation->frameCoords[D_800D9630[spatialIdx]->model->textureAnimation->frameCount * 2 - 2];
+        rect.y = D_800D9630[spatialIdx]->model->textureAnimation->frameCoords[D_800D9630[spatialIdx]->model->textureAnimation->frameCount * 2 - 1];
+        MoveImage(&rect, D_800D9630[spatialIdx]->model->textureAnimation->destX, D_800D9630[spatialIdx]->model->textureAnimation->unk8);
         break;
     case 0x25:
-        D_800D9630[spatialIdx]->cachedAnimationStart = (SVECTOR *)-1;
+        D_800D9630[spatialIdx]->cachedAnimationStart = NO_ANIMATION_START;
         break;
     case 0x23:
         D_800D9630[spatialIdx]->renderFlags |= ENTITY_RENDER_FLAG_40;
@@ -1088,25 +1088,25 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
         for (i = 0; i < 2; i++) {
             g3 = D_800D9630[spatialIdx]->primBuffers[i];
             D_800D5EE0[i] = g3;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->unk30; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->g3Count; j++) {
                 SetSemiTrans(g3, arg2);
                 g3++;
             }
             g4 = (POLY_G4 *)g3;
             D_800D5EE8[i] = g4;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->unk34; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->g4Count; j++) {
                 SetSemiTrans(g4, arg2);
                 g4++;
             }
             ft3 = (POLY_FT3 *)g4;
             D_800D6600[i] = ft3;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->triangleCount; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->triangleCount; j++) {
                 SetSemiTrans(ft3, arg2);
                 ft3++;
             }
             ft4 = (POLY_FT4 *)ft3;
             D_800D6610[i] = ft4;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->quadCount; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->quadCount; j++) {
                 SetSemiTrans(ft4, arg2);
                 ft4++;
             }
@@ -1119,7 +1119,7 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
         for (i = 0; i < 2; i++) {
             g3 = D_800D9630[spatialIdx]->primBuffers[i];
             D_800D5EE0[i] = g3;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->unk30; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->g3Count; j++) {
                 g3->r0 = color.r;
                 g3->g0 = color.g;
                 g3->b0 = color.b;
@@ -1133,7 +1133,7 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
             }
             g4 = (POLY_G4 *)g3;
             D_800D5EE8[i] = g4;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->unk34; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->g4Count; j++) {
                 g4->r0 = color.r;
                 g4->g0 = color.g;
                 g4->b0 = color.b;
@@ -1147,7 +1147,7 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
             }
             ft3 = (POLY_FT3 *)g4;
             D_800D6600[i] = ft3;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->triangleCount; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->triangleCount; j++) {
                 ft3->r0 = color.r;
                 ft3->g0 = color.g;
                 ft3->b0 = color.b;
@@ -1155,7 +1155,7 @@ s32 func_800A97E4(s32 spatialIdx, s32 cmd, s32 arg2, s32 arg3) {
             }
             ft4 = (POLY_FT4 *)ft3;
             D_800D6610[i] = ft4;
-            for (j = 0; j < D_800D9630[spatialIdx]->modelSlot.model->quadCount; j++) {
+            for (j = 0; j < D_800D9630[spatialIdx]->model->quadCount; j++) {
                 ft4->r0 = color.r;
                 ft4->g0 = color.g;
                 ft4->b0 = color.b;
@@ -1175,7 +1175,7 @@ void func_800AA46C(s32 spatialIdx, s32 cmd, u32 arg, s32 arg4) {
     u32 first;
     u32 second;
 
-    if (D_800D9630[spatialIdx]->modelSlot.modelId != NO_MODEL && cmd == 13) {
+    if (D_800D9630[spatialIdx]->model != NO_MODEL && cmd == 13) {
         if (arg >= D_800D9630[spatialIdx]->animationCount) {
             func_800ACBCC(spatialIdx, D_800D9630[spatialIdx]->animationCount, arg, 0);
             SystemError(0x53, 0x17);
@@ -1196,7 +1196,7 @@ void func_800AA46C(s32 spatialIdx, s32 cmd, u32 arg, s32 arg4) {
         D_800D9630[spatialIdx]->animationStart = (SVECTOR *)(D_800D9630[spatialIdx]->animations + (productSum + sum));
         D_800D9630[spatialIdx]->unk50 = 0;
         D_800D9630[spatialIdx]->unk50 = 0;
-        D_800D9630[spatialIdx]->cachedAnimationStart = (SVECTOR *)-1;
+        D_800D9630[spatialIdx]->cachedAnimationStart = NO_ANIMATION_START;
         D_800D9630[spatialIdx]->cachedPhase = 0xFFFF;
     }
 }
@@ -1230,8 +1230,8 @@ s32 func_800AA5F8(s32 idx) {
     u8 flags;
     s16 per;
 
-    period = D_800D9630[idx]->modelSlot.model->textureAnimation->unkA;
-    if (!(D_800D9630[idx]->modelSlot.model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
+    period = D_800D9630[idx]->model->textureAnimation->unkA;
+    if (!(D_800D9630[idx]->model->flags & MODEL_FLAG_TEXTURE_ANIMATION)) {
         return 1;
     }
 
@@ -1268,17 +1268,17 @@ s32 func_800AA5F8(s32 idx) {
     if (D_800D9630[idx]->frameIdx == 0) {
         D_800D9630[idx]->animFlags &= 0x0F;
         D_800D9630[idx]->animFlags |= 0x80;
-        D_800D9630[idx]->frameIdx = D_800D9630[idx]->modelSlot.model->textureAnimation->frameCount;
+        D_800D9630[idx]->frameIdx = D_800D9630[idx]->model->textureAnimation->frameCount;
     }
 
-    D_800D5ED8.w = D_800D9630[idx]->modelSlot.model->textureAnimation->width;
-    D_800D5ED8.h = D_800D9630[idx]->modelSlot.model->textureAnimation->height;
-    D_800D5ED8.x = D_800D9630[idx]->modelSlot.model->textureAnimation->frameCoords[D_800D9630[idx]->frameIdx * 2 - 2];
-    D_800D5ED8.y = D_800D9630[idx]->modelSlot.model->textureAnimation->frameCoords[D_800D9630[idx]->frameIdx * 2 - 1];
+    D_800D5ED8.w = D_800D9630[idx]->model->textureAnimation->width;
+    D_800D5ED8.h = D_800D9630[idx]->model->textureAnimation->height;
+    D_800D5ED8.x = D_800D9630[idx]->model->textureAnimation->frameCoords[D_800D9630[idx]->frameIdx * 2 - 2];
+    D_800D5ED8.y = D_800D9630[idx]->model->textureAnimation->frameCoords[D_800D9630[idx]->frameIdx * 2 - 1];
 
     MoveImage(&D_800D5ED8,
-              D_800D9630[idx]->modelSlot.model->textureAnimation->destX,
-              D_800D9630[idx]->modelSlot.model->textureAnimation->unk8);
+              D_800D9630[idx]->model->textureAnimation->destX,
+              D_800D9630[idx]->model->textureAnimation->unk8);
     return 0;
 }
 

@@ -53,7 +53,7 @@ static s32 func_800B816C(void);
 static s32 func_800B8230(void);
 static inline s32 FindIndexByModelId(s32 modelId);
 
-s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
+s32 func_800B310C(SVECTOR *vec, s16 arg1, WorldObjectInstance *slot, SVECTOR *vecs) {
     SVECTOR vecBuf1;
     VECTOR vecBuf2;
     MATRIX matBuf;
@@ -66,13 +66,13 @@ s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
     s32 mult;
     mult = arg1 * arg1;
     memset(&vecBuf4, 0, sizeof(SVECTOR));
-    vecBuf4.vy = slot->vec.vy;
+    vecBuf4.vy = slot->rotation.vy;
     vecBuf3 = vecBuf4;
     vecBuf3.vy += func_800BC5E0(slot->modelId);
     RotMatrix(&vecBuf3, &matBuf);
     gte_SetRotMatrix(&matBuf);
-    x = slot->unk1C.vx;
-    z = slot->unk1C.vz;
+    x = slot->camPosition.vx;
+    z = slot->camPosition.vz;
     gte_ldtr(x, 0, z);
     for (i = 0; i < 4; i++) {
         gte_ldv0(&vecs[i]);
@@ -89,9 +89,9 @@ s32 func_800B310C(SVECTOR *vec, s16 arg1, SlotEntry *slot, SVECTOR *vecs) {
             return 1;
         }
     }
-    vecBuf4.vx = slot->unk1C.vx - vec->vx;
-    vecBuf4.vy = slot->unk1C.vy - vec->vy;
-    vecBuf4.vz = slot->unk1C.vz - vec->vz;
+    vecBuf4.vx = slot->camPosition.vx - vec->vx;
+    vecBuf4.vy = slot->camPosition.vy - vec->vy;
+    vecBuf4.vz = slot->camPosition.vz - vec->vz;
     func_800BE578(&vecBuf4, &vecBuf3);
     RotMatrix(&vecBuf3, &matBuf);
     gte_SetRotMatrix(&matBuf);
@@ -160,7 +160,7 @@ s32 func_800B33D8(SVECTOR *vec, s16 arg1, TrackEntry *te, SVECTOR *vecs) {
     return func_800B3ED0(vecsBuf, &vecBuf4) != 0;
 }
 
-s32 func_800B368C(SVECTOR *vecs, SlotEntry *slot, s16 arg2) {
+s32 func_800B368C(SVECTOR *vecs, WorldObjectInstance *slot, s16 arg2) {
     SVECTOR vecBuf1;
     VECTOR vecBuf2;
     SVECTOR vecBuf3;
@@ -172,9 +172,9 @@ s32 func_800B368C(SVECTOR *vecs, SlotEntry *slot, s16 arg2) {
     s32 mult;
     mult = arg2 * arg2;
     for (i = 0; i < 5; i++) {
-        vecBuf1.vx = vecs[i].vx - slot->unk1C.vx;
-        vecBuf1.vy = vecs[i].vy - slot->unk1C.vy;
-        vecBuf1.vz = vecs[i].vz - slot->unk1C.vz;
+        vecBuf1.vx = vecs[i].vx - slot->camPosition.vx;
+        vecBuf1.vy = vecs[i].vy - slot->camPosition.vy;
+        vecBuf1.vz = vecs[i].vz - slot->camPosition.vz;
         vecBuf1.vy = 0;
         gte_ldsv(&vecBuf1);
         gte_SQR(0);
@@ -183,15 +183,15 @@ s32 func_800B368C(SVECTOR *vecs, SlotEntry *slot, s16 arg2) {
             return 1;
         }
     }
-    vecBuf4.vx = vecs[0].vx - slot->unk1C.vx;
-    vecBuf4.vy = vecs[0].vy - slot->unk1C.vy;
-    vecBuf4.vz = vecs[0].vz - slot->unk1C.vz;
+    vecBuf4.vx = vecs[0].vx - slot->camPosition.vx;
+    vecBuf4.vy = vecs[0].vy - slot->camPosition.vy;
+    vecBuf4.vz = vecs[0].vz - slot->camPosition.vz;
     vecBuf4.vy = 0;
     func_800BE578(&vecBuf4, &vecBuf3);
     RotMatrix(&vecBuf3, &matBuf);
     gte_SetRotMatrix(&matBuf);
-    x = slot->unk1C.vx;
-    z = slot->unk1C.vz;
+    x = slot->camPosition.vx;
+    z = slot->camPosition.vz;
     gte_ldtr(x, 0, z);
     vecBuf4.vx = 0;
     vecBuf4.vy = 0;
@@ -385,7 +385,7 @@ s32 func_800B3ED0(SVECTOR *vecs1, SVECTOR *vecs2) {
 void func_800B3FD4(Slot *slot, u8 mode) {
     VECTOR pos;
     VECTOR *p;
-    SlotEntry *e;
+    WorldObjectInstance *e;
     s32 i;
     u32 vehicleId;
     s32 idx;
@@ -415,7 +415,7 @@ void func_800B3FD4(Slot *slot, u8 mode) {
             slot->tracks[idx].trans_x = pos.vx;
             slot->tracks[idx].trans_z = pos.vy;
             slot->tracks[idx].trans_y = pos.vz;
-            slot->tracks[idx].rot_y = e->vec.vy;
+            slot->tracks[idx].rot_y = e->rotation.vy;
         }
     }
     currentVehicle = g_currentVehicle;
@@ -546,8 +546,8 @@ s32 func_800B454C(s32 modelId, s32 arg1) {
         val1 = 1;
     }
     cond = g_currentVehicle == VEHICLE_CHOCOBO;
-    val2 = D_800DDB00[arg1]->field52;
-    val3 = D_800DDB00[arg1]->unk0C;
+    val2 = D_800DDB00[arg1]->animationPhase;
+    val3 = D_800DDB00[arg1]->animationLength;
     ret = 0;
     if (vehicleId < 10 || vehicleId == 128) {
         if (!cond) {
@@ -659,7 +659,7 @@ s32 func_800B454C(s32 modelId, s32 arg1) {
             }
         }
         D_800C4D58 = val2;
-    } else if (modelId == 2) {
+    } else if (modelId == MODEL_CHOCOBO) {
         if (D_800D23D8.header[0] == 7) {
             if (D_800C4D54 == 4) {
                 if (D_800C4D58 < val3) {
@@ -693,7 +693,7 @@ s32 func_800B454C(s32 modelId, s32 arg1) {
             }
             val2 = D_800C4D58;
         }
-    } else if (modelId == 3) {
+    } else if (modelId == MODEL_BOKO_CHOCOBO) {
         ret = 1;
         if (D_800DCAD8 == 0) {
             if (D_800C5C3C == 0 && !(func_8009CC3C() & 0xFE)) {
@@ -716,7 +716,7 @@ s32 func_800B454C(s32 modelId, s32 arg1) {
                 val2 %= val3;
             }
         }
-    } else if (modelId == 1) {
+    } else if (modelId == MODEL_RAGNAROK) {
         if (D_800D23D8.header[0] - 5 < 2U) {
             val2 = D_800C4D58;
         } else {
@@ -726,7 +726,7 @@ s32 func_800B454C(s32 modelId, s32 arg1) {
             }
         }
     }
-    D_800DDB00[arg1]->field52 = val2;
+    D_800DDB00[arg1]->animationPhase = val2;
     func_800C2B04(arg1, 13, ret, 0);
     return ret;
 }
@@ -787,7 +787,7 @@ void func_800B4AA0(void) {
         && D_800C5C24 == D_800C4D7C
         && func_800BD09C(&D_800DBFB8[D_800C5C24], VEHICLE_RAGNAROK, D_800C4D64, D_800C97F4) != 0
     ) {
-        func_800BD22C(&D_800DBFB8[D_800C5C24].position, &D_800DBFB8[D_800C5C24].vec, 50, 0);
+        func_800BD22C(&D_800DBFB8[D_800C5C24].position, &D_800DBFB8[D_800C5C24].rotation, 50, 0);
         func_800A40C0();
         D_800D23D8.header[0] = 6;
         D_800C4D2C = 0x80000000;
@@ -809,7 +809,7 @@ void func_800B4AA0(void) {
         )
         && func_800BD09C(&D_800DBFB8[D_800C5C28], ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].modelId), D_800C4D64, D_800C97F4) != 0
    ) {
-        func_800BD22C(&D_800DBFB8[D_800C5C28].position, &D_800DBFB8[D_800C5C28].vec, ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].modelId), 0);
+        func_800BD22C(&D_800DBFB8[D_800C5C28].position, &D_800DBFB8[D_800C5C28].rotation, ConvertModelIdToVehicleId(D_800DBFB8[D_800C5C28].modelId), 0);
         func_800A40C0();
         D_800C4D2C = 0x80000000;
         modelId = D_800DBFB8[D_800C4D7C].modelId;
@@ -828,7 +828,7 @@ void func_800B4AA0(void) {
         && (D_800C5C30 == D_800C4D7C || D_800C5C2C == D_800C4D7C)
         && func_800BD09C(&D_800DBFB8[D_800C5C2C], VEHICLE_BALAMB_GARDEN, D_800C4D64, D_800C97F4) != 0
     ) {
-        func_800BD22C(&D_800DBFB8[D_800C5C2C].position, &D_800DBFB8[D_800C5C2C].vec, 48, 0);
+        func_800BD22C(&D_800DBFB8[D_800C5C2C].position, &D_800DBFB8[D_800C5C2C].rotation, 48, 0);
         func_800A40C0();
         D_800C4D2C = 0x80000000;
         D_800C4DBC = 1;
@@ -857,7 +857,7 @@ void func_800B4AA0(void) {
                 func_800BEAF4(slotIdx1) != 0
                 && func_800BD09C(&D_800DBFB8[slotIdx1], ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].modelId), D_800C4D64, D_800C97F4) != 0
             ) {
-                func_800BD22C(&D_800DBFB8[slotIdx1].position, &D_800DBFB8[slotIdx1].vec, ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].modelId), 0);
+                func_800BD22C(&D_800DBFB8[slotIdx1].position, &D_800DBFB8[slotIdx1].rotation, ConvertModelIdToVehicleId(D_800DBFB8[slotIdx1].modelId), 0);
                 func_800A40C0();
                 D_800C4D2C = 0x80000000;
                 func_8009D8A8(1);
@@ -971,7 +971,7 @@ void func_800B56A0(void) {
         g_currentVehicle = D_800DCAF8;
         if (g_currentVehicle == VEHICLE_RAGNAROK) {
             D_800C4D2C = 0x80000000;
-            D_800C9770[1] = D_800DBFB8[D_800C5C24].vec;
+            D_800C9770[1] = D_800DBFB8[D_800C5C24].rotation;
             D_800D23D8.header[0] = 6;
             D_800C4D88 = pickAudioTransition(VEHICLE_RAGNAROK, D_800D23D8.unk6A);
             if (D_800C4D88 >= 0) {
@@ -979,7 +979,7 @@ void func_800B56A0(void) {
             }
         } else if ((g_currentVehicle >= 32 && g_currentVehicle <= 40) || g_currentVehicle == 132) {
             D_800C4D44 = 32;
-            D_800C9770[1] = D_800DBFB8[D_800C5C28].vec;
+            D_800C9770[1] = D_800DBFB8[D_800C5C28].rotation;
         }
         D_800C4D3C = 0;
         func_800A40C0();
@@ -1430,7 +1430,7 @@ static KeyframeNode *func_800B674C(KeyframeNode *node, s16 arg1, s16 *outVal, Ac
     return node;
 }
 
-void func_800B6968(u32 vehicleId, SlotEntry *se) {
+void func_800B6968(u32 vehicleId, WorldObjectInstance *se) {
     SVECTOR svecsBuf1[4];
     SVECTOR svecsBuf2[4];
     SVECTOR svecBuf1;
@@ -1467,11 +1467,11 @@ void func_800B6968(u32 vehicleId, SlotEntry *se) {
         clutBase = 16;
     }
     if (func_800B5ADC(se->modelId, svecsBuf1, NULL, 0) != 0) {
-        svecBuf3 = se->vec;
-        svecBuf4 = se->unk1C;
+        svecBuf3 = se->rotation;
+        svecBuf4 = se->camPosition;
         modelId2 = se->modelId;
         vehicleId2 = ConvertModelIdToVehicleId(modelId2);
-        if (vehicleId2 < 10 || vehicleId2 == 128 || modelId2 == 2 || modelId2 == 3) {
+        if (vehicleId2 < 10 || vehicleId2 == 128 || modelId2 == MODEL_CHOCOBO || modelId2 == MODEL_BOKO_CHOCOBO) {
             vyOffset = -ONE / 2;
         } else if (vehicleId2 - 32 < 9 || vehicleId2 == 132) {
             vyOffset = -ONE / 4;
@@ -1489,7 +1489,7 @@ void func_800B6968(u32 vehicleId, SlotEntry *se) {
         svecBuf3.vx = 0;
         svecBuf3.vy += vyOffset;
         RotMatrix(&svecBuf3, &matBuf);
-        if (se->modelId == 64 && se->position.vy >= 65) {
+        if (se->modelId == MODEL_BALAMB_GARDEN && se->position.vy >= 65) {
             vecBuf1 = D_80098760;
             ScaleMatrix(&matBuf, &vecBuf1);
         }
@@ -1606,18 +1606,17 @@ void func_800B6968(u32 vehicleId, SlotEntry *se) {
 s32 func_800B7080(s32 idx, s32 count) {
     s32 i = idx;
     ActorRecord *e;
-    s32 a, b;
+    s16 a, b;
     s32 result;
     s32 one = 1;
-    s32 four = 4;
 
     e = &D_800DD6A8[i];
     if (e->flag1E != -1) {
         count = e->count - (count + one);
     }
 
-    a = (s32)D_800C5C44[(D_800C5984[D_800D23D8.unk2[i]][0] - 0x40) * four] - 0x80;
-    b = (s32)D_800C5C44[(D_800C5984[D_800D23D8.unk2[i]][1] - 0x40) * four] - 0x80;
+    a = D_800C5C44[D_800C5984[D_800D23D8.unk2[i]][0] - 0x40].vx - 0x80;
+    b = D_800C5C44[D_800C5984[D_800D23D8.unk2[i]][1] - 0x40].vx - 0x80;
 
     result = 0;
     if (count > 0) {
@@ -1817,7 +1816,7 @@ static void func_800B76F8(void) {
         D_800C4D40 = 0;
         D_800C4D44 = 120;
         D_800C4D2C ^= 4;
-        angle2 = getAngleDelta(D_800DBFB8[D_800C5C24].vec.vy, D_800D2390.tail.vy);
+        angle2 = getAngleDelta(D_800DBFB8[D_800C5C24].rotation.vy, D_800D2390.tail.vy);
         if (angle2 > 0) {
             D_800DCB4E = abs(angle2) / 40;
         } else {
@@ -1836,7 +1835,7 @@ static void func_800B76F8(void) {
         D_800D2390.tail.vx += D_800DCB54;
         D_800D2390.head.vz += D_800DCB56;
         D_800C4D30 += D_800DCB52;
-        D_800D2390.tail.vy = D_800DBFB8[D_800C5C24].vec.vy;
+        D_800D2390.tail.vy = D_800DBFB8[D_800C5C24].rotation.vy;
         for (i = 0; i < 5; i++) {
             D_800C53B8[i] += D_800DCB58[i];
         }
@@ -1860,13 +1859,13 @@ static void func_800B76F8(void) {
     g_playerPosition.vy = -D_800DBFB8[D_800C5C24].position.vz;
     g_playerPosition.vz = D_800DBFB8[D_800C5C24].position.vy;
     worldPosToCell(&D_800DBFB8[D_800C5C24].position, D_800C9770);
-    D_800C9770[1] = D_800DBFB8[D_800C5C24].vec;
+    D_800C9770[1] = D_800DBFB8[D_800C5C24].rotation;
     SetGeomScreen(D_800C9730);
 }
 
 static s32 func_800B7C70(void) {
     SVECTOR svec;
-    SlotEntry* se;
+    WorldObjectInstance* se;
     s32 val1;
     s32 val2;
     s32 angle1;
@@ -1895,7 +1894,7 @@ static s32 func_800B7C70(void) {
         D_800C4D40 = 0;
         D_800C4D44 = 16;
         D_800C4D2C ^= 4;
-        angle2 = getAngleDelta(D_800DBFB8[D_800C5C24].vec.vy, D_800D2390.tail.vy);
+        angle2 = getAngleDelta(D_800DBFB8[D_800C5C24].rotation.vy, D_800D2390.tail.vy);
         if (angle2 > 0) {
             D_800DCB4E = abs(angle2) / 60;
         } else {
@@ -1930,7 +1929,7 @@ static s32 func_800B7C70(void) {
     g_playerPosition.vy = -se->position.vz;
     g_playerPosition.vz = se->position.vy;
     worldPosToCell(&se->position, D_800C9770);
-    D_800C9770[1] = D_800DBFB8[D_800C5C24].vec;
+    D_800C9770[1] = D_800DBFB8[D_800C5C24].rotation;
     SetGeomScreen(D_800C9730);
     return ret;
 }
@@ -1982,7 +1981,7 @@ static s32 func_800B8230(void) {
     g_playerPosition.vy = -D_800DBFB8[D_800C5C2C].position.vz;
     g_playerPosition.vz = D_800DBFB8[D_800C5C2C].position.vy;
     worldPosToCell(&D_800DBFB8[D_800C5C2C].position, D_800C9770);
-    D_800C9770[1] = D_800DBFB8[D_800C5C2C].vec;
+    D_800C9770[1] = D_800DBFB8[D_800C5C2C].rotation;
     return ret;
 }
 
@@ -1997,8 +1996,8 @@ static inline s32 FindIndexByModelId(s32 modelId) {
 }
 
 void func_800B83B4(WorldObjList *objList) {
-    ST_D_800C96FC *tbl;
-    SlotEntry *slot;
+    VehiclePlacement *tbl;
+    WorldObjectInstance *slot;
     s32 i;
     s32 id;
     s32 slotId;
@@ -2013,23 +2012,23 @@ void func_800B83B4(WorldObjList *objList) {
         if (tbl[id].vehicleId == VEHICLE_BALAMB_GARDEN) {
             slotId = FindIndexByModelId(64);
             slot = &D_800DBFB8[slotId];
-            slot->position.vx = tbl[id].unk00;
-            slot->position.vy = tbl[id].unk08;
-            slot->position.vz = tbl[id].unk04;
-            slot->vec.vy = tbl[id].unkB;
+            slot->position.vx = tbl[id].x;
+            slot->position.vy = tbl[id].y;
+            slot->position.vz = tbl[id].z;
+            slot->rotation.vy = tbl[id].angle;
             slotId = FindIndexByModelId(65);
             slot = &D_800DBFB8[slotId];
-            slot->position.vx = tbl[id].unk00;
-            slot->position.vy = tbl[id].unk08;
-            slot->position.vz = tbl[id].unk04;
-            slot->vec.vy = tbl[id].unkB;
+            slot->position.vx = tbl[id].x;
+            slot->position.vy = tbl[id].y;
+            slot->position.vz = tbl[id].z;
+            slot->rotation.vy = tbl[id].angle;
         } else {
             slotId = FindIndexByModelId(ConvertVehicleIdToModelId(tbl[id].vehicleId));
             slot = &D_800DBFB8[slotId];
-            slot->position.vx = tbl[id].unk00;
-            slot->position.vy = tbl[id].unk08;
-            slot->position.vz = tbl[id].unk04;
-            slot->vec.vy = tbl[id].unkB;
+            slot->position.vx = tbl[id].x;
+            slot->position.vy = tbl[id].y;
+            slot->position.vz = tbl[id].z;
+            slot->rotation.vy = tbl[id].angle;
         }
     }
 }
@@ -2146,7 +2145,7 @@ void func_800B893C(void) {
         buf.unk00 = (&D_800DBFB8[D_800C5C1C])->position.vx;
         buf.unk04 = (&D_800DBFB8[D_800C5C1C])->position.vy;
         buf.unk08 = (&D_800DBFB8[D_800C5C1C])->position.vz;
-        buf.unk0C = (&D_800DBFB8[D_800C5C1C])->vec.vy;
+        buf.unk0C = (&D_800DBFB8[D_800C5C1C])->rotation.vy;
         buf.unk0E = D_800C4D68->groundType < 6;
     } else {
         bufPtr = &buf;
@@ -2184,7 +2183,7 @@ void func_800B893C(void) {
             query.pos = D_800DBFB8[D_800C5C20].position;
             query.buf.angle = worldPosToCell(&query.pos, &query.buf);
             D_800C4D6C = glyphAt(&query, NULL);
-            D_800DBFB8[D_800C5C20].vec.vy = (&D_800DC9B8[D_800DCAB9])->unk0C;
+            D_800DBFB8[D_800C5C20].rotation.vy = (&D_800DC9B8[D_800DCAB9])->unk0C;
         }
     }
     D_800DCAC8 = buf;

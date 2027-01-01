@@ -18,7 +18,7 @@ typedef struct {
 
 extern u8             D_800DCE78[];
 extern s32            D_800C5DAC;
-extern LookupTarget  *D_800DDB00[];
+extern ModelInstance *D_800DDB00[];
 extern u8            *D_800C9E34;
 
 extern s32 func_800BD6EC(u32 vehicleId);
@@ -28,13 +28,23 @@ extern s32 func_800BE63C(s32 reset);
 extern s32 func_800BEF6C(void);
 extern void func_8009C5FC(s32 *data);
 extern s32 func_800BD754(s32 modelId);
-extern s32 func_800BD82C(WorldObjList *worldObjList, SlotEntry *slot, s32 modelId, s32 flag, SVECTOR *rot, VECTOR *trans);
+extern s32 func_800BD7A4(s32 unused, s32 amount);
+extern s32 func_800BD82C(WorldObjList *worldObjList, WorldObjectInstance *slot, s32 modelId, s32 animMode, SVECTOR *rot, VECTOR *trans);
 extern void func_800BD918(WorldObjList *dst);
 extern s32 func_800BD998(u32 vehicleId);
 extern s32 func_800BDA08(void);
-extern s32 func_800BDEF4(SlotEntry *arg0, s32 arg1, s32 arg2);
-extern void func_800BE284(SlotEntry *arg0);
-extern void func_800BE3D0(SlotEntry *arg0, SlotEntry *arg1);
+extern s32 func_800BDA78(s32 pos, u8 *flags);
+extern s32 func_800BDAE4(s32 pos, s32 radius);
+extern void func_800BDB5C(u8 *input, s32 flag, s32 mode);
+extern void func_800BDBE0(u8 *target, s32 unitCount);
+extern void func_800BDC94(WorldObjectInstance *input);
+extern void func_800BDDC4(WorldObjectInstance *input, s32 unused);
+extern s32 func_800BDEF4(WorldObjectInstance *arg0, s32 arg1, s32 arg2);
+extern void func_800BE040(void);
+extern s32 func_800BE158(s32 idx);
+extern void func_800BE1A8(WorldObjectInstance *input, s32 marker, s32 threshold);
+extern void func_800BE284(WorldObjectInstance *arg0);
+extern void func_800BE3D0(WorldObjectInstance *arg0, WorldObjectInstance *arg1);
 extern void func_800BE4D8(VECTOR *a, VECTOR *b, s16 t, VECTOR *out);
 extern s32 func_800BE5F8(Record *rec);
 extern void func_800BE69C(ActorRecord *group);

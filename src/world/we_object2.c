@@ -1,6 +1,5 @@
 #include "common.h"
 #include "battle.h"
-#include "field.h"
 #include "gamestate.h"
 #include "sound.h"
 #include "snd_init.h"

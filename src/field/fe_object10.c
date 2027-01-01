@@ -766,7 +766,7 @@ Actor *InitActors(Actor *buf) {
         actor->field_0x244 = 0;
         actor->field_0x24E = 0xFF;
         actor->animationSpeed = 0x10;
-        actor->modelId = NO_MODEL;
+        actor->modelId = NO_MODEL_ID;
         actor->radius = 0x30;
         actor->talkRadius = 0x80;
 
@@ -1238,7 +1238,7 @@ void func_800BF28C(s32 a0) {
                 func_800A97E4(e->selfIndex, 0x27, 0, e->field_0x263);
             }
             if (e->context.flags & 8) {
-                D_800D9630[D_800DE4FC]->renderFlags = 1;
+                D_800D9630[D_800DE4FC]->renderFlags = RENDER_FLAG_HIDDEN;
             } else {
                 D_800D9630[D_800DE4FC]->renderFlags = 0;
             }
