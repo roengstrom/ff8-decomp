@@ -52,13 +52,13 @@ s32 CalculateGfNextLevelExp(s32 gfIdx, s32 level) {
  * @brief Get GF level from total exp
  */
 s32 GetGfLevelFromExp(s32 exp, s32 gfIdx) {
-    s32 i = 1;
-    do {
+    s32 i;
+
+    for (i = 1; i < 100; i++) {
         if (exp < CalculateNextLevelExp(i, g_kernel.junctionableGfs[gfIdx].xpParamB, g_kernel.junctionableGfs[gfIdx].xpParamC)) {
             return i;
         }
-        i++;
-    } while (i < 100);
+    }
     return i;
 }
 
@@ -88,14 +88,14 @@ s32 CalculatePartyMemberNextLevelExp(s32 partySlot, s32 level) {
  * @param charIdx Index in g_gameState.chars.
  */
 s32 GetCharacterLevelFromExp(s32 exp, s32 charIdx) {
-    s32 i = 1;
+    s32 i;
     u8 idx = g_gameState.chars[charIdx].characterId;
-    do {
+
+    for (i = 1; i < 100; i++) {
         if (exp < CalculateNextLevelExp(i, g_kernel.characters[idx].expPerLevel, g_kernel.characters[idx].expGrowth)) {
             return i;
         }
-        i++;
-    } while (i < 100);
+    }
     return i;
 }
 
@@ -105,16 +105,16 @@ s32 GetCharacterLevelFromExp(s32 exp, s32 charIdx) {
  * @param charIdx Index in g_gameState.chars.
  */
 s32 GetCharacterExpToNextLevel(s32 exp, s32 charIdx) {
-    s32 i = 1;
+    s32 i;
     u8 idx = g_gameState.chars[charIdx].characterId;
     s32 curveVal;
-    do {
+
+    for (i = 1; i < 100; i++) {
         curveVal = CalculateNextLevelExp(i, g_kernel.characters[idx].expPerLevel, g_kernel.characters[idx].expGrowth);
         if (exp < curveVal) {
             break;
         }
-        i++;
-    } while (i < 100);
+    }
     if (i == 100) {
         return 0;
     }
