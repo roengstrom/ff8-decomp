@@ -538,7 +538,7 @@ s32 func_800B9D38(void) {
                         func_800BC6E8(D_800DCC78, 41);
                     }
                     func_800BC7D0(D_800DCCF8, D_800DBF94[i]);
-                    if (hasJunctionedAbility(func_800BD7E4(i), D_800DBF80)) {
+                    if (IsMagicJunctioned(func_800BD7E4(i), D_800DBF80)) {
                         func_800BC6E8(D_800DCDF8, 47);
                     } else {
                         func_800BC6E8(D_800DCDF8, 48);

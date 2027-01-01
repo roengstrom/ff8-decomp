@@ -451,7 +451,7 @@ static void func_801E5F94(PartyMenuContext *ctx) {
         break;
     case 15:
         ctx->unk3F = 1;
-        func_801F7148(func_801F6AFC(58), NULL, NULL, 88);
+        func_801F7148(GetMenuLabel(58), NULL, NULL, 88);
         *statePtr = 16;
     case 16:
         ctx->unk3F = func_801F6768(inputRepeat, 2, ctx->unk3F);
