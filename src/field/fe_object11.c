@@ -16,6 +16,7 @@
 #include "field/fe_object5.h"
 #include "field/fe_object10.h"
 #include "field/fe_object11.h"
+#include "party_stats.h"
 
 /**
  * @brief Initialise / reset the field-engine sound and slot state.
@@ -157,7 +158,7 @@ void func_800BF718(s32 mode) {
     for (i = 0; i < getMaxBattleEntities(); i++) {
         setDialogTextSpeed(i, g_textSpeeds[g_gameState.config.fieldMsgSpeed]);
     }
-    g_fieldVars->field58 = (g_partyData.abilityFlags & 0x10) >> 4;
+    g_fieldVars->field58 = (g_partyData.partyAbilities & PARTY_ABILITY_MOVE_FIND) >> 4;
     if (g_fieldVars->fieldF0 != 0) {
         func_800A4550(g_fieldVars->fieldF1 | g_fieldVars->field58);
     }

@@ -18,7 +18,7 @@ static void func_80036FE0(s32 charIdx);
  * Clears junctioned GFs, commands, abilities, and junction slots for the
  * given character. Temporarily sets the character as party leader to trigger
  * stat recalculation, clears status (preserving bit 7), sets HP from
- * g_partyData.chars[0].maxHp, then restores the original party slot.
+ * g_partyData.members[0].maxHp, then restores the original party slot.
  *
  * @param charIndex Character index (clamped to 0-7).
  */
@@ -62,7 +62,7 @@ clamped_done:
         chr->statusFlags &= 0x80;
     } while (0);
 
-    chr->currentHp = g_partyData.chars[0].maxHp;
+    chr->currentHp = g_partyData.members[0].maxHp;
 
     g_gameState.mainData.partyMembers[0] = savedSlot;
     recalcPartyStats();
@@ -245,7 +245,7 @@ u32 func_80036EC0(void) {
  *
  * @return Bitmask where bit N is set if GF N is available.
  */
-u16 getGfAvailabilityMask(void) {
+s32 getGfAvailabilityMask(void) {
     u16 mask = 0;
     s32 i;
 
@@ -264,7 +264,7 @@ u16 getGfAvailabilityMask(void) {
  * @param gfIdx GF index (0-15).
  */
 static void copyGfHpToSave(s32 gfIdx) {
-    g_gameState.gfs[gfIdx].hp = g_partyData.gfs[gfIdx].maxHp;
+    g_gameState.gfs[gfIdx].currentHp = g_partyData.gfs[gfIdx].maxHp;
 }
 
 
@@ -273,7 +273,7 @@ static void copyGfHpToSave(s32 gfIdx) {
  *        then restore original party slots.
  *
  * Saves the current party, clears it, sets the leader to trigger
- * stat recalculation, then writes g_partyData.chars[0].maxHp to the character's
+ * stat recalculation, then writes g_partyData.members[0].maxHp to the character's
  * currentHp and clears all status flags except bit 7. Finally
  * restores the saved party and recalculates stats.
  *
@@ -290,7 +290,7 @@ static void func_80036FE0(s32 charIdx) {
 
     setPartyLeader(charIdx);
 
-    g_gameState.chars[charIdx].currentHp = g_partyData.chars[0].maxHp;
+    g_gameState.chars[charIdx].currentHp = g_partyData.members[0].maxHp;
     g_gameState.chars[charIdx].statusFlags &= 0x80;
 
     for (i = 0; i < 3; i++) {

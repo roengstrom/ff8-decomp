@@ -25,6 +25,7 @@
 #include "ui/text.h"
 #include "ui/display.h"
 #include "world/we_object9.h"
+#include "party_stats.h"
 //#include "world/we_object6.h" // Deliberately not included for matching reasons, original code likely forgot to include this
 
 typedef struct {
@@ -99,10 +100,10 @@ s32 func_800997E8(u16 *arg0) {
     end = (void *)D_800C97D0 + D_800C97D0->count;
     ptr = D_800C9ED8;
     result = 0;
-    if (g_partyData.abilityFlags & 8) {
+    if (g_partyData.partyAbilities & PARTY_ABILITY_ENC_NONE) {
         val1 = 2;
     } else {
-        s32 tmp = g_partyData.abilityFlags & 4;
+        s32 tmp = g_partyData.partyAbilities & PARTY_ABILITY_ENC_HALF;
         val1 = 0 < tmp;
     }
     if (val1 == 2) {

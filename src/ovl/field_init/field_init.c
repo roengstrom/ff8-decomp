@@ -14,6 +14,7 @@
 #include "psxsdk/libmcx.h"
 #include "imgtoc.h"
 #include "cpu.h"
+#include "kernel.h"
 
 /** @brief Kernel event control block entity (stride 0xC0). */
 typedef struct {

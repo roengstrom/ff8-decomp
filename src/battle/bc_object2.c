@@ -1129,12 +1129,12 @@ s32 func_8009E110(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 break;
 
             case 9:
-                var_s1 = D_800ED148.entities[arg0].maxHp - g_partyData.chars[arg0].currentHp;
+                var_s1 = D_800ED148.entities[arg0].maxHp - g_partyData.members[arg0].currentHp;
                 break;
         }
 
         if (((D_800ED148.unk130E & 3) == 2) && (arg0 < 3)) {
-            if (g_partyData.chars[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
+            if (g_partyData.members[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
                 var_s1 *= 2;
             }
         }
@@ -1192,7 +1192,7 @@ s32 func_8009E418(s32 arg0, s32 arg1, s32 arg2) {
     
 
     var_a1 = D_800ED148.entities[arg1].maxHp / 8;
-    if ((D_800EE4C0.unk1 == 4 || D_800EE4C0.unk1 == 13) && arg0 < 3 && g_partyData.chars[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
+    if ((D_800EE4C0.unk1 == 4 || D_800EE4C0.unk1 == 13) && arg0 < 3 && g_partyData.members[arg0].characterAbilities & CHAR_ABILITY_MED_DATA) {
         var_a1 = D_800ED148.entities[arg1].maxHp / 4;
     }
     
@@ -1371,7 +1371,7 @@ s32 func_8009EA08(s32 unused, s32 arg1) {
  *
  * If the entity's @c controlFlags bit 0x20000 is set, queries the current
  * target list (up to 16) and for each target:
- *   - Scales their @c gfs[].hp by @c effectMult % of their battle hp,
+ *   - Scales their @c gfs[].currentHp by @c effectMult % of their battle hp,
  *   - Triggers a battle event via @c func_8002363C,
  *   - Clears bit 1 in the matching itemSlot flag byte.
  *
@@ -1394,22 +1394,22 @@ void func_8009EAEC(s32 charIdx) {
 
     if (count != 0) {
         for (i = 0; i < count; i++) {
-            g_gameState.gfs[sp10[i]].hp += (D_800ED148.effectMult * g_partyData.gfs[sp10[i]].maxHp) / 100;
+            g_gameState.gfs[sp10[i]].currentHp += (D_800ED148.effectMult * g_partyData.gfs[sp10[i]].maxHp) / 100;
 
             func_8002363C(sp10[i]);
 
             for (j = 0; j < 16; j++) {
-                if (g_partyData.chars[charIdx].gfArgs[j].id == sp10[i] + BATTLE_GF_ID_BASE) {
-                    g_partyData.chars[charIdx].gfArgs[j].flags &= 253;
+                if (g_partyData.members[charIdx].gfArgs[j].id == sp10[i] + BATTLE_GF_ID_BASE) {
+                    g_partyData.members[charIdx].gfArgs[j].flags &= 253;
                     break;
                 }
             }
         }
 
         if (D_800ED148.entities[charIdx].flags & 0x80000000) {
-            id = g_partyData.chars[charIdx].summoningGfId - 64;
-            g_partyData.chars[charIdx].summoningCurrentHp = g_partyData.gfs[id].hp;
-            D_800ED148.entities[charIdx].hpDisplay = g_partyData.chars[charIdx].summoningCurrentHp;
+            id = g_partyData.members[charIdx].summoningGfId - 64;
+            g_partyData.members[charIdx].summoningCurrentHp = g_partyData.gfs[id].hp;
+            D_800ED148.entities[charIdx].hpDisplay = g_partyData.members[charIdx].summoningCurrentHp;
         }
     }
     
@@ -2216,7 +2216,7 @@ void func_8009FE14(s32 arg0) {
             D_800EEBC2 = D_800ED148.entities[arg0].hitStatus1;
             D_800EEBC4 = D_800ED148.entities[arg0].unk20;
             D_800EEBBB = D_800ED148.entities[arg0].unkBD[7];
-            D_800EEBBC = g_kernel.weapons[g_partyData.chars[arg0].weaponId].critBonus;
+            D_800EEBBC = g_kernel.weapons[g_partyData.members[arg0].weaponId].critBonus;
             break;
     }
 }
@@ -2409,9 +2409,9 @@ void func_800A09D0(s32 arg0) {
         case 28:
             if (D_800ED148.entities[temp_s4].comFileId != 0 && D_800ED148.entities[temp_s4].comFileId != 6) {
                 func_8009FCF4(0);
-                var_s3 = g_kernel.weapons[g_partyData.chars[temp_s4].weaponId].power;
+                var_s3 = g_kernel.weapons[g_partyData.members[temp_s4].weaponId].power;
                 D_800EE4C0.unk4 = 4;
-                var_a0 = g_kernel.weapons[g_partyData.chars[temp_s4].weaponId].attackType;
+                var_a0 = g_kernel.weapons[g_partyData.members[temp_s4].weaponId].attackType;
                 D_800EE4C0.unkC = func_8009F930(var_a0, temp_s4, arg0, var_s3);
             } 
 
@@ -2597,7 +2597,7 @@ void func_800A09D0(s32 arg0) {
         case 243:       
         case 248:       
         case 253:       
-            var_s3 = g_kernel.weapons[g_partyData.chars[temp_s4].weaponId].power;
+            var_s3 = g_kernel.weapons[g_partyData.members[temp_s4].weaponId].power;
             wait_oh_god_make_it_stop:
             func_8009FCF4(0);
             D_800EE4C0.unk4 = 4;
@@ -2697,7 +2697,7 @@ static void func_800A1760(s32 arg0, BattleCharData* arg1) {
 void func_800A184C(s32 arg0, u16 arg1, s32 arg2) {
     BattleCharData* temp_v1;
 
-    temp_v1 = &g_partyData.chars[arg0];
+    temp_v1 = &g_partyData.members[arg0];
     temp_v1->persistentStatus = arg1 & 127;
     temp_v1->battleStatus = arg2 & 0x030E7FFF;
 }
@@ -2712,7 +2712,7 @@ void func_800A184C(s32 arg0, u16 arg1, s32 arg2) {
  * @param a0 Entity index (stride 0x1D0).
  */
 void func_800A1888(s32 arg0) {
-    BattleCharData* temp_a1 = &g_partyData.chars[arg0];
+    BattleCharData* temp_a1 = &g_partyData.members[arg0];
     
     if (temp_a1->persistentStatus & STATUS_SILENCE) {
         func_800A1760(1, temp_a1);

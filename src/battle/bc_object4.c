@@ -257,7 +257,7 @@ void func_800A67FC(s32 arg0) {
         for (i = 0; i < 3; i++) {
             if (!(D_800ED148.entities[i].status & 1)) {
                 D_800ED148.entities[i].flags |= 0x800000;
-                g_partyData.chars[i].battleStatus = D_800ED148.entities[i].flags;
+                g_partyData.members[i].battleStatus = D_800ED148.entities[i].flags;
             }
         }
     }
@@ -283,7 +283,7 @@ void func_800A68AC(s32 arg0) {
 
         case 1:
             for (i = 0; i < 3; i++) {
-                if (!(g_partyData.chars[i].characterAbilities & CHAR_ABILITY_INITIATIVE)) {
+                if (!(g_partyData.members[i].characterAbilities & CHAR_ABILITY_INITIATIVE)) {
                     D_800ED148.entities[i].curAtb = 0;
                 }
             }
@@ -445,7 +445,7 @@ s32 func_800A6C34(void) {
     var_s0 += func_800A6B6C(2, -20);
     var_s0 += func_8009B15C();
     
-    if (g_partyData.abilityFlags & 1) {
+    if (g_partyData.partyAbilities & PARTY_ABILITY_ALERT) {
         var_s0 -= 20;
     }
     
@@ -457,7 +457,7 @@ s32 func_800A6C34(void) {
         }
     }
     
-    if ((g_partyData.abilityFlags & 1) && (var_s1 == 2)) {
+    if ((g_partyData.partyAbilities & PARTY_ABILITY_ALERT) && (var_s1 == 2)) {
         var_s1 = 1;
     }
     
@@ -693,7 +693,7 @@ void func_800A71C0(s32 idx) {
     BattleEntity* temp_a0;
     s32 i;
 
-    temp_a3 = &g_partyData.chars[idx];
+    temp_a3 = &g_partyData.members[idx];
     temp_a0 = &D_800ED148.entities[idx];
     
     if (temp_a3->characterId == PARTY_SLOT_EMPTY) {
@@ -799,7 +799,7 @@ void func_800A7518(s32 arg0) {
     BattleEntity* temp_s0;
     s32 i;
 
-    temp_s1 = &g_partyData.chars[arg0];
+    temp_s1 = &g_partyData.members[arg0];
     temp_s0 = &D_800ED148.entities[arg0];
     
     if (temp_s1->characterId == PARTY_SLOT_EMPTY) {
@@ -918,12 +918,12 @@ void func_800A7884(void) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        g_partyData.chars[i].maxAtb = 0;
-        g_partyData.chars[i].currentAtb = 0;
+        g_partyData.members[i].maxAtb = 0;
+        g_partyData.members[i].currentAtb = 0;
     }
 
     func_800A77E8();
-    g_partyData.abilityFlags = 0;
+    g_partyData.partyAbilities = 0;
 
     for (i = 0; i < 3; i++) {
         func_80022E08(g_gameState.mainData.partyMembers[i], i);
@@ -977,7 +977,7 @@ void func_800A79A0(void) {
  * @return The weapon's tier.
  */
 u8 func_800A7A44(s32 arg0) {
-    return g_kernel.weapons[g_partyData.chars[arg0].weaponId].tier;
+    return g_kernel.weapons[g_partyData.members[arg0].weaponId].tier;
 }
 
 /**
@@ -987,7 +987,7 @@ u8 func_800A7A44(s32 arg0) {
  * @return Byte at offset 0x1B9 within the entity entry.
  */
 u8 func_800A7A8C(s32 arg0) {
-    return g_partyData.chars[arg0].modelVariant;
+    return g_partyData.members[arg0].modelVariant;
 }
 
 /**
@@ -1454,7 +1454,7 @@ s32 func_800A89B8(s32 arg0, s32 arg1) {
     BattleCharData* temp_a0;
     s32 i;
     
-    temp_a0 = &g_partyData.chars[arg0];
+    temp_a0 = &g_partyData.members[arg0];
   
     for (i = 0; i < 32; i++) {
         if (temp_a0->magicArgs[i].id == arg1) {
@@ -1498,7 +1498,7 @@ void func_800A8A48(BattleCharData* arg0, s32 arg1, u8 arg2, s32 arg3) {
 }
 
 s32 func_800A8AFC(s32 arg0) {
-    BattleCharData* ptr = &g_partyData.chars[arg0];
+    BattleCharData* ptr = &g_partyData.members[arg0];
 
     func_800A8A48(ptr, 0, BATTLE_CMD_SINGLE, 0);
     func_800A8A48(ptr, 1, BATTLE_CMD_DOUBLE, 0);
@@ -1510,7 +1510,7 @@ s32 func_800A8AFC(s32 arg0) {
 s32 func_800A8B7C(s32 arg0) {
     BattleCharData* temp_s0;
 
-    temp_s0 = &g_partyData.chars[arg0];
+    temp_s0 = &g_partyData.members[arg0];
     func_800A8A48(temp_s0, 2, BATTLE_CMD_NONE, 1);
 
     switch (temp_s0->battleStatus & (BATTLE_STATUS_DOUBLE | BATTLE_STATUS_TRIPLE)) {
@@ -1567,7 +1567,7 @@ void func_800A8CA4(s32 characterId, s32 targetId) {
 void func_800A8D7C(s32 arg0, s32 arg1) {
     BattleCharData* temp_s0;
 
-    temp_s0 = &g_partyData.chars[arg0];
+    temp_s0 = &g_partyData.members[arg0];
     temp_s0->drawChoices[0].commandId = BATTLE_CMD_STOCK;
     temp_s0->drawChoices[0].subMenuFlags = g_kernel.battleCommands[BATTLE_CMD_STOCK].subMenuFlags;
     temp_s0->drawChoices[0].targetInfo = g_kernel.battleCommands[BATTLE_CMD_STOCK].targetInfo;
@@ -1722,7 +1722,7 @@ void func_800A9084(u8* arg0, u8* arg1) {
     s32 idx;
     
     for (i = 0; i < 3; i++) {
-        if (g_partyData.chars[i].characterId == CHAR_SELPHIE) {
+        if (g_partyData.members[i].characterId == CHAR_SELPHIE) {
             break; 
         }
     }
@@ -1826,7 +1826,7 @@ s32 func_800A9370(s32 arg0) {
     BattleCharData* temp_a0;
     s32 i;
 
-    temp_a0 = &g_partyData.chars[arg0];
+    temp_a0 = &g_partyData.members[arg0];
     
     for (i = 0; i < 16; i++) {
         temp_a0->limitBreakArgs[i].flags = 0;
@@ -1880,13 +1880,13 @@ void func_800A9490(void) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        g_partyData.unk57A[i] = 0;
-        g_partyData.unk574[i] = 0;
+        g_partyData.memberKillBonusExp[i] = 0;
+        g_partyData.memberExp[i] = 0;
     }
 
     for (i = 0; i < 16; i++) {
-        g_partyData.unk5A0[i] = 0;
-        g_partyData.unk580[i] = 0;
+        g_partyData.gfKillBonusExp[i] = 0;
+        g_partyData.gfExp[i] = 0;
     }
 }
 
@@ -1896,18 +1896,18 @@ void func_800A94E0(void) {
     func_800A9490();
     
     for (i = 0; i < 16; i++) {
-        g_partyData.unk5C0[i] = 0;
+        g_partyData.gfAp[i] = 0;
     }
 
     for (i = 0; i < 24; i++) {
-        g_partyData.unk5E0[i].unk1 = 0;
-        g_partyData.unk5E0[i].unk0 = 0;
+        g_partyData.itemDrops[i].count = 0;
+        g_partyData.itemDrops[i].itemId = 0;
     }
 
 
 
     for (i = 0; i < 8; i++) {
-        g_partyData.unk610[i] = 255;
+        g_partyData.cardDrops[i] = 255;
     }
 }
 

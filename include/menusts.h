@@ -13,7 +13,7 @@
 #define MENUSTS_H
 
 #include "common.h"
-#include "battle.h"
+#include "party_stats.h"
 
 /* ======================================================================== */
 /* Public typedefs/structs                                                  */

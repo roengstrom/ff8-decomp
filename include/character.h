@@ -195,36 +195,33 @@ typedef struct {
 } MagicSlot; /* 2 bytes */
 
 /**
- * @brief Per-character save data (stride 152 = 0x98 bytes).
- *
- * Array of 8 entries at g_gameState + 0x490 (g_gameState.chars).
- * Indexed by character ID (see CharacterId enum).
+ * @brief Character as stored in the save file
  */
 typedef struct {
-    /* 0x00 */ u16 currentHp;          /**< Current HP. */
-    /* 0x02 */ u16 maxHpBonus;         /**< Accumulated from having HP Bonus equipped. */
-    /* 0x04 */ u32 experience;         /**< Total experience points. */
-    /* 0x08 */ u8 characterId;         /**< Character model/type ID. */
-    /* 0x09 */ u8 weaponId;            /**< Current weapon ID (see WeaponId). */
-    /* 0x0A */ u8 strBonus;            /**< Strength bonus (VGR). */
-    /* 0x0B */ u8 vitBonus;            /**< Vitality bonus (DFS). */
-    /* 0x0C */ u8 magBonus;            /**< Magic bonus (MGI). */
-    /* 0x0D */ u8 sprBonus;            /**< Spirit bonus (PSY). */
-    /* 0x0E */ u8 spdBonus;            /**< Speed bonus (VTS). */
-    /* 0x0F */ u8 lckBonus;            /**< Luck bonus (CHC). */
-    /* 0x10 */ MagicSlot magic[MAGIC_SLOT_COUNT]; /**< Magic inventory (32 spell slots). */
-    /* 0x50 */ u8 commands[3];         /**< Equipped battle commands. */
-    /* 0x53 */ u8 padCommand;          /**< Unused command slot (padding). */
-    /* 0x54 */ u8 abilities[4];        /**< Equipped character abilities. */
-    /* 0x58 */ u16 junctedGfs;         /**< Bitfield of junctioned GFs (1 bit per GF). */
-    /* 0x5A */ u8 unknown5A;           /**< Unknown (used). */
-    /* 0x5B */ u8 modelVariant;      /**< Alternate model (SeeD/Galbadia costume). */
-    /* 0x5C */ u8 junctions[20];        /**< Junction slots (indexed by JunctionType, last byte reserved). */
-    /* 0x70 */ u16 gfCompatibility[16];/**< GF compatibility values (one per GF). */
-    /* 0x90 */ u16 kills;              /**< Kill count. */
-    /* 0x92 */ u16 kos;                /**< KO count. */
-    /* 0x94 */ u16 exists;              /**< Character exists/flags (see CHAR_FLAG_PRESENT). */
-    /* 0x96 */ u16 statusFlags;        /**< Status/condition flags. */
+    /* 0x00 */ u16 currentHp;
+    /* 0x02 */ u16 maxHpBonus;
+    /* 0x04 */ u32 totalExp;
+    /* 0x08 */ u8 characterId;
+    /* 0x09 */ u8 weaponId;
+    /* 0x0A */ u8 strBonus;
+    /* 0x0B */ u8 vitBonus;
+    /* 0x0C */ u8 magBonus;
+    /* 0x0D */ u8 sprBonus;
+    /* 0x0E */ u8 spdBonus;
+    /* 0x0F */ u8 lckBonus;
+    /* 0x10 */ MagicSlot magic[MAGIC_SLOT_COUNT];
+    /* 0x50 */ u8 commands[3];
+    /* 0x53 */ u8 padCommand;
+    /* 0x54 */ u8 abilities[4];
+    /* 0x58 */ u16 junctedGfs;
+    /* 0x5A */ u8 unk5A;
+    /* 0x5B */ u8 modelVariant;
+    /* 0x5C */ u8 junctions[20];
+    /* 0x70 */ u16 gfCompatibility[16];
+    /* 0x90 */ u16 kills;
+    /* 0x92 */ u16 kos;
+    /* 0x94 */ u16 exists;
+    /* 0x96 */ u16 statusFlags;
 } CharacterData; /* 0x98 = 152 bytes */
 
 #define CHARACTER_COUNT 8

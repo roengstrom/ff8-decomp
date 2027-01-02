@@ -13,7 +13,7 @@
 #ifndef MENUMGC_H
 #define MENUMGC_H
 
-#include "battle.h"
+#include "party_stats.h"
 #include "common.h"
 
 /* ======================================================================== */

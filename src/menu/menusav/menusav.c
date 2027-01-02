@@ -696,7 +696,7 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
             break;
         }
     }
-    save->state.leaderLevel = g_partyData.chars[leader].currentLevel;
+    save->state.leaderLevel = g_partyData.members[leader].currentLevel;
     for (i = 0; i < 3; i++) {
         id = save->state.mainData.partyMembers[i];
         if (id != 0xFF) {
@@ -704,8 +704,8 @@ static s32 BuildSaveFile(s32 slot, u8 *dst) {
         }
         save->state.partyCharacterIds[i] = id;
     }
-    save->state.leaderHp = g_partyData.chars[leader].currentHp;
-    save->state.leaderMaxHp = g_partyData.chars[leader].maxHp;
+    save->state.leaderHp = g_partyData.members[leader].currentHp;
+    save->state.leaderMaxHp = g_partyData.members[leader].maxHp;
     if (g_gameState.mainData.partyLockFlag & PARTY_LOCK_LOCKED) {
         save->state.gil = save->state.mainData.dreamGil;
     } else {

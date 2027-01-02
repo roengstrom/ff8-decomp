@@ -10,6 +10,7 @@
 #include "world.h"
 #include "world/we_object13.h"
 #include "ui/seed_rank.h"
+#include "party_stats.h"
 
 /** Initializes the CD subsystem: clears callbacks and pauses the drive. */
 void func_800C40F8(void) {
@@ -308,11 +309,11 @@ void func_800C48C0(void) {
 
     for (i = 0; i < 16; i++) {
         if (g_gameState.gfs[i].unlocked & 1) {
-            u16 hp = g_gameState.gfs[i].hp;
+            u16 hp = g_gameState.gfs[i].currentHp;
             if (hp != 0) {
-                // The match needs gfs[i].hp read again here, not the hp local
-                if (g_gameState.gfs[i].hp < g_partyData.gfs[i].maxHp) {
-                    g_gameState.gfs[i].hp++;
+                // The match needs gfs[i].currentHp read again here, not the hp local
+                if (g_gameState.gfs[i].currentHp < g_partyData.gfs[i].maxHp) {
+                    g_gameState.gfs[i].currentHp++;
                 }
             }
         }
@@ -337,11 +338,11 @@ void func_800C492C(void) {
     for (i = 0; i < 3; i++) {
         u8 charIdx = g_gameState.mainData.partyMembers[i];
         if (charIdx != 0xFF) {
-            if (g_partyData.chars[i].fieldAbilities & FIELD_ABILITY_MOVE_HP_UP) {
+            if (g_partyData.members[i].fieldAbilities & FIELD_ABILITY_MOVE_HP_UP) {
                 u16 hp = g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp;
                 if (hp != 0) {
                     if ((s32)g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp <
-                        (s32)g_partyData.chars[i].maxHp) {
+                        (s32)g_partyData.members[i].maxHp) {
                         g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp =
                             g_gameState.chars[g_gameState.mainData.partyMembers[i]].currentHp + 1;
                     }

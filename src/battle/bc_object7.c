@@ -4,6 +4,7 @@
 #include "gamestate.h"
 #include "kernel.h"
 #include "battle/bc_object7.h"
+#include "party_stats.h"
 
 
 void func_800AF254(void) {
@@ -54,9 +55,9 @@ s32 func_800AF358(s32 arg0, s32 arg1, s32 arg2) {
 
     if (arg2 == 0) {
         for (i = 0; i < 32; i++) {
-            if (g_partyData.chars[arg0].magicArgs[i].id == arg1) {
-                if (g_partyData.chars[arg0].magicArgs[i].count < 100) {
-                    g_partyData.chars[arg0].magicArgs[i].count++;
+            if (g_partyData.members[arg0].magicArgs[i].id == arg1) {
+                if (g_partyData.members[arg0].magicArgs[i].count < 100) {
+                    g_partyData.members[arg0].magicArgs[i].count++;
                     return 0;
                 }
                 
@@ -65,9 +66,9 @@ s32 func_800AF358(s32 arg0, s32 arg1, s32 arg2) {
         }
         
         for (i = 0; i < 32; i++) {
-            if (g_partyData.chars[arg0].magicArgs[i].id == 0) {
-                g_partyData.chars[arg0].magicArgs[i].id = arg1;
-                g_partyData.chars[arg0].magicArgs[i].count++;
+            if (g_partyData.members[arg0].magicArgs[i].id == 0) {
+                g_partyData.members[arg0].magicArgs[i].id = arg1;
+                g_partyData.members[arg0].magicArgs[i].count++;
                 func_800229FC(arg0);
                 return 0;
             }
@@ -77,12 +78,12 @@ s32 func_800AF358(s32 arg0, s32 arg1, s32 arg2) {
     }
     
     for (i = 0; i < 32; i++) {
-        if (g_partyData.chars[arg0].magicArgs[i].id == arg1) {
-            if (g_partyData.chars[arg0].magicArgs[i].count != 0) {
-                g_partyData.chars[arg0].magicArgs[i].count--;
+        if (g_partyData.members[arg0].magicArgs[i].id == arg1) {
+            if (g_partyData.members[arg0].magicArgs[i].count != 0) {
+                g_partyData.members[arg0].magicArgs[i].count--;
                 
-                if (g_partyData.chars[arg0].magicArgs[i].count == 0) {
-                    g_partyData.chars[arg0].magicArgs[i].id = 0;
+                if (g_partyData.members[arg0].magicArgs[i].count == 0) {
+                    g_partyData.members[arg0].magicArgs[i].id = 0;
                     func_800229FC(arg0);
                     return 255;
                 }
@@ -220,7 +221,7 @@ void func_800AF6BC(s32 arg0) {
  * Walks @c D_800ED148.entities[0..2] (BattleSystem block) — for any slot whose
  * @c comFileId is not 0xFF, calls @c func_800AF6BC(i) (which copies the
  * entity's animation halfwords into the per-character anim cache) and then
- * mirrors @c entity->status into @c g_partyData.chars[i].persistentStatus.
+ * mirrors @c entity->status into @c g_partyData.members[i].persistentStatus.
  * Finishes by calling @c func_800AF654 to rebuild the global anim list.
  */
 void func_800AF740(void) {
@@ -229,7 +230,7 @@ void func_800AF740(void) {
     for (i = 0; i < 3; i++) {
         if (D_800ED148.entities[i].comFileId != 255) {
             func_800AF6BC(i);
-            g_partyData.chars[i].persistentStatus = D_800ED148.entities[i].status;
+            g_partyData.members[i].persistentStatus = D_800ED148.entities[i].status;
         }
     }
     
@@ -249,7 +250,7 @@ void func_800AF7C4(void) {
         }
         
         temp_a3 = &g_gameState.chars[g_gameState.mainData.partyMembers[i]];
-        character = &g_partyData.chars[i];
+        character = &g_partyData.members[i];
         
         for (j = 0; j < 32; j++) {
             temp_a3->magic[j].magicId  = character->magicArgs[j].id;
@@ -390,24 +391,24 @@ void func_800AFD0C(void) {
     
     for (i = 3; i < 7; i++) {
         if (!(D_800ED148.entities[i].status & 1)) {
-            g_partyData.unk574[0] = func_800AF9C4(g_partyData.unk574[0] + func_800AF9C4(func_800AFA64(i)));
+            g_partyData.memberExp[0] = func_800AF9C4(g_partyData.memberExp[0] + func_800AF9C4(func_800AFA64(i)));
         }
     }
     
-    tmp = g_partyData.unk574[0];
+    tmp = g_partyData.memberExp[0];
     for (i = 0; i < 3; i++) {
         if ((D_800ED148.entities[i].status & 1) || (D_800ED148.entities[i].status & 4)) {
-            g_partyData.unk574[i] = 0;
-            g_partyData.unk57A[i] = 0;
+            g_partyData.memberExp[i] = 0;
+            g_partyData.memberKillBonusExp[i] = 0;
         } 
         
         else {
-            g_partyData.unk574[i] = tmp;
+            g_partyData.memberExp[i] = tmp;
         }
     }
 
-    temp_s2 = g_partyData.unk5C0[0];
-    g_partyData.unk5C0[0] = 0;
+    temp_s2 = g_partyData.gfAp[0];
+    g_partyData.gfAp[0] = 0;
     for (i = 0; i < 3; i++) {
         if (!(D_800ED148.entities[i].controlFlags & 1) || ((D_800ED148.entities[i].status & 1) && (D_800ED148.entities[i].status & 4))) {
               continue;  
@@ -417,13 +418,13 @@ void func_800AFD0C(void) {
         if (idx != 0) {
             u16 div = tmp / idx;
             for (j = 0; j < idx; j++) {
-                if (g_gameState.gfs[sp10[j]].hp != 0) {
-                    g_partyData.unk580[sp10[j]] = div;
-                    g_partyData.unk5C0[sp10[j]] = temp_s2;
+                if (g_gameState.gfs[sp10[j]].currentHp != 0) {
+                    g_partyData.gfExp[sp10[j]] = div;
+                    g_partyData.gfAp[sp10[j]] = temp_s2;
                 } 
                 
                 else {
-                    g_partyData.unk5A0[sp10[j]] = 0;
+                    g_partyData.gfKillBonusExp[sp10[j]] = 0;
                 }
             }
         }

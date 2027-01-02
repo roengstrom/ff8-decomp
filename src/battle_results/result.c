@@ -203,29 +203,29 @@ void startBattleResults(void) {
         ctx->rewards[i].id = 0;
         ctx->rewards[i].count = 0;
     }
-    drop = g_partyData.unk5E0;
+    drop = g_partyData.itemDrops;
     count = 0;
     for (i = 0; i < 24; i++, drop++) {
-        if (drop->unk0 == 0) {
+        if (drop->itemId == 0) {
             break;
         }
-        if (drop->unk1 == 0) {
+        if (drop->count == 0) {
             continue;
         }
         for (j = 0; j < 32; j++) {
             if (ctx->rewards[j].id == 0) {
-                ctx->rewards[j].id = drop->unk0;
-                ctx->rewards[j].count = drop->unk1;
+                ctx->rewards[j].id = drop->itemId;
+                ctx->rewards[j].count = drop->count;
                 count++;
                 break;
             }
-            if (ctx->rewards[j].id == drop->unk0) {
-                ctx->rewards[j].count += drop->unk1;
+            if (ctx->rewards[j].id == drop->itemId) {
+                ctx->rewards[j].count += drop->count;
                 break;
             }
         }
     }
-    card = g_partyData.unk610;
+    card = g_partyData.cardDrops;
     for (i = 0; i < 8; i++) {
         id = *card++;
         if (id == 0xFF) {
@@ -262,9 +262,9 @@ void startBattleResults(void) {
     stack = getThreadStackTop();
     for (i = 0; i < 3; i++) {
         ctx->noExpPopup[i] = 0;
-        if (g_partyData.chars[i].characterId != PARTY_SLOT_EMPTY) {
-            level = g_partyData.chars[i].currentLevel;
-            status = g_partyData.chars[i].persistentStatus;
+        if (g_partyData.members[i].characterId != PARTY_SLOT_EMPTY) {
+            level = g_partyData.members[i].currentLevel;
+            status = g_partyData.members[i].persistentStatus;
             ctx->nameColor[i] = 7;
             if (status & STATUS_HP_CRITICAL) {
                 ctx->nameColor[i] = 2;
@@ -280,8 +280,8 @@ void startBattleResults(void) {
             } else {
                 prev = CalculatePartyMemberNextLevelExp(i, level - 1);
                 next = CalculatePartyMemberNextLevelExp(i, level);
-                ctx->expAcquired[i] = g_partyData.unk574[i] + g_partyData.unk57A[i];
-                ctx->nextLevelExp[i] = g_partyData.chars[i].expToNextLevel;
+                ctx->expAcquired[i] = g_partyData.memberExp[i] + g_partyData.memberKillBonusExp[i];
+                ctx->nextLevelExp[i] = g_partyData.members[i].expToNextLevel;
                 if (ctx->expAcquired[i] == 0) {
                     ctx->noExpPopup[i] = 0x41;
                     ctx->noExpRows |= 1 << i;
@@ -293,8 +293,8 @@ void startBattleResults(void) {
                 ctx->expStep[i] = next;
             }
             ctx->names[i] = GetPartyMemberName(i);
-            ctx->currentExp[i] = g_partyData.chars[i].currentExp;
-            ctx->level[i] = g_partyData.chars[i].currentLevel;
+            ctx->currentExp[i] = g_partyData.members[i].currentExp;
+            ctx->level[i] = g_partyData.members[i].currentLevel;
         } else {
             ctx->names[i] = NULL;
             ctx->expStep[i] = 0;
@@ -314,7 +314,7 @@ void startBattleResults(void) {
     for (i = 0; i < GF_COUNT; i++) {
         ctx->gfLearned[i] = 0xFF;
         if (g_gameState.gfs[i].unlocked & GF_EXISTS) {
-            exp = g_partyData.unk580[i] + g_partyData.unk5A0[i];
+            exp = g_partyData.gfExp[i] + g_partyData.gfKillBonusExp[i];
             if (AddGfExp(i, 0) != AddGfExp(i, exp)) {
                 ctx->gfLevelUp |= 1 << i;
                 ctx->gfWindows |= 1 << i;
@@ -322,10 +322,10 @@ void startBattleResults(void) {
             learning = g_gameState.gfs[i].learning;
             n = func_800369CC(i, list, 1);
             found = 0;
-            if (g_partyData.unk5C0[i] != 0) {
+            if (g_partyData.gfAp[i] != 0) {
                 for (m = 0; m < n; m++) {
                     if (learning == list[m].slotIndex && list[m].type == 1) {
-                        ctx->ap = g_partyData.unk5C0[i];
+                        ctx->ap = g_partyData.gfAp[i];
                         found = 1;
                     }
                 }
@@ -339,7 +339,7 @@ void startBattleResults(void) {
                 }
             }
             if (found) {
-                if (AddAbilityExp(i, g_partyData.unk5C0[i])) {
+                if (AddAbilityExp(i, g_partyData.gfAp[i])) {
                     learned = 0;
                     for (j = 0; j < n; j++) {
                         if (learning == list[j].slotIndex && list[j].type == 1) {

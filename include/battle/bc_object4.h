@@ -1,6 +1,7 @@
 #ifndef BC_OBJECT4_H
 #define BC_OBJECT4_H
 
+#include "party_stats.h"
 
 void func_800A6184(s32, s32, s32, u16);
 

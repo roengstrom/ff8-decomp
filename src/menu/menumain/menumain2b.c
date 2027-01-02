@@ -23,6 +23,8 @@
 #include "ui/font.h"
 #include "ui/icon.h"
 #include "ui/text.h"
+#include "battle.h"
+#include "kernel.h"
 
 /** @brief The persistent statuses the menu draws as icons: all but KO. */
 #define STATUS_ICON_MASK (STATUS_POISON | STATUS_PETRIFY | STATUS_DARKNESS | STATUS_SILENCE | \
@@ -1399,7 +1401,7 @@ void func_801F5190(s32 charId) {
     s32 i;
 
     data = &g_charMenuInfo[charId];
-    btlChars = &g_partyData.chars[0];
+    btlChars = &g_partyData.members[0];
     setPartyLeader(charId);
     data->currentLevel = btlChars->currentLevel;
     data->currentHp = btlChars->currentHp;
@@ -1458,7 +1460,7 @@ void func_801F5340(void) {
 void func_801F537C(s32 a0, BattleCharData *dst) {
     func_801F5300();
     func_801F5190(a0);
-    *dst = g_partyData.chars[0];
+    *dst = g_partyData.members[0];
     func_801F5340();
     recalcPartyStats();
 }
@@ -1622,7 +1624,7 @@ s32 func_801F57A4(s32 a0) {
 s32 func_801F57DC(s32 a0) {
     if (a0 >= 16) {
         a0 -= 16;
-        return g_gameState.gfs[a0].hp;
+        return g_gameState.gfs[a0].currentHp;
     } else {
         if (func_801F57A4(a0) & 1) {
             return 0;
@@ -1635,7 +1637,7 @@ s32 func_801F57DC(s32 a0) {
 void func_801F5868(s32 entityId, s32 hp) {
     if (entityId >= 16) {
         s32 gfId = entityId - 16;
-        g_gameState.gfs[gfId].hp = hp;
+        g_gameState.gfs[gfId].currentHp = hp;
         g_partyData.gfs[gfId].hp = hp;
     } else {
         g_gameState.chars[entityId].currentHp = hp;

@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "menu.h"
-#include "battle.h"
+#include "party_stats.h"
 #include "ability_list.h"
 
 /* Public prototypes (junction-menu entry points + magic-list callback). */
