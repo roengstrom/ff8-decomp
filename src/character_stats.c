@@ -436,14 +436,14 @@ s32 AddPartyMemberExp(s32 partySlot, u16 exp) {
     }
     cd = &g_gameState.chars[charIdx];
     bc = &g_partyData.chars[partySlot];
-    oldLevel = GetCharacterLevelFromExp(cd->experience, charIdx);
-    cd->experience += exp;
-    bc->currentExp = cd->experience;
-    level = GetCharacterLevelFromExp(cd->experience, charIdx);
+    oldLevel = GetCharacterLevelFromExp(cd->totalExp, charIdx);
+    cd->totalExp += exp;
+    bc->currentExp = cd->totalExp;
+    level = GetCharacterLevelFromExp(cd->totalExp, charIdx);
     if (level >= 100) {
         level = 100;
-        cd->experience = CalculateNextLevelExp(99, g_kernel.characters[charIdx].expPerLevel, g_kernel.characters[charIdx].expGrowth);
-        bc->currentExp = cd->experience;
+        cd->totalExp = CalculateNextLevelExp(99, g_kernel.characters[charIdx].expPerLevel, g_kernel.characters[charIdx].expGrowth);
+        bc->currentExp = cd->totalExp;
     }
     if (oldLevel != 100) {
         for (i = 0; i < level - oldLevel; i++) {
@@ -474,10 +474,10 @@ s32 AddPartyMemberExp(s32 partySlot, u16 exp) {
  */
 s32 AddGfExp(s32 gfIdx, u16 exp) {
     GfSaveData *gf = &g_gameState.gfs[gfIdx];
-    s32 level = GetGfLevelFromExp(gf->exp += (exp & 0xFFFF), gfIdx);
+    s32 level = GetGfLevelFromExp(gf->totalExp += (exp & 0xFFFF), gfIdx);
     if (level >= 100) {
         level = 100;
-        gf->exp = CalculateNextLevelExp(99, g_kernel.junctionableGfs[gfIdx].xpParamB,
+        gf->totalExp = CalculateNextLevelExp(99, g_kernel.junctionableGfs[gfIdx].xpParamB,
                                         g_kernel.junctionableGfs[gfIdx].xpParamC);
     }
     return level;

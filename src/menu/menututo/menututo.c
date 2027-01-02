@@ -174,7 +174,7 @@ void func_801E2ABC(TutoState *output) {
     for (i = 0; i < GF_COUNT; i++) {
         g_gameState.gfs[i] = *gfSrc;
         gfSrc++;
-        g_gameState.gfs[i].hp = 9999;
+        g_gameState.gfs[i].currentHp = 9999;
         CopyString(g_gameState.gfs[i].name, save->gfs[i].name);
     }
 

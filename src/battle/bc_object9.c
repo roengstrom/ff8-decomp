@@ -1177,9 +1177,9 @@ s32 func_800B2224(u8* arg0, s32 size) {
 
     for (i = 0; i < size; i++) {
         idx = *arg0++;
-        if (g_gameState.chars[idx].experience < tmp) {
+        if (g_gameState.chars[idx].totalExp < tmp) {
             ret = idx;
-            tmp = g_gameState.chars[idx].experience;
+            tmp = g_gameState.chars[idx].totalExp;
         }
     }
  

@@ -418,7 +418,7 @@ void func_800AFD0C(void) {
         if (idx != 0) {
             u16 div = tmp / idx;
             for (j = 0; j < idx; j++) {
-                if (g_gameState.gfs[sp10[j]].hp != 0) {
+                if (g_gameState.gfs[sp10[j]].currentHp != 0) {
                     g_partyData.unk580[sp10[j]] = div;
                     g_partyData.unk5C0[sp10[j]] = temp_s2;
                 } 

@@ -1431,7 +1431,7 @@ void func_800A44FC(s32 arg0) {
 
     temp_s0 = &D_800ED148.taskData[arg0];
     temp_s1 = &g_partyData.chars[temp_s0->unkC];
-    g_gameState.gfs[temp_s1->summoningGfId - 64].hp = temp_s1->summoningCurrentHp;
+    g_gameState.gfs[temp_s1->summoningGfId - 64].currentHp = temp_s1->summoningCurrentHp;
 
     if ((D_800ED148.entities[temp_s0->unkC].controlFlags & CTRL_FLAG_400)) {
         return;
@@ -1468,7 +1468,7 @@ void func_800A4618(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     temp_s0->summoningTime = arg0 * 4;
     temp_s0->summoningTimeLeft = arg0 * 4;
     
-    temp_v0_2 = g_gameState.gfs[arg3 - 64].hp;
+    temp_v0_2 = g_gameState.gfs[arg3 - 64].currentHp;
     temp_s0->summoningCurrentHp = temp_v0_2;
     D_800ED148.entities[arg1].hpDisplay = temp_v0_2;
     temp_s0->summoningMaxHp = g_partyData.gfs[arg3 - 64].maxHp;

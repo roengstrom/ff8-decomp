@@ -1624,7 +1624,7 @@ s32 func_801F57A4(s32 a0) {
 s32 func_801F57DC(s32 a0) {
     if (a0 >= 16) {
         a0 -= 16;
-        return g_gameState.gfs[a0].hp;
+        return g_gameState.gfs[a0].currentHp;
     } else {
         if (func_801F57A4(a0) & 1) {
             return 0;
@@ -1637,7 +1637,7 @@ s32 func_801F57DC(s32 a0) {
 void func_801F5868(s32 entityId, s32 hp) {
     if (entityId >= 16) {
         s32 gfId = entityId - 16;
-        g_gameState.gfs[gfId].hp = hp;
+        g_gameState.gfs[gfId].currentHp = hp;
         g_partyData.gfs[gfId].hp = hp;
     } else {
         g_gameState.chars[entityId].currentHp = hp;

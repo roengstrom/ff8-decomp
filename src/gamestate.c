@@ -264,7 +264,7 @@ s32 getGfAvailabilityMask(void) {
  * @param gfIdx GF index (0-15).
  */
 static void copyGfHpToSave(s32 gfIdx) {
-    g_gameState.gfs[gfIdx].hp = g_partyData.gfs[gfIdx].maxHp;
+    g_gameState.gfs[gfIdx].currentHp = g_partyData.gfs[gfIdx].maxHp;
 }
 
 

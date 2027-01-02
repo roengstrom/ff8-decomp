@@ -7,26 +7,22 @@
 #define GF_COUNT 16
 
 /**
- * @brief Per-GF save data (stride 68 bytes).
- *
- * 16 entries at g_gameState + 0x50 (0x800773C8).
- * This is the persistent save-file GF data — distinct from the runtime
- * ability tables in g_kernel (0x80078E00, see kernel.h).
+ * @brief GF as stored in the save file
  */
 typedef struct {
-    /* 0x00 */ u8 name[12];              /**< GF name (null-terminated). */
-    /* 0x0C */ u32 exp;                  /**< Total experience points. */
-    /* 0x10 */ u8 unknown10;             /**< Unknown. */
-    /* 0x11 */ u8 unlocked; /**< GF exists/unlocked flag. */
-    /* 0x12 */ u16 hp;                   /**< Current HP. */
-    /* 0x14 */ s32 completeAbilities[4]; /**< Learned ability flags (128-bit bitfield, accessed as 4 words). */
-    /* 0x24 */ u8 aps[24];              /**< AP per ability slot (22 used + 2 unused). */
-    /* 0x3C */ u16 kills;                /**< Kill count. */
-    /* 0x3E */ u16 kos;                  /**< KO count. */
-    /* 0x40 */ u8 learning;              /**< Currently learning ability index. */
-    /* 0x41 */ u8 forgotten1;            /**< Forgotten abilities bitfield byte 0. */
-    /* 0x42 */ u8 forgotten2;            /**< Forgotten abilities bitfield byte 1. */
-    /* 0x43 */ u8 forgotten3;            /**< Forgotten abilities bitfield byte 2. */
+    /* 0x00 */ u8 name[12];
+    /* 0x0C */ u32 totalExp;
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unlocked;
+    /* 0x12 */ u16 currentHp;
+    /* 0x14 */ s32 completeAbilities[4];
+    /* 0x24 */ u8 aps[24];
+    /* 0x3C */ u16 kills;
+    /* 0x3E */ u16 kos;
+    /* 0x40 */ u8 learning;
+    /* 0x41 */ u8 forgotten1;
+    /* 0x42 */ u8 forgotten2;
+    /* 0x43 */ u8 forgotten3;
 } GfSaveData; /* 0x44 = 68 bytes */
 
 /** @brief GfSaveData.unlocked bit 0: GF is unlocked/owned. */
@@ -52,10 +48,6 @@ enum GfId {
     GF_EDEN       = 15,
     GF_NONE = 0xFF
 };
-
-/** @brief Get 24-bit forgotten abilities bitfield from GfSaveData. */
-#define GF_GET_FORGOTTEN(gf) \
-    ((u32)(gf).forgotten1 | ((u32)(gf).forgotten2 << 8) | ((u32)(gf).forgotten3 << 16))
 
 /**
  * @brief 8-byte view at &AbilityEntry[0].cap (= D_8007CEE4).

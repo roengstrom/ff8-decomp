@@ -175,10 +175,10 @@ void func_800BD5E0(void) {
 
     for (i = 0; i < 16; i++) {
         if (g_gameState.gfs[i].unlocked & 1) {
-            u16 hp = g_gameState.gfs[i].hp;
+            u16 hp = g_gameState.gfs[i].currentHp;
             if (hp != 0) {
-                if (g_gameState.gfs[i].hp < g_partyData.gfs[i].maxHp) {
-                    g_gameState.gfs[i].hp++;
+                if (g_gameState.gfs[i].currentHp < g_partyData.gfs[i].maxHp) {
+                    g_gameState.gfs[i].currentHp++;
                 }
             }
         }

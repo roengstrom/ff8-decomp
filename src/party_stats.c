@@ -193,9 +193,9 @@ void func_80022E08(s32 charIdx, s32 slot) {
         return;
     }
     bc->currentHp = cd->currentHp;
-    bc->currentExp = cd->experience;
-    bc->expToNextLevel = GetCharacterExpToNextLevel(cd->experience, charIdx);
-    bc->currentLevel = GetCharacterLevelFromExp(cd->experience, charIdx);
+    bc->currentExp = cd->totalExp;
+    bc->expToNextLevel = GetCharacterExpToNextLevel(cd->totalExp, charIdx);
+    bc->currentLevel = GetCharacterLevelFromExp(cd->totalExp, charIdx);
     bc->modelVariant = cd->modelVariant;
     bc->weaponId = GetCharacterWeaponId(charIdx);
     bc->persistentStatus = cd->statusFlags;
@@ -211,7 +211,7 @@ void func_80022E08(s32 charIdx, s32 slot) {
             bc->gfArgs[j].id = BATTLE_GF_ID_BASE + i;
             bc->gfArgs[j].count = 1;
             bc->gfArgs[j].flags = 0;
-            if (g_gameState.gfs[i].hp == 0) {
+            if (g_gameState.gfs[i].currentHp == 0) {
                 bc->gfArgs[j].flags = BTL_CMD_ARG_UNAVAILABLE;
             }
             bc->gfArgs[j].targetInfo = g_kernel.junctionableGfs[i].targetInfo;
@@ -301,8 +301,8 @@ void func_800231E0(s32 charIdx, s32 battleSlot) {
 
     func_800229FC(battleSlot);
 
-    bc->expToNextLevel = GetCharacterExpToNextLevel(cd->experience, charIdx);
-    bc->currentLevel = GetCharacterLevelFromExp(cd->experience, charIdx);
+    bc->expToNextLevel = GetCharacterExpToNextLevel(cd->totalExp, charIdx);
+    bc->currentLevel = GetCharacterLevelFromExp(cd->totalExp, charIdx);
 
     hp = clampToMaxHp(bc->statMultipliers[JUNCTION_HP] * CalculateCharacterBaseMaxHp(bc->currentLevel, charIdx) / 100);
     bc->maxHp = hp;
@@ -361,8 +361,8 @@ void func_8002363C(s32 gfIdx) {
     gs->hpPercent = 100;
     gs->flags = 0;
     gs->sumMagBonus = 0;
-    gs->level = GetGfLevelFromExp(save->exp, gfIdx);
-    gs->exp = save->exp;
+    gs->level = GetGfLevelFromExp(save->totalExp, gfIdx);
+    gs->exp = save->totalExp;
     ability = 2 * 32;
     for (k = 2; k < 4; k++) {
         bits = save->completeAbilities[k];
@@ -381,10 +381,10 @@ void func_8002363C(s32 gfIdx) {
         }
     }
     gs->maxHp = clampToMaxHp(gs->hpPercent * CalculateGfBaseMaxHp(gs->level, gfIdx) / 100);
-    if (gs->maxHp < save->hp) {
-        save->hp = gs->maxHp;
+    if (gs->maxHp < save->currentHp) {
+        save->currentHp = gs->maxHp;
     }
-    gs->hp = save->hp;
+    gs->hp = save->currentHp;
     hp = gs->hp;
     if (hp < gs->maxHp >> 2) {
         gs->flags |= GF_STATS_LOW_HP;

@@ -1371,7 +1371,7 @@ s32 func_8009EA08(s32 unused, s32 arg1) {
  *
  * If the entity's @c controlFlags bit 0x20000 is set, queries the current
  * target list (up to 16) and for each target:
- *   - Scales their @c gfs[].hp by @c effectMult % of their battle hp,
+ *   - Scales their @c gfs[].currentHp by @c effectMult % of their battle hp,
  *   - Triggers a battle event via @c func_8002363C,
  *   - Clears bit 1 in the matching itemSlot flag byte.
  *
@@ -1394,7 +1394,7 @@ void func_8009EAEC(s32 charIdx) {
 
     if (count != 0) {
         for (i = 0; i < count; i++) {
-            g_gameState.gfs[sp10[i]].hp += (D_800ED148.effectMult * g_partyData.gfs[sp10[i]].maxHp) / 100;
+            g_gameState.gfs[sp10[i]].currentHp += (D_800ED148.effectMult * g_partyData.gfs[sp10[i]].maxHp) / 100;
 
             func_8002363C(sp10[i]);
 

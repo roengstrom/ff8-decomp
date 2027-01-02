@@ -1629,7 +1629,7 @@ u16 func_801F2370(void) {
     s32 i;
 
     for (i = 0; i < GF_COUNT; i++) {
-        if (g_gameState.gfs[i].hp != 0) {
+        if (g_gameState.gfs[i].currentHp != 0) {
             mask |= 1 << i;
         }
     }
