@@ -4,6 +4,24 @@
  */
 #include "common.h"
 
+typedef struct {
+    /** 0x00 */ u8 unk00[74];
+    /** 0x4A */ u16 unk4A;
+} D_801C8CD4_Data;
+
+typedef struct {
+    /** 0x00 */ u8 unk00[65];
+    /** 0x41 */ u8 unk41;
+    /** 0x42 */ u8 unk42[6];
+    /** 0x48 */ u8 unk48[16];
+} D_801C8CE0_Data;
+
+extern D_801C8CD4_Data *D_801C8CD4;
+extern D_801C8CE0_Data *D_801C8CE0;
+extern s16 *D_801C8CF0;
+
+static void func_801A8578(void);
+
 INCLUDE_ASM("asm/ovl/effect_248/nonmatchings/effect_248", func_801A0000);
 
 INCLUDE_ASM("asm/ovl/effect_248/nonmatchings/effect_248", func_801A008C);
@@ -770,7 +788,19 @@ INCLUDE_ASM("asm/ovl/effect_248/nonmatchings/effect_248", func_801A83EC);
 
 INCLUDE_ASM("asm/ovl/effect_248/nonmatchings/effect_248", func_801A84FC);
 
-INCLUDE_ASM("asm/ovl/effect_248/nonmatchings/effect_248", func_801A8578);
+static void func_801A8578(void) {
+    s32 count = D_801C8CD4->unk4A >> 12;
+    s32 i;
+
+    D_801C8CE0->unk41 = count;
+    D_801C8CF0++;
+    for (i = 0; i < count; i++) {
+        s32 value = *D_801C8CF0;
+
+        D_801C8CE0->unk48[i] = value;
+        D_801C8CF0++;
+    }
+}
 
 void func_801A85E8(void) {
 }

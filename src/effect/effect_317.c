@@ -3,6 +3,21 @@
  * @brief Acid (Quistis)
  */
 #include "common.h"
+#include "battle.h"
+#include "battle/bc_object9.h"
+#include "battle/bc_object15.h"
+
+typedef struct {
+    /** 0x00 */ u8 unk00[12];
+    /** 0x0C */ s32 unk0C;
+    /** 0x10 */ SVECTOR unk10;
+    /** 0x18 */ SVECTOR unk18;
+} func_801A21A0_arg0;
+
+extern void *D_801D34C4;
+extern BattleSpriteAnim D_801A6518;
+
+static s32 func_801A21A0(func_801A21A0_arg0 *arg0);
 
 INCLUDE_ASM("asm/ovl/effect_317/nonmatchings/effect_317", func_801A0000);
 
@@ -52,7 +67,27 @@ INCLUDE_ASM("asm/ovl/effect_317/nonmatchings/effect_317", func_801A203C);
 
 INCLUDE_ASM("asm/ovl/effect_317/nonmatchings/effect_317", func_801A20F0);
 
-INCLUDE_ASM("asm/ovl/effect_317/nonmatchings/effect_317", func_801A21A0);
+static s32 func_801A21A0(func_801A21A0_arg0 *arg0) {
+    BattleSpritePrim *prim;
+    s32 frame;
+    void *head;
+
+    func_800C96E4(&arg0->unk10, arg0->unk10.pad, 0);
+    prim = func_800B3698(sizeof(BattleSpritePrim));
+    prim->anim = &D_801A6518;
+    prim->frame = arg0->unk0C;
+    prim->flags = 0;
+    head = D_801D34C4;
+    D_801D34C4 = func_800C9E10(prim, D_800FA5E8->ot, 2, head);
+    func_800B36B8(sizeof(BattleSpritePrim));
+    frame = arg0->unk0C + 1;
+    arg0->unk10.vx += arg0->unk18.vx;
+    arg0->unk10.vy += arg0->unk18.vy;
+    arg0->unk10.vz += arg0->unk18.vz;
+    arg0->unk18.vy += 16;
+    arg0->unk0C = frame;
+    return (frame >= 9) * 2;
+}
 
 INCLUDE_ASM("asm/ovl/effect_317/nonmatchings/effect_317", func_801A227C);
 

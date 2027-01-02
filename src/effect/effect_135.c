@@ -3,6 +3,22 @@
  * @brief Reflect Beam
  */
 #include "common.h"
+#include "battle.h"
+#include "battle/bc_object9.h"
+#include "battle/bc_object15.h"
+
+typedef struct {
+    /** 0x00 */ u8 unk00[12];
+    /** 0x0C */ SVECTOR unk0C;
+    /** 0x14 */ s16 unk14[3];
+    /** 0x1A */ s16 unk1A;
+    /** 0x1C */ s16 unk1C[3];
+} func_801A31D0_arg0;
+
+extern BattleSpriteAnim D_801A44E0;
+extern void *D_801DF2B4;
+
+static s32 func_801A31D0(func_801A31D0_arg0 *arg0);
 
 INCLUDE_ASM("asm/ovl/effect_135/nonmatchings/effect_135", func_801A0000);
 
@@ -54,7 +70,29 @@ INCLUDE_ASM("asm/ovl/effect_135/nonmatchings/effect_135", func_801A3080);
 
 INCLUDE_ASM("asm/ovl/effect_135/nonmatchings/effect_135", func_801A3128);
 
-INCLUDE_ASM("asm/ovl/effect_135/nonmatchings/effect_135", func_801A31D0);
+static s32 func_801A31D0(func_801A31D0_arg0 *arg0) {
+    BattleSpritePrim *prim;
+    s16 frame;
+    void *head;
+
+    prim = func_800B3698(sizeof(BattleSpritePrim));
+    func_800C96E4(&arg0->unk0C, 2048, -512);
+    prim->anim = &D_801A44E0;
+    prim->frame = arg0->unk0C.pad;
+    prim->flags = 0;
+    head = D_801DF2B4;
+    D_801DF2B4 = func_800C9E10(prim, D_800FA5E8->ot, 2, head);
+    func_800B36B8(sizeof(BattleSpritePrim));
+    frame = arg0->unk0C.pad + 1;
+    arg0->unk14[0] += arg0->unk1C[0];
+    arg0->unk14[1] += arg0->unk1C[1];
+    arg0->unk14[2] += arg0->unk1C[2];
+    arg0->unk0C.pad = frame;
+    arg0->unk0C.vx += arg0->unk14[0];
+    arg0->unk0C.vy += arg0->unk14[1];
+    arg0->unk0C.vz += arg0->unk14[2];
+    return (frame > 7) * 2;
+}
 
 INCLUDE_ASM("asm/ovl/effect_135/nonmatchings/effect_135", func_801A32D8);
 

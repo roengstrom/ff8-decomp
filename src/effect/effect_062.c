@@ -3,6 +3,11 @@
  * @brief Devour
  */
 #include "common.h"
+#include "effect.h"
+
+void func_801A18EC(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s32);
+
+static void func_801A1E50(EffectEntity *arg0);
 
 INCLUDE_ASM("asm/ovl/effect_062/nonmatchings/effect_062", func_801A0000);
 
@@ -91,7 +96,12 @@ INCLUDE_ASM("asm/ovl/effect_062/nonmatchings/effect_062", func_801A1CF8);
 
 INCLUDE_ASM("asm/ovl/effect_062/nonmatchings/effect_062", func_801A1D90);
 
-INCLUDE_ASM("asm/ovl/effect_062/nonmatchings/effect_062", func_801A1E50);
+static void func_801A1E50(EffectEntity *arg0) {
+    s16 x = arg0->pos.vx;
+
+    func_801A18EC(x += 96, 16, 384, 256, 256, 40, 0, 216, 320, 241, arg0->unk050, 1);
+    func_801A18EC(x += 256, 16, 512, 256, 192, 40, 0, 216, 320, 241, arg0->unk050, 1);
+}
 
 INCLUDE_ASM("asm/ovl/effect_062/nonmatchings/effect_062", func_801A1F44);
 

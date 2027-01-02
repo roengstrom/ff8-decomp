@@ -4,6 +4,28 @@
  */
 #include "common.h"
 
+typedef struct {
+    /** 0x00 */ u8 unk00[4];
+    /** 0x04 */ s16 unk04;
+    /** 0x06 */ s16 unk06;
+    /** 0x08 */ s16 unk08;
+    /** 0x0A */ u8 unk0A;
+    /** 0x0B */ u8 unk0B;
+    /** 0x0C */ s8 unk0C;
+    /** 0x0D */ s8 unk0D;
+    /** 0x0E */ s8 unk0E;
+    /** 0x0F */ s8 unk0F;
+} D_801A3DB0_Entry;
+
+typedef struct {
+    /** 0x00 */ u8 unk00[19548];
+    /** 0x4C5C */ D_801A3DB0_Entry unk4C5C[160];
+} D_801A3E14_Data;
+
+extern D_801A3E14_Data *D_801A3E14;
+
+static void func_80199880(void);
+
 INCLUDE_ASM("asm/ovl/effect_325/nonmatchings/effect_325", func_80190000);
 
 INCLUDE_ASM("asm/ovl/effect_325/nonmatchings/effect_325", func_80190020);
@@ -138,7 +160,25 @@ INCLUDE_ASM("asm/ovl/effect_325/nonmatchings/effect_325", func_80199684);
 
 INCLUDE_ASM("asm/ovl/effect_325/nonmatchings/effect_325", func_80199710);
 
-INCLUDE_ASM("asm/ovl/effect_325/nonmatchings/effect_325", func_80199880);
+static void func_80199880(void) {
+    D_801A3DB0_Entry *p = D_801A3E14->unk4C5C;
+    s32 i;
+
+
+    for (i = 160; i != 0; i--, p++) {
+        if (p->unk0F != 0) {
+            s8 x = p->unk0C;
+            s8 y = p->unk0D;
+            s8 z = p->unk0E;
+
+            p->unk0F--;
+            p->unk04 += x * 4;
+            p->unk06 += y * 4;
+            p->unk08 += z * 4;
+            p->unk0B -= 2;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_325/nonmatchings/effect_325", func_8019990C);
 

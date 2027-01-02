@@ -3,6 +3,21 @@
  * @brief X-ATM092 Death
  */
 #include "common.h"
+#include "battle.h"
+#include "battle/bc_object9.h"
+#include "battle/bc_object15.h"
+
+typedef struct {
+    /** 0x00 */ u8 unk00[12];
+    /** 0x0C */ SVECTOR unk0C;
+    /** 0x14 */ s16 unk14[3];
+    /** 0x1A */ s16 unk1A;
+} func_801A3E54_arg0;
+
+extern BattleSpriteAnim D_801A763C;
+extern void *D_801D6B48;
+
+static s32 func_801A3E54(func_801A3E54_arg0 *arg0);
 
 INCLUDE_ASM("asm/ovl/effect_276/nonmatchings/effect_276", func_801A0000);
 
@@ -62,7 +77,27 @@ INCLUDE_ASM("asm/ovl/effect_276/nonmatchings/effect_276", func_801A3BC0);
 
 INCLUDE_ASM("asm/ovl/effect_276/nonmatchings/effect_276", func_801A3D5C);
 
-INCLUDE_ASM("asm/ovl/effect_276/nonmatchings/effect_276", func_801A3E54);
+static s32 func_801A3E54(func_801A3E54_arg0 *arg0) {
+    BattleSpritePrim *prim;
+    s16 frame;
+    void *head;
+
+    prim = func_800B3698(sizeof(BattleSpritePrim));
+    func_800C96E4(&arg0->unk0C, arg0->unk1A, -(arg0->unk1A >> 2));
+    prim->anim = &D_801A763C;
+    prim->frame = arg0->unk0C.pad >> 1;
+    prim->flags = 0;
+    head = D_801D6B48;
+    D_801D6B48 = func_800C9E10(prim, D_800FA5E8->ot, 2, head);
+    func_800B36B8(sizeof(BattleSpritePrim));
+    frame = arg0->unk0C.pad + 1;
+    arg0->unk0C.vx += arg0->unk14[0];
+    arg0->unk0C.vy += arg0->unk14[1];
+    arg0->unk0C.vz += arg0->unk14[2];
+    arg0->unk14[1] -= 5;
+    arg0->unk0C.pad = frame;
+    return (frame > 27) * 2;
+}
 
 INCLUDE_ASM("asm/ovl/effect_276/nonmatchings/effect_276", func_801A3F4C);
 

@@ -3,6 +3,25 @@
  * @brief Tonberry Summon (Chef's Knife)
  */
 #include "common.h"
+#include "psxsdk/libc.h"
+#include "battle/bc_object15.h"
+
+typedef struct {
+    /** 0x00 */ u8 unk00[41];
+    /** 0x29 */ u8 unk29;
+    /** 0x2A */ u8 unk2A[34];
+    /** 0x4C */ BattleSpriteAnim *unk4C;
+    /** 0x50 */ s16 unk50;
+    /** 0x52 */ s16 unk52;
+    /** 0x54 */ s16 unk54;
+    /** 0x56 */ s16 unk56;
+    /** 0x58 */ u8 unk58[20];
+    /** 0x6C */ SVECTOR unk6C;
+} func_8019C038_arg0;
+
+extern BattleSpriteAnim D_8019E0C4;
+
+static void func_8019C038(func_8019C038_arg0 *arg0);
 
 INCLUDE_ASM("asm/ovl/effect_090/nonmatchings/effect_090", func_80190000);
 
@@ -413,7 +432,15 @@ void func_8019BF80(void) {
 
 INCLUDE_ASM("asm/ovl/effect_090/nonmatchings/effect_090", func_8019BF88);
 
-INCLUDE_ASM("asm/ovl/effect_090/nonmatchings/effect_090", func_8019C038);
+static void func_8019C038(func_8019C038_arg0 *arg0) {
+    arg0->unk4C = &D_8019E0C4;
+    arg0->unk56 = 0;
+    arg0->unk52 = 9;
+    arg0->unk6C.vx = rand() % 768 - 384;
+    arg0->unk6C.vy = -640 - rand() % 768;
+    arg0->unk6C.vz = rand() % 768 + 640;
+    arg0->unk29++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_090/nonmatchings/effect_090", func_8019C128);
 

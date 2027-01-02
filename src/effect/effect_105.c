@@ -3,6 +3,14 @@
  * @brief Thundaga
  */
 #include "common.h"
+#include "psxsdk/libgte.h"
+
+typedef struct {
+    /** 0x00 */ u8 unk00[40];
+    /** 0x28 */ CVECTOR unk28;
+} func_801A346C_arg0;
+
+static void func_801A346C(func_801A346C_arg0 *arg0, CVECTOR *arg1, s32 arg2, s32 arg3);
 
 INCLUDE_ASM("asm/ovl/effect_105/nonmatchings/effect_105", func_801A0000);
 
@@ -66,7 +74,17 @@ INCLUDE_ASM("asm/ovl/effect_105/nonmatchings/effect_105", func_801A32A4);
 
 INCLUDE_ASM("asm/ovl/effect_105/nonmatchings/effect_105", func_801A33B8);
 
-INCLUDE_ASM("asm/ovl/effect_105/nonmatchings/effect_105", func_801A346C);
+static void func_801A346C(func_801A346C_arg0 *arg0, CVECTOR *arg1, s32 arg2, s32 arg3) {
+    if (arg2 == arg3) {
+        arg0->unk28.r = arg0->unk28.g = arg0->unk28.b = 255;
+    } else if (arg2 == arg3 + 1) {
+        arg0->unk28.r = (arg1->r + 255) >> 1;
+        arg0->unk28.g = (arg1->g + 255) >> 1;
+        arg0->unk28.b = (arg1->b + 255) >> 1;
+    } else if (arg2 == arg3 + 2) {
+        arg0->unk28 = *arg1;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_105/nonmatchings/effect_105", func_801A34FC);
 

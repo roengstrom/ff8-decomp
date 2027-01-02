@@ -14,6 +14,32 @@
 #include "effect/lib/step.h"
 #include "effect/effect_022_0D00.h"
 #include "effect/effect_022.h"
+#include "psxsdk/libc.h"
+
+typedef struct func_801A72F8_arg0 {
+    /** 0x00 */ u8 pad00[20];
+    /** 0x14 */ struct func_801A72F8_arg0 *unk14;
+    /** 0x18 */ u8 pad18[4];
+    /** 0x1C */ SVECTOR unk1C;
+    /** 0x24 */ u8 pad24[5];
+    /** 0x29 */ u8 unk29;
+    /** 0x2A */ u8 pad2A[34];
+    /** 0x4C */ u8 *unk4C;
+    /** 0x50 */ u8 pad50[2];
+    /** 0x52 */ s16 unk52;
+    /** 0x54 */ u8 pad54[4];
+    /** 0x58 */ s16 unk58[3];
+    /** 0x5E */ u8 pad5E[2];
+    /** 0x60 */ s16 unk60[3];
+    /** 0x66 */ u8 pad66[18];
+    /** 0x78 */ SVECTOR unk78;
+    /** 0x80 */ u8 pad80[6];
+    /** 0x86 */ s16 unk86;
+} func_801A72F8_arg0;
+
+extern u8 D_801A9F90[];
+
+static void func_801A72F8(func_801A72F8_arg0 *arg0);
 
 static void func_801A74CC(EffectEntity *arg0);
 static void func_801A764C(EffectEntity *arg0);
@@ -107,7 +133,23 @@ void func_801A7224(void) {
 
 INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A722C);
 
-INCLUDE_ASM("asm/ovl/effect_022/nonmatchings/effect_022", func_801A72F8);
+static void func_801A72F8(func_801A72F8_arg0 *arg0) {
+    func_801A72F8_arg0 *parent = arg0->unk14;
+    s32 steps;
+
+    arg0->unk1C = parent->unk78;
+    func_801A0D00(arg0, parent->unk86 * 1280 / ONE);
+    arg0->unk4C = D_801A9F90;
+    steps = (rand() & 7) + 12;
+    arg0->unk58[0] = (arg0->unk1C.vx - parent->unk78.vx) / steps;
+    arg0->unk58[1] = (arg0->unk1C.vy - parent->unk78.vy) / steps;
+    arg0->unk58[2] = (arg0->unk1C.vz - parent->unk78.vz) / steps;
+    arg0->unk60[0] = -arg0->unk58[0] / 12;
+    arg0->unk52 = 11;
+    arg0->unk29++;
+    arg0->unk60[1] = -arg0->unk58[1] / 12;
+    arg0->unk60[2] = -arg0->unk58[2] / 12;
+}
 
 static void func_801A74CC(EffectEntity *arg0) {
     // 0x60..0x65 holds an SVECTOR on this path, overlaying unk060 and unk063.

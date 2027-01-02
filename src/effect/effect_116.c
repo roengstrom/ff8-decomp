@@ -3,6 +3,12 @@
  * @brief Quezacotl Summon (Thunder Storm)
  */
 #include "common.h"
+#include "effect.h"
+
+extern EffectAnimSet *D_801B1770;
+
+static void func_801904B0(void);
+static void func_8019054C(void);
 
 INCLUDE_ASM("asm/ovl/effect_116/nonmatchings/effect_116", func_80190000);
 
@@ -24,9 +30,21 @@ INCLUDE_ASM("asm/ovl/effect_116/nonmatchings/effect_116", func_8019035C);
 
 INCLUDE_ASM("asm/ovl/effect_116/nonmatchings/effect_116", func_8019041C);
 
-INCLUDE_ASM("asm/ovl/effect_116/nonmatchings/effect_116", func_801904B0);
+static void func_801904B0(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/ovl/effect_116/nonmatchings/effect_116", func_8019054C);
+    for (i = 0; i < D_801B1770->anims->unk010; i++) {
+        D_800EF2D0[D_801B1770->anims->parts[i].unk000].flags |= BATTLE_SLOT_FLAG_UNK04;
+    }
+}
+
+static void func_8019054C(void) {
+    s32 i;
+
+    for (i = 0; i < D_801B1770->anims->unk010; i++) {
+        D_800EF2D0[D_801B1770->anims->parts[i].unk000].flags &= ~BATTLE_SLOT_FLAG_UNK04;
+    }
+}
 
 INCLUDE_ASM("asm/ovl/effect_116/nonmatchings/effect_116", func_801905E8);
 

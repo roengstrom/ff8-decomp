@@ -3,6 +3,23 @@
  * @brief Doom
  */
 #include "common.h"
+#include "psxsdk/libc.h"
+#include "psxsdk/libgte.h"
+
+typedef struct {
+    /** 0x00 */ u8 unk00[41];
+    /** 0x29 */ u8 unk29;
+    /** 0x2A */ u8 unk2A[6];
+    /** 0x30 */ VECTOR unk30;
+    /** 0x40 */ u8 unk40[4];
+    /** 0x44 */ SVECTOR unk44;
+    /** 0x4C */ void *unk4C;
+    /** 0x50 */ s16 unk50;
+} func_801B2504_arg0;
+
+extern u8 D_801B3AFC[];
+
+static void func_801B2504(func_801B2504_arg0 *arg0);
 
 INCLUDE_ASM("asm/ovl/effect_008/nonmatchings/effect_008", func_801A0000);
 
@@ -524,7 +541,15 @@ void func_801B245C(void) {
 
 INCLUDE_ASM("asm/ovl/effect_008/nonmatchings/effect_008", func_801B2464);
 
-INCLUDE_ASM("asm/ovl/effect_008/nonmatchings/effect_008", func_801B2504);
+static void func_801B2504(func_801B2504_arg0 *arg0) {
+    arg0->unk4C = D_801B3AFC;
+    arg0->unk30.vx = arg0->unk30.vy = arg0->unk30.vz = rand() % 1023 + 3072;
+    arg0->unk50 = ONE;
+    arg0->unk44.vy = rand() & 0xFFF;
+    arg0->unk44.vx = rand() % 768 - 384;
+    arg0->unk44.vz = rand() % 768 - 384;
+    arg0->unk29++;
+}
 
 INCLUDE_ASM("asm/ovl/effect_008/nonmatchings/effect_008", func_801B2608);
 
