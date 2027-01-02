@@ -192,8 +192,8 @@ static void *func_800C97E4(BattleSpritePrim *prim, u32 *ot, s32 otShift, void *h
         prim->corners[0].vy = -(h << 3);
         prim->corners[3].vy = h << 3;
         prim->corners[2].vy = h << 3;
-        prim->m.t[0] = (sprite->x << 4) + (w << 3);
-        prim->m.t[1] = (sprite->y << 4) + (h << 3);
+        prim->m.t[0] = (sprite->x * 16) + (w << 3);
+        prim->m.t[1] = (sprite->y * 16) + (h << 3);
         prim->m.t[2] = 0;
         /* m = mtx * m, a column at a time, with the packet filled in the GTE's shadow. */
         gte_SetRotMatrix(&prim->mtx);
