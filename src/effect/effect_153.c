@@ -33,16 +33,16 @@
 #define D_801CFF40_COUNT 100
 
 typedef struct {
-    /** 0x00 */ s32 unk00;
-    /** 0x04 */ u16 unk04;
-    /** 0x06 */ s16 unk06;
-    /** 0x08 */ SVECTOR unk08;
-    /** 0x10 */ SVECTOR unk10;
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ SVECTOR unk08;
+    /* 0x10 */ SVECTOR unk10;
 } D_801CFF40_Struct;
 
 typedef struct {
-    /** 0x00 */ u8 unk00[12];
-    /** 0x0C */ u16 unk0C;
+    /* 0x00 */ u8 unk00[12];
+    /* 0x0C */ u16 unk0C;
 } func_801A2844_arg0;
 
 extern BattleSpriteAnim D_801BBC24;
