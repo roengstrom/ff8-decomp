@@ -8,6 +8,7 @@
 #include "field/fe_object3.h"
 #include "field/fe_object4.h"
 #include "battle.h"
+#include "party_stats.h"
 /**
  * @brief Drain the @c D_800DE7B0 CD-load command queue.
  *

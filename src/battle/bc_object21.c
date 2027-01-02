@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle/bc_object21.h"
 #include "psxsdk/libapi.h"
+#include "party_stats.h"
 
 extern u8 D_80103180[];
 extern u8 D_80103182[];

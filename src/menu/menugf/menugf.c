@@ -14,6 +14,7 @@
 #include "ui/display.h"
 #include "ui/icon.h"
 #include "kernel.h"
+#include "party_stats.h"
 
 void *func_801E6884(void *ot, void *prim, s32 x, s32 y, s32 arg4, s32 arg5);
 void *func_801E6A8C(void *, void *, s32, s32, s32);

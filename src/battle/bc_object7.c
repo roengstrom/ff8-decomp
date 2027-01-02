@@ -4,6 +4,7 @@
 #include "gamestate.h"
 #include "kernel.h"
 #include "battle/bc_object7.h"
+#include "party_stats.h"
 
 
 void func_800AF254(void) {

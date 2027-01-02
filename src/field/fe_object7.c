@@ -15,6 +15,7 @@
 #include "game.h"
 #include "ui/dialog.h"
 #include "ui/text.h"
+#include "party_stats.h"
 
 /**
  * @brief Pop a key item ID and store its value.

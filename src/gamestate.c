@@ -245,7 +245,7 @@ u32 func_80036EC0(void) {
  *
  * @return Bitmask where bit N is set if GF N is available.
  */
-u16 getGfAvailabilityMask(void) {
+s32 getGfAvailabilityMask(void) {
     u16 mask = 0;
     s32 i;
 

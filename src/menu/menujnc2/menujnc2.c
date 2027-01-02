@@ -22,6 +22,7 @@
 #include "menujnc2.h"
 #include "card.h"
 #include "psxsdk/libetc.h"
+#include "kernel.h"
 
 /*
  * Foreign symbols owned by other units (menumain/gamestate/battle/...). Kept

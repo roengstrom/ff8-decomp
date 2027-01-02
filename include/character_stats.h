@@ -2,7 +2,7 @@
 #define CHARACTER_STATS_H
 
 #include "common.h"
-#include "battle.h"
+#include "party_stats.h"
 #include "character.h"
 
 s32 CalculateNextLevelExp(s32 level, s32 expPerLevel, s32 expGrowth);

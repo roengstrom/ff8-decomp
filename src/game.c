@@ -15,6 +15,8 @@
 #include "cpu.h"
 #include "battle/bc_object1.h"
 #include "tripletriad/be_object1.h"
+#include "party_stats.h"
+#include "kernel.h"
 
 #define OVERLAY_PTR ((void *)OVERLAY_ADDR)
 

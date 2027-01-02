@@ -6,6 +6,7 @@
 #include "character_stats.h"
 #include "party_stats.h"
 #include "ability.h"
+#include "kernel.h"
 
 void AddPartyMemberMaxHpBonus(s32 partySlot, s32 amount) {
     u8 idx = g_gameState.mainData.partyMembers[partySlot];

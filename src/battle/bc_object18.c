@@ -3,6 +3,7 @@
 #include "battle.h"
 #include "kernel.h"
 #include "game.h"
+#include "party_stats.h"
 
 extern u8 D_80102E40[];
 extern u8 D_80102E70[];

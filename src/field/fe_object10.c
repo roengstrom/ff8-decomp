@@ -14,6 +14,7 @@
 #include "ui/window.h"
 #include "ui/dialog.h"
 #include "field/fe_object10.h"
+#include "party_stats.h"
 
 /**
  * @brief Pop value from script stack and branch to one of two handlers.

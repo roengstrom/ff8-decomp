@@ -6,6 +6,7 @@
 #include "character_stats.h"
 #include "party_stats.h"
 #include "game.h"
+#include "kernel.h"
 
 // First and one-past-last ID of each ability table in g_kernel
 #define COMMAND_ABILITY_FIRST 0x14

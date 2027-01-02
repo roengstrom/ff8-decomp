@@ -13,6 +13,7 @@
 #include "field/fe_object1b.h"
 #include "field/fe_object10.h"
 #include "imgtoc.h"
+#include "party_stats.h"
 
 static void func_800A2F48(FieldParticles *particles);
 static void func_800A2F70(POLY_FT4 *prim);

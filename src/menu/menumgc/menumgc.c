@@ -21,6 +21,8 @@
 #include "status.h"
 #include "ui/icon.h"
 #include "ui/text.h"
+#include "battle.h"
+#include "kernel.h"
 
 #define COMMAND_FLAG_01 0x01
 #define COMMAND_FLAG_02 0x02

@@ -23,6 +23,8 @@
 #include "ui/font.h"
 #include "ui/icon.h"
 #include "ui/text.h"
+#include "battle.h"
+#include "kernel.h"
 
 /** @brief The persistent statuses the menu draws as icons: all but KO. */
 #define STATUS_ICON_MASK (STATUS_POISON | STATUS_PETRIFY | STATUS_DARKNESS | STATUS_SILENCE | \

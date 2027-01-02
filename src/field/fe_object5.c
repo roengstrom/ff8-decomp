@@ -14,6 +14,7 @@
 #include "field/fe_object1_2b.h"
 #include "field/fe_object1b.h"
 #include "field/fe_object5.h"
+#include "party_stats.h"
 
 /**
  * @brief op159 SEALEDOFF — pop a flag mask and unseal the matching

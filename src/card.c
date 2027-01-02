@@ -7,6 +7,7 @@
 #include "character.h"
 #include "card.h"
 #include "kernel.h"
+#include "party_stats.h"
 
 static void initAbilitySlots(u8 *ptr);
 static s32 func_80036710(s32 index, u8 *dest, s32 count);

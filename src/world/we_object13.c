@@ -10,6 +10,7 @@
 #include "world.h"
 #include "world/we_object13.h"
 #include "ui/seed_rank.h"
+#include "party_stats.h"
 
 /** Initializes the CD subsystem: clears callbacks and pauses the drive. */
 void func_800C40F8(void) {
