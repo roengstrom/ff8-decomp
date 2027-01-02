@@ -1,6 +1,8 @@
 #ifndef BC_OBJECT9_H
 #define BC_OBJECT9_H
 
+#define FUNC_800B2B68_UNK02 0x2
+
 
 void* func_800B02AC(u8*);
 

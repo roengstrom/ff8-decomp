@@ -25,7 +25,7 @@ typedef struct {
     /* 0x03 */ s8 flag;            /**< Non-zero while the set is not usable. */
     /* 0x04 */ u8 clutRow[4];      /**< Default for @ref BattleSpritePrim::clutRow. */
     /* 0x08 */ u16 frameCount;
-    /* 0x0A */ u16 offsets[1];     /**< One per frame, plus a terminator. */
+    /* 0x0A */ u16 offsets[0];
 } BattleSpriteAnim;
 
 /**
