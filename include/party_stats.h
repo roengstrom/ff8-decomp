@@ -106,25 +106,32 @@ typedef struct {
 #define GF_STATS_BOOST 0x01
 #define GF_STATS_LOW_HP 0x80 // HP is below a quarter of max HP
 
-typedef struct{
-    u8 unk0;
-    s8 unk1;
+typedef struct {
+    u8 itemId;
+    s8 count;
 } splitStruct;
 
-/** @brief The three party members and all GFs. */
+enum PartyAbilityFlag {
+    PARTY_ABILITY_ALERT = 0x01,
+    PARTY_ABILITY_RARE_ITEM = 0x02,
+    PARTY_ABILITY_ENC_HALF = 0x04,
+    PARTY_ABILITY_ENC_NONE = 0x08,
+    PARTY_ABILITY_MOVE_FIND = 0x10
+};
+
 typedef struct {
-    /* 0x000 */ BattleCharData chars[3];          /* 3 party members × 0x1D0 */
-    /* 0x570 */ u16 unk570;
-    /* 0x572 */ u16 unk572;
-    /* 0x574 */ u16 unk574[3];
-    /* 0x57A */ u16 unk57A[3];
-    /* 0x580 */ u16 unk580[16];
-    /* 0x5A0 */ u16 unk5A0[16];
-    /* 0x5C0 */ u16 unk5C0[16];
-    /* 0x5E0 */ splitStruct unk5E0[24];
-    /* 0x610 */ u8 unk610[8];
-    /* 0x618 */ BattleGfEntry gfs[16]; /* 16 × 12 bytes */
-    /* 0x6D8 */ u8 abilityFlags;
+    /* 0x000 */ BattleCharData members[3];
+    /* 0x570 */ u16 targetableMask;
+    /* 0x572 */ u16 targetableMaskWithKo;
+    /* 0x574 */ u16 memberExp[3];
+    /* 0x57A */ u16 memberKillBonusExp[3];
+    /* 0x580 */ u16 gfExp[16];
+    /* 0x5A0 */ u16 gfKillBonusExp[16];
+    /* 0x5C0 */ u16 gfAp[16];
+    /* 0x5E0 */ splitStruct itemDrops[24];
+    /* 0x610 */ u8 cardDrops[8];
+    /* 0x618 */ BattleGfEntry gfs[16];
+    /* 0x6D8 */ u8 partyAbilities; // see PartyAbilityFlag enum
     /* 0x6D9 */ u8 pad6D9[7];
 } BattleCharState; /* 0x6E0 */
 

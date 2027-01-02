@@ -33,7 +33,7 @@ static void clearCharSlotData(BattleCharData *charData);
 
 
 void func_800229FC(s32 slot) {
-    BattleCharData *bc = &g_partyData.chars[slot];
+    BattleCharData *bc = &g_partyData.members[slot];
     s32 i;
 
     for (i = 0; i < 32; i++) {
@@ -106,7 +106,7 @@ static void applyPartyAbilityFlags(s32 charIdx) {
         u8 ability = g_gameState.chars[charIdx].abilities[i];
         u32 idx = ability - PARTY_ABILITY_FIRST;
         if (idx < PARTY_ABILITY_END - PARTY_ABILITY_FIRST) {
-            g_partyData.abilityFlags |= g_kernel.partyAbilities[idx].typeField;
+            g_partyData.partyAbilities |= g_kernel.partyAbilities[idx].typeField;
         }
     }
 }
@@ -181,7 +181,7 @@ static void clearCharSlotData(BattleCharData *charData) {
 
 void func_80022E08(s32 charIdx, s32 slot) {
     CharacterData *cd = &g_gameState.chars[charIdx];
-    BattleCharData *bc = &g_partyData.chars[slot];
+    BattleCharData *bc = &g_partyData.members[slot];
     u16 gfBits;
     s32 i;
     s32 j;
@@ -288,7 +288,7 @@ s32 clampToMaxHp(s32 value) {
 
 void func_800231E0(s32 charIdx, s32 battleSlot) {
     CharacterData *cd = &g_gameState.chars[charIdx];
-    BattleCharData *bc = &g_partyData.chars[battleSlot];
+    BattleCharData *bc = &g_partyData.members[battleSlot];
     s32 i;
     s32 hp;
 
@@ -405,7 +405,7 @@ void recalcAllGfStats(void) {
 void recalcPartyStats(void) {
     s32 i;
 
-    g_partyData.abilityFlags = 0;
+    g_partyData.partyAbilities = 0;
 
     for (i = 0; i < 3; i++) {
         func_80022E08(g_gameState.mainData.partyMembers[i], i);

@@ -2083,11 +2083,11 @@ void func_800A5D28(void) {
     if (g_fadeMode == 1) {
         return;
     }
-    if (g_partyData.abilityFlags & 8) {
+    if (g_partyData.partyAbilities & PARTY_ABILITY_ENC_NONE) {
         return;
     }
     rate = *g_fieldEncounterRate;
-    if (g_partyData.abilityFlags & 4) {
+    if (g_partyData.partyAbilities & PARTY_ABILITY_ENC_HALF) {
         D_8005F164 += rate->stepRate >> 1;
     } else {
         D_8005F164 += rate->stepRate;

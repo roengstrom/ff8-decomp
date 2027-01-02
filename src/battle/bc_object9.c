@@ -366,7 +366,7 @@ s8 func_800B0C68(s32 arg0, s32 arg1) {
     s32 i;
     
     for (i = 0; i < 32; i++) {
-        var_v1 = &g_partyData.chars[arg0];
+        var_v1 = &g_partyData.members[arg0];
         if (var_v1->magicArgs[i].id == arg1) {
             return var_v1->magicArgs[i].count;
         }
@@ -381,7 +381,7 @@ s32 func_800B0CC4(s32 arg0, s32 arg1) {
     BattleCharData* character;
     
     count = 0;
-    character = &g_partyData.chars[arg0];
+    character = &g_partyData.members[arg0];
     
     if (arg1 == 0) {
         for (i = 0; i < 32; i++) {
@@ -418,7 +418,7 @@ s32 func_800B0D8C(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        var_v1 = &g_partyData.chars[arg0];
+        var_v1 = &g_partyData.members[arg0];
         if (var_v1->abilityCommands[i].commandId == arg1) {
             return 0;
         }
@@ -581,7 +581,7 @@ u16 func_800B1104(s32 a0) {
  * @brief Resolve the action ID and flags for one of the player's command slots.
  *
  * Picks a deterministic-but-pseudorandom variant via func_8009B15C() % 3 and
- * dispatches on the command type stored at g_partyData.chars[selfIdx].abilityCommands[cmdIdx].
+ * dispatches on the command type stored at g_partyData.members[selfIdx].abilityCommands[cmdIdx].
  *
  * - cmd 1 / 12 (Attack-like): writes only *outFlags (no ID resolved).
  * - cmd 2 (Magic): resolves a spell ID via func_800B0DDC; combined element/status flags
@@ -590,7 +590,7 @@ u16 func_800B1104(s32 a0) {
  *   to consume a charge, then reads flags from g_kernel.battleItems[id].targetInfo via
  *   func_800B1050/F9C/F7C.
  *
- * @param selfIdx     Party slot index into g_partyData.chars (0..2).
+ * @param selfIdx     Party slot index into g_partyData.members (0..2).
  * @param cmdIdx      Command slot index (0..3) within the chosen char.
  * @param outId       Output: resolved action ID, or 0xFF on lookup failure.
  * @param outFlags    Output: combined 16-bit element/status flags.
@@ -598,7 +598,7 @@ u16 func_800B1104(s32 a0) {
  */
 s32 func_800B115C(s32 selfIdx, s32 cmdIdx, s32 *outId, u16 *outFlags) {
     u8 var = func_8009B15C() % 3;
-    s32 cmd = g_partyData.chars[selfIdx].abilityCommands[cmdIdx].commandId;
+    s32 cmd = g_partyData.members[selfIdx].abilityCommands[cmdIdx].commandId;
     s32 result;
 
     *outId = 0;
@@ -669,7 +669,7 @@ s32 func_800B1438(s32 arg0) {
     BattleCharData* character;
 
     count = 0;
-    character = &g_partyData.chars[arg0];
+    character = &g_partyData.members[arg0];
     
     for (i = 0; i < 32; i++) {
         if ((character->magicArgs[i].id != 0) && (g_kernel.magic[character->magicArgs[i].id].targetInfo & 0x40)) {

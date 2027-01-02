@@ -262,13 +262,13 @@ INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800E0214);
 /**
  * @brief Get pointer to entity data at given index.
  *
- * returns a pointer to g_partyData.chars[index].limitBreakArgs.
+ * returns a pointer to g_partyData.members[index].limitBreakArgs.
  *
  * @param index Entity index.
  * @return Pointer to entity data.
  */
 BattleCommandArgument* func_800E034C(s32 index) {
-    return g_partyData.chars[index].limitBreakArgs;
+    return g_partyData.members[index].limitBreakArgs;
 }
 
 INCLUDE_ASM("asm/ovl/battle/nonmatchings/bc_object21", func_800E0370);

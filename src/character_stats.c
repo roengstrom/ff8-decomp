@@ -79,7 +79,7 @@ s32 CalculateGfBaseMaxHp(s32 level, s32 gfIdx) {
  * @param level The level that ends.
  */
 s32 CalculatePartyMemberNextLevelExp(s32 partySlot, s32 level) {
-    u8 idx = g_partyData.chars[partySlot].characterId;
+    u8 idx = g_partyData.members[partySlot].characterId;
     return CalculateNextLevelExp(level, g_kernel.characters[idx].expPerLevel, g_kernel.characters[idx].expGrowth);
 }
 
@@ -435,7 +435,7 @@ s32 AddPartyMemberExp(s32 partySlot, u16 exp) {
         return PARTY_SLOT_EMPTY;
     }
     cd = &g_gameState.chars[charIdx];
-    bc = &g_partyData.chars[partySlot];
+    bc = &g_partyData.members[partySlot];
     oldLevel = GetCharacterLevelFromExp(cd->totalExp, charIdx);
     cd->totalExp += exp;
     bc->currentExp = cd->totalExp;

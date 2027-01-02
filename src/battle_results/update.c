@@ -216,8 +216,8 @@ static void finishExpRows(void) {
     stepExpRows();
     for (i = 0; i < 3; i++) {
         if (ctx->names[i] != NULL) {
-            ch = &g_partyData.chars[i];
-            level = AddPartyMemberExp(i, g_partyData.unk574[i] + g_partyData.unk57A[i]);
+            ch = &g_partyData.members[i];
+            level = AddPartyMemberExp(i, g_partyData.memberExp[i] + g_partyData.memberKillBonusExp[i]);
             next = CalculatePartyMemberNextLevelExp(i, level);
             ctx->level[i] = level;
             exp = ch->currentExp;

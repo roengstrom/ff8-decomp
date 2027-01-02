@@ -197,7 +197,7 @@ u8 *func_800B57E8(s32 maxCount, s32 abilityId) {
             case 6:
                 charId = func_80037C6C(base[0xD38 + memberIdx]) & 0xFF;
                 if (!GetMagicInventoryStatus(base[0xAF4 + charId], abilityId)) {
-                    if (g_partyData.chars[charId].fieldAbilities & FIELD_ABILITY_DRAW) {
+                    if (g_partyData.members[charId].fieldAbilities & FIELD_ABILITY_DRAW) {
                         ptr++;
                         *ptr = 0x27;
                     }
@@ -234,7 +234,7 @@ s32 func_800B5990(void) {
 
     for (i = 0; i < 3; i++) {
         if (g_gameState.mainData.partyMembers[i] != 0xFF) {
-            if (g_partyData.chars[i].fieldAbilities & FIELD_ABILITY_DRAW) {
+            if (g_partyData.members[i].fieldAbilities & FIELD_ABILITY_DRAW) {
                 return 1;
             }
         }
@@ -381,7 +381,7 @@ s32 opHandler_DRAWPOINT(Actor *actor) {
             return 1;
         }
 
-        if (g_partyData.chars[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
+        if (g_partyData.members[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
             func_800A455C(g_fieldVars->memberSlot[D_800DE4D2]);
             sndPlaySfx(0x43, 0, 0x80, 0x7F);
             actor->field_0x204++;
@@ -399,7 +399,7 @@ s32 opHandler_DRAWPOINT(Actor *actor) {
         break;
 
     case 6:
-        if (g_partyData.chars[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
+        if (g_partyData.members[D_800DE4D3].fieldAbilities & FIELD_ABILITY_DRAW) {
             for (i = 0; i < D_800DE4D0; i++) {
                 if (GiveCharacterMagic(g_gameState.mainData.partyMembers[D_800DE4D3], tableResult & 0x3F)) {
                     break;

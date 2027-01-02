@@ -3331,7 +3331,7 @@ void *renderStatTableB(void *renderCtx, void *cursorY, s32 xBase, s32 yBase) {
  * Shown when the user is navigating junction to EL-A/D > Elemental attack.
  * Iterates the D_801EEC10 table (8 rows). Each row compares the preview
  * element flags/value (g_junctionPreview atkElem fields) against the current ones
- * (g_partyData.chars[0].atkElements/g_partyData.chars[0].atkElementPercent) via a per-row bit test to pick the up/down change
+ * (g_partyData.members[0].atkElements/g_partyData.members[0].atkElementPercent) via a per-row bit test to pick the up/down change
  * indicator, then renders the label, indicator, and the numeric value.
  *
  * @param renderCtx Render context.
@@ -3359,7 +3359,7 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
     u8 buf[12];
 
     baseFlags = g_junctionPreview.atkElements;
-    currentFlags = g_partyData.chars[0].atkElements;
+    currentFlags = g_partyData.members[0].atkElements;
 
     xBase += 0x88;
     yBase += 0x93;
@@ -3389,7 +3389,7 @@ void *renderStatTableC(void *renderCtx, void *cursorY, s32 xBase, s32 yBase, s32
         bit = 1 << i;
         tmp = bit;
         if (currentFlags & tmp) {
-            currentVal = g_partyData.chars[0].atkElementPercent;
+            currentVal = g_partyData.members[0].atkElementPercent;
         } else {
             currentVal = 0;
         }

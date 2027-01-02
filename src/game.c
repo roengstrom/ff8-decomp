@@ -234,14 +234,14 @@ u8 *GetItemDescription(s32 itemId) {
 }
 
 u8 *GetPartyMemberName(s32 entityIdx) {
-    if (g_partyData.chars[entityIdx].characterId == CHAR_SQUALL) {
+    if (g_partyData.members[entityIdx].characterId == CHAR_SQUALL) {
         return g_gameState.squallName;
     }
-    if (g_partyData.chars[entityIdx].characterId == CHAR_RINOA) {
+    if (g_partyData.members[entityIdx].characterId == CHAR_RINOA) {
         return g_gameState.rinoaName;
     }
     return GetKernelText(
-        g_kernel.characters[g_partyData.chars[entityIdx].characterId].nameOffset,
+        g_kernel.characters[g_partyData.members[entityIdx].characterId].nameOffset,
         g_kernel.charactersText);
 }
 

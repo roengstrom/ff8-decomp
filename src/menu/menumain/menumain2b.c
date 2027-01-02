@@ -1401,7 +1401,7 @@ void func_801F5190(s32 charId) {
     s32 i;
 
     data = &g_charMenuInfo[charId];
-    btlChars = &g_partyData.chars[0];
+    btlChars = &g_partyData.members[0];
     setPartyLeader(charId);
     data->currentLevel = btlChars->currentLevel;
     data->currentHp = btlChars->currentHp;
@@ -1460,7 +1460,7 @@ void func_801F5340(void) {
 void func_801F537C(s32 a0, BattleCharData *dst) {
     func_801F5300();
     func_801F5190(a0);
-    *dst = g_partyData.chars[0];
+    *dst = g_partyData.members[0];
     func_801F5340();
     recalcPartyStats();
 }

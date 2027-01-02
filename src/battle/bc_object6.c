@@ -605,11 +605,11 @@ s32 func_800ADF08(s32 arg0, s32 arg1) {
                 D_800ED148.unk12F0++;
                 
                 if (!(D_800ED148.entities[temp_s0->link.fwd].flags & 0x02000000) && (D_800EE4C0.unk1 == 2) && (D_800ED148.unk12F4 == 0)) {
-                    if ((g_partyData.chars[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX2_1) && (result == 2)) {
+                    if ((g_partyData.members[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX2_1) && (result == 2)) {
                         var_s4 = 1;
                     } 
                         
-                    else if ((g_partyData.chars[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX3_1) && (result == 3)) {
+                    else if ((g_partyData.members[temp_s0->link.fwd].characterAbilities & CHAR_ABILITY_EXPENDX3_1) && (result == 3)) {
                         var_s4 = 1;
                     }
                         
@@ -805,15 +805,9 @@ s32 func_800AE64C(void) {
     return bit;
 }
 
-/**
- * @brief Store two display values from func_800AE5D8 and func_800AE64C.
- *
- * Calls func_800AE5D8, stores result to g_partyData[0x570] as u16,
- * then calls func_800AE64C, stores result to g_partyData[0x572].
- */
 void func_800AE6C0(void) {
-    g_partyData.unk570 = func_800AE5D8();
-    g_partyData.unk572 = func_800AE64C();
+    g_partyData.targetableMask = func_800AE5D8();
+    g_partyData.targetableMaskWithKo = func_800AE64C();
 }
 
 /**
@@ -1156,7 +1150,7 @@ s32 func_800AEEAC(void) {
     s32 result;
     
     result = func_8009B15C();
-    if (g_partyData.abilityFlags & 2) {
+    if (g_partyData.partyAbilities & PARTY_ABILITY_RARE_ITEM) {
         if (result < 128) return 0;
         if (result < 242) return 1;
         if (result < 261) return 2;
@@ -1183,8 +1177,8 @@ void func_800AEF34(s32 arg0) {
 
     if ((temp_s1->unk14D >= func_8009B15C()) && (D_800ED148.unk12FA < 24)) {
         result = func_800AEEAC();
-        g_partyData.unk5E0[D_800ED148.unk12FA].unk0   = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk0;
-        g_partyData.unk5E0[D_800ED148.unk12FA++].unk1 = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk1;
+        g_partyData.itemDrops[D_800ED148.unk12FA].itemId = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk0;
+        g_partyData.itemDrops[D_800ED148.unk12FA++].count = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk1;
     } 
 }
 
@@ -1201,7 +1195,7 @@ void func_800AF068(s32 arg0) {
     
     if (var_s0 >= func_8009B15C()) {
         if ((D_800ED148.unk1316 < 8) && (temp_s1->unkF8 != 255)) {
-            g_partyData.unk610[D_800ED148.unk1316++] = temp_s1->unkF8;
+            g_partyData.cardDrops[D_800ED148.unk1316++] = temp_s1->unkF8;
         }
     }
 }
